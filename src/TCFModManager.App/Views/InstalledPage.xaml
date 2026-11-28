@@ -804,7 +804,7 @@
 
         <!-- Row 3: the multi-select bar above the group management bar. Since OPEN-12 A1 selection
              works in group view too, so the two can show together and are stacked. -->
-        <StackPanel Grid.Row="3" Grid.Column="1">
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
         <!--
              The filters narrowing the list, one pill each, the way Steam's workshop search shows them
              (Chris, 2026-10-06): each X drops that one filter, and Clear filters drops them all.
