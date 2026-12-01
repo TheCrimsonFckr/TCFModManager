@@ -393,6 +393,12 @@ internal static class Strings
     internal static string ServerMap_PublishedListHeader => LocalizationService.Get("ServerMap_PublishedListHeader");
     internal static string ServerMap_FetchAgain => LocalizationService.Get("ServerMap_FetchAgain");
     internal static string ServerMap_FetchAgainToolTip => LocalizationService.Get("ServerMap_FetchAgainToolTip");
+    internal static string ServerMap_KeepUpTitle => LocalizationService.Get("ServerMap_KeepUpTitle");
+    internal static string ServerMap_KeepUpHint => LocalizationService.Get("ServerMap_KeepUpHint");
+    internal static string ServerMap_KeepUpOfferTitle => LocalizationService.Get("ServerMap_KeepUpOfferTitle");
+    internal static string ServerMap_KeepUpOfferMessage => LocalizationService.Get("ServerMap_KeepUpOfferMessage");
+    internal static string ServerMap_KeepUpTurnOn => LocalizationService.Get("ServerMap_KeepUpTurnOn");
+    internal static string ServerMap_KeepUpNotNow => LocalizationService.Get("ServerMap_KeepUpNotNow");
     internal static string ReadModPage_Title => LocalizationService.Get("ReadModPage_Title");
     internal static string ReadModPage_OpenFirst => LocalizationService.Get("ReadModPage_OpenFirst");
     internal static string ReadModPage_SkipOpening => LocalizationService.Get("ReadModPage_SkipOpening");

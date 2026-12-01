@@ -16,6 +16,8 @@ public sealed record ServerAutoUpdateRun
     public ModListStop? Stopped { get; init; }
     public IReadOnlyList<string> Installed { get; init; } = [];
     public IReadOnlyList<string> Updated { get; init; } = [];
+    public IReadOnlyList<string> TurnedOff { get; init; } = [];
+    public IReadOnlyList<string> WaitingForSpt { get; init; } = [];
     public IReadOnlyList<string> LeftDisabled { get; init; } = [];
     public IReadOnlyList<string> LeftNewer { get; init; } = [];
     public IReadOnlyList<string> NotPublished { get; init; } = [];
@@ -23,7 +25,9 @@ public sealed record ServerAutoUpdateRun
     public IReadOnlyList<ModListFetchFailure> Failed { get; init; } = [];
     public IReadOnlyList<ServerAutoUpdatePage> Pages { get; init; } = [];
 
-    public bool ChangedAnything => Installed.Count + Updated.Count > 0;
+    public bool ChangedAnything => Installed.Count + Updated.Count + TurnedOff.Count > 0;
+
+    public bool IsWaiting => Stopped == ModListStop.InstallInUse || WaitingForSpt.Count > 0;
 }
 
 public sealed partial class ServerAutoUpdater : ObservableObject
@@ -66,7 +70,7 @@ public sealed partial class ServerAutoUpdater : ObservableObject
             LastRun = run;
 
             if (run.Finished) Remember(key);
-            else _failedThisSession.Add(key);
+            else if (!run.IsWaiting) _failedThisSession.Add(key);
         }
         catch (Exception ex)
         {
@@ -97,12 +101,21 @@ public sealed partial class ServerAutoUpdater : ObservableObject
         };
 
         var plan = Unattended(preview.Plan);
+        var disables = plan.Disable.Select(a => a.Name).ToList();
 
-        if (!plan.RequiresDownloads)
+        if (disables.Count > 0 && ModInstallService.RunningBlockers(preview.Install.InstallPath).Count > 0)
         {
-            AppServices.ModLists.SetActiveServer(list.Id);
-            Log(run with { Finished = true });
-            return run with { Finished = true };
+            run = run with { WaitingForSpt = disables };
+            plan = Only(plan, kind => kind != ModListActionKind.Disable);
+            disables = [];
+        }
+
+        if (plan.IsNoOp)
+        {
+            run = run with { Finished = run.WaitingForSpt.Count == 0 };
+            if (run.Finished) AppServices.ModLists.SetActiveServer(list.Id);
+            Log(run);
+            return run;
         }
 
         var notPublished = new List<string>();
@@ -130,16 +143,37 @@ public sealed partial class ServerAutoUpdater : ObservableObject
 
         var skipped = notPublished.Concat(notForSpt).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var failed = result.Fetched.Failed.Where(f => !skipped.Contains(f.ModName)).ToList();
-        var finished = result.Completed || (result.Stopped == ModListStop.FetchFailed && failed.Count == 0);
+        var onlySkips = result.Stopped == ModListStop.FetchFailed && failed.Count == 0;
+        var stopped = result.Stopped;
+        IReadOnlyList<string> turnedOff = result.Completed ? disables : [];
+
+        if (onlySkips && disables.Count > 0)
+        {
+            var second = await AppServices.ModListWorkflow.ApplyAsync(
+                preview with { Plan = Only(plan, kind => kind == ModListActionKind.Disable) },
+                ModListPrompts.Reject,
+                takeSnapshot: false);
+
+            if (second.Completed) turnedOff = disables;
+            else if (second.Stopped == ModListStop.InstallInUse) run = run with { WaitingForSpt = disables };
+            else stopped = second.Stopped;
+        }
+        else if (result.Stopped == ModListStop.InstallInUse && disables.Count > 0)
+        {
+            run = run with { WaitingForSpt = disables };
+        }
+
+        var finished = (result.Completed || onlySkips) && turnedOff.Count == disables.Count && run.WaitingForSpt.Count == 0;
 
         if (finished && !result.Completed) AppServices.ModLists.SetActiveServer(list.Id);
 
         run = run with
         {
             Finished = finished,
-            Stopped = result.Stopped,
+            Stopped = finished ? null : stopped,
             Installed = [.. result.Fetched.Fetched.Where(a => a.Kind == ModListActionKind.Install).Select(a => a.Name)],
             Updated = [.. result.Fetched.Fetched.Where(a => a.Kind != ModListActionKind.Install).Select(a => a.Name)],
+            TurnedOff = turnedOff,
             NotPublished = notPublished,
             NotForSpt = notForSpt,
             Failed = failed,
@@ -159,12 +193,19 @@ public sealed partial class ServerAutoUpdater : ObservableObject
         [
             .. plan.Actions.Select(a => a.Kind switch
             {
-                ModListActionKind.Enable or ModListActionKind.Disable =>
-                    a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false },
+                ModListActionKind.Enable => a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false },
                 ModListActionKind.Update when a.IsDowngrade => a with { Kind = ModListActionKind.Keep },
                 _ => a,
             }),
         ],
+    };
+
+    private static ModListPlan Only(ModListPlan plan, Func<ModListActionKind, bool> keeps) => new()
+    {
+        ListId = plan.ListId,
+        ListName = plan.ListName,
+        Policy = plan.Policy,
+        Actions = [.. plan.Actions.Select(a => keeps(a.Kind) ? a : a with { Kind = ModListActionKind.Keep })],
     };
 
     private void Remember(string key)
@@ -179,7 +220,8 @@ public sealed partial class ServerAutoUpdater : ObservableObject
     private static void Log(ServerAutoUpdateRun run) =>
         AppLog.Info("ServerMap",
             $"keep up: \"{run.ListName}\" revision {run.Revision} {(run.Finished ? "done" : $"not finished ({run.Stopped})")} - "
-            + $"installed {run.Installed.Count}, updated {run.Updated.Count}, left disabled {run.LeftDisabled.Count}, "
+            + $"installed {run.Installed.Count}, updated {run.Updated.Count}, turned off {run.TurnedOff.Count}, "
+            + $"turned off once SPT closes {run.WaitingForSpt.Count}, left disabled {run.LeftDisabled.Count}, "
             + $"left newer {run.LeftNewer.Count}, version not published {run.NotPublished.Count}, "
             + $"not for this SPT {run.NotForSpt.Count}, failed {run.Failed.Count}");
 }

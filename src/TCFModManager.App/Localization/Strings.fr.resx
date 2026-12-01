@@ -4321,7 +4321,7 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
     <value>Suivre le serveur automatiquement</value>
   </data>
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
-    <value>Installe et met à jour les mods que la liste du serveur indique pour cette machine, à chaque connexion de l'application. N'active jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne et ignore tout ce qui n'est pas indiqué pour votre SPT.</value>
+    <value>Installe et met à jour les mods que la liste du serveur indique pour cette machine, à chaque connexion de l'application, et désactive ceux que la liste tient à l'écart de cette machine. Ne réactive jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne et ignore tout ce qui n'est pas indiqué pour votre SPT.</value>
   </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Suivre ce serveur automatiquement ?</value>

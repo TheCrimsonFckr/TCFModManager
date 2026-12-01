@@ -4321,7 +4321,7 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
     <value>Resta al passo con il server automaticamente</value>
   </data>
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
-    <value>Installa e aggiorna le mod che la lista del server indica per questa macchina, ogni volta che l'app si connette. Non riattiva mai una mod che hai disattivato, non torna mai a una versione più vecchia e salta tutto ciò che non è indicato per il tuo SPT.</value>
+    <value>Installa e aggiorna le mod che la lista del server indica per questa macchina, ogni volta che l'app si connette, e disattiva quelle che la lista tiene lontane da questa macchina. Non riattiva mai una mod che hai disattivato, non torna mai a una versione più vecchia e salta tutto ciò che non è indicato per il tuo SPT.</value>
   </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Restare al passo con questo server automaticamente?</value>
