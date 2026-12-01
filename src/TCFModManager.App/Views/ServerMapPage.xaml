@@ -8,9 +8,11 @@
     xmlns:controls="clr-namespace:System.Windows.Controls;assembly=PresentationFramework"
     xmlns:app="clr-namespace:TCFModManager.App"
     xmlns:behaviors="clr-namespace:TCFModManager.App.Behaviors"
+    xmlns:converters="clr-namespace:TCFModManager.App.Converters"
     Title="{loc:Str Nav_ServerMap}">
     <Page.Resources>
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <converters:FalseToVisibilityConverter x:Key="FalseToVisibility" />
     </Page.Resources>
     <StackPanel Margin="16" DataContext="{x:Static app:AppServices.ServerMap}">
 
@@ -305,13 +307,21 @@
                             Text="{loc:Str ServerMap_MachinesHeader}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <ProgressBar
-                            Width="60"
-                            Height="4"
-                            Margin="0,0,12,0"
-                            VerticalAlignment="Center"
-                            IsIndeterminate="True"
-                            Visibility="{Binding IsMapBusy, Converter={StaticResource BoolToVisibility}}" />
+                        <Grid Margin="0,0,12,0" VerticalAlignment="Center">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding MapUpdatedText}"
+                                Visibility="{Binding IsMapBusy, Converter={StaticResource FalseToVisibility}}" />
+                            <ProgressBar
+                                Width="60"
+                                Height="4"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                IsIndeterminate="True"
+                                Visibility="{Binding IsMapBusy, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
                         <ui:Button
                             Content="{loc:Str ServerMap_RefreshMap}"
                             Icon="{ui:SymbolIcon ArrowSync24}"

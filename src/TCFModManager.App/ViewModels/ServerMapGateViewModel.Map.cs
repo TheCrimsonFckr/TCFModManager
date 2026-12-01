@@ -27,6 +27,14 @@ public sealed partial class ServerMapGateViewModel
     [NotifyCanExecuteChangedFor(nameof(RefreshMapNowCommand))]
     private bool _isMapBusy;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MapUpdatedText))]
+    private DateTimeOffset? _mapUpdatedAt;
+
+    public string MapUpdatedText => MapUpdatedAt is { } at
+        ? Text(Strings.ServerMap_MapUpdatedFormat, ClockText.Time(at))
+        : "";
+
     //
     // The name this machine shows on the map. Empty means the computer's own name, which is what
     // the box shows as its placeholder - so leaving it alone is a choice, not a gap.
@@ -234,6 +242,7 @@ public sealed partial class ServerMapGateViewModel
         if (!IsPageEnabled || !IsConnected)
         {
             Machines.Clear();
+            MapUpdatedAt = null;
             MapMessage = "";
             OnPropertyChanged(nameof(HasMachines));
             return;
@@ -242,6 +251,7 @@ public sealed partial class ServerMapGateViewModel
         if (!SupportsMap)
         {
             Machines.Clear();
+            MapUpdatedAt = null;
             MapMessage = Strings.ServerMap_MapUnsupported;
             OnPropertyChanged(nameof(HasMachines));
             return;
@@ -271,9 +281,8 @@ public sealed partial class ServerMapGateViewModel
                 return;
             }
 
-            Machines.Clear();
-            foreach (var machine in result.Machines)
-                Machines.Add(new MapMachineViewModel(machine, result.IntervalSeconds, List));
+            ShowMachines(result.Machines, result.IntervalSeconds);
+            MapUpdatedAt = DateTimeOffset.Now;
 
             MapMessage = Machines.Count == 0 ? Strings.ServerMap_MachinesEmpty : "";
         }
@@ -289,6 +298,48 @@ public sealed partial class ServerMapGateViewModel
             }
         }
     }
+
+    private void ShowMachines(IReadOnlyList<MapMachine> machines, int intervalSeconds)
+    {
+        var existing = new Dictionary<string, MapMachineViewModel>(StringComparer.Ordinal);
+        foreach (var card in Machines) existing.TryAdd(card.Key, card);
+
+        var wanted = new List<MapMachineViewModel>(machines.Count);
+        foreach (var machine in machines
+            .OrderBy(m => MachineRank(m, intervalSeconds))
+            .ThenBy(m => MachineRank(m, intervalSeconds) == AwayRank ? m.SecondsSinceSeen : 0)
+            .ThenBy(m => m.DisplayName, StringComparer.CurrentCultureIgnoreCase))
+        {
+            if (existing.Remove(MapMachineViewModel.KeyOf(machine), out var card))
+                card.Update(machine, intervalSeconds, List);
+            else
+                card = new MapMachineViewModel(machine, intervalSeconds, List);
+
+            wanted.Add(card);
+        }
+
+        for (var i = Machines.Count - 1; i >= 0; i--)
+            if (!wanted.Contains(Machines[i])) Machines.RemoveAt(i);
+
+        for (var i = 0; i < wanted.Count; i++)
+        {
+            var at = Machines.IndexOf(wanted[i]);
+            if (at < 0) Machines.Insert(i, wanted[i]);
+            else if (at != i) Machines.Move(at, i);
+        }
+    }
+
+    private const int AwayRank = 4;
+
+    private static int MachineRank(MapMachine machine, int intervalSeconds) =>
+        machine.IsYou ? 0
+        : machine.Hosts ? 1
+        : ServerMapMachines.PresenceOf(machine, intervalSeconds) switch
+        {
+            MapPresence.InGame => 2,
+            MapPresence.AppOpen => 3,
+            _ => AwayRank,
+        };
 
     // Everything that reads the connection, the consent or the last report, re-read together.
     private void NotifyReporting()

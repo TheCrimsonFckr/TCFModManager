@@ -5067,6 +5067,9 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   <data name="ServerMap_RefreshMapToolTip" xml:space="preserve">
     <value>Den Server erneut fragen, wer sich bei ihm meldet. Solange die Seite offen ist, passiert das auch jede Minute von selbst.</value>
   </data>
+  <data name="ServerMap_MapUpdatedFormat" xml:space="preserve">
+    <value>Aktualisiert {0}</value>
+  </data>
   <data name="ServerMap_ThisMachine" xml:space="preserve">
     <value>Diese Maschine</value>
   </data>

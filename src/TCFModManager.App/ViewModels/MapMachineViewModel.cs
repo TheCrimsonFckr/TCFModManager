@@ -14,33 +14,56 @@ public sealed record MapModLine(string Name, string Detail);
 // One machine on the Server map page.
 //
 // Everything shown is computed from what the server sent and the list this install holds, so a
-// language change re-reads it rather than leaving a card half in the old language. The card is
-// rebuilt on every refresh; nothing on it is edited.
+// language change re-reads it rather than leaving a card half in the old language.
 //
 public sealed class MapMachineViewModel : LocalizedViewModel
 {
     private static string Text(string format, params object?[] values) =>
         LocalizationService.Text(format, values);
 
-    private readonly MapMachine _machine;
-    private readonly int _intervalSeconds;
-    private readonly ModList? _list;
-    private readonly MachineStanding? _standing;
-    private readonly IReadOnlyList<ReportedMod> _mods;
+    private MapMachine _machine = null!;
+    private int _intervalSeconds;
+    private ModList? _list;
+    private MachineStanding? _standing;
+    private IReadOnlyList<ReportedMod> _mods = [];
 
     public MapMachineViewModel(MapMachine machine, int intervalSeconds, ModList? list)
+    {
+        Load(machine, intervalSeconds, list);
+
+        ReviewCommand = new RelayCommand(() => { if (_list is not null) AppNavigation.ReviewList(_list.Id); });
+    }
+
+    public static string KeyOf(MapMachine machine) =>
+        machine.FirstSeen == default
+            ? "name:" + machine.DisplayName
+            : machine.FirstSeen.UtcTicks.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    public string Key => KeyOf(_machine);
+
+    public void Update(MapMachine machine, int intervalSeconds, ModList? list)
+    {
+        var before = Shown();
+        Load(machine, intervalSeconds, list);
+
+        if (Shown() != before) OnPropertyChanged(string.Empty);
+    }
+
+    private void Load(MapMachine machine, int intervalSeconds, ModList? list)
     {
         _machine = machine;
         _intervalSeconds = intervalSeconds;
         _list = list;
         _standing = list is null ? null : ServerMapMachines.StandingOf(list, machine);
-
-        ReviewCommand = new RelayCommand(() => { if (_list is not null) AppNavigation.ReviewList(_list.Id); });
-
         _mods = (machine.Mods ?? [])
             .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
+
+    private string Shown() => string.Join('\u001f',
+        DisplayName, IsYou, RoleGlyph, RolesText, PresenceGlyph, PresenceText, Status, StandingText,
+        ExtrasText, ScopedOffText, CanReview, ModsHeader,
+        string.Join('\u001e', Mods.Select(m => m.Name + '\u001d' + m.Detail)));
 
     public string DisplayName => _machine.DisplayName;
 

@@ -5067,6 +5067,9 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_RefreshMapToolTip" xml:space="preserve">
     <value>Redemander au serveur qui se signale à lui. La page le fait aussi chaque minute tant qu'elle est ouverte.</value>
   </data>
+  <data name="ServerMap_MapUpdatedFormat" xml:space="preserve">
+    <value>Mis à jour à {0}</value>
+  </data>
   <data name="ServerMap_ThisMachine" xml:space="preserve">
     <value>Cette machine</value>
   </data>

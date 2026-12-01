@@ -6368,6 +6368,9 @@ The details are in the log:
   <data name="ServerMap_RefreshMapToolTip" xml:space="preserve">
     <value>Ask the server again who reports to it. The page also does this every minute while it is open.</value>
   </data>
+  <data name="ServerMap_MapUpdatedFormat" xml:space="preserve">
+    <value>Updated {0}</value>
+  </data>
   <data name="ServerMap_ThisMachine" xml:space="preserve">
     <value>This machine</value>
   </data>

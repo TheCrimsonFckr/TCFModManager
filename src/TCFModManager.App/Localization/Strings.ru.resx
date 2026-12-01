@@ -5283,6 +5283,9 @@
   <data name="ServerMap_RefreshMapToolTip" xml:space="preserve">
     <value>Снова спросить сервер, кто на нём отмечается. Пока страница открыта, это происходит и само каждую минуту.</value>
   </data>
+  <data name="ServerMap_MapUpdatedFormat" xml:space="preserve">
+    <value>Обновлено в {0}</value>
+  </data>
   <data name="ServerMap_ThisMachine" xml:space="preserve">
     <value>Эта машина</value>
   </data>
