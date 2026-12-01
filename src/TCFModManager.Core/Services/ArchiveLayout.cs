@@ -158,18 +158,29 @@ public static class ArchiveLayout
         return prefix;
     }
 
+    private static readonly IReadOnlySet<string> ServerRootNames =
+        new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "SPT", "SPT_Runtime" };
+
     //
-    // Remaps the "user" top-level folder to <paramref name="serverRoot"/>, leaving everything else -
-    // BepInEx above all - at the install root. No-op when serverRoot is "".
+    // Remaps server content to <paramref name="serverRoot"/>: a top-level "user" folder, or a "user"
+    // folder under SPT\ or SPT_Runtime\, whichever this install's server root is. Everything else -
+    // BepInEx above all - stays at the install root. No-op when serverRoot is "".
     //
     public static string RemapForServerRoot(string archiveRelative, string serverRoot)
     {
         if (string.IsNullOrEmpty(serverRoot)) return archiveRelative;
 
-        var firstSegment = archiveRelative.Split(Path.DirectorySeparatorChar, 2)[0];
-        return string.Equals(firstSegment, "user", StringComparison.OrdinalIgnoreCase)
-            ? Path.Combine(serverRoot, archiveRelative)
-            : archiveRelative;
+        var segments = archiveRelative.Split(Path.DirectorySeparatorChar, 3);
+
+        if (string.Equals(segments[0], "user", StringComparison.OrdinalIgnoreCase))
+            return Path.Combine(serverRoot, archiveRelative);
+
+        if (segments.Length >= 2
+            && ServerRootNames.Contains(segments[0])
+            && string.Equals(segments[1], "user", StringComparison.OrdinalIgnoreCase))
+            return Path.Combine(serverRoot, archiveRelative[(segments[0].Length + 1)..]);
+
+        return archiveRelative;
     }
 
     //
