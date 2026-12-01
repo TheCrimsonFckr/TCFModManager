@@ -196,6 +196,14 @@ public partial class InstalledViewModel
         await ScanAsync();
     }
 
+    internal async Task<bool> RemoveAddonAsync(int addonId)
+    {
+        if (_all.FirstOrDefault(c => c is { IsAddon: true } && c.ModId == addonId) is not { } card) return false;
+
+        await RemoveAsync(card);
+        return true;
+    }
+
     //
     // Removes every ticked mod after ONE question - the same reasoning as Update selected: a
     // question per mod over a long selection trains people to stop reading. Their config files are

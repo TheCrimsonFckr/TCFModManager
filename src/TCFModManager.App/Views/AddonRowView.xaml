@@ -95,6 +95,16 @@
                         Command="{Binding OpenAddonPageCommand}"
                         ToolTip="{loc:Str Addons_OpenPage}"
                         Visibility="{Binding DetailUrl, Converter={StaticResource NullToCollapsed}}" />
+                    <ui:Button
+                        DockPanel.Dock="Right"
+                        Margin="8,0,0,0"
+                        Padding="8,6"
+                        HorizontalAlignment="Left"
+                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                        Icon="{ui:SymbolIcon Delete24}"
+                        Command="{Binding RemoveCommand}"
+                        ToolTip="{loc:Str Addon_RemoveToolTip}"
+                        Visibility="{Binding IsInstalled, Converter={StaticResource TrueToVisible}}" />
                     <ComboBox
                         MinWidth="150"
                         HorizontalAlignment="Left"

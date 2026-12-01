@@ -72,7 +72,7 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
         _parentName = parentName;
         _parentVersion = parentInstalledVersion;
         _parentVersions = parentVersions;
-        InstalledVersion = installRecord?.Version;
+        _installedVersion = installRecord?.Version;
 
         var ordered = NewestFittingVersion.Newest(addon.Versions ?? [], v => v.PublishedAt, v => v.Version)
             .ToList();
@@ -121,7 +121,20 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
 
     public IReadOnlyList<AddonVersionOption> Versions { get; }
 
-    public string? InstalledVersion { get; }
+    private string? _installedVersion;
+
+    public string? InstalledVersion
+    {
+        get => _installedVersion;
+        private set
+        {
+            if (!SetProperty(ref _installedVersion, value)) return;
+            OnPropertyChanged(nameof(IsInstalled));
+            OnPropertyChanged(nameof(ActionLabel));
+            OnPropertyChanged(nameof(ActionIcon));
+            RemoveCommand.NotifyCanExecuteChanged();
+        }
+    }
 
     public bool IsInstalled => InstalledVersion is not null;
 
@@ -290,6 +303,24 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
             downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate));
 
         StatusMessage = Text(Strings.Addon_QueuedFormat, Name, selected.VersionText);
+    }
+
+    [RelayCommand(CanExecute = nameof(IsInstalled))]
+    private async Task RemoveAsync()
+    {
+        if (InstalledViewModel.Current is { } installed && await installed.RemoveAddonAsync(AddonId))
+        {
+            if (AppServices.InstallManifest.Load().Find(AddonId, true) is null)
+            {
+                InstalledVersion = null;
+                StatusMessage = Text(Strings.Installed_RemovedFormat, Name);
+            }
+
+            return;
+        }
+
+        AppNavigation.ShowInInstalled(Name);
+        StatusMessage = Text(Strings.Addon_RemoveOnInstalledFormat, Name);
     }
 
     [RelayCommand]

@@ -36,6 +36,8 @@ internal static class Strings
     internal static string ModDetails_LicenseFormat => LocalizationService.Get("ModDetails_LicenseFormat");
     internal static string Addons_Description => LocalizationService.Get("Addons_Description");
     internal static string Addons_OpenPage => LocalizationService.Get("Addons_OpenPage");
+    internal static string Addon_RemoveToolTip => LocalizationService.Get("Addon_RemoveToolTip");
+    internal static string Addon_RemoveOnInstalledFormat => LocalizationService.Get("Addon_RemoveOnInstalledFormat");
     internal static string Addons_InstalledFormat => LocalizationService.Get("Addons_InstalledFormat");
     internal static string Dependencies_Description => LocalizationService.Get("Dependencies_Description");
     internal static string Dependencies_Empty => LocalizationService.Get("Dependencies_Empty");

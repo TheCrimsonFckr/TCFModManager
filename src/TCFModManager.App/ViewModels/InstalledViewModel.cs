@@ -93,8 +93,11 @@ public partial class InstalledViewModel : LocalizedViewModel
     // The Filters panel sections pinned under the search bar (OPEN-24).
     public PinnedFilterSections<InstalledFilterSection> FilterPins { get; }
 
+    internal static InstalledViewModel? Current { get; private set; }
+
     public InstalledViewModel()
     {
+        Current = this;
         _cardsFill.IsFillingChanged += (_, _) => IsCardsFilling = _cardsFill.IsFilling;
 
         var settings = new SettingsService().Load();

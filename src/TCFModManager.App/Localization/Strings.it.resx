@@ -133,6 +133,12 @@
   <data name="Addons_OpenPage" xml:space="preserve">
     <value>Apri la pagina di questo addon su sp-mod.com</value>
   </data>
+  <data name="Addon_RemoveToolTip" xml:space="preserve">
+    <value>Rimuovi questo addon</value>
+  </data>
+  <data name="Addon_RemoveOnInstalledFormat" xml:space="preserve">
+    <value>Rimuovi {0} dalla sua scheda nella pagina Installate.</value>
+  </data>
   <data name="Api_ErrorFormat" xml:space="preserve">
     <value>Errore di sp-mod.com: {0}</value>
   </data>
