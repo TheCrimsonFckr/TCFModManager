@@ -168,6 +168,10 @@ public sealed class AppSettings
     [JsonConverter(typeof(JsonStringEnumConverter<AnimationPreference>))]
     public AnimationPreference Animations { get; set; } = AnimationPreference.FollowWindows;
 
+    public int UiScale { get; set; } = 100;
+
+    public bool UiScaleMatchesWindows { get; set; }
+
     //
     // Which language the app's own text is read in, as a BCP-47 tag - "ru", "de", "pt-BR".
     //
