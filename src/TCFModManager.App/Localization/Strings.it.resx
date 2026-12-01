@@ -2876,6 +2876,9 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
     <value>Applica ora la lista del server invece di aspettare il prossimo controllo, che avviene ogni 5 minuti.</value>
   </data>
+  <data name="ModLists_KeptUpShow" xml:space="preserve">
+    <value>Mostra</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Non è stato possibile leggere quel file - {0}</value>
   </data>
@@ -4380,15 +4383,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Lasciate disattivate perché le hai disattivate tu: {0}</value>
   </data>
-  <data name="KeepUp_LeftNewer" xml:space="preserve">
-    <value>Lasciate alla versione più recente che hai: {0}</value>
-  </data>
-  <data name="KeepUp_NotPublished" xml:space="preserve">
-    <value>Saltate, la versione della lista non è più su sp-mod: {0}</value>
-  </data>
-  <data name="KeepUp_NotForSpt" xml:space="preserve">
-    <value>Saltate, non indicate per il tuo SPT: {0}</value>
-  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Non riuscito, nuovo tentativo alla prossima connessione: {0}</value>
   </data>
@@ -4406,6 +4400,51 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="KeepUp_ToastMore" xml:space="preserve">
     <value>I dettagli sono nella pagina Mappa server.</value>
+  </data>
+  <data name="KeepUp_AskNotPublishedFormat" xml:space="preserve">
+    <value>{0}: la versione {1} della lista non è più su sp-mod. Installare invece {2}, la più recente?</value>
+  </data>
+  <data name="KeepUp_AskNotForSptFormat" xml:space="preserve">
+    <value>{0} {1} non è indicata per SPT {2}. Installarla comunque?</value>
+  </data>
+  <data name="KeepUp_AskInProfilesFormat" xml:space="preserve">
+    <value>{0}: la lista la tiene lontana da questa macchina, ma i tuoi profili contengono i suoi oggetti. Disattivarla comunque?</value>
+  </data>
+  <data name="KeepUp_AskDowngradeFormat" xml:space="preserve">
+    <value>{0}: la lista indica {1}, più vecchia della tua {2}. Tornare a {1}?</value>
+  </data>
+  <data name="KeepUp_AskConflictFormat" xml:space="preserve">
+    <value>Dopo l'aggiornamento automatico: {0} Annullare l'ultimo aggiornamento automatico?</value>
+  </data>
+  <data name="KeepUp_AskInstall" xml:space="preserve">
+    <value>Installa</value>
+  </data>
+  <data name="KeepUp_AskInstallAnyway" xml:space="preserve">
+    <value>Installa comunque</value>
+  </data>
+  <data name="KeepUp_AskTurnOff" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="KeepUp_AskMoveBack" xml:space="preserve">
+    <value>Torna indietro</value>
+  </data>
+  <data name="KeepUp_AskUndo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="KeepUp_AskSkip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="KeepUp_AskKeep" xml:space="preserve">
+    <value>Tienila</value>
+  </data>
+  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
+    <value>Serve una tua scelta</value>
+  </data>
+  <data name="KeepUp_NeedsYouCount" xml:space="preserve">
+    <value>Serve una tua scelta: {0}</value>
+  </data>
+  <data name="KeepUp_PreLaunchAsks" xml:space="preserve">
+    <value>Modifiche dal server ti aspettano nella pagina Mappa server: {0}</value>
   </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Certificato registrato ({0}) - riceverai un avviso se cambia.</value>

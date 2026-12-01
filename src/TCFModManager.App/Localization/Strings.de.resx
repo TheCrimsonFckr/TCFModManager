@@ -2876,6 +2876,9 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
     <value>Die Liste des Servers jetzt anwenden, statt auf die nächste Prüfung zu warten, die alle 5 Minuten läuft.</value>
   </data>
+  <data name="ModLists_KeptUpShow" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Die Datei konnte nicht gelesen werden - {0}</value>
   </data>
@@ -4380,15 +4383,6 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Bleibt deaktiviert, weil du es ausgeschaltet hast: {0}</value>
   </data>
-  <data name="KeepUp_LeftNewer" xml:space="preserve">
-    <value>Bleibt auf der neueren Version, die du hast: {0}</value>
-  </data>
-  <data name="KeepUp_NotPublished" xml:space="preserve">
-    <value>Übersprungen, die Version der Liste ist nicht mehr auf sp-mod: {0}</value>
-  </data>
-  <data name="KeepUp_NotForSpt" xml:space="preserve">
-    <value>Übersprungen, nicht für dein SPT markiert: {0}</value>
-  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Hat nicht geklappt, wird bei der nächsten Verbindung erneut versucht: {0}</value>
   </data>
@@ -4406,6 +4400,51 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   </data>
   <data name="KeepUp_ToastMore" xml:space="preserve">
     <value>Details stehen auf der Seite Server-Map.</value>
+  </data>
+  <data name="KeepUp_AskNotPublishedFormat" xml:space="preserve">
+    <value>{0}: Die Version {1} der Liste ist nicht mehr auf sp-mod. Stattdessen {2}, die neueste, installieren?</value>
+  </data>
+  <data name="KeepUp_AskNotForSptFormat" xml:space="preserve">
+    <value>{0} {1} ist nicht für SPT {2} markiert. Trotzdem installieren?</value>
+  </data>
+  <data name="KeepUp_AskInProfilesFormat" xml:space="preserve">
+    <value>{0}: Die Liste hält die Mod von diesem Rechner fern, aber deine Profile enthalten ihre Gegenstände. Trotzdem deaktivieren?</value>
+  </data>
+  <data name="KeepUp_AskDowngradeFormat" xml:space="preserve">
+    <value>{0}: Die Liste nennt {1}, älter als deine {2}. Auf {1} zurückgehen?</value>
+  </data>
+  <data name="KeepUp_AskConflictFormat" xml:space="preserve">
+    <value>Nach dem Aktualisieren: {0} Die letzte automatische Aktualisierung rückgängig machen?</value>
+  </data>
+  <data name="KeepUp_AskInstall" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="KeepUp_AskInstallAnyway" xml:space="preserve">
+    <value>Trotzdem installieren</value>
+  </data>
+  <data name="KeepUp_AskTurnOff" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="KeepUp_AskMoveBack" xml:space="preserve">
+    <value>Zurückgehen</value>
+  </data>
+  <data name="KeepUp_AskUndo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="KeepUp_AskSkip" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="KeepUp_AskKeep" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
+    <value>Braucht dich</value>
+  </data>
+  <data name="KeepUp_NeedsYouCount" xml:space="preserve">
+    <value>Braucht dich: {0}</value>
+  </data>
+  <data name="KeepUp_PreLaunchAsks" xml:space="preserve">
+    <value>Änderungen vom Server warten auf der Seite Server-Map auf dich: {0}</value>
   </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Zertifikat ({0}) gespeichert - du wirst gewarnt, wenn es sich ändert.</value>

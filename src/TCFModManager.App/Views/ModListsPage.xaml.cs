@@ -41,6 +41,8 @@ public partial class ModListsPage : Page
     private void ApplyRowTemplate() =>
         EntriesBox.ItemTemplate = (DataTemplate)FindResource(ViewModel.CompactRows ? "EntryCompactTemplate" : "EntryCardTemplate");
 
+    private void ShowKeepUpAsks_Click(object sender, RoutedEventArgs e) => AppNavigation.Navigate(typeof(ServerMapPage));
+
     private void OpenMenu_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { ContextMenu: { } menu } button) return;

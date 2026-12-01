@@ -12,6 +12,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:app="clr-namespace:TCFModManager.App"
     xmlns:converters="clr-namespace:TCFModManager.App.Converters"
     xmlns:core="clr-namespace:TCFModManager.Core.Models;assembly=TCFModManager.Core"
     xmlns:behaviors="clr-namespace:TCFModManager.App.Behaviors"
@@ -1456,12 +1457,27 @@
                             IsOpen="{Binding SelectionIsKeptUp, Mode=OneWay}"
                             Title="{loc:Str ModLists_KeptUpTitle}"
                             Message="{loc:Str ModLists_KeptUpNotice}">
-                            <ui:Button
-                                Margin="0,0,0,4"
-                                Icon="{ui:SymbolIcon Dismiss24}"
-                                Content="{loc:Str ModLists_KeptUpTurnOff}"
-                                ToolTip="{loc:Str ModLists_KeptUpTurnOffToolTip}"
-                                Command="{Binding TurnOffKeepUpCommand}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <ui:Button
+                                    Icon="{ui:SymbolIcon Dismiss24}"
+                                    Content="{loc:Str ModLists_KeptUpTurnOff}"
+                                    ToolTip="{loc:Str ModLists_KeptUpTurnOffToolTip}"
+                                    Command="{Binding TurnOffKeepUpCommand}" />
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Margin="16,0,0,0"
+                                    DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
+                                    Visibility="{Binding HasAsks, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                        Text="{Binding AsksNote}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Content="{loc:Str ModLists_KeptUpShow}"
+                                        Click="ShowKeepUpAsks_Click" />
+                                </StackPanel>
+                            </StackPanel>
                         </ui:InfoBar>
 
                         <ui:InfoBar

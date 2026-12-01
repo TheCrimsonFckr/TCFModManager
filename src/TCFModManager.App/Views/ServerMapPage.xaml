@@ -170,6 +170,44 @@
                         TextWrapping="Wrap"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding Summary}" />
+                    <StackPanel Margin="0,12,0,0" Visibility="{Binding HasAsks, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                            Text="{loc:Str KeepUp_NeedsYouHeader}" />
+                        <ItemsControl ItemsSource="{Binding Asks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Margin="0,8,0,0"
+                                        Padding="12,8"
+                                        CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        Background="{DynamicResource SystemFillColorCautionBackgroundBrush}">
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <ui:Button
+                                                    Margin="12,0,0,0"
+                                                    Appearance="Primary"
+                                                    Content="{Binding YesLabel}"
+                                                    Command="{Binding DataContext.AnswerYesCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                                <ui:Button
+                                                    Margin="8,0,0,0"
+                                                    Content="{Binding NoLabel}"
+                                                    Command="{Binding DataContext.AnswerNoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap"
+                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                Text="{Binding Text}" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                     <StackPanel Margin="0,8,0,0" Visibility="{Binding HasPages, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"

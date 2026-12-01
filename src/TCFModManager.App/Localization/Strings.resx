@@ -710,6 +710,9 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
     <value>Apply the server's list now instead of waiting for the next check, which happens every 5 minutes.</value>
   </data>
+  <data name="ModLists_KeptUpShow" xml:space="preserve">
+    <value>Show me</value>
+  </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
     <value>Search this list...</value>
   </data>
@@ -1447,15 +1450,6 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Left disabled because you turned them off: {0}</value>
   </data>
-  <data name="KeepUp_LeftNewer" xml:space="preserve">
-    <value>Left at the newer version you have: {0}</value>
-  </data>
-  <data name="KeepUp_NotPublished" xml:space="preserve">
-    <value>Skipped, the list's version is no longer on sp-mod: {0}</value>
-  </data>
-  <data name="KeepUp_NotForSpt" xml:space="preserve">
-    <value>Skipped, not marked for your SPT: {0}</value>
-  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Didn't work, tried again on the next connect: {0}</value>
   </data>
@@ -1475,6 +1469,57 @@ A mod list records which mods to install and enable. Applying one downloads what
   </data>
   <data name="KeepUp_ToastMore" xml:space="preserve">
     <value>Details are on the Server map page.</value>
+  </data>
+  <data name="KeepUp_AskNotPublishedFormat" xml:space="preserve">
+    <value>{0}: the list's version {1} is no longer on sp-mod. Install {2}, the newest, instead?</value>
+    <comment>Server map page, Needs you. {0} mod name, {1} the list's version, {2} the newest published version.</comment>
+  </data>
+  <data name="KeepUp_AskNotForSptFormat" xml:space="preserve">
+    <value>{0} {1} isn't marked for SPT {2}. Install it anyway?</value>
+    <comment>{0} mod name, {1} its version, {2} the installed SPT version.</comment>
+  </data>
+  <data name="KeepUp_AskInProfilesFormat" xml:space="preserve">
+    <value>{0}: the list keeps it off this machine, but your profiles hold its items. Turn it off anyway?</value>
+  </data>
+  <data name="KeepUp_AskDowngradeFormat" xml:space="preserve">
+    <value>{0}: the list names {1}, older than your {2}. Move back to {1}?</value>
+    <comment>{0} mod name, {1} the list's (older) version, {2} the installed version.</comment>
+  </data>
+  <data name="KeepUp_AskConflictFormat" xml:space="preserve">
+    <value>After keeping up: {0} Undo the last automatic update?</value>
+    <comment>{0} is a full sentence describing the conflict, from the Dependencies and Conflicts page.</comment>
+  </data>
+  <data name="KeepUp_AskInstall" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="KeepUp_AskInstallAnyway" xml:space="preserve">
+    <value>Install anyway</value>
+  </data>
+  <data name="KeepUp_AskTurnOff" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="KeepUp_AskMoveBack" xml:space="preserve">
+    <value>Move back</value>
+  </data>
+  <data name="KeepUp_AskUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="KeepUp_AskSkip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="KeepUp_AskKeep" xml:space="preserve">
+    <value>Keep it</value>
+  </data>
+  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
+    <value>Needs you</value>
+  </data>
+  <data name="KeepUp_NeedsYouCount" xml:space="preserve">
+    <value>Needs you: {0}</value>
+    <comment>{0} is a count of changes waiting for the user's answer.</comment>
+  </data>
+  <data name="KeepUp_PreLaunchAsks" xml:space="preserve">
+    <value>Changes from the server are waiting for you on the Server map page: {0}</value>
+    <comment>Play page pre-launch check. {0} is a count.</comment>
   </data>
   <data name="ReadModPage_Title" xml:space="preserve">
     <value>Read the mod page first</value>
