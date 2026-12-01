@@ -89,18 +89,10 @@ public static class ServerMapProblems
         => result.Problem switch
     {
         ServerMapProblem.None when result.List is not null && servingOwnList =>
-            Strings.ServerMap_ServingOwnList(
-                result.List.Entries.Count,
-                result.List.Name,
-                result.List.Revision,
-                result.List.Entries.Count),
+            Strings.ServerMap_ServingOwnListShort,
 
         ServerMapProblem.None when result.List is not null =>
-            Strings.ServerMap_ListSaved(
-                result.List.Entries.Count,
-                result.List.Name,
-                result.List.Revision,
-                result.List.Entries.Count),
+            Strings.ServerMap_ListSavedShort,
 
         //
         // Not a failure. A server can run the mod and deliberately publish nothing.

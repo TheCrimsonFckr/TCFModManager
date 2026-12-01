@@ -47,11 +47,44 @@
     </Page.Resources>
     <StackPanel Margin="16" DataContext="{x:Static app:AppServices.ServerMap}">
 
-        <!-- The server's own card, pinned at the top. The machines that report to it are listed
-             further down. -->
+        <ui:InfoBar
+            Margin="0,0,0,16"
+            IsClosable="False"
+            Severity="Warning"
+            DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
+            Title="{Binding AsksNote}"
+            IsOpen="{Binding HasAsks, Mode=OneWay}">
+            <ItemsControl Margin="0,0,0,8" ItemsSource="{Binding Asks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,6,0,0">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <ui:Button
+                                    Margin="12,0,0,0"
+                                    Appearance="Primary"
+                                    Content="{Binding YesLabel}"
+                                    Command="{Binding DataContext.AnswerYesCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Content="{Binding NoLabel}"
+                                    Command="{Binding DataContext.AnswerNoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}" />
+                            </StackPanel>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Text="{Binding Text}" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ui:InfoBar>
+
         <ui:Card Padding="16" VerticalAlignment="Top">
             <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                <WrapPanel Orientation="Horizontal" Margin="0,0,0,4">
                     <ui:SymbolIcon
                         Symbol="Connected20"
                         VerticalAlignment="Center"
@@ -62,13 +95,19 @@
                         FontWeight="SemiBold"
                         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                         Text="{Binding ServerName}" />
-                </StackPanel>
+                    <Border
+                        Margin="8,0,0,0"
+                        DataContext="{Binding ConnectionChip}"
+                        Style="{StaticResource ToneBadge}">
+                        <TextBlock Style="{StaticResource ToneBadgeText}" VerticalAlignment="Center" Text="{Binding Status}" />
+                    </Border>
+                </WrapPanel>
 
                 <TextBlock
                     TextWrapping="Wrap"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Margin="0,0,0,8"
-                    Text="{Binding ServerDetail}" />
+                    Text="{Binding ServerFacts}"
+                    Visibility="{Binding IsConnected, Converter={StaticResource BoolToVisibility}}" />
 
                 <!-- Named to match the shared ErrorText style, which turns this red only when the
                      last attempt actually failed - a server that is simply off is not an error the
@@ -76,7 +115,8 @@
                 <TextBlock
                     TextWrapping="Wrap"
                     Style="{StaticResource ErrorText}"
-                    Text="{Binding StatusMessage}" />
+                    Text="{Binding StatusMessage}"
+                    Visibility="{Binding ShowsStatusMessage, Converter={StaticResource BoolToVisibility}}" />
 
                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <ui:Button
@@ -126,6 +166,30 @@
         </ui:InfoBar>
 
         <!--
+            The question D9 asks once per server: whether this machine may report to it. Put on the
+            page rather than in a dialog, because nothing waits on the answer - a machine that
+            never answers simply never reports.
+        -->
+        <ui:InfoBar
+            Margin="0,16,0,0"
+            IsClosable="False"
+            Severity="Informational"
+            Title="{loc:Str ServerMap_ConsentTitle}"
+            Message="{Binding ConsentMessage}"
+            IsOpen="{Binding AsksForConsent, Mode=OneWay}">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <ui:Button
+                    Appearance="Primary"
+                    Content="{loc:Str ServerMap_ConsentAllow}"
+                    Command="{Binding AllowReportingCommand}" />
+                <ui:Button
+                    Margin="8,0,0,0"
+                    Content="{loc:Str ServerMap_ConsentDecline}"
+                    Command="{Binding DeclineReportingCommand}" />
+            </StackPanel>
+        </ui:InfoBar>
+
+        <!--
             The list this server publishes. Fetched automatically when its revision moves, and saved
             into the user's own mod lists read-only.
 
@@ -139,61 +203,85 @@
             Margin="0,16,0,0"
             Visibility="{Binding HasListStatus, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                    <ui:SymbolIcon
-                        Symbol="AppsList24"
-                        VerticalAlignment="Center"
-                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                    <TextBlock
-                        Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                        behaviors:TourTarget.Key="servermap.list"
-                        Text="{loc:Str ServerMap_PublishedListHeader}" />
-                </StackPanel>
-
-                <TextBlock
-                    TextWrapping="Wrap"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Margin="0,0,0,8"
-                    Text="{Binding ListSummary}"
-                    Visibility="{Binding HasList, Converter={StaticResource BoolToVisibility}}" />
-
-                <TextBlock
-                    TextWrapping="Wrap"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="{Binding ListStatus}" />
-
-                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                    <ui:Button
-                        Content="{loc:Str ServerMap_FetchAgain}"
-                        Icon="{ui:SymbolIcon ArrowSync24}"
-                        ToolTip="{loc:Str ServerMap_FetchAgainToolTip}"
-                        Command="{Binding FetchListCommand}" />
-                </StackPanel>
-
-                <Grid Margin="0,16,0,0" Visibility="{Binding CanKeepUp, Converter={StaticResource BoolToVisibility}}">
+                <Grid Margin="0,0,0,4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:SymbolIcon
+                            Symbol="AppsList24"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                         <TextBlock
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
                             FontWeight="SemiBold"
                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="{loc:Str ServerMap_KeepUpTitle}" />
-                        <TextBlock
-                            TextWrapping="Wrap"
-                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                            Text="{loc:Str ServerMap_KeepUpHint}" />
+                            behaviors:TourTarget.Key="servermap.list"
+                            Text="{loc:Str ServerMap_PublishedListHeader}" />
                     </StackPanel>
-                    <ui:ToggleSwitch
+                    <ui:Button
                         Grid.Column="1"
-                        Margin="14,0,0,0"
-                        VerticalAlignment="Center"
-                        IsChecked="{Binding KeepUpWithServer}" />
+                        Content="{loc:Str ServerMap_FetchAgain}"
+                        Icon="{ui:SymbolIcon ArrowSync24}"
+                        ToolTip="{loc:Str ServerMap_FetchAgainToolTip}"
+                        Command="{Binding FetchListCommand}" />
                 </Grid>
+
+                <TextBlock
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding ListFacts}"
+                    Visibility="{Binding HasList, Converter={StaticResource BoolToVisibility}}" />
+
+                <DockPanel Margin="0,8,0,0" Visibility="{Binding ShowsListStatus, Converter={StaticResource BoolToVisibility}}">
+                    <ui:Button
+                        DockPanel.Dock="Right"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        Content="{loc:Str ServerMap_OpenInModLists}"
+                        Icon="{ui:SymbolIcon AppsList24}"
+                        Command="{Binding OpenInModListsCommand}"
+                        Visibility="{Binding ShowsOpenInModLists, Converter={StaticResource BoolToVisibility}}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        TextWrapping="Wrap"
+                        MaxWidth="640"
+                        HorizontalAlignment="Left"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="{Binding ListStatus}" />
+                </DockPanel>
+
+                <StackPanel Visibility="{Binding CanKeepUp, Converter={StaticResource BoolToVisibility}}">
+                    <Border
+                        Height="1"
+                        Margin="0,12"
+                        Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                    <Grid ToolTip="{loc:Str ServerMap_KeepUpHint}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Text="{loc:Str ServerMap_KeepUpTitle}" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                FontSize="12"
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{loc:Str ServerMap_KeepUpRowHint}" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding KeepUpWithServer}" />
+                    </Grid>
+                </StackPanel>
 
                 <StackPanel
                     Margin="0,8,0,0"
@@ -203,44 +291,6 @@
                         TextWrapping="Wrap"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding Summary}" />
-                    <StackPanel Margin="0,12,0,0" Visibility="{Binding HasAsks, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock
-                            FontWeight="SemiBold"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            Text="{loc:Str KeepUp_NeedsYouHeader}" />
-                        <ItemsControl ItemsSource="{Binding Asks}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border
-                                        Margin="0,8,0,0"
-                                        Padding="12,8"
-                                        CornerRadius="{DynamicResource ControlCornerRadius}"
-                                        Background="{DynamicResource SystemFillColorCautionBackgroundBrush}">
-                                        <DockPanel>
-                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <ui:Button
-                                                    Margin="12,0,0,0"
-                                                    Appearance="Primary"
-                                                    Content="{Binding YesLabel}"
-                                                    Command="{Binding DataContext.AnswerYesCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                    CommandParameter="{Binding}" />
-                                                <ui:Button
-                                                    Margin="8,0,0,0"
-                                                    Content="{Binding NoLabel}"
-                                                    Command="{Binding DataContext.AnswerNoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                    CommandParameter="{Binding}" />
-                                            </StackPanel>
-                                            <TextBlock
-                                                VerticalAlignment="Center"
-                                                TextWrapping="Wrap"
-                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                                Text="{Binding Text}" />
-                                        </DockPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
                     <StackPanel Margin="0,8,0,0" Visibility="{Binding HasPages, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -264,46 +314,6 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
-                </StackPanel>
-            </StackPanel>
-        </ui:Card>
-
-        <!--
-            The question D9 asks once per server: whether this machine may report to it. Put on the
-            page rather than in a dialog, because nothing waits on the answer - a machine that
-            never answers simply never reports.
-        -->
-        <ui:Card
-            Padding="16"
-            VerticalAlignment="Top"
-            Margin="0,16,0,0"
-            Visibility="{Binding AsksForConsent, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                    <ui:SymbolIcon
-                        Symbol="People24"
-                        VerticalAlignment="Center"
-                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                    <TextBlock
-                        Margin="8,0,0,0"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                        Text="{loc:Str ServerMap_ConsentTitle}" />
-                </StackPanel>
-                <TextBlock
-                    TextWrapping="Wrap"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                    Text="{Binding ConsentMessage}" />
-                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                    <ui:Button
-                        Appearance="Primary"
-                        Content="{loc:Str ServerMap_ConsentAllow}"
-                        Command="{Binding AllowReportingCommand}" />
-                    <ui:Button
-                        Margin="8,0,0,0"
-                        Content="{loc:Str ServerMap_ConsentDecline}"
-                        Command="{Binding DeclineReportingCommand}" />
                 </StackPanel>
             </StackPanel>
         </ui:Card>
@@ -598,7 +608,12 @@
                 <ItemsControl ItemsSource="{Binding ProfileOwnerRows}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,8,0,0">
+                            <Border
+                                Margin="0,8,0,0"
+                                Padding="0,8,0,0"
+                                BorderThickness="0,1,0,0"
+                                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                            <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
@@ -617,6 +632,7 @@
                                     DisplayMemberPath="Name"
                                     ToolTip="{loc:Str ServerMap_OwnerToolTip}" />
                             </Grid>
+                            </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

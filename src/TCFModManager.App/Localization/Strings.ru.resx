@@ -4503,15 +4503,6 @@
   <data name="ServerMap_DetailModFormat" xml:space="preserve">
     <value>Server Map {0}</value>
   </data>
-  <data name="ServerMap_DetailNoList" xml:space="preserve">
-    <value>список модов ещё не опубликован</value>
-  </data>
-  <data name="ServerMap_DetailPublishingFormat" xml:space="preserve">
-    <value>публикует список модов (ревизия {0})</value>
-  </data>
-  <data name="ServerMap_DetailSeparator" xml:space="preserve">
-    <value>  -  </value>
-  </data>
   <data name="ServerMap_DetailSptFormat" xml:space="preserve">
     <value>SPT {0}</value>
   </data>
@@ -4623,9 +4614,6 @@
   <data name="KeepUp_AskKeep" xml:space="preserve">
     <value>Оставить</value>
   </data>
-  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
-    <value>Нужно ваше решение</value>
-  </data>
   <data name="KeepUp_NeedsYouCount" xml:space="preserve">
     <value>Нужно ваше решение: {0}</value>
   </data>
@@ -4671,30 +4659,6 @@
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Сервер ответил в первый раз и затем замолчал, поэтому список не получен.</value>
   </data>
-  <data name="ServerMap_ListSaved_few" xml:space="preserve">
-    <value>Список «{0}» (ревизия {1}, {2} мода) сохранён в ваших списках модов. Применяется он на странице Списки модов, которая сначала показывает, что изменится.</value>
-  </data>
-  <data name="ServerMap_ListSaved_many" xml:space="preserve">
-    <value>Список «{0}» (ревизия {1}, {2} модов) сохранён в ваших списках модов. Применяется он на странице Списки модов, которая сначала показывает, что изменится.</value>
-  </data>
-  <data name="ServerMap_ListSaved_one" xml:space="preserve">
-    <value>Список «{0}» (ревизия {1}, {2} мод) сохранён в ваших списках модов. Применяется он на странице Списки модов, которая сначала показывает, что изменится.</value>
-  </data>
-  <data name="ServerMap_ListSummary_few" xml:space="preserve">
-    <value>{0} - ревизия {1}, {2} мода</value>
-  </data>
-  <data name="ServerMap_ListSummary_many" xml:space="preserve">
-    <value>{0} - ревизия {1}, {2} модов</value>
-  </data>
-  <data name="ServerMap_ListSummary_one" xml:space="preserve">
-    <value>{0} - ревизия {1}, {2} мод</value>
-  </data>
-  <data name="ServerMap_ListSummaryManyUnresolvedFormat" xml:space="preserve">
-    <value>{0} - ревизия {1}, модов: {2}, нет на The Forge: {3}</value>
-  </data>
-  <data name="ServerMap_ListSummaryOneUnresolvedFormat" xml:space="preserve">
-    <value>{0} - ревизия {1}, 1 мод, нет на The Forge: {2}</value>
-  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Сервер прислал список, который приложение не смогло прочитать - {0}.</value>
   </data>
@@ -4737,20 +4701,44 @@
   <data name="ServerMap_PublishedListHeader" xml:space="preserve">
     <value>Опубликованный список модов</value>
   </data>
+  <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
+    <value>ревизия {0}</value>
+  </data>
+  <data name="ServerMap_ListNotOnSpModFormat" xml:space="preserve">
+    <value>нет на sp-mod: {0}</value>
+  </data>
+  <data name="ServerMap_ConnectedChip" xml:space="preserve">
+    <value>Подключено</value>
+  </data>
+  <data name="ServerMap_NotConnectedChip" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="ServerMap_OpenInModLists" xml:space="preserve">
+    <value>Открыть в списках модов</value>
+  </data>
+  <data name="ServerMap_KeepUpRowHint" xml:space="preserve">
+    <value>Устанавливает и обновляет моды этого сервера при подключении приложения.</value>
+  </data>
+  <data name="ServerMap_ListSavedShort" xml:space="preserve">
+    <value>Сохранён в ваших списках модов. Установите его на странице «Списки модов».</value>
+  </data>
+  <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
+    <value>Это ваш собственный список. Измените его на странице «Списки модов», затем опубликуйте снова.</value>
+  </data>
+  <data name="ServerMap_ListModCount_one" xml:space="preserve">
+    <value>{0} мод</value>
+  </data>
+  <data name="ServerMap_ListModCount_few" xml:space="preserve">
+    <value>{0} мода</value>
+  </data>
+  <data name="ServerMap_ListModCount_many" xml:space="preserve">
+    <value>{0} модов</value>
+  </data>
   <data name="ServerMap_ReachFailedFormat" xml:space="preserve">
     <value>Не удалось связаться с {0}:{1}: {2}</value>
   </data>
   <data name="ServerMap_Reconnect" xml:space="preserve">
     <value>Переподключиться</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_few" xml:space="preserve">
-    <value>Этот сервер раздаёт ваш собственный список «{0}» (ревизия {1}, {2} мода). Он остаётся вашим - править его можно на странице Списки модов, а чтобы обновить то, что раздаёт сервер, опубликуйте список заново после изменений.</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_many" xml:space="preserve">
-    <value>Этот сервер раздаёт ваш собственный список «{0}» (ревизия {1}, {2} модов). Он остаётся вашим - править его можно на странице Списки модов, а чтобы обновить то, что раздаёт сервер, опубликуйте список заново после изменений.</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_one" xml:space="preserve">
-    <value>Этот сервер раздаёт ваш собственный список «{0}» (ревизия {1}, {2} мод). Он остаётся вашим - править его можно на странице Списки модов, а чтобы обновить то, что раздаёт сервер, опубликуйте список заново после изменений.</value>
   </data>
   <data name="ServerMap_UnreachableFormat" xml:space="preserve">
     <value>По адресу {0}:{1} никто не ответил. Возможно, сервер не запущен либо адрес или порт указаны неверно - они те же, что и в лаунчере SPT.</value>

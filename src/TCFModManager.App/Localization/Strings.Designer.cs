@@ -398,6 +398,16 @@ internal static class Strings
     internal static string ServerMap_Reconnect => LocalizationService.Get("ServerMap_Reconnect");
     internal static string ServerMap_CertificateChangedTitle => LocalizationService.Get("ServerMap_CertificateChangedTitle");
     internal static string ServerMap_PublishedListHeader => LocalizationService.Get("ServerMap_PublishedListHeader");
+    internal static string ServerMap_ListRevisionFormat => LocalizationService.Get("ServerMap_ListRevisionFormat");
+    internal static string ServerMap_ListNotOnSpModFormat => LocalizationService.Get("ServerMap_ListNotOnSpModFormat");
+    internal static string ServerMap_ConnectedChip => LocalizationService.Get("ServerMap_ConnectedChip");
+    internal static string ServerMap_NotConnectedChip => LocalizationService.Get("ServerMap_NotConnectedChip");
+    internal static string ServerMap_OpenInModLists => LocalizationService.Get("ServerMap_OpenInModLists");
+    internal static string ServerMap_KeepUpRowHint => LocalizationService.Get("ServerMap_KeepUpRowHint");
+    internal static string ServerMap_ListSavedShort => LocalizationService.Get("ServerMap_ListSavedShort");
+    internal static string ServerMap_ServingOwnListShort => LocalizationService.Get("ServerMap_ServingOwnListShort");
+    internal static string ServerMap_ListModCount(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_ListModCount", count, values);
     internal static string ServerMap_FetchAgain => LocalizationService.Get("ServerMap_FetchAgain");
     internal static string ServerMap_FetchAgainToolTip => LocalizationService.Get("ServerMap_FetchAgainToolTip");
     internal static string ServerMap_KeepUpTitle => LocalizationService.Get("ServerMap_KeepUpTitle");
@@ -433,7 +443,6 @@ internal static class Strings
     internal static string KeepUp_AskUndo => LocalizationService.Get("KeepUp_AskUndo");
     internal static string KeepUp_AskSkip => LocalizationService.Get("KeepUp_AskSkip");
     internal static string KeepUp_AskKeep => LocalizationService.Get("KeepUp_AskKeep");
-    internal static string KeepUp_NeedsYouHeader => LocalizationService.Get("KeepUp_NeedsYouHeader");
     internal static string KeepUp_NeedsYouCount => LocalizationService.Get("KeepUp_NeedsYouCount");
     internal static string KeepUp_PreLaunchAsks => LocalizationService.Get("KeepUp_PreLaunchAsks");
     internal static string ReadModPage_Title => LocalizationService.Get("ReadModPage_Title");
@@ -589,10 +598,6 @@ internal static class Strings
     internal static string ServerMap_ReachFailedFormat => LocalizationService.Get("ServerMap_ReachFailedFormat");
     internal static string ServerMap_NotSetUp => LocalizationService.Get("ServerMap_NotSetUp");
     internal static string ServerMap_NotConnected => LocalizationService.Get("ServerMap_NotConnected");
-    internal static string ServerMap_ServingOwnList(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_ServingOwnList", count, values);
-    internal static string ServerMap_ListSaved(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_ListSaved", count, values);
     internal static string ServerMap_NoListHeldFormat => LocalizationService.Get("ServerMap_NoListHeldFormat");
     internal static string ServerMap_NoList => LocalizationService.Get("ServerMap_NoList");
     internal static string ServerMap_KeyRequired => LocalizationService.Get("ServerMap_KeyRequired");
@@ -1306,16 +1311,9 @@ internal static class Strings
     internal static string ServerMap_KeyRotateFailed => LocalizationService.Get("ServerMap_KeyRotateFailed");
     internal static string ServerMap_KeyRotated => LocalizationService.Get("ServerMap_KeyRotated");
     internal static string Options_ServerMapToolTip => LocalizationService.Get("Options_ServerMapToolTip");
-    internal static string ServerMap_ListSummary(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_ListSummary", count, values);
-    internal static string ServerMap_ListSummaryOneUnresolvedFormat => LocalizationService.Get("ServerMap_ListSummaryOneUnresolvedFormat");
-    internal static string ServerMap_ListSummaryManyUnresolvedFormat => LocalizationService.Get("ServerMap_ListSummaryManyUnresolvedFormat");
     internal static string ServerMap_EndpointFormat => LocalizationService.Get("ServerMap_EndpointFormat");
     internal static string ServerMap_DetailSptFormat => LocalizationService.Get("ServerMap_DetailSptFormat");
     internal static string ServerMap_DetailModFormat => LocalizationService.Get("ServerMap_DetailModFormat");
-    internal static string ServerMap_DetailPublishingFormat => LocalizationService.Get("ServerMap_DetailPublishingFormat");
-    internal static string ServerMap_DetailNoList => LocalizationService.Get("ServerMap_DetailNoList");
-    internal static string ServerMap_DetailSeparator => LocalizationService.Get("ServerMap_DetailSeparator");
     internal static string ModPageGate_SkipNotice => LocalizationService.Get("ModPageGate_SkipNotice");
     internal static string ModPageGate_Install => LocalizationService.Get("ModPageGate_Install");
     internal static string ModPageGate_Redownload => LocalizationService.Get("ModPageGate_Redownload");

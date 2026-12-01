@@ -11,6 +11,8 @@ public sealed partial class ServerMapGateViewModel
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OffersKeepUp))]
+    [NotifyPropertyChangedFor(nameof(ShowsListStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowsOpenInModLists))]
     private bool _keepUpWithServer;
 
     private bool _keepUpOffered;

@@ -9,6 +9,8 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
+public sealed record ToneChip(string Status, string Tone);
+
 //
 // Where the Server Map server is, whether it answered, and what it said.
 //
@@ -51,7 +53,9 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(HasError))]
     [NotifyPropertyChangedFor(nameof(IsConnected))]
     [NotifyPropertyChangedFor(nameof(ServerName))]
-    [NotifyPropertyChangedFor(nameof(ServerDetail))]
+    [NotifyPropertyChangedFor(nameof(ServerFacts))]
+    [NotifyPropertyChangedFor(nameof(ConnectionChip))]
+    [NotifyPropertyChangedFor(nameof(ShowsStatusMessage))]
     [NotifyPropertyChangedFor(nameof(HasCertificateChanged))]
     [NotifyPropertyChangedFor(nameof(KeyDescription))]
     [NotifyCanExecuteChangedFor(nameof(TrustNewCertificateCommand))]
@@ -96,13 +100,20 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     // page's own handle on it, not a second copy of the truth.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasList))]
-    [NotifyPropertyChangedFor(nameof(ListSummary))]
+    [NotifyPropertyChangedFor(nameof(ListFacts))]
+    [NotifyPropertyChangedFor(nameof(ShowsOpenInModLists))]
     [NotifyCanExecuteChangedFor(nameof(FetchListCommand))]
     private ModList? _list;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasListStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowsListStatus))]
     private string _listStatus = "";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsListStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowsOpenInModLists))]
+    private bool _listSaved;
 
     //
     // Whether the Server map item is in the sidebar. Off by default and stored - see
@@ -330,42 +341,40 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
 
     public bool HasListStatus => !string.IsNullOrEmpty(ListStatus);
 
-    //
-    // What the held list is, in one line. Reads from the stored list rather than the handshake, so
-    // it keeps saying something true after the server goes down.
-    //
-    //
-    // One whole sentence per shape rather than a count, a plural noun and a clause concatenated:
-    // where the unresolved count goes, and whether the noun agrees with it, are the translator's.
-    //
-    public string ListSummary
+    public string ListFacts
     {
         get
         {
             if (List is null) return "";
 
-            var one = List.Entries.Count == 1;
-            var unresolved = List.Unresolved.Count();
-
-            if (unresolved == 0)
+            var parts = new List<string>
             {
-                return Strings.ServerMap_ListSummary(
-                    List.Entries.Count, List.Name, List.Revision, List.Entries.Count);
-            }
+                List.Name,
+                Text(Strings.ServerMap_ListRevisionFormat, List.Revision),
+                Strings.ServerMap_ListModCount(List.Entries.Count),
+            };
 
-            return one
-                ? Text(
-                    Strings.ServerMap_ListSummaryOneUnresolvedFormat,
-                    List.Name,
-                    List.Revision,
-                    unresolved)
-                : Text(
-                    Strings.ServerMap_ListSummaryManyUnresolvedFormat,
-                    List.Name,
-                    List.Revision,
-                    List.Entries.Count,
-                    unresolved);
+            var unresolved = List.Unresolved.Count();
+            if (unresolved > 0) parts.Add(Text(Strings.ServerMap_ListNotOnSpModFormat, unresolved));
+
+            return string.Join(Strings.ServerMap_FactsSeparator, parts);
         }
+    }
+
+    public bool ShowsListStatus => HasListStatus && !(ListSaved && KeepUpWithServer);
+
+    public bool ShowsOpenInModLists => ListSaved && !KeepUpWithServer && List is not null;
+
+    [RelayCommand]
+    private void OpenInModLists()
+    {
+        if (List is { } list) AppNavigation.ReviewList(list.Id);
+    }
+
+    private void ShowListStatus(ServerMapListResult result, ModList? held, bool own)
+    {
+        ListSaved = result.Problem == ServerMapProblem.None && result.List is not null && !own;
+        ListStatus = ServerMapProblems.DescribeList(result, held, own);
     }
 
     // The one failure the user is asked to make a judgement about, rather than just told about.
@@ -375,12 +384,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         ? ""
         : string.IsNullOrWhiteSpace(Probe.Hello.ServerName) ? Probe.Endpoint.Host : Probe.Hello.ServerName!;
 
-    //
-    // The line under the server's name on the page. Says what the mod can currently do rather than
-    // only what it is, because "no mod list published" is the difference between a map that is
-    // working and one that has nothing to show.
-    //
-    public string ServerDetail
+    public string ServerFacts
     {
         get
         {
@@ -397,15 +401,15 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
             if (!string.IsNullOrWhiteSpace(hello.ModVersion))
                 parts.Add(Text(Strings.ServerMap_DetailModFormat, hello.ModVersion));
 
-            parts.Add(hello.HasList
-                ? Text(
-                    Strings.ServerMap_DetailPublishingFormat,
-                    hello.ListRevision?.ToString() ?? Strings.Common_Unknown)
-                : Strings.ServerMap_DetailNoList);
-
-            return string.Join(Strings.ServerMap_DetailSeparator, parts);
+            return string.Join(Strings.ServerMap_FactsSeparator, parts);
         }
     }
+
+    public ToneChip ConnectionChip => IsConnected
+        ? new ToneChip(Strings.ServerMap_ConnectedChip, "Good")
+        : new ToneChip(Strings.ServerMap_NotConnectedChip, HasError ? "Bad" : "Neutral");
+
+    public bool ShowsStatusMessage => !IsConnected;
 
     //
     // Called from MainWindow once the window is up. Fire-and-forget: whether a server answers has no
@@ -498,8 +502,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         if (!hello.HasList)
         {
             List = held;
-            ListStatus = ServerMapProblems.DescribeList(
-                new ServerMapListResult { Endpoint = endpoint, Problem = ServerMapProblem.NoList }, held);
+            ShowListStatus(new ServerMapListResult { Endpoint = endpoint, Problem = ServerMapProblem.NoList }, held, false);
             return;
         }
 
@@ -509,8 +512,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
             && IsTheHeldList(hello.ListName, held.Name))
         {
             List = held;
-            ListStatus = ServerMapProblems.DescribeList(
-                new ServerMapListResult { Endpoint = endpoint, List = held }, held);
+            ShowListStatus(new ServerMapListResult { Endpoint = endpoint, List = held }, held, held.IsEditable);
             return;
         }
 
@@ -541,7 +543,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
             AppLog.Info("ServerMap", $"list not fetched - {result.Problem}");
         }
 
-        ListStatus = ServerMapProblems.DescribeList(result, held, own);
+        ShowListStatus(result, held, own);
     }
 
     //
@@ -610,7 +612,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
                 List = stored;
             }
 
-            ListStatus = ServerMapProblems.DescribeList(result, HeldListFor(endpoint), own);
+            ShowListStatus(result, HeldListFor(endpoint), own);
 
             return stored;
         }

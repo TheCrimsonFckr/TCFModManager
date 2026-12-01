@@ -4317,15 +4317,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_DetailModFormat" xml:space="preserve">
     <value>Server Map {0}</value>
   </data>
-  <data name="ServerMap_DetailNoList" xml:space="preserve">
-    <value>aucune liste de mods publiée pour l'instant</value>
-  </data>
-  <data name="ServerMap_DetailPublishingFormat" xml:space="preserve">
-    <value>publie une liste de mods (révision {0})</value>
-  </data>
-  <data name="ServerMap_DetailSeparator" xml:space="preserve">
-    <value>  -  </value>
-  </data>
   <data name="ServerMap_DetailSptFormat" xml:space="preserve">
     <value>SPT {0}</value>
   </data>
@@ -4437,9 +4428,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="KeepUp_AskKeep" xml:space="preserve">
     <value>Le garder</value>
   </data>
-  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
-    <value>À vous de voir</value>
-  </data>
   <data name="KeepUp_NeedsYouCount" xml:space="preserve">
     <value>À vous de voir : {0}</value>
   </data>
@@ -4485,24 +4473,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Le serveur a répondu la première fois puis s'est arrêté, donc la liste n'a pas été récupérée.</value>
   </data>
-  <data name="ServerMap_ListSaved_one" xml:space="preserve">
-    <value>« {0} » (révision {1}, {2} mod) est enregistrée dans vos listes de mods. Son application se fait depuis la page Listes de mods, qui montre d'abord ce qui changerait.</value>
-  </data>
-  <data name="ServerMap_ListSaved_other" xml:space="preserve">
-    <value>« {0} » (révision {1}, {2} mods) est enregistrée dans vos listes de mods. Son application se fait depuis la page Listes de mods, qui montre d'abord ce qui changerait.</value>
-  </data>
-  <data name="ServerMap_ListSummary_one" xml:space="preserve">
-    <value>{0} - révision {1}, {2} mod</value>
-  </data>
-  <data name="ServerMap_ListSummary_other" xml:space="preserve">
-    <value>{0} - révision {1}, {2} mods</value>
-  </data>
-  <data name="ServerMap_ListSummaryManyUnresolvedFormat" xml:space="preserve">
-    <value>{0} - révision {1}, {2} mods, {3} hors The Forge</value>
-  </data>
-  <data name="ServerMap_ListSummaryOneUnresolvedFormat" xml:space="preserve">
-    <value>{0} - révision {1}, 1 mod, {2} hors The Forge</value>
-  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Le serveur a envoyé une liste que cette app n'a pas pu lire - {0}.</value>
   </data>
@@ -4545,17 +4515,41 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_PublishedListHeader" xml:space="preserve">
     <value>Liste de mods publiée</value>
   </data>
+  <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
+    <value>révision {0}</value>
+  </data>
+  <data name="ServerMap_ListNotOnSpModFormat" xml:space="preserve">
+    <value>{0} hors sp-mod</value>
+  </data>
+  <data name="ServerMap_ConnectedChip" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="ServerMap_NotConnectedChip" xml:space="preserve">
+    <value>Non connecté</value>
+  </data>
+  <data name="ServerMap_OpenInModLists" xml:space="preserve">
+    <value>Ouvrir dans Listes de mods</value>
+  </data>
+  <data name="ServerMap_KeepUpRowHint" xml:space="preserve">
+    <value>Installe et met à jour les mods de ce serveur à chaque connexion de l'application.</value>
+  </data>
+  <data name="ServerMap_ListSavedShort" xml:space="preserve">
+    <value>Enregistrée dans vos listes de mods. Installez-la depuis la page Listes de mods.</value>
+  </data>
+  <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
+    <value>C'est votre propre liste. Modifiez-la sur la page Listes de mods, puis republiez-la.</value>
+  </data>
+  <data name="ServerMap_ListModCount_one" xml:space="preserve">
+    <value>{0} mod</value>
+  </data>
+  <data name="ServerMap_ListModCount_other" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
   <data name="ServerMap_ReachFailedFormat" xml:space="preserve">
     <value>Impossible de joindre {0}:{1} : {2}</value>
   </data>
   <data name="ServerMap_Reconnect" xml:space="preserve">
     <value>Se reconnecter</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_one" xml:space="preserve">
-    <value>Ce serveur sert votre propre liste « {0} » (révision {1}, {2} mod). Elle reste la vôtre : modifiez-la sur la page Listes de mods - republiez-la après un changement pour mettre à jour ce que le serveur distribue.</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_other" xml:space="preserve">
-    <value>Ce serveur sert votre propre liste « {0} » (révision {1}, {2} mods). Elle reste la vôtre : modifiez-la sur la page Listes de mods - republiez-la après un changement pour mettre à jour ce que le serveur distribue.</value>
   </data>
   <data name="ServerMap_UnreachableFormat" xml:space="preserve">
     <value>Rien n'a répondu à {0}:{1}. Le serveur n'est peut-être pas démarré, ou l'adresse ou le port sont erronés - c'est la même adresse que dans le launcher SPT.</value>

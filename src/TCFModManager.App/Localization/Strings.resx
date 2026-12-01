@@ -1390,6 +1390,36 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ServerMap_PublishedListHeader" xml:space="preserve">
     <value>Published mod list</value>
   </data>
+  <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
+    <value>revision {0}</value>
+  </data>
+  <data name="ServerMap_ListNotOnSpModFormat" xml:space="preserve">
+    <value>{0} not on sp-mod</value>
+  </data>
+  <data name="ServerMap_ConnectedChip" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="ServerMap_NotConnectedChip" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="ServerMap_OpenInModLists" xml:space="preserve">
+    <value>Open in Mod lists</value>
+  </data>
+  <data name="ServerMap_KeepUpRowHint" xml:space="preserve">
+    <value>Installs and updates this server's mods when the app connects.</value>
+  </data>
+  <data name="ServerMap_ListSavedShort" xml:space="preserve">
+    <value>Saved in your mod lists. Install it from the Mod lists page.</value>
+  </data>
+  <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
+    <value>This is your own list. Edit it on the Mod lists page, then publish it again.</value>
+  </data>
+  <data name="ServerMap_ListModCount_one" xml:space="preserve">
+    <value>1 mod</value>
+  </data>
+  <data name="ServerMap_ListModCount_other" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
   <data name="ServerMap_FetchAgain" xml:space="preserve">
     <value>Fetch again</value>
   </data>
@@ -1509,9 +1539,6 @@ A mod list records which mods to install and enable. Applying one downloads what
   </data>
   <data name="KeepUp_AskKeep" xml:space="preserve">
     <value>Keep it</value>
-  </data>
-  <data name="KeepUp_NeedsYouHeader" xml:space="preserve">
-    <value>Needs you</value>
   </data>
   <data name="KeepUp_NeedsYouCount" xml:space="preserve">
     <value>Needs you: {0}</value>
@@ -2070,20 +2097,6 @@ That happens legitimately if the server was rebuilt or you're reaching it throug
   </data>
   <data name="ServerMap_NotConnected" xml:space="preserve">
     <value>Not connected yet.</value>
-  </data>
-  <data name="ServerMap_ServingOwnList_one" xml:space="preserve">
-    <value>This server is serving your own list "{0}" (revision {1}, 1 mod). It stays yours to edit on the Mod lists page - publish it again after a change to update what the server hands out.</value>
-    <comment>{0} is a list name the user typed. Mod lists is the page name, as in the sidebar. The one-mod case; see the Many form.</comment>
-  </data>
-  <data name="ServerMap_ServingOwnList_other" xml:space="preserve">
-    <value>This server is serving your own list "{0}" (revision {1}, {2} mods). It stays yours to edit on the Mod lists page - publish it again after a change to update what the server hands out.</value>
-    <comment>{2} is two or more. These two become one plural key in S5.</comment>
-  </data>
-  <data name="ServerMap_ListSaved_one" xml:space="preserve">
-    <value>"{0}" (revision {1}, 1 mod) is saved in your mod lists. Applying it is done from the Mod lists page, which shows what would change first.</value>
-  </data>
-  <data name="ServerMap_ListSaved_other" xml:space="preserve">
-    <value>"{0}" (revision {1}, {2} mods) is saved in your mod lists. Applying it is done from the Mod lists page, which shows what would change first.</value>
   </data>
   <data name="ServerMap_NoListHeldFormat" xml:space="preserve">
     <value>This server isn't publishing a mod list. "{0}" is still in your mod lists as you last fetched it - though if you were expecting to see it here, check the address is the server you published it to, and that the file reached that server's config folder.</value>
@@ -4619,22 +4632,6 @@ That happens legitimately if the server was rebuilt or you're reaching it throug
     <value>Adds a page that connects to an SPT server running the Server Map mod and shows what it runs, so you can compare it against your own install. Needs the mod on the server - installing this app is not enough on its own.</value>
     <comment>On the Server map switch. Server map is the page named by Nav_ServerMap; Server Map is the mod's name and stays as it is.</comment>
   </data>
-  <data name="ServerMap_ListSummary_one" xml:space="preserve">
-    <value>{0} - revision {1}, 1 mod</value>
-    <comment>A held mod list in one line. {0} is the list's name, {1} its revision number. See the Many form; these become one plural key in S5.</comment>
-  </data>
-  <data name="ServerMap_ListSummary_other" xml:space="preserve">
-    <value>{0} - revision {1}, {2} mods</value>
-    <comment>{0} is the list's name, {1} its revision number, {2} how many mods it names.</comment>
-  </data>
-  <data name="ServerMap_ListSummaryOneUnresolvedFormat" xml:space="preserve">
-    <value>{0} - revision {1}, 1 mod, {2} not on The Forge</value>
-    <comment>{2} is how many of the list's entries have no sp-mod.com listing. The Forge is sp-mod.com's own name and stays as it is.</comment>
-  </data>
-  <data name="ServerMap_ListSummaryManyUnresolvedFormat" xml:space="preserve">
-    <value>{0} - revision {1}, {2} mods, {3} not on The Forge</value>
-    <comment>{3} is how many of the list's entries have no sp-mod.com listing.</comment>
-  </data>
   <data name="ServerMap_EndpointFormat" xml:space="preserve">
     <value>{0}:{1}</value>
     <comment>A server's address. {0} is a host name, {1} a port number - both are data. Only the separator between them is yours, and most languages keep the colon.</comment>
@@ -4646,18 +4643,6 @@ That happens legitimately if the server was rebuilt or you're reaching it throug
   <data name="ServerMap_DetailModFormat" xml:space="preserve">
     <value>Server Map {0}</value>
     <comment>One fact on the server's detail line. {0} is the mod's version number. Server Map is the mod's name and stays as it is.</comment>
-  </data>
-  <data name="ServerMap_DetailPublishingFormat" xml:space="preserve">
-    <value>publishing a mod list (revision {0})</value>
-    <comment>One fact on the server's detail line, so it is lower case in English. {0} is a revision number, or Common_Unknown when the server did not say.</comment>
-  </data>
-  <data name="ServerMap_DetailNoList" xml:space="preserve">
-    <value>no mod list published yet</value>
-    <comment>One fact on the server's detail line, so it is lower case in English.</comment>
-  </data>
-  <data name="ServerMap_DetailSeparator" xml:space="preserve">
-    <value>  -  </value>
-    <comment>Between the facts on the server's detail line. Change the character if another reads better in your language.</comment>
   </data>
   <data name="ModPageGate_SkipNotice" xml:space="preserve">
     <value>You are skipping this mod's page, and its release notes with it - it is recommended you read them first. They are where the author says what changed, what a version needs and what it breaks.</value>
