@@ -66,12 +66,13 @@ public class ModConfigDiscoveryTests : IDisposable
         FolderPath = Path.Combine("BepInEx", "plugins", name),
     };
 
-    private static InstalledMod Server(string name, string folderPath, bool disabled = false) => new()
+    private static InstalledMod Server(string name, string folderPath, bool disabled = false, IReadOnlyList<string>? ownedFiles = null) => new()
     {
         Name = name,
         Target = InstalledModTarget.Server,
         FolderPath = folderPath,
         IsDisabled = disabled,
+        OwnedFiles = ownedFiles,
     };
 
     [Fact]
@@ -272,6 +273,23 @@ public class ModConfigDiscoveryTests : IDisposable
 
         Assert.True(entry.IsModDisabled);
         Assert.Equal("user/mods.disabled/Parked/config/config.json", entry.DisplayPath);
+    }
+
+    [Fact]
+    public void Find_ListsAFolderSharedWithAnAddonOnceUnderTheModThatOwnsEachFile()
+    {
+        var folder = ServerModFolder("Satellite");
+        WriteJson(folder, "config.jsonc");
+        WriteJson(folder, "config", "addon.json");
+
+        var host = Server("Satellite", folder, ownedFiles: ["config.jsonc", "package.json"]);
+        var addon = Server("satellite-addon", folder, ownedFiles: ["config/addon.json"]);
+
+        var entries = ModConfigDiscovery.Find(_installRoot, [host, addon]);
+
+        Assert.Equal(2, entries.Count);
+        Assert.Equal("Satellite", entries.Single(e => e.FileName == "config.jsonc").ModName);
+        Assert.Equal("satellite-addon", entries.Single(e => e.FileName == "addon.json").ModName);
     }
 
     [Fact]

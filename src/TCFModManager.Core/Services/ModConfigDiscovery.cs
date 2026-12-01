@@ -53,6 +53,7 @@ public static class ModConfigDiscovery
             entries.AddRange(FindServerConfigs(installPath, mod, ModConfigFiles.EntryForFolder(mod.Name, options)));
 
         return entries
+            .DistinctBy(e => e.FullPath, StringComparer.OrdinalIgnoreCase)
             .OrderBy(e => SourceRank(e.Source))
             .ThenBy(e => e.ModName ?? string.Empty, StringComparer.OrdinalIgnoreCase)
             .ThenBy(e => e.DisplayPath, StringComparer.OrdinalIgnoreCase)
@@ -201,8 +202,12 @@ public static class ModConfigDiscovery
         var results = new List<ModConfigEntry>();
         if (!Directory.Exists(mod.FolderPath)) return results;
 
+        var owned = mod.OwnedFiles is { } files ? new HashSet<string>(files, StringComparer.OrdinalIgnoreCase) : null;
+
         foreach (var file in ServerConfigFiles(installPath, mod.FolderPath, options))
         {
+            if (owned is not null && !owned.Contains(Path.GetRelativePath(mod.FolderPath, file).Replace('\\', '/'))) continue;
+
             results.Add(Entry(installPath, file, ModConfigFormat.Json, ModConfigSource.Server) with
             {
                 ModName = mod.Name,
