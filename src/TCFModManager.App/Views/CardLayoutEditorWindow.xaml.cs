@@ -27,6 +27,7 @@ public partial class CardLayoutEditorWindow : FluentWindow
         DataContext = _viewModel;
 
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         PreviewCard.ContentTemplate = (DataTemplate)FindResource(page == CardLayoutPage.Browse ? "BrowseCardBody" : "InstalledCardHeader");

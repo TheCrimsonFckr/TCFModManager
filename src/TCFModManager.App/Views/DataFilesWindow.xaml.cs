@@ -1,3 +1,4 @@
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 using Wpf.Ui.Controls;
 
@@ -11,5 +12,6 @@ public partial class DataFilesWindow : FluentWindow
     {
         DataContext = ViewModel;
         InitializeComponent();
+        WindowScaling.Attach(this);
     }
 }

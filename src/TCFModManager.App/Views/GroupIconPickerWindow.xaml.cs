@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using Wpf.Ui.Controls;
@@ -18,6 +19,7 @@ public partial class GroupIconPickerWindow : FluentWindow
         _current = current;
 
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         WindowTitleBar.Title = Title = LocalizationService.Text(Strings.GroupIcon_TitleFormat, groupName);

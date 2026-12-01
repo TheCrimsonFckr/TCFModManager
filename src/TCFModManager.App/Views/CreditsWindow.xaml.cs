@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Windows;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Help;
 using TCFModManager.App.Localization;
 using TCFModManager.Core.Services;
@@ -21,6 +22,7 @@ public partial class CreditsWindow : FluentWindow
     private CreditsWindow(Window? owner)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         Title = Strings.Credits_Title;

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using Wpf.Ui.Controls;
 
@@ -12,6 +13,7 @@ public partial class ModListNameWindow : FluentWindow
     private ModListNameWindow(string title, string description, string confirm, SymbolRegular icon, string? text = null, string? placeholder = null, bool allowEmpty = false)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         WindowTitleBar.Title = title;

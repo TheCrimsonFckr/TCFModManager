@@ -1,5 +1,6 @@
 using System.Windows;
 using Wpf.Ui.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 
 namespace TCFModManager.App.Views;
@@ -32,6 +33,7 @@ public partial class ServerStillRunningWindow : FluentWindow
     {
         _closing = closing;
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         // Quitting from the tray, or the app ending some other way, can't be called off.

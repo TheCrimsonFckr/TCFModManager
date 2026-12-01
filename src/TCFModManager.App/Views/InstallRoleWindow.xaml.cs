@@ -1,5 +1,6 @@
 using System.Windows;
 using Wpf.Ui.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 
 namespace TCFModManager.App.Views;
@@ -34,6 +35,7 @@ public partial class InstallRoleWindow : FluentWindow
     private InstallRoleWindow(string launcherPath)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         LauncherText.Text = LocalizationService.Text(

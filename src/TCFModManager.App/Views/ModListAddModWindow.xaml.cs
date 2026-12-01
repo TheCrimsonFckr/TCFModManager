@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
@@ -83,6 +84,7 @@ public partial class ModListAddModWindow : FluentWindow
         _catalog = [.. options.Catalog.Select(o => Row(o, current, fromCatalog: true))];
 
         InitializeComponent();
+        WindowScaling.Attach(this);
 
         WindowTitleBar.Title = Title = Text(Strings.ModLists_AddTitleFormat, listName);
         InstalledSourceButton.Content = Text(

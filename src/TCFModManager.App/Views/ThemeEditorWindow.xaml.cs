@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 using Wpf.Ui.Controls;
 
@@ -15,6 +16,7 @@ public partial class ThemeEditorWindow : FluentWindow
         DataContext = _viewModel;
 
         InitializeComponent();
+        WindowScaling.Attach(this);
 
         Owner = Application.Current?.MainWindow;
         WindowStartupLocation = Owner is not null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen;

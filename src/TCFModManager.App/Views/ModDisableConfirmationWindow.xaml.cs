@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 using Wpf.Ui.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 
 namespace TCFModManager.App.Views;
@@ -48,6 +49,7 @@ public partial class ModDisableConfirmationWindow : FluentWindow
         bool disabling, IReadOnlyList<string> targets, IReadOnlyList<ModDisableImpactRow> impact, string? summary)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         // One whole title per action and count rather than a verb and a noun phrase concatenated.

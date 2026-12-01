@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 using TCFModManager.Core.Services;
 using Wpf.Ui.Controls;
@@ -12,6 +13,7 @@ public partial class ReportProblemWindow : FluentWindow
     {
         DataContext = new ReportProblemViewModel(context, crashedAt);
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;

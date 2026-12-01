@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.Core.Services;
 using Wpf.Ui.Controls;
@@ -70,6 +71,7 @@ public partial class ReadModPageConfirmationWindow : FluentWindow
     {
         _links = links.ToList();
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         WindowTitleBar.Title = Title = _links.Count == 1

@@ -1,6 +1,7 @@
 using System.Windows;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using TCFModManager.App.ViewModels;
@@ -29,6 +30,7 @@ public partial class SpModWindow : FluentWindow
     private SpModWindow(Window? owner, Uri start, bool signingIn)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
 
         _signingIn = signingIn;
         Title = signingIn ? Strings.SpModWindow_SignInTitle : Strings.SpModWindow_Title;

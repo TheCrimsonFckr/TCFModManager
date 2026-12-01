@@ -1,4 +1,5 @@
 using System.Windows;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using Wpf.Ui.Controls;
@@ -48,6 +49,7 @@ public partial class ModListVersionChangeWindow : FluentWindow
     {
         _rows = [.. changes.Select(c => new ModListVersionChangeRow(c))];
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         WindowTitleBar.Title = Title = _rows.Count == 1

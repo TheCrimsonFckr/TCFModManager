@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.Core.Models;
 using Wpf.Ui.Controls;
@@ -32,6 +33,7 @@ public partial class DownloadConfirmWindow : FluentWindow
     private DownloadConfirmWindow(IReadOnlyList<DownloadedModRecord> downloads)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         _rows = [.. downloads.Select(d => new DownloadConfirmRow(d))];
