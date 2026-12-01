@@ -200,6 +200,60 @@ public static partial class InstalledModScanner
     private static string AddonKey(Share share) =>
         share.Record?.Slug is { Length: > 0 } slug ? slug.Trim().ToLowerInvariant() : $"addon-{share.ModId}";
 
+    private sealed record ServerSplit(IReadOnlyList<string> HostFiles, int? HostModId, IReadOnlyList<InstalledMod> Addons);
+
+    private static readonly IReadOnlyDictionary<string, DeclaredMetadata> NoPlugins =
+        new Dictionary<string, DeclaredMetadata>(StringComparer.OrdinalIgnoreCase);
+
+    private static ServerSplit? SplitServerAddons(string installPath, string dir, bool disabled, ModOwnership owners)
+    {
+        var recordsHere = owners.RecordsIn(installPath, RelativeTo(installPath, dir));
+        if (!recordsHere.Any(r => r.IsAddon)) return null;
+
+        var addons = new Dictionary<int, Share>();
+        var host = new List<ShareFile>();
+        int? hostModId = null;
+
+        foreach (var file in FilesIn(dir, disabled, NoPlugins))
+        {
+            var record = owners.RecordFor(installPath, RelativeTo(installPath, file.FullPath));
+
+            if (record is { IsAddon: true })
+            {
+                if (!addons.TryGetValue(record.ModId, out var share))
+                    addons[record.ModId] = share = new Share { ModId = record.ModId, IsAddon = true, Record = record };
+                share.Files.Add(file);
+                continue;
+            }
+
+            host.Add(file);
+            if (record is not null) hostModId ??= record.ModId;
+        }
+
+        hostModId ??= recordsHere.FirstOrDefault(r => !r.IsAddon)?.ModId;
+
+        var hostIsMod = hostModId is not null
+            || host.Any(f => f.IsTopLevelDll || string.Equals(f.Relative, "package.json", StringComparison.OrdinalIgnoreCase));
+        if (!hostIsMod || (addons.Count == 0 && !recordsHere.Any(r => !r.IsAddon))) return null;
+
+        var entries = addons.Values
+            .OrderBy(s => s.Record?.InstalledAt)
+            .Select(s => new InstalledMod
+            {
+                Name = AddonKey(s),
+                Target = InstalledModTarget.Server,
+                FolderPath = dir,
+                InstalledAt = EarliestCreated(s.Files),
+                IsDisabled = disabled,
+                OwnedFiles = [.. s.Files.Select(f => f.Relative).Order(StringComparer.Ordinal)],
+                ShareOwnerModId = s.ModId,
+                ShareOwnerIsAddon = true,
+            })
+            .ToList();
+
+        return new ServerSplit([.. host.Select(f => f.Relative).Order(StringComparer.Ordinal)], hostModId, entries);
+    }
+
     private static ShareFile? PrimaryDll(Share share, string folderName, IEnumerable<ShareFile>? within = null)
     {
         var dlls = (within ?? share.Files)

@@ -95,8 +95,8 @@ public static partial class InstalledModScanner
         // Checks all three known server-content layouts; whichever exists is scanned.
         foreach (var container in DisabledModPaths.ServerContainers(installPath))
         {
-            ScanServerFolder(container, results, disabled: false);
-            ScanServerFolder(DisabledModPaths.Disabled(container), results, disabled: true);
+            ScanServerFolder(installPath, container, results, disabled: false, owners);
+            ScanServerFolder(installPath, DisabledModPaths.Disabled(container), results, disabled: true, owners);
         }
 
         return results;
@@ -284,7 +284,7 @@ public static partial class InstalledModScanner
     // Name stays the package name or folder name either way: it is the join key for groups, pins,
     // list entries and SPT 3.x dependencies. The declared name is carried alongside for display.
     //
-    private static void ScanServerFolder(string root, List<InstalledMod> results, bool disabled)
+    private static void ScanServerFolder(string installPath, string root, List<InstalledMod> results, bool disabled, ModOwnership owners)
     {
         foreach (var dir in SubfoldersOf(root))
         {
@@ -365,6 +365,14 @@ public static partial class InstalledModScanner
 
             if (!Directory.Exists(dir)) continue;
 
+            var split = owners.IsEmpty ? null : SplitServerAddons(installPath, dir, disabled, owners);
+
+            if (split is { HostFiles.Count: 0 })
+            {
+                results.AddRange(split.Addons);
+                continue;
+            }
+
             results.Add(new InstalledMod
             {
                 Name = name,
@@ -382,7 +390,11 @@ public static partial class InstalledModScanner
                 InstalledAt = TryGetCreationTime(dir),
                 IsDisabled = disabled,
                 Dependencies = MergeDependencies(dependencies),
+                OwnedFiles = split?.HostFiles,
+                ShareOwnerModId = split?.HostModId,
             });
+
+            if (split is not null) results.AddRange(split.Addons);
         }
     }
 
