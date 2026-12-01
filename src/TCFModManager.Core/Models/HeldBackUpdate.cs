@@ -18,9 +18,18 @@ public sealed record HeldBackUpdate(int ModId, string Version, string? Reason, I
     //
     public IReadOnlyList<HeldBackPartner> Together { get; init; } = [];
 
+    //
+    // OPEN-83: for a MissingReason entry, the dependencies in the held release's tree with no release
+    // that fits both their constraint and this SPT. Empty when none were found or the tree couldn't be read.
+    //
+    public IReadOnlyList<HeldBackMissing> Missing { get; init; } = [];
+
     // sp-mod's block_reason when the conflict is further down a dependency chain, with no blocking mod
     // of its own to name.
     public const string ChainReason = "chain_dependency_conflict";
+
+    // sp-mod's block_reason when a dependency of the held release has no release for this SPT.
+    public const string MissingReason = "missing_dependency";
 
     public bool Holds(string? version) =>
         version is not null && string.Equals(version.Trim(), Version.Trim(), StringComparison.OrdinalIgnoreCase);
@@ -44,3 +53,6 @@ public sealed record HeldBackBlocker(int ModId, string? Name, string? Constraint
 
 // Another held-back update to install with this one, at the release sp-mod holds back.
 public sealed record HeldBackPartner(int ModId, string? Name, string Version);
+
+// A dependency of the held release with no release that fits.
+public sealed record HeldBackMissing(int ModId, string? Name);

@@ -66,7 +66,9 @@ public sealed class UpdateCheckService(SpModApiClient api)
 
         var asked = installed.Where(m => !string.IsNullOrWhiteSpace(m.Version)).Select(m => m.ModId);
 
-        var held = await GroupHeldBackAsync(installed, [.. heldBack.DistinctBy(h => h.ModId)], sptVersion, ct).ConfigureAwait(false);
+        var trees = new Dictionary<int, IReadOnlyList<DependencyNode>>();
+        var held = await GroupHeldBackAsync(installed, [.. heldBack.DistinctBy(h => h.ModId)], trees, sptVersion, ct).ConfigureAwait(false);
+        held = await NameMissingAsync(held, trees, sptVersion, ct).ConfigureAwait(false);
 
         return new InstalledUpdateCheck(
             [.. updated.Distinct()],
@@ -87,7 +89,7 @@ public sealed class UpdateCheckService(SpModApiClient api)
     //
     private async Task<IReadOnlyList<HeldBackUpdate>> GroupHeldBackAsync(
         IReadOnlyList<(int ModId, string Version)> installed, IReadOnlyList<HeldBackUpdate> heldBack,
-        string sptVersion, CancellationToken ct)
+        Dictionary<int, IReadOnlyList<DependencyNode>> trees, string sptVersion, CancellationToken ct)
     {
         var byId = heldBack.ToDictionary(h => h.ModId);
         var candidates = heldBack
@@ -120,13 +122,11 @@ public sealed class UpdateCheckService(SpModApiClient api)
             var chained = candidates.Where(id => byId[id].Blockers.Count == 0).ToList();
             if (chained.Count > 0)
             {
-                var trees = await api.GetModDependenciesAsync(
-                    string.Join(',', chained.Select(id => $"{id.ToString(CultureInfo.InvariantCulture)}:{byId[id].Version.Trim()}")),
-                    sptVersion, ct).ConfigureAwait(false);
+                await FetchTreesAsync([.. chained.Select(id => byId[id])], trees, sptVersion, ct).ConfigureAwait(false);
 
-                foreach (var (key, nodes) in trees)
+                foreach (var id in chained)
                 {
-                    if (!int.TryParse(key.Split(':')[0], NumberStyles.None, CultureInfo.InvariantCulture, out var id)) continue;
+                    if (!trees.TryGetValue(id, out var nodes)) continue;
                     foreach (var node in Flatten(nodes)) Link(id, node.Id);
                 }
             }
@@ -167,6 +167,58 @@ public sealed class UpdateCheckService(SpModApiClient api)
         {
             AppLog.Warn("Updates", $"couldn't check which held-back updates go together: {ex.Message}");
             return heldBack;
+        }
+    }
+
+    //
+    // OPEN-83: names what holds back each missing_dependency entry, from its release's dependency
+    // tree. Trees GroupHeldBackAsync already fetched are reused; the rest come in one call. A failed
+    // call leaves Missing empty.
+    //
+    private async Task<IReadOnlyList<HeldBackUpdate>> NameMissingAsync(
+        IReadOnlyList<HeldBackUpdate> heldBack, Dictionary<int, IReadOnlyList<DependencyNode>> trees,
+        string sptVersion, CancellationToken ct)
+    {
+        var missing = heldBack.Where(h => h.Reason == HeldBackUpdate.MissingReason).ToList();
+        if (missing.Count == 0) return heldBack;
+
+        try
+        {
+            var unfetched = missing.Where(h => !trees.ContainsKey(h.ModId)).ToList();
+            if (unfetched.Count > 0) await FetchTreesAsync(unfetched, trees, sptVersion, ct).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            AppLog.Warn("Updates", $"couldn't read which dependencies hold back {missing.Count} update(s): {ex.Message}");
+        }
+
+        return [.. heldBack.Select(h =>
+        {
+            if (h.Reason != HeldBackUpdate.MissingReason || !trees.TryGetValue(h.ModId, out var nodes)) return h;
+
+            var named = Flatten(nodes)
+                .Where(n => n.Id > 0 && n.LatestCompatibleVersion is null)
+                .DistinctBy(n => n.Id)
+                .Select(n => new HeldBackMissing(n.Id, n.Name))
+                .ToList();
+
+            AppLog.Debug("Updates", $"{h.ModId} {h.Version} held back, missing: {(named.Count == 0 ? "none found" : string.Join(", ", named.Select(m => $"{m.ModId} {m.Name}")))}");
+            return h with { Missing = named };
+        })];
+    }
+
+    private async Task FetchTreesAsync(
+        IReadOnlyList<HeldBackUpdate> held, Dictionary<int, IReadOnlyList<DependencyNode>> trees,
+        string sptVersion, CancellationToken ct)
+    {
+        foreach (var chunk in ModsQueryChunks(held.Select(h => (h.ModId, h.Version))))
+        {
+            var result = await api.GetModDependenciesAsync(chunk, sptVersion, ct).ConfigureAwait(false);
+
+            foreach (var (key, nodes) in result)
+            {
+                if (int.TryParse(key.Split(':')[0], NumberStyles.None, CultureInfo.InvariantCulture, out var id)) trees[id] = nodes;
+            }
         }
     }
 
