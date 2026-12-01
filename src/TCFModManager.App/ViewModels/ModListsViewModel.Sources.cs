@@ -91,7 +91,7 @@ public partial class ModListsViewModel
     private DateTimeOffset? _unpublishedSince;
 
     public string? UnpublishedNotice => _unpublishedSince is { } since
-        ? Text(Strings.ModLists_UnpublishedFormat, since.ToLocalTime().ToString("g", CultureInfo.CurrentCulture))
+        ? Text(Strings.ModLists_UnpublishedFormat, ClockText.DateAndTime(since))
         : null;
 
     public bool HasUnpublishedChanges => _unpublishedSince is not null && !SelectionIsServedHere;

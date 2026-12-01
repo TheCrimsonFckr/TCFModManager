@@ -50,7 +50,7 @@ public sealed partial class ReportProblemViewModel : LocalizedViewModel
         ProblemSource.Crash => Strings.ReportProblem_CrashWarning,
         ProblemSource.PreviousCrash => LocalizationService.Text(
             Strings.ReportProblem_PreviousCrashWarningFormat,
-            _crashedAt.LocalDateTime.ToString("g", CultureInfo.CurrentCulture)),
+            ClockText.DateAndTime(_crashedAt.LocalDateTime)),
         _ => null,
     };
 

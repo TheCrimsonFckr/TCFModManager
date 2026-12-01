@@ -41,7 +41,14 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
 
     private readonly SettingsService _settings = new();
     private readonly HashSet<string> _failedThisSession = [];
+    private SkipMemo? _skipped;
     private bool _polling;
+
+    private sealed record SkipMemo(string Key, IReadOnlyList<string> NotPublished, IReadOnlyList<string> NotForSpt)
+    {
+        public HashSet<string> Names { get; } =
+            [.. NotPublished.Concat(NotForSpt).Select(n => n.ToLowerInvariant())];
+    }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
@@ -68,7 +75,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             if (IsRunning) return Strings.KeepUp_Running;
             if (LastRun is not { } run) return null;
 
-            var when = run.At.ToString("g", CultureInfo.CurrentCulture);
+            var when = ClockText.DateAndTime(run.At);
             var details = new List<string>();
 
             Add(details, Strings.KeepUp_Installed, run.Installed);
@@ -111,21 +118,32 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         && AppServices.ModLists.GetPublished() is null
         && !ServerMapReporting.HostsServerMap(AppServices.SptEnvironment.InstallPath);
 
+    public static bool KeepsUp(ModList? list) =>
+        list is not null
+        && AppServices.ServerMap.KeepUpWithServer
+        && AppServices.ServerMap.List?.Id == list.Id
+        && AppliesHere(list);
+
     public void ForgetFailures() => _failedThisSession.Clear();
+
+    public async Task RunNowAsync(ModList? list)
+    {
+        ForgetFailures();
+        await RunAsync(list);
+    }
 
     public async Task RunAsync(ModList? list)
     {
         if (list is null || IsRunning || !AppliesHere(list)) return;
 
-        var stored = _settings.Load().ServerMap;
-        if (!stored.KeepUpWithServer) return;
+        if (!_settings.Load().ServerMap.KeepUpWithServer) return;
 
         var key = KeyFor(list);
-        if (string.Equals(stored.KeptUpTo, key, StringComparison.Ordinal) || _failedThisSession.Contains(key)) return;
+        if (_failedThisSession.Contains(key)) return;
 
         if (AppServices.BrokenModFinder.IsActive)
         {
-            AppLog.Info("ServerMap", $"keep up: \"{list.Name}\" revision {list.Revision} waits - Find the broken mod is in progress");
+            AppLog.Debug("ServerMap", $"keep up: \"{list.Name}\" revision {list.Revision} waits - Find the broken mod is in progress");
             return;
         }
 
@@ -133,12 +151,12 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
 
         try
         {
-            var run = await ApplyAsync(list);
+            var previous = LastRun;
+            var run = await ApplyAsync(list, key);
             LastRun = run;
-            Tell(run);
+            Tell(run, previous);
 
-            if (run.Finished) Remember(key);
-            else if (!run.IsWaiting) _failedThisSession.Add(key);
+            if (!run.Finished && !run.IsWaiting) _failedThisSession.Add(key);
         }
         catch (Exception ex)
         {
@@ -172,8 +190,16 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         }
     }
 
-    private static void Tell(ServerAutoUpdateRun run)
+    private static void Tell(ServerAutoUpdateRun run, ServerAutoUpdateRun? previous)
     {
+        var changed = run.ChangedAnything
+            || Differs(run.WaitingForSpt, previous?.WaitingForSpt)
+            || Differs(run.NotPublished, previous?.NotPublished)
+            || Differs(run.NotForSpt, previous?.NotForSpt)
+            || Differs([.. run.Failed.Select(f => f.ModName)], previous?.Failed.Select(f => f.ModName).ToList());
+
+        if (!changed) return;
+
         var parts = new List<string>();
 
         Count(parts, Strings.KeepUp_Installed, run.Installed.Count);
@@ -190,6 +216,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             string.Join(Strings.Common_ListSeparator, parts) + ". " + Strings.KeepUp_ToastMore);
     }
 
+    private static bool Differs(IReadOnlyList<string> now, IReadOnlyList<string>? before) =>
+        !now.Order(StringComparer.OrdinalIgnoreCase).SequenceEqual(
+            (before ?? []).Order(StringComparer.OrdinalIgnoreCase), StringComparer.OrdinalIgnoreCase);
+
     private static void Count(List<string> parts, string format, int count)
     {
         if (count > 0) parts.Add(LocalizationService.Text(format, count));
@@ -203,7 +233,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     private static string Names(IReadOnlyList<string> names) =>
         string.Join(Strings.Common_ListSeparator, names.Order(StringComparer.OrdinalIgnoreCase));
 
-    private static async Task<ServerAutoUpdateRun> ApplyAsync(ModList list)
+    private async Task<ServerAutoUpdateRun> ApplyAsync(ModList list, string key)
     {
         var run = new ServerAutoUpdateRun { At = DateTimeOffset.Now, ListName = list.Name, Revision = list.Revision };
 
@@ -220,7 +250,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             LeftNewer = [.. preview.Plan.Update.Where(a => a.IsDowngrade).Select(a => a.Name)],
         };
 
-        var plan = Unattended(preview.Plan);
+        var memo = _skipped is { } held && held.Key == key ? held : null;
+        var plan = Unattended(preview.Plan, memo?.Names);
         var disables = plan.Disable.Select(a => a.Name).ToList();
 
         if (disables.Count > 0 && ModInstallService.RunningBlockers(preview.Install.InstallPath).Count > 0)
@@ -232,7 +263,12 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
 
         if (plan.IsNoOp)
         {
-            run = run with { Finished = run.WaitingForSpt.Count == 0 };
+            run = run with
+            {
+                Finished = run.WaitingForSpt.Count == 0,
+                NotPublished = memo?.NotPublished ?? [],
+                NotForSpt = memo?.NotForSpt ?? [],
+            };
             if (run.Finished) AppServices.ModLists.SetActiveServer(list.Id);
             Log(run);
             return run;
@@ -287,6 +323,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
 
         if (finished && !result.Completed) AppServices.ModLists.SetActiveServer(list.Id);
 
+        IReadOnlyList<string> allNotPublished = [.. (memo?.NotPublished ?? []).Concat(notPublished).Distinct(StringComparer.OrdinalIgnoreCase)];
+        IReadOnlyList<string> allNotForSpt = [.. (memo?.NotForSpt ?? []).Concat(notForSpt).Distinct(StringComparer.OrdinalIgnoreCase)];
+        _skipped = new SkipMemo(key, allNotPublished, allNotForSpt);
+
         run = run with
         {
             Finished = finished,
@@ -294,8 +334,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Installed = [.. result.Fetched.Fetched.Where(a => a.Kind == ModListActionKind.Install).Select(a => a.Name)],
             Updated = [.. result.Fetched.Fetched.Where(a => a.Kind != ModListActionKind.Install).Select(a => a.Name)],
             TurnedOff = turnedOff,
-            NotPublished = notPublished,
-            NotForSpt = notForSpt,
+            NotPublished = allNotPublished,
+            NotForSpt = allNotForSpt,
             Failed = failed,
             Pages = pages,
         };
@@ -304,7 +344,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         return run;
     }
 
-    private static ModListPlan Unattended(ModListPlan plan) => new()
+    private static ModListPlan Unattended(ModListPlan plan, IReadOnlySet<string>? skipped) => new()
     {
         ListId = plan.ListId,
         ListName = plan.ListName,
@@ -315,6 +355,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             {
                 ModListActionKind.Enable => a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false },
                 ModListActionKind.Update when a.IsDowngrade => a with { Kind = ModListActionKind.Keep },
+                ModListActionKind.Install or ModListActionKind.Update when skipped?.Contains(a.Name.ToLowerInvariant()) == true =>
+                    a with { Kind = ModListActionKind.Keep },
                 _ => a,
             }),
         ],
@@ -328,20 +370,19 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         Actions = [.. plan.Actions.Select(a => keeps(a.Kind) ? a : a with { Kind = ModListActionKind.Keep })],
     };
 
-    private void Remember(string key)
-    {
-        var settings = _settings.Load();
-        settings.ServerMap.KeptUpTo = key;
-        _settings.Save(settings);
-    }
-
     private static string KeyFor(ModList list) => $"{list.Id}:{list.Revision}";
 
-    private static void Log(ServerAutoUpdateRun run) =>
-        AppLog.Info("ServerMap",
+    private static void Log(ServerAutoUpdateRun run)
+    {
+        var quiet = run.Finished && !run.ChangedAnything && run.WaitingForSpt.Count + run.NotPublished.Count + run.NotForSpt.Count + run.Failed.Count == 0;
+        var line =
             $"keep up: \"{run.ListName}\" revision {run.Revision} {(run.Finished ? "done" : $"not finished ({run.Stopped})")} - "
             + $"installed {run.Installed.Count}, updated {run.Updated.Count}, turned off {run.TurnedOff.Count}, "
             + $"turned off once SPT closes {run.WaitingForSpt.Count}, left disabled {run.LeftDisabled.Count}, "
             + $"left newer {run.LeftNewer.Count}, version not published {run.NotPublished.Count}, "
             + $"not for this SPT {run.NotForSpt.Count}, failed {run.Failed.Count}");
+
+        if (quiet) AppLog.Debug("ServerMap", line);
+        else AppLog.Info("ServerMap", line);
+    }
 }

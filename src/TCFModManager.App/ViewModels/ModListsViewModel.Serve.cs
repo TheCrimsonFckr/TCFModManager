@@ -91,7 +91,7 @@ public partial class ModListsViewModel
 
         _serveHasChanges = !ModListPublication.ContentsMatch(row.List, served.List);
         ServeSummary = _serveHasChanges
-            ? Text(Strings.ModLists_ServeChangesFormat, served.At.ToLocalTime().ToString("g", CultureInfo.CurrentCulture))
+            ? Text(Strings.ModLists_ServeChangesFormat, ClockText.DateAndTime(served.At))
             : Strings.ModLists_ServeUpToDate;
     }
 

@@ -17,7 +17,7 @@ public sealed class ProfileBackupRow(ProfileBackup backup)
 {
     public ProfileBackup Backup { get; } = backup;
 
-    public string When => Backup.TakenAt.ToString("g", CultureInfo.CurrentCulture);
+    public string When => ClockText.DateAndTime(Backup.TakenAt);
 
     public string Why => ProfileBackupsViewModel.Reason(Backup.Reason);
 

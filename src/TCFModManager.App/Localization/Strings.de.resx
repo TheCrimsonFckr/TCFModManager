@@ -2870,6 +2870,12 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
     <value>Nicht mehr automatisch mit dem Server aktuell bleiben. Du kannst es auf der Seite Server-Map oder unter Optionen wieder einschalten.</value>
   </data>
+  <data name="ModLists_KeepUpNow" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
+    <value>Die Liste des Servers jetzt anwenden, statt auf die nächste Prüfung zu warten, die alle 5 Minuten läuft.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Die Datei konnte nicht gelesen werden - {0}</value>
   </data>

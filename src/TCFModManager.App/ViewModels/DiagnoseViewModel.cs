@@ -234,7 +234,7 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
         var files = diagnosis.Files;
         ServerLine = files.Server is { } server
             ? LocalizationService.Text(Strings.Diagnose_ServerRunFormat, Path.GetFileName(server),
-                diagnosis.ServerRunStartedAt?.ToString("g") ?? "?")
+                (diagnosis.ServerRunStartedAt is { } started ? ClockText.DateAndTime(started) : "?"))
             : Strings.Diagnose_ServerLogNone;
         GameLine = files.BepInEx is null ? Strings.Diagnose_BepInExNone : Strings.Diagnose_BepInExFormat;
         GameErrorsLine = files.GameErrors is { } errors

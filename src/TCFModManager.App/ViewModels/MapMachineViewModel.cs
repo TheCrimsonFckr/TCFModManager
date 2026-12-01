@@ -137,7 +137,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     // own list would sweep every server mod off the box.
     //
     public bool CanReview =>
-        IsYou && _list is { Origin: ModListOrigin.Server } && _standing is { UpToDate: false };
+        IsYou && _list is { Origin: ModListOrigin.Server } && _standing is { UpToDate: false } && !ServerAutoUpdater.KeepsUp(_list);
 
     public IRelayCommand ReviewCommand { get; }
 

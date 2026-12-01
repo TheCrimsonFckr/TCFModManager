@@ -1096,8 +1096,18 @@
                         Content="{Binding PreviewLabel}"
                         behaviors:TourTarget.Key="modlists.preview"
                         ToolTip="{Binding PreviewToolTip}"
-                        Visibility="{Binding ShowPreviewStep, Converter={StaticResource BoolToVis}}"
+                        Visibility="{Binding ShowPreviewButton, Converter={StaticResource BoolToVis}}"
                         Command="{Binding PreviewCommand}" />
+
+                    <ui:Button
+                        MinWidth="140"
+                        HorizontalContentAlignment="Center"
+                        Appearance="Primary"
+                        Icon="{ui:SymbolIcon ArrowSync24}"
+                        Content="{loc:Str ModLists_KeepUpNow}"
+                        ToolTip="{loc:Str ModLists_KeepUpNowToolTip}"
+                        Visibility="{Binding SelectionIsKeptUp, Converter={StaticResource BoolToVis}}"
+                        Command="{Binding KeepUpNowCommand}" />
 
                     <!-- OPEN-44 Q18: the list served from here is served, never applied whole. -->
                     <ui:Button
@@ -1126,7 +1136,7 @@
                         Icon="{ui:SymbolIcon Checkmark24}"
                         Content="{Binding ApplyLabel}"
                         ToolTip="{loc:Str ModLists_ApplyToolTip}"
-                        Visibility="{Binding StepIsApply, Converter={StaticResource BoolToVis}}"
+                        Visibility="{Binding ShowApplyButton, Converter={StaticResource BoolToVis}}"
                         Command="{Binding ApplyCommand}" />
 
                     <ui:Button

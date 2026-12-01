@@ -151,7 +151,7 @@ public sealed partial class ServerMapGateViewModel
                 return Strings.ServerMap_ReportFailed;
 
             return reporter.LastReportedAt is { } at
-                ? Text(Strings.ServerMap_ReportingFormat, name, at.ToString("t"))
+                ? Text(Strings.ServerMap_ReportingFormat, name, ClockText.Time(at))
                 : Text(Strings.ServerMap_ReportingPendingFormat, name);
         }
     }

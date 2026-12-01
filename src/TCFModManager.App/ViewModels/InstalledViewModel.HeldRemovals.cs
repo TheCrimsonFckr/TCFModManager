@@ -60,7 +60,7 @@ public partial class InstalledViewModel
     ];
 
     private static string WhenLabel(DateTimeOffset at) =>
-        at.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
+        ClockText.DateAndTime(at);
 
     //
     // Marks the card of each folder a removal had to leave behind (RemovalLog.FoldersLeft) while that

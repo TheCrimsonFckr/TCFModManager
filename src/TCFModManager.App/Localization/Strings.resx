@@ -703,6 +703,13 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
     <value>Stop keeping up with the server automatically. You can turn it back on on the Server map page or in Options.</value>
   </data>
+  <data name="ModLists_KeepUpNow" xml:space="preserve">
+    <value>Keep up now</value>
+    <comment>Mod lists page button on a list kept up automatically, in place of Preview and Install (OPEN-81).</comment>
+  </data>
+  <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
+    <value>Apply the server's list now instead of waiting for the next check, which happens every 5 minutes.</value>
+  </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
     <value>Search this list...</value>
   </data>

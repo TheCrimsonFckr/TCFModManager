@@ -2870,6 +2870,12 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
     <value>Ne plus suivre le serveur automatiquement. Vous pouvez le réactiver sur la page Carte du serveur ou dans Options.</value>
   </data>
+  <data name="ModLists_KeepUpNow" xml:space="preserve">
+    <value>Suivre maintenant</value>
+  </data>
+  <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
+    <value>Appliquer la liste du serveur maintenant plutôt qu'attendre la prochaine vérification, faite toutes les 5 minutes.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Impossible de lire ce fichier - {0}</value>
   </data>

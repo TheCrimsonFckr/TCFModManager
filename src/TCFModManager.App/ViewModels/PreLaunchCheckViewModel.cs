@@ -233,7 +233,7 @@ public sealed partial class PreLaunchCheckViewModel : LocalizedViewModel
 
         State = PreLaunchState.Behind;
 
-        if (held.Origin == ModListOrigin.Server) ReviewListId = held.Id;
+        if (held.Origin == ModListOrigin.Server && !ServerAutoUpdater.KeepsUp(held)) ReviewListId = held.Id;
 
         var parts = new List<string>();
         if (behind.Count > 0) parts.Add(Strings.PreLaunch_BehindCount(behind.Count));

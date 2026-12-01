@@ -33,7 +33,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
         : null;
 
     private static string When(DateTimeOffset at) =>
-        at.Date == DateTimeOffset.Now.Date ? at.ToString("t") : at.ToString("g");
+        at.Date == DateTimeOffset.Now.Date ? ClockText.Time(at) : ClockText.DateAndTime(at);
 
     public void MarkRead() => SetLastRead(DateTimeOffset.UtcNow);
 

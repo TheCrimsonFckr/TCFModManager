@@ -2870,6 +2870,12 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
     <value>Smetti di seguire il server automaticamente. Puoi riattivarlo nella pagina Mappa server o in Opzioni.</value>
   </data>
+  <data name="ModLists_KeepUpNow" xml:space="preserve">
+    <value>Aggiorna ora</value>
+  </data>
+  <data name="ModLists_KeepUpNowToolTip" xml:space="preserve">
+    <value>Applica ora la lista del server invece di aspettare il prossimo controllo, che avviene ogni 5 minuti.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Non è stato possibile leggere quel file - {0}</value>
   </data>
