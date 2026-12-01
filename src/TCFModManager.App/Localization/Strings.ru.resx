@@ -4533,6 +4533,60 @@
   <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
     <value>Не сейчас</value>
   </data>
+  <data name="KeepUp_ToastTitle" xml:space="preserve">
+    <value>Синхронизировано с сервером</value>
+  </data>
+  <data name="KeepUp_SummaryFormat" xml:space="preserve">
+    <value>Последняя автосинхронизация: {0}, ревизия списка {1}.</value>
+  </data>
+  <data name="KeepUp_UpToDateFormat" xml:space="preserve">
+    <value>Соответствует ревизии списка {0} ({1}).</value>
+  </data>
+  <data name="KeepUp_Running" xml:space="preserve">
+    <value>Идёт синхронизация с сервером: моды списка устанавливаются и обновляются.</value>
+  </data>
+  <data name="KeepUp_Installed" xml:space="preserve">
+    <value>Установлено: {0}</value>
+  </data>
+  <data name="KeepUp_Updated" xml:space="preserve">
+    <value>Обновлено: {0}</value>
+  </data>
+  <data name="KeepUp_TurnedOff" xml:space="preserve">
+    <value>Отключено: {0}</value>
+  </data>
+  <data name="KeepUp_WaitingForSpt" xml:space="preserve">
+    <value>Будет отключено после закрытия SPT: {0}</value>
+  </data>
+  <data name="KeepUp_LeftDisabled" xml:space="preserve">
+    <value>Оставлено отключённым, потому что вы его отключили: {0}</value>
+  </data>
+  <data name="KeepUp_LeftNewer" xml:space="preserve">
+    <value>Оставлено на более новой установленной версии: {0}</value>
+  </data>
+  <data name="KeepUp_NotPublished" xml:space="preserve">
+    <value>Пропущено, версии из списка больше нет на sp-mod: {0}</value>
+  </data>
+  <data name="KeepUp_NotForSpt" xml:space="preserve">
+    <value>Пропущено, не отмечено для вашей версии SPT: {0}</value>
+  </data>
+  <data name="KeepUp_Failed" xml:space="preserve">
+    <value>Не удалось, повтор при следующем подключении: {0}</value>
+  </data>
+  <data name="KeepUp_Skipped" xml:space="preserve">
+    <value>Пропущено: {0}</value>
+  </data>
+  <data name="KeepUp_PagesHeader" xml:space="preserve">
+    <value>Прочитайте страницы этих модов:</value>
+  </data>
+  <data name="KeepUp_PreLaunchRunning" xml:space="preserve">
+    <value>Приложение сейчас синхронизирует эту установку с сервером. Устанавливаемые моды ждут закрытия SPT.</value>
+  </data>
+  <data name="KeepUp_PreLaunchWaiting" xml:space="preserve">
+    <value>Синхронизируется автоматически — эти моды будут отключены после закрытия SPT: {0}</value>
+  </data>
+  <data name="KeepUp_ToastMore" xml:space="preserve">
+    <value>Подробности на странице «Карта сервера».</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Его сертификат записан ({0}) - вы получите предупреждение, если он изменится.</value>
   </data>

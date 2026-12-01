@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.ServerMap;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -57,6 +58,36 @@ public sealed partial class ServerMapGateViewModel
         _settings.Save(settings);
 
         OnPropertyChanged(nameof(OffersKeepUp));
+    }
+
+    public async Task KeepUpPollAsync()
+    {
+        if (IsBusy) return;
+
+        var endpoint = new ServerMapEndpoint(
+            HostInput?.Trim() ?? string.Empty,
+            int.TryParse(PortInput?.Trim(), out var port) ? port : 0,
+            PinnedThumbprint,
+            KeyInput?.Trim());
+
+        using var client = ServerMapClient.TryCreate(endpoint);
+        if (client is null) return;
+
+        var probe = await client.HelloAsync();
+
+        if (probe.Found && probe.PinnedOnThisConnection && !string.IsNullOrWhiteSpace(probe.ActualThumbprint))
+            SavePin(probe.ActualThumbprint);
+
+        Probe = probe;
+
+        if (probe.Hello is not { } hello)
+        {
+            AppLog.Debug("ServerMap", $"keep up: {endpoint.Host}:{endpoint.Port} - {probe.Problem}");
+            return;
+        }
+
+        await SyncListAsync(client, endpoint, hello, cancellationToken: default);
+        await AppServices.ServerAutoUpdate.RunAsync(List);
     }
 
     [RelayCommand(CanExecute = nameof(CanConnect))]

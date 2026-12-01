@@ -1409,6 +1409,66 @@ A mod list records which mods to install and enable. Applying one downloads what
     <value>Not now</value>
     <comment>Button on the keep up offer.</comment>
   </data>
+  <data name="KeepUp_ToastTitle" xml:space="preserve">
+    <value>Kept up with the server</value>
+    <comment>Toast title after an automatic keep-up run (OPEN-81).</comment>
+  </data>
+  <data name="KeepUp_SummaryFormat" xml:space="preserve">
+    <value>Last kept up {0}, list revision {1}.</value>
+    <comment>Server map page. {0} is the date and time of the run, {1} the list revision.</comment>
+  </data>
+  <data name="KeepUp_UpToDateFormat" xml:space="preserve">
+    <value>Up to date with list revision {0} ({1}).</value>
+    <comment>Server map page. {0} is the list revision, {1} the date and time of the run.</comment>
+  </data>
+  <data name="KeepUp_Running" xml:space="preserve">
+    <value>Keeping up with the server now - installing and updating the list's mods.</value>
+  </data>
+  <data name="KeepUp_Installed" xml:space="preserve">
+    <value>Installed: {0}</value>
+    <comment>{0} is a count (toast) or a comma-separated list of mod names (Server map page). Same for the KeepUp_ lines below.</comment>
+  </data>
+  <data name="KeepUp_Updated" xml:space="preserve">
+    <value>Updated: {0}</value>
+  </data>
+  <data name="KeepUp_TurnedOff" xml:space="preserve">
+    <value>Turned off: {0}</value>
+  </data>
+  <data name="KeepUp_WaitingForSpt" xml:space="preserve">
+    <value>Turned off once SPT is closed: {0}</value>
+  </data>
+  <data name="KeepUp_LeftDisabled" xml:space="preserve">
+    <value>Left disabled because you turned them off: {0}</value>
+  </data>
+  <data name="KeepUp_LeftNewer" xml:space="preserve">
+    <value>Left at the newer version you have: {0}</value>
+  </data>
+  <data name="KeepUp_NotPublished" xml:space="preserve">
+    <value>Skipped, the list's version is no longer on sp-mod: {0}</value>
+  </data>
+  <data name="KeepUp_NotForSpt" xml:space="preserve">
+    <value>Skipped, not marked for your SPT: {0}</value>
+  </data>
+  <data name="KeepUp_Failed" xml:space="preserve">
+    <value>Didn't work, tried again on the next connect: {0}</value>
+  </data>
+  <data name="KeepUp_Skipped" xml:space="preserve">
+    <value>Skipped: {0}</value>
+    <comment>Toast only. {0} is a count.</comment>
+  </data>
+  <data name="KeepUp_PagesHeader" xml:space="preserve">
+    <value>Read these mods' pages:</value>
+  </data>
+  <data name="KeepUp_PreLaunchRunning" xml:space="preserve">
+    <value>The app is keeping this install up with the server right now. Mods it installs wait until SPT is closed.</value>
+  </data>
+  <data name="KeepUp_PreLaunchWaiting" xml:space="preserve">
+    <value>Kept up automatically - these will be turned off once SPT is closed: {0}</value>
+    <comment>Play page pre-launch check. {0} is a comma-separated list of mod names.</comment>
+  </data>
+  <data name="KeepUp_ToastMore" xml:space="preserve">
+    <value>Details are on the Server map page.</value>
+  </data>
   <data name="ReadModPage_Title" xml:space="preserve">
     <value>Read the mod page first</value>
   </data>

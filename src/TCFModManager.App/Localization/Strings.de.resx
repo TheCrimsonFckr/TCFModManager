@@ -4347,6 +4347,60 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
     <value>Nicht jetzt</value>
   </data>
+  <data name="KeepUp_ToastTitle" xml:space="preserve">
+    <value>Mit dem Server aktuell gehalten</value>
+  </data>
+  <data name="KeepUp_SummaryFormat" xml:space="preserve">
+    <value>Zuletzt aktuell gehalten: {0}, Listenrevision {1}.</value>
+  </data>
+  <data name="KeepUp_UpToDateFormat" xml:space="preserve">
+    <value>Auf dem Stand von Listenrevision {0} ({1}).</value>
+  </data>
+  <data name="KeepUp_Running" xml:space="preserve">
+    <value>Wird gerade mit dem Server aktuell gehalten – die Mods der Liste werden installiert und aktualisiert.</value>
+  </data>
+  <data name="KeepUp_Installed" xml:space="preserve">
+    <value>Installiert: {0}</value>
+  </data>
+  <data name="KeepUp_Updated" xml:space="preserve">
+    <value>Aktualisiert: {0}</value>
+  </data>
+  <data name="KeepUp_TurnedOff" xml:space="preserve">
+    <value>Deaktiviert: {0}</value>
+  </data>
+  <data name="KeepUp_WaitingForSpt" xml:space="preserve">
+    <value>Wird deaktiviert, sobald SPT geschlossen ist: {0}</value>
+  </data>
+  <data name="KeepUp_LeftDisabled" xml:space="preserve">
+    <value>Bleibt deaktiviert, weil du es ausgeschaltet hast: {0}</value>
+  </data>
+  <data name="KeepUp_LeftNewer" xml:space="preserve">
+    <value>Bleibt auf der neueren Version, die du hast: {0}</value>
+  </data>
+  <data name="KeepUp_NotPublished" xml:space="preserve">
+    <value>Übersprungen, die Version der Liste ist nicht mehr auf sp-mod: {0}</value>
+  </data>
+  <data name="KeepUp_NotForSpt" xml:space="preserve">
+    <value>Übersprungen, nicht für dein SPT markiert: {0}</value>
+  </data>
+  <data name="KeepUp_Failed" xml:space="preserve">
+    <value>Hat nicht geklappt, wird bei der nächsten Verbindung erneut versucht: {0}</value>
+  </data>
+  <data name="KeepUp_Skipped" xml:space="preserve">
+    <value>Übersprungen: {0}</value>
+  </data>
+  <data name="KeepUp_PagesHeader" xml:space="preserve">
+    <value>Lies die Seiten dieser Mods:</value>
+  </data>
+  <data name="KeepUp_PreLaunchRunning" xml:space="preserve">
+    <value>Die App hält diese Installation gerade mit dem Server aktuell. Mods, die sie installiert, warten, bis SPT geschlossen ist.</value>
+  </data>
+  <data name="KeepUp_PreLaunchWaiting" xml:space="preserve">
+    <value>Automatisch aktuell gehalten – diese werden deaktiviert, sobald SPT geschlossen ist: {0}</value>
+  </data>
+  <data name="KeepUp_ToastMore" xml:space="preserve">
+    <value>Details stehen auf der Seite Server-Map.</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Zertifikat ({0}) gespeichert - du wirst gewarnt, wenn es sich ändert.</value>
   </data>

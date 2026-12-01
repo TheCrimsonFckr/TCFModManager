@@ -1,4 +1,9 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using TCFModManager.App.Localization;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.ServerMap;
 using TCFModManager.Core.Services;
@@ -30,14 +35,76 @@ public sealed record ServerAutoUpdateRun
     public bool IsWaiting => Stopped == ModListStop.InstallInUse || WaitingForSpt.Count > 0;
 }
 
-public sealed partial class ServerAutoUpdater : ObservableObject
+public sealed partial class ServerAutoUpdater : LocalizedViewModel
 {
+    private static readonly TimeSpan PollInterval = TimeSpan.FromMinutes(5);
+
     private readonly SettingsService _settings = new();
     private readonly HashSet<string> _failedThisSession = [];
-    private bool _running;
+    private bool _polling;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    [NotifyPropertyChangedFor(nameof(PreLaunchNote))]
+    private bool _isRunning;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    [NotifyPropertyChangedFor(nameof(PreLaunchNote))]
+    [NotifyPropertyChangedFor(nameof(Pages))]
+    [NotifyPropertyChangedFor(nameof(HasPages))]
     private ServerAutoUpdateRun? _lastRun;
+
+    public ServerAutoUpdater()
+    {
+        if (Application.Current?.Dispatcher is { } dispatcher)
+            _ = new DispatcherTimer(PollInterval, DispatcherPriority.Background, OnPollTick, dispatcher);
+    }
+
+    public string? Summary
+    {
+        get
+        {
+            if (IsRunning) return Strings.KeepUp_Running;
+            if (LastRun is not { } run) return null;
+
+            var when = run.At.ToString("g", CultureInfo.CurrentCulture);
+            var details = new List<string>();
+
+            Add(details, Strings.KeepUp_Installed, run.Installed);
+            Add(details, Strings.KeepUp_Updated, run.Updated);
+            Add(details, Strings.KeepUp_TurnedOff, run.TurnedOff);
+            Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
+            Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
+            Add(details, Strings.KeepUp_LeftNewer, run.LeftNewer);
+            Add(details, Strings.KeepUp_NotPublished, run.NotPublished);
+            Add(details, Strings.KeepUp_NotForSpt, run.NotForSpt);
+            Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => $"{f.ModName} ({f.Reason})")]);
+
+            var first = run.Finished && details.Count == 0
+                ? LocalizationService.Text(Strings.KeepUp_UpToDateFormat, run.Revision, when)
+                : LocalizationService.Text(Strings.KeepUp_SummaryFormat, when, run.Revision);
+
+            details.Insert(0, first);
+            return string.Join(Environment.NewLine, details);
+        }
+    }
+
+    public string? PreLaunchNote =>
+        IsRunning ? Strings.KeepUp_PreLaunchRunning
+        : LastRun is { WaitingForSpt.Count: > 0 } run ? LocalizationService.Text(Strings.KeepUp_PreLaunchWaiting, Names(run.WaitingForSpt))
+        : null;
+
+    public IReadOnlyList<ServerAutoUpdatePage> Pages =>
+        LastRun?.Pages.Where(p => !string.IsNullOrWhiteSpace(p.Url)).ToList() ?? [];
+
+    public bool HasPages => Pages.Count > 0;
+
+    [RelayCommand]
+    private void OpenPage(string? url)
+    {
+        if (!string.IsNullOrWhiteSpace(url)) MarkupActions.OpenInBrowser(url);
+    }
 
     public static bool AppliesHere(ModList list) =>
         list is { Origin: ModListOrigin.Server, IsEditable: false }
@@ -48,7 +115,7 @@ public sealed partial class ServerAutoUpdater : ObservableObject
 
     public async Task RunAsync(ModList? list)
     {
-        if (list is null || _running || !AppliesHere(list)) return;
+        if (list is null || IsRunning || !AppliesHere(list)) return;
 
         var stored = _settings.Load().ServerMap;
         if (!stored.KeepUpWithServer) return;
@@ -62,12 +129,13 @@ public sealed partial class ServerAutoUpdater : ObservableObject
             return;
         }
 
-        _running = true;
+        IsRunning = true;
 
         try
         {
             var run = await ApplyAsync(list);
             LastRun = run;
+            Tell(run);
 
             if (run.Finished) Remember(key);
             else if (!run.IsWaiting) _failedThisSession.Add(key);
@@ -79,9 +147,61 @@ public sealed partial class ServerAutoUpdater : ObservableObject
         }
         finally
         {
-            _running = false;
+            IsRunning = false;
         }
     }
+
+    private async void OnPollTick(object? sender, EventArgs e)
+    {
+        if (_polling || IsRunning) return;
+        _polling = true;
+
+        try
+        {
+            var stored = _settings.Load().ServerMap;
+            if (stored.KeepUpWithServer && stored.ShowPage && !string.IsNullOrWhiteSpace(stored.Host))
+                await AppServices.ServerMap.KeepUpPollAsync();
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("ServerMap", $"keep up: the 5-minute check failed: {ex.Message}");
+        }
+        finally
+        {
+            _polling = false;
+        }
+    }
+
+    private static void Tell(ServerAutoUpdateRun run)
+    {
+        var parts = new List<string>();
+
+        Count(parts, Strings.KeepUp_Installed, run.Installed.Count);
+        Count(parts, Strings.KeepUp_Updated, run.Updated.Count);
+        Count(parts, Strings.KeepUp_TurnedOff, run.TurnedOff.Count);
+        Count(parts, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt.Count);
+        Count(parts, Strings.KeepUp_Skipped, run.NotPublished.Count + run.NotForSpt.Count + run.Failed.Count);
+
+        if (parts.Count == 0) return;
+
+        UpdateToasts.ShowMessage(
+            "keepup",
+            Strings.KeepUp_ToastTitle,
+            string.Join(Strings.Common_ListSeparator, parts) + ". " + Strings.KeepUp_ToastMore);
+    }
+
+    private static void Count(List<string> parts, string format, int count)
+    {
+        if (count > 0) parts.Add(LocalizationService.Text(format, count));
+    }
+
+    private static void Add(List<string> lines, string format, IReadOnlyList<string> names)
+    {
+        if (names.Count > 0) lines.Add(LocalizationService.Text(format, Names(names)));
+    }
+
+    private static string Names(IReadOnlyList<string> names) =>
+        string.Join(Strings.Common_ListSeparator, names.Order(StringComparer.OrdinalIgnoreCase));
 
     private static async Task<ServerAutoUpdateRun> ApplyAsync(ModList list)
     {

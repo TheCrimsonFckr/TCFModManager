@@ -161,6 +161,39 @@
                         VerticalAlignment="Center"
                         IsChecked="{Binding KeepUpWithServer}" />
                 </Grid>
+
+                <StackPanel
+                    Margin="0,8,0,0"
+                    DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
+                    Visibility="{Binding KeepUpWithServer, Source={x:Static app:AppServices.ServerMap}, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding Summary}" />
+                    <StackPanel Margin="0,8,0,0" Visibility="{Binding HasPages, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{loc:Str KeepUp_PagesHeader}" />
+                        <ItemsControl ItemsSource="{Binding Pages}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <ui:Button
+                                        Margin="0,4,8,0"
+                                        Appearance="Transparent"
+                                        Icon="{ui:SymbolIcon Open24}"
+                                        Content="{Binding Name}"
+                                        Command="{Binding DataContext.OpenPageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding Url}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
             </StackPanel>
         </ui:Card>
 
