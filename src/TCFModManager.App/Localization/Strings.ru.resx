@@ -12314,6 +12314,12 @@
   <data name="Tour_New133_CardActions_Body" xml:space="preserve">
     <value>Открывает одобрение, реакции, подписку и добавление в список sp-mod для этого мода прямо здесь.</value>
   </data>
+  <data name="Tour_New134_UiScale_Title" xml:space="preserve">
+    <value>Новое: размер текста и значков</value>
+  </data>
+  <data name="Tour_New134_UiScale_Body" xml:space="preserve">
+    <value>Увеличьте здесь текст, значки и окна приложения или следуйте размеру текста Windows. Ctrl+= и Ctrl+- меняют его в любом месте приложения, а Ctrl+0 возвращает 100%.</value>
+  </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>На странице {0} параметр «{1}» размещает кнопки карточки в ряд внизу ({2}) или слева сбоку ({3}).</value>
   </data>

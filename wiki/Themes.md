@@ -15,6 +15,8 @@ The change happens straight away, with no restart. The built-in themes and your 
 
 **Animations.** Under the theme, **Animations** is **Follow Windows** (the default - Windows' own Animation effects setting decides), **On** or **Off**. Off stops cards gliding into place, pages fading in and cards opening with a slide.
 
+**Size of text and icons.** Under the theme, **Size of text and icons** makes the app's text, icons and windows bigger: **100%** (the default) to **200%**, or **Match Windows text size**, which follows Windows' **Accessibility - Text size** (up to 200%). **Ctrl+=** and **Ctrl+-** (or Ctrl and the mouse wheel) change it anywhere in the app, and **Ctrl+0** puts it back to 100%.
+
 ## Making your own
 Click **Customise** beside the dropdown.
 

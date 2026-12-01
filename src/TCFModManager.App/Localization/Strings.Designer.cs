@@ -3198,6 +3198,7 @@ internal static class Strings
     internal static string Options_UiScalePercent => LocalizationService.Get("Options_UiScalePercent");
     internal static string Options_UiScaleMatchWindows => LocalizationService.Get("Options_UiScaleMatchWindows");
     internal static string Options_UiScaleAboveMax => LocalizationService.Get("Options_UiScaleAboveMax");
+    internal static string UiScale_SizeChanged => LocalizationService.Get("UiScale_SizeChanged");
     internal static string Play_MissingNeeds(int count, params object?[] values) =>
         LocalizationService.Plural("Play_MissingNeeds", count, values);
     internal static string Play_MissingNeedsHint => LocalizationService.Get("Play_MissingNeedsHint");

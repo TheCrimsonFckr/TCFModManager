@@ -11847,6 +11847,12 @@ Cliquez pour les afficher.</value>
   <data name="Tour_New133_CardActions_Body" xml:space="preserve">
     <value>Ouvre la recommandation, les réactions, l'abonnement et l'ajout à une liste de sp-mod pour ce mod, ici même.</value>
   </data>
+  <data name="Tour_New134_UiScale_Title" xml:space="preserve">
+    <value>Nouveau : Taille du texte et des icônes</value>
+  </data>
+  <data name="Tour_New134_UiScale_Body" xml:space="preserve">
+    <value>Agrandissez ici le texte, les icônes et les fenêtres de l'application, ou suivez la taille du texte de Windows. Ctrl+= et Ctrl+- la changent partout dans l'application, et Ctrl+0 la remet à 100 %.</value>
+  </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>Sur {0}, {1} place les boutons d'une carte sur une ligne en bas ({2}) ou sur le côté gauche ({3}).</value>
   </data>

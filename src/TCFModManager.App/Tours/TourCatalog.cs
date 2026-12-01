@@ -152,6 +152,12 @@ internal static class TourCatalog
         ],
         () => AppServices.Browse.HasLoadedResults && AppServices.SpModAccount.HasSettled,
         Since: "1.33.0"),
+
+        new("whatsnew-1.34.0-options", typeof(OptionsPage),
+        [
+            new("options.uiscale", () => Strings.Tour_New134_UiScale_Title, () => Strings.Tour_New134_UiScale_Body),
+        ],
+        Since: "1.34.0"),
     ];
 
     public static Tour? ForPage(Type? page) =>

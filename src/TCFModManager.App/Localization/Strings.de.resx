@@ -11847,6 +11847,12 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Tour_New133_CardActions_Body" xml:space="preserve">
     <value>Öffnet Empfehlen, Reaktionen, Abonnieren und Zu einer Liste hinzufügen von sp-mod für diese Mod, direkt hier.</value>
   </data>
+  <data name="Tour_New134_UiScale_Title" xml:space="preserve">
+    <value>Neu: Größe von Text und Symbolen</value>
+  </data>
+  <data name="Tour_New134_UiScale_Body" xml:space="preserve">
+    <value>Mach hier Text, Symbole und Fenster der App größer oder folge der Windows-Textgröße. Strg++ und Strg+- ändern sie überall in der App, Strg+0 stellt 100 % wieder her.</value>
+  </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>Auf {0} legt {1} fest, ob die Schaltflächen einer Karte in einer Reihe unten ({2}) oder an der linken Seite ({3}) sitzen.</value>
   </data>

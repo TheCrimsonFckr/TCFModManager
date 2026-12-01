@@ -242,6 +242,7 @@
 
         <ui:CardControl
             Style="{StaticResource SettingRow}"
+            behaviors:TourTarget.Key="options.uiscale"
             Icon="{ui:SymbolIcon TextFontSize24}">
             <ui:CardControl.Header>
                 <StackPanel>

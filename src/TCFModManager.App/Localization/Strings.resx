@@ -14611,6 +14611,12 @@ Click to show them.</value>
   <data name="Tour_New133_CardActions_Body" xml:space="preserve">
     <value>Opens the mod's sp-mod endorse, reactions, subscribe and add to list, right here.</value>
   </data>
+  <data name="Tour_New134_UiScale_Title" xml:space="preserve">
+    <value>New: Size of text and icons</value>
+  </data>
+  <data name="Tour_New134_UiScale_Body" xml:space="preserve">
+    <value>Make the app's text, icons and windows bigger here, or follow Windows' text size. Ctrl+= and Ctrl+- change it from anywhere in the app, and Ctrl+0 puts it back to 100%.</value>
+  </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>On {0}, {1} puts a card's buttons in a row along the bottom ({2}) or down the left side ({3}).</value>
   </data>
