@@ -86,8 +86,8 @@ internal static class TourCatalog
         new("servermap", typeof(ServerMapPage),
         [
             new("servermap.connection", () => Strings.Tour_ServerMap_Connection_Title, () => Strings.Tour_ServerMap_Connection_Body),
-            new("servermap.list", () => Strings.Tour_ServerMap_List_Title, () => Strings.Tour_ServerMap_List_Body),
-            new("servermap.machines", () => Strings.Tour_ServerMap_Machines_Title, () => Strings.Tour_ServerMap_Machines_Body),
+            new("servermap.list", () => Strings.Tour_ServerMap_List_Title, () => Strings.Tour_ServerMap_ListCard_Body),
+            new("servermap.machines", () => Strings.Tour_ServerMap_Machines_Title, () => Strings.Tour_ServerMap_MachineCards_Body),
             new("servermap.owners", () => Strings.Tour_ServerMap_Owners_Title, () => Strings.Tour_ServerMap_Owners_Body),
         ]),
 
@@ -156,6 +156,13 @@ internal static class TourCatalog
         new("whatsnew-1.34.0-options", typeof(OptionsPage),
         [
             new("options.uiscale", () => Strings.Tour_New134_UiScale_Title, () => Strings.Tour_New134_UiScale_Body),
+        ],
+        Since: "1.34.0"),
+
+        new("whatsnew-1.34.0-servermap", typeof(ServerMapPage),
+        [
+            new("servermap.list", () => Strings.Tour_New134_KeepUp_Title, () => Strings.Tour_New134_KeepUp_Body),
+            new("servermap.machines", () => Strings.Tour_New134_MapCards_Title, () => Strings.Tour_New134_MapCards_Body),
         ],
         Since: "1.34.0"),
     ];

@@ -119,8 +119,8 @@ brings this machine in line with the server's list by itself:
 
 It never turns back on a mod you turned off, and it waits while Find the broken mod is running.
 
-A few changes wait for you instead. They are listed under **Needs you** on the Server map page, and
-everything else goes ahead:
+A few changes wait for you instead. They are listed under **Needs you** at the top of the Server map
+page, and everything else goes ahead:
 
 | What | Your choice |
 |---|---|
@@ -197,16 +197,18 @@ the server**, and **Name on the map** - leave it empty to use the computer's nam
 
 ## See who else is on the server?
 
-The **Server map** page lists every machine that reports to the server, the server first and your
-own marked *This machine*:
+The **Server map** page lists every machine that reports to the server: your own first, marked
+*This machine*, then the server, then whoever is in game or has the app open.
 
-- **In game**, **App open**, or **Last seen** some time ago.
-- A coloured line for where it stands against the server's list - green when it has everything,
-  amber or red naming what is outstanding.
-- Mods it has that are not on the list, and an expander with everything it has installed.
-- Mods it still has on that the list keeps off it - what its next apply will set aside.
+- A chip by the name: **In game**, **App open**, or **Seen** some time ago. Hover it for the exact
+  time.
+- One status line in the usual colours: up to date with the list, or how many mods need something.
+- What needs doing, one mod per row, with the same badges as the Mod lists preview. Five show, and
+  **and N more** opens the rest.
+- **All mods** groups everything into **Needs something**, **On the list** and **Not on the list**.
+- Right-click a card for **Copy mod list** or **Copy what's missing**.
 
-It refreshes every minute while the page is open. **Refresh** sends your own report first, so your
+It refreshes every minute while the page is open, and anything you opened stays open. **Refresh** sends your own report first, so your
 card always shows what you see on your own screen.
 
 ## Stop showing up on the map?

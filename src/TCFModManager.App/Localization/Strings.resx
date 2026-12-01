@@ -13524,17 +13524,9 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>The server's mod list</value>
     <comment>Feature tour, Server map: the Published mod list heading: step title.</comment>
   </data>
-  <data name="Tour_ServerMap_List_Body" xml:space="preserve">
-    <value>The mods the server runs, compared with yours. Fetch it again after the server changes its list.</value>
-    <comment>Feature tour, Server map: the Published mod list heading.</comment>
-  </data>
   <data name="Tour_ServerMap_Machines_Title" xml:space="preserve">
     <value>Machines on this server</value>
     <comment>Feature tour, Server map: the Machines on this server heading: step title.</comment>
-  </data>
-  <data name="Tour_ServerMap_Machines_Body" xml:space="preserve">
-    <value>Every machine that reports to this server.</value>
-    <comment>Feature tour, Server map: the Machines on this server heading.</comment>
   </data>
   <data name="Tour_ServerMap_Owners_Title" xml:space="preserve">
     <value>Who owns each profile</value>
@@ -13543,6 +13535,12 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Tour_ServerMap_Owners_Body" xml:space="preserve">
     <value>Which machine each profile belongs to, for when Options hides or protects other machines' profiles.</value>
     <comment>Feature tour, Server map: the Who owns each profile heading.</comment>
+  </data>
+  <data name="Tour_ServerMap_ListCard_Body" xml:space="preserve">
+    <value>The list this server hands out. Open it in Mod lists, or let the app keep up with it.</value>
+  </data>
+  <data name="Tour_ServerMap_MachineCards_Body" xml:space="preserve">
+    <value>Every machine that reports to this server, yours first. Right-click a card to copy its mods.</value>
   </data>
   <data name="Tour_Downloads_Queue_Title" xml:space="preserve">
     <value>The download queue</value>
@@ -14763,6 +14761,18 @@ Click to show them.</value>
   </data>
   <data name="Tour_New134_UiScale_Body" xml:space="preserve">
     <value>Make the app's text, icons and windows bigger here, or follow Windows' text size. Ctrl+= and Ctrl+- change it from anywhere in the app, and Ctrl+0 puts it back to 100%.</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Title" xml:space="preserve">
+    <value>New: Keep up with the server</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Body" xml:space="preserve">
+    <value>Switch this on and the app installs and updates the server's mods for you. Anything it needs you to decide shows at the top of this page.</value>
+  </data>
+  <data name="Tour_New134_MapCards_Title" xml:space="preserve">
+    <value>New: Clearer machine cards</value>
+  </data>
+  <data name="Tour_New134_MapCards_Body" xml:space="preserve">
+    <value>Each card has one status line and lists what needs doing, one mod per row. Right-click a card to copy its mods.</value>
   </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>On {0}, {1} puts a card's buttons in a row along the bottom ({2}) or down the left side ({3}).</value>

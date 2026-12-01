@@ -3696,11 +3696,11 @@ internal static class Strings
     internal static string Tour_ServerMap_Connection_Title => LocalizationService.Get("Tour_ServerMap_Connection_Title");
     internal static string Tour_ServerMap_Connection_Body => LocalizationService.Get("Tour_ServerMap_Connection_Body");
     internal static string Tour_ServerMap_List_Title => LocalizationService.Get("Tour_ServerMap_List_Title");
-    internal static string Tour_ServerMap_List_Body => LocalizationService.Get("Tour_ServerMap_List_Body");
     internal static string Tour_ServerMap_Machines_Title => LocalizationService.Get("Tour_ServerMap_Machines_Title");
-    internal static string Tour_ServerMap_Machines_Body => LocalizationService.Get("Tour_ServerMap_Machines_Body");
     internal static string Tour_ServerMap_Owners_Title => LocalizationService.Get("Tour_ServerMap_Owners_Title");
     internal static string Tour_ServerMap_Owners_Body => LocalizationService.Get("Tour_ServerMap_Owners_Body");
+    internal static string Tour_ServerMap_ListCard_Body => LocalizationService.Get("Tour_ServerMap_ListCard_Body");
+    internal static string Tour_ServerMap_MachineCards_Body => LocalizationService.Get("Tour_ServerMap_MachineCards_Body");
     internal static string Tour_Downloads_Queue_Title => LocalizationService.Get("Tour_Downloads_Queue_Title");
     internal static string Tour_Downloads_Queue_Body => LocalizationService.Get("Tour_Downloads_Queue_Body");
     internal static string Tour_Downloads_Pause_Title => LocalizationService.Get("Tour_Downloads_Pause_Title");
@@ -4006,6 +4006,10 @@ internal static class Strings
     internal static string Tour_New133_CardActions_Body => LocalizationService.Get("Tour_New133_CardActions_Body");
     internal static string Tour_New134_UiScale_Title => LocalizationService.Get("Tour_New134_UiScale_Title");
     internal static string Tour_New134_UiScale_Body => LocalizationService.Get("Tour_New134_UiScale_Body");
+    internal static string Tour_New134_KeepUp_Title => LocalizationService.Get("Tour_New134_KeepUp_Title");
+    internal static string Tour_New134_KeepUp_Body => LocalizationService.Get("Tour_New134_KeepUp_Body");
+    internal static string Tour_New134_MapCards_Title => LocalizationService.Get("Tour_New134_MapCards_Title");
+    internal static string Tour_New134_MapCards_Body => LocalizationService.Get("Tour_New134_MapCards_Body");
     internal static string Help_Installed_CardLayouts_Step5 => LocalizationService.Get("Help_Installed_CardLayouts_Step5");
     internal static string Help_Browse_SpModActions_Title => LocalizationService.Get("Help_Browse_SpModActions_Title");
     internal static string Help_Browse_SpModActions_Step1 => LocalizationService.Get("Help_Browse_SpModActions_Step1");

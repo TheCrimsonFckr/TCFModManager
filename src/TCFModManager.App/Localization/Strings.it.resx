@@ -11049,20 +11049,20 @@ I dettagli sono nel log:
   <data name="Tour_ServerMap_List_Title" xml:space="preserve">
     <value>La lista mod del server</value>
   </data>
-  <data name="Tour_ServerMap_List_Body" xml:space="preserve">
-    <value>Le mod del server, confrontate con le tue. Recuperala di nuovo dopo che il server cambia la sua lista.</value>
-  </data>
   <data name="Tour_ServerMap_Machines_Title" xml:space="preserve">
     <value>Macchine su questo server</value>
-  </data>
-  <data name="Tour_ServerMap_Machines_Body" xml:space="preserve">
-    <value>Ogni macchina che si segnala a questo server.</value>
   </data>
   <data name="Tour_ServerMap_Owners_Title" xml:space="preserve">
     <value>Di chi è ogni profilo</value>
   </data>
   <data name="Tour_ServerMap_Owners_Body" xml:space="preserve">
     <value>A quale macchina appartiene ogni profilo, per quando le Opzioni nascondono o proteggono i profili delle altre macchine.</value>
+  </data>
+  <data name="Tour_ServerMap_ListCard_Body" xml:space="preserve">
+    <value>La lista che questo server distribuisce. Aprila in Liste mod, oppure lascia che l'app resti al passo con essa.</value>
+  </data>
+  <data name="Tour_ServerMap_MachineCards_Body" xml:space="preserve">
+    <value>Ogni macchina che si segnala a questo server, la tua per prima. Clic destro su una scheda per copiarne le mod.</value>
   </data>
   <data name="Tour_Downloads_Queue_Title" xml:space="preserve">
     <value>La coda dei download</value>
@@ -11988,6 +11988,18 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="Tour_New134_UiScale_Body" xml:space="preserve">
     <value>Ingrandisci qui testo, icone e finestre dell'app, o segui la dimensione del testo di Windows. Ctrl++ e Ctrl+- la cambiano ovunque nell'app, e Ctrl+0 la riporta al 100%.</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Title" xml:space="preserve">
+    <value>Novità: Resta al passo con il server</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Body" xml:space="preserve">
+    <value>Attivalo e l'app installa e aggiorna le mod del server per te. Quello che devi decidere compare in cima a questa pagina.</value>
+  </data>
+  <data name="Tour_New134_MapCards_Title" xml:space="preserve">
+    <value>Novità: Schede delle macchine più chiare</value>
+  </data>
+  <data name="Tour_New134_MapCards_Body" xml:space="preserve">
+    <value>Ogni scheda ha una riga di stato ed elenca cosa c'è da fare, una mod per riga. Clic destro su una scheda per copiarne le mod.</value>
   </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>In {0}, {1} mette i pulsanti di una scheda in una riga in basso ({2}) o sul lato sinistro ({3}).</value>

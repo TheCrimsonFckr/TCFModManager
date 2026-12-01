@@ -11049,20 +11049,20 @@ Die Details stehen im Log:
   <data name="Tour_ServerMap_List_Title" xml:space="preserve">
     <value>Die Modliste des Servers</value>
   </data>
-  <data name="Tour_ServerMap_List_Body" xml:space="preserve">
-    <value>Die Mods des Servers, verglichen mit deinen. Hol sie erneut, nachdem der Server seine Liste geändert hat.</value>
-  </data>
   <data name="Tour_ServerMap_Machines_Title" xml:space="preserve">
     <value>Rechner auf diesem Server</value>
-  </data>
-  <data name="Tour_ServerMap_Machines_Body" xml:space="preserve">
-    <value>Jeder Rechner, der sich bei diesem Server meldet.</value>
   </data>
   <data name="Tour_ServerMap_Owners_Title" xml:space="preserve">
     <value>Wem welches Profil gehört</value>
   </data>
   <data name="Tour_ServerMap_Owners_Body" xml:space="preserve">
     <value>Zu welchem Rechner jedes Profil gehört, für den Fall, dass die Optionen Profile anderer Rechner ausblenden oder schützen.</value>
+  </data>
+  <data name="Tour_ServerMap_ListCard_Body" xml:space="preserve">
+    <value>Die Liste, die dieser Server ausgibt. Öffne sie in Modlisten oder lass die App automatisch mit ihr aktuell bleiben.</value>
+  </data>
+  <data name="Tour_ServerMap_MachineCards_Body" xml:space="preserve">
+    <value>Jeder Rechner, der sich bei diesem Server meldet, deiner zuerst. Rechtsklick auf eine Karte kopiert ihre Mods.</value>
   </data>
   <data name="Tour_Downloads_Queue_Title" xml:space="preserve">
     <value>Die Download-Warteschlange</value>
@@ -11988,6 +11988,18 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="Tour_New134_UiScale_Body" xml:space="preserve">
     <value>Mach hier Text, Symbole und Fenster der App größer oder folge der Windows-Textgröße. Strg++ und Strg+- ändern sie überall in der App, Strg+0 stellt 100 % wieder her.</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Title" xml:space="preserve">
+    <value>Neu: Automatisch mit dem Server aktuell bleiben</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Body" xml:space="preserve">
+    <value>Schalte das ein, und die App installiert und aktualisiert die Mods des Servers für dich. Was du entscheiden musst, steht oben auf dieser Seite.</value>
+  </data>
+  <data name="Tour_New134_MapCards_Title" xml:space="preserve">
+    <value>Neu: Übersichtlichere Rechnerkarten</value>
+  </data>
+  <data name="Tour_New134_MapCards_Body" xml:space="preserve">
+    <value>Jede Karte hat eine Statuszeile und listet, was zu tun ist, eine Mod pro Zeile. Rechtsklick auf eine Karte kopiert ihre Mods.</value>
   </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>Auf {0} legt {1} fest, ob die Schaltflächen einer Karte in einer Reihe unten ({2}) oder an der linken Seite ({3}) sitzen.</value>

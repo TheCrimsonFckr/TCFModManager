@@ -11454,20 +11454,20 @@
   <data name="Tour_ServerMap_List_Title" xml:space="preserve">
     <value>Список модов сервера</value>
   </data>
-  <data name="Tour_ServerMap_List_Body" xml:space="preserve">
-    <value>Моды сервера в сравнении с вашими. Получите список снова, когда сервер его изменит.</value>
-  </data>
   <data name="Tour_ServerMap_Machines_Title" xml:space="preserve">
     <value>Машины на этом сервере</value>
-  </data>
-  <data name="Tour_ServerMap_Machines_Body" xml:space="preserve">
-    <value>Все машины, которые отчитываются этому серверу.</value>
   </data>
   <data name="Tour_ServerMap_Owners_Title" xml:space="preserve">
     <value>Кому принадлежит каждый профиль</value>
   </data>
   <data name="Tour_ServerMap_Owners_Body" xml:space="preserve">
     <value>К какой машине относится каждый профиль - на случай, если в настройках профили других машин скрыты или защищены.</value>
+  </data>
+  <data name="Tour_ServerMap_ListCard_Body" xml:space="preserve">
+    <value>Список, который раздаёт этот сервер. Откройте его в списках модов или позвольте приложению следовать за ним.</value>
+  </data>
+  <data name="Tour_ServerMap_MachineCards_Body" xml:space="preserve">
+    <value>Все машины, которые отчитываются этому серверу, ваша первой. Щёлкните карточку правой кнопкой, чтобы скопировать её моды.</value>
   </data>
   <data name="Tour_Downloads_Queue_Title" xml:space="preserve">
     <value>Очередь загрузок</value>
@@ -12437,6 +12437,18 @@
   </data>
   <data name="Tour_New134_UiScale_Body" xml:space="preserve">
     <value>Увеличьте здесь текст, значки и окна приложения или следуйте размеру текста Windows. Ctrl+= и Ctrl+- меняют его в любом месте приложения, а Ctrl+0 возвращает 100%.</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Title" xml:space="preserve">
+    <value>Новое: следовать за сервером</value>
+  </data>
+  <data name="Tour_New134_KeepUp_Body" xml:space="preserve">
+    <value>Включите, и приложение само установит и обновит моды сервера. То, что нужно решить вам, появится вверху этой страницы.</value>
+  </data>
+  <data name="Tour_New134_MapCards_Title" xml:space="preserve">
+    <value>Новое: понятные карточки машин</value>
+  </data>
+  <data name="Tour_New134_MapCards_Body" xml:space="preserve">
+    <value>У каждой карточки одна строка состояния и список того, что нужно сделать, по одному моду в строке. Щёлкните карточку правой кнопкой, чтобы скопировать её моды.</value>
   </data>
   <data name="Help_Installed_CardLayouts_Step5" xml:space="preserve">
     <value>На странице {0} параметр «{1}» размещает кнопки карточки в ряд внизу ({2}) или слева сбоку ({3}).</value>

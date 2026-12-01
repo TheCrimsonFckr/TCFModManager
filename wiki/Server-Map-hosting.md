@@ -261,7 +261,7 @@ hand does the same.
 ## See who is on my server?
 
 The **Server map** page on any machine connected to your server - yours included - lists every
-machine that reports to it, with your server first. Needs the Server Map mod **0.2.0** or later.
+machine that reports to it, with that machine first and your server next. Needs the Server Map mod **0.2.0** or later.
 
 Your server's own row comes from **TCF Mod Manager on the server machine**: connect it to your own
 server and press **Share** like anyone else. The mod never scans your install - the row shows what
