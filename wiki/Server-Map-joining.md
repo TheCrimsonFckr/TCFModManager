@@ -116,6 +116,8 @@ brings this machine in line with the server's list by itself:
 - it installs and updates what the list names for this machine;
 - it turns off mods the list keeps off this machine. If the game is running, that waits until it is
   closed.
+- it turns off mods it installed for the server once the server takes them off its list. Mods
+  you installed yourself and pinned mods are left alone, and nothing is ever deleted.
 
 It never turns back on a mod you turned off, and it waits while Find the broken mod is running.
 

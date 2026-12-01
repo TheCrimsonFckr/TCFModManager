@@ -443,6 +443,7 @@ internal static class Strings
     internal static string KeepUp_Installed => LocalizationService.Get("KeepUp_Installed");
     internal static string KeepUp_Updated => LocalizationService.Get("KeepUp_Updated");
     internal static string KeepUp_TurnedOff => LocalizationService.Get("KeepUp_TurnedOff");
+    internal static string KeepUp_Dropped => LocalizationService.Get("KeepUp_Dropped");
     internal static string KeepUp_WaitingForSpt => LocalizationService.Get("KeepUp_WaitingForSpt");
     internal static string KeepUp_LeftDisabled => LocalizationService.Get("KeepUp_LeftDisabled");
     internal static string KeepUp_Failed => LocalizationService.Get("KeepUp_Failed");

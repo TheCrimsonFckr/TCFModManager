@@ -36,13 +36,14 @@ public sealed record ServerAutoUpdateRun
     public IReadOnlyList<string> Installed { get; init; } = [];
     public IReadOnlyList<string> Updated { get; init; } = [];
     public IReadOnlyList<string> TurnedOff { get; init; } = [];
+    public IReadOnlyList<string> Dropped { get; init; } = [];
     public IReadOnlyList<string> WaitingForSpt { get; init; } = [];
     public IReadOnlyList<string> LeftDisabled { get; init; } = [];
     public IReadOnlyList<ModListFetchFailure> Failed { get; init; } = [];
     public IReadOnlyList<ServerAutoUpdatePage> Pages { get; init; } = [];
     public IReadOnlyList<KeepUpAsk> Asks { get; init; } = [];
 
-    public bool ChangedAnything => Installed.Count + Updated.Count + TurnedOff.Count > 0;
+    public bool ChangedAnything => Installed.Count + Updated.Count + TurnedOff.Count + Dropped.Count > 0;
 
     public bool IsWaiting => Stopped == ModListStop.InstallInUse || WaitingForSpt.Count > 0;
 }
@@ -97,6 +98,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Add(details, Strings.KeepUp_Installed, run.Installed);
             Add(details, Strings.KeepUp_Updated, run.Updated);
             Add(details, Strings.KeepUp_TurnedOff, run.TurnedOff);
+            Add(details, Strings.KeepUp_Dropped, run.Dropped);
             Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
             Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
             Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => $"{f.ModName} ({f.Reason})")]);
@@ -263,6 +265,15 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             return run;
         }
 
+        var installedHere = preview.Install.Candidates
+            .Where(c => c.ModId is not null)
+            .Select(c => KeepUpInstalls.Key(c.ModId!.Value, c.IsAddon))
+            .ToHashSet(StringComparer.Ordinal);
+        var ours = AppServices.KeepUpInstalls.For(list.Id).Where(installedHere.Contains).ToHashSet(StringComparer.Ordinal);
+        var dropped = DroppedFrom(list, preview.Install.Candidates, ours);
+        if (dropped.Count > 0) preview = preview with { Plan = WithDisables(preview.Plan, dropped) };
+        var droppedNames = dropped.Select(a => a.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
         var asks = new Dictionary<string, KeepUpAsk>(StringComparer.Ordinal);
         foreach (var held in Asks.Where(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt or KeepUpAskKind.Conflict))
             asks[held.Key] = held;
@@ -390,6 +401,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         var installed = result.Fetched.Fetched.Where(a => a.Kind == ModListActionKind.Install).ToList();
         var updated = result.Fetched.Fetched.Where(a => a.Kind != ModListActionKind.Install).ToList();
 
+        ours.UnionWith(installed.Where(a => a.ModId is not null).Select(a => KeepUpInstalls.Key(a.ModId!.Value, a.IsAddon)));
+        ours.ExceptWith(dropped.Where(a => turnedOff.Contains(a.Name, StringComparer.OrdinalIgnoreCase)).Select(a => KeepUpInstalls.Key(a.ModId!.Value, a.IsAddon)));
+        AppServices.KeepUpInstalls.Set(list.Id, ours);
+
         if (installed.Count + updated.Count > 0)
             await AskAboutConflictsAsync(asks, preview.Install.InstallPath, [.. installed, .. updated]);
 
@@ -399,7 +414,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Stopped = finished ? null : stopped,
             Installed = [.. installed.Select(a => a.Name)],
             Updated = [.. updated.Select(a => a.Name)],
-            TurnedOff = turnedOff,
+            TurnedOff = [.. turnedOff.Where(n => !droppedNames.Contains(n))],
+            Dropped = [.. turnedOff.Where(droppedNames.Contains)],
             Failed = failed,
             Pages = pages,
             Asks = [.. asks.Values],
@@ -408,6 +424,43 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         Log(run);
         return run;
     }
+
+    private static List<ModListAction> DroppedFrom(ModList list, IReadOnlyList<ModListCandidate> candidates, IReadOnlySet<string> ours)
+    {
+        if (ours.Count == 0) return [];
+
+        var onList = list.Entries
+            .Where(e => e.ModId is not null)
+            .Select(e => KeepUpInstalls.Key(e.ModId!.Value, e.IsAddon))
+            .ToHashSet(StringComparer.Ordinal);
+        var pins = AppServices.ModLists.GetPins();
+
+        return
+        [
+            .. candidates
+                .Where(c => c is { ModId: not null, IsDisabled: false, CanBeDisabled: true }
+                    && ours.Contains(KeepUpInstalls.Key(c.ModId!.Value, c.IsAddon))
+                    && !onList.Contains(KeepUpInstalls.Key(c.ModId!.Value, c.IsAddon))
+                    && !ModListPlanner.IsPinned(c, pins))
+                .Select(c => new ModListAction
+                {
+                    Kind = ModListActionKind.Disable,
+                    Name = c.Name.Trim(),
+                    Installed = c,
+                    ModId = c.ModId,
+                    IsAddon = c.IsAddon,
+                    InstalledVersion = c.Version,
+                }),
+        ];
+    }
+
+    private static ModListPlan WithDisables(ModListPlan plan, IReadOnlyList<ModListAction> disables) => new()
+    {
+        ListId = plan.ListId,
+        ListName = plan.ListName,
+        Policy = plan.Policy,
+        Actions = [.. plan.Actions, .. disables],
+    };
 
     private ModListPlan Unattended(ModListPlan plan, IReadOnlySet<string> inProfiles) => new()
     {
@@ -516,6 +569,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         Count(parts, Strings.KeepUp_Installed, run.Installed.Count);
         Count(parts, Strings.KeepUp_Updated, run.Updated.Count);
         Count(parts, Strings.KeepUp_TurnedOff, run.TurnedOff.Count);
+        Count(parts, Strings.KeepUp_Dropped, run.Dropped.Count);
         Count(parts, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt.Count);
         Count(parts, Strings.KeepUp_NeedsYouCount, run.Asks.Count);
         Count(parts, Strings.KeepUp_Skipped, run.Failed.Count);
@@ -551,6 +605,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         var line =
             $"keep up: \"{run.ListName}\" revision {run.Revision} {(run.Finished ? "done" : $"not finished ({run.Stopped})")} - "
             + $"installed {run.Installed.Count}, updated {run.Updated.Count}, turned off {run.TurnedOff.Count}, "
+            + $"turned off as gone from the list {run.Dropped.Count}, "
             + $"turned off once SPT closes {run.WaitingForSpt.Count}, left disabled {run.LeftDisabled.Count}, "
             + $"waiting for an answer {run.Asks.Count}, failed {run.Failed.Count}";
 

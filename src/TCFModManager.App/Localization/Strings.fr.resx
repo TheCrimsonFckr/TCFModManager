@@ -4387,6 +4387,9 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="KeepUp_TurnedOff" xml:space="preserve">
     <value>Désactivés : {0}</value>
   </data>
+  <data name="KeepUp_Dropped" xml:space="preserve">
+    <value>Désactivés, retirés de la liste du serveur : {0}</value>
+  </data>
   <data name="KeepUp_WaitingForSpt" xml:space="preserve">
     <value>Désactivés quand SPT sera fermé : {0}</value>
   </data>

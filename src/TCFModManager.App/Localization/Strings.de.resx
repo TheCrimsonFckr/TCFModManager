@@ -4387,6 +4387,9 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="KeepUp_TurnedOff" xml:space="preserve">
     <value>Deaktiviert: {0}</value>
   </data>
+  <data name="KeepUp_Dropped" xml:space="preserve">
+    <value>Deaktiviert, nicht mehr auf der Liste des Servers: {0}</value>
+  </data>
   <data name="KeepUp_WaitingForSpt" xml:space="preserve">
     <value>Wird deaktiviert, sobald SPT geschlossen ist: {0}</value>
   </data>

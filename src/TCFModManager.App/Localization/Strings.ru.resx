@@ -4576,6 +4576,9 @@
   <data name="KeepUp_TurnedOff" xml:space="preserve">
     <value>Отключено: {0}</value>
   </data>
+  <data name="KeepUp_Dropped" xml:space="preserve">
+    <value>Отключены, их больше нет в списке сервера: {0}</value>
+  </data>
   <data name="KeepUp_WaitingForSpt" xml:space="preserve">
     <value>Будет отключено после закрытия SPT: {0}</value>
   </data>

@@ -61,6 +61,8 @@ internal static class AppServices
     // Places (and removes) a mod's files in the SPT install.
     public static UninstalledModStore UninstalledMods { get; } = new();
 
+    public static KeepUpInstalls KeepUpInstalls { get; } = new();
+
     public static ModInstallService ModInstall { get; } = new(Downloads, InstallManifest, profileBackups: ProfileBackups, uninstalledMods: UninstalledMods);
 
     // Monitor mode's saved archives and what each would place - Data\downloads.json.

@@ -4387,6 +4387,9 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="KeepUp_TurnedOff" xml:space="preserve">
     <value>Disattivate: {0}</value>
   </data>
+  <data name="KeepUp_Dropped" xml:space="preserve">
+    <value>Disattivate, non più nella lista del server: {0}</value>
+  </data>
   <data name="KeepUp_WaitingForSpt" xml:space="preserve">
     <value>Disattivate quando SPT sarà chiuso: {0}</value>
   </data>

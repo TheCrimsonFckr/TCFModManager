@@ -1546,6 +1546,9 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="KeepUp_TurnedOff" xml:space="preserve">
     <value>Turned off: {0}</value>
   </data>
+  <data name="KeepUp_Dropped" xml:space="preserve">
+    <value>Turned off, no longer on the server's list: {0}</value>
+  </data>
   <data name="KeepUp_WaitingForSpt" xml:space="preserve">
     <value>Turned off once SPT is closed: {0}</value>
   </data>
