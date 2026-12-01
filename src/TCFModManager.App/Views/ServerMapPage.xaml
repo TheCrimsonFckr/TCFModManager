@@ -219,7 +219,7 @@
                             FontWeight="SemiBold"
                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                             behaviors:TourTarget.Key="servermap.list"
-                            Text="{loc:Str ServerMap_PublishedListHeader}" />
+                            Text="{loc:Str ServerMap_ListFromServerHeader}" />
                     </StackPanel>
                     <ui:Button
                         Grid.Column="1"

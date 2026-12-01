@@ -1387,9 +1387,6 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ServerMap_CertificateChangedTitle" xml:space="preserve">
     <value>This server's certificate has changed</value>
   </data>
-  <data name="ServerMap_PublishedListHeader" xml:space="preserve">
-    <value>Published mod list</value>
-  </data>
   <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
     <value>revision {0}</value>
   </data>
@@ -1410,6 +1407,54 @@ A mod list records which mods to install and enable. Applying one downloads what
   </data>
   <data name="ServerMap_ListSavedShort" xml:space="preserve">
     <value>Saved in your mod lists. Install it from the Mod lists page.</value>
+  </data>
+  <data name="ServerMap_ListFromServerHeader" xml:space="preserve">
+    <value>Mod list from this server</value>
+  </data>
+  <data name="ServerMap_CertificateNotRecordedFormat" xml:space="preserve">
+    <value>{0} sent a different certificate from the one this app recorded the first time it connected.
+
+Expected:  {1}
+Presented: {2}
+
+That's fine if the server was rebuilt, or if you reach it through a tunnel that handles the encryption. It can also mean something sits between you and the server. Trust the new one only if you know which it is.</value>
+    <comment>{0} is a host, {1} and {2} are shortened fingerprints. The line breaks and the two labels are laid out to be compared by eye - keep them on their own lines.</comment>
+  </data>
+  <data name="ServerMap_ConsentAskFormat" xml:space="preserve">
+    <value>{0} can show everyone with its key what this machine has. That's its name, its mods and their versions, and whether the game is running. Nothing is sent until you say yes. You can stop at any time in Options, which also takes this machine off the map.</value>
+  </data>
+  <data name="ServerMap_NoAnswerFormat" xml:space="preserve">
+    <value>Nothing answered at {0}:{1}. The server may be off, or the address or port may be wrong. Use the same ones as in the SPT launcher.</value>
+    <comment>{0} is a host, {1} a port.</comment>
+  </data>
+  <data name="ServerMap_NoServerMapModFormat" xml:space="preserve">
+    <value>Something is running at {0}:{1}, but it doesn't have the Server Map mod. Ask whoever runs it to install the mod on the server.</value>
+    <comment>Server Map is the mod's name and stays as it is.</comment>
+  </data>
+  <data name="ServerMap_NoListKeptFormat" xml:space="preserve">
+    <value>This server isn't sending a mod list now. You still have "{0}" as you last fetched it.
+Expected it here? Check the address, and that the list reached the server's config folder.</value>
+    <comment>{0} is a list name. Keep the line break: the second line is a separate check.</comment>
+  </data>
+  <data name="ServerMap_NoListPublished" xml:space="preserve">
+    <value>This server doesn't publish a mod list. Whoever runs it can publish one with "Publish to this server" on the Mod lists page.</value>
+    <comment>"Publish to this server" is the button named in ModLists_Publish - translate it the same way.</comment>
+  </data>
+  <data name="ServerMap_KeyNeededForList" xml:space="preserve">
+    <value>This server needs a key before it sends its list. Ask whoever runs it, then enter it in Options, under Server map connection. They'll find it in servermap-key.txt, in the mod's config folder.</value>
+    <comment>servermap-key.txt is a file name and stays as it is.</comment>
+  </data>
+  <data name="ServerMap_KeyNotAccepted" xml:space="preserve">
+    <value>The server didn't accept the key. Ask whoever runs it for the current one, as it may have changed. Dashes and capitals don't matter.</value>
+  </data>
+  <data name="ServerMap_NobodyReports" xml:space="preserve">
+    <value>Nobody reports to this server yet. Machines show here once they run TCF Mod Manager and choose to share.</value>
+  </data>
+  <data name="ServerMap_StatusNoList" xml:space="preserve">
+    <value>No mod list from this server to compare against.</value>
+  </data>
+  <data name="ServerMap_StatusUnreadable" xml:space="preserve">
+    <value>Sent a list this app can't read. Update TCF Mod Manager here.</value>
   </data>
   <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
     <value>This is your own list. Edit it on the Mod lists page, then publish it again.</value>
@@ -2064,23 +2109,6 @@ A mod list records which mods to install and enable. Applying one downloads what
     <value>"{0}" and port {1} don't make an address this app can dial. The port has to be a number between 1 and 65535.</value>
     <comment>{0} is what was typed as the host, {1} as the port.</comment>
   </data>
-  <data name="ServerMap_UnreachableFormat" xml:space="preserve">
-    <value>Nothing answered at {0}:{1}. The server may not be running, or the address or port may be wrong - it's the same one you use in the SPT launcher.</value>
-    <comment>{0} is a host, {1} a port.</comment>
-  </data>
-  <data name="ServerMap_CertificateChangedFormat" xml:space="preserve">
-    <value>{0} presented a different certificate than the one this app recorded the first time it connected.
-
-Expected:  {1}
-Presented: {2}
-
-That happens legitimately if the server was rebuilt or you're reaching it through a tunnel that handles the encryption itself. It also happens if something is sitting between you and the server. Trust the new one only if you know which it is.</value>
-    <comment>{0} is a host, {1} and {2} are shortened fingerprints. The line breaks and the two labels are laid out to be compared by eye - keep them on their own lines.</comment>
-  </data>
-  <data name="ServerMap_NotServerMapFormat" xml:space="preserve">
-    <value>Something is running at {0}:{1}, but it isn't a server with the Server Map mod installed. Ask whoever runs it to add it - the map needs the mod on the server, not just this app.</value>
-    <comment>Server Map is the mod's name and stays as it is.</comment>
-  </data>
   <data name="ServerMap_ProtocolNewerFormat" xml:space="preserve">
     <value>That server's Server Map is newer than this app understands (it speaks version {0}, this app speaks {1}). Update TCF Mod Manager.</value>
     <comment>TCF Mod Manager is this app's name and stays as it is.</comment>
@@ -2097,21 +2125,6 @@ That happens legitimately if the server was rebuilt or you're reaching it throug
   </data>
   <data name="ServerMap_NotConnected" xml:space="preserve">
     <value>Not connected yet.</value>
-  </data>
-  <data name="ServerMap_NoListHeldFormat" xml:space="preserve">
-    <value>This server isn't publishing a mod list. "{0}" is still in your mod lists as you last fetched it - though if you were expecting to see it here, check the address is the server you published it to, and that the file reached that server's config folder.</value>
-    <comment>{0} is a list name.</comment>
-  </data>
-  <data name="ServerMap_NoList" xml:space="preserve">
-    <value>This server doesn't publish a mod list. Its operator publishes one with "Publish to this server" on the Mod lists page, from the app on the machine running the server.</value>
-    <comment>"Publish to this server" is the button named in ModLists_Publish - translate it the same way.</comment>
-  </data>
-  <data name="ServerMap_KeyRequired" xml:space="preserve">
-    <value>This server needs a shared key before it will send its list. Ask whoever runs it for the key and put it in the box above - they'll find it in the mod's config folder, in servermap-key.txt.</value>
-    <comment>servermap-key.txt is a file name and stays as it is.</comment>
-  </data>
-  <data name="ServerMap_KeyRejected" xml:space="preserve">
-    <value>The server didn't accept the key. Check it against the one whoever runs the server has - it may have been re-generated since they sent it to you. Dashes and capitals don't matter.</value>
   </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>The server sent a list this app couldn't read - {0}.</value>
@@ -6079,7 +6092,7 @@ The details are in the log:
     <value>Update notifications</value>
   </data>
   <data name="Options_UpdateNotificationsDescription" xml:space="preserve">
-    <value>While the app is open, it asks The Forge every so often about the mods you have installed, and shows a Windows notification when one of them has a new release. Only your installed mods are asked about. Each release is announced once, and the updates the Installed page already shows when you switch this on are not announced.</value>
+    <value>While the app is open, it asks sp-mod every so often about the mods you have installed, and shows a Windows notification when one of them has a new release. Only your installed mods are asked about. Each release is announced once, and the updates the Installed page already shows when you switch this on are not announced.</value>
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Check every</value>
@@ -6173,10 +6186,10 @@ The details are in the log:
     <value>Not checked - wait for the downloads in progress to finish.</value>
   </data>
   <data name="Options_UpdateCheckOffline" xml:space="preserve">
-    <value>Not checked - couldn't reach The Forge.</value>
+    <value>Not checked - couldn't reach sp-mod.</value>
   </data>
   <data name="Options_UpdateCheckRateLimited" xml:space="preserve">
-    <value>Not checked - The Forge asked for a pause. Try again in a minute.</value>
+    <value>Not checked - sp-mod asked for a pause. Try again in a minute.</value>
   </data>
   <data name="Options_UpdateCheckFailed" xml:space="preserve">
     <value>The check failed. The log in data\logs has the details.</value>
@@ -6316,9 +6329,6 @@ The details are in the log:
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Machines on this server</value>
   </data>
-  <data name="ServerMap_MachinesEmpty" xml:space="preserve">
-    <value>Nobody reports to this server yet. A machine appears here once someone running TCF Mod Manager connects and agrees to share what it has installed. Machines that do not run TCF Mod Manager never appear.</value>
-  </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
     <value>This server's Server Map mod is older than 0.2.0. It can serve its mod list, but it cannot show who is on it. Ask whoever runs the server to update the mod.</value>
   </data>
@@ -6376,12 +6386,6 @@ The details are in the log:
   </data>
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>App open</value>
-  </data>
-  <data name="ServerMap_StandingNoList" xml:space="preserve">
-    <value>This install holds no mod list from this server, so there is nothing to compare against.</value>
-  </data>
-  <data name="ServerMap_StandingUnreadable" xml:space="preserve">
-    <value>Sent a mod list this version of the app can't read. Updating TCF Mod Manager here should fix it.</value>
   </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>Hasn't sent its mod list yet.</value>
@@ -6457,9 +6461,6 @@ The details are in the log:
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Share this machine with the server?</value>
-  </data>
-  <data name="ServerMap_ConsentMessageFormat" xml:space="preserve">
-    <value>{0} can show everyone who holds its key this machine's name, which mods it has installed and at what versions, and whether the game is running. Nothing is sent until you say yes, and you can stop at any time in Options, which also takes this machine off the map.</value>
   </data>
   <data name="ServerMap_ConsentAllow" xml:space="preserve">
     <value>Share</value>

@@ -115,7 +115,7 @@ public sealed partial class ServerMapGateViewModel
     //
     public bool AsksForConsent => IsConnected && SupportsMap && HasPin() && Consent == ReportConsentState.Unanswered;
 
-    public string ConsentMessage => Text(Strings.ServerMap_ConsentMessageFormat, ServerName);
+    public string ConsentMessage => Text(Strings.ServerMap_ConsentAskFormat, ServerName);
 
     // Reachable once the machine has connected at least once, because consent is keyed on the
     // certificate that connection recorded.
@@ -284,7 +284,7 @@ public sealed partial class ServerMapGateViewModel
             ShowMachines(result.Machines, result.IntervalSeconds);
             MapUpdatedAt = DateTimeOffset.Now;
 
-            MapMessage = Machines.Count == 0 ? Strings.ServerMap_MachinesEmpty : "";
+            MapMessage = Machines.Count == 0 ? Strings.ServerMap_NobodyReports : "";
         }
         finally
         {

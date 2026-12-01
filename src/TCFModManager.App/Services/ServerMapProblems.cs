@@ -30,7 +30,7 @@ public static class ServerMapProblems
             Strings.ServerMap_InvalidAddressFormat, probe.Endpoint.Host, probe.Endpoint.Port),
 
         ServerMapProblem.Unreachable => Format(
-            Strings.ServerMap_UnreachableFormat, probe.Endpoint.Host, probe.Endpoint.Port),
+            Strings.ServerMap_NoAnswerFormat, probe.Endpoint.Host, probe.Endpoint.Port),
 
         //
         // Both fingerprints are named because this is the one case where the user has to make a
@@ -39,7 +39,7 @@ public static class ServerMapProblems
         // terminates TLS itself, presents a different certificate for entirely ordinary reasons.
         //
         ServerMapProblem.CertificateRejected => Format(
-            Strings.ServerMap_CertificateChangedFormat,
+            Strings.ServerMap_CertificateNotRecordedFormat,
             probe.Endpoint.Host,
             Short(probe.ExpectedThumbprint),
             Short(probe.ActualThumbprint)),
@@ -51,7 +51,7 @@ public static class ServerMapProblems
         ServerMapProblem.LanOnly => Strings.ServerMap_LanOnly,
 
         ServerMapProblem.NotServerMap => Format(
-            Strings.ServerMap_NotServerMapFormat, probe.Endpoint.Host, probe.Endpoint.Port),
+            Strings.ServerMap_NoServerMapModFormat, probe.Endpoint.Host, probe.Endpoint.Port),
 
         ServerMapProblem.ProtocolMismatch when probe.ServerProtocol > ServerMapClient.SupportedProtocol =>
             Format(Strings.ServerMap_ProtocolNewerFormat, probe.ServerProtocol, ServerMapClient.SupportedProtocol),
@@ -105,17 +105,17 @@ public static class ServerMapProblems
         // unpublish that never happened.
         //
         ServerMapProblem.NoList when held is not null =>
-            Format(Strings.ServerMap_NoListHeldFormat, held.Name),
+            Format(Strings.ServerMap_NoListKeptFormat, held.Name),
 
-        ServerMapProblem.NoList => Strings.ServerMap_NoList,
+        ServerMapProblem.NoList => Strings.ServerMap_NoListPublished,
 
         //
         // Two sentences for one status code, because the next action is different. One is "go ask
         // someone", the other is "what you were given is wrong or has been changed".
         //
-        ServerMapProblem.KeyRequired => Strings.ServerMap_KeyRequired,
+        ServerMapProblem.KeyRequired => Strings.ServerMap_KeyNeededForList,
 
-        ServerMapProblem.KeyRejected => Strings.ServerMap_KeyRejected,
+        ServerMapProblem.KeyRejected => Strings.ServerMap_KeyNotAccepted,
 
         ServerMapProblem.LanOnly => Strings.ServerMap_LanOnly,
 
@@ -142,8 +142,8 @@ public static class ServerMapProblems
     {
         ServerMapProblem.MapUnsupported => Strings.ServerMap_MapUnsupported,
         ServerMapProblem.LanOnly => Strings.ServerMap_LanOnly,
-        ServerMapProblem.KeyRequired => Strings.ServerMap_KeyRequired,
-        ServerMapProblem.KeyRejected => Strings.ServerMap_KeyRejected,
+        ServerMapProblem.KeyRequired => Strings.ServerMap_KeyNeededForList,
+        ServerMapProblem.KeyRejected => Strings.ServerMap_KeyNotAccepted,
         _ => Strings.ServerMap_MapUnavailable,
     };
 

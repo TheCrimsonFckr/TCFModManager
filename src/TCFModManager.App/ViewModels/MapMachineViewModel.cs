@@ -153,8 +153,8 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     {
         get
         {
-            if (_list is null) return Strings.ServerMap_StandingNoList;
-            if (_machine.InventoryUnreadable) return Strings.ServerMap_StandingUnreadable;
+            if (_list is null) return Strings.ServerMap_StatusNoList;
+            if (_machine.InventoryUnreadable) return Strings.ServerMap_StatusUnreadable;
             if (_standing is null) return Strings.ServerMap_StandingNotReported;
 
             var needs = NeedActions().Count;

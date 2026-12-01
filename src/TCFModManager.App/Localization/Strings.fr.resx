@@ -4297,14 +4297,6 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ReadModPage_TitleNamedFormat" xml:space="preserve">
     <value>Lisez d'abord la page de {0}</value>
   </data>
-  <data name="ServerMap_CertificateChangedFormat" xml:space="preserve">
-    <value>{0} a présenté un certificat différent de celui que cette app a enregistré lors de sa première connexion.
-
-Attendu :   {1}
-Présenté : {2}
-
-Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteignez via un tunnel qui gère lui-même le chiffrement. Cela arrive aussi si quelque chose s'est interposé entre vous et le serveur. Ne faites confiance au nouveau que si vous savez de quel cas il s'agit.</value>
-  </data>
   <data name="ServerMap_CertificateChangedTitle" xml:space="preserve">
     <value>Le certificat de ce serveur a changé</value>
   </data>
@@ -4449,12 +4441,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_KeyOptional" xml:space="preserve">
     <value>Nécessaire seulement si le serveur en demande une. Elle est générée par le serveur, pas choisie - elle dit qu'on vous a parlé de ce serveur, rien de plus.</value>
   </data>
-  <data name="ServerMap_KeyRejected" xml:space="preserve">
-    <value>Le serveur n'a pas accepté la clé. Comparez-la avec celle de la personne qui gère le serveur - elle a peut-être été régénérée depuis qu'elle vous l'a envoyée. Les tirets et les majuscules n'ont pas d'importance.</value>
-  </data>
-  <data name="ServerMap_KeyRequired" xml:space="preserve">
-    <value>Ce serveur exige une clé partagée avant d'envoyer sa liste. Demandez la clé à la personne qui le gère et saisissez-la dans le champ ci-dessus - elle la trouvera dans le dossier de configuration du mod, dans servermap-key.txt.</value>
-  </data>
   <data name="ServerMap_KeyRotated" xml:space="preserve">
     <value>Nouvelle clé générée. Envoyez-la à toutes les personnes qui se connectent à ce serveur - l'ancienne vient de cesser de fonctionner. Le serveur la prend en compte tout seul ; il n'a pas besoin d'être redémarré.</value>
   </data>
@@ -4482,12 +4468,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_NoAddress" xml:space="preserve">
     <value>Aucune adresse de serveur définie - saisissez la même adresse que dans le launcher SPT.</value>
   </data>
-  <data name="ServerMap_NoList" xml:space="preserve">
-    <value>Ce serveur ne publie pas de liste de mods. Son opérateur en publie une avec « Publier sur ce serveur » sur la page Listes de mods, depuis l'app installée sur la machine qui fait tourner le serveur.</value>
-  </data>
-  <data name="ServerMap_NoListHeldFormat" xml:space="preserve">
-    <value>Ce serveur ne publie pas de liste de mods. « {0} » reste dans vos listes de mods telle que vous l'avez récupérée la dernière fois - mais si vous vous attendiez à la voir ici, vérifiez que l'adresse est bien celle du serveur où vous l'avez publiée, et que le fichier est bien arrivé dans le dossier de configuration de ce serveur.</value>
-  </data>
   <data name="ServerMap_NoPinRecorded" xml:space="preserve">
     <value>Aucun certificat enregistré pour l'instant. À sa première connexion, cette app enregistre celui que présente le serveur et vous avertit s'il change un jour.</value>
   </data>
@@ -4496,9 +4476,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   </data>
   <data name="ServerMap_NoThumbprint" xml:space="preserve">
     <value>(aucune)</value>
-  </data>
-  <data name="ServerMap_NotServerMapFormat" xml:space="preserve">
-    <value>Quelque chose tourne à {0}:{1}, mais ce n'est pas un serveur avec le mod Server Map installé. Demandez à la personne qui le gère de l'ajouter - la carte a besoin du mod sur le serveur, pas seulement de cette app.</value>
   </data>
   <data name="ServerMap_NotSetUp" xml:space="preserve">
     <value>Pas configuré. Saisissez une adresse de serveur pour vous connecter.</value>
@@ -4511,9 +4488,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   </data>
   <data name="ServerMap_ProtocolOlderFormat" xml:space="preserve">
     <value>Le Server Map de ce serveur est plus ancien que ce que cette app comprend (il parle la version {0}, cette app parle la {1}). Demandez à la personne qui le gère de mettre le mod à jour.</value>
-  </data>
-  <data name="ServerMap_PublishedListHeader" xml:space="preserve">
-    <value>Liste de mods publiée</value>
   </data>
   <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
     <value>révision {0}</value>
@@ -4536,6 +4510,48 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_ListSavedShort" xml:space="preserve">
     <value>Enregistrée dans vos listes de mods. Installez-la depuis la page Listes de mods.</value>
   </data>
+  <data name="ServerMap_ListFromServerHeader" xml:space="preserve">
+    <value>Liste de mods de ce serveur</value>
+  </data>
+  <data name="ServerMap_CertificateNotRecordedFormat" xml:space="preserve">
+    <value>{0} a envoyé un certificat différent de celui que cette app a enregistré lors de sa première connexion.
+
+Attendu :   {1}
+Présenté : {2}
+
+C'est normal si le serveur a été reconstruit, ou si vous l'atteignez via un tunnel qui gère le chiffrement. Cela peut aussi vouloir dire que quelque chose s'est placé entre vous et le serveur. Ne faites confiance au nouveau que si vous savez de quel cas il s'agit.</value>
+  </data>
+  <data name="ServerMap_ConsentAskFormat" xml:space="preserve">
+    <value>{0} peut montrer à toute personne détenant sa clé ce que possède cette machine. C'est-à-dire son nom, ses mods et leurs versions, et si le jeu est lancé. Rien n'est envoyé tant que vous n'avez pas dit oui. Vous pouvez arrêter à tout moment dans les Options, ce qui retire aussi cette machine de la carte.</value>
+  </data>
+  <data name="ServerMap_NoAnswerFormat" xml:space="preserve">
+    <value>Rien n'a répondu à {0}:{1}. Le serveur est peut-être arrêté, ou l'adresse ou le port sont faux. Utilisez les mêmes que dans le launcher SPT.</value>
+  </data>
+  <data name="ServerMap_NoServerMapModFormat" xml:space="preserve">
+    <value>Quelque chose tourne à {0}:{1}, mais sans le mod Server Map. Demandez à la personne qui le gère d'installer le mod sur le serveur.</value>
+  </data>
+  <data name="ServerMap_NoListKeptFormat" xml:space="preserve">
+    <value>Ce serveur n'envoie pas de liste de mods en ce moment. Vous avez toujours « {0} » telle que récupérée la dernière fois.
+Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée dans le dossier de configuration du serveur.</value>
+  </data>
+  <data name="ServerMap_NoListPublished" xml:space="preserve">
+    <value>Ce serveur ne publie pas de liste de mods. La personne qui le gère peut en publier une avec « Publier sur ce serveur » sur la page Listes de mods.</value>
+  </data>
+  <data name="ServerMap_KeyNeededForList" xml:space="preserve">
+    <value>Ce serveur demande une clé avant d'envoyer sa liste. Demandez-la à la personne qui le gère, puis saisissez-la dans les Options, sous Connexion à la carte du serveur. Elle la trouvera dans servermap-key.txt, dans le dossier de configuration du mod.</value>
+  </data>
+  <data name="ServerMap_KeyNotAccepted" xml:space="preserve">
+    <value>Le serveur n'a pas accepté la clé. Demandez la clé actuelle à la personne qui le gère, elle a peut-être changé. Les tirets et les majuscules n'ont pas d'importance.</value>
+  </data>
+  <data name="ServerMap_NobodyReports" xml:space="preserve">
+    <value>Personne ne se signale encore à ce serveur. Les machines apparaissent ici dès qu'elles utilisent TCF Mod Manager et acceptent de partager.</value>
+  </data>
+  <data name="ServerMap_StatusNoList" xml:space="preserve">
+    <value>Aucune liste de mods de ce serveur à comparer.</value>
+  </data>
+  <data name="ServerMap_StatusUnreadable" xml:space="preserve">
+    <value>A envoyé une liste que cette app ne sait pas lire. Mettez à jour TCF Mod Manager ici.</value>
+  </data>
   <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
     <value>C'est votre propre liste. Modifiez-la sur la page Listes de mods, puis republiez-la.</value>
   </data>
@@ -4550,9 +4566,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   </data>
   <data name="ServerMap_Reconnect" xml:space="preserve">
     <value>Se reconnecter</value>
-  </data>
-  <data name="ServerMap_UnreachableFormat" xml:space="preserve">
-    <value>Rien n'a répondu à {0}:{1}. Le serveur n'est peut-être pas démarré, ou l'adresse ou le port sont erronés - c'est la même adresse que dans le launcher SPT.</value>
   </data>
   <data name="Sort_AuthorAscending" xml:space="preserve">
     <value>Par auteur (A-Z)</value>
@@ -4831,7 +4844,7 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
     <value>Notifications de mise à jour</value>
   </data>
   <data name="Options_UpdateNotificationsDescription" xml:space="preserve">
-    <value>Tant que l'application est ouverte, elle interroge régulièrement The Forge sur les mods que vous avez installés et affiche une notification Windows quand l'un d'eux a une nouvelle version. Seuls vos mods installés sont concernés. Chaque version n'est annoncée qu'une fois, et les mises à jour que la page Installés affiche déjà quand vous activez cette option ne sont pas annoncées.</value>
+    <value>Tant que l'application est ouverte, elle interroge régulièrement sp-mod sur les mods que vous avez installés et affiche une notification Windows quand l'un d'eux a une nouvelle version. Seuls vos mods installés sont concernés. Chaque version n'est annoncée qu'une fois, et les mises à jour que la page Installés affiche déjà quand vous activez cette option ne sont pas annoncées.</value>
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Vérifier toutes les</value>
@@ -4912,10 +4925,10 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
     <value>Pas de vérification - attendez la fin des téléchargements en cours.</value>
   </data>
   <data name="Options_UpdateCheckOffline" xml:space="preserve">
-    <value>Pas de vérification - impossible de joindre The Forge.</value>
+    <value>Pas de vérification - impossible de joindre sp-mod.</value>
   </data>
   <data name="Options_UpdateCheckRateLimited" xml:space="preserve">
-    <value>Pas de vérification - The Forge a demandé une pause. Réessayez dans une minute.</value>
+    <value>Pas de vérification - sp-mod a demandé une pause. Réessayez dans une minute.</value>
   </data>
   <data name="Options_UpdateCheckFailed" xml:space="preserve">
     <value>La vérification a échoué. Le journal dans data\logs donne les détails.</value>
@@ -5046,9 +5059,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Machines sur ce serveur</value>
   </data>
-  <data name="ServerMap_MachinesEmpty" xml:space="preserve">
-    <value>Personne ne se signale encore à ce serveur. Une machine apparaît ici dès qu'une personne utilisant TCF Mod Manager s'y connecte et accepte de partager ce qu'elle a installé. Les machines sans TCF Mod Manager n'apparaissent jamais.</value>
-  </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
     <value>Le mod Server Map de ce serveur est antérieur à la 0.2.0. Il peut servir sa liste de mods, mais pas montrer qui s'y trouve. Demandez à la personne qui gère le serveur de mettre le mod à jour.</value>
   </data>
@@ -5084,12 +5094,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   </data>
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>Application ouverte</value>
-  </data>
-  <data name="ServerMap_StandingNoList" xml:space="preserve">
-    <value>Cette installation ne détient aucune liste de mods de ce serveur, il n'y a donc rien à comparer.</value>
-  </data>
-  <data name="ServerMap_StandingUnreadable" xml:space="preserve">
-    <value>A envoyé une liste de mods que cette version de l'application ne sait pas lire. Mettre à jour TCF Mod Manager ici devrait régler le problème.</value>
   </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>N'a pas encore envoyé sa liste de mods.</value>
@@ -5165,9 +5169,6 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Partager cette machine avec le serveur ?</value>
-  </data>
-  <data name="ServerMap_ConsentMessageFormat" xml:space="preserve">
-    <value>{0} peut montrer à toute personne détenant sa clé le nom de cette machine, les mods installés et leurs versions, et si le jeu est lancé. Rien n'est envoyé tant que vous n'avez pas dit oui, et vous pouvez arrêter à tout moment dans les Options, ce qui retire aussi cette machine de la carte.</value>
   </data>
   <data name="ServerMap_ConsentAllow" xml:space="preserve">
     <value>Partager</value>

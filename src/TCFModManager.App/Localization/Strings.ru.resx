@@ -4483,14 +4483,6 @@
   <data name="ReadModPage_TitleNamedFormat" xml:space="preserve">
     <value>Сначала прочитайте страницу мода {0}</value>
   </data>
-  <data name="ServerMap_CertificateChangedFormat" xml:space="preserve">
-    <value>{0} предъявил сертификат, отличный от того, который приложение записало при первом подключении.
-
-Ожидался:   {1}
-Предъявлен: {2}
-
-Так бывает по законным причинам, если сервер пересобрали или вы подключаетесь к нему через туннель, который сам занимается шифрованием. Так же бывает, если между вами и сервером что-то стоит. Доверяйте новому сертификату, только если знаете, какой это случай.</value>
-  </data>
   <data name="ServerMap_CertificateChangedTitle" xml:space="preserve">
     <value>Сертификат этого сервера изменился</value>
   </data>
@@ -4635,12 +4627,6 @@
   <data name="ServerMap_KeyOptional" xml:space="preserve">
     <value>Нужен, только если сервер его запрашивает. Ключ генерируется сервером, а не выбирается - он лишь подтверждает, что вам об этом сервере рассказали, и ничего больше.</value>
   </data>
-  <data name="ServerMap_KeyRejected" xml:space="preserve">
-    <value>Сервер не принял ключ. Сверьте его с тем, который есть у владельца сервера - возможно, ключ перевыпустили после того, как вам его прислали. Дефисы и регистр значения не имеют.</value>
-  </data>
-  <data name="ServerMap_KeyRequired" xml:space="preserve">
-    <value>Этому серверу нужен общий ключ, прежде чем он отдаст свой список. Попросите ключ у того, кто им управляет, и вставьте его в поле выше - он найдёт ключ в папке конфигурации мода, в servermap-key.txt.</value>
-  </data>
   <data name="ServerMap_KeyRotated" xml:space="preserve">
     <value>Новый ключ создан. Отправьте его всем, кто подключается к этому серверу - старый только что перестал работать. Сервер подхватит его сам, перезапускать его не нужно.</value>
   </data>
@@ -4668,12 +4654,6 @@
   <data name="ServerMap_NoAddress" xml:space="preserve">
     <value>Адрес сервера не задан - введите тот же адрес, что и в лаунчере SPT.</value>
   </data>
-  <data name="ServerMap_NoList" xml:space="preserve">
-    <value>Этот сервер не публикует список модов. Его оператор публикует список кнопкой «Опубликовать на этом сервере» на странице Списки модов, из приложения на машине, где работает сервер.</value>
-  </data>
-  <data name="ServerMap_NoListHeldFormat" xml:space="preserve">
-    <value>Этот сервер не публикует список модов. «{0}» по-прежнему есть в ваших списках модов в том виде, в каком вы его получили в прошлый раз - но если вы ожидали увидеть его здесь, проверьте, что адрес указывает на тот сервер, куда вы его публиковали, и что файл попал в папку конфигурации этого сервера.</value>
-  </data>
   <data name="ServerMap_NoPinRecorded" xml:space="preserve">
     <value>Сертификат ещё не записан. При первом подключении приложение запоминает тот, что предъявляет сервер, и предупреждает, если он когда-нибудь изменится.</value>
   </data>
@@ -4682,9 +4662,6 @@
   </data>
   <data name="ServerMap_NoThumbprint" xml:space="preserve">
     <value>(нет)</value>
-  </data>
-  <data name="ServerMap_NotServerMapFormat" xml:space="preserve">
-    <value>На {0}:{1} что-то работает, но это не сервер с установленным модом Server Map. Попросите того, кто им управляет, добавить его - карте нужен мод на сервере, а не только это приложение.</value>
   </data>
   <data name="ServerMap_NotSetUp" xml:space="preserve">
     <value>Не настроено. Введите адрес сервера, чтобы подключиться.</value>
@@ -4697,9 +4674,6 @@
   </data>
   <data name="ServerMap_ProtocolOlderFormat" xml:space="preserve">
     <value>Server Map на этом сервере старее, чем понимает приложение (он использует версию протокола {0}, приложение - {1}). Попросите того, кто им управляет, обновить мод.</value>
-  </data>
-  <data name="ServerMap_PublishedListHeader" xml:space="preserve">
-    <value>Опубликованный список модов</value>
   </data>
   <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
     <value>ревизия {0}</value>
@@ -4722,6 +4696,48 @@
   <data name="ServerMap_ListSavedShort" xml:space="preserve">
     <value>Сохранён в ваших списках модов. Установите его на странице «Списки модов».</value>
   </data>
+  <data name="ServerMap_ListFromServerHeader" xml:space="preserve">
+    <value>Список модов с этого сервера</value>
+  </data>
+  <data name="ServerMap_CertificateNotRecordedFormat" xml:space="preserve">
+    <value>{0} прислал другой сертификат, не тот, что приложение записало при первом подключении.
+
+Ожидался:   {1}
+Предъявлен: {2}
+
+Это нормально, если сервер пересобрали или вы подключаетесь через туннель, который сам занимается шифрованием. Это также может значить, что между вами и сервером что-то стоит. Доверяйте новому, только если знаете, какой это случай.</value>
+  </data>
+  <data name="ServerMap_ConsentAskFormat" xml:space="preserve">
+    <value>{0} сможет показывать всем, у кого есть его ключ, что есть на этой машине. Это её имя, моды и их версии, а также запущена ли игра. Ничего не отправляется, пока вы не согласитесь. Вы можете прекратить в любой момент в параметрах — это также уберёт машину с карты.</value>
+  </data>
+  <data name="ServerMap_NoAnswerFormat" xml:space="preserve">
+    <value>По адресу {0}:{1} никто не ответил. Сервер может быть выключен, или адрес либо порт указаны неверно. Используйте те же, что в лаунчере SPT.</value>
+  </data>
+  <data name="ServerMap_NoServerMapModFormat" xml:space="preserve">
+    <value>По адресу {0}:{1} что-то работает, но без мода Server Map. Попросите того, кто им управляет, установить мод на сервер.</value>
+  </data>
+  <data name="ServerMap_NoListKeptFormat" xml:space="preserve">
+    <value>Этот сервер сейчас не отдаёт список модов. У вас остался «{0}» в том виде, в каком вы получили его последним.
+Ожидали увидеть его здесь? Проверьте адрес и что список попал в папку конфигурации сервера.</value>
+  </data>
+  <data name="ServerMap_NoListPublished" xml:space="preserve">
+    <value>Этот сервер не публикует список модов. Тот, кто им управляет, может опубликовать его кнопкой «Опубликовать на этом сервере» на странице Списки модов.</value>
+  </data>
+  <data name="ServerMap_KeyNeededForList" xml:space="preserve">
+    <value>Этому серверу нужен ключ, прежде чем он отдаст свой список. Попросите его у того, кто им управляет, и введите в параметрах, в разделе «Подключение к карте сервера». Ключ лежит в servermap-key.txt, в папке конфигурации мода.</value>
+  </data>
+  <data name="ServerMap_KeyNotAccepted" xml:space="preserve">
+    <value>Сервер не принял ключ. Попросите у того, кто им управляет, текущий ключ — он мог измениться. Дефисы и регистр букв не важны.</value>
+  </data>
+  <data name="ServerMap_NobodyReports" xml:space="preserve">
+    <value>Пока никто не отмечается на этом сервере. Машины появятся здесь, когда на них работает TCF Mod Manager и они согласятся делиться.</value>
+  </data>
+  <data name="ServerMap_StatusNoList" xml:space="preserve">
+    <value>Нет списка модов с этого сервера для сравнения.</value>
+  </data>
+  <data name="ServerMap_StatusUnreadable" xml:space="preserve">
+    <value>Прислал список, который это приложение не может прочитать. Обновите TCF Mod Manager здесь.</value>
+  </data>
   <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
     <value>Это ваш собственный список. Измените его на странице «Списки модов», затем опубликуйте снова.</value>
   </data>
@@ -4739,9 +4755,6 @@
   </data>
   <data name="ServerMap_Reconnect" xml:space="preserve">
     <value>Переподключиться</value>
-  </data>
-  <data name="ServerMap_UnreachableFormat" xml:space="preserve">
-    <value>По адресу {0}:{1} никто не ответил. Возможно, сервер не запущен либо адрес или порт указаны неверно - они те же, что и в лаунчере SPT.</value>
   </data>
   <data name="Sort_AuthorAscending" xml:space="preserve">
     <value>По автору (А-Я)</value>
@@ -5029,7 +5042,7 @@
     <value>Уведомления об обновлениях</value>
   </data>
   <data name="Options_UpdateNotificationsDescription" xml:space="preserve">
-    <value>Пока приложение открыто, оно время от времени спрашивает The Forge об установленных у вас модах и показывает уведомление Windows, когда у одного из них выходит новая версия. Проверяются только установленные моды. О каждой версии сообщается один раз, а об обновлениях, которые страница «Установленные» уже показывает в момент включения, не сообщается.</value>
+    <value>Пока приложение открыто, оно время от времени спрашивает sp-mod об установленных у вас модах и показывает уведомление Windows, когда у одного из них выходит новая версия. Проверяются только установленные моды. О каждой версии сообщается один раз, а об обновлениях, которые страница «Установленные» уже показывает в момент включения, не сообщается.</value>
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Проверять каждые</value>
@@ -5122,10 +5135,10 @@
     <value>Не проверено - дождитесь окончания текущих загрузок.</value>
   </data>
   <data name="Options_UpdateCheckOffline" xml:space="preserve">
-    <value>Не проверено - не удалось связаться с The Forge.</value>
+    <value>Не проверено - не удалось связаться с sp-mod.</value>
   </data>
   <data name="Options_UpdateCheckRateLimited" xml:space="preserve">
-    <value>Не проверено - The Forge попросил сделать паузу. Попробуйте через минуту.</value>
+    <value>Не проверено - sp-mod попросил сделать паузу. Попробуйте через минуту.</value>
   </data>
   <data name="Options_UpdateCheckFailed" xml:space="preserve">
     <value>Проверка не удалась. Подробности - в журнале в data\logs.</value>
@@ -5256,9 +5269,6 @@
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Машины на этом сервере</value>
   </data>
-  <data name="ServerMap_MachinesEmpty" xml:space="preserve">
-    <value>На этом сервере пока никто не отмечается. Машина появится здесь, когда кто-то с TCF Mod Manager подключится и согласится поделиться тем, что у него установлено. Машины без TCF Mod Manager здесь не появляются.</value>
-  </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
     <value>Мод Server Map на этом сервере старше версии 0.2.0. Он может раздавать свой список модов, но не может показать, кто на нём. Попросите того, кто управляет сервером, обновить мод.</value>
   </data>
@@ -5294,12 +5304,6 @@
   </data>
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>Приложение открыто</value>
-  </data>
-  <data name="ServerMap_StandingNoList" xml:space="preserve">
-    <value>В этой установке нет списка модов с этого сервера, поэтому сравнивать не с чем.</value>
-  </data>
-  <data name="ServerMap_StandingUnreadable" xml:space="preserve">
-    <value>Прислала список модов, который эта версия приложения не может прочитать. Обновление TCF Mod Manager здесь должно это исправить.</value>
   </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>Ещё не прислала свой список модов.</value>
@@ -5390,9 +5394,6 @@
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Поделиться этой машиной с сервером?</value>
-  </data>
-  <data name="ServerMap_ConsentMessageFormat" xml:space="preserve">
-    <value>{0} сможет показывать всем, у кого есть его ключ, имя этой машины, установленные моды и их версии, а также запущена ли игра. Ничего не отправляется, пока вы не согласитесь, и вы можете прекратить в любой момент в параметрах — это также уберёт машину с карты.</value>
   </data>
   <data name="ServerMap_ConsentAllow" xml:space="preserve">
     <value>Поделиться</value>

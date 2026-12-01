@@ -4297,14 +4297,6 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ReadModPage_TitleNamedFormat" xml:space="preserve">
     <value>Leggi prima la pagina di {0}</value>
   </data>
-  <data name="ServerMap_CertificateChangedFormat" xml:space="preserve">
-    <value>{0} ha presentato un certificato diverso da quello che questa app ha registrato alla prima connessione.
-
-Atteso:     {1}
-Presentato: {2}
-
-Succede legittimamente se il server è stato ricostruito o se lo raggiungi attraverso un tunnel che gestisce da sé la crittografia. Succede anche se qualcosa si è messo tra te e il server. Fidati del nuovo solo se sai di quale caso si tratta.</value>
-  </data>
   <data name="ServerMap_CertificateChangedTitle" xml:space="preserve">
     <value>Il certificato di questo server è cambiato</value>
   </data>
@@ -4449,12 +4441,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="ServerMap_KeyOptional" xml:space="preserve">
     <value>Serve solo se il server la chiede. È generata dal server, non scelta - dice che ti hanno parlato di quel server, e nulla di più.</value>
   </data>
-  <data name="ServerMap_KeyRejected" xml:space="preserve">
-    <value>Il server non ha accettato la chiave. Confrontala con quella di chi gestisce il server - potrebbe essere stata rigenerata da quando te l'ha mandata. Trattini e maiuscole non contano.</value>
-  </data>
-  <data name="ServerMap_KeyRequired" xml:space="preserve">
-    <value>Questo server ha bisogno di una chiave condivisa prima di inviare la sua lista. Chiedi la chiave a chi lo gestisce e mettila nella casella qui sopra - la trova nella cartella di configurazione del mod, in servermap-key.txt.</value>
-  </data>
   <data name="ServerMap_KeyRotated" xml:space="preserve">
     <value>Nuova chiave generata. Inviala a chiunque si colleghi a questo server - quella vecchia ha appena smesso di funzionare. Il server la rileva da solo, non serve riavviarlo.</value>
   </data>
@@ -4482,12 +4468,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="ServerMap_NoAddress" xml:space="preserve">
     <value>Nessun indirizzo del server impostato - inserisci lo stesso indirizzo che hai messo nel launcher SPT.</value>
   </data>
-  <data name="ServerMap_NoList" xml:space="preserve">
-    <value>Questo server non pubblica una lista mod. Chi lo gestisce ne pubblica una con "Pubblica su questo server" nella pagina Liste mod, dall'app sulla macchina che esegue il server.</value>
-  </data>
-  <data name="ServerMap_NoListHeldFormat" xml:space="preserve">
-    <value>Questo server non sta pubblicando una lista mod. "{0}" è ancora nelle tue liste mod come l'hai scaricata l'ultima volta - però, se ti aspettavi di vederla qui, controlla che l'indirizzo sia quello del server su cui l'hai pubblicata e che il file sia arrivato nella cartella di configurazione di quel server.</value>
-  </data>
   <data name="ServerMap_NoPinRecorded" xml:space="preserve">
     <value>Nessun certificato ancora registrato. Alla prima connessione questa app registra quello che il server presenta e ti avvisa se cambia.</value>
   </data>
@@ -4496,9 +4476,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="ServerMap_NoThumbprint" xml:space="preserve">
     <value>(nessuno)</value>
-  </data>
-  <data name="ServerMap_NotServerMapFormat" xml:space="preserve">
-    <value>Qualcosa è in esecuzione su {0}:{1}, ma non è un server con il mod Server Map installato. Chiedi a chi lo gestisce di aggiungerlo - la mappa ha bisogno del mod sul server, non solo di questa app.</value>
   </data>
   <data name="ServerMap_NotSetUp" xml:space="preserve">
     <value>Non configurato. Inserisci un indirizzo del server per connetterti.</value>
@@ -4511,9 +4488,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="ServerMap_ProtocolOlderFormat" xml:space="preserve">
     <value>Il Server Map di quel server è più vecchio di quanto questa app capisca (parla la versione {0}, questa app la {1}). Chiedi a chi lo gestisce di aggiornare il mod.</value>
-  </data>
-  <data name="ServerMap_PublishedListHeader" xml:space="preserve">
-    <value>Lista mod pubblicata</value>
   </data>
   <data name="ServerMap_ListRevisionFormat" xml:space="preserve">
     <value>revisione {0}</value>
@@ -4536,6 +4510,48 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="ServerMap_ListSavedShort" xml:space="preserve">
     <value>Salvata nelle tue liste mod. Installala dalla pagina Liste mod.</value>
   </data>
+  <data name="ServerMap_ListFromServerHeader" xml:space="preserve">
+    <value>Lista mod da questo server</value>
+  </data>
+  <data name="ServerMap_CertificateNotRecordedFormat" xml:space="preserve">
+    <value>{0} ha inviato un certificato diverso da quello che questa app ha registrato alla prima connessione.
+
+Atteso:     {1}
+Presentato: {2}
+
+Va bene se il server è stato ricostruito, o se lo raggiungi tramite un tunnel che gestisce la crittografia. Può anche voler dire che qualcosa si è messo tra te e il server. Fidati del nuovo solo se sai di quale caso si tratta.</value>
+  </data>
+  <data name="ServerMap_ConsentAskFormat" xml:space="preserve">
+    <value>{0} può mostrare a chiunque abbia la sua chiave cosa ha questa macchina. Cioè il suo nome, le sue mod con le versioni, e se il gioco è in esecuzione. Non viene inviato nulla finché non dici di sì. Puoi smettere in qualsiasi momento dalle Opzioni, cosa che rimuove anche questa macchina dalla mappa.</value>
+  </data>
+  <data name="ServerMap_NoAnswerFormat" xml:space="preserve">
+    <value>Nessuna risposta da {0}:{1}. Il server potrebbe essere spento, oppure l'indirizzo o la porta sono sbagliati. Usa gli stessi del launcher SPT.</value>
+  </data>
+  <data name="ServerMap_NoServerMapModFormat" xml:space="preserve">
+    <value>C'è qualcosa in esecuzione su {0}:{1}, ma senza la mod Server Map. Chiedi a chi lo gestisce di installare la mod sul server.</value>
+  </data>
+  <data name="ServerMap_NoListKeptFormat" xml:space="preserve">
+    <value>Questo server ora non invia una lista mod. Hai ancora "{0}" come l'hai scaricata l'ultima volta.
+Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cartella di configurazione del server.</value>
+  </data>
+  <data name="ServerMap_NoListPublished" xml:space="preserve">
+    <value>Questo server non pubblica una lista mod. Chi lo gestisce può pubblicarne una con "Pubblica su questo server" nella pagina Liste mod.</value>
+  </data>
+  <data name="ServerMap_KeyNeededForList" xml:space="preserve">
+    <value>Questo server vuole una chiave prima di inviare la sua lista. Chiedila a chi lo gestisce, poi inseriscila nelle Opzioni, sotto Connessione alla mappa server. La trova in servermap-key.txt, nella cartella di configurazione del mod.</value>
+  </data>
+  <data name="ServerMap_KeyNotAccepted" xml:space="preserve">
+    <value>Il server non ha accettato la chiave. Chiedi a chi lo gestisce quella attuale, potrebbe essere cambiata. Trattini e maiuscole non contano.</value>
+  </data>
+  <data name="ServerMap_NobodyReports" xml:space="preserve">
+    <value>Nessuno si è ancora segnalato a questo server. Le macchine compaiono qui quando usano TCF Mod Manager e scelgono di condividere.</value>
+  </data>
+  <data name="ServerMap_StatusNoList" xml:space="preserve">
+    <value>Nessuna lista mod da questo server con cui confrontare.</value>
+  </data>
+  <data name="ServerMap_StatusUnreadable" xml:space="preserve">
+    <value>Ha inviato una lista che questa app non sa leggere. Aggiorna TCF Mod Manager qui.</value>
+  </data>
   <data name="ServerMap_ServingOwnListShort" xml:space="preserve">
     <value>È la tua lista. Modificala nella pagina Liste mod, poi ripubblicala.</value>
   </data>
@@ -4550,9 +4566,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="ServerMap_Reconnect" xml:space="preserve">
     <value>Riconnetti</value>
-  </data>
-  <data name="ServerMap_UnreachableFormat" xml:space="preserve">
-    <value>Nessuna risposta da {0}:{1}. Il server potrebbe non essere in esecuzione, oppure l'indirizzo o la porta potrebbero essere sbagliati - sono gli stessi che usi nel launcher SPT.</value>
   </data>
   <data name="Sort_AuthorAscending" xml:space="preserve">
     <value>Per autore (A-Z)</value>
@@ -4831,7 +4844,7 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
     <value>Notifiche di aggiornamento</value>
   </data>
   <data name="Options_UpdateNotificationsDescription" xml:space="preserve">
-    <value>Finché l'app è aperta, chiede ogni tanto a The Forge dei mod che hai installato e mostra una notifica di Windows quando uno di loro ha una nuova versione. Vengono controllati solo i mod installati. Ogni versione viene annunciata una volta sola, e gli aggiornamenti che la pagina Installati mostra già quando attivi questa opzione non vengono annunciati.</value>
+    <value>Finché l'app è aperta, chiede ogni tanto a sp-mod dei mod che hai installato e mostra una notifica di Windows quando uno di loro ha una nuova versione. Vengono controllati solo i mod installati. Ogni versione viene annunciata una volta sola, e gli aggiornamenti che la pagina Installati mostra già quando attivi questa opzione non vengono annunciati.</value>
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Controlla ogni</value>
@@ -4912,10 +4925,10 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
     <value>Non controllato - aspetta che finiscano i download in corso.</value>
   </data>
   <data name="Options_UpdateCheckOffline" xml:space="preserve">
-    <value>Non controllato - impossibile raggiungere The Forge.</value>
+    <value>Non controllato - impossibile raggiungere sp-mod.</value>
   </data>
   <data name="Options_UpdateCheckRateLimited" xml:space="preserve">
-    <value>Non controllato - The Forge ha chiesto una pausa. Riprova tra un minuto.</value>
+    <value>Non controllato - sp-mod ha chiesto una pausa. Riprova tra un minuto.</value>
   </data>
   <data name="Options_UpdateCheckFailed" xml:space="preserve">
     <value>Il controllo non è riuscito. Il log in data\logs ha i dettagli.</value>
@@ -5046,9 +5059,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Macchine su questo server</value>
   </data>
-  <data name="ServerMap_MachinesEmpty" xml:space="preserve">
-    <value>Ancora nessuno si segnala a questo server. Una macchina compare qui quando qualcuno che usa TCF Mod Manager si connette e accetta di condividere ciò che ha installato. Le macchine senza TCF Mod Manager non compaiono mai.</value>
-  </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
     <value>Il mod Server Map di questo server è precedente alla 0.2.0. Può fornire la sua lista mod, ma non mostrare chi c'è. Chiedi a chi gestisce il server di aggiornare il mod.</value>
   </data>
@@ -5084,12 +5094,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>App aperta</value>
-  </data>
-  <data name="ServerMap_StandingNoList" xml:space="preserve">
-    <value>Questa installazione non ha una lista mod di questo server, quindi non c'è nulla con cui confrontare.</value>
-  </data>
-  <data name="ServerMap_StandingUnreadable" xml:space="preserve">
-    <value>Ha inviato una lista mod che questa versione dell'app non sa leggere. Aggiornare TCF Mod Manager qui dovrebbe risolvere.</value>
   </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>Non ha ancora inviato la sua lista mod.</value>
@@ -5165,9 +5169,6 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Condividere questa macchina con il server?</value>
-  </data>
-  <data name="ServerMap_ConsentMessageFormat" xml:space="preserve">
-    <value>{0} può mostrare a chiunque abbia la sua chiave il nome di questa macchina, quali mod sono installati e in che versione, e se il gioco è in esecuzione. Non viene inviato nulla finché non dici di sì, e puoi smettere in qualsiasi momento dalle Opzioni, cosa che rimuove anche questa macchina dalla mappa.</value>
   </data>
   <data name="ServerMap_ConsentAllow" xml:space="preserve">
     <value>Condividi</value>
