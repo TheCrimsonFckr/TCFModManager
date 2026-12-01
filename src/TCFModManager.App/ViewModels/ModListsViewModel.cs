@@ -441,6 +441,7 @@ public partial class ModListsViewModel : LocalizedViewModel
         _entrySort = EntrySorts[0];
 
         ApplySort();
+        HookKeepUp();
     }
 
     public ObservableCollection<ModListActionRowViewModel> PlanRows { get; } = [];
@@ -661,6 +662,7 @@ public partial class ModListsViewModel : LocalizedViewModel
         ClearPlan();
 
         OnPropertyChanged(nameof(SelectionIsFollowed));
+        OnPropertyChanged(nameof(SelectionIsKeptUp));
         OnPropertyChanged(nameof(PreviewLabel));
         OnPropertyChanged(nameof(PreviewToolTip));
         NotifyServedHere();

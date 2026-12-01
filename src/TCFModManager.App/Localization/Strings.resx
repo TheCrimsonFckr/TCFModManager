@@ -689,6 +689,20 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ModLists_ImportedNotice" xml:space="preserve">
     <value>This list came from someone else, so it stays exactly as they wrote it. Make a copy to change what's on it.</value>
   </data>
+  <data name="ModLists_KeptUpTitle" xml:space="preserve">
+    <value>Kept up automatically</value>
+    <comment>Mod lists page banner on the served list this install keeps up with (OPEN-81).</comment>
+  </data>
+  <data name="ModLists_KeptUpNotice" xml:space="preserve">
+    <value>The app applies this list for you each time it connects to the server: it installs and updates what the list names for this machine, and turns off what the list keeps off it. You don't need to apply it yourself.</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOff" xml:space="preserve">
+    <value>Turn off</value>
+    <comment>Button on the kept up automatically banner.</comment>
+  </data>
+  <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
+    <value>Stop keeping up with the server automatically. You can turn it back on on the Server map page or in Options.</value>
+  </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
     <value>Search this list...</value>
   </data>

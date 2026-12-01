@@ -2858,6 +2858,18 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ModLists_ImportedNotice" xml:space="preserve">
     <value>Diese Liste kommt von jemand anderem und bleibt daher genau so, wie sie geschrieben wurde. Mach eine Kopie, um ihren Inhalt zu ändern.</value>
   </data>
+  <data name="ModLists_KeptUpTitle" xml:space="preserve">
+    <value>Wird automatisch aktuell gehalten</value>
+  </data>
+  <data name="ModLists_KeptUpNotice" xml:space="preserve">
+    <value>Die App wendet diese Liste bei jeder Verbindung mit dem Server für dich an: Sie installiert und aktualisiert, was die Liste für diesen Rechner nennt, und deaktiviert, was die Liste von ihm fernhält. Du musst sie nicht selbst anwenden.</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOff" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
+    <value>Nicht mehr automatisch mit dem Server aktuell bleiben. Du kannst es auf der Seite Server-Map oder unter Optionen wieder einschalten.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Die Datei konnte nicht gelesen werden - {0}</value>
   </data>

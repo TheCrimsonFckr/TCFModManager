@@ -2858,6 +2858,18 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ModLists_ImportedNotice" xml:space="preserve">
     <value>Questa lista arriva da qualcun altro, quindi resta esattamente come l'ha scritta. Fanne una copia per cambiarne il contenuto.</value>
   </data>
+  <data name="ModLists_KeptUpTitle" xml:space="preserve">
+    <value>Seguita automaticamente</value>
+  </data>
+  <data name="ModLists_KeptUpNotice" xml:space="preserve">
+    <value>L'app applica questa lista per te ogni volta che si connette al server: installa e aggiorna ciò che la lista indica per questa macchina e disattiva ciò che la lista tiene lontano. Non serve applicarla tu.</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOff" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
+    <value>Smetti di seguire il server automaticamente. Puoi riattivarlo nella pagina Mappa server o in Opzioni.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Non è stato possibile leggere quel file - {0}</value>
   </data>

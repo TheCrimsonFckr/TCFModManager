@@ -2858,6 +2858,18 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ModLists_ImportedNotice" xml:space="preserve">
     <value>Cette liste vient de quelqu'un d'autre, elle reste donc exactement telle qu'il l'a écrite. Faites-en une copie pour en changer le contenu.</value>
   </data>
+  <data name="ModLists_KeptUpTitle" xml:space="preserve">
+    <value>Suivie automatiquement</value>
+  </data>
+  <data name="ModLists_KeptUpNotice" xml:space="preserve">
+    <value>L'application applique cette liste pour vous à chaque connexion au serveur : elle installe et met à jour ce que la liste indique pour cette machine, et désactive ce que la liste tient à l'écart. Vous n'avez pas besoin de l'appliquer vous-même.</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOff" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
+    <value>Ne plus suivre le serveur automatiquement. Vous pouvez le réactiver sur la page Carte du serveur ou dans Options.</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Impossible de lire ce fichier - {0}</value>
   </data>

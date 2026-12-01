@@ -1441,6 +1441,21 @@
 
                         <ui:InfoBar
                             Margin="6,0,6,8"
+                            Severity="Warning"
+                            IsClosable="False"
+                            IsOpen="{Binding SelectionIsKeptUp, Mode=OneWay}"
+                            Title="{loc:Str ModLists_KeptUpTitle}"
+                            Message="{loc:Str ModLists_KeptUpNotice}">
+                            <ui:Button
+                                Margin="0,0,0,4"
+                                Icon="{ui:SymbolIcon Dismiss24}"
+                                Content="{loc:Str ModLists_KeptUpTurnOff}"
+                                ToolTip="{loc:Str ModLists_KeptUpTurnOffToolTip}"
+                                Command="{Binding TurnOffKeepUpCommand}" />
+                        </ui:InfoBar>
+
+                        <ui:InfoBar
+                            Margin="6,0,6,8"
                             Severity="Informational"
                             IsClosable="False"
                             IsOpen="{Binding SelectionIsImported, Mode=OneWay}"

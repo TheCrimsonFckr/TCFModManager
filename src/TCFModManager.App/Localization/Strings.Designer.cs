@@ -193,6 +193,10 @@ internal static class Strings
     internal static string ModLists_ServeScopeFormat => LocalizationService.Get("ModLists_ServeScopeFormat");
     internal static string ModLists_UnpublishedFormat => LocalizationService.Get("ModLists_UnpublishedFormat");
     internal static string ModLists_ImportedNotice => LocalizationService.Get("ModLists_ImportedNotice");
+    internal static string ModLists_KeptUpTitle => LocalizationService.Get("ModLists_KeptUpTitle");
+    internal static string ModLists_KeptUpNotice => LocalizationService.Get("ModLists_KeptUpNotice");
+    internal static string ModLists_KeptUpTurnOff => LocalizationService.Get("ModLists_KeptUpTurnOff");
+    internal static string ModLists_KeptUpTurnOffToolTip => LocalizationService.Get("ModLists_KeptUpTurnOffToolTip");
     internal static string ModLists_EntrySearchPlaceholder => LocalizationService.Get("ModLists_EntrySearchPlaceholder");
     internal static string ModLists_EntrySearchToolTip => LocalizationService.Get("ModLists_EntrySearchToolTip");
     internal static string ModLists_ScopeFilterToolTip => LocalizationService.Get("ModLists_ScopeFilterToolTip");

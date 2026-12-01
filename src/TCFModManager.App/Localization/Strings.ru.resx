@@ -3005,6 +3005,18 @@
   <data name="ModLists_ImportedNotice" xml:space="preserve">
     <value>Этот список пришёл от другого человека, поэтому остаётся ровно таким, каким его составили. Сделайте копию, чтобы менять его состав.</value>
   </data>
+  <data name="ModLists_KeptUpTitle" xml:space="preserve">
+    <value>Применяется автоматически</value>
+  </data>
+  <data name="ModLists_KeptUpNotice" xml:space="preserve">
+    <value>Приложение применяет этот список за вас при каждом подключении к серверу: устанавливает и обновляет то, что список указывает для этого компьютера, и отключает то, что список держит вне его. Применять его вручную не нужно.</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOff" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+  <data name="ModLists_KeptUpTurnOffToolTip" xml:space="preserve">
+    <value>Больше не следовать за сервером автоматически. Это можно снова включить на странице «Карта сервера» или в разделе «Параметры».</value>
+  </data>
   <data name="ModLists_ImportReadFailedFormat" xml:space="preserve">
     <value>Не удалось прочитать этот файл - {0}</value>
   </data>
