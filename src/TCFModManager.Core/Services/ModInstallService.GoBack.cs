@@ -66,6 +66,7 @@ public sealed partial class ModInstallService
         manifest.Mods.RemoveAll(m => m.ModId == old.ModId && m.IsAddon == old.IsAddon);
         manifest.Mods.Add(old);
         manifestService.Save(manifest);
+        _uninstalled.Forget(old.ModId, old.IsAddon);
 
         var blocked = new List<string>();
         var back = PutBackMoved(installPath, folder, log, blocked);

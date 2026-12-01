@@ -140,9 +140,11 @@ public sealed class MapMachineViewModel : LocalizedViewModel
         get
         {
             if (_standing is null) return ModStatus.Unknown;
-            if (_standing.Behind.Any(a => a.Kind == ModListActionKind.Install)) return ModStatus.NotInstalled;
-            if (_standing.Behind.Count > 0 || _standing.ScopedOff.Count > 0) return ModStatus.UpdateAvailable;
-            if (_standing.Manual.Count > 0) return ModStatus.NoCompatibleVersion;
+
+            var counted = CountedNeeds();
+            if (counted.Any(a => a.Kind == ModListActionKind.Install)) return ModStatus.NotInstalled;
+            if (counted.Any(a => a.Kind is ModListActionKind.Update or ModListActionKind.Enable or ModListActionKind.Disable)) return ModStatus.UpdateAvailable;
+            if (counted.Any(a => a.Kind == ModListActionKind.Manual)) return ModStatus.NoCompatibleVersion;
             return ModStatus.Installed;
         }
     }
@@ -157,7 +159,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
             if (_machine.InventoryUnreadable) return Strings.ServerMap_StatusUnreadable;
             if (_standing is null) return Strings.ServerMap_StandingNotReported;
 
-            var needs = NeedActions().Count;
+            var needs = CountedNeeds().Count;
 
             return needs == 0
                 ? Strings.ServerMap_CardUpToDate(_standing.Expected, _standing.Expected, _list.Name)
@@ -174,7 +176,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     // own list would sweep every server mod off the box.
     //
     public bool CanReview =>
-        IsYou && _list is { Origin: ModListOrigin.Server } && _standing is { UpToDate: false } && !ServerAutoUpdater.KeepsUp(_list);
+        IsYou && _list is { Origin: ModListOrigin.Server } && CountedNeeds().Count > 0 && !ServerAutoUpdater.KeepsUp(_list);
 
     public IRelayCommand ReviewCommand { get; }
 
@@ -250,7 +252,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
         return _standing.Behind
             .Concat(_standing.Manual)
             .Concat(_standing.ScopedOff)
-            .OrderBy(a => a.Kind switch
+            .OrderBy(a => RemovedHere(a) ? 5 : a.Kind switch
             {
                 ModListActionKind.Install => 0,
                 ModListActionKind.Update => 1,
@@ -262,9 +264,13 @@ public sealed class MapMachineViewModel : LocalizedViewModel
             .ToList();
     }
 
-    private static MapModRow NeedRow(ModListAction action)
+    private bool RemovedHere(ModListAction action) => IsYou && ModListActionWording.RemovedHere(action);
+
+    private List<ModListAction> CountedNeeds() => [.. NeedActions().Where(a => !RemovedHere(a))];
+
+    private MapModRow NeedRow(ModListAction action)
     {
-        var (status, tone, icon) = ModListActionWording.Status(action);
+        var (status, tone, icon) = ModListActionWording.Status(action, RemovedHere(action));
         return new MapModRow(action.Name, "", status, tone, icon);
     }
 

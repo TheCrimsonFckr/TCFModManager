@@ -2148,6 +2148,30 @@
   <data name="Installed_RemoveToolTip" xml:space="preserve">
     <value>Удалить этот мод</value>
   </data>
+  <data name="ModStatus_Removed" xml:space="preserve">
+    <value>Удалён вами</value>
+  </data>
+  <data name="ModLists_StatusRemoved" xml:space="preserve">
+    <value>Удалён</value>
+  </data>
+  <data name="Installed_RemoveFromListsHeading" xml:space="preserve">
+    <value>Убрать также из этих списков модов</value>
+  </data>
+  <data name="Installed_RemoveFromListsExplain" xml:space="preserve">
+    <value>Список, в котором ещё есть удалённый мод, установит его снова при применении.</value>
+  </data>
+  <data name="Installed_TakenOffListsFormat" xml:space="preserve">
+    <value>Убран из: {0}.</value>
+  </data>
+  <data name="ModLists_ChipRemoved_one" xml:space="preserve">
+    <value>{0} удалён</value>
+  </data>
+  <data name="ModLists_ChipRemoved_few" xml:space="preserve">
+    <value>{0} удалены</value>
+  </data>
+  <data name="ModLists_ChipRemoved_many" xml:space="preserve">
+    <value>{0} удалены</value>
+  </data>
   <data name="Installed_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Страница будет открываться с теми фильтрами, сортировкой, видом и числом карточек на страницу, что выбраны сейчас. Поле поиска в это не входит. Сбросить это можно на странице Параметры.</value>
   </data>

@@ -2043,6 +2043,27 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Installed_RemoveToolTip" xml:space="preserve">
     <value>Rimuovi questo mod</value>
   </data>
+  <data name="ModStatus_Removed" xml:space="preserve">
+    <value>L'hai rimosso</value>
+  </data>
+  <data name="ModLists_StatusRemoved" xml:space="preserve">
+    <value>Rimosso</value>
+  </data>
+  <data name="Installed_RemoveFromListsHeading" xml:space="preserve">
+    <value>Togli anche da queste liste mod</value>
+  </data>
+  <data name="Installed_RemoveFromListsExplain" xml:space="preserve">
+    <value>Una lista che nomina ancora una mod rimossa la reinstalla quando viene applicata.</value>
+  </data>
+  <data name="Installed_TakenOffListsFormat" xml:space="preserve">
+    <value>Tolto da {0}.</value>
+  </data>
+  <data name="ModLists_ChipRemoved_one" xml:space="preserve">
+    <value>{0} rimosso</value>
+  </data>
+  <data name="ModLists_ChipRemoved_other" xml:space="preserve">
+    <value>{0} rimossi</value>
+  </data>
   <data name="Installed_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Apre questa pagina con i filtri, l'ordinamento, la vista e gli elementi per pagina impostati adesso. La casella di ricerca non è inclusa. Da Opzioni puoi azzerarlo.</value>
   </data>

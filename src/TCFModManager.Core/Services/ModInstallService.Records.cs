@@ -44,6 +44,7 @@ public sealed partial class ModInstallService
         current.Mods.RemoveAll(target.Matches);
         current.Mods.Add(record);
         manifestService.Save(current);
+        _uninstalled.Forget(record.ModId, record.IsAddon);
 
         return record;
     }

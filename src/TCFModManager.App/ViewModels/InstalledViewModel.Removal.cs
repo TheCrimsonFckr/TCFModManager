@@ -45,6 +45,7 @@ public partial class InstalledViewModel
         var offer = await ProfileCleanOffer.ForCardsAsync(leaving, removing: true);
         IsCheckingProfiles = false;
         StatusMessage = null;
+        var listPicks = ListPicksFor(leaving);
 
         if (mod.IsAppManaged && mod.ModId is { } modId)
         {
@@ -86,7 +87,8 @@ public partial class InstalledViewModel
                     LeftoverSections(mod, leftovers),
                     detail,
                     configs.Count + leftoverConfigs.Count,
-                    offer) is not { } configAction)
+                    offer,
+                    listPicks) is not { } configAction)
             {
                 return;
             }
@@ -107,6 +109,7 @@ public partial class InstalledViewModel
                         result.ConfigsFolder ?? leftoverKept.Folder, shown),
                     removedAddons);
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
+                if (TakeOffLists(leaving, listPicks) is { } taken) StatusMessage = Sentences(StatusMessage, taken);
                 ModRemoved?.Invoke(this, EventArgs.Empty);
             }
             catch (ModInstallException ex)
@@ -150,7 +153,8 @@ public partial class InstalledViewModel
                     [new(null, [.. HandRemovalShown(mod, paths.Select(p => p!))])],
                     [],
                     configs.Count,
-                    offer) is not { } configAction)
+                    offer,
+                    listPicks) is not { } configAction)
             {
                 return;
             }
@@ -177,6 +181,7 @@ public partial class InstalledViewModel
                 StatusMessage = WithRemovedAddons(
                     DescribeRemoval(mod.DisplayTitle, failedFiles: 0, kept.Count, kept.Folder, held: held is not null), removedAddons);
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
+                if (TakeOffLists(leaving, listPicks) is { } taken) StatusMessage = Sentences(StatusMessage, taken);
                 ModRemoved?.Invoke(this, EventArgs.Empty);
             }
             catch (ModInstallException ex)
@@ -194,6 +199,41 @@ public partial class InstalledViewModel
         }
 
         await ScanAsync();
+    }
+
+    private static AskPicks? ListPicksFor(IEnumerable<InstalledModCardViewModel> leaving)
+    {
+        var candidates = leaving.Select(ModListCandidates.From).ToList();
+
+        var picks = AppServices.ModLists.Load().Lists
+            .Where(l => l is { IsEditable: true, IsSnapshot: false }
+                && candidates.Any(c => ModListMembership.EntriesNaming(l, c).Count > 0))
+            .OrderBy(l => l.Name, StringComparer.CurrentCultureIgnoreCase)
+            .Select(l => new AskPick { Text = l.Name, Tag = l.Id })
+            .ToList();
+
+        return picks.Count == 0 ? null : new AskPicks(Strings.Installed_RemoveFromListsHeading, Strings.Installed_RemoveFromListsExplain, picks);
+    }
+
+    private static string? TakeOffLists(IEnumerable<InstalledModCardViewModel> removed, AskPicks? picks)
+    {
+        if (picks is null) return null;
+
+        var candidates = removed.Select(ModListCandidates.From).ToList();
+        var taken = new List<string>();
+
+        foreach (var pick in picks.Items.Where(p => p.IsChecked))
+        {
+            if (pick.Tag is not Guid id || AppServices.ModLists.Find(id) is not { IsEditable: true } list) continue;
+
+            var going = candidates.SelectMany(c => ModListMembership.EntriesNaming(list, c)).ToHashSet();
+            if (going.Count == 0) continue;
+
+            AppServices.ModLists.ReplaceEntries(list.Id, list.Entries.Where(e => !going.Contains(e)));
+            taken.Add(list.Name);
+        }
+
+        return taken.Count == 0 ? null : Text(Strings.Installed_TakenOffListsFormat, TextLists.Join(taken));
     }
 
     internal async Task<bool> RemoveAddonAsync(int addonId)
@@ -294,6 +334,8 @@ public partial class InstalledViewModel
         if (profileMods.Count > 0) sections.Add(new(Strings.Installed_RemoveSelectedProfileHeading, profileMods));
         if (leftTwice.Count > 0) sections.Add(new(Strings.Installed_RemoveSelectedTwiceHeading, leftTwice));
 
+        var listPicks = ListPicksFor(targets);
+
         var detail = new List<string>();
         if (profileMods.Count > 0 || losses.Count > 0) detail.Add(Strings.Installed_ProfileUndoMany);
         detail.AddRange(offer.Notes);
@@ -306,6 +348,7 @@ public partial class InstalledViewModel
             Lead = Strings.Installed_RemoveSelectedLead,
             Sections = sections,
             Picks = offer.PickList,
+            MorePicks = listPicks,
             Detail = detail,
             Footnote = Text(Strings.Installed_RemoveSelectedConfigsKeptFormat, AppPaths.LegacyConfigsDirectory),
             First = Strings.Installed_Remove,
@@ -373,6 +416,7 @@ public partial class InstalledViewModel
         }
 
         var cleaned = removed > 0 ? await offer.CleanAsync() : null;
+        var taken = TakeOffLists(targets.Where(t => !failed.Contains(t.DisplayTitle)), listPicks);
         if (removed > 0) ModRemoved?.Invoke(this, EventArgs.Empty);
 
         await ScanAsync();
@@ -380,6 +424,7 @@ public partial class InstalledViewModel
         var message = Text(Strings.Installed_RemovedSelectedFormat, removed, targets.Count + cardless.Values.Sum(r => r.Count));
         if (failed.Count > 0) message = Sentences(message, Text(Strings.Installed_RemoveSelectedFailedFormat, TextLists.Join(failed)));
         if (cleaned is not null) message = Sentences(message, cleaned);
+        if (taken is not null) message = Sentences(message, taken);
         StatusMessage = message;
     }
 
@@ -699,7 +744,7 @@ public partial class InstalledViewModel
     /// them in the same window. Returns null when the user backed out.</summary>
     private static ConfigAction? ConfirmRemoval(
         InstalledModCardViewModel mod, string lead, IReadOnlyList<AskSection> sections, IReadOnlyList<string> detail, int configCount,
-        ProfileCleanOffer offer)
+        ProfileCleanOffer offer, AskPicks? listPicks)
     {
         var losses = offer.Losses;
         var profile = losses.Count > 0 || ChangesProfile(mod);
@@ -723,6 +768,7 @@ public partial class InstalledViewModel
             Lead = lead,
             Sections = sections,
             Picks = offer.PickList,
+            MorePicks = listPicks,
             Detail = lines,
             Footnote = hasConfigs ? Text(Strings.Installed_RemoveConfigsGoFormat, AppPaths.LegacyConfigsDirectory) : null,
             First = hasConfigs ? Strings.Installed_RemoveKeepConfigs : Strings.Installed_Remove,

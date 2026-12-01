@@ -22,8 +22,13 @@ public static class ModListActionWording
 
     public const string DisabledGlyph = "PlugDisconnected24";
 
-    public static (string Status, string Tone, string Icon) Status(ModListAction action) => action.Kind switch
+    public static bool RemovedHere(ModListAction action) =>
+        action is { Kind: ModListActionKind.Install, ModId: { } id } && AppServices.UninstalledMods.Contains(id, action.IsAddon);
+
+    public static (string Status, string Tone, string Icon) Status(ModListAction action, bool removedHere = false) => action.Kind switch
     {
+        ModListActionKind.Install when removedHere =>
+            (Strings.ModLists_StatusRemoved, "Neutral", ModStatusDisplay.Glyph(ModStatus.Removed)),
         ModListActionKind.Install =>
             (Strings.ModLists_StatusMissing, "Bad", ModStatusDisplay.Glyph(ModStatus.NotInstalled)),
         ModListActionKind.Update when action.IsRepair =>

@@ -25,6 +25,7 @@ public static class ModStatusWording
         ModStatus.Disabled => Strings.ModStatus_Disabled,
         ModStatus.TooNew => Strings.ModStatus_TooNew,
         ModStatus.InstalledAnyway => Strings.ModStatus_InstalledAnyway,
+        ModStatus.Removed => Strings.ModStatus_Removed,
         _ => Strings.ModStatus_Conflict,
     };
 }

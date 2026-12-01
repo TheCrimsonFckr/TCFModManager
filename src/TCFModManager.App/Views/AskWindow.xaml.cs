@@ -69,6 +69,8 @@ public sealed class AskRequest
 
     public AskPicks? Picks { get; init; }
 
+    public AskPicks? MorePicks { get; init; }
+
     public IReadOnlyList<string> Detail { get; init; } = [];
 
     public string? Footnote { get; init; }
@@ -105,6 +107,9 @@ public partial class AskWindow : FluentWindow
 
         if (request.Picks is { Items.Count: > 0 } picks) PickPanel.DataContext = picks;
         else PickPanel.Visibility = Visibility.Collapsed;
+
+        if (request.MorePicks is { Items.Count: > 0 } more) MorePickPanel.DataContext = more;
+        else MorePickPanel.Visibility = Visibility.Collapsed;
         DetailList.ItemsSource = request.Detail;
 
         if (string.IsNullOrEmpty(request.Footnote)) FootnoteText.Visibility = Visibility.Collapsed;

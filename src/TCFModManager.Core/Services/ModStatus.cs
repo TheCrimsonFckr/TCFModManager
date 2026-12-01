@@ -34,6 +34,9 @@ public enum ModStatus
 
     // An addon installed anyway, though its listed range doesn't include its mod's version (OPEN-37).
     InstalledAnyway,
+
+    // Not on disk because this install removed it on purpose.
+    Removed,
 }
 
 // The icon for a <see cref="ModStatus"/>, kept in one place so the pages can't drift apart.
@@ -51,6 +54,7 @@ public static class ModStatusDisplay
         ModStatus.Disabled => "PlugDisconnected24",
         ModStatus.TooNew => "Warning24",
         ModStatus.InstalledAnyway => "Warning24",
+        ModStatus.Removed => "Delete24",
         _ => "ErrorCircle24",
     };
 }

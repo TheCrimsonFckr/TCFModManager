@@ -280,6 +280,7 @@ public sealed partial class ModInstallService
         var manifest = manifestService.Load();
         manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
         manifestService.Save(manifest);
+        if (kind != RemovalKind.ReplacedByUpdate) _uninstalled.Add(record.ModId, record.IsAddon);
 
         var holding = _removed.Finish(session);
 

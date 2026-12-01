@@ -441,7 +441,7 @@ public partial class ModListsViewModel
             ? title
             : action.Name;
 
-        var (status, tone, icon) = ModListActionWording.Status(action);
+        var (status, tone, icon) = ModListActionWording.Status(action, ModListActionWording.RemovedHere(action));
 
         return new ModListActionRowViewModel(
             Label(action),
@@ -465,11 +465,13 @@ public partial class ModListsViewModel
     private static IEnumerable<PlanChip> Chips(ModListPlan plan)
     {
         var repairs = plan.Update.Count(a => a.IsRepair);
+        var removed = plan.Install.Count(ModListActionWording.RemovedHere);
         var behind = plan.Behind.Count(a => a.Kind == ModListActionKind.Keep);
 
         (int Count, Func<int, string> Text, string Tone, string Icon)[] chips =
         [
-            (plan.Install.Count(), n => Strings.ModLists_ChipMissing(n), "Bad", ModStatusDisplay.Glyph(ModStatus.NotInstalled)),
+            (plan.Install.Count() - removed, n => Strings.ModLists_ChipMissing(n), "Bad", ModStatusDisplay.Glyph(ModStatus.NotInstalled)),
+            (removed, n => Strings.ModLists_ChipRemoved(n), "Neutral", ModStatusDisplay.Glyph(ModStatus.Removed)),
             (plan.Update.Count() - repairs, n => Strings.ModLists_ChipDifferentVersion(n), "Warn",
                 ModStatusDisplay.Glyph(ModStatus.UpdateAvailable)),
             (repairs, n => Strings.ModLists_ChipHalfInstalled(n), "Warn", "ErrorCircle24"),

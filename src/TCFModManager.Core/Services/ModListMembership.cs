@@ -55,6 +55,12 @@ public static class ModListMembership
         IReadOnlyList<ModListCandidate> installed) =>
         [.. Build(lists, installed).Select(ls => (IReadOnlyList<string>)[.. ls.Select(l => l.Name)])];
 
+    public static IReadOnlyList<ModListEntry> EntriesNaming(ModList list, ModListCandidate installed) =>
+        [.. ModListPlanner.Build(list, [installed]).Actions
+            .Where(a => a.Kind is not (ModListActionKind.Disable or ModListActionKind.Pinned)
+                && ReferenceEquals(a.Installed, installed) && a.Entry is not null)
+            .Select(a => a.Entry!)];
+
     private sealed class ByReference : IEqualityComparer<ModListCandidate>
     {
         public static readonly ByReference Instance = new();

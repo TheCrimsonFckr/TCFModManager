@@ -13,9 +13,12 @@ public sealed partial class ModInstallService(
     ModConfigOptionsStore? configOptions = null,
     RemovedMods? removedMods = null,
     InstallJournal? installJournal = null,
-    ProfileBackups? profileBackups = null)
+    ProfileBackups? profileBackups = null,
+    UninstalledModStore? uninstalledMods = null)
 {
     private readonly RemovedMods _removed = removedMods ?? new RemovedMods();
+
+    private readonly UninstalledModStore _uninstalled = uninstalledMods ?? new UninstalledModStore();
 
     private readonly InstallJournal _journal = installJournal ?? InstallJournal.Beside(manifestService);
 

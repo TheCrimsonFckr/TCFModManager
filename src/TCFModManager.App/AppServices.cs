@@ -59,7 +59,9 @@ internal static class AppServices
     public static ProfileBackups ProfileBackups { get; } = new();
 
     // Places (and removes) a mod's files in the SPT install.
-    public static ModInstallService ModInstall { get; } = new(Downloads, InstallManifest, profileBackups: ProfileBackups);
+    public static UninstalledModStore UninstalledMods { get; } = new();
+
+    public static ModInstallService ModInstall { get; } = new(Downloads, InstallManifest, profileBackups: ProfileBackups, uninstalledMods: UninstalledMods);
 
     // Monitor mode's saved archives and what each would place - Data\downloads.json.
     public static DownloadLedgerService DownloadLedger { get; } = new();

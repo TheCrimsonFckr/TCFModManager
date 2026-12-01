@@ -2043,6 +2043,27 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Installed_RemoveToolTip" xml:space="preserve">
     <value>Diesen Mod entfernen</value>
   </data>
+  <data name="ModStatus_Removed" xml:space="preserve">
+    <value>Von dir entfernt</value>
+  </data>
+  <data name="ModLists_StatusRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Installed_RemoveFromListsHeading" xml:space="preserve">
+    <value>Auch von diesen Modlisten nehmen</value>
+  </data>
+  <data name="Installed_RemoveFromListsExplain" xml:space="preserve">
+    <value>Eine Liste, die eine entfernte Mod noch nennt, installiert sie beim Anwenden wieder.</value>
+  </data>
+  <data name="Installed_TakenOffListsFormat" xml:space="preserve">
+    <value>Von {0} genommen.</value>
+  </data>
+  <data name="ModLists_ChipRemoved_one" xml:space="preserve">
+    <value>{0} entfernt</value>
+  </data>
+  <data name="ModLists_ChipRemoved_other" xml:space="preserve">
+    <value>{0} entfernt</value>
+  </data>
   <data name="Installed_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Öffnet diese Seite mit den Filtern, der Sortierung, der Ansicht und der Anzahl pro Seite, die gerade eingestellt sind. Das Suchfeld gehört nicht dazu. Unter Optionen lässt sich das wieder zurücksetzen.</value>
   </data>

@@ -94,6 +94,13 @@ internal static class Strings
     internal static string Installed_SortOutToolTip => LocalizationService.Get("Installed_SortOutToolTip");
     internal static string Installed_Remove => LocalizationService.Get("Installed_Remove");
     internal static string Installed_RemoveToolTip => LocalizationService.Get("Installed_RemoveToolTip");
+    internal static string ModStatus_Removed => LocalizationService.Get("ModStatus_Removed");
+    internal static string ModLists_StatusRemoved => LocalizationService.Get("ModLists_StatusRemoved");
+    internal static string Installed_RemoveFromListsHeading => LocalizationService.Get("Installed_RemoveFromListsHeading");
+    internal static string Installed_RemoveFromListsExplain => LocalizationService.Get("Installed_RemoveFromListsExplain");
+    internal static string Installed_TakenOffListsFormat => LocalizationService.Get("Installed_TakenOffListsFormat");
+    internal static string ModLists_ChipRemoved(int count, params object?[] values) =>
+        LocalizationService.Plural("ModLists_ChipRemoved", count, values);
     internal static string Installed_DisabledTag => LocalizationService.Get("Installed_DisabledTag");
     internal static string Installed_GroupExpandToolTip => LocalizationService.Get("Installed_GroupExpandToolTip");
     internal static string Installed_GroupEnableToolTip => LocalizationService.Get("Installed_GroupEnableToolTip");

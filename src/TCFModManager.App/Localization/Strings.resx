@@ -375,6 +375,27 @@
   <data name="Installed_RemoveToolTip" xml:space="preserve">
     <value>Remove this mod</value>
   </data>
+  <data name="ModStatus_Removed" xml:space="preserve">
+    <value>You removed this</value>
+  </data>
+  <data name="ModLists_StatusRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="Installed_RemoveFromListsHeading" xml:space="preserve">
+    <value>Take off these mod lists too</value>
+  </data>
+  <data name="Installed_RemoveFromListsExplain" xml:space="preserve">
+    <value>A list still naming a removed mod installs it again when applied.</value>
+  </data>
+  <data name="Installed_TakenOffListsFormat" xml:space="preserve">
+    <value>Taken off {0}.</value>
+  </data>
+  <data name="ModLists_ChipRemoved_one" xml:space="preserve">
+    <value>{0} removed</value>
+  </data>
+  <data name="ModLists_ChipRemoved_other" xml:space="preserve">
+    <value>{0} removed</value>
+  </data>
   <data name="Installed_DisabledTag" xml:space="preserve">
     <value>DISABLED</value>
     <comment>A tag drawn over a disabled mod's card. Upper case in English for emphasis - use whatever reads as emphatic in yours, and keep it short: it sits in a small badge.</comment>
