@@ -3193,6 +3193,11 @@ internal static class Strings
     internal static string Options_AnimationsFollowWindows => LocalizationService.Get("Options_AnimationsFollowWindows");
     internal static string Options_AnimationsOn => LocalizationService.Get("Options_AnimationsOn");
     internal static string Options_AnimationsOff => LocalizationService.Get("Options_AnimationsOff");
+    internal static string Options_UiScaleHeader => LocalizationService.Get("Options_UiScaleHeader");
+    internal static string Options_UiScaleHint => LocalizationService.Get("Options_UiScaleHint");
+    internal static string Options_UiScalePercent => LocalizationService.Get("Options_UiScalePercent");
+    internal static string Options_UiScaleMatchWindows => LocalizationService.Get("Options_UiScaleMatchWindows");
+    internal static string Options_UiScaleAboveMax => LocalizationService.Get("Options_UiScaleAboveMax");
     internal static string Play_MissingNeeds(int count, params object?[] values) =>
         LocalizationService.Plural("Play_MissingNeeds", count, values);
     internal static string Play_MissingNeedsHint => LocalizationService.Get("Play_MissingNeedsHint");

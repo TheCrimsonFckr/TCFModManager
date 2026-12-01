@@ -11605,7 +11605,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Options row.</comment>
   </data>
   <data name="Options_UiScaleHint" xml:space="preserve">
-    <value>Makes the app's text, icons and windows bigger. Match Windows text size uses the Text size setting in Windows' Accessibility settings.</value>
+    <value>Makes the app's text, icons and windows bigger. Ctrl+= and Ctrl+- change it anywhere in the app, and Ctrl+0 puts it back to 100%. Match Windows text size uses the Text size setting in Windows' Accessibility settings.</value>
     <comment>Options row hint.</comment>
   </data>
   <data name="Options_UiScalePercent" xml:space="preserve">
@@ -11619,6 +11619,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Options_UiScaleAboveMax" xml:space="preserve">
     <value>Windows text size is {0}%. The app goes up to {1}%.</value>
     <comment>Note under the Size of text and icons row. {0} is Windows' text size, {1} is the largest size the app offers, both whole percentages.</comment>
+  </data>
+  <data name="UiScale_SizeChanged" xml:space="preserve">
+    <value>Size {0}%</value>
+    <comment>Shown briefly when Ctrl+= / Ctrl+- / Ctrl+0 or Ctrl+mouse wheel changes the size of text and icons. {0} is a whole percentage.</comment>
   </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} mod needs a mod that isn't installed or is switched off</value>

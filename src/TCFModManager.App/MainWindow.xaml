@@ -483,5 +483,12 @@
             x:Name="RootContentDialogPresenter"
             Grid.Row="0"
             Grid.RowSpan="4" />
+
+        <ui:SnackbarPresenter
+            x:Name="RootSnackbarPresenter"
+            Grid.Row="0"
+            Grid.RowSpan="4"
+            Margin="24,0,24,24"
+            VerticalAlignment="Bottom" />
     </Grid>
 </ui:FluentWindow>

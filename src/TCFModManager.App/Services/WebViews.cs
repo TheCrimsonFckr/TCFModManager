@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Interop;
 using Microsoft.Web.WebView2.Core;
@@ -22,6 +23,7 @@ public static class WebViews
     private static Task<CoreWebView2Environment>? _environment;
     private static Task<CoreWebView2CookieManager?>? _cookies;
     private static CoreWebView2Controller? _cookieController;
+    private static readonly ConditionalWeakTable<WebView2, object> FollowingUiScale = new();
 
     public static bool IsAvailable
     {
@@ -61,6 +63,8 @@ public static class WebViews
 
             core.Settings.IsPasswordAutosaveEnabled = false;
             core.Settings.IsGeneralAutofillEnabled = false;
+            core.Settings.IsZoomControlEnabled = false;
+            FollowUiScale(view);
             return true;
         }
         catch (Exception ex) when (ex is WebView2RuntimeNotFoundException or InvalidOperationException or ArgumentException or System.Runtime.InteropServices.COMException or UnauthorizedAccessException)
@@ -68,6 +72,26 @@ public static class WebViews
             AppLog.Warn("WebView", $"could not start a web view: {ex.Message}");
             return false;
         }
+    }
+
+    private static void FollowUiScale(WebView2 view)
+    {
+        view.ZoomFactor = UiScale.Factor;
+
+        if (FollowingUiScale.TryGetValue(view, out _)) return;
+        FollowingUiScale.Add(view, view);
+
+        void Apply(object? sender, EventArgs e) => view.ZoomFactor = UiScale.Factor;
+
+        if (view.IsLoaded) UiScale.Changed += Apply;
+
+        view.Loaded += (_, _) =>
+        {
+            view.ZoomFactor = UiScale.Factor;
+            UiScale.Changed -= Apply;
+            UiScale.Changed += Apply;
+        };
+        view.Unloaded += (_, _) => UiScale.Changed -= Apply;
     }
 
     /// <summary>The shared profile's cookies, read through a hidden web view on the main window. Null

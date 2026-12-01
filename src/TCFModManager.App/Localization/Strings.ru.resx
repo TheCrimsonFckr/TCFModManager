@@ -9930,7 +9930,7 @@
     <value>Размер текста и значков</value>
   </data>
   <data name="Options_UiScaleHint" xml:space="preserve">
-    <value>Увеличивает текст, значки и окна приложения. «Как размер текста в Windows» следует настройке «Размер текста» в разделе «Специальные возможности» Windows.</value>
+    <value>Увеличивает текст, значки и окна приложения. Ctrl+= и Ctrl+- меняют его в любом месте приложения, а Ctrl+0 возвращает 100%. «Как размер текста в Windows» следует настройке «Размер текста» в разделе «Специальные возможности» Windows.</value>
   </data>
   <data name="Options_UiScalePercent" xml:space="preserve">
     <value>{0}%</value>
@@ -9940,6 +9940,9 @@
   </data>
   <data name="Options_UiScaleAboveMax" xml:space="preserve">
     <value>Размер текста в Windows — {0}%. Приложение увеличивает только до {1}%.</value>
+  </data>
+  <data name="UiScale_SizeChanged" xml:space="preserve">
+    <value>Размер {0}%</value>
   </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} мод требует мод, который не установлен или выключен</value>

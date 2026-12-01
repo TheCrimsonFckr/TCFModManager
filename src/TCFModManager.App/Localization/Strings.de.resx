@@ -9543,7 +9543,7 @@ Die Details stehen im Log:
     <value>Größe von Text und Symbolen</value>
   </data>
   <data name="Options_UiScaleHint" xml:space="preserve">
-    <value>Macht Text, Symbole und Fenster der App größer. Wie Windows-Textgröße nutzt die Einstellung Textgröße unter Barrierefreiheit in Windows.</value>
+    <value>Macht Text, Symbole und Fenster der App größer. Strg++ und Strg+- ändern sie überall in der App, Strg+0 stellt 100 % wieder her. Wie Windows-Textgröße nutzt die Einstellung Textgröße unter Barrierefreiheit in Windows.</value>
   </data>
   <data name="Options_UiScalePercent" xml:space="preserve">
     <value>{0} %</value>
@@ -9553,6 +9553,9 @@ Die Details stehen im Log:
   </data>
   <data name="Options_UiScaleAboveMax" xml:space="preserve">
     <value>Die Windows-Textgröße ist {0} %. Die App geht bis {1} %.</value>
+  </data>
+  <data name="UiScale_SizeChanged" xml:space="preserve">
+    <value>Größe {0} %</value>
   </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} Mod braucht einen Mod, der nicht installiert oder ausgeschaltet ist</value>

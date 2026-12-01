@@ -27,6 +27,7 @@ public partial class MainWindow : FluentWindow
         InitializeComponent();
 
         WindowScaling.Attach(this);
+        UiScaleKeys.UseSnackbars(RootSnackbarPresenter);
 
         // Before the window is shown, not on Loaded: WindowStartupLocation reads Width/Height while
         // it decides where to put the window, and by Loaded it has already decided. This also wires

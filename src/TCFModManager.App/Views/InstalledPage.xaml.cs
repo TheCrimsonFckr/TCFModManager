@@ -45,6 +45,7 @@ public partial class InstalledPage : Page
     private HwndSource? _dragWheelSource;
 
     private const int WmMouseWheel = 0x020A;
+    private const long MkControl = 0x0008;
 
     public InstalledPage()
     {
@@ -385,6 +386,8 @@ public partial class InstalledPage : Page
     // ItemsControl in its own ScrollViewer rather than a ListBox.
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         // The Filters panel scrolls itself when the window is too short for it.
         if (_filters.Contains(e.OriginalSource)) return;
 
@@ -607,6 +610,12 @@ public partial class InstalledPage : Page
     private IntPtr DragWheelHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         if (msg != WmMouseWheel) return IntPtr.Zero;
+
+        if ((wParam.ToInt64() & MkControl) != 0)
+        {
+            handled = true;
+            return IntPtr.Zero;
+        }
 
         // wParam's high word is the wheel delta, signed, in multiples of WHEEL_DELTA (120) and
         // positive away from the user - the same units and sign as MouseWheelEventArgs.Delta, so

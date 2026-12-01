@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -59,6 +60,8 @@ public partial class ConfigsPage : Page
     //
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         if (e.OriginalSource is not DependencyObject source) return;
 
         if (IsWithin(source, RailPanel))

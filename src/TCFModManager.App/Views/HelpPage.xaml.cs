@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -79,6 +80,8 @@ public partial class HelpPage : Page
 
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         SectionsScrollViewer.ScrollToVerticalOffset(SectionsScrollViewer.VerticalOffset - e.Delta);
         e.Handled = true;
     }

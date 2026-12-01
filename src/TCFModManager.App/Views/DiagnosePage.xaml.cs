@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -26,6 +27,8 @@ public partial class DiagnosePage : Page
 
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         FindingsScrollViewer.ScrollToVerticalOffset(FindingsScrollViewer.VerticalOffset - e.Delta);
         e.Handled = true;
     }

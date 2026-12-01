@@ -73,6 +73,7 @@ public partial class App : Application
 
         // Size of text and icons (OPEN-80).
         WindowScaling.Register();
+        UiScaleKeys.Register();
 
         // Animations at the display's refresh rate rather than WPF's default 60 (OPEN-26).
         Motion.ApplyFrameRate();

@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -41,6 +42,8 @@ public partial class DependenciesPage : Page
     // constructor for why a plain bubble MouseWheel handler wasn't reliable here).
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         if (TreesScrollViewer.Visibility != Visibility.Visible) return;
 
         TreesScrollViewer.ScrollToVerticalOffset(TreesScrollViewer.VerticalOffset - e.Delta);

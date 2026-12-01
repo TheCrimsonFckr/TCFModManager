@@ -9543,7 +9543,7 @@ Les détails sont dans le journal :
     <value>Taille du texte et des icônes</value>
   </data>
   <data name="Options_UiScaleHint" xml:space="preserve">
-    <value>Agrandit le texte, les icônes et les fenêtres de l'application. Suivre la taille du texte de Windows utilise le réglage Taille du texte des paramètres Accessibilité de Windows.</value>
+    <value>Agrandit le texte, les icônes et les fenêtres de l'application. Ctrl+= et Ctrl+- la changent partout dans l'application, et Ctrl+0 la remet à 100 %. Suivre la taille du texte de Windows utilise le réglage Taille du texte des paramètres Accessibilité de Windows.</value>
   </data>
   <data name="Options_UiScalePercent" xml:space="preserve">
     <value>{0} %</value>
@@ -9553,6 +9553,9 @@ Les détails sont dans le journal :
   </data>
   <data name="Options_UiScaleAboveMax" xml:space="preserve">
     <value>La taille du texte de Windows est de {0} %. L'application va jusqu'à {1} %.</value>
+  </data>
+  <data name="UiScale_SizeChanged" xml:space="preserve">
+    <value>Taille {0} %</value>
   </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} mod a besoin d'un mod qui n'est pas installé ou est désactivé</value>

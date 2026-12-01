@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
 using Wpf.Ui.Controls;
 
@@ -103,6 +104,8 @@ public partial class ModUpdateContentDialog : ContentDialog
     //
     private void Dialog_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (UiScaleKeys.ControlHeld) return;
+
         if (_contentScroll is not { } scroll || scroll.ScrollableHeight <= 0) return;
 
         scroll.ScrollToVerticalOffset(scroll.VerticalOffset - e.Delta);
