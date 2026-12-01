@@ -340,6 +340,40 @@ public class ModListPlacementTests
     }
 
     [Fact]
+    public void R5_StaysQuietWhenTheModsOwnPageKeepsItOffTheHeadless()
+    {
+        var variants = Mod(2010, "Definitive Weapon Variants", ServerAndClient, "definitiveweaponvariants", "DefinitiveWeaponVariants");
+
+        Assert.Empty(ModListPlacement.Check(new PlacementFacts
+        {
+            Entries = [variants],
+            Halves = new Dictionary<ModListEntry, PlacementHalves> { [variants] = new(true, true, ShipsItems: true) },
+            Advice = new Dictionary<ModListEntry, HeadlessAdvice>
+            {
+                [variants] = HeadlessAdviceReader.Read("<p>Project Fika : The server-side part has been tested and is working.</p><p>The client-side part, added in v5.0, should work as well.</p><p>Just install it on all players\u2019 computers, except the headless client</p>"),
+            },
+        }).Where(f => f.Rule == PlacementRule.BotsCarryItems));
+    }
+
+    [Fact]
+    public void R5_StillFiresWhenThePageOnlyMentionsTheHeadless()
+    {
+        var items = Mod(11, "Items", ServerAndClient, "items");
+
+        var finding = Assert.Single(ModListPlacement.Check(new PlacementFacts
+        {
+            Entries = [items],
+            Halves = new Dictionary<ModListEntry, PlacementHalves> { [items] = new(true, true, ShipsItems: true) },
+            Advice = new Dictionary<ModListEntry, HeadlessAdvice>
+            {
+                [items] = new(HeadlessVerdict.Mentions, ["Tested with a Fika headless."]),
+            },
+        }));
+
+        Assert.Equal(PlacementRule.BotsCarryItems, finding.Rule);
+    }
+
+    [Fact]
     public void R6_ShortAndGenericWordsNeverMatch()
     {
         var ui = Mod(10, "UI", ModListEntryScope.Client, "ui");

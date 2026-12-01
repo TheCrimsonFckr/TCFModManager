@@ -365,6 +365,7 @@ public static partial class ModListPlacement
         {
             if (entry.IsAddon || !facts.Halves.TryGetValue(entry, out var halves)) continue;
             if (!halves.HasClient || !halves.HasServer || !halves.ShipsItems) continue;
+            if (facts.Advice.TryGetValue(entry, out var advice) && advice.Verdict == HeadlessVerdict.Avoid) continue;
 
             var scope = entry.EffectiveScope;
             if (scope.HasFlag(ModListEntryScope.Headless)) continue;
