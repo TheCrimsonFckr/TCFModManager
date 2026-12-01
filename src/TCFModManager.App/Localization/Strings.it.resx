@@ -6451,6 +6451,27 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="Help_ServerMap_Publish_Keywords" xml:space="preserve">
     <value>pubblicare, ospitare, lista del server, gestore</value>
   </data>
+  <data name="Help_ServerMap_KeepUp_Title" xml:space="preserve">
+    <value>Restare al passo con il server in automatico</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step1" xml:space="preserve">
+    <value>Una volta collegato, apri {0} e attiva {1} sotto la lista del server. Si trova anche in {2}, {3}.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step2" xml:space="preserve">
+    <value>A ogni connessione, e ogni 5 minuti mentre l'app è aperta (anche nell'area di notifica), installa e aggiorna le mod che la lista indica per questa macchina e disattiva quelle che la lista tiene lontane.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step3" xml:space="preserve">
+    <value>Quando il server toglie una mod dalla sua lista, l'app la disattiva qui se l'aveva installata per il server. Le mod installate da te e quelle fissate restano come sono, e non viene mai eliminato niente.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step4" xml:space="preserve">
+    <value>Quello che non può decidere da sola aspetta in cima a {0} sotto «Serve una tua scelta». Rispondi a ogni voce, il resto va avanti.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
+    <value>Non riattiva mai una mod che hai disattivato, non torna mai a una versione più vecchia senza chiedere e aspetta mentre è in corso una ricerca «{0}». Il server ha bisogno del mod Server Map.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
+    <value>al passo, automatico, aggiornamento automatico, sincronizzare, lista del server, headless, Fika, serve una tua scelta, disattivata</value>
+  </data>
   <data name="Help_Downloads_Watch_Keywords" xml:space="preserve">
     <value>download, avanzamento, annullare, fermare, coda</value>
   </data>
@@ -6480,6 +6501,24 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   </data>
   <data name="Help_Options_Theme_Keywords" xml:space="preserve">
     <value>modalità scura, chiaro, scuro, tema, colori, aspetto, tema personalizzato, editor tema, OLED, nero, contrasto elevato, Tarkov, Steam, tcftheme, carattere, angoli</value>
+  </data>
+  <data name="Help_Options_UiScale_Title" xml:space="preserve">
+    <value>Ingrandire testo e icone</value>
+  </data>
+  <data name="Help_Options_UiScale_Step1" xml:space="preserve">
+    <value>In {0}, {1}, scegli una dimensione in {2}, da 100% a 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step2" xml:space="preserve">
+    <value>Oppure scegli {0} per seguire l'impostazione Dimensioni testo nelle impostazioni di accessibilità di Windows.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step3" xml:space="preserve">
+    <value>Ctrl+= e Ctrl+- (o Ctrl e la rotellina del mouse) cambiano la dimensione ovunque nell'app. Ctrl+0 la riporta al 100%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Note" xml:space="preserve">
+    <value>L'app arriva fino al 200%. Se la dimensione del testo di Windows è più alta, l'app resta al 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Keywords" xml:space="preserve">
+    <value>dimensione, zoom, scala, più grande, più piccolo, dimensione testo, carattere, icone, accessibilità, dpi, ipovedente, ctrl</value>
   </data>
   <data name="Help_Options_Role_Keywords" xml:space="preserve">
     <value>headless, Fika, dedicato, host, nessun giocatore</value>

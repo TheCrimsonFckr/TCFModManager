@@ -680,6 +680,17 @@ internal static class HelpCatalog
                 .WithNote(() => Strings.Help_ServerMap_Publish_Note)
                 .WithKeywords(() => Strings.Help_ServerMap_Publish_Keywords)
                 .WithPage(typeof(ModListsPage)),
+
+            Topic("servermap.keepup", () => Strings.Help_ServerMap_KeepUp_Title,
+                Step(() => Strings.Help_ServerMap_KeepUp_Step1,
+                    () => Strings.Nav_ServerMap, () => Strings.ServerMap_KeepUpTitle,
+                    () => Strings.Nav_Options, () => Strings.Options_ServerMapConnectionHeader),
+                Step(() => Strings.Help_ServerMap_KeepUp_Step2),
+                Step(() => Strings.Help_ServerMap_KeepUp_Step3),
+                Step(() => Strings.Help_ServerMap_KeepUp_Step4, () => Strings.Nav_ServerMap))
+                .WithNote(() => Strings.Help_ServerMap_KeepUp_Note, () => Strings.Search_ClientStart)
+                .WithKeywords(() => Strings.Help_ServerMap_KeepUp_Keywords)
+                .WithPage(typeof(ServerMapPage)),
         ]),
 
         // OPEN-70.
@@ -827,6 +838,16 @@ internal static class HelpCatalog
                 .WithNote(() => Strings.Help_Options_Theme_Note,
                     () => Strings.ThemeEditor_Export, () => Strings.Options_ThemeCustomise, () => Strings.ThemeEditor_Import)
                 .WithKeywords(() => Strings.Help_Options_Theme_Keywords),
+
+            Topic("options.uiscale", () => Strings.Help_Options_UiScale_Title,
+                Step(() => Strings.Help_Options_UiScale_Step1,
+                    () => Strings.Nav_Options, () => Strings.Options_SectionGeneral, () => Strings.Options_UiScaleHeader),
+                Step(() => Strings.Help_Options_UiScale_Step2,
+                    () => LocalizationService.Text(Strings.Options_UiScaleMatchWindows, UiScale.WindowsTextSize)),
+                Step(() => Strings.Help_Options_UiScale_Step3))
+                .WithNote(() => Strings.Help_Options_UiScale_Note)
+                .WithKeywords(() => Strings.Help_Options_UiScale_Keywords)
+                .WithPage(typeof(OptionsPage)),
 
             // OPEN-52 N24.
             Topic("options.animations", () => Strings.Help_Options_Animations_Title,

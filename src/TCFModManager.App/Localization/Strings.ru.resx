@@ -6718,6 +6718,27 @@
   <data name="Help_ServerMap_Publish_Keywords" xml:space="preserve">
     <value>опубликовать, хостить, список сервера, администратор</value>
   </data>
+  <data name="Help_ServerMap_KeepUp_Title" xml:space="preserve">
+    <value>Автоматически следовать за сервером</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step1" xml:space="preserve">
+    <value>После подключения откройте {0} и включите {1} под списком сервера. Этот переключатель есть и в разделе {2}, {3}.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step2" xml:space="preserve">
+    <value>При каждом подключении и каждые 5 минут, пока приложение работает (в том числе в трее), оно устанавливает и обновляет моды, которые список указывает для этого компьютера, и отключает те, которые список держит вне его.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step3" xml:space="preserve">
+    <value>Когда сервер убирает мод из своего списка, приложение отключает его здесь, если устанавливало его для сервера. Моды, установленные вами, и закреплённые моды не трогаются, и ничего никогда не удаляется.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step4" xml:space="preserve">
+    <value>То, что приложение не может решить само, ждёт в блоке «Нужно ваше решение» вверху страницы {0}. Ответьте на каждый пункт, остальное выполняется без вас.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
+    <value>Оно никогда не включает отключённый вами мод, не откатывает мод на старую версию без вопроса и ждёт, пока идёт поиск «{0}». На сервере должен стоять мод Server Map.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
+    <value>следовать, автоматически, автообновление, синхронизация, список сервера, headless, Fika, нужно ваше решение, отключён</value>
+  </data>
   <data name="Help_Downloads_Watch_Keywords" xml:space="preserve">
     <value>загрузки, ход, отменить, остановить, очередь</value>
   </data>
@@ -6747,6 +6768,24 @@
   </data>
   <data name="Help_Options_Theme_Keywords" xml:space="preserve">
     <value>тёмная тема, светлая, тёмная, тема, цвета, оформление, своя тема, редактор темы, OLED, чёрная, высокий контраст, Tarkov, Steam, tcftheme, шрифт, углы</value>
+  </data>
+  <data name="Help_Options_UiScale_Title" xml:space="preserve">
+    <value>Увеличить текст и значки</value>
+  </data>
+  <data name="Help_Options_UiScale_Step1" xml:space="preserve">
+    <value>В разделе {0}, {1} выберите размер в пункте {2}, от 100% до 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step2" xml:space="preserve">
+    <value>Или выберите {0}, чтобы следовать настройке «Размер текста» в специальных возможностях Windows.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step3" xml:space="preserve">
+    <value>Ctrl+= и Ctrl+- (или Ctrl и колёсико мыши) меняют размер в любом месте приложения. Ctrl+0 возвращает 100%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Note" xml:space="preserve">
+    <value>Приложение увеличивается до 200%. Если в Windows размер текста больше, приложение остаётся на 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Keywords" xml:space="preserve">
+    <value>размер, масштаб, зум, крупнее, мельче, размер текста, размер шрифта, значки, специальные возможности, dpi, слабое зрение, ctrl</value>
   </data>
   <data name="Help_Options_Role_Keywords" xml:space="preserve">
     <value>headless, Fika, выделенный, хост, без игрока</value>

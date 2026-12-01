@@ -8044,6 +8044,27 @@ The details are in the log:
     <value>publish, host, server list, operator, serve</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
+  <data name="Help_ServerMap_KeepUp_Title" xml:space="preserve">
+    <value>Keep up with the server automatically</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step1" xml:space="preserve">
+    <value>Once you're connected, open {0} and switch on {1} under the server's list. It's also in {2}, {3}.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step2" xml:space="preserve">
+    <value>Each time the app connects, and every 5 minutes while it runs (in the tray too), it installs and updates the mods the list names for this machine and turns off the ones the list keeps off it.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step3" xml:space="preserve">
+    <value>When the server takes a mod off its list, the app turns it off here if it installed it for the server. Mods you installed yourself and pinned mods are left alone, and nothing is ever deleted.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step4" xml:space="preserve">
+    <value>Anything it can't decide alone waits under Needs you at the top of {0}. Answer each one and everything else goes ahead.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
+    <value>It never turns back on a mod you turned off, never moves a mod to an older version without asking, and waits while a {0} search is running. The server needs the Server Map mod.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
+    <value>keep up, automatic, auto update, sync, server list, headless, Fika, needs you, turned off, dropped</value>
+  </data>
   <data name="Help_Downloads_Watch_Keywords" xml:space="preserve">
     <value>downloads, progress, cancel, stop, queue, retry</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
@@ -8083,6 +8104,24 @@ The details are in the log:
   <data name="Help_Options_Theme_Keywords" xml:space="preserve">
     <value>dark mode, light mode, theme, colours, colors, appearance, custom theme, theme editor, OLED, black, high contrast, Tarkov, Steam, tcftheme, font, corners</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
+  </data>
+  <data name="Help_Options_UiScale_Title" xml:space="preserve">
+    <value>Make text and icons bigger</value>
+  </data>
+  <data name="Help_Options_UiScale_Step1" xml:space="preserve">
+    <value>In {0}, {1}, pick a size under {2}, from 100% to 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step2" xml:space="preserve">
+    <value>Or pick {0} to follow the Text size setting in Windows' Accessibility settings.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step3" xml:space="preserve">
+    <value>Ctrl+= and Ctrl+- (or Ctrl and the mouse wheel) change the size anywhere in the app. Ctrl+0 puts it back to 100%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Note" xml:space="preserve">
+    <value>The app goes up to 200%. If Windows' text size is set higher, the app stays at 200%.</value>
+  </data>
+  <data name="Help_Options_UiScale_Keywords" xml:space="preserve">
+    <value>size, zoom, scale, bigger, larger, smaller, text size, font size, icons, accessibility, dpi, low vision, ctrl</value>
   </data>
   <data name="Help_Options_Role_Keywords" xml:space="preserve">
     <value>headless, Fika, dedicated, host, no player</value>

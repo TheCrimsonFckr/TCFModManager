@@ -6451,6 +6451,27 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="Help_ServerMap_Publish_Keywords" xml:space="preserve">
     <value>publier, héberger, liste du serveur, opérateur</value>
   </data>
+  <data name="Help_ServerMap_KeepUp_Title" xml:space="preserve">
+    <value>Suivre le serveur automatiquement</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step1" xml:space="preserve">
+    <value>Une fois connecté, ouvrez {0} et activez {1} sous la liste du serveur. L'option est aussi dans {2}, {3}.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step2" xml:space="preserve">
+    <value>À chaque connexion, et toutes les 5 minutes tant que l'application tourne (même dans la zone de notification), elle installe et met à jour les mods que la liste indique pour cette machine et désactive ceux que la liste tient à l'écart.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step3" xml:space="preserve">
+    <value>Quand le serveur retire un mod de sa liste, l'application le désactive ici si elle l'a installé pour le serveur. Les mods que vous avez installés vous-même et les mods épinglés ne sont pas touchés, et rien n'est jamais supprimé.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step4" xml:space="preserve">
+    <value>Ce qu'elle ne peut pas décider seule attend sous « À vous de voir » en haut de {0}. Répondez à chaque point, le reste se fait quand même.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
+    <value>Elle ne réactive jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne sans demander, et attend pendant une recherche « {0} ». Le serveur a besoin du mod Server Map.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
+    <value>suivre, automatique, mise à jour auto, synchroniser, liste du serveur, headless, Fika, à vous de voir, désactivé</value>
+  </data>
   <data name="Help_Downloads_Watch_Keywords" xml:space="preserve">
     <value>téléchargements, progression, annuler, arrêter, file</value>
   </data>
@@ -6480,6 +6501,24 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   </data>
   <data name="Help_Options_Theme_Keywords" xml:space="preserve">
     <value>mode sombre, clair, sombre, thème, couleurs, apparence, thème personnalisé, éditeur de thème, OLED, noir, contraste élevé, Tarkov, Steam, tcftheme, police, coins</value>
+  </data>
+  <data name="Help_Options_UiScale_Title" xml:space="preserve">
+    <value>Agrandir le texte et les icônes</value>
+  </data>
+  <data name="Help_Options_UiScale_Step1" xml:space="preserve">
+    <value>Dans {0}, {1}, choisissez une taille sous {2}, de 100 % à 200 %.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step2" xml:space="preserve">
+    <value>Ou choisissez {0} pour suivre le réglage Taille du texte des paramètres d'accessibilité de Windows.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step3" xml:space="preserve">
+    <value>Ctrl+= et Ctrl+- (ou Ctrl et la molette de la souris) changent la taille partout dans l'application. Ctrl+0 la remet à 100 %.</value>
+  </data>
+  <data name="Help_Options_UiScale_Note" xml:space="preserve">
+    <value>L'application va jusqu'à 200 %. Si la taille du texte de Windows est plus grande, l'application reste à 200 %.</value>
+  </data>
+  <data name="Help_Options_UiScale_Keywords" xml:space="preserve">
+    <value>taille, zoom, échelle, plus grand, plus petit, taille du texte, taille de police, icônes, accessibilité, dpi, malvoyant, ctrl</value>
   </data>
   <data name="Help_Options_Role_Keywords" xml:space="preserve">
     <value>headless, Fika, dédié, hôte, sans joueur</value>

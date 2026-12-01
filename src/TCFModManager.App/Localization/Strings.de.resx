@@ -6451,6 +6451,27 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="Help_ServerMap_Publish_Keywords" xml:space="preserve">
     <value>veröffentlichen, hosten, Serverliste, Betreiber</value>
   </data>
+  <data name="Help_ServerMap_KeepUp_Title" xml:space="preserve">
+    <value>Automatisch mit dem Server mithalten</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step1" xml:space="preserve">
+    <value>Wenn du verbunden bist, öffne {0} und schalte {1} unter der Liste des Servers ein. Du findest es auch unter {2}, {3}.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step2" xml:space="preserve">
+    <value>Bei jeder Verbindung und alle 5 Minuten, solange die App läuft (auch im Infobereich), installiert und aktualisiert sie die Mods, die die Liste für diesen Rechner nennt, und deaktiviert die, die die Liste von ihm fernhält.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step3" xml:space="preserve">
+    <value>Nimmt der Server eine Mod von seiner Liste, deaktiviert die App sie hier, wenn sie sie für den Server installiert hat. Selbst installierte und angeheftete Mods bleiben unberührt, und gelöscht wird nie etwas.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Step4" xml:space="preserve">
+    <value>Was sie nicht allein entscheiden kann, wartet oben auf {0} unter „Braucht dich“. Beantworte jeden Punkt, alles andere läuft weiter.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
+    <value>Sie aktiviert nie eine Mod, die du deaktiviert hast, setzt keine Mod ohne Nachfrage auf eine ältere Version zurück und wartet, solange eine Suche „{0}“ läuft. Der Server braucht den Mod Server Map.</value>
+  </data>
+  <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
+    <value>mithalten, automatisch, Auto-Update, synchronisieren, Serverliste, Headless, Fika, braucht dich, deaktiviert</value>
+  </data>
   <data name="Help_Downloads_Watch_Keywords" xml:space="preserve">
     <value>Downloads, Fortschritt, abbrechen, stoppen, Warteschlange</value>
   </data>
@@ -6480,6 +6501,24 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   </data>
   <data name="Help_Options_Theme_Keywords" xml:space="preserve">
     <value>Dunkelmodus, hell, dunkel, Design, Farben, Darstellung, eigenes Design, Design-Editor, Theme, OLED, schwarz, hoher Kontrast, Tarkov, Steam, tcftheme, Schrift, Ecken</value>
+  </data>
+  <data name="Help_Options_UiScale_Title" xml:space="preserve">
+    <value>Text und Symbole vergrößern</value>
+  </data>
+  <data name="Help_Options_UiScale_Step1" xml:space="preserve">
+    <value>Wähl unter {0}, {1} bei {2} eine Größe von 100 % bis 200 %.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step2" xml:space="preserve">
+    <value>Oder wähl {0}, um der Einstellung Textgröße in den Windows-Barrierefreiheitseinstellungen zu folgen.</value>
+  </data>
+  <data name="Help_Options_UiScale_Step3" xml:space="preserve">
+    <value>Strg+= und Strg+- (oder Strg und das Mausrad) ändern die Größe überall in der App. Strg+0 setzt sie auf 100 % zurück.</value>
+  </data>
+  <data name="Help_Options_UiScale_Note" xml:space="preserve">
+    <value>Die App geht bis 200 %. Ist die Windows-Textgröße höher eingestellt, bleibt die App bei 200 %.</value>
+  </data>
+  <data name="Help_Options_UiScale_Keywords" xml:space="preserve">
+    <value>Größe, Zoom, Skalierung, größer, kleiner, Textgröße, Schriftgröße, Symbole, Barrierefreiheit, dpi, Sehschwäche, Strg</value>
   </data>
   <data name="Help_Options_Role_Keywords" xml:space="preserve">
     <value>Headless, Fika, dediziert, Host, kein Spieler</value>
