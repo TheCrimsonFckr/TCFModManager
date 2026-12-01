@@ -4317,6 +4317,24 @@ Cela arrive légitimement si le serveur a été reconstruit ou si vous l'atteign
   <data name="ServerMap_FetchAgainToolTip" xml:space="preserve">
     <value>Redemande la liste même si sa révision n'a pas changé - pour le cas où la copie que vous détenez a été modifiée ou supprimée.</value>
   </data>
+  <data name="ServerMap_KeepUpTitle" xml:space="preserve">
+    <value>Suivre le serveur automatiquement</value>
+  </data>
+  <data name="ServerMap_KeepUpHint" xml:space="preserve">
+    <value>Installe et met à jour les mods que la liste du serveur indique pour cette machine, à chaque connexion de l'application. N'active jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne et ignore tout ce qui n'est pas indiqué pour votre SPT.</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
+    <value>Suivre ce serveur automatiquement ?</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferMessage" xml:space="preserve">
+    <value>L'application peut installer et mettre à jour les mods de ce serveur à chaque connexion, pour que vous ayez toujours les versions du serveur. Vous pouvez changer cela ici ou dans Options.</value>
+  </data>
+  <data name="ServerMap_KeepUpTurnOn" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Son certificat a été enregistré ({0}) - vous serez averti s'il change.</value>
   </data>

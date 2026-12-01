@@ -43,6 +43,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ReconnectCommand))]
     private bool _isBusy;
 
     [ObservableProperty]
@@ -128,6 +129,8 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         _portInput = stored.Port.ToString();
         _pinnedThumbprint = stored.PinnedThumbprint;
         _keyInput = stored.SharedKey;
+        _keepUpWithServer = stored.KeepUpWithServer;
+        _keepUpOffered = stored.KeepUpOffered;
 
         RefreshLocalKey(settings.SptInstallPath);
 
@@ -464,6 +467,8 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
             if (probe.Hello is { } hello) await SyncListAsync(client, endpoint, hello, cancellationToken: default);
 
             await AfterConnectAsync();
+
+            if (probe.Hello is not null) _ = AppServices.ServerAutoUpdate.RunAsync(List);
         }
         finally
         {

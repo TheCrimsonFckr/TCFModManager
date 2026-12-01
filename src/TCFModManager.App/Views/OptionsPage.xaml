@@ -1396,7 +1396,7 @@
                                 Margin="0,0,0,4"
                                 Content="{loc:Str Options_Connect}"
                                 Icon="{ui:SymbolIcon Connected20}"
-                                Command="{Binding ConnectCommand}" />
+                                Command="{Binding ReconnectCommand}" />
                             <ProgressBar
                                 Width="80"
                                 Height="4"
@@ -1436,6 +1436,26 @@
                             Command="{Binding TrustNewCertificateCommand}"
                             Visibility="{Binding HasCertificateChanged, Converter={StaticResource BoolToVisibility}}" />
                     </StackPanel>
+                </Border>
+
+                <Border
+                    Style="{StaticResource SubSetting}"
+                    Visibility="{Binding CanKeepUp, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str ServerMap_KeepUpTitle}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str ServerMap_KeepUpHint}" />
+                        </StackPanel>
+                        <tcf:SettingSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding KeepUpWithServer}" />
+                    </Grid>
                 </Border>
 
                 <!-- Only on the machine running a server. Shown in full: it is there to be copied out. -->

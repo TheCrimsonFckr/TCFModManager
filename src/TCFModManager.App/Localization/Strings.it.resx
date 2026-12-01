@@ -4317,6 +4317,24 @@ Succede legittimamente se il server è stato ricostruito o se lo raggiungi attra
   <data name="ServerMap_FetchAgainToolTip" xml:space="preserve">
     <value>Richiede di nuovo la lista anche se la sua revisione non è cambiata - per quando la copia che hai è stata modificata o eliminata.</value>
   </data>
+  <data name="ServerMap_KeepUpTitle" xml:space="preserve">
+    <value>Resta al passo con il server automaticamente</value>
+  </data>
+  <data name="ServerMap_KeepUpHint" xml:space="preserve">
+    <value>Installa e aggiorna le mod che la lista del server indica per questa macchina, ogni volta che l'app si connette. Non riattiva mai una mod che hai disattivato, non torna mai a una versione più vecchia e salta tutto ciò che non è indicato per il tuo SPT.</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
+    <value>Restare al passo con questo server automaticamente?</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferMessage" xml:space="preserve">
+    <value>L'app può installare e aggiornare le mod di questo server a ogni connessione, così hai sempre le versioni del server. Puoi cambiarlo qui o in Opzioni.</value>
+  </data>
+  <data name="ServerMap_KeepUpTurnOn" xml:space="preserve">
+    <value>Attiva</value>
+  </data>
+  <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
+    <value>Non ora</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Certificato registrato ({0}) - riceverai un avviso se cambia.</value>
   </data>

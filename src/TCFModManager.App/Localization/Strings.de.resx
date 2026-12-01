@@ -4317,6 +4317,24 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   <data name="ServerMap_FetchAgainToolTip" xml:space="preserve">
     <value>Fragt die Liste erneut an, auch wenn sich ihre Revision nicht bewegt hat - für den Fall, dass deine Kopie bearbeitet oder gelöscht wurde.</value>
   </data>
+  <data name="ServerMap_KeepUpTitle" xml:space="preserve">
+    <value>Automatisch mit dem Server aktuell bleiben</value>
+  </data>
+  <data name="ServerMap_KeepUpHint" xml:space="preserve">
+    <value>Installiert und aktualisiert die Mods, die die Liste des Servers für diesen Rechner nennt, sobald sich die App verbindet. Aktiviert nie eine Mod, die du deaktiviert hast, setzt keine Mod auf eine ältere Version zurück und überspringt alles, was nicht für dein SPT markiert ist.</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
+    <value>Automatisch mit diesem Server aktuell bleiben?</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferMessage" xml:space="preserve">
+    <value>Die App kann die Mods dieses Servers bei jeder Verbindung für dich installieren und aktualisieren, damit du immer die Versionen des Servers hast. Du kannst das hier oder unter Optionen ändern.</value>
+  </data>
+  <data name="ServerMap_KeepUpTurnOn" xml:space="preserve">
+    <value>Einschalten</value>
+  </data>
+  <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Zertifikat ({0}) gespeichert - du wirst gewarnt, wenn es sich ändert.</value>
   </data>

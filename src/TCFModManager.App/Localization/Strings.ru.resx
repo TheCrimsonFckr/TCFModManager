@@ -4503,6 +4503,24 @@
   <data name="ServerMap_FetchAgainToolTip" xml:space="preserve">
     <value>Запрашивает список заново, даже если его ревизия не изменилась, - на случай, если ваша копия была изменена или удалена.</value>
   </data>
+  <data name="ServerMap_KeepUpTitle" xml:space="preserve">
+    <value>Автоматически следовать за сервером</value>
+  </data>
+  <data name="ServerMap_KeepUpHint" xml:space="preserve">
+    <value>Устанавливает и обновляет моды, которые список сервера указывает для этого компьютера, при каждом подключении приложения. Никогда не включает отключённый вами мод, не откатывает мод на более старую версию и пропускает всё, что не отмечено для вашей версии SPT.</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
+    <value>Автоматически следовать за этим сервером?</value>
+  </data>
+  <data name="ServerMap_KeepUpOfferMessage" xml:space="preserve">
+    <value>Приложение может устанавливать и обновлять моды этого сервера при каждом подключении, чтобы у вас всегда были версии сервера. Это можно изменить здесь или в разделе «Параметры».</value>
+  </data>
+  <data name="ServerMap_KeepUpTurnOn" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
+    <value>Не сейчас</value>
+  </data>
   <data name="ServerMap_FirstConnectionFormat" xml:space="preserve">
     <value>Его сертификат записан ({0}) - вы получите предупреждение, если он изменится.</value>
   </data>

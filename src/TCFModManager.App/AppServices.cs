@@ -162,4 +162,7 @@ internal static class AppServices
     // because it subscribes to DownloadQueue and reads the install through ModListWorkflow.
     //
     public static ServerMapReporter ServerMapReporter { get; } = new();
+
+    // OPEN-81: applies the served list on connect, when this install keeps up with the server.
+    public static ServerAutoUpdater ServerAutoUpdate { get; } = new();
 }

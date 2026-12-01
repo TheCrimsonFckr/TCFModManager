@@ -50,7 +50,7 @@
                         behaviors:TourTarget.Key="servermap.connection"
                         Content="{loc:Str ServerMap_Reconnect}"
                         Icon="{ui:SymbolIcon Connected20}"
-                        Command="{Binding ConnectCommand}" />
+                        Command="{Binding ReconnectCommand}" />
                     <ProgressBar
                         Width="80"
                         Height="4"
@@ -72,6 +72,25 @@
             Title="{loc:Str ServerMap_CertificateChangedTitle}"
             Message="{Binding StatusMessage}"
             IsOpen="{Binding HasCertificateChanged, Mode=OneWay}" />
+
+        <ui:InfoBar
+            Margin="0,16,0,0"
+            IsClosable="False"
+            Severity="Informational"
+            Title="{loc:Str ServerMap_KeepUpOfferTitle}"
+            Message="{loc:Str ServerMap_KeepUpOfferMessage}"
+            IsOpen="{Binding OffersKeepUp, Mode=OneWay}">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <ui:Button
+                    Appearance="Primary"
+                    Content="{loc:Str ServerMap_KeepUpTurnOn}"
+                    Command="{Binding TurnOnKeepUpCommand}" />
+                <ui:Button
+                    Margin="8,0,0,0"
+                    Content="{loc:Str ServerMap_KeepUpNotNow}"
+                    Command="{Binding DismissKeepUpOfferCommand}" />
+            </StackPanel>
+        </ui:InfoBar>
 
         <!--
             The list this server publishes. Fetched automatically when its revision moves, and saved
@@ -120,6 +139,28 @@
                         ToolTip="{loc:Str ServerMap_FetchAgainToolTip}"
                         Command="{Binding FetchListCommand}" />
                 </StackPanel>
+
+                <Grid Margin="0,16,0,0" Visibility="{Binding CanKeepUp, Converter={StaticResource BoolToVisibility}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                            Text="{loc:Str ServerMap_KeepUpTitle}" />
+                        <TextBlock
+                            TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{loc:Str ServerMap_KeepUpHint}" />
+                    </StackPanel>
+                    <ui:ToggleSwitch
+                        Grid.Column="1"
+                        Margin="14,0,0,0"
+                        VerticalAlignment="Center"
+                        IsChecked="{Binding KeepUpWithServer}" />
+                </Grid>
             </StackPanel>
         </ui:Card>
 

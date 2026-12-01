@@ -392,6 +392,12 @@ public sealed class ServerMapSettings
     //
     public List<ServerMapConsent> ReportConsent { get; set; } = [];
 
+    public bool KeepUpWithServer { get; set; }
+
+    public bool KeepUpOffered { get; set; }
+
+    public string? KeptUpTo { get; set; }
+
     //
     // JsonIgnore because System.Text.Json serialises get-only properties by default, so these were
     // being written into settings.json - a file the Options page invites people to hand-edit, where

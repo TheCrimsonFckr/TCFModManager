@@ -1372,6 +1372,29 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ServerMap_FetchAgainToolTip" xml:space="preserve">
     <value>Asks for the list again even if its revision hasn't moved - for when the copy you hold has been edited or deleted.</value>
   </data>
+  <data name="ServerMap_KeepUpTitle" xml:space="preserve">
+    <value>Keep up with the server automatically</value>
+    <comment>Server map page and Options switch.</comment>
+  </data>
+  <data name="ServerMap_KeepUpHint" xml:space="preserve">
+    <value>Installs and updates the mods the server's list names for this machine whenever the app connects. It never enables a mod you disabled, never moves a mod back to an older version, and skips anything not marked for your SPT.</value>
+    <comment>Under the Keep up with the server automatically switch.</comment>
+  </data>
+  <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
+    <value>Keep up with this server automatically?</value>
+    <comment>Server map page, offered once after the server's list is first fetched.</comment>
+  </data>
+  <data name="ServerMap_KeepUpOfferMessage" xml:space="preserve">
+    <value>The app can install and update this server's mods for you whenever it connects, so you're always on the server's versions. You can change this here or in Options.</value>
+  </data>
+  <data name="ServerMap_KeepUpTurnOn" xml:space="preserve">
+    <value>Turn on</value>
+    <comment>Button on the keep up offer.</comment>
+  </data>
+  <data name="ServerMap_KeepUpNotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Button on the keep up offer.</comment>
+  </data>
   <data name="ReadModPage_Title" xml:space="preserve">
     <value>Read the mod page first</value>
   </data>
