@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using Wpf.Ui.Controls;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 
 namespace TCFModManager.App.Views;
@@ -90,6 +91,7 @@ public partial class AskWindow : FluentWindow
     private AskWindow(AskRequest request)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         Title = request.Title;
