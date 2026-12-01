@@ -5091,74 +5091,83 @@ Das passiert ganz harmlos, wenn der Server neu aufgesetzt wurde oder du ihn übe
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>App geöffnet</value>
   </data>
-  <data name="ServerMap_LastSeenMinutes_one" xml:space="preserve">
-    <value>Zuletzt gesehen vor 1 Minute</value>
-  </data>
-  <data name="ServerMap_LastSeenMinutes_other" xml:space="preserve">
-    <value>Zuletzt gesehen vor {0} Minuten</value>
-  </data>
-  <data name="ServerMap_LastSeenHours_one" xml:space="preserve">
-    <value>Zuletzt gesehen vor 1 Stunde</value>
-  </data>
-  <data name="ServerMap_LastSeenHours_other" xml:space="preserve">
-    <value>Zuletzt gesehen vor {0} Stunden</value>
-  </data>
-  <data name="ServerMap_LastSeenDays_one" xml:space="preserve">
-    <value>Zuletzt gesehen vor 1 Tag</value>
-  </data>
-  <data name="ServerMap_LastSeenDays_other" xml:space="preserve">
-    <value>Zuletzt gesehen vor {0} Tagen</value>
-  </data>
   <data name="ServerMap_StandingNoList" xml:space="preserve">
     <value>Diese Installation hat keine Modliste von diesem Server, es gibt also nichts zum Vergleichen.</value>
   </data>
   <data name="ServerMap_StandingUnreadable" xml:space="preserve">
     <value>Hat eine Modliste gesendet, die diese Version der App nicht lesen kann. Ein Update von TCF Mod Manager hier sollte das beheben.</value>
   </data>
-  <data name="ServerMap_HeadlessScopeNote" xml:space="preserve">
-    <value>Verglichen mit dem, was die Liste für einen Headless nennt - Mods, die diese brauchen, zeigen sich, wenn dieser Rechner die Liste in der Vorschau öffnet.</value>
-  </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>Hat seine Modliste noch nicht gesendet.</value>
   </data>
-  <data name="ServerMap_StandingUpToDate_one" xml:space="preserve">
-    <value>Hat alles, was „{1}“ verlangt (1 Mod)</value>
-  </data>
-  <data name="ServerMap_StandingUpToDate_other" xml:space="preserve">
-    <value>Hat alles, was „{1}“ verlangt ({0} Mods)</value>
-  </data>
-  <data name="ServerMap_StandingBehind_one" xml:space="preserve">
-    <value>1 Mod zu installieren, aktualisieren oder aktivieren: {1}</value>
-  </data>
-  <data name="ServerMap_StandingBehind_other" xml:space="preserve">
-    <value>{0} Mods zu installieren, aktualisieren oder aktivieren: {1}</value>
-  </data>
-  <data name="ServerMap_StandingManual_one" xml:space="preserve">
-    <value>1 Mod von Hand zu holen: {1}</value>
-  </data>
-  <data name="ServerMap_StandingManual_other" xml:space="preserve">
-    <value>{0} Mods von Hand zu holen: {1}</value>
-  </data>
-  <data name="ServerMap_Extras_one" xml:space="preserve">
-    <value>1 Mod nicht auf der Liste: {1}</value>
-  </data>
-  <data name="ServerMap_Extras_other" xml:space="preserve">
-    <value>{0} Mods nicht auf der Liste: {1}</value>
-  </data>
-  <data name="ServerMap_ScopedOff_one" xml:space="preserve">
-    <value>Hat noch 1 Mod an, den die Liste von diesem Rechner fernhält: {1}</value>
-  </data>
-  <data name="ServerMap_ScopedOff_other" xml:space="preserve">
-    <value>Hat noch {0} Mods an, die die Liste von diesem Rechner fernhält: {1}</value>
-  </data>
-  <data name="ServerMap_InstalledCount_one" xml:space="preserve">
-    <value>1 Mod installiert</value>
-  </data>
-  <data name="ServerMap_InstalledCount_other" xml:space="preserve">
-    <value>{0} Mods installiert</value>
-  </data>
   <data name="ServerMap_ModDisabledFormat" xml:space="preserve">
     <value>{0} (deaktiviert)</value>
+  </data>
+  <data name="ServerMap_FactsSeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="ServerMap_LastSeenAtFormat" xml:space="preserve">
+    <value>Zuletzt gesehen {0}</value>
+  </data>
+  <data name="ServerMap_CardMoreFormat" xml:space="preserve">
+    <value>und {0} weitere</value>
+  </data>
+  <data name="ServerMap_CardHeadlessNote" xml:space="preserve">
+    <value>Geprüft gegen den Headless-Teil der Liste.</value>
+  </data>
+  <data name="ServerMap_AllModsFormat" xml:space="preserve">
+    <value>Alle Mods ({0})</value>
+  </data>
+  <data name="ServerMap_GroupNeeds" xml:space="preserve">
+    <value>Braucht etwas</value>
+  </data>
+  <data name="ServerMap_GroupOnList" xml:space="preserve">
+    <value>Auf der Liste</value>
+  </data>
+  <data name="ServerMap_GroupNotOnList" xml:space="preserve">
+    <value>Nicht auf der Liste</value>
+  </data>
+  <data name="ServerMap_GroupInstalled" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="ServerMap_CopyModList" xml:space="preserve">
+    <value>Modliste kopieren</value>
+  </data>
+  <data name="ServerMap_CopyMissing" xml:space="preserve">
+    <value>Fehlendes kopieren</value>
+  </data>
+  <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
+    <value>Auf dem Stand von „{1}“ ({0} Mod).</value>
+  </data>
+  <data name="ServerMap_CardUpToDate_other" xml:space="preserve">
+    <value>Auf dem Stand von „{1}“ ({0} Mods).</value>
+  </data>
+  <data name="ServerMap_CardNeeds_one" xml:space="preserve">
+    <value>{0} Mod braucht etwas.</value>
+  </data>
+  <data name="ServerMap_CardNeeds_other" xml:space="preserve">
+    <value>{0} Mods brauchen etwas.</value>
+  </data>
+  <data name="ServerMap_SeenMinutes_one" xml:space="preserve">
+    <value>Vor {0} Min. gesehen</value>
+  </data>
+  <data name="ServerMap_SeenMinutes_other" xml:space="preserve">
+    <value>Vor {0} Min. gesehen</value>
+  </data>
+  <data name="ServerMap_SeenHours_one" xml:space="preserve">
+    <value>Vor {0} Std. gesehen</value>
+  </data>
+  <data name="ServerMap_SeenHours_other" xml:space="preserve">
+    <value>Vor {0} Std. gesehen</value>
+  </data>
+  <data name="ServerMap_SeenDays_one" xml:space="preserve">
+    <value>Vor {0} Tag gesehen</value>
+  </data>
+  <data name="ServerMap_SeenDays_other" xml:space="preserve">
+    <value>Vor {0} Tagen gesehen</value>
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Diese Maschine mit dem Server teilen?</value>

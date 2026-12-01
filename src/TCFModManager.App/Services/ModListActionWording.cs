@@ -20,6 +20,32 @@ public static class ModListActionWording
                 action.TargetVersion ?? Strings.ModLists_ActionNewestPublished)
             : action.Name;
 
+    public const string DisabledGlyph = "PlugDisconnected24";
+
+    public static (string Status, string Tone, string Icon) Status(ModListAction action) => action.Kind switch
+    {
+        ModListActionKind.Install =>
+            (Strings.ModLists_StatusMissing, "Bad", ModStatusDisplay.Glyph(ModStatus.NotInstalled)),
+        ModListActionKind.Update when action.IsRepair =>
+            (Strings.ModLists_StatusHalfInstalled, "Warn", "ErrorCircle24"),
+        ModListActionKind.Update =>
+            (VersionMove(action), "Warn", ModStatusDisplay.Glyph(ModStatus.UpdateAvailable)),
+        ModListActionKind.Enable when action.NeedsUpdateAfterEnable && !action.IsRepair =>
+            (LocalizationService.Text(Strings.ModLists_StatusDisabledMovingFormat, VersionMove(action)), "Disabled", DisabledGlyph),
+        ModListActionKind.Enable => (Strings.ModLists_StatusDisabled, "Disabled", DisabledGlyph),
+        ModListActionKind.Disable => (Strings.ModLists_StatusWillDisable, "Neutral", DisabledGlyph),
+        ModListActionKind.Pinned => (Strings.ModLists_StatusPinned, "Neutral", "Pin24"),
+        ModListActionKind.Manual =>
+            (Strings.ModLists_StatusGetByHand, "Neutral", ModStatusDisplay.Glyph(ModStatus.NoCompatibleVersion)),
+        _ when action.ListIsBehind => (Strings.ModLists_StatusNewerHere, "Warn", ModStatusDisplay.Glyph(ModStatus.Installed)),
+        _ => (Strings.ModLists_StatusAlreadyRight, "Good", ModStatusDisplay.Glyph(ModStatus.Installed)),
+    };
+
+    public static string VersionMove(ModListAction action) =>
+        LocalizationService.Text(Strings.ModLists_StatusVersionFormat,
+            action.InstalledVersion ?? Strings.Common_Unknown,
+            action.TargetVersion ?? Strings.ModLists_ActionNewestPublished);
+
     public static bool MovesVersion(ModListAction action) =>
         !action.IsRepair
         && (action.Kind == ModListActionKind.Update

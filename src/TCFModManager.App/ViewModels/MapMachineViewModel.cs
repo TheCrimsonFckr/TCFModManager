@@ -1,4 +1,6 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
@@ -7,8 +9,12 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
-// One installed mod on a machine's card, as it reported it.
-public sealed record MapModLine(string Name, string Detail);
+public sealed record MapModRow(string Name, string Detail, string Status, string Tone, string Icon)
+{
+    public bool HasStatus => Status.Length > 0;
+
+    public bool HasDetail => Detail.Length > 0;
+}
 
 //
 // One machine on the Server map page.
@@ -21,23 +27,29 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     private static string Text(string format, params object?[] values) =>
         LocalizationService.Text(format, values);
 
+    private const int NeedsShown = 5;
+
     private MapMachine _machine = null!;
     private int _intervalSeconds;
     private ModList? _list;
     private MachineStanding? _standing;
     private IReadOnlyList<ReportedMod> _mods = [];
+    private bool _allModsOpen;
 
     public MapMachineViewModel(MapMachine machine, int intervalSeconds, ModList? list)
     {
         Load(machine, intervalSeconds, list);
 
         ReviewCommand = new RelayCommand(() => { if (_list is not null) AppNavigation.ReviewList(_list.Id); });
+        ShowAllModsCommand = new RelayCommand(() => AllModsOpen = true);
+        CopyModListCommand = new RelayCommand(() => CopyText.Copy(ModListText()));
+        CopyMissingCommand = new RelayCommand(() => CopyText.Copy(MissingText()));
     }
 
     public static string KeyOf(MapMachine machine) =>
         machine.FirstSeen == default
             ? "name:" + machine.DisplayName
-            : machine.FirstSeen.UtcTicks.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            : machine.FirstSeen.UtcTicks.ToString(CultureInfo.InvariantCulture);
 
     public string Key => KeyOf(_machine);
 
@@ -61,9 +73,12 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     }
 
     private string Shown() => string.Join('\u001f',
-        DisplayName, IsYou, RoleGlyph, RolesText, PresenceGlyph, PresenceText, Status, StandingText,
-        ExtrasText, ScopedOffText, CanReview, ModsHeader,
-        string.Join('\u001e', Mods.Select(m => m.Name + '\u001d' + m.Detail)));
+        DisplayName, IsYou, RoleGlyph, FactsText, PresenceGlyph, PresenceText, PresenceToolTip, Status,
+        StatusText, HasHeadlessNote, CanReview, AllModsHeader,
+        Rows(NeedRows), Rows(OnListRows), Rows(ExtraRows));
+
+    private static string Rows(IEnumerable<MapModRow> rows) =>
+        string.Join('\u001e', rows.Select(r => string.Join('\u001d', r.Name, r.Detail, r.Status, r.Tone, r.Icon)));
 
     public string DisplayName => _machine.DisplayName;
 
@@ -72,7 +87,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     // The machine's own icon says what it mostly is: the host first, then a player, then a headless.
     public string RoleGlyph => _machine.Hosts ? "Server24" : _machine.Plays || !_machine.Headless ? "Desktop24" : "Bot24";
 
-    public string RolesText
+    public string FactsText
     {
         get
         {
@@ -90,7 +105,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
             if (!string.IsNullOrWhiteSpace(_machine.AppVersion))
                 parts.Add(Text(Strings.ServerMap_AppVersionFormat, _machine.AppVersion));
 
-            return string.Join(Strings.ServerMap_DetailSeparator, parts);
+            return string.Join(Strings.ServerMap_FactsSeparator, parts);
         }
     }
 
@@ -107,13 +122,18 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     {
         MapPresence.InGame => Strings.ServerMap_PresenceInGame,
         MapPresence.AppOpen => Strings.ServerMap_PresenceAppOpen,
-        _ => LastSeen(_machine.SecondsSinceSeen),
+        _ => SeenAgo(_machine.SecondsSinceSeen),
     };
+
+    public string? PresenceToolTip => Presence == MapPresence.Away
+        ? Text(Strings.ServerMap_LastSeenAtFormat,
+            ClockText.DateAndTime(DateTimeOffset.Now.AddSeconds(-_machine.SecondsSinceSeen)))
+        : null;
 
     //
     // The shared status vocabulary, so a machine reads the way a mod does everywhere else: green when
-    // it has everything, amber when something needs updating or enabling, red when something is
-    // missing, grey when it is not known.
+    // it has everything, amber when something needs updating, enabling or turning off, red when
+    // something is missing, grey when it is not known.
     //
     public ModStatus Status
     {
@@ -121,7 +141,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
         {
             if (_standing is null) return ModStatus.Unknown;
             if (_standing.Behind.Any(a => a.Kind == ModListActionKind.Install)) return ModStatus.NotInstalled;
-            if (_standing.Behind.Count > 0) return ModStatus.UpdateAvailable;
+            if (_standing.Behind.Count > 0 || _standing.ScopedOff.Count > 0) return ModStatus.UpdateAvailable;
             if (_standing.Manual.Count > 0) return ModStatus.NoCompatibleVersion;
             return ModStatus.Installed;
         }
@@ -129,7 +149,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
 
     public string StatusGlyph => ModStatusDisplay.Glyph(Status);
 
-    public string StandingText
+    public string StatusText
     {
         get
         {
@@ -137,22 +157,16 @@ public sealed class MapMachineViewModel : LocalizedViewModel
             if (_machine.InventoryUnreadable) return Strings.ServerMap_StandingUnreadable;
             if (_standing is null) return Strings.ServerMap_StandingNotReported;
 
-            var parts = new List<string>();
+            var needs = NeedActions().Count;
 
-            if (_standing.UpToDate) parts.Add(Strings.ServerMap_StandingUpToDate(_standing.Expected, _standing.Expected, _list.Name));
-
-            if (_standing.Behind.Count > 0)
-                parts.Add(Strings.ServerMap_StandingBehind(_standing.Behind.Count, _standing.Behind.Count, Names(_standing.Behind)));
-
-            if (_standing.Manual.Count > 0)
-                parts.Add(Strings.ServerMap_StandingManual(_standing.Manual.Count, _standing.Manual.Count, Names(_standing.Manual)));
-
-            // OPEN-44 Q13 (b): a headless that does not host is checked by scope only.
-            if (_machine is { Headless: true, Plays: false, Hosts: false }) parts.Add(Strings.ServerMap_HeadlessScopeNote);
-
-            return string.Join(Environment.NewLine, parts);
+            return needs == 0
+                ? Strings.ServerMap_CardUpToDate(_standing.Expected, _standing.Expected, _list.Name)
+                : Strings.ServerMap_CardNeeds(needs);
         }
     }
+
+    // OPEN-44 Q13 (b): a headless that does not host is checked by scope only.
+    public bool HasHeadlessNote => _standing is not null && _machine is { Headless: true, Plays: false, Hosts: false };
 
     //
     // On this machine's own card only, when it is behind a list a server served. Never on the host's
@@ -164,30 +178,101 @@ public sealed class MapMachineViewModel : LocalizedViewModel
 
     public IRelayCommand ReviewCommand { get; }
 
-    public bool HasExtras => _standing is { Extras.Count: > 0 };
+    public IRelayCommand ShowAllModsCommand { get; }
 
-    // OPEN-44 R8: mods the list names and keeps off this machine that it still has enabled.
-    public bool HasScopedOff => _standing is { ScopedOff.Count: > 0 };
+    public IRelayCommand CopyModListCommand { get; }
 
-    public string ScopedOffText => _standing is { ScopedOff.Count: > 0 } s
-        ? Strings.ServerMap_ScopedOff(s.ScopedOff.Count, s.ScopedOff.Count, Names(s.ScopedOff))
-        : "";
+    public IRelayCommand CopyMissingCommand { get; }
 
-    public string ExtrasText => _standing is { Extras.Count: > 0 } s
-        ? Strings.ServerMap_Extras(s.Extras.Count, s.Extras.Count,
-            string.Join(Strings.Common_ListSeparator, s.Extras.Select(m => m.Name).Order(StringComparer.OrdinalIgnoreCase)))
-        : "";
+    public bool AllModsOpen
+    {
+        get => _allModsOpen;
+        set
+        {
+            if (!SetProperty(ref _allModsOpen, value)) return;
+            OnPropertyChanged(nameof(ShowsShortNeeds));
+            OnPropertyChanged(nameof(HasMoreNeeds));
+        }
+    }
 
-    // Composed on every read, so "disabled" and "unknown" follow a language change like the rest of
-    // the card.
-    public IReadOnlyList<MapModLine> Mods => _mods.Select(m => new MapModLine(m.Name, ModDetail(m))).ToList();
+    public IReadOnlyList<MapModRow> NeedRows => NeedActions().Select(NeedRow).ToList();
 
-    public bool HasMods => _mods.Count > 0;
+    public IReadOnlyList<MapModRow> ShortNeedRows => NeedActions().Take(NeedsShown).Select(NeedRow).ToList();
 
-    public string ModsHeader => Strings.ServerMap_InstalledCount(_mods.Count, _mods.Count);
+    public bool HasNeeds => NeedActions().Count > 0;
 
-    private static string Names(IEnumerable<ModListAction> actions) =>
-        string.Join(Strings.Common_ListSeparator, actions.Select(ModListActionWording.Named).Order(StringComparer.OrdinalIgnoreCase));
+    public bool ShowsShortNeeds => HasNeeds && !AllModsOpen;
+
+    public bool HasMoreNeeds => NeedActions().Count > NeedsShown && !AllModsOpen;
+
+    public string MoreNeedsText => Text(Strings.ServerMap_CardMoreFormat, NeedActions().Count - NeedsShown);
+
+    public IReadOnlyList<MapModRow> OnListRows
+    {
+        get
+        {
+            if (_standing is null) return [];
+
+            var needing = NeedActions()
+                .Select(a => a.Installed?.Name)
+                .OfType<string>()
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            return _mods
+                .Where(m => !_standing.Extras.Contains(m) && !needing.Contains(m.Name))
+                .Select(m => m.Disabled
+                    ? new MapModRow(m.Name, ModDetail(m), "", "Disabled", ModListActionWording.DisabledGlyph)
+                    : new MapModRow(m.Name, ModDetail(m), "", "Good", ModStatusDisplay.Glyph(ModStatus.Installed)))
+                .ToList();
+        }
+    }
+
+    public bool HasOnList => OnListRows.Count > 0;
+
+    public IReadOnlyList<MapModRow> ExtraRows =>
+        (_standing?.Extras ?? (IEnumerable<ReportedMod>)_mods)
+            .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(m => new MapModRow(m.Name, ModDetail(m), "", "Neutral", ModStatusDisplay.Glyph(ModStatus.Installed)))
+            .ToList();
+
+    public bool HasExtras => ExtraRows.Count > 0;
+
+    public string ExtrasHeader => _standing is null ? Strings.ServerMap_GroupInstalled : Strings.ServerMap_GroupNotOnList;
+
+    public bool HasAnyMods => HasNeeds || HasOnList || HasExtras;
+
+    public string AllModsHeader => Text(Strings.ServerMap_AllModsFormat, NeedRows.Count + OnListRows.Count + ExtraRows.Count);
+
+    private List<ModListAction> NeedActions()
+    {
+        if (_standing is null) return [];
+
+        return _standing.Behind
+            .Concat(_standing.Manual)
+            .Concat(_standing.ScopedOff)
+            .OrderBy(a => a.Kind switch
+            {
+                ModListActionKind.Install => 0,
+                ModListActionKind.Update => 1,
+                ModListActionKind.Enable => 2,
+                ModListActionKind.Manual => 3,
+                _ => 4,
+            })
+            .ThenBy(a => a.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    private static MapModRow NeedRow(ModListAction action)
+    {
+        var (status, tone, icon) = ModListActionWording.Status(action);
+        return new MapModRow(action.Name, "", status, tone, icon);
+    }
+
+    private string ModListText() =>
+        string.Join(Environment.NewLine, _mods.Select(m => $"{m.Name} {ModDetail(m)}"));
+
+    private string MissingText() =>
+        string.Join(Environment.NewLine, NeedRows.Select(r => Text(Strings.ServerMap_CopyNeedLineFormat, r.Name, r.Status)));
 
     private static string ModDetail(ReportedMod mod)
     {
@@ -195,15 +280,15 @@ public sealed class MapMachineViewModel : LocalizedViewModel
         return mod.Disabled ? Text(Strings.ServerMap_ModDisabledFormat, version) : version;
     }
 
-    private static string LastSeen(long seconds)
+    private static string SeenAgo(long seconds)
     {
         var minutes = (int)Math.Min(int.MaxValue, seconds / 60);
 
-        if (minutes < 60) return Strings.ServerMap_LastSeenMinutes(Math.Max(1, minutes));
+        if (minutes < 60) return Strings.ServerMap_SeenMinutes(Math.Max(1, minutes));
 
         var hours = minutes / 60;
-        if (hours < 48) return Strings.ServerMap_LastSeenHours(hours);
+        if (hours < 48) return Strings.ServerMap_SeenHours(hours);
 
-        return Strings.ServerMap_LastSeenDays(hours / 24);
+        return Strings.ServerMap_SeenDays(hours / 24);
     }
 }

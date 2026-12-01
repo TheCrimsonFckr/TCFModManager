@@ -1780,29 +1780,32 @@ internal static class Strings
     internal static string ServerMap_AppVersionFormat => LocalizationService.Get("ServerMap_AppVersionFormat");
     internal static string ServerMap_PresenceInGame => LocalizationService.Get("ServerMap_PresenceInGame");
     internal static string ServerMap_PresenceAppOpen => LocalizationService.Get("ServerMap_PresenceAppOpen");
-    internal static string ServerMap_LastSeenMinutes(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_LastSeenMinutes", count, values);
-    internal static string ServerMap_LastSeenHours(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_LastSeenHours", count, values);
-    internal static string ServerMap_LastSeenDays(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_LastSeenDays", count, values);
     internal static string ServerMap_StandingNoList => LocalizationService.Get("ServerMap_StandingNoList");
     internal static string ServerMap_StandingUnreadable => LocalizationService.Get("ServerMap_StandingUnreadable");
-    internal static string ServerMap_HeadlessScopeNote => LocalizationService.Get("ServerMap_HeadlessScopeNote");
     internal static string ServerMap_StandingNotReported => LocalizationService.Get("ServerMap_StandingNotReported");
-    internal static string ServerMap_StandingUpToDate(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_StandingUpToDate", count, values);
-    internal static string ServerMap_StandingBehind(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_StandingBehind", count, values);
-    internal static string ServerMap_StandingManual(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_StandingManual", count, values);
-    internal static string ServerMap_Extras(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_Extras", count, values);
-    internal static string ServerMap_ScopedOff(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_ScopedOff", count, values);
-    internal static string ServerMap_InstalledCount(int count, params object?[] values) =>
-        LocalizationService.Plural("ServerMap_InstalledCount", count, values);
     internal static string ServerMap_ModDisabledFormat => LocalizationService.Get("ServerMap_ModDisabledFormat");
+    internal static string ServerMap_FactsSeparator => LocalizationService.Get("ServerMap_FactsSeparator");
+    internal static string ServerMap_LastSeenAtFormat => LocalizationService.Get("ServerMap_LastSeenAtFormat");
+    internal static string ServerMap_CardMoreFormat => LocalizationService.Get("ServerMap_CardMoreFormat");
+    internal static string ServerMap_CardHeadlessNote => LocalizationService.Get("ServerMap_CardHeadlessNote");
+    internal static string ServerMap_AllModsFormat => LocalizationService.Get("ServerMap_AllModsFormat");
+    internal static string ServerMap_GroupNeeds => LocalizationService.Get("ServerMap_GroupNeeds");
+    internal static string ServerMap_GroupOnList => LocalizationService.Get("ServerMap_GroupOnList");
+    internal static string ServerMap_GroupNotOnList => LocalizationService.Get("ServerMap_GroupNotOnList");
+    internal static string ServerMap_GroupInstalled => LocalizationService.Get("ServerMap_GroupInstalled");
+    internal static string ServerMap_CopyModList => LocalizationService.Get("ServerMap_CopyModList");
+    internal static string ServerMap_CopyMissing => LocalizationService.Get("ServerMap_CopyMissing");
+    internal static string ServerMap_CopyNeedLineFormat => LocalizationService.Get("ServerMap_CopyNeedLineFormat");
+    internal static string ServerMap_CardUpToDate(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_CardUpToDate", count, values);
+    internal static string ServerMap_CardNeeds(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_CardNeeds", count, values);
+    internal static string ServerMap_SeenMinutes(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_SeenMinutes", count, values);
+    internal static string ServerMap_SeenHours(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_SeenHours", count, values);
+    internal static string ServerMap_SeenDays(int count, params object?[] values) =>
+        LocalizationService.Plural("ServerMap_SeenDays", count, values);
     internal static string ServerMap_ConsentTitle => LocalizationService.Get("ServerMap_ConsentTitle");
     internal static string ServerMap_ConsentMessageFormat => LocalizationService.Get("ServerMap_ConsentMessageFormat");
     internal static string ServerMap_ConsentAllow => LocalizationService.Get("ServerMap_ConsentAllow");

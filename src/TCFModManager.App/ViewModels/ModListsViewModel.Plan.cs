@@ -441,7 +441,7 @@ public partial class ModListsViewModel
             ? title
             : action.Name;
 
-        var (status, tone, icon) = StatusOf(action);
+        var (status, tone, icon) = ModListActionWording.Status(action);
 
         return new ModListActionRowViewModel(
             Label(action),
@@ -460,32 +460,7 @@ public partial class ModListsViewModel
             icon);
     }
 
-    private const string DisabledGlyph = "PlugDisconnected24";
-
-    private static (string Status, string Tone, string Icon) StatusOf(ModListAction action) => action.Kind switch
-    {
-        ModListActionKind.Install =>
-            (Strings.ModLists_StatusMissing, "Bad", ModStatusDisplay.Glyph(ModStatus.NotInstalled)),
-        ModListActionKind.Update when action.IsRepair =>
-            (Strings.ModLists_StatusHalfInstalled, "Warn", "ErrorCircle24"),
-        ModListActionKind.Update =>
-            (VersionMove(action), "Warn", ModStatusDisplay.Glyph(ModStatus.UpdateAvailable)),
-        ModListActionKind.Enable when action.NeedsUpdateAfterEnable && !action.IsRepair =>
-            (Text(Strings.ModLists_StatusDisabledMovingFormat, VersionMove(action)), "Disabled", DisabledGlyph),
-        ModListActionKind.Enable => (Strings.ModLists_StatusDisabled, "Disabled", DisabledGlyph),
-        ModListActionKind.Disable => (Strings.ModLists_StatusWillDisable, "Neutral", DisabledGlyph),
-        ModListActionKind.Pinned => (Strings.ModLists_StatusPinned, "Neutral", "Pin24"),
-        ModListActionKind.Manual =>
-            (Strings.ModLists_StatusGetByHand, "Neutral", ModStatusDisplay.Glyph(ModStatus.NoCompatibleVersion)),
-        _ when action.ListIsBehind => (Strings.ModLists_StatusNewerHere, "Warn", ModStatusDisplay.Glyph(ModStatus.Installed)),
-        _ => (Strings.ModLists_StatusAlreadyRight, "Good", ModStatusDisplay.Glyph(ModStatus.Installed)),
-    };
-
-    // "3.0.0 → 3.1.2": the version installed here, then the one the list asks for.
-    private static string VersionMove(ModListAction action) =>
-        Text(Strings.ModLists_StatusVersionFormat,
-            action.InstalledVersion ?? Strings.Common_Unknown,
-            action.TargetVersion ?? Strings.ModLists_ActionNewestPublished);
+    private const string DisabledGlyph = ModListActionWording.DisabledGlyph;
 
     private static IEnumerable<PlanChip> Chips(ModListPlan plan)
     {

@@ -13,6 +13,37 @@
     <Page.Resources>
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <converters:FalseToVisibilityConverter x:Key="FalseToVisibility" />
+
+        <DataTemplate x:Key="MapModRowTemplate">
+            <Grid Margin="0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Style="{StaticResource ToneIcon}" />
+                <TextBlock
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    TextTrimming="CharacterEllipsis"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    Text="{Binding Name}" />
+                <TextBlock
+                    Grid.Column="2"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding Detail}"
+                    Visibility="{Binding HasDetail, Converter={StaticResource BoolToVisibility}}" />
+                <Border
+                    Grid.Column="2"
+                    Margin="12,0,0,0"
+                    Style="{StaticResource ToneBadge}"
+                    Visibility="{Binding HasStatus, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Style="{StaticResource ToneBadgeText}" VerticalAlignment="Center" Text="{Binding Status}" />
+                </Border>
+            </Grid>
+        </DataTemplate>
     </Page.Resources>
     <StackPanel Margin="16" DataContext="{x:Static app:AppServices.ServerMap}">
 
@@ -351,11 +382,23 @@
                                 Padding="12"
                                 CornerRadius="{DynamicResource ControlCornerRadius}"
                                 Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
+                                <Border.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem
+                                            Header="{loc:Str ServerMap_CopyModList}"
+                                            Icon="{ui:SymbolIcon Copy24}"
+                                            Command="{Binding CopyModListCommand}" />
+                                        <MenuItem
+                                            Header="{loc:Str ServerMap_CopyMissing}"
+                                            Icon="{ui:SymbolIcon Copy24}"
+                                            Command="{Binding CopyMissingCommand}"
+                                            Visibility="{Binding HasNeeds, Converter={StaticResource BoolToVisibility}}" />
+                                    </ContextMenu>
+                                </Border.ContextMenu>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
 
                                     <ui:SymbolIcon
@@ -366,13 +409,12 @@
                                         Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
 
                                     <StackPanel Grid.Column="1">
-                                        <StackPanel Orientation="Horizontal">
+                                        <WrapPanel Orientation="Horizontal">
                                             <TextBlock
+                                                VerticalAlignment="Center"
                                                 FontWeight="SemiBold"
                                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                 Text="{Binding DisplayName}" />
-                                            <!-- Neutral, not the red of the list badges: those
-                                                 mark what is not just yours, and this is. -->
                                             <Border
                                                 Margin="8,0,0,0"
                                                 Padding="8,3"
@@ -386,98 +428,125 @@
                                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                     Text="{loc:Str ServerMap_ThisMachine}" />
                                             </Border>
-                                        </StackPanel>
+                                            <Border
+                                                Margin="8,0,0,0"
+                                                Padding="8,3"
+                                                CornerRadius="{DynamicResource ControlCornerRadius}"
+                                                VerticalAlignment="Center"
+                                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                                ToolTip="{Binding PresenceToolTip}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <ui:SymbolIcon
+                                                        FontSize="12"
+                                                        VerticalAlignment="Center"
+                                                        Symbol="{Binding PresenceGlyph}"
+                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                                    <TextBlock
+                                                        Margin="4,0,0,0"
+                                                        FontSize="11"
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                        Text="{Binding PresenceText}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </WrapPanel>
 
                                         <TextBlock
+                                            Margin="0,2,0,0"
                                             TextWrapping="Wrap"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Text="{Binding RolesText}" />
+                                            Text="{Binding FactsText}" />
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                        <DockPanel Margin="0,8,0,0">
+                                            <ui:Button
+                                                DockPanel.Dock="Right"
+                                                Margin="12,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Appearance="Primary"
+                                                Content="{loc:Str Common_ReviewAndInstall}"
+                                                Icon="{ui:SymbolIcon ArrowDownload24}"
+                                                ToolTip="{loc:Str Common_ReviewAndInstallToolTip}"
+                                                Command="{Binding ReviewCommand}"
+                                                Visibility="{Binding CanReview, Converter={StaticResource BoolToVisibility}}" />
                                             <ui:SymbolIcon
+                                                DockPanel.Dock="Left"
                                                 FontSize="16"
+                                                VerticalAlignment="Center"
                                                 Symbol="{Binding StatusGlyph}"
-                                                Style="{StaticResource StatusIcon}"
-                                                VerticalAlignment="Top" />
+                                                Style="{StaticResource StatusIcon}" />
                                             <TextBlock
                                                 Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
                                                 TextWrapping="Wrap"
                                                 MaxWidth="640"
+                                                HorizontalAlignment="Left"
                                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                                Text="{Binding StandingText}" />
-                                        </StackPanel>
+                                                Text="{Binding StatusText}" />
+                                        </DockPanel>
 
                                         <TextBlock
-                                            Margin="22,4,0,0"
+                                            Margin="22,2,0,0"
                                             TextWrapping="Wrap"
-                                            MaxWidth="640"
-                                            HorizontalAlignment="Left"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Visibility="{Binding HasExtras, Converter={StaticResource BoolToVisibility}}"
-                                            Text="{Binding ExtrasText}" />
+                                            Text="{loc:Str ServerMap_CardHeadlessNote}"
+                                            Visibility="{Binding HasHeadlessNote, Converter={StaticResource BoolToVisibility}}" />
 
-                                        <!-- OPEN-44 R8: on the list, kept off this machine, still enabled here. -->
-                                        <TextBlock
-                                            Margin="22,4,0,0"
-                                            TextWrapping="Wrap"
+                                        <StackPanel
+                                            Margin="22,6,0,0"
                                             MaxWidth="640"
                                             HorizontalAlignment="Left"
-                                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                            Visibility="{Binding HasScopedOff, Converter={StaticResource BoolToVisibility}}"
-                                            Text="{Binding ScopedOffText}" />
-
-                                        <ui:Button
-                                            Margin="0,8,0,0"
-                                            HorizontalAlignment="Left"
-                                            Appearance="Primary"
-                                            Content="{loc:Str Common_ReviewAndInstall}"
-                                            Icon="{ui:SymbolIcon ArrowDownload24}"
-                                            ToolTip="{loc:Str Common_ReviewAndInstallToolTip}"
-                                            Command="{Binding ReviewCommand}"
-                                            Visibility="{Binding CanReview, Converter={StaticResource BoolToVisibility}}" />
+                                            Visibility="{Binding ShowsShortNeeds, Converter={StaticResource BoolToVisibility}}">
+                                            <ItemsControl
+                                                ItemsSource="{Binding ShortNeedRows}"
+                                                ItemTemplate="{StaticResource MapModRowTemplate}" />
+                                            <ui:Button
+                                                Margin="-8,2,0,0"
+                                                Padding="8,2"
+                                                Appearance="Transparent"
+                                                Content="{Binding MoreNeedsText}"
+                                                Command="{Binding ShowAllModsCommand}"
+                                                Visibility="{Binding HasMoreNeeds, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
 
                                         <Expander
                                             Margin="0,6,0,0"
-                                            Header="{Binding ModsHeader}"
+                                            Header="{Binding AllModsHeader}"
+                                            IsExpanded="{Binding AllModsOpen, Mode=TwoWay}"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Visibility="{Binding HasMods, Converter={StaticResource BoolToVisibility}}">
-                                            <ItemsControl Margin="22,4,0,0" ItemsSource="{Binding Mods}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <Grid Margin="0,1">
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="*" />
-                                                                <ColumnDefinition Width="Auto" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <TextBlock
-                                                                TextTrimming="CharacterEllipsis"
-                                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                                                Text="{Binding Name}" />
-                                                            <TextBlock
-                                                                Grid.Column="1"
-                                                                Margin="12,0,0,0"
-                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                                                Text="{Binding Detail}" />
-                                                        </Grid>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
+                                            Visibility="{Binding HasAnyMods, Converter={StaticResource BoolToVisibility}}">
+                                            <StackPanel Margin="22,4,0,0" MaxWidth="640" HorizontalAlignment="Left">
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                    Text="{loc:Str ServerMap_GroupNeeds}"
+                                                    Visibility="{Binding HasNeeds, Converter={StaticResource BoolToVisibility}}" />
+                                                <ItemsControl
+                                                    Margin="0,2,0,8"
+                                                    ItemsSource="{Binding NeedRows}"
+                                                    ItemTemplate="{StaticResource MapModRowTemplate}"
+                                                    Visibility="{Binding HasNeeds, Converter={StaticResource BoolToVisibility}}" />
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                    Text="{loc:Str ServerMap_GroupOnList}"
+                                                    Visibility="{Binding HasOnList, Converter={StaticResource BoolToVisibility}}" />
+                                                <ItemsControl
+                                                    Margin="0,2,0,8"
+                                                    ItemsSource="{Binding OnListRows}"
+                                                    ItemTemplate="{StaticResource MapModRowTemplate}"
+                                                    Visibility="{Binding HasOnList, Converter={StaticResource BoolToVisibility}}" />
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                    Text="{Binding ExtrasHeader}"
+                                                    Visibility="{Binding HasExtras, Converter={StaticResource BoolToVisibility}}" />
+                                                <ItemsControl
+                                                    Margin="0,2,0,0"
+                                                    ItemsSource="{Binding ExtraRows}"
+                                                    ItemTemplate="{StaticResource MapModRowTemplate}"
+                                                    Visibility="{Binding HasExtras, Converter={StaticResource BoolToVisibility}}" />
+                                            </StackPanel>
                                         </Expander>
-                                    </StackPanel>
-
-                                    <StackPanel
-                                        Grid.Column="2"
-                                        Margin="12,0,0,0"
-                                        Orientation="Horizontal"
-                                        VerticalAlignment="Top">
-                                        <ui:SymbolIcon
-                                            FontSize="16"
-                                            Symbol="{Binding PresenceGlyph}"
-                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                        <TextBlock
-                                            Margin="6,0,0,0"
-                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Text="{Binding PresenceText}" />
                                     </StackPanel>
                                 </Grid>
                             </Border>

@@ -6392,74 +6392,83 @@ The details are in the log:
   <data name="ServerMap_PresenceAppOpen" xml:space="preserve">
     <value>App open</value>
   </data>
-  <data name="ServerMap_LastSeenMinutes_one" xml:space="preserve">
-    <value>Last seen 1 minute ago</value>
-  </data>
-  <data name="ServerMap_LastSeenMinutes_other" xml:space="preserve">
-    <value>Last seen {0} minutes ago</value>
-  </data>
-  <data name="ServerMap_LastSeenHours_one" xml:space="preserve">
-    <value>Last seen 1 hour ago</value>
-  </data>
-  <data name="ServerMap_LastSeenHours_other" xml:space="preserve">
-    <value>Last seen {0} hours ago</value>
-  </data>
-  <data name="ServerMap_LastSeenDays_one" xml:space="preserve">
-    <value>Last seen 1 day ago</value>
-  </data>
-  <data name="ServerMap_LastSeenDays_other" xml:space="preserve">
-    <value>Last seen {0} days ago</value>
-  </data>
   <data name="ServerMap_StandingNoList" xml:space="preserve">
     <value>This install holds no mod list from this server, so there is nothing to compare against.</value>
   </data>
   <data name="ServerMap_StandingUnreadable" xml:space="preserve">
     <value>Sent a mod list this version of the app can't read. Updating TCF Mod Manager here should fix it.</value>
   </data>
-  <data name="ServerMap_HeadlessScopeNote" xml:space="preserve">
-    <value>Checked against what the list names for a headless - mods those need show when that machine previews the list.</value>
-  </data>
   <data name="ServerMap_StandingNotReported" xml:space="preserve">
     <value>Hasn't sent its mod list yet.</value>
   </data>
-  <data name="ServerMap_StandingUpToDate_one" xml:space="preserve">
-    <value>Has everything "{1}" asks of it (1 mod)</value>
-  </data>
-  <data name="ServerMap_StandingUpToDate_other" xml:space="preserve">
-    <value>Has everything "{1}" asks of it ({0} mods)</value>
-  </data>
-  <data name="ServerMap_StandingBehind_one" xml:space="preserve">
-    <value>1 mod to install, update or enable: {1}</value>
-  </data>
-  <data name="ServerMap_StandingBehind_other" xml:space="preserve">
-    <value>{0} mods to install, update or enable: {1}</value>
-  </data>
-  <data name="ServerMap_StandingManual_one" xml:space="preserve">
-    <value>1 mod to get by hand: {1}</value>
-  </data>
-  <data name="ServerMap_StandingManual_other" xml:space="preserve">
-    <value>{0} mods to get by hand: {1}</value>
-  </data>
-  <data name="ServerMap_Extras_one" xml:space="preserve">
-    <value>1 mod not on the list: {1}</value>
-  </data>
-  <data name="ServerMap_Extras_other" xml:space="preserve">
-    <value>{0} mods not on the list: {1}</value>
-  </data>
-  <data name="ServerMap_ScopedOff_one" xml:space="preserve">
-    <value>Still has 1 mod on that the list keeps off this machine: {1}</value>
-  </data>
-  <data name="ServerMap_ScopedOff_other" xml:space="preserve">
-    <value>Still has {0} mods on that the list keeps off this machine: {1}</value>
-  </data>
-  <data name="ServerMap_InstalledCount_one" xml:space="preserve">
-    <value>1 mod installed</value>
-  </data>
-  <data name="ServerMap_InstalledCount_other" xml:space="preserve">
-    <value>{0} mods installed</value>
-  </data>
   <data name="ServerMap_ModDisabledFormat" xml:space="preserve">
     <value>{0} (disabled)</value>
+  </data>
+  <data name="ServerMap_FactsSeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="ServerMap_LastSeenAtFormat" xml:space="preserve">
+    <value>Last seen {0}</value>
+  </data>
+  <data name="ServerMap_CardMoreFormat" xml:space="preserve">
+    <value>and {0} more</value>
+  </data>
+  <data name="ServerMap_CardHeadlessNote" xml:space="preserve">
+    <value>Checked against the headless part of the list.</value>
+  </data>
+  <data name="ServerMap_AllModsFormat" xml:space="preserve">
+    <value>All mods ({0})</value>
+  </data>
+  <data name="ServerMap_GroupNeeds" xml:space="preserve">
+    <value>Needs something</value>
+  </data>
+  <data name="ServerMap_GroupOnList" xml:space="preserve">
+    <value>On the list</value>
+  </data>
+  <data name="ServerMap_GroupNotOnList" xml:space="preserve">
+    <value>Not on the list</value>
+  </data>
+  <data name="ServerMap_GroupInstalled" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="ServerMap_CopyModList" xml:space="preserve">
+    <value>Copy mod list</value>
+  </data>
+  <data name="ServerMap_CopyMissing" xml:space="preserve">
+    <value>Copy what's missing</value>
+  </data>
+  <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
+    <value>Up to date with "{1}" (1 mod).</value>
+  </data>
+  <data name="ServerMap_CardUpToDate_other" xml:space="preserve">
+    <value>Up to date with "{1}" ({0} mods).</value>
+  </data>
+  <data name="ServerMap_CardNeeds_one" xml:space="preserve">
+    <value>1 mod needs something.</value>
+  </data>
+  <data name="ServerMap_CardNeeds_other" xml:space="preserve">
+    <value>{0} mods need something.</value>
+  </data>
+  <data name="ServerMap_SeenMinutes_one" xml:space="preserve">
+    <value>Seen 1 min ago</value>
+  </data>
+  <data name="ServerMap_SeenMinutes_other" xml:space="preserve">
+    <value>Seen {0} min ago</value>
+  </data>
+  <data name="ServerMap_SeenHours_one" xml:space="preserve">
+    <value>Seen 1 h ago</value>
+  </data>
+  <data name="ServerMap_SeenHours_other" xml:space="preserve">
+    <value>Seen {0} h ago</value>
+  </data>
+  <data name="ServerMap_SeenDays_one" xml:space="preserve">
+    <value>Seen 1 day ago</value>
+  </data>
+  <data name="ServerMap_SeenDays_other" xml:space="preserve">
+    <value>Seen {0} days ago</value>
   </data>
   <data name="ServerMap_ConsentTitle" xml:space="preserve">
     <value>Share this machine with the server?</value>
