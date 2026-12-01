@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
+using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
 using Wpf.Ui.Controls;
 
@@ -23,6 +24,7 @@ public partial class AddonFilesWindow : FluentWindow
     private AddonFilesWindow(string addonName, string modName, List<FileChoice> files)
     {
         InitializeComponent();
+        WindowScaling.Attach(this);
         DialogFit.Attach(this);
 
         WindowTitleBar.Title = LocalizationService.Text(Strings.AddonFiles_TitleFormat, addonName);
