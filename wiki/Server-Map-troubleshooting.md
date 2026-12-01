@@ -12,7 +12,7 @@
 ## The server does not have a published playlist
 
 The server is running the mod but is not publishing anything. Either the operator has not published
-one yet, or the file did not land in `TCFModManager\Data\ServerMap\`. Operators: check the file is
+one yet, or the file did not land in `TCFModManager\data\ServerMap\`. Operators: check the file is
 there, and that there is either exactly one `.tcfmodlist` in the folder or one named
 `published.tcfmodlist` - several files with no preferred name is ambiguous, so the server serves
 nothing rather than guessing.

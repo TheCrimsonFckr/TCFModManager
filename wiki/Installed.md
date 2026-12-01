@@ -30,16 +30,25 @@ A mod this app installed is known exactly - its listing and version come from th
 
 If a mod says it is a different version from the one you know you have, **Confirm as installed** in its details records the right one, and that wins from then on.
 
-**Link it to its sp-mod page.** When nothing matches, right-click the mod, pick **Link to its sp-mod page...** and paste the link of its mod or addon page. The card takes that page's name, page and updates; nothing on disk changes. An addon that lives inside its mod's folder is linked from the mod's menu - **Link an addon in this folder...**, paste the addon's link, and tick which files are the addon's - and then gets a card of its own. **Files of (addon)...** on the mod's menu changes the files. **Clear override** in the details takes a link off, and once the app installs or updates the mod itself, its own record takes over. Links are kept in `Data\mod-links.json`.
+**Link it to its sp-mod page.** When nothing matches, right-click the mod, pick **Link to its sp-mod page...** and paste the link of its mod or addon page. The card takes that page's name, page and updates; nothing on disk changes. An addon that lives inside its mod's folder is linked from the mod's menu - **Link an addon in this folder...**, paste the addon's link, and tick which files are the addon's - and then gets a card of its own. **Files of (addon)...** on the mod's menu changes the files. **Clear override** in the details takes a link off, and once the app installs or updates the mod itself, its own record takes over. Links are kept in `data\modLinks.json`.
 
 ## Three ways to look at the list
-The buttons at the top of the page switch between them. They all show the same filtered, sorted mods - only the layout changes.
+The buttons at the top of the page switch between them. They all show the same filtered, sorted mods - only the layout changes. Beside them, a line says what the page last did, and another when versions were last read from sp-mod; hover either for the whole line.
 
 - **Cards** - the paginated grid, up to 64 a page, or **Endless** - no pages, more cards load as you scroll down. Resting the mouse on a card shows the same preview as Browse.
 - **Groups** - your own MO2-style separators. Make a group, drag mods into it, collapse the ones you're not working on, and enable, disable or invert a whole group in one click. Drag a mod to the top edge of the window and the list scrolls for you. See [Groups](#groups) below.
 - **List** - one row per mod, scrolling continuously. Open a row for everything the app knows about that mod: its GUID, installed and published versions, install date, group, content flags, whether this app installed it or you did by hand, and the exact folders it occupies.
 
 Installed has the same **Filter presets** section at the top of its Filters panel as [Browse](Browse); here a preset also keeps which view you were in. A preset naming a group you've since deleted shows all groups and says so.
+
+## Card layouts
+**Card layout**, in **Filters and view options**, picks what each card shows, in what order, and how big it is - pin it to the bar like any section. **Default** is the app's own and can't be changed. **Edit card layouts** there makes your own: **New** or **Duplicate**, then tick the things each card shows and drag them into order. Set the **Size** (Compact, Normal or Roomy), the **Card width** (narrow cards fit more to a row) and a **Picture** - none, small at the left, or a banner across the top. The preview shows a real mod from the page as a card and as a List row, and the page behind it changes as you go.
+
+The mod's name and status icon are always there. Besides what the card shows today, a layout can add the picture, category, downloads, last updated on sp-mod, installed on, the SPT fit note and the teaser. The on/off and Update buttons can be taken off the card; both stay on the right-click menu. A layout also sets what **Groups** rows show, on one line under the name, and has its own list of what **List** rows show. **Open details in a window** takes the dropdown off the cards: a click opens **Details and versions**, with an **Install details** section at the top holding what the dropdown showed, and the folder, pin and remove buttons sit on the card. Endorsements, favourites and the sp-mod 👍 button (see [Signing in to sp-mod](Signing-in-to-sp-mod)) are fields too.
+
+A card's buttons - on/off, Update, pin, remove, its addons, what needs it and 👍 - sit in a row along the bottom, above the folder buttons, and the blue pin of a pinned mod sits under the status icon. **Where the buttons go**, in the editor, puts them back in a column down the left side instead. Disabling or enabling a mod only changes its own card; the rest stay where they are.
+
+**Save as default** remembers the layout you're on, and a filter preset keeps it too. Layouts are kept in `settings.json`.
 
 ## Groups
 - **Putting mods in a group** - drag them in, or right-click a mod and open **Add to group**: pick a group, **New group...** to make one, or **Remove from group** to put it back in Ungrouped. With several mods ticked, the menu and a drag both move all of them.
@@ -48,7 +57,7 @@ Installed has the same **Filter presets** section at the top of its Filters pane
 - **Renaming** a group to a name another group already has offers to merge the two.
 
 ## Notes on a mod
-Right-click a mod and pick **Add a note...** for a line of your own - *needs a config change*, *broke with X*. It shows under the mod's name in every view and the search finds it. **Edit note...** changes it; clear the box to take it off. Notes are kept in `Data\mod_notes.json`.
+Right-click a mod and pick **Add a note...** for a line of your own - *needs a config change*, *broke with X*. It shows under the mod's name in every view and the search finds it. **Edit note...** changes it; clear the box to take it off. Notes are kept in `data\modNotes.json`.
 
 ## Acting on several mods at once
 Turn on **Multi select**, or just Ctrl-click a mod - in any of the three views. Shift-click ticks every mod between the last one you clicked and this one, and Ctrl+A ticks everything the filters match; Esc clears it. Ticked mods carry an accent edge, and the bar above the list acts on all of them: **Update selected**, **Enable selected**, **Disable selected** and **Remove selected**. Remove selected asks once for the lot, keeps their config files, and names any mod sp-mod warns may have changed your profile. If a selected mod has addons you didn't tick, it asks first whether those go too.
@@ -56,11 +65,9 @@ Turn on **Multi select**, or just Ctrl-click a mod - in any of the three views. 
 ## Updating and the right-click menu
 A mod with an update shows an **Update** button on its card and its List row - one click queues it. A disabled mod has the button too, and stays disabled after the update. Right-click any mod for the same actions its card has: details and versions, update, enable or disable, pin, open its folders, its sp-mod page, and remove. A mod with addons installed, and each of those addons, also has **Show <mod> and its addons**, which narrows the page to that family. Right-click one of several ticked mods and the menu acts on all of them.
 
-The menu also copies: **Copy "..."** at the top takes the text you right-clicked, and **Copy name**, **Copy version**, **Copy mod page link** and **Copy GUID** take the mod's own. With several mods ticked, **Copy list** copies each one with its version, a line each - handy for a bug report.
-
 Sort by name, author, group, install date, or **Enabled first** / **Disabled first** - **Last installed (newest)** puts what you've just installed at the top. To see only those, tick **Installed in the last 7 days** under **Show only**. **Has installed addons** there lists every mod with addons installed, together with those addons. Every filter and sort applies to all three views.
 
-Search sits in the row above the list. Everything else is in the **Filters and view options** panel down the left - update status, enabled or disabled, the **Show only** tick boxes, category, group, sort, how the groups are ordered (Groups view) and page size (Cards view), with **Save as default** and **Clear filters**. Each is a section you open like a group, and all start closed. **Clear filters** puts everything back to the app's own settings, even when you've saved defaults for the page; **Restore my defaults** puts back what you saved. The button says how many filters are narrowing the list, and the panel's X or the button again closes it. On a wide window the panel takes its own column and the mods move over; on a narrow one it lies over them and a click elsewhere closes it.
+Search sits in the row above the list. Everything else is in the **Filters and view options** panel down the left - update status, enabled or disabled, the **Show only** tick boxes, category, group, sort, how the groups are ordered (Groups view) and page size (Cards view), with **Save as default** and **Clear filters**. Each is a section you open like a group, and all start closed. **Clear filters** puts everything back to the app's own settings, even when you've saved defaults for the page; **Restore my defaults** puts back what you saved. The button is the filter icon beside the search box; hover it for its name and how many filters are narrowing the list. The panel's X or the button again closes it. The panel opens level with the top of the mods: on a wide window it takes its own column and the mods move over; on a narrow one it lies over them and a click elsewhere closes it.
 
 Every filter narrowing the list also shows as a pill above the mods - "Update status: Updates available", "Show only: Has conflicts". A pill's X drops just that filter.
 
@@ -95,7 +102,7 @@ Addons that install into their mod's folder get their own card the same way, wit
 > Mods installed with this app have every file they placed recorded, which is what makes a clean uninstall possible. Anything you installed by hand beforehand has no such record, so removing it takes its whole folder rather than a known file list.
 
 ## Your configs aren't thrown away
-If a server mod has config files of its own (`user\mods\<mod>\config\*.json`), removing it asks what you want done with them: keep them - they're moved to a timestamped folder under `Data\LegacyConfigs\`, with their original paths intact so the folder can be copied back over your SPT install - or delete them with the rest of the mod. Updating a mod always keeps a copy, without asking, and carries your settings into the new version - see [Configs](Configs).
+If a server mod has config files of its own (`user\mods\<mod>\config\*.json`), removing it asks what you want done with them: keep them - they're moved to a timestamped folder under `data\legacyConfigs\`, with their original paths intact so the folder can be copied back over your SPT install - or delete them with the rest of the mod. Updating a mod always keeps a copy, without asking, and carries your settings into the new version - see [Configs](Configs).
 
 Client mod settings live in `BepInEx\config`, outside the mod's own folder, so removing a mod never touches them. If a mod's download ships its own settings file, it's only placed when you don't have one yet - an install or update never puts the mod's defaults over settings you've already got.
 

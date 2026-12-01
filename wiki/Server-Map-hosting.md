@@ -53,18 +53,18 @@ examples:
 SPT 4.0.13
   \SPT\user\mods\TCFMM.ServerMap\   <- stub
   \TCFModManager\ServerMap\payload\ <- payload
-  \TCFModManager\Data\ServerMap\    <- key and published list
+  \TCFModManager\data\ServerMap\    <- key and published list
 
 SPT 4.1.x
   \SPT_Runtime\user\mods\TCFMM.ServerMap\ <- stub
   \TCFModManager\ServerMap\payload\       <- payload
-  \TCFModManager\Data\ServerMap\          <- key and published list
+  \TCFModManager\data\ServerMap\          <- key and published list
 ```
 
 If TCF Mod Manager is already installed on that machine, it lives in that same `TCFModManager`
 folder so `ServerMap\payload\` goes right next to the app.
 
-**`Data\` is the folder to keep.** Your key and your published list live there, with the app's
+**`data\` is the folder to keep.** Your key and your published list live there, with the app's
 settings and install history. Replacing `TCFModManager\` wholesale when you deploy takes all of it
 with you lay a new build over the old one instead, the way the app's own updater does.
 
@@ -95,7 +95,7 @@ thing you send out with the address.
 It is in a text file in the app's data folder:
 
 ```
-<...>\TCFModManager\Data\ServerMap\servermap-key.txt
+<...>\TCFModManager\data\ServerMap\servermap-key.txt
 ```
 
 24 characters in six groups of four. Send it to your players along with the address and port. It is
@@ -126,7 +126,7 @@ The server picks the change up on its own. **It does not need restarting.**
 2. Check the scopes see the next question. This is the step people skip and regret.
 3. With the list selected, open its **⋯** menu and choose **Publish to this server**.
 
-That writes the list into `TCFModManager\Data\ServerMap\` on this machine. Nothing is installed,
+That writes the list into `TCFModManager\data\ServerMap\` on this machine. Nothing is installed,
 enabled or disabled; no files on the game folder change.
 
 The list is re-read whenever its file changes, so **publishing again takes effect without
@@ -255,7 +255,7 @@ What counts as your network:
 It only covers Server Map. Whether people can join the SPT server itself is still `http.json` and
 your router.
 
-The switch writes `TCFModManager\Data\ServerMap\servermap.json`; `{ "lanOnly": true }` there by
+The switch writes `TCFModManager\data\ServerMap\servermap.json`; `{ "lanOnly": true }` there by
 hand does the same.
 
 ## See who is on my server?
@@ -270,7 +270,7 @@ the app installed and keeps a record of.
 Each machine is asked once before it reports anything, so a player who says no simply is not on the
 map. Machines that do not run TCF Mod Manager never appear.
 
-The list lives in `TCFModManager\Data\ServerMap\clients.json`. A machine not heard from for 30 days
+The list lives in `TCFModManager\data\ServerMap\clients.json`. A machine not heard from for 30 days
 is forgotten on its own.
 
 ## Update the mod?
@@ -286,7 +286,7 @@ you.
 2. Extract the new zip for your SPT line into your SPT root, over the old files.
 3. Start the server.
 
-**Leave `TCFModManager\Data\ServerMap\` alone.** Your key, your published list and the map's
+**Leave `TCFModManager\data\ServerMap\` alone.** Your key, your published list and the map's
 `clients.json` are there, and none of them are in the zip.
 
 The app never updates the mod itself - it is installed by hand, on the server machine - so the card
@@ -296,5 +296,5 @@ only says it is behind and links the mod's page.
 
 Delete the `TCFModManager\ServerMap\payload\` folder. The server starts normally, the stub logs one
 line and does nothing. Delete `user\mods\TCFMM.ServerMap\` too if you want it gone entirely.
-`TCFModManager\Data\ServerMap\` holds your key, your list and the map - delete it as well if you
+`TCFModManager\data\ServerMap\` holds your key, your list and the map - delete it as well if you
 will not be putting the mod back.

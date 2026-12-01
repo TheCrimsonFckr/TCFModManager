@@ -12,12 +12,14 @@ All of it goes through sp-mod: the check reads the public API, the download is t
 
 Closing the banner skips that release - it won't come back for that version, though anything published later will.
 
-**How the swap works.** A running program can't overwrite itself, so this is done from outside it. The new release is downloaded into a hidden `.tcfmm-update\` folder next to the exe and checked before anything else happens. The app then starts a small script, closes itself, waits until it has fully exited, copies the new build in, and starts it again.
+**Version history.** At the bottom of the update page, **Version history** lists the app's 5 newest versions on sp-mod, with yours marked **Installed**. Click one to read its notes, as published on sp-mod.
 
-The copy only adds and replaces files - it never mirrors the folder - so `Data\`, `Staging\` and `LegacyConfigs\` are left exactly as they were. Your SPT path, install history and kept configs all survive an update.
+**How the swap works.** A running program can't overwrite itself, so this is done from outside it. The new release is downloaded into a hidden `.tcfmmUpdate\` folder next to the exe and checked before anything else happens. The app then starts a small script, closes itself, waits until it has fully exited, copies the new build in, and starts it again.
+
+The copy only adds and replaces files - it never mirrors the folder - so `data\`, `staging\` and `LegacyConfigs\` are left exactly as they were. Your SPT path, install history and kept configs all survive an update.
 
 > [!NOTE]
-> **If anything goes wrong, the version you already have is left alone.** No write access, not enough disk space, a copy that doesn't complete - in every case the app comes back as it was, and the new build stays in `.tcfmm-update\payload\` so you can copy it over by hand. What happened is written to the app's log on the next launch.
+> **If anything goes wrong, the version you already have is left alone.** No write access, not enough disk space, a copy that doesn't complete - in every case the app comes back as it was, and the new build stays in `.tcfmmUpdate\payload\` so you can copy it over by hand. What happened is written to the app's log on the next launch.
 
 > [!WARNING]
 > If the app lives somewhere Windows won't let it write to - inside `Program Files`, typically - it tells you up front instead of trying, and points you at [the app's sp-mod page](https://sp-mod.com/mod/2945/tcf-mod-manager). Keeping it in your SPT folder avoids this entirely.

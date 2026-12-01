@@ -17,6 +17,7 @@
 ### - [Mod footprint](Mod-footprint)
 ### - [Server map](Server-map)
 ### - [Downloads](Downloads)
+### - [Signing in to sp-mod](Signing-in-to-sp-mod)
 ### - [Monitor mode](Monitor-mode)
 ### - [Update notifications](Update-notifications)
 ### - [Themes](Themes)

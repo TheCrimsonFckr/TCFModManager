@@ -6,13 +6,13 @@ It also keeps **mod lists** - save the set you run, switch between sets, send on
 
 Rather install mods yourself? **Monitor mode** has the app download each mod for you to install by hand, and still keep track of what you have. And with **update notifications** on, it tells you when a mod you have gets a new release - even from the tray, with its window closed.
 
+**Sign in to sp-mod** with the person button at the top of the window to have your downloads count on your account and to endorse and react to mods from their cards - see [Signing in to sp-mod](Signing-in-to-sp-mod). The Discord button beside it opens the [SPT Discord](https://discord.com/invite/Xn9msqQZan).
+
 **Stuck on something?** The app has its own **Help** page in the sidebar: short step-by-step answers for every page, in your language. Press **?** in the title bar or **F1** to open it at the page you're on. This wiki is the full reference.
 
 **Shortcuts.** Ctrl+F goes to the page's search box and F5 does what its Rescan or Refresh button does. With a sp-mod link copied, Ctrl+V outside a text box opens that mod or addon in the app, and a Mod List link opens the list import; dragging a link from your browser onto the window does the same.
 
 **Back and Forward.** The two arrows at the top of the sidebar go back and forward through the pages you've opened, as a browser does, and right-clicking either lists the pages that way. Alt+Left and Alt+Right, or your mouse's side buttons, do the same.
-
-**Copy text.** Right-click any text and pick **Copy "..."**, or point at it and press Ctrl+C. Where the text already has a menu, such as a mod's card, Copy is at the top of it. Text in warning windows, on Diagnose logs, in Play's messages and in a failed download can also be selected with the mouse.
 
 WPF with Fluent Design and .NET 9
 
@@ -33,6 +33,7 @@ The released build is entirely self-contained.
 - [Mod footprint](Mod-footprint)
 - [Server map](Server-map)
 - [Downloads](Downloads)
+- [Signing in to sp-mod](Signing-in-to-sp-mod)
 - [Monitor mode](Monitor-mode)
 - [Update notifications](Update-notifications)
 - [App updates](App-updates)

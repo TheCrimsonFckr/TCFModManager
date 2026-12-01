@@ -34,4 +34,4 @@ The whole app shows each change as you make it. **Save** keeps it and switches t
 ## Sharing a theme
 **Export** saves the theme as a `.tcftheme` file. To use one you've been sent, open **Customise** and click **Import**. The theme is added to your list, and importing the same theme again updates it. A theme that names a font you don't have uses the default font until you pick another.
 
-Your themes are kept in `Data\themes` inside the app's folder, one file each (see [Files and logs](Files-and-logs)).
+Your themes are kept in `data\themes` inside the app's folder, one file each (see [Files and logs](Files-and-logs)).

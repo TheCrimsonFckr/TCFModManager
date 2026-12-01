@@ -63,10 +63,9 @@
 - A crash bar when the server, the game or the Fika headless crashes, naming the mod when it can - *Completed*
 - Diagnose cards for a server that gave up while starting, and for Fika's own problems - *Completed*
 - Back and Forward through the pages you've visited - *Completed*
-- Copy any text - right-click or Ctrl+C, selectable warnings and error messages, and Copy name, version and list on the mod menus - *Completed*
 
 ## Planned
 
-- Find the broken mod - start the server with halves of your server mods off until the one stopping it is found - *Planned*
+- Find the mod causing it - start the server with halves of your server mods off until the one stopping it is found - *Planned*
 - Copies of your character from a friend's Fika server, kept on your PC - *Planned*
 - More ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues)

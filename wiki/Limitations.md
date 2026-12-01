@@ -38,7 +38,7 @@
 - **An sp-mod list's versions are the ones its page showed on the day you imported it.** Refresh from sp-mod picks up newer ones.
 
 ## Configs
-- **The first update of a mod after this app version can't merge.** Nothing recorded what its previous version shipped, so the update takes the new file and says so; from its next update on it merges. A copy of your file is always kept in `Data\LegacyConfigs\`.
+- **The first update of a mod after this app version can't merge.** Nothing recorded what its previous version shipped, so the update takes the new file and says so; from its next update on it merges. A copy of your file is always kept in `data\legacyConfigs\`.
 - **A JSON5 config, or one large enough to be data rather than settings, is not merged** - it is replaced and reported. Set that mod to **Keep mine** if you edit its config.
 - **A setting you added yourself is reported, not carried.** So is one the new version has dropped.
 - **Settings kept somewhere unusual are only recognised once you say so** - a `Presets\` folder rather than `config\`, for instance. The three buttons on the Configs page are how you say so, and SVM comes set up already.

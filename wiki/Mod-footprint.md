@@ -15,4 +15,4 @@ An optional page - **off by default**, turned on under **Options - Mod footprint
 - Some mods are packed or obfuscated in ways it cannot parse. The breakdown says so rather than guessing.
 
 > [!NOTE]
-> Readings are cached in `Data\mod_footprints.json` and a mod is re-read only when its files change; **Rescan** forces a fresh read. Disabled mods are included and marked as not loaded. Nothing is uploaded - the page makes no network requests at all.
+> Readings are cached in `data\modFootprints.json` and a mod is re-read only when its files change; **Rescan** forces a fresh read. Disabled mods are included and marked as not loaded. Nothing is uploaded - the page makes no network requests at all.

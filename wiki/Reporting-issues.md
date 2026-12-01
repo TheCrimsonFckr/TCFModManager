@@ -33,4 +33,4 @@ The SPT install folder stays, minus your user folder - which drive and layout yo
 **Open Issues tab** uploads the log part to [codepaste.sp-mod.com](https://codepaste.sp-mod.com/). It is encrypted in the app before it leaves, and the key is only in the link. Anyone with the link can read it. It is deleted after 3 months. If the upload fails, the log goes into the copied report instead and the window says why.
 
 ## A more detailed log
-For a problem that is hard to pin down, put an empty file named `verbose` (no extension) in `Data\logs` or next to `TCFModManager.exe`, restart the app and make it happen again before reporting.
+For a problem that is hard to pin down, put an empty file named `verbose` (no extension) in `data\logs` or next to `TCFModManager.exe`, restart the app and make it happen again before reporting.
