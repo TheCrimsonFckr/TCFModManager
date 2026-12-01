@@ -71,6 +71,9 @@ public partial class App : Application
         // Any text can be copied: right-click it, or Ctrl+C over it (OPEN-61).
         CopyText.Register();
 
+        // Size of text and icons (OPEN-80).
+        WindowScaling.Register();
+
         // Animations at the display's refresh rate rather than WPF's default 60 (OPEN-26).
         Motion.ApplyFrameRate();
 
