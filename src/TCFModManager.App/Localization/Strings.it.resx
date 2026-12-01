@@ -9539,6 +9539,21 @@ I dettagli sono nel log:
   <data name="Options_AnimationsOff" xml:space="preserve">
     <value>Disattivate</value>
   </data>
+  <data name="Options_UiScaleHeader" xml:space="preserve">
+    <value>Dimensione di testo e icone</value>
+  </data>
+  <data name="Options_UiScaleHint" xml:space="preserve">
+    <value>Ingrandisce testo, icone e finestre dell'app. Segui la dimensione del testo di Windows usa l'impostazione Dimensione testo in Accessibilità di Windows.</value>
+  </data>
+  <data name="Options_UiScalePercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Options_UiScaleMatchWindows" xml:space="preserve">
+    <value>Segui la dimensione del testo di Windows ({0}%)</value>
+  </data>
+  <data name="Options_UiScaleAboveMax" xml:space="preserve">
+    <value>La dimensione del testo di Windows è {0}%. L'app arriva fino a {1}%.</value>
+  </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} mod ha bisogno di una mod non installata o disattivata</value>
   </data>

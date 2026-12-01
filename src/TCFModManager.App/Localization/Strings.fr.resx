@@ -9539,6 +9539,21 @@ Les détails sont dans le journal :
   <data name="Options_AnimationsOff" xml:space="preserve">
     <value>Désactivées</value>
   </data>
+  <data name="Options_UiScaleHeader" xml:space="preserve">
+    <value>Taille du texte et des icônes</value>
+  </data>
+  <data name="Options_UiScaleHint" xml:space="preserve">
+    <value>Agrandit le texte, les icônes et les fenêtres de l'application. Suivre la taille du texte de Windows utilise le réglage Taille du texte des paramètres Accessibilité de Windows.</value>
+  </data>
+  <data name="Options_UiScalePercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Options_UiScaleMatchWindows" xml:space="preserve">
+    <value>Suivre la taille du texte de Windows ({0} %)</value>
+  </data>
+  <data name="Options_UiScaleAboveMax" xml:space="preserve">
+    <value>La taille du texte de Windows est de {0} %. L'application va jusqu'à {1} %.</value>
+  </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} mod a besoin d'un mod qui n'est pas installé ou est désactivé</value>
   </data>

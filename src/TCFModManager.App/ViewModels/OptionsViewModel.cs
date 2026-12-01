@@ -419,6 +419,7 @@ public partial class OptionsViewModel : LocalizedViewModel
         RefreshInstallRole(settings);
         HookDirectLaunch();
         HookServerStop(settings);
+        HookUiScale();
 
         _loaded = true;
     }

@@ -242,6 +242,28 @@
 
         <ui:CardControl
             Style="{StaticResource SettingRow}"
+            Icon="{ui:SymbolIcon TextFontSize24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_UiScaleHeader}" />
+                    <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_UiScaleHint}" />
+                    <TextBlock
+                        Style="{StaticResource SettingNote}"
+                        Margin="0,4,0,0"
+                        TextWrapping="Wrap"
+                        Text="{Binding UiScaleNote}"
+                        Visibility="{Binding UiScaleNote, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ComboBox
+                MinWidth="200"
+                ItemsSource="{Binding UiScaleOptions}"
+                DisplayMemberPath="Label"
+                SelectedItem="{Binding SelectedUiScale}" />
+        </ui:CardControl>
+
+        <ui:CardControl
+            Style="{StaticResource SettingRow}"
             Icon="{ui:SymbolIcon Sparkle24}">
             <ui:CardControl.Header>
                 <StackPanel>

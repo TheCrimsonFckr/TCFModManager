@@ -11600,6 +11600,26 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Off</value>
     <comment>Animations dropdown.</comment>
   </data>
+  <data name="Options_UiScaleHeader" xml:space="preserve">
+    <value>Size of text and icons</value>
+    <comment>Options row.</comment>
+  </data>
+  <data name="Options_UiScaleHint" xml:space="preserve">
+    <value>Makes the app's text, icons and windows bigger. Match Windows text size uses the Text size setting in Windows' Accessibility settings.</value>
+    <comment>Options row hint.</comment>
+  </data>
+  <data name="Options_UiScalePercent" xml:space="preserve">
+    <value>{0}%</value>
+    <comment>Size of text and icons dropdown. {0} is a whole percentage.</comment>
+  </data>
+  <data name="Options_UiScaleMatchWindows" xml:space="preserve">
+    <value>Match Windows text size ({0}%)</value>
+    <comment>Size of text and icons dropdown. {0} is Windows' current text size as a whole percentage.</comment>
+  </data>
+  <data name="Options_UiScaleAboveMax" xml:space="preserve">
+    <value>Windows text size is {0}%. The app goes up to {1}%.</value>
+    <comment>Note under the Size of text and icons row. {0} is Windows' text size, {1} is the largest size the app offers, both whole percentages.</comment>
+  </data>
   <data name="Play_MissingNeeds_one" xml:space="preserve">
     <value>{0} mod needs a mod that isn't installed or is switched off</value>
     <comment>Profile page warning. {0} a count. Click goes to Dependencies and Conflicts.</comment>
