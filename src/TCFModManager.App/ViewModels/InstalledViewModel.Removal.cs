@@ -109,7 +109,7 @@ public partial class InstalledViewModel
                         result.ConfigsFolder ?? leftoverKept.Folder, shown),
                     removedAddons);
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
-                if (TakeOffLists(leaving, listPicks) is { } taken) StatusMessage = Sentences(StatusMessage, taken);
+                if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
                 ModRemoved?.Invoke(this, EventArgs.Empty);
             }
             catch (ModInstallException ex)
@@ -181,7 +181,7 @@ public partial class InstalledViewModel
                 StatusMessage = WithRemovedAddons(
                     DescribeRemoval(mod.DisplayTitle, failedFiles: 0, kept.Count, kept.Folder, held: held is not null), removedAddons);
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
-                if (TakeOffLists(leaving, listPicks) is { } taken) StatusMessage = Sentences(StatusMessage, taken);
+                if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
                 ModRemoved?.Invoke(this, EventArgs.Empty);
             }
             catch (ModInstallException ex)
@@ -416,7 +416,7 @@ public partial class InstalledViewModel
         }
 
         var cleaned = removed > 0 ? await offer.CleanAsync() : null;
-        var taken = TakeOffLists(targets.Where(t => !failed.Contains(t.DisplayTitle)), listPicks);
+        var listsTaken = TakeOffLists(targets.Where(t => !failed.Contains(t.DisplayTitle)), listPicks);
         if (removed > 0) ModRemoved?.Invoke(this, EventArgs.Empty);
 
         await ScanAsync();
@@ -424,7 +424,7 @@ public partial class InstalledViewModel
         var message = Text(Strings.Installed_RemovedSelectedFormat, removed, targets.Count + cardless.Values.Sum(r => r.Count));
         if (failed.Count > 0) message = Sentences(message, Text(Strings.Installed_RemoveSelectedFailedFormat, TextLists.Join(failed)));
         if (cleaned is not null) message = Sentences(message, cleaned);
-        if (taken is not null) message = Sentences(message, taken);
+        if (listsTaken is not null) message = Sentences(message, listsTaken);
         StatusMessage = message;
     }
 
