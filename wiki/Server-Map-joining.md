@@ -6,6 +6,7 @@
 - [Tell the app this machine is a headless?](#tell-the-app-this-machine-is-a-headless)
 - [Get the server's mod list?](#get-the-servers-mod-list)
 - [Install what the server expects?](#install-what-the-server-expects)
+- [Keep up with the server automatically?](#keep-up-with-the-server-automatically)
 - [Keep my own mods as well as the server's?](#keep-my-own-mods-as-well-as-the-servers)
 - [Check I am ready before I play?](#check-i-am-ready-before-i-play)
 - [Find one mod on a long list?](#find-one-mod-on-a-long-list)
@@ -83,7 +84,9 @@ the list actually lives.
 
 ## Install what the server expects?
 
-The quick way: when you are behind, press **Review and install** on the Profile page's check or on
+The easiest way: let the app do it - see [Keep up with the server automatically?](#keep-up-with-the-server-automatically).
+
+The quick way by hand: when you are behind, press **Review and install** on the Profile page's check or on
 your own card on the Server map page. It opens the server's list with the preview already done.
 
 Or by hand, like any other list:
@@ -100,6 +103,40 @@ Everything comes from sp-mod.com as usual, and you only get the entries meant fo
 player is never asked to install `fika-server`, and a headless is not sent the mods that only draw
 things at a person. Whether this machine is a player, a headless, or both is answered under
 **Options** → **What this machine is**.
+
+## Keep up with the server automatically?
+
+Switch on **Keep up with the server automatically** - on the **Server map** page, under the server's
+list, or in **Options** → **Server map connection**. The app offers it once, the first time it fetches
+the server's list.
+
+With it on, every time the app connects, and every 5 minutes while it runs (in the tray too), it
+brings this machine in line with the server's list by itself:
+
+- it installs and updates what the list names for this machine;
+- it turns off mods the list keeps off this machine. If the game is running, that waits until it is
+  closed.
+
+It never turns back on a mod you turned off, and it waits while Find the broken mod is running.
+
+A few changes wait for you instead. They are listed under **Needs you** on the Server map page, and
+everything else goes ahead:
+
+| What | Your choice |
+|---|---|
+| The list's version is no longer on sp-mod | **Install** the newest instead |
+| A version not marked for your SPT | **Install anyway** |
+| Turning off a mod whose items are in your profiles | **Turn off** (shows the profile warning first) |
+| The list names an older version than you have | **Move back** |
+| A conflict the update caused | **Undo** puts the last automatic update back |
+
+**Skip** leaves that change alone until the server's list changes.
+
+A notification says when it changed something or when something needs you, and the Server map page
+shows what the last update did. On the Mod lists page the server's list says **Kept up
+automatically**, with **Keep up now** in place of Preview and Install.
+
+It is not offered on the machine that runs the server, or on one that publishes the list.
 
 ## Keep my own mods as well as the server's?
 
