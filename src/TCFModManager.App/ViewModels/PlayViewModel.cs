@@ -262,11 +262,11 @@ public partial class PlayViewModel : LocalizedViewModel
 
     public string HeadlessPath => Headless?.ExePath ?? "";
 
-    public bool CanStartServer => Server?.CanLaunch == true && !IsSearching;
+    public bool CanStartServer => Server?.CanLaunch == true && !IsSearching && !IsWaitingForKeepUp;
 
-    public bool CanStartClient => Client?.CanLaunch == true;
+    public bool CanStartClient => Client?.CanLaunch == true && !IsWaitingForKeepUp;
 
-    public bool CanStartHeadless => Headless?.CanLaunch == true;
+    public bool CanStartHeadless => Headless?.CanLaunch == true && !IsWaitingForKeepUp;
 
     //
     // Only while it is actually up. A restart is not a second start - offering it on something that
@@ -442,6 +442,7 @@ public partial class PlayViewModel : LocalizedViewModel
         // Not when the Play card starts the game itself - the SPT launcher is what that replaces.
         var openLauncher = settings.StartLauncherAfterServer && !IsDirectLaunchOn && Client is { CanLaunch: true };
 
+        if (!await WaitForKeepUpAsync(m => Message = m)) return;
         await StartServerAndWaitAsync(settings, openLauncher);
     }
 
@@ -584,10 +585,16 @@ public partial class PlayViewModel : LocalizedViewModel
     }
 
     [RelayCommand]
-    private void StartClient() => Start(SptLaunchTarget.Client);
+    private async Task StartClientAsync()
+    {
+        if (await WaitForKeepUpAsync(m => Message = m)) Start(SptLaunchTarget.Client);
+    }
 
     [RelayCommand]
-    private void StartHeadless() => Start(SptLaunchTarget.Headless);
+    private async Task StartHeadlessAsync()
+    {
+        if (await WaitForKeepUpAsync(m => Message = m)) Start(SptLaunchTarget.Headless);
+    }
 
     private void Start(SptLaunchTarget target, bool hidden = false)
     {

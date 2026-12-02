@@ -9678,6 +9678,10 @@ See Dependencies and Conflicts.</value>
   <data name="Play_WaitingForServerOnly" xml:space="preserve">
     <value>Server starting...</value>
   </data>
+  <data name="Play_WaitingForKeepUp" xml:space="preserve">
+    <value>Waiting for the server's mod update to finish...</value>
+    <comment>On the Play page and Quick play while keeping up with the server (OPEN-81) is installing or updating; the game, launcher, server or headless starts once it finishes (Q8).</comment>
+  </data>
   <data name="Play_ServerIsUp" xml:space="preserve">
     <value>The server is up.</value>
   </data>

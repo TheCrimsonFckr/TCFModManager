@@ -21,7 +21,7 @@ public partial class PlayViewModel
     private static readonly HashSet<string> QuickInputs =
     [
         nameof(IsDirectLaunchOn), nameof(SelectedProfile), nameof(Server), nameof(Client), nameof(IsPlaying),
-        nameof(IsWaitingForServer), nameof(IsGameRunning), nameof(PlayStatus), nameof(Message),
+        nameof(IsWaitingForServer), nameof(IsGameRunning), nameof(PlayStatus), nameof(Message), nameof(IsWaitingForKeepUp),
     ];
 
     public bool QuickPlaysDirect => IsDirectLaunchOn && SelectedProfile is not null;
@@ -31,11 +31,11 @@ public partial class PlayViewModel
         : Strings.QuickPlay_ServerAndLauncher;
 
     public bool CanQuickPlay =>
-        Server?.Exists == true && !IsPlaying && !IsWaitingForServer && !IsGameRunning && !IsSearching
+        Server?.Exists == true && !IsPlaying && !IsWaitingForServer && !IsWaitingForKeepUp && !IsGameRunning && !IsSearching
         && (QuickPlaysDirect || Client?.CanLaunch == true);
 
     // What a quick play is doing, for a button away from the Play card. Null when it is not running.
-    public string? QuickPlayStatus => IsPlaying ? PlayStatus : IsWaitingForServer ? Message : null;
+    public string? QuickPlayStatus => IsPlaying ? PlayStatus : IsWaitingForServer || IsWaitingForKeepUp ? Message : null;
 
     // The button's second line: what it is doing, or what pressing it will do.
     public string QuickPlayLine => QuickPlayStatus ?? QuickPlayLabel;
@@ -87,6 +87,8 @@ public partial class PlayViewModel
         }
 
         AppLog.Info("Launch", "quick play: server and launcher");
+
+        if (!await WaitForKeepUpAsync(m => Message = m)) return;
 
         if (Server?.IsRunning == true) Start(SptLaunchTarget.Client);
         else await StartServerAndWaitAsync(new SettingsService().Load(), openLauncher: true);

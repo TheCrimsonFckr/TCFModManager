@@ -2670,6 +2670,7 @@ internal static class Strings
     internal static string Play_ServerDescriptionHidden => LocalizationService.Get("Play_ServerDescriptionHidden");
     internal static string Play_WaitingForServer => LocalizationService.Get("Play_WaitingForServer");
     internal static string Play_WaitingForServerOnly => LocalizationService.Get("Play_WaitingForServerOnly");
+    internal static string Play_WaitingForKeepUp => LocalizationService.Get("Play_WaitingForKeepUp");
     internal static string Play_ServerIsUp => LocalizationService.Get("Play_ServerIsUp");
     internal static string Play_ServerNotUpFormat => LocalizationService.Get("Play_ServerNotUpFormat");
     internal static string Play_ServerNotUpOnlyFormat => LocalizationService.Get("Play_ServerNotUpOnlyFormat");

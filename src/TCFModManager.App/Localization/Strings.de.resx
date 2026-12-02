@@ -7673,6 +7673,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Play_WaitingForServerOnly" xml:space="preserve">
     <value>Server startet...</value>
   </data>
+  <data name="Play_WaitingForKeepUp" xml:space="preserve">
+    <value>Warte auf das Ende des Mod-Updates vom Server...</value>
+  </data>
   <data name="Play_ServerIsUp" xml:space="preserve">
     <value>Der Server ist bereit.</value>
   </data>

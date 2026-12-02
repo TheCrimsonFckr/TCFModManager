@@ -420,6 +420,8 @@ public partial class PlayViewModel
 
         try
         {
+            if (!await WaitForKeepUpAsync(m => PlayStatus = m, cts.Token)) return;
+
             using var api = PlayApi(serverExe);
             if (api is null)
             {

@@ -7997,6 +7997,9 @@
   <data name="Play_WaitingForServerOnly" xml:space="preserve">
     <value>Сервер запускается...</value>
   </data>
+  <data name="Play_WaitingForKeepUp" xml:space="preserve">
+    <value>Ждём окончания обновления модов с сервера...</value>
+  </data>
   <data name="Play_ServerIsUp" xml:space="preserve">
     <value>Сервер готов.</value>
   </data>
