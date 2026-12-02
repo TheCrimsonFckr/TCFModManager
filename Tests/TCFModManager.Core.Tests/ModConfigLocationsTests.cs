@@ -101,6 +101,22 @@ public class ModConfigLocationsTests : IDisposable
         Assert.Equal(["Loader/loader.json"], seeded.Settings);
     }
 
+    [Fact]
+    public void SainIsSeededWithItsServerSettingsAndPresets()
+    {
+        const string sain = "SPT_Runtime/user/mods/Solarint-SAIN-ServerMod";
+        var seeded = _store.For("Solarint-SAIN-ServerMod");
+
+        Assert.Equal(["Presets"], seeded.UserData);
+        Assert.Equal(["CoreOverrides.json", "ServerConfig.json"], seeded.Settings);
+
+        Assert.False(ModConfigFiles.IsServerModConfig($"{sain}/CoreOverrides.json"));
+        Assert.True(ModConfigFiles.IsServerModConfig($"{sain}/CoreOverrides.json", seeded));
+        Assert.True(ModConfigFiles.IsServerModConfig($"{sain}/ServerConfig.json", seeded));
+        Assert.False(ModConfigFiles.IsServerModConfig($"{sain}/Presets/Mine/GlobalSettings.json", seeded));
+        Assert.False(ModConfigFiles.IsServerModConfig($"{sain}/Data/NicknamePersonalities.json", seeded));
+    }
+
     // A seed is a default, not a rule: clearing it has to stick.
     [Fact]
     public void ClearingASeededLocationIsRemembered()

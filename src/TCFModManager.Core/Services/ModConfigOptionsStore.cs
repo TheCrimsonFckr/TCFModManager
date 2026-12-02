@@ -221,6 +221,11 @@ public static class ModConfigSeeds
             UserData = { "Presets" },
             Settings = { "Loader/loader.json" },
         },
+        ["solarint-sain-servermod"] = new()
+        {
+            UserData = { "Presets" },
+            Settings = { "CoreOverrides.json", "ServerConfig.json" },
+        },
     };
 }
 
