@@ -7547,6 +7547,18 @@
   <data name="Installed_HeldBackPlainFormat" xml:space="preserve">
     <value>Обновление до {0} задержано sp-mod.</value>
   </data>
+  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
+    <value>Обновление до {0} задержано: у {1} нет подходящей версии для SPT {2}.</value>
+  </data>
+  <data name="Installed_HeldBackMissing_few" xml:space="preserve">
+    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
+  </data>
+  <data name="Installed_HeldBackMissing_many" xml:space="preserve">
+    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
+  </data>
+  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
+    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Обновляется вместе с {0}.</value>
   </data>

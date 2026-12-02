@@ -7223,6 +7223,12 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Installed_HeldBackPlainFormat" xml:space="preserve">
     <value>Update auf {0} von sp-mod zurückgehalten.</value>
   </data>
+  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
+    <value>Update auf {0} zurückgehalten: {1} hat keine passende Version für SPT {2}.</value>
+  </data>
+  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
+    <value>Update auf {0} zurückgehalten: {1} haben keine passende Version für SPT {2}.</value>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Wird zusammen mit {0} aktualisiert.</value>
   </data>

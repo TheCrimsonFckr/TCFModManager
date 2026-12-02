@@ -145,6 +145,10 @@ public sealed class HeldBackUpdates
         if (blockers.Count > 0)
             return LocalizationService.Text(Strings.Installed_HeldBackFormat, held.Version, TextLists.Join(blockers));
 
+        List<string> missing = [.. held.Missing.Select(m => m.Name).OfType<string>().Where(n => n.Trim().Length > 0)];
+        if (missing.Count > 0 && AppServices.SptEnvironment.InstalledVersion is { Length: > 0 } spt)
+            return Strings.Installed_HeldBackMissing(missing.Count, held.Version, TextLists.Join(missing), spt);
+
         return held.Reason == HeldBackUpdate.ChainReason
             ? LocalizationService.Text(Strings.Installed_HeldBackChainFormat, held.Version)
             : LocalizationService.Text(Strings.Installed_HeldBackPlainFormat, held.Version);
@@ -154,5 +158,6 @@ public sealed class HeldBackUpdates
         a.Holds(b.Version)
         && a.Reason == b.Reason
         && a.Blockers.SequenceEqual(b.Blockers)
-        && a.Together.OrderBy(p => p.ModId).SequenceEqual(b.Together.OrderBy(p => p.ModId));
+        && a.Together.OrderBy(p => p.ModId).SequenceEqual(b.Together.OrderBy(p => p.ModId))
+        && a.Missing.SequenceEqual(b.Missing);
 }

@@ -9094,6 +9094,14 @@ See Dependencies and Conflicts.</value>
     <value>Update to {0} held back by sp-mod.</value>
     <comment>sp-mod holds the update back without naming a reason. {0} is the version.</comment>
   </data>
+  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
+    <value>Update to {0} held back: {1} has no fitting release for SPT {2}.</value>
+    <comment>sp-mod holds the update back because a dependency has no release that fits both what the update needs and this SPT (OPEN-83). {0} is the version, {1} the dependency, {2} the installed SPT version.</comment>
+  </data>
+  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
+    <value>Update to {0} held back: {1} have no fitting release for SPT {2}.</value>
+    <comment>As Installed_HeldBackMissing_one, for several dependencies. {1} is their names, joined ("UnityToolkit and WTT - CommonLib").</comment>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Updates together with {0}.</value>
     <comment>On a mod whose update sp-mod holds back, but which can update together with other held-back mods (OPEN-58), e.g. "Updates together with ISB Special Forces 2.0.4." {0} is each other mod with the version it goes to, joined.</comment>
