@@ -4357,6 +4357,15 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
     <value>Installiert und aktualisiert die Mods, die die Liste des Servers für diesen Rechner nennt, sobald sich die App verbindet, und deaktiviert die, die die Liste von diesem Rechner fernhält. Aktiviert nie eine Mod, die du deaktiviert hast, setzt keine Mod auf eine ältere Version zurück und überspringt alles, was nicht für dein SPT markiert ist.</value>
   </data>
+  <data name="ServerMap_RestartHeadlessTitle" xml:space="preserve">
+    <value>Headless neu starten, um abzuschließen</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessRowHint" xml:space="preserve">
+    <value>Startet den Headless zwischen Raids neu, damit wartende Updates installiert werden können.</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessHint" xml:space="preserve">
+    <value>Wenn vom Server übernommene Mods darauf warten, dass der Headless geschlossen wird, fragt die App den Server, ob der Headless in einem Raid ist. Sobald nicht, schließt sie FikaHeadlessManager und den Headless, lässt die Installationen abschließen und startet FikaHeadlessManager wieder. Ein laufender Raid wird nie beendet.</value>
+  </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Automatisch mit diesem Server aktuell bleiben?</value>
   </data>
@@ -4380,6 +4389,12 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   </data>
   <data name="KeepUp_Running" xml:space="preserve">
     <value>Wird gerade mit dem Server aktuell gehalten – die Mods der Liste werden installiert und aktualisiert.</value>
+  </data>
+  <data name="KeepUp_HeadlessWaitingForRaid" xml:space="preserve">
+    <value>Der Headless ist in einem Raid; er startet nach dem Raid neu, um die Installation abzuschließen.</value>
+  </data>
+  <data name="KeepUp_HeadlessRestartedFormat" xml:space="preserve">
+    <value>Headless am {0} neu gestartet, um die Installation abzuschließen.</value>
   </data>
   <data name="KeepUp_Installed" xml:space="preserve">
     <value>Installiert: {0}</value>

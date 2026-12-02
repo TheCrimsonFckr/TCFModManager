@@ -79,6 +79,26 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(PreLaunchNote))]
     private IReadOnlyList<KeepUpAsk> _asks = [];
 
+    // OPEN-81 Q7, set by HeadlessRestarter.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    private DateTimeOffset? _headlessRestartedAt;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    private bool _isWaitingForHeadlessRaid;
+
+    // A run whose installs are all waiting for SPT to close: nothing more happens until it does.
+    public bool IsOnlyWaitingForSpt
+    {
+        get
+        {
+            if (!IsRunning) return false;
+            var unfinished = AppServices.DownloadQueue.Items.Where(i => !i.IsFinished).ToList();
+            return unfinished.Count > 0 && unfinished.All(i => i.IsWaitingForSpt);
+        }
+    }
+
     public ServerAutoUpdater()
     {
         if (Application.Current?.Dispatcher is { } dispatcher)
@@ -89,7 +109,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     {
         get
         {
-            if (IsRunning) return Strings.KeepUp_Running;
+            if (IsRunning) return IsWaitingForHeadlessRaid ? Strings.KeepUp_Running + Environment.NewLine + Strings.KeepUp_HeadlessWaitingForRaid : Strings.KeepUp_Running;
             if (LastRun is not { } run) return null;
 
             var when = ClockText.DateAndTime(run.At);
@@ -108,6 +128,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                 : LocalizationService.Text(Strings.KeepUp_SummaryFormat, when, run.Revision);
 
             details.Insert(0, first);
+            if (HeadlessRestartedAt is { } restarted) details.Add(LocalizationService.Text(Strings.KeepUp_HeadlessRestartedFormat, ClockText.DateAndTime(restarted)));
+            if (IsWaitingForHeadlessRaid) details.Add(Strings.KeepUp_HeadlessWaitingForRaid);
             return string.Join(Environment.NewLine, details);
         }
     }

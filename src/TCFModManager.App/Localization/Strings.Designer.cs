@@ -432,6 +432,9 @@ internal static class Strings
     internal static string ServerMap_FetchAgainToolTip => LocalizationService.Get("ServerMap_FetchAgainToolTip");
     internal static string ServerMap_KeepUpTitle => LocalizationService.Get("ServerMap_KeepUpTitle");
     internal static string ServerMap_KeepUpHint => LocalizationService.Get("ServerMap_KeepUpHint");
+    internal static string ServerMap_RestartHeadlessTitle => LocalizationService.Get("ServerMap_RestartHeadlessTitle");
+    internal static string ServerMap_RestartHeadlessRowHint => LocalizationService.Get("ServerMap_RestartHeadlessRowHint");
+    internal static string ServerMap_RestartHeadlessHint => LocalizationService.Get("ServerMap_RestartHeadlessHint");
     internal static string ServerMap_KeepUpOfferTitle => LocalizationService.Get("ServerMap_KeepUpOfferTitle");
     internal static string ServerMap_KeepUpOfferMessage => LocalizationService.Get("ServerMap_KeepUpOfferMessage");
     internal static string ServerMap_KeepUpTurnOn => LocalizationService.Get("ServerMap_KeepUpTurnOn");
@@ -440,6 +443,8 @@ internal static class Strings
     internal static string KeepUp_SummaryFormat => LocalizationService.Get("KeepUp_SummaryFormat");
     internal static string KeepUp_UpToDateFormat => LocalizationService.Get("KeepUp_UpToDateFormat");
     internal static string KeepUp_Running => LocalizationService.Get("KeepUp_Running");
+    internal static string KeepUp_HeadlessWaitingForRaid => LocalizationService.Get("KeepUp_HeadlessWaitingForRaid");
+    internal static string KeepUp_HeadlessRestartedFormat => LocalizationService.Get("KeepUp_HeadlessRestartedFormat");
     internal static string KeepUp_Installed => LocalizationService.Get("KeepUp_Installed");
     internal static string KeepUp_Updated => LocalizationService.Get("KeepUp_Updated");
     internal static string KeepUp_TurnedOff => LocalizationService.Get("KeepUp_TurnedOff");

@@ -36,6 +36,7 @@ public sealed class SptLauncherApi : IDisposable
     public const string WipePath = "/launcher/v2/wipe";
     public const string BundlesPath = "/singleplayer/bundles";
     public const string BundleFilePath = "/files/bundle/";
+    public const string FikaHeadlessesPath = "/fika/headless/get";
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -163,6 +164,12 @@ public sealed class SptLauncherApi : IDisposable
     public async Task<bool> WipeAsync(string username, string edition, CancellationToken ct = default) =>
         (await PutAsync<Answer<bool>>(WipePath, new { username, edition }, ct).ConfigureAwait(false))?.Response == true;
 
+    // OPEN-81 S1: each connected Fika headless by its profile id, with its EHeadlessStatus number.
+    public async Task<IReadOnlyDictionary<string, int>> FikaHeadlessesAsync(CancellationToken ct = default) =>
+        (await GetAsync<FikaHeadlessesAnswer>(FikaHeadlessesPath, ct).ConfigureAwait(false))?.Headlesses?
+            .ToDictionary(h => h.Key, h => h.Value?.State ?? 0, StringComparer.OrdinalIgnoreCase)
+        ?? new Dictionary<string, int>();
+
     public async Task<IReadOnlyList<SptBundleEntry>> BundlesAsync(CancellationToken ct = default) =>
         await GetAsync<List<SptBundleEntry>>(BundlesPath, ct).ConfigureAwait(false) ?? [];
 
@@ -236,6 +243,16 @@ public sealed class SptLauncherApi : IDisposable
         }
 
         return output.ToArray();
+    }
+
+    private sealed record FikaHeadlessesAnswer
+    {
+        public Dictionary<string, FikaHeadlessEntry?>? Headlesses { get; init; }
+    }
+
+    private sealed record FikaHeadlessEntry
+    {
+        public int State { get; init; }
     }
 
     private sealed record Answer<T>

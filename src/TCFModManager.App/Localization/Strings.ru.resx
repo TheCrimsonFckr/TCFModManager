@@ -4546,6 +4546,15 @@
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
     <value>Устанавливает и обновляет моды, которые список сервера указывает для этого компьютера, при каждом подключении приложения, и отключает те, которые список держит вне этого компьютера. Никогда не включает отключённый вами мод, не откатывает мод на более старую версию и пропускает всё, что не отмечено для вашей версии SPT.</value>
   </data>
+  <data name="ServerMap_RestartHeadlessTitle" xml:space="preserve">
+    <value>Перезапускать headless для завершения</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessRowHint" xml:space="preserve">
+    <value>Между рейдами перезапускает headless, чтобы ожидающие обновления установились.</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessHint" xml:space="preserve">
+    <value>Когда моды, синхронизированные с сервера, ждут закрытия headless, приложение спрашивает сервер, идёт ли у headless рейд. Как только рейда нет, оно закрывает FikaHeadlessManager и headless, даёт установкам завершиться и снова запускает FikaHeadlessManager. Идущий рейд никогда не прерывается.</value>
+  </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Автоматически следовать за этим сервером?</value>
   </data>
@@ -4569,6 +4578,12 @@
   </data>
   <data name="KeepUp_Running" xml:space="preserve">
     <value>Идёт синхронизация с сервером: моды списка устанавливаются и обновляются.</value>
+  </data>
+  <data name="KeepUp_HeadlessWaitingForRaid" xml:space="preserve">
+    <value>Headless в рейде; после окончания рейда он перезапустится, чтобы завершить установку.</value>
+  </data>
+  <data name="KeepUp_HeadlessRestartedFormat" xml:space="preserve">
+    <value>Headless перезапущен {0}, чтобы завершить установку.</value>
   </data>
   <data name="KeepUp_Installed" xml:space="preserve">
     <value>Установлено: {0}</value>

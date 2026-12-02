@@ -4357,6 +4357,15 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
     <value>Installa e aggiorna le mod che la lista del server indica per questa macchina, ogni volta che l'app si connette, e disattiva quelle che la lista tiene lontane da questa macchina. Non riattiva mai una mod che hai disattivato, non torna mai a una versione più vecchia e salta tutto ciò che non è indicato per il tuo SPT.</value>
   </data>
+  <data name="ServerMap_RestartHeadlessTitle" xml:space="preserve">
+    <value>Riavvia l'headless per completare</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessRowHint" xml:space="preserve">
+    <value>Tra un raid e l'altro, riavvia l'headless così gli aggiornamenti in attesa possono installarsi.</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessHint" xml:space="preserve">
+    <value>Quando le mod seguite dal server aspettano la chiusura dell'headless, l'app chiede al server se l'headless è in un raid. Appena non lo è, chiude FikaHeadlessManager e l'headless, lascia completare le installazioni e riavvia FikaHeadlessManager. Un raid in corso non viene mai interrotto.</value>
+  </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Restare al passo con questo server automaticamente?</value>
   </data>
@@ -4380,6 +4389,12 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   </data>
   <data name="KeepUp_Running" xml:space="preserve">
     <value>Aggiornamento in corso con il server: installazione e aggiornamento delle mod della lista.</value>
+  </data>
+  <data name="KeepUp_HeadlessWaitingForRaid" xml:space="preserve">
+    <value>L'headless è in un raid; si riavvierà per completare l'installazione alla fine del raid.</value>
+  </data>
+  <data name="KeepUp_HeadlessRestartedFormat" xml:space="preserve">
+    <value>Headless riavviato il {0} per completare l'installazione.</value>
   </data>
   <data name="KeepUp_Installed" xml:space="preserve">
     <value>Installate: {0}</value>

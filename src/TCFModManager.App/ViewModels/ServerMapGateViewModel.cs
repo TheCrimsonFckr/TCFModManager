@@ -142,6 +142,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         _keyInput = stored.SharedKey;
         _keepUpWithServer = stored.KeepUpWithServer;
         _keepUpOffered = stored.KeepUpOffered;
+        _restartHeadlessToFinish = stored.RestartHeadlessToFinish;
 
         RefreshLocalKey(settings.SptInstallPath);
 

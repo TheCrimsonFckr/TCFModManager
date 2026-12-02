@@ -4357,6 +4357,15 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ServerMap_KeepUpHint" xml:space="preserve">
     <value>Installe et met à jour les mods que la liste du serveur indique pour cette machine, à chaque connexion de l'application, et désactive ceux que la liste tient à l'écart de cette machine. Ne réactive jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne et ignore tout ce qui n'est pas indiqué pour votre SPT.</value>
   </data>
+  <data name="ServerMap_RestartHeadlessTitle" xml:space="preserve">
+    <value>Redémarrer le headless pour terminer</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessRowHint" xml:space="preserve">
+    <value>Entre deux raids, redémarre le headless pour que les mises à jour en attente puissent s'installer.</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessHint" xml:space="preserve">
+    <value>Quand des mods suivis depuis le serveur attendent la fermeture du headless, l'application demande au serveur si le headless est en raid. Dès qu'il ne l'est plus, elle ferme FikaHeadlessManager et le headless, laisse les installations se terminer, puis relance FikaHeadlessManager. Un raid en cours n'est jamais interrompu.</value>
+  </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Suivre ce serveur automatiquement ?</value>
   </data>
@@ -4380,6 +4389,12 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   </data>
   <data name="KeepUp_Running" xml:space="preserve">
     <value>Suivi du serveur en cours : installation et mise à jour des mods de la liste.</value>
+  </data>
+  <data name="KeepUp_HeadlessWaitingForRaid" xml:space="preserve">
+    <value>Le headless est en raid ; il redémarrera pour terminer l'installation à la fin du raid.</value>
+  </data>
+  <data name="KeepUp_HeadlessRestartedFormat" xml:space="preserve">
+    <value>Headless redémarré le {0} pour terminer l'installation.</value>
   </data>
   <data name="KeepUp_Installed" xml:space="preserve">
     <value>Installés : {0}</value>

@@ -1458,6 +1458,26 @@
                     </Grid>
                 </Border>
 
+                <Border
+                    Style="{StaticResource SubSetting}"
+                    Visibility="{Binding OffersHeadlessRestart, Converter={StaticResource BoolToVisibility}}">
+                    <Grid ToolTip="{loc:Str ServerMap_RestartHeadlessHint}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str ServerMap_RestartHeadlessTitle}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str ServerMap_RestartHeadlessRowHint}" />
+                        </StackPanel>
+                        <tcf:SettingSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding RestartHeadlessToFinish}" />
+                    </Grid>
+                </Border>
+
                 <!-- Only on the machine running a server. Shown in full: it is there to be copied out. -->
                 <Border
                     Style="{StaticResource SubSetting}"

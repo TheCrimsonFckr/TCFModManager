@@ -169,4 +169,6 @@ internal static class AppServices
 
     // OPEN-81: applies the served list on connect, when this install keeps up with the server.
     public static ServerAutoUpdater ServerAutoUpdate { get; } = new();
+
+    public static HeadlessRestarter HeadlessRestart { get; } = new();
 }

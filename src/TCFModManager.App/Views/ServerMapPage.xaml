@@ -281,6 +281,32 @@
                             VerticalAlignment="Center"
                             IsChecked="{Binding KeepUpWithServer}" />
                     </Grid>
+                    <Grid
+                        Margin="24,10,0,0"
+                        ToolTip="{loc:Str ServerMap_RestartHeadlessHint}"
+                        Visibility="{Binding OffersHeadlessRestart, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                Text="{loc:Str ServerMap_RestartHeadlessTitle}" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                FontSize="12"
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{loc:Str ServerMap_RestartHeadlessRowHint}" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding RestartHeadlessToFinish}" />
+                    </Grid>
                 </StackPanel>
 
                 <StackPanel

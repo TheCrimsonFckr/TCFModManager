@@ -396,6 +396,9 @@ public sealed class ServerMapSettings
 
     public bool KeepUpOffered { get; set; }
 
+    // OPEN-81 Q7: on a headless machine, restart the headless between raids so installs waiting for it can finish.
+    public bool RestartHeadlessToFinish { get; set; }
+
     //
     // JsonIgnore because System.Text.Json serialises get-only properties by default, so these were
     // being written into settings.json - a file the Options page invites people to hand-edit, where

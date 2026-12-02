@@ -74,6 +74,23 @@ public static partial class SptLaunchService
         }
     }
 
+    //
+    // OPEN-81 Q7: every Fika headless client running from this install - a game with no visible
+    // window - and never a game somebody is playing.
+    //
+    public static int CloseHeadlessGames(string? installPath)
+    {
+        var processes = new List<Process>();
+
+        foreach (var process in GameProcesses(installPath, sparesWindowless: false))
+        {
+            if (HasWindow(process)) process.Dispose();
+            else processes.Add(process);
+        }
+
+        return processes.Count == 0 ? 0 : StopAll(processes, CloseGrace);
+    }
+
     // The caller disposes what it is given.
     private static IEnumerable<Process> GameProcesses(string? installPath, bool sparesWindowless)
     {

@@ -1506,6 +1506,16 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>Installs and updates the mods the server's list names for this machine whenever the app connects, and turns off the ones the list keeps off this machine. It never turns back on a mod you disabled, never moves a mod back to an older version, and skips anything not marked for your SPT.</value>
     <comment>Under the Keep up with the server automatically switch.</comment>
   </data>
+  <data name="ServerMap_RestartHeadlessTitle" xml:space="preserve">
+    <value>Restart the headless to finish</value>
+    <comment>OPEN-81 Q7: switch under Keep up with the server, on a machine that runs a Fika headless.</comment>
+  </data>
+  <data name="ServerMap_RestartHeadlessRowHint" xml:space="preserve">
+    <value>Between raids, restarts the headless so updates waiting for it can install.</value>
+  </data>
+  <data name="ServerMap_RestartHeadlessHint" xml:space="preserve">
+    <value>When mods kept up from the server are waiting for the headless to close, the app asks the server whether the headless is in a raid. Once it isn't, it closes FikaHeadlessManager and the headless, lets the installs finish, and starts FikaHeadlessManager again. A raid in progress is never ended.</value>
+  </data>
   <data name="ServerMap_KeepUpOfferTitle" xml:space="preserve">
     <value>Keep up with this server automatically?</value>
     <comment>Server map page, offered once after the server's list is first fetched.</comment>
@@ -1535,6 +1545,14 @@ Expected it here? Check the address, and that the list reached the server's conf
   </data>
   <data name="KeepUp_Running" xml:space="preserve">
     <value>Keeping up with the server now - installing and updating the list's mods.</value>
+  </data>
+  <data name="KeepUp_HeadlessWaitingForRaid" xml:space="preserve">
+    <value>The headless is in a raid; it restarts to finish installing once the raid ends.</value>
+    <comment>OPEN-81 Q7: keep-up summary on the Server map page while Restart the headless to finish waits for a raid.</comment>
+  </data>
+  <data name="KeepUp_HeadlessRestartedFormat" xml:space="preserve">
+    <value>Restarted the headless at {0} to finish installing.</value>
+    <comment>OPEN-81 Q7: keep-up summary line. {0} is the date and time.</comment>
   </data>
   <data name="KeepUp_Installed" xml:space="preserve">
     <value>Installed: {0}</value>

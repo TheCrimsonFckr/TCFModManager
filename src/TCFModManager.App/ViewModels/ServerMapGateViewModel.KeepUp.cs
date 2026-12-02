@@ -13,7 +13,15 @@ public sealed partial class ServerMapGateViewModel
     [NotifyPropertyChangedFor(nameof(OffersKeepUp))]
     [NotifyPropertyChangedFor(nameof(ShowsListStatus))]
     [NotifyPropertyChangedFor(nameof(ShowsOpenInModLists))]
+    [NotifyPropertyChangedFor(nameof(OffersHeadlessRestart))]
     private bool _keepUpWithServer;
+
+    [ObservableProperty]
+    private bool _restartHeadlessToFinish;
+
+    // OPEN-81 Q7: only where this install runs a Fika headless.
+    public bool OffersHeadlessRestart =>
+        CanKeepUp && KeepUpWithServer && _settings.Load().Roles.HasFlag(InstallRoles.Headless);
 
     private bool _keepUpOffered;
 
@@ -25,6 +33,18 @@ public sealed partial class ServerMapGateViewModel
     {
         OnPropertyChanged(nameof(CanKeepUp));
         OnPropertyChanged(nameof(OffersKeepUp));
+        OnPropertyChanged(nameof(OffersHeadlessRestart));
+    }
+
+    partial void OnRestartHeadlessToFinishChanged(bool value)
+    {
+        if (!_loaded) return;
+
+        var settings = _settings.Load();
+        settings.ServerMap.RestartHeadlessToFinish = value;
+        _settings.Save(settings);
+
+        AppLog.Info("ServerMap", value ? "restart the headless to finish: on" : "restart the headless to finish: off");
     }
 
     partial void OnKeepUpWithServerChanged(bool value)
