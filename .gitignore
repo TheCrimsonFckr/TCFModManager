@@ -50,3 +50,11 @@ desktop.ini
 
 # The pseudo-locale is generated on demand (-p:PseudoLocale=true), never committed
 Strings.qps-ploc.resx
+tools/S1-output/idle_fika_headless_available_GET.txt
+tools/S1-output/idle_fika_headless_available_POST.txt
+tools/S1-output/idle_fika_headless_get_GET.txt
+tools/S1-output/idle_fika_headless_get_POST.txt
+tools/S1-output/raid_fika_headless_available_GET.txt
+tools/S1-output/raid_fika_headless_available_POST.txt
+tools/S1-output/raid_fika_headless_get_GET.txt
+tools/S1-output/raid_fika_headless_get_POST.txt
