@@ -49,6 +49,10 @@ public enum ModInstallFailure
     // The archive downloaded, but nothing in it looks like an SPT mod. Carries ModName and Version.
     UnrecognisedArchive,
 
+    // The archive holds two or more complete packages side by side, one per folder (OPEN-84).
+    // Carries ModName, Version and Editions.
+    SeveralEditions,
+
     // Files were already being written when something failed, so the install is half-done. Carries
     // ModName, Version, PlacedFiles, TotalFiles, and the underlying exception as InnerException.
     PartlyInstalled,
@@ -130,6 +134,8 @@ public sealed class ModInstallException(ModInstallFailure reason, Exception? inn
     public int? TotalFiles { get; init; }
 
     public string? ArchiveEntry { get; init; }
+
+    public IReadOnlyList<string> Editions { get; init; } = [];
 
     // Content-Length, and how much of it actually arrived.
     public long? ExpectedBytes { get; init; }

@@ -109,6 +109,19 @@ public sealed partial class ModInstallService
                     $"{target.Name} {version.Version} archive has no known root folder; top level: " +
                     string.Join(", ", Directory.GetFileSystemEntries(contentRoot).Select(Path.GetFileName)));
 
+                var editions = ArchiveLayout.Editions(contentRoot);
+                if (editions.Count > 0)
+                {
+                    AppLog.Info("Install", $"{target.Name} {version.Version}: editions {string.Join(", ", editions)}");
+
+                    throw new ModInstallException(ModInstallFailure.SeveralEditions)
+                    {
+                        ModName = target.Name,
+                        Version = version.Version,
+                        Editions = editions,
+                    };
+                }
+
                 throw new ModInstallException(ModInstallFailure.UnrecognisedArchive)
                 {
                     ModName = target.Name,

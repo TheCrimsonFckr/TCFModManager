@@ -147,7 +147,7 @@ public sealed class HeldBackUpdates
 
         List<string> missing = [.. held.Missing.Select(m => m.Name).OfType<string>().Where(n => n.Trim().Length > 0)];
         if (missing.Count > 0 && AppServices.SptEnvironment.InstalledVersion is { Length: > 0 } spt)
-            return Strings.Installed_HeldBackMissing(missing.Count, held.Version, TextLists.Join(missing), spt);
+            return LocalizationService.Text(Strings.Installed_HeldBackMissingFormat, held.Version, TextLists.Join(missing), spt);
 
         return held.Reason == HeldBackUpdate.ChainReason
             ? LocalizationService.Text(Strings.Installed_HeldBackChainFormat, held.Version)

@@ -1851,6 +1851,10 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>{0} {1}'s archive doesn't look like a normal SPT mod package (no BepInEx/user/SPT folder found in it) - install it manually instead.</value>
     <comment>{0} is a mod name, {1} a version. BepInEx, user and SPT are folder names and stay as they are.</comment>
   </data>
+  <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
+    <value>{0} {1}'s archive holds more than one edition ({2}). Pick one and unpack it into your SPT folder by hand.</value>
+    <comment>{0} is a mod name, {1} a version, {2} the archive's edition folder names joined into a list (e.g. "Online and Single"). The folder names stay as they are.</comment>
+  </data>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} was only partly installed - {2} of {3} files were placed before this failed: {4} Close SPT and its server, then install it again.</value>
     <comment>{0} mod name, {1} version, {2} and {3} file counts, {4} the reason Windows gave (arrives in the system's language).</comment>
@@ -9094,13 +9098,9 @@ See Dependencies and Conflicts.</value>
     <value>Update to {0} held back by sp-mod.</value>
     <comment>sp-mod holds the update back without naming a reason. {0} is the version.</comment>
   </data>
-  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
-    <value>Update to {0} held back: {1} has no fitting release for SPT {2}.</value>
-    <comment>sp-mod holds the update back because a dependency has no release that fits both what the update needs and this SPT (OPEN-83). {0} is the version, {1} the dependency, {2} the installed SPT version.</comment>
-  </data>
-  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
-    <value>Update to {0} held back: {1} have no fitting release for SPT {2}.</value>
-    <comment>As Installed_HeldBackMissing_one, for several dependencies. {1} is their names, joined ("UnityToolkit and WTT - CommonLib").</comment>
+  <data name="Installed_HeldBackMissingFormat" xml:space="preserve">
+    <value>Update to {0} held back: no compatible SPT {2} release for {1}.</value>
+    <comment>sp-mod holds the update back because a dependency has no release that suits both the update and this SPT (OPEN-83), e.g. "Update to 1.2.5 held back: no compatible SPT 4.1.6 release for UnityToolkit and WTT - CommonLib." {0} is the version, {1} the dependencies, joined, {2} the installed SPT version.</comment>
   </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Updates together with {0}.</value>

@@ -2331,6 +2331,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="ModInstall_UnrecognisedArchiveFormat" xml:space="preserve">
     <value>Das Archiv von {0} {1} sieht nicht nach einem normalen SPT-Mod-Paket aus (kein BepInEx-, user- oder SPT-Ordner darin gefunden) - installiere es stattdessen von Hand.</value>
   </data>
+  <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
+    <value>Das Archiv von {0} {1} enthält mehr als eine Ausgabe ({2}). Wähle eine aus und entpacke sie von Hand in deinen SPT-Ordner.</value>
+  </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Der Archiveintrag "{0}" würde außerhalb des Zielordners entpackt - das wird abgelehnt.</value>
   </data>
@@ -7223,11 +7226,8 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Installed_HeldBackPlainFormat" xml:space="preserve">
     <value>Update auf {0} von sp-mod zurückgehalten.</value>
   </data>
-  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
-    <value>Update auf {0} zurückgehalten: {1} hat keine passende Version für SPT {2}.</value>
-  </data>
-  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
-    <value>Update auf {0} zurückgehalten: {1} haben keine passende Version für SPT {2}.</value>
+  <data name="Installed_HeldBackMissingFormat" xml:space="preserve">
+    <value>Update auf {0} zurückgehalten: keine mit SPT {2} kompatible Version von {1}.</value>
   </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Wird zusammen mit {0} aktualisiert.</value>

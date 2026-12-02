@@ -2451,6 +2451,9 @@
   <data name="ModInstall_UnrecognisedArchiveFormat" xml:space="preserve">
     <value>Архив {0} {1} не похож на обычный пакет мода SPT (в нём не найдено папки BepInEx/user/SPT) - установите его вручную.</value>
   </data>
+  <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
+    <value>Архив {0} {1} содержит несколько редакций ({2}). Выберите одну и распакуйте её вручную в папку SPT.</value>
+  </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Элемент архива «{0}» распаковался бы за пределы целевой папки - распаковка отменена.</value>
   </data>
@@ -7547,17 +7550,8 @@
   <data name="Installed_HeldBackPlainFormat" xml:space="preserve">
     <value>Обновление до {0} задержано sp-mod.</value>
   </data>
-  <data name="Installed_HeldBackMissing_one" xml:space="preserve">
-    <value>Обновление до {0} задержано: у {1} нет подходящей версии для SPT {2}.</value>
-  </data>
-  <data name="Installed_HeldBackMissing_few" xml:space="preserve">
-    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
-  </data>
-  <data name="Installed_HeldBackMissing_many" xml:space="preserve">
-    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
-  </data>
-  <data name="Installed_HeldBackMissing_other" xml:space="preserve">
-    <value>Обновление до {0} задержано: у {1} нет подходящих версий для SPT {2}.</value>
+  <data name="Installed_HeldBackMissingFormat" xml:space="preserve">
+    <value>Обновление до {0} задержано: нет версии {1}, совместимой с SPT {2}.</value>
   </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Обновляется вместе с {0}.</value>

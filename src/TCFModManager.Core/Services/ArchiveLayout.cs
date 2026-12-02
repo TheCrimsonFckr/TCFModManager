@@ -75,6 +75,26 @@ public static class ArchiveLayout
     public static bool IsRecognised(IReadOnlyCollection<string> folderNames, IReadOnlyCollection<string> fileNames) =>
         folderNames.Any(IsKnownRoot) || fileNames.Any(IsKnownRoot) || IsBareBepInEx(folderNames, fileNames);
 
+    public static bool IsRecognised(string contentRoot) =>
+        IsRecognised(
+            Directory.GetDirectories(contentRoot).Select(d => Path.GetFileName(d)!).ToList(),
+            Directory.GetFiles(contentRoot).Select(f => Path.GetFileName(f)!).ToList());
+
+    //
+    // The folders at a content level that each hold a package of their own ("Single/BepInEx/...",
+    // "Online/BepInEx/..."), sorted by name - or none when fewer than two do.
+    //
+    public static IReadOnlyList<string> Editions(string contentRoot)
+    {
+        var found = Directory.GetDirectories(contentRoot)
+            .Where(d => IsRecognised(FindContentRoot(d)))
+            .Select(d => Path.GetFileName(d)!)
+            .OrderBy(n => n, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        return found.Count >= 2 ? found : [];
+    }
+
     //
     // Where a content-relative path (forward slashes) goes in the install, before the server-root
     // remap - or null when it is not placed: a file beside the content at its top, or, in a bare

@@ -532,6 +532,7 @@ internal static class Strings
     internal static string Common_ListSeparator => LocalizationService.Get("Common_ListSeparator");
     internal static string Common_UnknownAmount => LocalizationService.Get("Common_UnknownAmount");
     internal static string ModInstall_UnrecognisedArchiveFormat => LocalizationService.Get("ModInstall_UnrecognisedArchiveFormat");
+    internal static string ModInstall_SeveralEditionsFormat => LocalizationService.Get("ModInstall_SeveralEditionsFormat");
     internal static string ModInstall_PartlyInstalledFormat => LocalizationService.Get("ModInstall_PartlyInstalledFormat");
     internal static string ModInstall_DownloadIncompleteFormat => LocalizationService.Get("ModInstall_DownloadIncompleteFormat");
     internal static string ModInstall_UnsafeArchiveEntryFormat => LocalizationService.Get("ModInstall_UnsafeArchiveEntryFormat");
@@ -2514,8 +2515,7 @@ internal static class Strings
     internal static string Installed_HeldBackNeedsFormat => LocalizationService.Get("Installed_HeldBackNeedsFormat");
     internal static string Installed_HeldBackChainFormat => LocalizationService.Get("Installed_HeldBackChainFormat");
     internal static string Installed_HeldBackPlainFormat => LocalizationService.Get("Installed_HeldBackPlainFormat");
-    internal static string Installed_HeldBackMissing(int count, params object?[] values) =>
-        LocalizationService.Plural("Installed_HeldBackMissing", count, values);
+    internal static string Installed_HeldBackMissingFormat => LocalizationService.Get("Installed_HeldBackMissingFormat");
     internal static string Installed_HeldBackTogetherFormat => LocalizationService.Get("Installed_HeldBackTogetherFormat");
     internal static string Installed_UpdateTogetherAddedFormat => LocalizationService.Get("Installed_UpdateTogetherAddedFormat");
     internal static string Downloads_NotForFikaTitle => LocalizationService.Get("Downloads_NotForFikaTitle");

@@ -31,6 +31,13 @@ public static class ModInstallProblems
             problem.ModName,
             problem.Version),
 
+        ModInstallFailure.SeveralEditions => string.Format(
+            CultureInfo.CurrentCulture,
+            Strings.ModInstall_SeveralEditionsFormat,
+            problem.ModName,
+            problem.Version,
+            TextLists.Join(problem.Editions)),
+
         // The inner exception is what actually went wrong part way through, and it is the only
         // thing here that says why - so it is quoted rather than summarised.
         ModInstallFailure.PartlyInstalled => string.Format(
