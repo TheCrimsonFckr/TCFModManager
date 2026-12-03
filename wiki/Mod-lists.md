@@ -58,7 +58,7 @@ Configs go to players only, never to a headless. A server mod's configs go too. 
 On a list someone else made, imported or served to you, **Configs from this list** shows above its mods:
 
 - **Take configs from this list** turns them on or off. Turning it off asks whether to keep the settings or put your originals back.
-- By default each mod's configs are merged into yours: only the settings the list changed from the mod's defaults are set. Your keybinds, colours and other settings stay, and so does any setting you've changed yourself since the list set it (**Use the list's** takes the list's value). Tick **Take the whole file** on a mod to make its files match the list's.
+- By default each mod's configs are merged into yours: only the settings the list changed from the mod's defaults are set. Your keybinds, colours and other settings stay, and so does any setting you've changed yourself since the list set it (**Use the list's** takes the list's value). Each mod has two ticks, under **Merge changes with your file** and **Replace entire file?**. Untick one to free the other; replacing makes that mod's files match the list's.
 - **Apply configs** applies them now, and applying the list does it after its installs. The game and server need to be closed.
 - Your own file is copied aside the first time a list changes it. **Put my originals back** restores it and stops taking the list's configs.
 

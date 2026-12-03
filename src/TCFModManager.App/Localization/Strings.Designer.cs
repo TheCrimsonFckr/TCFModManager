@@ -4092,6 +4092,8 @@ internal static class Strings
     internal static string ModLists_TakeListConfigsToolTip => LocalizationService.Get("ModLists_TakeListConfigsToolTip");
     internal static string ModLists_ListConfigsWhole => LocalizationService.Get("ModLists_ListConfigsWhole");
     internal static string ModLists_ListConfigsTakeToolTip => LocalizationService.Get("ModLists_ListConfigsTakeToolTip");
+    internal static string ModLists_ListConfigsMergeHeader => LocalizationService.Get("ModLists_ListConfigsMergeHeader");
+    internal static string ModLists_ListConfigsMergeToolTip => LocalizationService.Get("ModLists_ListConfigsMergeToolTip");
     internal static string ModLists_ApplyListConfigs => LocalizationService.Get("ModLists_ApplyListConfigs");
     internal static string ModLists_ApplyListConfigsToolTip => LocalizationService.Get("ModLists_ApplyListConfigsToolTip");
     internal static string ModLists_PutOriginalsBack => LocalizationService.Get("ModLists_PutOriginalsBack");

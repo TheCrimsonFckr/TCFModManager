@@ -21,10 +21,20 @@ public sealed partial class ListConfigModRow(string modKey, string name, Action<
     private string _detail = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanMerge), nameof(CanReplace))]
     private bool _isTaking = true;
 
     [ObservableProperty]
-    private bool _takesWhole;
+    [NotifyPropertyChangedFor(nameof(CanReplace))]
+    private bool _merges = true;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanMerge))]
+    private bool _replaces;
+
+    public bool CanMerge => IsTaking && !Replaces;
+
+    public bool CanReplace => IsTaking && !Merges;
 
     [ObservableProperty]
     private bool _hasKept;
@@ -33,7 +43,8 @@ public sealed partial class ListConfigModRow(string modKey, string name, Action<
     {
         _notify = false;
         IsTaking = isTaking;
-        TakesWhole = takesWhole;
+        Merges = !takesWhole;
+        Replaces = takesWhole;
         HasKept = hasKept;
         Detail = detail;
         _notify = true;
@@ -44,9 +55,14 @@ public sealed partial class ListConfigModRow(string modKey, string name, Action<
         if (_notify) changed(this);
     }
 
-    partial void OnTakesWholeChanged(bool value)
+    partial void OnMergesChanged(bool value)
     {
-        if (_notify) changed(this);
+        if (_notify && value) changed(this);
+    }
+
+    partial void OnReplacesChanged(bool value)
+    {
+        if (_notify && value) changed(this);
     }
 }
 
@@ -123,6 +139,12 @@ public partial class ModListsViewModel
         var state = AppServices.ListConfigs.For(data, row.Id);
         var list = row.List;
 
+        if (state.Take != ListConfigTake.Merge)
+        {
+            state.Take = ListConfigTake.Merge;
+            AppServices.ListConfigs.Save(data);
+        }
+
         var plan = await Task.Run(() =>
             ListConfigApplier.Plan(installPath, list, state, ModListService.MachineScope, InstalledScan.Run(installPath), ConfigBaselines));
 
@@ -190,7 +212,7 @@ public partial class ModListsViewModel
             _configState.NotTakingForMods.RemoveAt(taking);
         }
 
-        var take = row.TakesWhole ? ListConfigTake.Whole : ListConfigTake.Merge;
+        var take = row.Replaces ? ListConfigTake.Whole : ListConfigTake.Merge;
         if (take == _configState.Take) _configState.TakeForMod.Remove(row.ModKey);
         else _configState.TakeForMod[row.ModKey] = take;
 

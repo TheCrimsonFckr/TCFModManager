@@ -12233,7 +12233,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Konfigurationen aus dieser Liste</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Wer diese Liste erstellt hat, hat Konfigurationsdateien für einige ihrer Mods beigefügt. Jede wird in deine eingefügt, außer du hakst „Ganze Datei übernehmen“ an. Deine eigenen Dateien werden gesichert, bevor sich etwas ändert.</value>
+    <value>Wer diese Liste erstellt hat, hat Konfigurationsdateien für einige ihrer Mods beigefügt. Jede wird in deine eingefügt, außer du hakst „Ganze Datei ersetzen“ an. Deine eigenen Dateien werden gesichert, bevor sich etwas ändert.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Konfigurationen aus dieser Liste übernehmen</value>
@@ -12242,10 +12242,16 @@ Klicken, um sie anzuzeigen.</value>
     <value>Wenn aus, bleiben die Konfigurationen dieser Liste unberührt und deine Einstellungen bleiben, wie sie sind</value>
   </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Ganze Datei übernehmen</value>
+    <value>Ganze Datei ersetzen?</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Angehakt: deine Datei wird durch die der Liste ersetzt. Nicht angehakt: nur die Einstellungen, die die Liste gegenüber den Standardwerten geändert hat, werden gesetzt; deine Tastenbelegungen, Farben und übrigen Einstellungen bleiben.</value>
+    <value>Deine Datei wird durch die der Liste ersetzt, Tastenbelegungen und Farben eingeschlossen.</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeHeader" xml:space="preserve">
+    <value>Änderungen in deine Datei einfügen</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeToolTip" xml:space="preserve">
+    <value>Nur die Einstellungen, die die Liste gegenüber den Standardwerten geändert hat, werden gesetzt. Deine Tastenbelegungen, Farben und übrigen Einstellungen bleiben.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Konfigurationen anwenden</value>

@@ -15012,7 +15012,7 @@ Click to show them.</value>
     <value>Configs from this list</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Whoever made this list included config files for some of its mods. Each one is merged into yours unless you tick Take the whole file. Your own files are backed up before anything changes.</value>
+    <value>Whoever made this list included config files for some of its mods. Each one is merged into yours unless you tick Replace entire file. Your own files are backed up before anything changes.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Take configs from this list</value>
@@ -15021,10 +15021,16 @@ Click to show them.</value>
     <value>When off, this list's configs are left alone and your settings stay as they are</value>
   </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Take the whole file</value>
+    <value>Replace entire file?</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Ticked: your file is replaced with the list's. Unticked: only the settings the list changed from the defaults are set, and your keybinds, colours and other settings stay.</value>
+    <value>Your file is replaced with the list's, keybinds and colours included.</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeHeader" xml:space="preserve">
+    <value>Merge changes with your file</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeToolTip" xml:space="preserve">
+    <value>Only the settings the list changed from the defaults are set. Your keybinds, colours and other settings stay.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Apply configs</value>

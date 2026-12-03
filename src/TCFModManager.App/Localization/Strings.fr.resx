@@ -12233,7 +12233,7 @@ Cliquez pour les afficher.</value>
     <value>Configurations de cette liste</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>La personne qui a créé cette liste y a inclus des fichiers de configuration pour certains de ses mods. Chacun est fusionné avec le vôtre, sauf si vous cochez « Prendre le fichier entier ». Vos propres fichiers sont sauvegardés avant tout changement.</value>
+    <value>La personne qui a créé cette liste y a inclus des fichiers de configuration pour certains de ses mods. Chacun est fusionné avec le vôtre, sauf si vous cochez « Remplacer tout le fichier ». Vos propres fichiers sont sauvegardés avant tout changement.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Prendre les configurations de cette liste</value>
@@ -12242,10 +12242,16 @@ Cliquez pour les afficher.</value>
     <value>Désactivé, les configurations de cette liste sont ignorées et vos réglages restent tels quels</value>
   </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Prendre le fichier entier</value>
+    <value>Remplacer tout le fichier ?</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Coché : votre fichier est remplacé par celui de la liste. Décoché : seuls les réglages que la liste a changés par rapport aux valeurs par défaut sont appliqués ; vos raccourcis, couleurs et autres réglages restent.</value>
+    <value>Votre fichier est remplacé par celui de la liste, raccourcis et couleurs compris.</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeHeader" xml:space="preserve">
+    <value>Fusionner les changements avec votre fichier</value>
+  </data>
+  <data name="ModLists_ListConfigsMergeToolTip" xml:space="preserve">
+    <value>Seuls les réglages que la liste a changés par rapport aux valeurs par défaut sont appliqués. Vos raccourcis, couleurs et autres réglages restent.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Appliquer les configurations</value>

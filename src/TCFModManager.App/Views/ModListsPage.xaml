@@ -1511,7 +1511,35 @@
                                     Visibility="{Binding HeldConfigsLine, Converter={StaticResource NullToCollapsed}}"
                                     Text="{Binding HeldConfigsLine}" />
 
-                                <ItemsControl ItemsSource="{Binding ListConfigRows}" IsEnabled="{Binding TakesListConfigs}">
+                                <StackPanel Grid.IsSharedSizeScope="True" IsEnabled="{Binding TakesListConfigs}">
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ListConfigMerge" />
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ListConfigReplace" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="12,0,0,0"
+                                        MaxWidth="150"
+                                        FontSize="12"
+                                        TextWrapping="Wrap"
+                                        TextAlignment="Center"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        ToolTip="{loc:Str ModLists_ListConfigsMergeToolTip}"
+                                        Text="{loc:Str ModLists_ListConfigsMergeHeader}" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Margin="12,0,0,0"
+                                        MaxWidth="150"
+                                        FontSize="12"
+                                        TextWrapping="Wrap"
+                                        TextAlignment="Center"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        ToolTip="{loc:Str ModLists_ListConfigsTakeToolTip}"
+                                        Text="{loc:Str ModLists_ListConfigsWhole}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding ListConfigRows}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Grid Margin="0,4,0,0">
@@ -1519,7 +1547,8 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="ListConfigMerge" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="ListConfigReplace" />
                                                 </Grid.ColumnDefinitions>
                                                 <CheckBox
                                                     Grid.Column="0"
@@ -1549,15 +1578,26 @@
                                                 <CheckBox
                                                     Grid.Column="3"
                                                     Margin="12,0,0,0"
+                                                    MinWidth="0"
+                                                    HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
-                                                    Content="{loc:Str ModLists_ListConfigsWhole}"
+                                                    ToolTip="{loc:Str ModLists_ListConfigsMergeToolTip}"
+                                                    IsEnabled="{Binding CanMerge}"
+                                                    IsChecked="{Binding Merges, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Grid.Column="4"
+                                                    Margin="12,0,0,0"
+                                                    MinWidth="0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
                                                     ToolTip="{loc:Str ModLists_ListConfigsTakeToolTip}"
-                                                    IsEnabled="{Binding IsTaking}"
-                                                    IsChecked="{Binding TakesWhole, Mode=TwoWay}" />
+                                                    IsEnabled="{Binding CanReplace}"
+                                                    IsChecked="{Binding Replaces, Mode=TwoWay}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
 
