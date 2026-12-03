@@ -14915,8 +14915,11 @@ Click to show them.</value>
   <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
     <value>Configs: my changes</value>
   </data>
-  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
-    <value>Configs: whole config</value>
+  <data name="ModLists_ConfigsServingOne" xml:space="preserve">
+    <value>Serving config</value>
+  </data>
+  <data name="ModLists_ConfigsServingMany" xml:space="preserve">
+    <value>Serving configs</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>This list carries configs for this mod. Players following it can take them.</value>

@@ -227,7 +227,7 @@ public sealed record ModListEntryRowViewModel(ModListEntry Entry, string Name, s
     public string? ConfigsLabel => Entry.Configs is { Count: > 0 } configs
         ? configs.Any(f => !f.IsDocument && f.Offer == ListConfigOffer.Changed)
             ? Strings.ModLists_ConfigsChangesLabel
-            : Strings.ModLists_ConfigsWholeLabel
+            : configs.Count > 1 ? Strings.ModLists_ConfigsServingMany : Strings.ModLists_ConfigsServingOne
         : null;
 
     // Newest first for Last added; entries from before AddedAt was recorded sort last.

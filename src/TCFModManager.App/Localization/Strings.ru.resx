@@ -12588,8 +12588,11 @@
   <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
     <value>Конфиги: мои изменения</value>
   </data>
-  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
-    <value>Конфиги: весь конфиг</value>
+  <data name="ModLists_ConfigsServingOne" xml:space="preserve">
+    <value>Раздаётся конфиг</value>
+  </data>
+  <data name="ModLists_ConfigsServingMany" xml:space="preserve">
+    <value>Раздаются конфиги</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>Этот список содержит конфиги для этого мода. Игроки, следующие за ним, могут их взять.</value>

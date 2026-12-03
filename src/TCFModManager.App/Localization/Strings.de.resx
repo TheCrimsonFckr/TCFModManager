@@ -12136,8 +12136,11 @@ Klicken, um sie anzuzeigen.</value>
   <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
     <value>Konfigurationen: meine Änderungen</value>
   </data>
-  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
-    <value>Konfigurationen: ganze Konfiguration</value>
+  <data name="ModLists_ConfigsServingOne" xml:space="preserve">
+    <value>Stellt Konfiguration bereit</value>
+  </data>
+  <data name="ModLists_ConfigsServingMany" xml:space="preserve">
+    <value>Stellt Konfigurationen bereit</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>Diese Liste enthält Konfigurationen für diese Mod. Spieler, die ihr folgen, können sie übernehmen.</value>

@@ -4055,7 +4055,8 @@ internal static class Strings
     internal static string ModLists_ServeConfigs => LocalizationService.Get("ModLists_ServeConfigs");
     internal static string ModLists_ConfigsButtonToolTip => LocalizationService.Get("ModLists_ConfigsButtonToolTip");
     internal static string ModLists_ConfigsChangesLabel => LocalizationService.Get("ModLists_ConfigsChangesLabel");
-    internal static string ModLists_ConfigsWholeLabel => LocalizationService.Get("ModLists_ConfigsWholeLabel");
+    internal static string ModLists_ConfigsServingOne => LocalizationService.Get("ModLists_ConfigsServingOne");
+    internal static string ModLists_ConfigsServingMany => LocalizationService.Get("ModLists_ConfigsServingMany");
     internal static string ModLists_ConfigsCarriedToolTip => LocalizationService.Get("ModLists_ConfigsCarriedToolTip");
     internal static string ModLists_RefreshConfigs => LocalizationService.Get("ModLists_RefreshConfigs");
     internal static string ModLists_RefreshConfigsToolTip => LocalizationService.Get("ModLists_RefreshConfigsToolTip");

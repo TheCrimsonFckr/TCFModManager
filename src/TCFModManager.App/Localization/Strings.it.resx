@@ -12136,8 +12136,11 @@ Fai clic per mostrarle.</value>
   <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
     <value>Configurazioni: le mie modifiche</value>
   </data>
-  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
-    <value>Configurazioni: configurazione intera</value>
+  <data name="ModLists_ConfigsServingOne" xml:space="preserve">
+    <value>Configurazione servita</value>
+  </data>
+  <data name="ModLists_ConfigsServingMany" xml:space="preserve">
+    <value>Configurazioni servite</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>Questa lista contiene configurazioni per questa mod. I giocatori che la seguono possono prenderle.</value>
