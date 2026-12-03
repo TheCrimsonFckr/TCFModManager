@@ -12133,8 +12133,11 @@ Cliquez pour les afficher.</value>
   <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
     <value>Choisir quelles configurations de ce mod accompagnent la liste</value>
   </data>
-  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
-    <value>Configurations : {0}</value>
+  <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
+    <value>Configurations : mes modifications</value>
+  </data>
+  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
+    <value>Configurations : configuration entière</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>Cette liste contient des configurations pour ce mod. Les joueurs qui la suivent peuvent les prendre.</value>
@@ -12179,28 +12182,10 @@ Cliquez pour les afficher.</value>
     <value>Configurations de {0}</value>
   </data>
   <data name="IncludeConfigs_Lead" xml:space="preserve">
-    <value>Choisissez ce qui part vers les joueurs avec ce mod. Rien n'est envoyé avant que la liste soit enregistrée, puis publiée ou exportée.</value>
-  </data>
-  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
-    <value>Seulement ce que j'ai modifié</value>
-  </data>
-  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
-    <value>Les réglages différents des valeurs par défaut du mod. Les joueurs gardent tout le reste.</value>
-  </data>
-  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
-    <value>Toute la configuration</value>
-  </data>
-  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
-    <value>Chaque réglage du fichier, tel qu'il est sur cette installation.</value>
+    <value>Cochez les fichiers de configuration qui partent avec ce mod. Chacun part en entier, et les joueurs choisissent de le fusionner avec le leur ou de le prendre en entier. Rien n'est envoyé avant que la liste soit enregistrée, puis publiée ou exportée.</value>
   </data>
   <data name="IncludeConfigs_WholeFile" xml:space="preserve">
     <value>Fichier entier</value>
-  </data>
-  <data name="IncludeConfigs_Personal" xml:space="preserve">
-    <value>Personnel</value>
-  </data>
-  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
-    <value>Les raccourcis et les couleurs sont décochés au départ, car ils sont souvent personnels.</value>
   </data>
   <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
     <value>Semble privé</value>
@@ -12212,16 +12197,13 @@ Cliquez pour les afficher.</value>
     <value>Ce fichier contient quelque chose qui ressemble à un chemin, une adresse web ou un mot de passe. Vérifiez-le avant de l'envoyer à d'autres.</value>
   </data>
   <data name="IncludeConfigs_NothingFound" xml:space="preserve">
-    <value>Ce mod n'a aucune configuration qui puisse accompagner une liste.</value>
+    <value>Aucun fichier de configuration de ce mod ne peut accompagner une liste. Les notes ci-dessous expliquent pourquoi.</value>
+  </data>
+  <data name="IncludeConfigs_NoConfigFileFormat" xml:space="preserve">
+    <value>{0} n'a aucun fichier de configuration dans cette installation, il n'y a donc rien à envoyer avec la liste.</value>
   </data>
   <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
     <value>{0} = {1}</value>
-  </data>
-  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
-    <value>{0} : aucune copie d'origine pour comparer, le fichier entier part donc.</value>
-  </data>
-  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
-    <value>{0} : rien ne diffère des valeurs par défaut du mod.</value>
   </data>
   <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
     <value>{0} dépasse 256 Ko et ne peut pas accompagner une liste.</value>
@@ -12241,11 +12223,14 @@ Cliquez pour les afficher.</value>
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>Ces configurations partent avec « {0} ». Toute personne qui reçoit la liste peut les lire.</value>
   </data>
+  <data name="ConfigsPreview_ChangesOnly" xml:space="preserve">
+    <value>Vos modifications seulement</value>
+  </data>
   <data name="ModLists_ListConfigsTitle" xml:space="preserve">
     <value>Configurations de cette liste</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>La personne qui a créé cette liste y a inclus des réglages pour certains de ses mods. Vos propres fichiers sont sauvegardés avant tout changement.</value>
+    <value>La personne qui a créé cette liste y a inclus des fichiers de configuration pour certains de ses mods. Chacun est fusionné avec le vôtre, sauf si vous cochez « Prendre le fichier entier ». Vos propres fichiers sont sauvegardés avant tout changement.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Prendre les configurations de cette liste</value>
@@ -12253,14 +12238,11 @@ Cliquez pour les afficher.</value>
   <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
     <value>Désactivé, les configurations de cette liste sont ignorées et vos réglages restent tels quels</value>
   </data>
-  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
-    <value>Fusionner avec les miens</value>
-  </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Les prendre en entier</value>
+    <value>Prendre le fichier entier</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Fusionner garde vos autres réglages, et ceux que vous avez modifiés depuis que la liste les a fixés. En entier rend les fichiers identiques à ceux de la liste.</value>
+    <value>Coché : votre fichier est remplacé par celui de la liste. Décoché : seuls les réglages que la liste a changés par rapport aux valeurs par défaut sont appliqués ; vos raccourcis, couleurs et autres réglages restent.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Appliquer les configurations</value>

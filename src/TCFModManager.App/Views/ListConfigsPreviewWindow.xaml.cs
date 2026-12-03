@@ -9,7 +9,7 @@ namespace TCFModManager.App.Views;
 
 public sealed record ListConfigsPreviewValue(string Text, bool LooksPrivate);
 
-public sealed record ListConfigsPreviewFile(string Title, bool IsWhole, bool WholeLooksPrivate, IReadOnlyList<ListConfigsPreviewValue> Values);
+public sealed record ListConfigsPreviewFile(string Title, string Badge, bool WholeLooksPrivate, IReadOnlyList<ListConfigsPreviewValue> Values);
 
 public sealed record ListConfigsPreviewMod(string Name, IReadOnlyList<ListConfigsPreviewFile> Files);
 
@@ -37,7 +37,7 @@ public partial class ListConfigsPreviewWindow : FluentWindow
 
         return new ListConfigsPreviewFile(
             IncludeConfigsWindow.TitleOf(file),
-            whole,
+            whole ? Strings.IncludeConfigs_WholeFile : Strings.ConfigsPreview_ChangesOnly,
             whole && ListConfigCapture.ContentLooksSecret(file.Content ?? string.Empty),
             (file.Values ?? [])
                 .Select(v => new ListConfigsPreviewValue(

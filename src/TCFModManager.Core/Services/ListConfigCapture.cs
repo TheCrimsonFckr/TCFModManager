@@ -8,8 +8,6 @@ namespace TCFModManager.Core.Services;
 
 public enum ListConfigCaptureNoteKind
 {
-    NothingChanged,
-    SentWhole,
     TooLarge,
     NotAllowed,
     Unreadable,
@@ -19,30 +17,7 @@ public sealed record ListConfigCaptureNote(string Path, ListConfigCaptureNoteKin
 
 public sealed record CapturedConfigValue(ListConfigValue Value, bool IsPersonal, bool LooksSecret);
 
-public sealed record CapturedConfigFile(ListConfigFile File, IReadOnlyList<CapturedConfigValue> Values, bool ContentLooksSecret)
-{
-    public ListConfigFile? Keep(IEnumerable<ListConfigValue> ticked)
-    {
-        if (File.Offer == ListConfigOffer.Whole) return File;
-
-        var kept = ticked.Where(t => Values.Any(v => ReferenceEquals(v.Value, t))).ToList();
-        if (kept.Count == 0) return null;
-
-        return new ListConfigFile
-        {
-            Root = File.Root,
-            Folder = File.Folder,
-            Path = File.Path,
-            Format = File.Format,
-            Offer = File.Offer,
-            ModVersion = File.ModVersion,
-            Values = kept,
-        };
-    }
-
-    public ListConfigFile? KeepDefaults() =>
-        Keep(Values.Where(v => !v.IsPersonal && !v.LooksSecret).Select(v => v.Value));
-}
+public sealed record CapturedConfigFile(ListConfigFile File, bool ContentLooksSecret);
 
 public sealed record ListConfigCaptureResult(IReadOnlyList<CapturedConfigFile> Files, IReadOnlyList<ListConfigCaptureNote> Notes);
 
@@ -75,11 +50,8 @@ public static class ListConfigCapture
 
     public static ListConfigCaptureResult Capture(
         string installPath,
-        ModListEntry entry,
         IReadOnlyList<InstalledMod> mods,
         IReadOnlyList<ModConfigEntry> discovered,
-        ListConfigOffer offer,
-        ConfigBaselineStore baselines,
         IReadOnlyDictionary<string, ModConfigOptions>? options = null)
     {
         var files = new List<CapturedConfigFile>();
@@ -90,9 +62,8 @@ public static class ListConfigCapture
 
         foreach (var config in discovered)
         {
-            var isCfg = config.Source == ModConfigSource.Client && config.Format == ModConfigFormat.BepInExCfg;
-            var isJson = config.Source == ModConfigSource.Server && config.Format == ModConfigFormat.Json;
-            if (!isCfg && !isJson) continue;
+            if (!IsCarried(config)) continue;
+            var isCfg = config.Source == ModConfigSource.Client;
 
             var mod = mods.FirstOrDefault(m => string.Equals(m.Name, config.ModName, StringComparison.OrdinalIgnoreCase));
             if (mod is null) continue;
@@ -120,42 +91,6 @@ public static class ListConfigCapture
             }
 
             var format = isCfg ? ListConfigFormat.Cfg : ListConfigFormat.Json;
-            var sendWhole = offer == ListConfigOffer.Whole;
-
-            if (!sendWhole)
-            {
-                var changed = isCfg
-                    ? ChangedCfgValues(TextOf(bytes))
-                    : ChangedJsonValues(installPath, entry, mod, config.FullPath, bytes, baselines);
-
-                if (changed is null)
-                {
-                    notes.Add(new ListConfigCaptureNote(config.DisplayPath, ListConfigCaptureNoteKind.SentWhole));
-                    sendWhole = true;
-                }
-                else if (changed.Count == 0)
-                {
-                    notes.Add(new ListConfigCaptureNote(config.DisplayPath, ListConfigCaptureNoteKind.NothingChanged));
-                    continue;
-                }
-                else
-                {
-                    files.Add(new CapturedConfigFile(
-                        new ListConfigFile
-                        {
-                            Root = location.Root,
-                            Folder = location.Folder,
-                            Path = location.Path,
-                            Format = format,
-                            Offer = ListConfigOffer.Changed,
-                            ModVersion = mod.Version,
-                            Values = changed.Select(c => c.Value).ToList(),
-                        },
-                        changed,
-                        false));
-                    continue;
-                }
-            }
 
             if (bytes.Length > MaxFileBytes)
             {
@@ -176,7 +111,6 @@ public static class ListConfigCapture
                     ModVersion = mod.Version,
                     Content = content,
                 },
-                [],
                 SecretLine.IsMatch(content)));
         }
 
@@ -254,11 +188,24 @@ public static class ListConfigCapture
                         IsDocument = true,
                         Content = content,
                     },
-                    [],
                     SecretLine.IsMatch(content)));
             }
         }
     }
+
+    public static bool HasAny(
+        IReadOnlyList<InstalledMod> mods,
+        IReadOnlyList<ModConfigEntry> discovered,
+        IReadOnlyDictionary<string, ModConfigOptions>? options = null) =>
+        discovered.Any(c => IsCarried(c) && mods.Any(m => string.Equals(m.Name, c.ModName, StringComparison.OrdinalIgnoreCase)))
+        || mods.Any(m => m.Target == InstalledModTarget.Server
+            && (ModConfigFiles.EntryForFolder(m.Name, options)?.UserData ?? []).Any(folder =>
+                ModConfigPaths.Normalise(folder) is { } clean
+                && Directory.Exists(System.IO.Path.Combine(m.FolderPath, clean.Replace('/', System.IO.Path.DirectorySeparatorChar)))));
+
+    private static bool IsCarried(ModConfigEntry config) =>
+        (config.Source == ModConfigSource.Client && config.Format == ModConfigFormat.BepInExCfg)
+        || (config.Source == ModConfigSource.Server && config.Format == ModConfigFormat.Json);
 
     public static bool LooksSecret(string key, string value) => SecretKey.IsMatch(key) || PathOrUrl.IsMatch(value);
 
@@ -293,28 +240,13 @@ public static class ListConfigCapture
                 && string.Equals(f.File.Folder, old.Folder, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(f.File.Path, old.Path, StringComparison.OrdinalIgnoreCase));
 
-            if (fresh is null) continue;
-
-            if (old.Offer == ListConfigOffer.Whole || fresh.File.Offer == ListConfigOffer.Whole)
-            {
-                refreshed.Add(fresh.File);
-                continue;
-            }
-
-            var keys = new HashSet<string>((old.Values ?? []).Select(ListConfigListState.ValueKey), StringComparer.Ordinal);
-            if (fresh.Keep(fresh.Values.Where(v => keys.Contains(ListConfigListState.ValueKey(v.Value))).Select(v => v.Value)) is { } kept)
-                refreshed.Add(kept);
+            if (fresh is not null) refreshed.Add(fresh.File);
         }
 
         return refreshed;
     }
 
-    public static ListConfigOffer OfferOf(IReadOnlyList<ListConfigFile>? configs) =>
-        configs?.Where(f => !f.IsDocument).ToList() is { Count: > 0 } settings && settings.All(f => f.Offer == ListConfigOffer.Whole)
-            ? ListConfigOffer.Whole
-            : ListConfigOffer.Changed;
-
-    private static List<CapturedConfigValue> ChangedCfgValues(string text) =>
+    internal static List<CapturedConfigValue> ChangedCfgValues(string text) =>
         BepInExConfigFile.Parse(text).Settings
             .Where(s => s.HasDefault && s.DiffersFromDefault)
             .Select(s => new CapturedConfigValue(
@@ -322,38 +254,6 @@ public static class ListConfigCapture
                 PersonalTypes.Contains(s.SettingType ?? string.Empty, StringComparer.OrdinalIgnoreCase),
                 SecretKey.IsMatch(s.Key) || PathOrUrl.IsMatch(s.Value)))
             .ToList();
-
-    private static List<CapturedConfigValue>? ChangedJsonValues(
-        string installPath,
-        ModListEntry entry,
-        InstalledMod mod,
-        string fullPath,
-        byte[] current,
-        ConfigBaselineStore baselines)
-    {
-        if (entry.ModId is not { } modId) return null;
-
-        var baselinePath = baselines.Find(modId, entry.IsAddon, mod.Version, Relative(installPath, fullPath));
-        if (baselinePath is null) return null;
-
-        byte[] baseline;
-        try
-        {
-            baseline = File.ReadAllBytes(baselinePath);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            AppLog.Warn("ListConfigs", $"couldn't read the shipped copy of {fullPath}: {ex.Message}");
-            return null;
-        }
-
-        return JsonConfigMerge.ChangedValues(baseline, current)?
-            .Select(c => new CapturedConfigValue(
-                new ListConfigValue { Key = c.Key, Value = c.Value },
-                false,
-                SecretKey.IsMatch(c.Key) || PathOrUrl.IsMatch(c.Value)))
-            .ToList();
-    }
 
     private static string Relative(string root, string fullPath) =>
         System.IO.Path.GetRelativePath(root, fullPath).Replace('\\', '/');

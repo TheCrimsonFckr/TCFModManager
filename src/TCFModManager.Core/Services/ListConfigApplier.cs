@@ -346,6 +346,9 @@ public static class ListConfigApplier
             return null;
         }
 
+        if (file.Offer == ListConfigOffer.Whole)
+            hostValues = HostChanges(isCfg, file.Content ?? string.Empty, isCfg ? null : Defaults(installPath, entry, file, located, current, baselines));
+
         if (hostValues is null)
         {
             notes.Add(new ListConfigNote(modKey, file.Path, ListConfigNoteKind.Unreadable));
@@ -457,6 +460,24 @@ public static class ListConfigApplier
             AppLog.Warn("ListConfigs", $"couldn't read the shipped copy of {relative}: {ex.Message}");
             return null;
         }
+    }
+
+    private static Dictionary<string, string>? HostChanges(bool isCfg, string content, byte[]? jsonDefaults)
+    {
+        if (isCfg)
+        {
+            return ListConfigCapture.ChangedCfgValues(content)
+                .Where(v => !v.IsPersonal && !v.LooksSecret)
+                .GroupBy(v => ListConfigListState.ValueKey(v.Value))
+                .ToDictionary(g => g.Key, g => g.Last().Value.Value, StringComparer.Ordinal);
+        }
+
+        var host = Encoding.UTF8.GetBytes(content);
+        var changed = jsonDefaults is null ? JsonConfigMerge.Values(host) : JsonConfigMerge.ChangedValues(jsonDefaults, host);
+
+        return changed?
+            .Where(c => !ListConfigCapture.LooksSecret(c.Key, c.Value))
+            .ToDictionary(c => c.Key, c => c.Value, StringComparer.Ordinal);
     }
 
     private static Dictionary<string, string>? ValuesOf(bool isCfg, string text) =>

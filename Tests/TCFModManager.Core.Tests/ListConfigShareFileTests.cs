@@ -208,7 +208,7 @@ public class ListConfigShareFileTests : IDisposable
     }
 
     [Fact]
-    public void RefreshKeepsTheTickedKeysWithTheirNewValues()
+    public void RefreshTurnsAChangesOnlyFileIntoTheWholeFileAndDropsGoneOnes()
     {
         var existing = new List<ListConfigFile>
         {
@@ -223,17 +223,13 @@ public class ListConfigShareFileTests : IDisposable
             },
         };
 
-        var one = new ListConfigValue { Section = "S", Key = "One", Value = "2" };
-        var two = new ListConfigValue { Section = "S", Key = "Two", Value = "3" };
         var captured = new ListConfigCaptureResult(
             [
                 new CapturedConfigFile(
                     new ListConfigFile
                     {
-                        Root = ListConfigRoot.BepInExConfig, Path = "a.cfg", Format = ListConfigFormat.Cfg, Offer = ListConfigOffer.Changed,
-                        Values = [one, two],
+                        Root = ListConfigRoot.BepInExConfig, Path = "a.cfg", Format = ListConfigFormat.Cfg, Offer = ListConfigOffer.Whole, Content = "One = 2",
                     },
-                    [new CapturedConfigValue(one, false, false), new CapturedConfigValue(two, false, false)],
                     false),
             ],
             []);
@@ -241,8 +237,8 @@ public class ListConfigShareFileTests : IDisposable
         var refreshed = Assert.Single(ListConfigCapture.Refresh(existing, captured));
 
         Assert.Equal("a.cfg", refreshed.Path);
-        var value = Assert.Single(refreshed.Values!);
-        Assert.Equal(("One", "2"), (value.Key, value.Value));
+        Assert.Equal(ListConfigOffer.Whole, refreshed.Offer);
+        Assert.Equal("One = 2", refreshed.Content);
     }
 
     private sealed class OldDocument

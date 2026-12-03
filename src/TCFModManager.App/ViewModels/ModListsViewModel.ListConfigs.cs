@@ -24,16 +24,16 @@ public sealed partial class ListConfigModRow(string modKey, string name, Action<
     private bool _isTaking = true;
 
     [ObservableProperty]
-    private int _takeIndex;
+    private bool _takesWhole;
 
     [ObservableProperty]
     private bool _hasKept;
 
-    public void Set(bool isTaking, int takeIndex, bool hasKept, string detail)
+    public void Set(bool isTaking, bool takesWhole, bool hasKept, string detail)
     {
         _notify = false;
         IsTaking = isTaking;
-        TakeIndex = takeIndex;
+        TakesWhole = takesWhole;
         HasKept = hasKept;
         Detail = detail;
         _notify = true;
@@ -44,7 +44,7 @@ public sealed partial class ListConfigModRow(string modKey, string name, Action<
         if (_notify) changed(this);
     }
 
-    partial void OnTakeIndexChanged(int value)
+    partial void OnTakesWholeChanged(bool value)
     {
         if (_notify) changed(this);
     }
@@ -98,19 +98,6 @@ public partial class ModListsViewModel
         }
     }
 
-    public int ListConfigsTakeIndex
-    {
-        get => (int)(_configState?.Take ?? ListConfigTake.Merge);
-        set
-        {
-            if (_configState is null || value == (int)_configState.Take) return;
-
-            _configState.Take = (ListConfigTake)value;
-            SaveConfigState();
-            _ = RefreshListConfigsAsync();
-        }
-    }
-
     public string? HeldConfigsLine => _configPlan?.HeldCount is > 0 and var held
         ? Text(Strings.ModLists_HeldConfigsFormat, held)
         : null;
@@ -153,7 +140,7 @@ public partial class ModListsViewModel
             var configRow = new ListConfigModRow(modKey, NameOf(entry), ConfigRowChanged);
             configRow.Set(
                 state.IsTakingFor(modKey),
-                (int)state.TakeFor(modKey),
+                state.TakeFor(modKey) == ListConfigTake.Whole,
                 plan.Actions.Any(a => a.ModKey == modKey && a.KeptUsers.Count > 0),
                 RowDetail(plan, modKey));
             ListConfigRows.Add(configRow);
@@ -203,7 +190,7 @@ public partial class ModListsViewModel
             _configState.NotTakingForMods.RemoveAt(taking);
         }
 
-        var take = (ListConfigTake)row.TakeIndex;
+        var take = row.TakesWhole ? ListConfigTake.Whole : ListConfigTake.Merge;
         if (take == _configState.Take) _configState.TakeForMod.Remove(row.ModKey);
         else _configState.TakeForMod[row.ModKey] = take;
 
@@ -311,7 +298,6 @@ public partial class ModListsViewModel
     {
         OnPropertyChanged(nameof(ShowsListConfigs));
         OnPropertyChanged(nameof(TakesListConfigs));
-        OnPropertyChanged(nameof(ListConfigsTakeIndex));
         OnPropertyChanged(nameof(HeldConfigsLine));
         OnPropertyChanged(nameof(HasConfigOriginals));
     }

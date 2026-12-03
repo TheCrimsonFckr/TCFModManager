@@ -12585,8 +12585,11 @@
   <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
     <value>Выбрать, какие конфиги этого мода идут вместе со списком</value>
   </data>
-  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
-    <value>Конфиги: {0}</value>
+  <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
+    <value>Конфиги: мои изменения</value>
+  </data>
+  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
+    <value>Конфиги: весь конфиг</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>Этот список содержит конфиги для этого мода. Игроки, следующие за ним, могут их взять.</value>
@@ -12631,28 +12634,10 @@
     <value>Конфиги для {0}</value>
   </data>
   <data name="IncludeConfigs_Lead" xml:space="preserve">
-    <value>Выберите, что уйдёт игрокам вместе с этим модом. Ничего не отправляется, пока список не сохранён, а затем опубликован или экспортирован.</value>
-  </data>
-  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
-    <value>Только то, что я изменил</value>
-  </data>
-  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
-    <value>Настройки, отличающиеся от значений мода по умолчанию. Всё остальное у игроков остаётся своим.</value>
-  </data>
-  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
-    <value>Весь конфиг</value>
-  </data>
-  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
-    <value>Каждая настройка в файле, как она есть в этой установке.</value>
+    <value>Отметьте файлы конфигов, которые уйдут вместе с этим модом. Каждый уходит целым файлом, а игроки выбирают, совместить его со своим или взять целиком. Ничего не отправляется, пока список не сохранён, а затем опубликован или экспортирован.</value>
   </data>
   <data name="IncludeConfigs_WholeFile" xml:space="preserve">
     <value>Весь файл</value>
-  </data>
-  <data name="IncludeConfigs_Personal" xml:space="preserve">
-    <value>Личное</value>
-  </data>
-  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
-    <value>Сочетания клавиш и цвета сначала не отмечены, потому что обычно они личные.</value>
   </data>
   <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
     <value>Похоже на личное</value>
@@ -12664,16 +12649,13 @@
     <value>В этом файле есть что-то похожее на путь, веб-адрес или пароль. Проверьте его перед отправкой другим.</value>
   </data>
   <data name="IncludeConfigs_NothingFound" xml:space="preserve">
-    <value>У этого мода нет конфигов, которые могут идти вместе со списком.</value>
+    <value>Ни один файл конфига этого мода не может идти вместе со списком. Причина указана в заметках ниже.</value>
+  </data>
+  <data name="IncludeConfigs_NoConfigFileFormat" xml:space="preserve">
+    <value>У {0} нет файла конфига в этой установке, поэтому со списком нечего отправить.</value>
   </data>
   <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
     <value>{0} = {1}</value>
-  </data>
-  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
-    <value>{0}: нет исходной копии для сравнения, поэтому уходит весь файл.</value>
-  </data>
-  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
-    <value>{0}: ничего не отличается от значений мода по умолчанию.</value>
   </data>
   <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
     <value>{0} больше 256 КБ и не может идти вместе со списком.</value>
@@ -12693,11 +12675,14 @@
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>Эти конфиги уходят вместе с «{0}». Любой, кто получит список, сможет их прочитать.</value>
   </data>
+  <data name="ConfigsPreview_ChangesOnly" xml:space="preserve">
+    <value>Только ваши изменения</value>
+  </data>
   <data name="ModLists_ListConfigsTitle" xml:space="preserve">
     <value>Конфиги из этого списка</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Автор этого списка добавил настройки для некоторых его модов. Ваши файлы сохраняются в резервной копии до любых изменений.</value>
+    <value>Автор этого списка добавил файлы конфигов для некоторых его модов. Каждый совмещается с вашим, если вы не отметите «Взять файл целиком». Ваши файлы сохраняются в резервной копии до любых изменений.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Брать конфиги из этого списка</value>
@@ -12705,14 +12690,11 @@
   <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
     <value>Если выключено, конфиги этого списка не трогаются, и ваши настройки остаются как есть</value>
   </data>
-  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
-    <value>Совместить с моими</value>
-  </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Брать целиком</value>
+    <value>Взять файл целиком</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Совмещение сохраняет остальные ваши настройки и те, что вы изменили после того, как список их задал. Целиком делает файлы такими же, как в списке.</value>
+    <value>Отмечено: ваш файл заменяется файлом из списка. Не отмечено: задаются только настройки, которые список изменил относительно значений по умолчанию; ваши клавиши, цвета и остальные настройки остаются.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Применить конфиги</value>

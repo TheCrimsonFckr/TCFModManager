@@ -14912,8 +14912,11 @@ Click to show them.</value>
   <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
     <value>Choose which of this mod's configs go out with the list</value>
   </data>
-  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
-    <value>Configs: {0}</value>
+  <data name="ModLists_ConfigsChangesLabel" xml:space="preserve">
+    <value>Configs: my changes</value>
+  </data>
+  <data name="ModLists_ConfigsWholeLabel" xml:space="preserve">
+    <value>Configs: whole config</value>
   </data>
   <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
     <value>This list carries configs for this mod. Players following it can take them.</value>
@@ -14958,28 +14961,10 @@ Click to show them.</value>
     <value>Configs for {0}</value>
   </data>
   <data name="IncludeConfigs_Lead" xml:space="preserve">
-    <value>Choose what goes out to players with this mod. Nothing is sent until the list is saved and then published or exported.</value>
-  </data>
-  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
-    <value>Only what I changed</value>
-  </data>
-  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
-    <value>Settings that differ from the mod's defaults. Players keep everything else.</value>
-  </data>
-  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
-    <value>The whole config</value>
-  </data>
-  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
-    <value>Every setting in the file, as it is on this install.</value>
+    <value>Tick the config files that go out with this mod. Each goes as the whole file, and players choose whether to merge it into theirs or take it whole. Nothing is sent until the list is saved and then published or exported.</value>
   </data>
   <data name="IncludeConfigs_WholeFile" xml:space="preserve">
     <value>Whole file</value>
-  </data>
-  <data name="IncludeConfigs_Personal" xml:space="preserve">
-    <value>Personal</value>
-  </data>
-  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
-    <value>Keybinds and colours start unticked because they're usually personal.</value>
   </data>
   <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
     <value>Looks private</value>
@@ -14991,16 +14976,13 @@ Click to show them.</value>
     <value>This file holds something that looks like a path, a web address or a password. Check it before sending it to other people.</value>
   </data>
   <data name="IncludeConfigs_NothingFound" xml:space="preserve">
-    <value>This mod has no configs that can go with a list.</value>
+    <value>None of this mod's config files can go with a list. The notes below say why.</value>
+  </data>
+  <data name="IncludeConfigs_NoConfigFileFormat" xml:space="preserve">
+    <value>{0} has no config file on this install, so there is nothing to send with the list.</value>
   </data>
   <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
     <value>{0} = {1}</value>
-  </data>
-  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
-    <value>{0}: there's no shipped copy to compare against, so the whole file goes.</value>
-  </data>
-  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
-    <value>{0}: nothing differs from the mod's defaults.</value>
   </data>
   <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
     <value>{0} is over 256 KB and can't go with a list.</value>
@@ -15020,11 +15002,14 @@ Click to show them.</value>
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>These configs go out with "{0}". Anyone who gets the list can read them.</value>
   </data>
+  <data name="ConfigsPreview_ChangesOnly" xml:space="preserve">
+    <value>Your changes only</value>
+  </data>
   <data name="ModLists_ListConfigsTitle" xml:space="preserve">
     <value>Configs from this list</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Whoever made this list included settings for some of its mods. Your own files are backed up before anything changes.</value>
+    <value>Whoever made this list included config files for some of its mods. Each one is merged into yours unless you tick Take the whole file. Your own files are backed up before anything changes.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Take configs from this list</value>
@@ -15032,14 +15017,11 @@ Click to show them.</value>
   <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
     <value>When off, this list's configs are left alone and your settings stay as they are</value>
   </data>
-  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
-    <value>Merge into mine</value>
-  </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Take them whole</value>
+    <value>Take the whole file</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
-    <value>Merge keeps your other settings, and any you've changed since the list set them. Whole makes the files match the list's.</value>
+    <value>Ticked: your file is replaced with the list's. Unticked: only the settings the list changed from the defaults are set, and your keybinds, colours and other settings stay.</value>
   </data>
   <data name="ModLists_ApplyListConfigs" xml:space="preserve">
     <value>Apply configs</value>

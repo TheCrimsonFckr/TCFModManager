@@ -220,8 +220,14 @@ public sealed record ModListEntryRowViewModel(ModListEntry Entry, string Name, s
 
     public bool HasConfigs => Entry.Configs is { Count: > 0 };
 
+    public bool HasConfigFile { get; init; }
+
+    public bool ShowsConfigButton => HasConfigFile || HasConfigs;
+
     public string? ConfigsLabel => Entry.Configs is { Count: > 0 } configs
-        ? LocalizationService.Text(Strings.ModLists_ConfigsCountFormat, configs.Count)
+        ? configs.Any(f => !f.IsDocument && f.Offer == ListConfigOffer.Changed)
+            ? Strings.ModLists_ConfigsChangesLabel
+            : Strings.ModLists_ConfigsWholeLabel
         : null;
 
     // Newest first for Last added; entries from before AddedAt was recorded sort last.
@@ -677,6 +683,7 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         UpdateUnpublished();
         _ = RefreshListConfigsAsync();
+        _ = ScanConfigFilesAsync();
 
         if (value is { IsFollowed: true }) _ = PlanFollowedAsync(value.Id);
 

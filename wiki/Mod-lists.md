@@ -48,9 +48,9 @@ What travels is a manifest - "install mod 2426 at version 5" - and never mod fil
 ## Configs in a list
 A list can carry mod configs as well as mods. On your own list, the settings button beside a mod's **Server / Client / Headless** tags opens its configs:
 
-- **Only what I changed** sends the settings that differ from the mod's defaults. **The whole config** sends every setting in the file. Tick or untick single settings: keybinds and colours start unticked, and so does anything that looks like a path, a web address or a password.
+- Tick the config files to send. Each goes as the whole file, and players choose how to take it. A file that looks like it holds a path, a web address or a password starts unticked.
 - Documents a server mod keeps in a folder of its own, such as SAIN's presets, go as whole files.
-- Save the list to keep them. The mod shows a **Configs: N** badge. **Refresh configs** captures the ticked settings again from your install. **Offer configs** off keeps them on the list but out of anything you publish or export.
+- Save the list to keep them. The mod shows a **Configs** badge. The settings button only shows for mods that have a config file on your install. **Refresh configs** captures the files again from your install. **Offer configs** off keeps them on the list but out of anything you publish or export.
 - Publishing or exporting shows what goes out first. A list can carry at most 1 MB of configs.
 
 Configs go to players only, never to a headless. A server mod's configs go too. On a player that doesn't run that mod's server half, they're kept with the list for playing offline later, not applied.
@@ -58,7 +58,7 @@ Configs go to players only, never to a headless. A server mod's configs go too. 
 On a list someone else made, imported or served to you, **Configs from this list** shows above its mods:
 
 - **Take configs from this list** turns them on or off. Turning it off asks whether to keep the settings or put your originals back.
-- **Merge into mine** sets the list's values and keeps everything else, including settings you've changed yourself since the list set them (**Use the list's** takes the list's value). **Take them whole** makes the files match the list's. Each mod can be set on its own.
+- By default each mod's configs are merged into yours: only the settings the list changed from the mod's defaults are set. Your keybinds, colours and other settings stay, and so does any setting you've changed yourself since the list set it (**Use the list's** takes the list's value). Tick **Take the whole file** on a mod to make its files match the list's.
 - **Apply configs** applies them now, and applying the list does it after its installs. The game and server need to be closed.
 - Your own file is copied aside the first time a list changes it. **Put my originals back** restores it and stops taking the list's configs.
 

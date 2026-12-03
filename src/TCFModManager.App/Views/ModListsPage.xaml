@@ -394,15 +394,17 @@
                             Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
                             <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
                         </Border>
-                        <ui:Button
-                            Margin="4,0,0,0"
-                            Padding="8,4"
-                            Appearance="Transparent"
-                            Icon="{ui:SymbolIcon EditSettings24}"
-                            ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
-                            Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
-                            Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                            CommandParameter="{Binding}" />
+                        <Grid Visibility="{Binding ShowsConfigButton, Converter={StaticResource BoolToVis}}">
+                            <ui:Button
+                                Margin="4,0,0,0"
+                                Padding="8,4"
+                                Appearance="Transparent"
+                                Icon="{ui:SymbolIcon EditSettings24}"
+                                ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
+                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
+                                Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}" />
+                        </Grid>
                         <ui:Button
                             Padding="8,4"
                             Appearance="Transparent"
@@ -616,31 +618,17 @@
                                 </StackPanel>
                             </Border>
 
-                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                             <Border
-                                Margin="0,0,4,0"
-                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Margin="0,0,0,6"
                                 Style="{StaticResource ToneBadge}"
                                 ToolTip="{loc:Str ModLists_ConfigsCarriedToolTip}"
                                 Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
                             </Border>
-                            <ui:Button
-                                Margin="0,0,4,0"
-                                Padding="6,2"
-                                VerticalAlignment="Center"
-                                Appearance="Transparent"
-                                Icon="{ui:SymbolIcon EditSettings24, FontSize=14}"
-                                ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
-                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
-                                Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                CommandParameter="{Binding}" />
-                            <StackPanel
-                                HorizontalAlignment="Right"
-                                Orientation="Horizontal"
-                                ToolTip="{loc:Str ModLists_ScopeToolTip}"
-                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}">
-                                <StackPanel Margin="0,0,6,0" Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{Binding AdviceToolTip}" Visibility="{Binding AdviceLabel, Converter={StaticResource NullToCollapsed}}">
+
+                            <StackPanel HorizontalAlignment="Right" Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}">
+                                <WrapPanel Margin="0,0,0,6" HorizontalAlignment="Right" ToolTip="{Binding AdviceToolTip}" Visibility="{Binding AdviceLabel, Converter={StaticResource NullToCollapsed}}">
                                     <ui:Button
                                         Margin="0,0,6,0"
                                         Padding="8,2"
@@ -660,8 +648,8 @@
                                         Visibility="{Binding HasAdviceAction, Converter={StaticResource BoolToVis}}"
                                         Command="{Binding DataContext.TakeAdviceCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                         CommandParameter="{Binding}" />
-                                </StackPanel>
-                                <StackPanel Margin="0,0,6,0" Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{Binding PlacementToolTip}" Visibility="{Binding PlacementLine, Converter={StaticResource NullToCollapsed}}">
+                                </WrapPanel>
+                                <WrapPanel Margin="0,0,0,6" HorizontalAlignment="Right" ToolTip="{Binding PlacementToolTip}" Visibility="{Binding PlacementLine, Converter={StaticResource NullToCollapsed}}">
                                     <ui:Button
                                         Margin="0,0,6,0"
                                         Padding="8,2"
@@ -688,7 +676,24 @@
                                         Visibility="{Binding PlacementActionLabel, Converter={StaticResource NullToCollapsed}}"
                                         Command="{Binding DataContext.TakePlacementCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                         CommandParameter="{Binding}" />
-                                </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <StackPanel
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                ToolTip="{loc:Str ModLists_ScopeToolTip}"
+                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}">
+                                <ui:Button
+                                    Margin="0,0,4,0"
+                                    Padding="6,2"
+                                    VerticalAlignment="Center"
+                                    Appearance="Transparent"
+                                    Icon="{ui:SymbolIcon EditSettings24, FontSize=14}"
+                                    ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
+                                    Visibility="{Binding ShowsConfigButton, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                    CommandParameter="{Binding}" />
                                 <ToggleButton
                                     Margin="4,0,0,0"
                                     Padding="8,2"
@@ -716,7 +721,6 @@
                                     Click="ScopeTick_Click">
                                     <TextBlock Style="{StaticResource ScopeTickText}" Text="{loc:Str ModLists_ScopeTickHeadless}" />
                                 </ToggleButton>
-                            </StackPanel>
                             </StackPanel>
 
                             <Border
@@ -1484,16 +1488,6 @@
                                         Content="{loc:Str ModLists_TakeListConfigs}"
                                         ToolTip="{loc:Str ModLists_TakeListConfigsToolTip}"
                                         IsChecked="{Binding TakesListConfigs, Mode=TwoWay}" />
-                                    <ComboBox
-                                        Margin="0,0,12,6"
-                                        MinWidth="160"
-                                        VerticalAlignment="Center"
-                                        ToolTip="{loc:Str ModLists_ListConfigsTakeToolTip}"
-                                        IsEnabled="{Binding TakesListConfigs}"
-                                        SelectedIndex="{Binding ListConfigsTakeIndex, Mode=TwoWay}">
-                                        <ComboBoxItem Content="{loc:Str ModLists_ListConfigsMerge}" />
-                                        <ComboBoxItem Content="{loc:Str ModLists_ListConfigsWhole}" />
-                                    </ComboBox>
                                     <ui:Button
                                         Margin="0,0,8,6"
                                         Icon="{ui:SymbolIcon EditSettings24}"
@@ -1552,16 +1546,14 @@
                                                     Visibility="{Binding HasKept, Converter={StaticResource BoolToVis}}"
                                                     Command="{Binding DataContext.UseListsValuesCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                                     CommandParameter="{Binding}" />
-                                                <ComboBox
+                                                <CheckBox
                                                     Grid.Column="3"
-                                                    Margin="8,0,0,0"
-                                                    MinWidth="150"
+                                                    Margin="12,0,0,0"
                                                     VerticalAlignment="Center"
+                                                    Content="{loc:Str ModLists_ListConfigsWhole}"
+                                                    ToolTip="{loc:Str ModLists_ListConfigsTakeToolTip}"
                                                     IsEnabled="{Binding IsTaking}"
-                                                    SelectedIndex="{Binding TakeIndex, Mode=TwoWay}">
-                                                    <ComboBoxItem Content="{loc:Str ModLists_ListConfigsMerge}" />
-                                                    <ComboBoxItem Content="{loc:Str ModLists_ListConfigsWhole}" />
-                                                </ComboBox>
+                                                    IsChecked="{Binding TakesWhole, Mode=TwoWay}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

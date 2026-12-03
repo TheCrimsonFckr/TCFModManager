@@ -291,6 +291,7 @@ public partial class ModListsViewModel
         var row = new ModListEntryRowViewModel(entry, name, EntryDetail(entry, name), IsPinnedHere(entry))
         {
             ScopeUnchecked = Selected?.List.SpModSource?.IsScopeUnchecked(entry) == true,
+            HasConfigFile = HasConfigFile(entry),
         };
         if (entry.ModId is not { } modId) return row;
 

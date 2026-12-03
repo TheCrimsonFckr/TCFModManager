@@ -13,6 +13,13 @@ public partial class ModListsViewModel
 
     private static readonly ModConfigOptionsStore ConfigOptions = new();
 
+    private sealed record ConfigScan(
+        IReadOnlyList<InstalledMod> Installed,
+        IReadOnlyList<ModConfigEntry> Discovered,
+        IReadOnlyDictionary<string, ModConfigOptions> Options);
+
+    private ConfigScan? _configScan;
+
     public bool SelectionHasConfigs => Entries.Any(e => e.HasConfigs);
 
     public bool OffersConfigs
@@ -44,10 +51,11 @@ public partial class ModListsViewModel
         }
 
         var options = ConfigOptions.Effective();
-        var (mods, discovered) = await Task.Run(() =>
+        var (mods, captured) = await Task.Run(() =>
         {
             var installed = InstalledScan.Run(installPath);
-            return (ModsFor(entry.Entry, installed), ModConfigDiscovery.Find(installPath, installed, options));
+            var found = ModsFor(entry.Entry, installed);
+            return (found, ListConfigCapture.Capture(installPath, found, ModConfigDiscovery.Find(installPath, installed, options), options));
         });
 
         if (mods.Count == 0)
@@ -56,12 +64,10 @@ public partial class ModListsViewModel
             return;
         }
 
-        var chosen = IncludeConfigsWindow.Choose(
-            entry.Name,
-            entry.Entry.Configs,
-            offer => ListConfigCapture.Capture(installPath, entry.Entry, mods, discovered, offer, ConfigBaselines, options));
+        var chosen = IncludeConfigsWindow.Choose(entry.Name, entry.Entry.Configs, captured);
 
         if (chosen is null) return;
+        if (chosen.Count == 0 && entry.Entry.Configs is not { Count: > 0 }) return;
 
         var index = Entries.IndexOf(entry);
         if (index < 0) return;
@@ -109,8 +115,7 @@ public partial class ModListsViewModel
                     ? entry
                     : entry.WithConfigs(ListConfigCapture.Refresh(
                         configs,
-                        ListConfigCapture.Capture(
-                            installPath, entry, ModsFor(entry, installed), discovered, ListConfigCapture.OfferOf(configs), ConfigBaselines, options))))
+                        ListConfigCapture.Capture(installPath, ModsFor(entry, installed), discovered, options))))
                 .ToList();
         });
 
@@ -158,6 +163,33 @@ public partial class ModListsViewModel
             Strings.ModLists_ConfigsTooLargeFormat,
             DownloadQueueItemViewModel.SizeLabel(ListConfigCapture.SizeOf(entries)),
             DownloadQueueItemViewModel.SizeLabel(ListConfigCapture.MaxListBytes));
+
+    private async Task ScanConfigFilesAsync()
+    {
+        var row = Selected;
+        var installPath = AppServices.SptEnvironment.InstallPath;
+        if (row is not { IsEditable: true } || string.IsNullOrWhiteSpace(installPath)) return;
+
+        var options = ConfigOptions.Effective();
+        var scan = await Task.Run(() =>
+        {
+            var installed = InstalledScan.Run(installPath);
+            return new ConfigScan(installed, ModConfigDiscovery.Find(installPath, installed, options), options);
+        });
+
+        if (!ReferenceEquals(Selected, row)) return;
+
+        _configScan = scan;
+
+        for (var i = 0; i < Entries.Count; i++)
+        {
+            var hasFile = HasConfigFile(Entries[i].Entry);
+            if (Entries[i].HasConfigFile != hasFile) Entries[i] = Entries[i] with { HasConfigFile = hasFile };
+        }
+    }
+
+    private bool HasConfigFile(ModListEntry entry) =>
+        _configScan is { } scan && ListConfigCapture.HasAny(ModsFor(entry, scan.Installed), scan.Discovered, scan.Options);
 
     private static List<InstalledMod> ModsFor(ModListEntry entry, IReadOnlyList<InstalledMod> installed)
     {

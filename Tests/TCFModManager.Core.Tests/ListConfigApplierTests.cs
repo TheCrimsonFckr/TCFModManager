@@ -179,13 +179,57 @@ public class ListConfigApplierTests : IDisposable
     }
 
     [Fact]
-    public void MergeOfAWholeFileSetsEveryValueItHas()
+    public void MergeOfAWholeFileSetsOnlyWhatTheHostChangedFromTheDefaults()
     {
+        File.WriteAllText(_cfgPath, UserCfg.Replace("Enabled = true", "Enabled = false"));
         var host = UserCfg.Replace("Count = 7", "Count = 9").Replace("Toggle Key = F3", "Toggle Key = F1");
 
         Run(List(null, WholeCfg(host)));
 
-        Assert.Equal(new Dictionary<string, string> { ["Enabled"] = "true", ["Count"] = "9", ["Toggle Key"] = "F1" }, CfgValues(_cfgPath));
+        Assert.Equal(new Dictionary<string, string> { ["Enabled"] = "false", ["Count"] = "9", ["Toggle Key"] = "F3" }, CfgValues(_cfgPath));
+    }
+
+    [Fact]
+    public void MergeOfAWholeFileLeavesTheUsersKeybinds()
+    {
+        var host = UserCfg.Replace("Count = 7", "Count = 9").Replace("Toggle Key = F3", "Toggle Key = F5");
+
+        Run(List(null, WholeCfg(host)));
+
+        Assert.Equal("9", CfgValues(_cfgPath)["Count"]);
+        Assert.Equal("F3", CfgValues(_cfgPath)["Toggle Key"]);
+    }
+
+    private static ListConfigFile WholeJson(string content) => new()
+    {
+        Root = ListConfigRoot.ServerMod,
+        Folder = "TestMod",
+        Path = "config.json",
+        Format = ListConfigFormat.Json,
+        Offer = ListConfigOffer.Whole,
+        ModVersion = "1.0.0",
+        Content = content,
+    };
+
+    [Fact]
+    public void MergeOfAWholeJsonSetsOnlyWhatDiffersFromTheShippedCopy()
+    {
+        _baselines.Capture(_install, 42, false, "1.0.0", ["SPT_Runtime/user/mods/TestMod/config.json"]);
+        File.WriteAllText(_jsonPath, UserJson.Replace("\"c\": \"x\"", "\"c\": \"mine\""));
+
+        Run(List(ModListEntryScope.Server | ModListEntryScope.Client, WholeJson(UserJson.Replace("\"a\": 1", "\"a\": 2"))));
+
+        Assert.Equal(UserJson.Replace("\"a\": 1", "\"a\": 2").Replace("\"c\": \"x\"", "\"c\": \"mine\""), File.ReadAllText(_jsonPath));
+    }
+
+    [Fact]
+    public void MergeOfAWholeJsonWithNoShippedCopySetsEveryValue()
+    {
+        File.WriteAllText(_jsonPath, UserJson.Replace("\"c\": \"x\"", "\"c\": \"mine\""));
+
+        Run(List(ModListEntryScope.Server | ModListEntryScope.Client, WholeJson(UserJson.Replace("\"a\": 1", "\"a\": 2"))));
+
+        Assert.Equal(UserJson.Replace("\"a\": 1", "\"a\": 2"), File.ReadAllText(_jsonPath));
     }
 
     [Fact]

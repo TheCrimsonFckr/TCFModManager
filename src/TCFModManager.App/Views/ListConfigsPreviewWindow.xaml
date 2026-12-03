@@ -52,9 +52,8 @@
                                                         <Border
                                                             DockPanel.Dock="Right"
                                                             Margin="8,0,0,0"
-                                                            Style="{StaticResource ToneBadge}"
-                                                            Visibility="{Binding IsWhole, Converter={StaticResource BoolToVis}}">
-                                                            <TextBlock Style="{StaticResource ToneBadgeText}" Text="{loc:Str IncludeConfigs_WholeFile}" />
+                                                            Style="{StaticResource ToneBadge}">
+                                                            <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding Badge}" />
                                                         </Border>
                                                         <TextBlock
                                                             FontSize="12"
