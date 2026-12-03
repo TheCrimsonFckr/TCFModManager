@@ -36,6 +36,8 @@ public partial class ModListsViewModel
             return;
         }
 
+        if (!ConfigsMayGoOut(row.List)) return;
+
         try
         {
             //
@@ -329,6 +331,8 @@ public partial class ModListsViewModel
     private void Export()
     {
         if (Selected is not { } row) return;
+
+        if (!ConfigsMayGoOut(row.List)) return;
 
         var dialog = new SaveFileDialog
         {

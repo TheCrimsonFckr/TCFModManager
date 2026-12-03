@@ -179,12 +179,59 @@ public static class ListConfigCapture
         return new ListConfigCaptureResult(files, notes);
     }
 
+    public static bool LooksSecret(string key, string value) => SecretKey.IsMatch(key) || PathOrUrl.IsMatch(value);
+
+    public static bool ContentLooksSecret(string content) => SecretLine.IsMatch(content);
+
     public static int SizeOf(IEnumerable<ModListEntry> entries) =>
         JsonSerializer.SerializeToUtf8Bytes(
             entries.Where(e => e.Configs is { Count: > 0 }).Select(e => e.Configs).ToList(),
             SizeOptions).Length;
 
     public static bool FitsList(IEnumerable<ModListEntry> entries) => SizeOf(entries) <= MaxListBytes;
+
+    public static bool Same(IReadOnlyList<ListConfigFile>? a, IReadOnlyList<ListConfigFile>? b)
+    {
+        if ((a?.Count ?? 0) == 0 && (b?.Count ?? 0) == 0) return true;
+        if (a is null || b is null || a.Count != b.Count) return false;
+
+        return string.Equals(
+            JsonSerializer.Serialize(a, SizeOptions),
+            JsonSerializer.Serialize(b, SizeOptions),
+            StringComparison.Ordinal);
+    }
+
+    public static List<ListConfigFile> Refresh(IReadOnlyList<ListConfigFile> existing, ListConfigCaptureResult captured)
+    {
+        var refreshed = new List<ListConfigFile>();
+
+        foreach (var old in existing)
+        {
+            var fresh = captured.Files.FirstOrDefault(f =>
+                f.File.Root == old.Root
+                && string.Equals(f.File.Folder, old.Folder, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(f.File.Path, old.Path, StringComparison.OrdinalIgnoreCase));
+
+            if (fresh is null) continue;
+
+            if (old.Offer == ListConfigOffer.Whole || fresh.File.Offer == ListConfigOffer.Whole)
+            {
+                refreshed.Add(fresh.File);
+                continue;
+            }
+
+            var keys = new HashSet<string>((old.Values ?? []).Select(ListConfigListState.ValueKey), StringComparer.Ordinal);
+            if (fresh.Keep(fresh.Values.Where(v => keys.Contains(ListConfigListState.ValueKey(v.Value))).Select(v => v.Value)) is { } kept)
+                refreshed.Add(kept);
+        }
+
+        return refreshed;
+    }
+
+    public static ListConfigOffer OfferOf(IReadOnlyList<ListConfigFile>? configs) =>
+        configs is { Count: > 0 } && configs.All(f => f.Offer == ListConfigOffer.Whole)
+            ? ListConfigOffer.Whole
+            : ListConfigOffer.Changed;
 
     private static List<CapturedConfigValue> ChangedCfgValues(string text) =>
         BepInExConfigFile.Parse(text).Settings

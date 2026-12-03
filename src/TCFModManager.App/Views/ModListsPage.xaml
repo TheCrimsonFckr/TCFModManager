@@ -381,18 +381,38 @@
                             Text="{Binding ScopeLabel}" />
                     </Border>
 
-                    <ui:Button
+                    <StackPanel
                         Grid.Column="3"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
-                        Padding="8,4"
-                        Appearance="Transparent"
-                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                        Icon="{ui:SymbolIcon Dismiss24}"
-                        ToolTip="{loc:Str ModLists_RemoveEntryToolTip}"
-                        Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
-                        Command="{Binding DataContext.RemoveEntryCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                        CommandParameter="{Binding}" />
+                        Orientation="Horizontal">
+                        <Border
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToneBadge}"
+                            ToolTip="{loc:Str ModLists_ConfigsCarriedToolTip}"
+                            Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
+                        </Border>
+                        <ui:Button
+                            Margin="4,0,0,0"
+                            Padding="8,4"
+                            Appearance="Transparent"
+                            Icon="{ui:SymbolIcon EditSettings24}"
+                            ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
+                            Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                            CommandParameter="{Binding}" />
+                        <ui:Button
+                            Padding="8,4"
+                            Appearance="Transparent"
+                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                            Icon="{ui:SymbolIcon Dismiss24}"
+                            ToolTip="{loc:Str ModLists_RemoveEntryToolTip}"
+                            Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding DataContext.RemoveEntryCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                            CommandParameter="{Binding}" />
+                    </StackPanel>
                 </Grid>
             </Border>
         </DataTemplate>
@@ -570,6 +590,28 @@
                                 Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
                                 Command="{Binding DataContext.RemoveEntryCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                 CommandParameter="{Binding}" />
+
+                            <ui:Button
+                                DockPanel.Dock="Right"
+                                Margin="6,-4,0,0"
+                                Padding="6,3"
+                                VerticalAlignment="Top"
+                                Appearance="Transparent"
+                                Icon="{ui:SymbolIcon EditSettings24, FontSize=14}"
+                                ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
+                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
+                                Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}" />
+
+                            <Border
+                                DockPanel.Dock="Right"
+                                Margin="6,-2,0,0"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource ToneBadge}"
+                                ToolTip="{loc:Str ModLists_ConfigsCarriedToolTip}"
+                                Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
+                            </Border>
 
                             <TextBlock
                                 MaxHeight="30"
@@ -1484,6 +1526,22 @@
                                 Content="{loc:Str ModLists_RefreshVersions}"
                                 ToolTip="{loc:Str ModLists_RefreshVersionsToolTip}"
                                 Command="{Binding RefreshVersionsCommand}" />
+
+                            <ui:Button
+                                Margin="8,0,0,0"
+                                Icon="{ui:SymbolIcon EditSettings24}"
+                                Content="{loc:Str ModLists_RefreshConfigs}"
+                                ToolTip="{loc:Str ModLists_RefreshConfigsToolTip}"
+                                Visibility="{Binding SelectionHasConfigs, Converter={StaticResource BoolToVis}}"
+                                Command="{Binding RefreshConfigsCommand}" />
+
+                            <ui:ToggleSwitch
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
+                                Content="{loc:Str ModLists_OfferConfigs}"
+                                ToolTip="{loc:Str ModLists_OfferConfigsToolTip}"
+                                Visibility="{Binding SelectionHasConfigs, Converter={StaticResource BoolToVis}}"
+                                IsChecked="{Binding OffersConfigs, Mode=TwoWay}" />
                         </StackPanel>
 
                         <StackPanel

@@ -128,6 +128,123 @@ public class ListConfigShareFileTests : IDisposable
         Assert.Equal(Json(Configs()), Json(entry.Configs));
     }
 
+    [Fact]
+    public void ConfigsOffKeepsConfigsOutOfTheShareFile()
+    {
+        var list = List(Configs());
+        list.ConfigsOff = true;
+
+        var written = ModListFile.Write(list);
+
+        Assert.DoesNotContain("\"Configs\"", written);
+        Assert.DoesNotContain(nameof(ModList.ConfigsOff), written);
+        Assert.NotNull(list.Entries[0].Configs);
+    }
+
+    [Fact]
+    public void TheOfferFlagNeverLeavesThisMachine()
+    {
+        Assert.DoesNotContain(nameof(ModList.ConfigsOff), ModListFile.Write(List(Configs())));
+    }
+
+    [Fact]
+    public void TheOfferFlagIsKeptInTheStore()
+    {
+        var store = new ModListStore(Path.Combine(_directory, "modLists.json"));
+        var list = List(Configs());
+        var data = store.Load();
+        data.Lists.Add(list);
+        store.Save(data);
+
+        store.SetConfigsOff(list.Id, true);
+
+        Assert.True(new ModListStore(store.FilePath).Find(list.Id)!.ConfigsOff);
+    }
+
+    [Fact]
+    public void AConfigOnlyChangeMovesThePublishedRevision()
+    {
+        var published = ModListFile.Read(ModListFile.Write(List(Configs()))).List!;
+        var candidate = List(Configs());
+        candidate.Entries[0] = candidate.Entries[0].WithConfigs([.. Configs().Take(2)]);
+
+        var same = new ModList
+        {
+            Id = published.Id,
+            Name = candidate.Name,
+            CreatedAt = candidate.CreatedAt,
+            Entries = { candidate.Entries[0], candidate.Entries[1] },
+        };
+
+        Assert.True(ModListPublication.NeedsNewRevision(same, published));
+        Assert.Contains(ModListPublication.Changes(same, published), c => c.Kind == ModListServeChangeKind.Configs);
+    }
+
+    [Fact]
+    public void ConfigsHeldBackByTheHostMatchAPublishedCopyWithout()
+    {
+        var candidate = List(Configs());
+        candidate.ConfigsOff = true;
+        var published = ModListFile.Read(ModListFile.Write(candidate)).List!;
+
+        Assert.True(ModListPublication.ContentsMatch(candidate, published));
+        Assert.DoesNotContain(ModListPublication.Changes(candidate, published), c => c.Kind == ModListServeChangeKind.Configs);
+    }
+
+    [Fact]
+    public void WithConfigsKeepsEveryOtherField()
+    {
+        var entry = new ModListEntry
+        {
+            Name = "SAIN", ModId = 1, IsAddon = true, VersionId = 2, Version = "4.1.0", Guid = "me.sol.sain",
+            Folders = ["sain"], FitOverride = true, AddedAt = DateTimeOffset.UnixEpoch, Scope = ModListEntryScope.Server,
+        };
+
+        var with = entry.WithConfigs(Configs());
+
+        Assert.Equal(Json(entry.WithConfigs(null)), Json(entry));
+        Assert.Equal(3, with.Configs!.Count);
+        Assert.Null(with.WithConfigs([]).Configs);
+    }
+
+    [Fact]
+    public void RefreshKeepsTheTickedKeysWithTheirNewValues()
+    {
+        var existing = new List<ListConfigFile>
+        {
+            new()
+            {
+                Root = ListConfigRoot.BepInExConfig, Path = "a.cfg", Format = ListConfigFormat.Cfg, Offer = ListConfigOffer.Changed,
+                Values = [new ListConfigValue { Section = "S", Key = "One", Value = "1" }],
+            },
+            new()
+            {
+                Root = ListConfigRoot.BepInExConfig, Path = "gone.cfg", Format = ListConfigFormat.Cfg, Offer = ListConfigOffer.Whole, Content = "x",
+            },
+        };
+
+        var one = new ListConfigValue { Section = "S", Key = "One", Value = "2" };
+        var two = new ListConfigValue { Section = "S", Key = "Two", Value = "3" };
+        var captured = new ListConfigCaptureResult(
+            [
+                new CapturedConfigFile(
+                    new ListConfigFile
+                    {
+                        Root = ListConfigRoot.BepInExConfig, Path = "a.cfg", Format = ListConfigFormat.Cfg, Offer = ListConfigOffer.Changed,
+                        Values = [one, two],
+                    },
+                    [new CapturedConfigValue(one, false, false), new CapturedConfigValue(two, false, false)],
+                    false),
+            ],
+            []);
+
+        var refreshed = Assert.Single(ListConfigCapture.Refresh(existing, captured));
+
+        Assert.Equal("a.cfg", refreshed.Path);
+        var value = Assert.Single(refreshed.Values!);
+        Assert.Equal(("One", "2"), (value.Key, value.Value));
+    }
+
     private sealed class OldDocument
     {
         public int SchemaVersion { get; set; }

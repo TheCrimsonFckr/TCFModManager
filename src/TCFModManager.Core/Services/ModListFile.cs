@@ -147,6 +147,16 @@ public static class ModListFile
             document[nameof(ModListDocument.List)]?.AsObject().Remove(nameof(ModList.Source));
         }
 
+        if (document[nameof(ModListDocument.List)] is JsonObject written)
+        {
+            written.Remove(nameof(ModList.ConfigsOff));
+
+            if (list.ConfigsOff && written[nameof(ModList.Entries)] is JsonArray entries)
+            {
+                foreach (var entry in entries.OfType<JsonObject>()) entry.Remove(nameof(ModListEntry.Configs));
+            }
+        }
+
         //
         // A private sp-mod list's share token is in its address. It is this install's to use for a
         // refresh, and no one else's, so the query string is dropped from the shared copy.

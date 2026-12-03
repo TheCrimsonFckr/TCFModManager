@@ -277,6 +277,16 @@ public sealed class ModListStore
     // capture and the page both use). Does not touch Revision - see BumpRevision for what moves it -
     // and does not touch a single file in the game folder. Applying the list is what does that.
     //
+    public ModList? SetConfigsOff(Guid id, bool off)
+    {
+        var data = Load();
+        if (data.Lists.FirstOrDefault(l => l.Id == id) is not { IsEditable: true } list) return null;
+
+        list.ConfigsOff = off;
+        Save(data);
+        return list;
+    }
+
     public ModList? ReplaceEntries(Guid id, IEnumerable<ModListEntry> entries)
     {
         var data = Load();

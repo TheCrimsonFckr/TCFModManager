@@ -8,6 +8,7 @@ public enum ModListServeChangeKind
     Removed,
     Version,
     Scope,
+    Configs,
 }
 
 // OPEN-44 Q18: one difference between a list and the copy the server serves.
@@ -74,6 +75,9 @@ public static class ModListPublication
 
             if (served.EffectiveScope != entry.EffectiveScope)
                 changes.Add(new ModListServeChange(ModListServeChangeKind.Scope, entry, FromScope: served.EffectiveScope, ToScope: entry.EffectiveScope));
+
+            if (!ListConfigCapture.Same(Offered(candidate, entry), Offered(published, served)))
+                changes.Add(new ModListServeChange(ModListServeChangeKind.Configs, entry));
         }
 
         foreach (var served in published.Entries.Where(s => !candidate.Entries.Any(e => ModListEntries.SameMod(e, s))))
@@ -102,6 +106,7 @@ public static class ModListPublication
         {
             var other = b.Entries.FirstOrDefault(e => ModListEntries.SameMod(e, entry));
             if (other is null || !EntriesMatch(entry, other)) return false;
+            if (!ListConfigCapture.Same(Offered(a, entry), Offered(b, other))) return false;
         }
 
         return true;
@@ -121,6 +126,8 @@ public static class ModListPublication
         && Same(a.Name, b.Name)
         && a.Folders.Count == b.Folders.Count
         && a.Folders.All(f => b.Folders.Any(g => Same(f, g)));
+
+    private static List<ListConfigFile>? Offered(ModList list, ModListEntry entry) => list.ConfigsOff ? null : entry.Configs;
 
     private static bool Same(string? a, string? b) =>
         string.Equals(a?.Trim() ?? "", b?.Trim() ?? "", StringComparison.OrdinalIgnoreCase);

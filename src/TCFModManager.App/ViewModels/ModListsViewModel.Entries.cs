@@ -427,6 +427,9 @@ public partial class ModListsViewModel
         OnPropertyChanged(nameof(VisibleEntryCount));
         OnPropertyChanged(nameof(IsFiltered));
         OnPropertyChanged(nameof(HasNoMatches));
+        OnPropertyChanged(nameof(SelectionHasConfigs));
+        OnPropertyChanged(nameof(OffersConfigs));
+        RefreshConfigsCommand.NotifyCanExecuteChanged();
     }
 
     //

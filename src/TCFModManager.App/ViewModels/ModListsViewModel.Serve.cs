@@ -103,6 +103,7 @@ public partial class ModListsViewModel
         {
             ModListServeChangeKind.Added => new(name, Strings.ModLists_ServeAdded, "Good"),
             ModListServeChangeKind.Removed => new(name, Strings.ModLists_ServeRemoved, "Bad"),
+            ModListServeChangeKind.Configs => new(name, Strings.ModLists_ServeConfigs, "Warn"),
             ModListServeChangeKind.Version => new(name, Text(Strings.ModLists_StatusVersionFormat,
                 change.FromVersion ?? Strings.ModLists_ActionNewestPublished,
                 change.ToVersion ?? Strings.ModLists_ActionNewestPublished), "Warn"),

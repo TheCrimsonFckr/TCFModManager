@@ -166,6 +166,21 @@ public sealed class ModListEntry
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<ListConfigFile>? Configs { get; init; }
 
+    public ModListEntry WithConfigs(List<ListConfigFile>? configs) => new()
+    {
+        Name = Name,
+        ModId = ModId,
+        IsAddon = IsAddon,
+        VersionId = VersionId,
+        Version = Version,
+        Guid = Guid,
+        Folders = [.. Folders],
+        FitOverride = FitOverride,
+        AddedAt = AddedAt,
+        Scope = Scope,
+        Configs = configs is { Count: > 0 } ? configs : null,
+    };
+
     //
     // JsonIgnore on all four computed members here and on ModList below. System.Text.Json writes
     // get-only properties by default, so every .tcfmodlist ever exported carried IsPinned and
@@ -228,6 +243,12 @@ public sealed class ModList
     public DateTimeOffset UpdatedAt { get; set; }
 
     public List<ModListEntry> Entries { get; init; } = [];
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ConfigsOff { get; set; }
+
+    [JsonIgnore]
+    public bool HasConfigs => Entries.Any(e => e.Configs is { Count: > 0 });
 
     // Set on a list imported from an sp-mod Mod List page. Null for every other list.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

@@ -12579,4 +12579,118 @@
   <data name="Help_AppUpdate_History_Keywords" xml:space="preserve">
     <value>история версий, заметки к выпуску, список изменений, прежние версии, старые версии, что нового</value>
   </data>
+  <data name="ModLists_ServeConfigs" xml:space="preserve">
+    <value>Конфиги изменены</value>
+  </data>
+  <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
+    <value>Выбрать, какие конфиги этого мода идут вместе со списком</value>
+  </data>
+  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
+    <value>Конфиги: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
+    <value>Этот список содержит конфиги для этого мода. Игроки, следующие за ним, могут их взять.</value>
+  </data>
+  <data name="ModLists_RefreshConfigs" xml:space="preserve">
+    <value>Обновить конфиги</value>
+  </data>
+  <data name="ModLists_RefreshConfigsToolTip" xml:space="preserve">
+    <value>Снова взять конфиги этого списка из этой установки, оставив отмеченными те же настройки</value>
+  </data>
+  <data name="ModLists_OfferConfigs" xml:space="preserve">
+    <value>Предлагать конфиги</value>
+  </data>
+  <data name="ModLists_OfferConfigsToolTip" xml:space="preserve">
+    <value>Если выключено, конфиги остаются в списке здесь, но не включаются при публикации или экспорте</value>
+  </data>
+  <data name="ModLists_ConfigsIncludedFormat" xml:space="preserve">
+    <value>{0}: конфиги обновлены. Сохраните список, чтобы их сохранить.</value>
+  </data>
+  <data name="ModLists_ConfigsRemovedFormat" xml:space="preserve">
+    <value>{0}: с этим модом конфиги не пойдут. Сохраните список, чтобы это сохранить.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshed" xml:space="preserve">
+    <value>Конфиги снова взяты из этой установки. Сохраните список, чтобы их сохранить.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshedNoChange" xml:space="preserve">
+    <value>Конфиги в этом списке уже совпадают с этой установкой.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOn" xml:space="preserve">
+    <value>Конфиги пойдут вместе с этим списком при публикации или экспорте.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOff" xml:space="preserve">
+    <value>Конфиги остаются в этом списке, но не пойдут при публикации или экспорте.</value>
+  </data>
+  <data name="ModLists_ConfigsTooLargeFormat" xml:space="preserve">
+    <value>Конфиги в этом списке занимают {0}, больше предела в {1}. Сначала уберите часть.</value>
+  </data>
+  <data name="ModLists_ConfigsModNotInstalledFormat" xml:space="preserve">
+    <value>{0} здесь не установлен, поэтому брать конфиги неоткуда.</value>
+  </data>
+  <data name="IncludeConfigs_TitleFormat" xml:space="preserve">
+    <value>Конфиги для {0}</value>
+  </data>
+  <data name="IncludeConfigs_Lead" xml:space="preserve">
+    <value>Выберите, что уйдёт игрокам вместе с этим модом. Ничего не отправляется, пока список не сохранён, а затем опубликован или экспортирован.</value>
+  </data>
+  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
+    <value>Только то, что я изменил</value>
+  </data>
+  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
+    <value>Настройки, отличающиеся от значений мода по умолчанию. Всё остальное у игроков остаётся своим.</value>
+  </data>
+  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
+    <value>Весь конфиг</value>
+  </data>
+  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
+    <value>Каждая настройка в файле, как она есть в этой установке.</value>
+  </data>
+  <data name="IncludeConfigs_WholeFile" xml:space="preserve">
+    <value>Весь файл</value>
+  </data>
+  <data name="IncludeConfigs_Personal" xml:space="preserve">
+    <value>Личное</value>
+  </data>
+  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
+    <value>Сочетания клавиш и цвета сначала не отмечены, потому что обычно они личные.</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
+    <value>Похоже на личное</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivateToolTip" xml:space="preserve">
+    <value>Похоже на путь, веб-адрес или пароль. Проверьте перед отправкой другим.</value>
+  </data>
+  <data name="IncludeConfigs_WholeLooksPrivate" xml:space="preserve">
+    <value>В этом файле есть что-то похожее на путь, веб-адрес или пароль. Проверьте его перед отправкой другим.</value>
+  </data>
+  <data name="IncludeConfigs_NothingFound" xml:space="preserve">
+    <value>У этого мода нет конфигов, которые могут идти вместе со списком.</value>
+  </data>
+  <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
+    <value>{0} = {1}</value>
+  </data>
+  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
+    <value>{0}: нет исходной копии для сравнения, поэтому уходит весь файл.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
+    <value>{0}: ничего не отличается от значений мода по умолчанию.</value>
+  </data>
+  <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
+    <value>{0} больше 256 КБ и не может идти вместе со списком.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNotAllowedFormat" xml:space="preserve">
+    <value>{0} не является файлом .cfg или .json и не может идти вместе со списком.</value>
+  </data>
+  <data name="IncludeConfigs_NoteUnreadableFormat" xml:space="preserve">
+    <value>Не удалось прочитать {0}.</value>
+  </data>
+  <data name="IncludeConfigs_SendNone" xml:space="preserve">
+    <value>Не отправлять конфиги</value>
+  </data>
+  <data name="ConfigsPreview_Title" xml:space="preserve">
+    <value>Отправляемые конфиги</value>
+  </data>
+  <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
+    <value>Эти конфиги уходят вместе с «{0}». Любой, кто получит список, сможет их прочитать.</value>
+  </data>
 </root>

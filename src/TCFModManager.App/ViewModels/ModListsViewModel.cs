@@ -218,6 +218,12 @@ public sealed record ModListEntryRowViewModel(ModListEntry Entry, string Name, s
 
     public bool GoesToHeadless => Entry.EffectiveScope.HasFlag(ModListEntryScope.Headless);
 
+    public bool HasConfigs => Entry.Configs is { Count: > 0 };
+
+    public string? ConfigsLabel => Entry.Configs is { Count: > 0 } configs
+        ? LocalizationService.Text(Strings.ModLists_ConfigsCountFormat, configs.Count)
+        : null;
+
     // Newest first for Last added; entries from before AddedAt was recorded sort last.
     public DateTimeOffset AddedSortKey => Entry.AddedAt ?? DateTimeOffset.MinValue;
 
@@ -460,6 +466,8 @@ public partial class ModListsViewModel : LocalizedViewModel
     [NotifyCanExecuteChangedFor(nameof(PreviewCommand))]
     [NotifyCanExecuteChangedFor(nameof(AddModsCommand))]
     [NotifyCanExecuteChangedFor(nameof(RemoveEntryCommand))]
+    [NotifyCanExecuteChangedFor(nameof(IncludeConfigsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshConfigsCommand))]
     [NotifyCanExecuteChangedFor(nameof(ExportCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
     [NotifyCanExecuteChangedFor(nameof(ForkCommand))]

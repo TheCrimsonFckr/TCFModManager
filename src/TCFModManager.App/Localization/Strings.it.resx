@@ -12127,4 +12127,118 @@ Fai clic per mostrarle.</value>
   <data name="Help_AppUpdate_History_Keywords" xml:space="preserve">
     <value>cronologia versioni, note di rilascio, changelog, versioni precedenti, versioni vecchie, novità</value>
   </data>
+  <data name="ModLists_ServeConfigs" xml:space="preserve">
+    <value>Configurazioni modificate</value>
+  </data>
+  <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
+    <value>Scegli quali configurazioni di questa mod accompagnano la lista</value>
+  </data>
+  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
+    <value>Configurazioni: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
+    <value>Questa lista contiene configurazioni per questa mod. I giocatori che la seguono possono prenderle.</value>
+  </data>
+  <data name="ModLists_RefreshConfigs" xml:space="preserve">
+    <value>Aggiorna configurazioni</value>
+  </data>
+  <data name="ModLists_RefreshConfigsToolTip" xml:space="preserve">
+    <value>Riprendi le configurazioni di questa lista da questa installazione, mantenendo spuntate le stesse impostazioni</value>
+  </data>
+  <data name="ModLists_OfferConfigs" xml:space="preserve">
+    <value>Offri configurazioni</value>
+  </data>
+  <data name="ModLists_OfferConfigsToolTip" xml:space="preserve">
+    <value>Se disattivato, le configurazioni restano sulla lista qui ma non vengono incluse quando viene pubblicata o esportata</value>
+  </data>
+  <data name="ModLists_ConfigsIncludedFormat" xml:space="preserve">
+    <value>{0}: configurazioni aggiornate. Salva la lista per mantenerle.</value>
+  </data>
+  <data name="ModLists_ConfigsRemovedFormat" xml:space="preserve">
+    <value>{0}: nessuna configurazione accompagnerà questa mod. Salva la lista per mantenere la scelta.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshed" xml:space="preserve">
+    <value>Configurazioni riprese da questa installazione. Salva la lista per mantenerle.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshedNoChange" xml:space="preserve">
+    <value>Le configurazioni di questa lista corrispondono già a questa installazione.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOn" xml:space="preserve">
+    <value>Le configurazioni accompagneranno questa lista quando viene pubblicata o esportata.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOff" xml:space="preserve">
+    <value>Le configurazioni restano su questa lista ma non partono quando viene pubblicata o esportata.</value>
+  </data>
+  <data name="ModLists_ConfigsTooLargeFormat" xml:space="preserve">
+    <value>Le configurazioni di questa lista occupano {0}, oltre il limite di {1}. Togline prima qualcuna.</value>
+  </data>
+  <data name="ModLists_ConfigsModNotInstalledFormat" xml:space="preserve">
+    <value>{0} non è installata qui, quindi non ci sono configurazioni da prendere.</value>
+  </data>
+  <data name="IncludeConfigs_TitleFormat" xml:space="preserve">
+    <value>Configurazioni per {0}</value>
+  </data>
+  <data name="IncludeConfigs_Lead" xml:space="preserve">
+    <value>Scegli cosa va ai giocatori con questa mod. Non viene inviato nulla finché la lista non è salvata e poi pubblicata o esportata.</value>
+  </data>
+  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
+    <value>Solo ciò che ho cambiato</value>
+  </data>
+  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
+    <value>Le impostazioni diverse dai valori predefiniti della mod. Tutto il resto resta dei giocatori.</value>
+  </data>
+  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
+    <value>L'intera configurazione</value>
+  </data>
+  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
+    <value>Ogni impostazione del file, così com'è in questa installazione.</value>
+  </data>
+  <data name="IncludeConfigs_WholeFile" xml:space="preserve">
+    <value>File intero</value>
+  </data>
+  <data name="IncludeConfigs_Personal" xml:space="preserve">
+    <value>Personale</value>
+  </data>
+  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
+    <value>Tasti e colori partono non spuntati perché di solito sono personali.</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
+    <value>Sembra privato</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivateToolTip" xml:space="preserve">
+    <value>Sembra un percorso, un indirizzo web o una password. Controllalo prima di inviarlo ad altri.</value>
+  </data>
+  <data name="IncludeConfigs_WholeLooksPrivate" xml:space="preserve">
+    <value>Questo file contiene qualcosa che sembra un percorso, un indirizzo web o una password. Controllalo prima di inviarlo ad altri.</value>
+  </data>
+  <data name="IncludeConfigs_NothingFound" xml:space="preserve">
+    <value>Questa mod non ha configurazioni che possano accompagnare una lista.</value>
+  </data>
+  <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
+    <value>{0} = {1}</value>
+  </data>
+  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
+    <value>{0}: non c'è una copia originale con cui confrontare, quindi va l'intero file.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
+    <value>{0}: niente differisce dai valori predefiniti della mod.</value>
+  </data>
+  <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
+    <value>{0} supera i 256 KB e non può accompagnare una lista.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNotAllowedFormat" xml:space="preserve">
+    <value>{0} non è un file .cfg o .json e non può accompagnare una lista.</value>
+  </data>
+  <data name="IncludeConfigs_NoteUnreadableFormat" xml:space="preserve">
+    <value>Impossibile leggere {0}.</value>
+  </data>
+  <data name="IncludeConfigs_SendNone" xml:space="preserve">
+    <value>Non inviare configurazioni</value>
+  </data>
+  <data name="ConfigsPreview_Title" xml:space="preserve">
+    <value>Configurazioni in uscita</value>
+  </data>
+  <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
+    <value>Queste configurazioni partono con "{0}". Chiunque riceva la lista può leggerle.</value>
+  </data>
 </root>

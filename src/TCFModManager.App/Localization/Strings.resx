@@ -14906,4 +14906,118 @@ Click to show them.</value>
   <data name="Help_AppUpdate_History_Keywords" xml:space="preserve">
     <value>version history, release notes, changelog, previous versions, older versions, what changed</value>
   </data>
+  <data name="ModLists_ServeConfigs" xml:space="preserve">
+    <value>Configs changed</value>
+  </data>
+  <data name="ModLists_ConfigsButtonToolTip" xml:space="preserve">
+    <value>Choose which of this mod's configs go out with the list</value>
+  </data>
+  <data name="ModLists_ConfigsCountFormat" xml:space="preserve">
+    <value>Configs: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsCarriedToolTip" xml:space="preserve">
+    <value>This list carries configs for this mod. Players following it can take them.</value>
+  </data>
+  <data name="ModLists_RefreshConfigs" xml:space="preserve">
+    <value>Refresh configs</value>
+  </data>
+  <data name="ModLists_RefreshConfigsToolTip" xml:space="preserve">
+    <value>Capture this list's configs again from this install, keeping the same settings ticked</value>
+  </data>
+  <data name="ModLists_OfferConfigs" xml:space="preserve">
+    <value>Offer configs</value>
+  </data>
+  <data name="ModLists_OfferConfigsToolTip" xml:space="preserve">
+    <value>When off, the configs stay on the list here but aren't included when it's published or exported</value>
+  </data>
+  <data name="ModLists_ConfigsIncludedFormat" xml:space="preserve">
+    <value>{0}: configs updated. Save the list to keep them.</value>
+  </data>
+  <data name="ModLists_ConfigsRemovedFormat" xml:space="preserve">
+    <value>{0}: no configs will go out with this mod. Save the list to keep that.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshed" xml:space="preserve">
+    <value>Configs captured again from this install. Save the list to keep them.</value>
+  </data>
+  <data name="ModLists_ConfigsRefreshedNoChange" xml:space="preserve">
+    <value>The configs on this list already match this install.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOn" xml:space="preserve">
+    <value>Configs will go out with this list when it's published or exported.</value>
+  </data>
+  <data name="ModLists_ConfigsOfferedOff" xml:space="preserve">
+    <value>Configs stay on this list but won't go out when it's published or exported.</value>
+  </data>
+  <data name="ModLists_ConfigsTooLargeFormat" xml:space="preserve">
+    <value>The configs on this list come to {0}, over the {1} limit. Take some out first.</value>
+  </data>
+  <data name="ModLists_ConfigsModNotInstalledFormat" xml:space="preserve">
+    <value>{0} isn't installed here, so there are no configs to take from it.</value>
+  </data>
+  <data name="IncludeConfigs_TitleFormat" xml:space="preserve">
+    <value>Configs for {0}</value>
+  </data>
+  <data name="IncludeConfigs_Lead" xml:space="preserve">
+    <value>Choose what goes out to players with this mod. Nothing is sent until the list is saved and then published or exported.</value>
+  </data>
+  <data name="IncludeConfigs_OfferChanged" xml:space="preserve">
+    <value>Only what I changed</value>
+  </data>
+  <data name="IncludeConfigs_OfferChangedHint" xml:space="preserve">
+    <value>Settings that differ from the mod's defaults. Players keep everything else.</value>
+  </data>
+  <data name="IncludeConfigs_OfferWhole" xml:space="preserve">
+    <value>The whole config</value>
+  </data>
+  <data name="IncludeConfigs_OfferWholeHint" xml:space="preserve">
+    <value>Every setting in the file, as it is on this install.</value>
+  </data>
+  <data name="IncludeConfigs_WholeFile" xml:space="preserve">
+    <value>Whole file</value>
+  </data>
+  <data name="IncludeConfigs_Personal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="IncludeConfigs_PersonalToolTip" xml:space="preserve">
+    <value>Keybinds and colours start unticked because they're usually personal.</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivate" xml:space="preserve">
+    <value>Looks private</value>
+  </data>
+  <data name="IncludeConfigs_LooksPrivateToolTip" xml:space="preserve">
+    <value>Looks like a path, a web address or a password. Check it before sending it to other people.</value>
+  </data>
+  <data name="IncludeConfigs_WholeLooksPrivate" xml:space="preserve">
+    <value>This file holds something that looks like a path, a web address or a password. Check it before sending it to other people.</value>
+  </data>
+  <data name="IncludeConfigs_NothingFound" xml:space="preserve">
+    <value>This mod has no configs that can go with a list.</value>
+  </data>
+  <data name="IncludeConfigs_ValueFormat" xml:space="preserve">
+    <value>{0} = {1}</value>
+  </data>
+  <data name="IncludeConfigs_NoteSentWholeFormat" xml:space="preserve">
+    <value>{0}: there's no shipped copy to compare against, so the whole file goes.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNothingChangedFormat" xml:space="preserve">
+    <value>{0}: nothing differs from the mod's defaults.</value>
+  </data>
+  <data name="IncludeConfigs_NoteTooLargeFormat" xml:space="preserve">
+    <value>{0} is over 256 KB and can't go with a list.</value>
+  </data>
+  <data name="IncludeConfigs_NoteNotAllowedFormat" xml:space="preserve">
+    <value>{0} isn't a .cfg or .json file and can't go with a list.</value>
+  </data>
+  <data name="IncludeConfigs_NoteUnreadableFormat" xml:space="preserve">
+    <value>{0} couldn't be read.</value>
+  </data>
+  <data name="IncludeConfigs_SendNone" xml:space="preserve">
+    <value>Send no configs</value>
+  </data>
+  <data name="ConfigsPreview_Title" xml:space="preserve">
+    <value>Configs going out</value>
+  </data>
+  <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
+    <value>These configs go out with "{0}". Anyone who gets the list can read them.</value>
+  </data>
 </root>
