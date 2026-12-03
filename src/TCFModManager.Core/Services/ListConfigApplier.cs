@@ -181,7 +181,7 @@ public static class ListConfigApplier
         {
             if (modKeys is not null && !modKeys.Contains(file.ModKey, StringComparer.OrdinalIgnoreCase)) continue;
 
-            if (file.Target is null || ModConfigPaths.Normalise(file.Target) is not { } clean)
+            if (file.Target is null || ModConfigPaths.Normalise(file.Target) is not { } clean || clean.Contains(':'))
             {
                 state.Files.Remove(file);
                 continue;
@@ -242,6 +242,7 @@ public static class ListConfigApplier
     private static Located Locate(string installPath, ModListEntry entry, ListConfigFile file, IReadOnlyList<InstalledMod> installed)
     {
         if (ModConfigPaths.Normalise(file.Path) is not { } clean
+            || clean.Contains(':')
             || !AllowedExtensions.Contains(Path.GetExtension(clean), StringComparer.OrdinalIgnoreCase)
             || (file.Root != ListConfigRoot.BepInExConfig && (file.Folder is null || !IsSingleSegment(file.Folder))))
         {
@@ -498,7 +499,7 @@ public static class ListConfigApplier
     }
 
     private static bool IsSingleSegment(string folder) =>
-        ModConfigPaths.Normalise(folder) is { } clean && !clean.Contains('/');
+        ModConfigPaths.Normalise(folder) is { } clean && !clean.Contains('/') && !clean.Contains(':');
 
     private static byte[] Encode(string fullPath, string text)
     {
