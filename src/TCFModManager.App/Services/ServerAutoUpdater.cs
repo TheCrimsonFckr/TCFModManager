@@ -19,6 +19,7 @@ public enum KeepUpAskKind
     InProfiles,
     Downgrade,
     Conflict,
+    ConfigKept,
 }
 
 public sealed record KeepUpAsk(KeepUpAskKind Kind, string Name, string Text, string YesLabel, string NoLabel)
@@ -43,7 +44,17 @@ public sealed record ServerAutoUpdateRun
     public IReadOnlyList<ServerAutoUpdatePage> Pages { get; init; } = [];
     public IReadOnlyList<KeepUpAsk> Asks { get; init; } = [];
 
-    public bool ChangedAnything => Installed.Count + Updated.Count + TurnedOff.Count + Dropped.Count > 0;
+    public IReadOnlyList<string> ConfigsUpdated { get; init; } = [];
+
+    public bool ConfigsWaitForSpt { get; init; }
+
+    public bool CarriesConfigs { get; init; }
+
+    public bool TakingConfigs { get; init; }
+
+    public int ConfigsHeld { get; init; }
+
+    public bool ChangedAnything => Installed.Count + Updated.Count + TurnedOff.Count + Dropped.Count + ConfigsUpdated.Count > 0;
 
     public bool IsWaiting => Stopped == ModListStop.InstallInUse || WaitingForSpt.Count > 0;
 }
@@ -71,6 +82,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(PreLaunchNote))]
     [NotifyPropertyChangedFor(nameof(Pages))]
     [NotifyPropertyChangedFor(nameof(HasPages))]
+    [NotifyPropertyChangedFor(nameof(ConfigsLine))]
     private ServerAutoUpdateRun? _lastRun;
 
     [ObservableProperty]
@@ -122,6 +134,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
             Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
             Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => $"{f.ModName} ({f.Reason})")]);
+            Add(details, Strings.KeepUp_ConfigsUpdated, run.ConfigsUpdated);
+            if (run.ConfigsWaitForSpt) details.Add(Strings.ModLists_ConfigsWaitForSpt);
 
             var first = run.Finished && details.Count == 0
                 ? LocalizationService.Text(Strings.KeepUp_UpToDateFormat, run.Revision, when)
@@ -164,6 +178,17 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         {
             await UndoLastRunAsync();
             Drop(ask);
+            return;
+        }
+
+        if (ask.Kind == KeepUpAskKind.ConfigKept)
+        {
+            if (_configKeys.TryGetValue(ask.Name, out var modKey) && AppServices.ServerMap.List is { } served)
+                await UseListsValuesAsync(served, modKey);
+
+            Drop(ask);
+            AppLog.Info("ServerMap", $"keep up: the list's config values for {ask.Name}");
+            await RunNowAsync(AppServices.ServerMap.List);
             return;
         }
 
@@ -238,6 +263,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         {
             var previous = LastRun;
             var run = await ApplyAsync(list);
+            run = await ApplyConfigsAsync(list, run);
             LastRun = run;
             Asks = run.Asks;
             Tell(run, previous);
@@ -595,6 +621,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         Count(parts, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt.Count);
         Count(parts, Strings.KeepUp_NeedsYouCount, run.Asks.Count);
         Count(parts, Strings.KeepUp_Skipped, run.Failed.Count);
+        Count(parts, Strings.KeepUp_ConfigsUpdated, run.ConfigsUpdated.Count);
 
         if (parts.Count == 0) return;
 

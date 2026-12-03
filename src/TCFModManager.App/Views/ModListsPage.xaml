@@ -591,28 +591,6 @@
                                 Command="{Binding DataContext.RemoveEntryCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                 CommandParameter="{Binding}" />
 
-                            <ui:Button
-                                DockPanel.Dock="Right"
-                                Margin="6,-4,0,0"
-                                Padding="6,3"
-                                VerticalAlignment="Top"
-                                Appearance="Transparent"
-                                Icon="{ui:SymbolIcon EditSettings24, FontSize=14}"
-                                ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
-                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
-                                Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                CommandParameter="{Binding}" />
-
-                            <Border
-                                DockPanel.Dock="Right"
-                                Margin="6,-2,0,0"
-                                VerticalAlignment="Top"
-                                Style="{StaticResource ToneBadge}"
-                                ToolTip="{loc:Str ModLists_ConfigsCarriedToolTip}"
-                                Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
-                            </Border>
-
                             <TextBlock
                                 MaxHeight="30"
                                 FontSize="11"
@@ -638,6 +616,25 @@
                                 </StackPanel>
                             </Border>
 
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,4,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource ToneBadge}"
+                                ToolTip="{loc:Str ModLists_ConfigsCarriedToolTip}"
+                                Visibility="{Binding HasConfigs, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Style="{StaticResource ToneBadgeText}" Text="{Binding ConfigsLabel}" />
+                            </Border>
+                            <ui:Button
+                                Margin="0,0,4,0"
+                                Padding="6,2"
+                                VerticalAlignment="Center"
+                                Appearance="Transparent"
+                                Icon="{ui:SymbolIcon EditSettings24, FontSize=14}"
+                                ToolTip="{loc:Str ModLists_ConfigsButtonToolTip}"
+                                Visibility="{Binding DataContext.SelectionIsEditable, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BoolToVis}}"
+                                Command="{Binding DataContext.IncludeConfigsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}" />
                             <StackPanel
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal"
@@ -719,6 +716,7 @@
                                     Click="ScopeTick_Click">
                                     <TextBlock Style="{StaticResource ScopeTickText}" Text="{loc:Str ModLists_ScopeTickHeadless}" />
                                 </ToggleButton>
+                            </StackPanel>
                             </StackPanel>
 
                             <Border
@@ -1462,6 +1460,114 @@
                                 ToolTip="{loc:Str ModLists_MakeCopyToolTip}"
                                 Command="{Binding ForkCommand}" />
                         </ui:InfoBar>
+
+                        <!-- OPEN-85: the configs a followed or imported list carries, and how this machine takes them. -->
+                        <Border
+                            Margin="6,0,6,8"
+                            Padding="12,10"
+                            CornerRadius="{DynamicResource ControlCornerRadius}"
+                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                            Visibility="{Binding ShowsListConfigs, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="{loc:Str ModLists_ListConfigsTitle}" />
+                                <TextBlock
+                                    Margin="0,2,0,8"
+                                    FontSize="12"
+                                    TextWrapping="Wrap"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{loc:Str ModLists_ListConfigsLead}" />
+
+                                <WrapPanel>
+                                    <ui:ToggleSwitch
+                                        Margin="0,0,16,6"
+                                        VerticalAlignment="Center"
+                                        Content="{loc:Str ModLists_TakeListConfigs}"
+                                        ToolTip="{loc:Str ModLists_TakeListConfigsToolTip}"
+                                        IsChecked="{Binding TakesListConfigs, Mode=TwoWay}" />
+                                    <ComboBox
+                                        Margin="0,0,12,6"
+                                        MinWidth="160"
+                                        VerticalAlignment="Center"
+                                        ToolTip="{loc:Str ModLists_ListConfigsTakeToolTip}"
+                                        IsEnabled="{Binding TakesListConfigs}"
+                                        SelectedIndex="{Binding ListConfigsTakeIndex, Mode=TwoWay}">
+                                        <ComboBoxItem Content="{loc:Str ModLists_ListConfigsMerge}" />
+                                        <ComboBoxItem Content="{loc:Str ModLists_ListConfigsWhole}" />
+                                    </ComboBox>
+                                    <ui:Button
+                                        Margin="0,0,8,6"
+                                        Icon="{ui:SymbolIcon EditSettings24}"
+                                        Content="{loc:Str ModLists_ApplyListConfigs}"
+                                        ToolTip="{loc:Str ModLists_ApplyListConfigsToolTip}"
+                                        IsEnabled="{Binding TakesListConfigs}"
+                                        Command="{Binding ApplyListConfigsCommand}" />
+                                    <ui:Button
+                                        Margin="0,0,8,6"
+                                        Icon="{ui:SymbolIcon ArrowUndo24}"
+                                        Content="{loc:Str ModLists_PutOriginalsBack}"
+                                        ToolTip="{loc:Str ModLists_PutOriginalsBackToolTip}"
+                                        Visibility="{Binding HasConfigOriginals, Converter={StaticResource BoolToVis}}"
+                                        Command="{Binding PutConfigOriginalsBackCommand}" />
+                                </WrapPanel>
+
+                                <TextBlock
+                                    Margin="0,0,0,6"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Visibility="{Binding HeldConfigsLine, Converter={StaticResource NullToCollapsed}}"
+                                    Text="{Binding HeldConfigsLine}" />
+
+                                <ItemsControl ItemsSource="{Binding ListConfigRows}" IsEnabled="{Binding TakesListConfigs}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,4,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox
+                                                    Grid.Column="0"
+                                                    Margin="0,0,8,0"
+                                                    VerticalAlignment="Center"
+                                                    ToolTip="{loc:Str ModLists_ConfigRowTakeToolTip}"
+                                                    IsChecked="{Binding IsTaking, Mode=TwoWay}" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                                                    <TextBlock
+                                                        FontSize="11"
+                                                        TextWrapping="Wrap"
+                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                        Text="{Binding Detail}" />
+                                                </StackPanel>
+                                                <ui:Button
+                                                    Grid.Column="2"
+                                                    Margin="8,0,0,0"
+                                                    Padding="8,2"
+                                                    FontSize="11"
+                                                    VerticalAlignment="Center"
+                                                    Content="{loc:Str ModLists_UseListsValues}"
+                                                    ToolTip="{loc:Str ModLists_UseListsValuesToolTip}"
+                                                    Visibility="{Binding HasKept, Converter={StaticResource BoolToVis}}"
+                                                    Command="{Binding DataContext.UseListsValuesCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                    CommandParameter="{Binding}" />
+                                                <ComboBox
+                                                    Grid.Column="3"
+                                                    Margin="8,0,0,0"
+                                                    MinWidth="150"
+                                                    VerticalAlignment="Center"
+                                                    IsEnabled="{Binding IsTaking}"
+                                                    SelectedIndex="{Binding TakeIndex, Mode=TwoWay}">
+                                                    <ComboBoxItem Content="{loc:Str ModLists_ListConfigsMerge}" />
+                                                    <ComboBoxItem Content="{loc:Str ModLists_ListConfigsWhole}" />
+                                                </ComboBox>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
 
                         <Border
                             Margin="6,0,6,8"

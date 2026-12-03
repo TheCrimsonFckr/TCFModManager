@@ -252,6 +252,39 @@ public class ListConfigCaptureTests : IDisposable
     }
 
     [Fact]
+    public void AServerModsUserDataGoesAsWholeDocuments()
+    {
+        var presets = Path.Combine(_server.FolderPath, "Presets", "Mine");
+        Directory.CreateDirectory(presets);
+        File.WriteAllText(Path.Combine(presets, "GlobalSettings.json"), "{ \"a\": 1 }");
+        File.WriteAllText(Path.Combine(presets, "notes.txt"), "not a config");
+        var options = new Dictionary<string, ModConfigOptions> { ["testmod"] = new() { UserData = ["Presets"] } };
+
+        var result = ListConfigCapture.Capture(_install, _entry, [_client, _server], [], ListConfigOffer.Changed, _baselines, options);
+
+        var file = Assert.Single(result.Files).File;
+        Assert.True(file.IsDocument);
+        Assert.Equal(ListConfigOffer.Whole, file.Offer);
+        Assert.Equal(ListConfigRoot.ServerMod, file.Root);
+        Assert.Equal("TestMod", file.Folder);
+        Assert.Equal("Presets/Mine/GlobalSettings.json", file.Path);
+        Assert.Equal("{ \"a\": 1 }", file.Content);
+        Assert.Equal(ListConfigCaptureNoteKind.NotAllowed, Assert.Single(result.Notes).Kind);
+    }
+
+    [Fact]
+    public void DocumentsDoNotDecideTheOfferShown()
+    {
+        ListConfigFile[] configs =
+        [
+            new() { Root = ListConfigRoot.ServerMod, Folder = "M", Path = "Presets/a.json", Format = ListConfigFormat.Json, Offer = ListConfigOffer.Whole, IsDocument = true, Content = "{}" },
+            new() { Root = ListConfigRoot.ServerMod, Folder = "M", Path = "config.json", Format = ListConfigFormat.Json, Offer = ListConfigOffer.Changed, Values = [] },
+        ];
+
+        Assert.Equal(ListConfigOffer.Changed, ListConfigCapture.OfferOf(configs));
+    }
+
+    [Fact]
     public void TheListLimitCountsOnlyEntriesWithConfigs()
     {
         var withConfigs = new ModListEntry

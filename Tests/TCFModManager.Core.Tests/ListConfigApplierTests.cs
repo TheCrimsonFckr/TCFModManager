@@ -215,6 +215,19 @@ public class ListConfigApplierTests : IDisposable
     }
 
     [Fact]
+    public void UsingTheListsValuesLetsTheListWinNextTime()
+    {
+        Run(List(null, ChangedCfg(("Enabled", "false"))));
+        UserSets("Enabled", "true");
+        var list = List(null, ChangedCfg(("Enabled", "false")));
+
+        ListConfigApplier.UseListsValues(Plan(list), _state, "mod/42");
+        Run(list);
+
+        Assert.Equal("false", CfgValues(_cfgPath)["Enabled"]);
+    }
+
+    [Fact]
     public void WholeTakesTheListsValueOverTheUsers()
     {
         Run(List(null, ChangedCfg(("Enabled", "false"))));
@@ -404,6 +417,58 @@ public class ListConfigApplierTests : IDisposable
         Run(List(ModListEntryScope.Server | ModListEntryScope.Client, ChangedJson(("a", "2"))));
 
         Assert.Equal(UserJson.Replace("\"a\": 1", "\"a\": 2"), File.ReadAllText(_jsonPath));
+    }
+
+    private static ListConfigFile Document(string content) => new()
+    {
+        Root = ListConfigRoot.ServerMod,
+        Folder = "TestMod",
+        Path = "Presets/Group/GlobalSettings.json",
+        Format = ListConfigFormat.Json,
+        Offer = ListConfigOffer.Whole,
+        ModVersion = "1.0.0",
+        IsDocument = true,
+        Content = content,
+    };
+
+    private string DocumentPath => Path.Combine(_install, "SPT_Runtime", "user", "mods", "TestMod", "Presets", "Group", "GlobalSettings.json");
+
+    [Fact]
+    public void ADocumentTheUserDoesNotHaveIsCreated()
+    {
+        Run(List(ModListEntryScope.Server | ModListEntryScope.Client, Document("{ \"a\": 1 }")));
+
+        Assert.Equal("{ \"a\": 1 }", File.ReadAllText(DocumentPath));
+    }
+
+    [Fact]
+    public void MergeLeavesADocumentTheUserAlreadyHas()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(DocumentPath)!);
+        File.WriteAllText(DocumentPath, "{ \"mine\": true }");
+
+        var plan = Plan(List(ModListEntryScope.Server | ModListEntryScope.Client, Document("{ \"a\": 1 }")));
+
+        Assert.Empty(plan.Actions);
+        Assert.Equal(ListConfigNoteKind.DocumentKept, Assert.Single(plan.Notes).Kind);
+    }
+
+    [Fact]
+    public void WholeReplacesADocumentTheUserAlreadyHas()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(DocumentPath)!);
+        File.WriteAllText(DocumentPath, "{ \"mine\": true }");
+        _state.Take = ListConfigTake.Whole;
+
+        Run(List(ModListEntryScope.Server | ModListEntryScope.Client, Document("{ \"a\": 1 }")));
+
+        Assert.Equal("{ \"a\": 1 }", File.ReadAllText(DocumentPath));
+    }
+
+    [Fact]
+    public void AServerOnlyModsDocumentIsHeld()
+    {
+        Assert.Equal(1, Plan(List(ModListEntryScope.Server, Document("{}"))).HeldCount);
     }
 
     [Fact]

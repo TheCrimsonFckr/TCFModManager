@@ -63,6 +63,8 @@ internal static class AppServices
 
     public static KeepUpInstalls KeepUpInstalls { get; } = new();
 
+    public static ListConfigStore ListConfigs { get; } = new();
+
     public static ModInstallService ModInstall { get; } = new(Downloads, InstallManifest, profileBackups: ProfileBackups, uninstalledMods: UninstalledMods);
 
     // Monitor mode's saved archives and what each would place - Data\downloads.json.

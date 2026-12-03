@@ -12241,4 +12241,127 @@ Fai clic per mostrarle.</value>
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>Queste configurazioni partono con "{0}". Chiunque riceva la lista può leggerle.</value>
   </data>
+  <data name="ModLists_ListConfigsTitle" xml:space="preserve">
+    <value>Configurazioni da questa lista</value>
+  </data>
+  <data name="ModLists_ListConfigsLead" xml:space="preserve">
+    <value>Chi ha creato questa lista ha incluso impostazioni per alcune delle sue mod. I tuoi file vengono salvati prima di qualsiasi modifica.</value>
+  </data>
+  <data name="ModLists_TakeListConfigs" xml:space="preserve">
+    <value>Prendi le configurazioni da questa lista</value>
+  </data>
+  <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
+    <value>Se disattivato, le configurazioni di questa lista vengono ignorate e le tue impostazioni restano come sono</value>
+  </data>
+  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
+    <value>Unisci alle mie</value>
+  </data>
+  <data name="ModLists_ListConfigsWhole" xml:space="preserve">
+    <value>Prendile intere</value>
+  </data>
+  <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
+    <value>Unisci mantiene le tue altre impostazioni e quelle che hai cambiato da quando la lista le ha impostate. Intere rende i file uguali a quelli della lista.</value>
+  </data>
+  <data name="ModLists_ApplyListConfigs" xml:space="preserve">
+    <value>Applica configurazioni</value>
+  </data>
+  <data name="ModLists_ApplyListConfigsToolTip" xml:space="preserve">
+    <value>Applica ora le configurazioni di questa lista. Gioco e server devono essere chiusi.</value>
+  </data>
+  <data name="ModLists_PutOriginalsBack" xml:space="preserve">
+    <value>Rimetti i miei originali</value>
+  </data>
+  <data name="ModLists_PutOriginalsBackToolTip" xml:space="preserve">
+    <value>Rimetti i tuoi file com'erano prima che questa lista li cambiasse e smetti di prenderne le configurazioni</value>
+  </data>
+  <data name="ModLists_HeldConfigsFormat" xml:space="preserve">
+    <value>Configurazioni server conservate per giocare offline: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsWaitForSpt" xml:space="preserve">
+    <value>Le configurazioni verranno applicate quando gioco e server saranno chiusi. Usa allora Applica configurazioni.</value>
+  </data>
+  <data name="ModLists_ConfigsAppliedFormat" xml:space="preserve">
+    <value>File di configurazione aggiornati: {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsUpToDate" xml:space="preserve">
+    <value>Le configurazioni sono già aggiornate.</value>
+  </data>
+  <data name="ModLists_ConfigsFailedFormat" xml:space="preserve">
+    <value>File di configurazione aggiornati: {0}. Impossibile modificare: {1}. Vedi il log.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoredFormat" xml:space="preserve">
+    <value>Le tue configurazioni originali sono tornate: {0}. Le configurazioni di questa lista non vengono più prese.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
+    <value>Alcuni originali non è stato possibile rimetterli: {0}. Vedi il log.</value>
+  </data>
+  <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
+    <value>Smetti di prendere le configurazioni</value>
+  </data>
+  <data name="ModLists_ConfigsStopLead" xml:space="preserve">
+    <value>Cosa fare delle impostazioni che questa lista ha già cambiato?</value>
+  </data>
+  <data name="ModLists_ConfigsStopKeep" xml:space="preserve">
+    <value>Mantieni le impostazioni attuali</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskTitle" xml:space="preserve">
+    <value>Rimetti i miei originali</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskLeadFormat" xml:space="preserve">
+    <value>Rimettere i tuoi file da prima che "{0}" li cambiasse? Le configurazioni di questa lista non verranno più prese.</value>
+  </data>
+  <data name="ModLists_ConfigRowSetFormat" xml:space="preserve">
+    <value>Impostazioni da applicare: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowKeptFormat" xml:space="preserve">
+    <value>Mantenute come le hai cambiate: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowUpToDate" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="ModLists_ConfigRowWaits" xml:space="preserve">
+    <value>Applicato quando la mod è installata</value>
+  </data>
+  <data name="ModLists_ConfigRowHeldFormat" xml:space="preserve">
+    <value>Conservate per giocare offline: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowNotTaking" xml:space="preserve">
+    <value>Non prese</value>
+  </data>
+  <data name="ModLists_ConfigRowNotHere" xml:space="preserve">
+    <value>Non per questa macchina</value>
+  </data>
+  <data name="ModLists_ConfigRowSkippedFormat" xml:space="preserve">
+    <value>Non applicabile qui: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowTakeToolTip" xml:space="preserve">
+    <value>Prendi le configurazioni di questa mod</value>
+  </data>
+  <data name="ModLists_UseListsValues" xml:space="preserve">
+    <value>Usa quelli della lista</value>
+  </data>
+  <data name="ModLists_UseListsValuesToolTip" xml:space="preserve">
+    <value>Prendi i valori della lista per le impostazioni che hai cambiato tu</value>
+  </data>
+  <data name="KeepUp_ConfigsUpdated" xml:space="preserve">
+    <value>Configurazioni aggiornate: {0}</value>
+  </data>
+  <data name="KeepUp_ConfigKeptFormat" xml:space="preserve">
+    <value>{0}: hai cambiato {1} delle impostazioni che questa lista imposta. Restano come le hai impostate.</value>
+  </data>
+  <data name="KeepUp_ConfigKeepMine" xml:space="preserve">
+    <value>Tieni le mie</value>
+  </data>
+  <data name="KeepUp_ConfigsTaking" xml:space="preserve">
+    <value>Questa lista contiene configurazioni, e vengono applicate quando si resta al passo.</value>
+  </data>
+  <data name="KeepUp_ConfigsNotTaking" xml:space="preserve">
+    <value>Questa lista contiene configurazioni, ma non le stai prendendo.</value>
+  </data>
+  <data name="KeepUp_ReviewConfigs" xml:space="preserve">
+    <value>Configurazioni…</value>
+  </data>
+  <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
+    <value>Apri questa lista in Liste mod per scegliere come prenderne le configurazioni</value>
+  </data>
 </root>

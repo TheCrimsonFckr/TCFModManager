@@ -93,6 +93,8 @@ public partial class ModListsViewModel
             {
                 StatusMessage = Completed(result, ModListDownloadMode.For(preview.List));
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = StatusMessage + " " + cleaned;
+                if (!ModListDownloadMode.For(preview.List).DownloadOnly && await ApplyListConfigsCoreAsync(preview.List) is { } configs)
+                    StatusMessage = StatusMessage + " " + configs;
                 ClearPlan();
                 Refresh(preview.List.Id);
                 return;

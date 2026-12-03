@@ -676,6 +676,7 @@ public partial class ModListsViewModel : LocalizedViewModel
         NotifyServedHere();
 
         UpdateUnpublished();
+        _ = RefreshListConfigsAsync();
 
         if (value is { IsFollowed: true }) _ = PlanFollowedAsync(value.Id);
 

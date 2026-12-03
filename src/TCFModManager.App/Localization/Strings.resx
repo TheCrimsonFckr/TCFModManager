@@ -15020,4 +15020,127 @@ Click to show them.</value>
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>These configs go out with "{0}". Anyone who gets the list can read them.</value>
   </data>
+  <data name="ModLists_ListConfigsTitle" xml:space="preserve">
+    <value>Configs from this list</value>
+  </data>
+  <data name="ModLists_ListConfigsLead" xml:space="preserve">
+    <value>Whoever made this list included settings for some of its mods. Your own files are backed up before anything changes.</value>
+  </data>
+  <data name="ModLists_TakeListConfigs" xml:space="preserve">
+    <value>Take configs from this list</value>
+  </data>
+  <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
+    <value>When off, this list's configs are left alone and your settings stay as they are</value>
+  </data>
+  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
+    <value>Merge into mine</value>
+  </data>
+  <data name="ModLists_ListConfigsWhole" xml:space="preserve">
+    <value>Take them whole</value>
+  </data>
+  <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
+    <value>Merge keeps your other settings, and any you've changed since the list set them. Whole makes the files match the list's.</value>
+  </data>
+  <data name="ModLists_ApplyListConfigs" xml:space="preserve">
+    <value>Apply configs</value>
+  </data>
+  <data name="ModLists_ApplyListConfigsToolTip" xml:space="preserve">
+    <value>Apply this list's configs now. The game and server need to be closed.</value>
+  </data>
+  <data name="ModLists_PutOriginalsBack" xml:space="preserve">
+    <value>Put my originals back</value>
+  </data>
+  <data name="ModLists_PutOriginalsBackToolTip" xml:space="preserve">
+    <value>Put your own files back as they were before this list changed them, and stop taking its configs</value>
+  </data>
+  <data name="ModLists_HeldConfigsFormat" xml:space="preserve">
+    <value>Server configs kept for playing offline: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsWaitForSpt" xml:space="preserve">
+    <value>Configs are applied once the game and server are closed. Use Apply configs then.</value>
+  </data>
+  <data name="ModLists_ConfigsAppliedFormat" xml:space="preserve">
+    <value>Config files updated: {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsUpToDate" xml:space="preserve">
+    <value>Configs are already up to date.</value>
+  </data>
+  <data name="ModLists_ConfigsFailedFormat" xml:space="preserve">
+    <value>Config files updated: {0}. Couldn't change: {1}. See the log.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoredFormat" xml:space="preserve">
+    <value>Your original configs are back: {0}. This list's configs are no longer taken.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
+    <value>Some originals couldn't be put back: {0}. See the log.</value>
+  </data>
+  <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
+    <value>Stop taking configs</value>
+  </data>
+  <data name="ModLists_ConfigsStopLead" xml:space="preserve">
+    <value>What should happen to the settings this list already changed?</value>
+  </data>
+  <data name="ModLists_ConfigsStopKeep" xml:space="preserve">
+    <value>Keep the current settings</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskTitle" xml:space="preserve">
+    <value>Put my originals back</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskLeadFormat" xml:space="preserve">
+    <value>Put back your own files from before "{0}" changed them? This list's configs won't be taken any more.</value>
+  </data>
+  <data name="ModLists_ConfigRowSetFormat" xml:space="preserve">
+    <value>Settings to set: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowKeptFormat" xml:space="preserve">
+    <value>Kept as you changed them: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowUpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="ModLists_ConfigRowWaits" xml:space="preserve">
+    <value>Applied once the mod is installed</value>
+  </data>
+  <data name="ModLists_ConfigRowHeldFormat" xml:space="preserve">
+    <value>Kept for playing offline: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowNotTaking" xml:space="preserve">
+    <value>Not taking</value>
+  </data>
+  <data name="ModLists_ConfigRowNotHere" xml:space="preserve">
+    <value>Not for this machine</value>
+  </data>
+  <data name="ModLists_ConfigRowSkippedFormat" xml:space="preserve">
+    <value>Can't be applied here: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowTakeToolTip" xml:space="preserve">
+    <value>Take this mod's configs</value>
+  </data>
+  <data name="ModLists_UseListsValues" xml:space="preserve">
+    <value>Use the list's</value>
+  </data>
+  <data name="ModLists_UseListsValuesToolTip" xml:space="preserve">
+    <value>Take the list's values for the settings you changed yourself</value>
+  </data>
+  <data name="KeepUp_ConfigsUpdated" xml:space="preserve">
+    <value>Configs updated: {0}</value>
+  </data>
+  <data name="KeepUp_ConfigKeptFormat" xml:space="preserve">
+    <value>{0}: you've changed {1} of the settings this list sets. They're kept as you set them.</value>
+  </data>
+  <data name="KeepUp_ConfigKeepMine" xml:space="preserve">
+    <value>Keep mine</value>
+  </data>
+  <data name="KeepUp_ConfigsTaking" xml:space="preserve">
+    <value>This list carries configs, and they're applied when keeping up.</value>
+  </data>
+  <data name="KeepUp_ConfigsNotTaking" xml:space="preserve">
+    <value>This list carries configs, but you're not taking them.</value>
+  </data>
+  <data name="KeepUp_ReviewConfigs" xml:space="preserve">
+    <value>Configs…</value>
+  </data>
+  <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
+    <value>Open this list on Mod lists to choose how its configs are taken</value>
+  </data>
 </root>

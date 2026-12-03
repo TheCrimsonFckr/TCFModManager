@@ -13,6 +13,7 @@
     <Page.Resources>
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <converters:FalseToVisibilityConverter x:Key="FalseToVisibility" />
+        <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
 
         <DataTemplate x:Key="MapModRowTemplate">
             <Grid Margin="0,2">
@@ -317,6 +318,21 @@
                         TextWrapping="Wrap"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding Summary}" />
+                    <DockPanel Margin="0,8,0,0" Visibility="{Binding ConfigsLine, Converter={StaticResource NullToCollapsed}}">
+                        <ui:Button
+                            DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Icon="{ui:SymbolIcon EditSettings24}"
+                            Content="{loc:Str KeepUp_ReviewConfigs}"
+                            ToolTip="{loc:Str KeepUp_ReviewConfigsToolTip}"
+                            Command="{Binding ReviewConfigsCommand}" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{Binding ConfigsLine}" />
+                    </DockPanel>
                     <StackPanel Margin="0,8,0,0" Visibility="{Binding HasPages, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"

@@ -79,10 +79,14 @@ public static class ListConfigCapture
         IReadOnlyList<InstalledMod> mods,
         IReadOnlyList<ModConfigEntry> discovered,
         ListConfigOffer offer,
-        ConfigBaselineStore baselines)
+        ConfigBaselineStore baselines,
+        IReadOnlyDictionary<string, ModConfigOptions>? options = null)
     {
         var files = new List<CapturedConfigFile>();
         var notes = new List<ListConfigCaptureNote>();
+
+        foreach (var mod in mods.Where(m => m.Target == InstalledModTarget.Server))
+            CaptureDocuments(installPath, mod, ModConfigFiles.EntryForFolder(mod.Name, options), files, notes);
 
         foreach (var config in discovered)
         {
@@ -179,6 +183,83 @@ public static class ListConfigCapture
         return new ListConfigCaptureResult(files, notes);
     }
 
+    private static void CaptureDocuments(
+        string installPath,
+        InstalledMod mod,
+        ModConfigOptions? entry,
+        List<CapturedConfigFile> files,
+        List<ListConfigCaptureNote> notes)
+    {
+        foreach (var folder in entry?.UserData ?? [])
+        {
+            if (ModConfigPaths.Normalise(folder) is not { } clean) continue;
+
+            var root = System.IO.Path.Combine(mod.FolderPath, clean.Replace('/', System.IO.Path.DirectorySeparatorChar));
+            if (!Directory.Exists(root)) continue;
+
+            List<string> found;
+            try
+            {
+                found = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).Take(ModConfigFiles.MaxUserDataFiles + 1).ToList();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Warn("ListConfigs", $"couldn't read {root}: {ex.Message}");
+                continue;
+            }
+
+            if (found.Count > ModConfigFiles.MaxUserDataFiles) continue;
+
+            foreach (var full in found.Order(StringComparer.OrdinalIgnoreCase))
+            {
+                var display = Relative(installPath, full);
+
+                if (!AllowedExtensions.Contains(System.IO.Path.GetExtension(full), StringComparer.OrdinalIgnoreCase))
+                {
+                    notes.Add(new ListConfigCaptureNote(display, ListConfigCaptureNoteKind.NotAllowed));
+                    continue;
+                }
+
+                byte[] bytes;
+                try
+                {
+                    bytes = File.ReadAllBytes(full);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    AppLog.Warn("ListConfigs", $"couldn't read {display}: {ex.Message}");
+                    notes.Add(new ListConfigCaptureNote(display, ListConfigCaptureNoteKind.Unreadable));
+                    continue;
+                }
+
+                if (bytes.Length > MaxFileBytes)
+                {
+                    notes.Add(new ListConfigCaptureNote(display, ListConfigCaptureNoteKind.TooLarge));
+                    continue;
+                }
+
+                var content = TextOf(bytes);
+
+                files.Add(new CapturedConfigFile(
+                    new ListConfigFile
+                    {
+                        Root = ListConfigRoot.ServerMod,
+                        Folder = System.IO.Path.GetFileName(mod.FolderPath),
+                        Path = Relative(mod.FolderPath, full),
+                        Format = string.Equals(System.IO.Path.GetExtension(full), ".cfg", StringComparison.OrdinalIgnoreCase)
+                            ? ListConfigFormat.Cfg
+                            : ListConfigFormat.Json,
+                        Offer = ListConfigOffer.Whole,
+                        ModVersion = mod.Version,
+                        IsDocument = true,
+                        Content = content,
+                    },
+                    [],
+                    SecretLine.IsMatch(content)));
+            }
+        }
+    }
+
     public static bool LooksSecret(string key, string value) => SecretKey.IsMatch(key) || PathOrUrl.IsMatch(value);
 
     public static bool ContentLooksSecret(string content) => SecretLine.IsMatch(content);
@@ -229,7 +310,7 @@ public static class ListConfigCapture
     }
 
     public static ListConfigOffer OfferOf(IReadOnlyList<ListConfigFile>? configs) =>
-        configs is { Count: > 0 } && configs.All(f => f.Offer == ListConfigOffer.Whole)
+        configs?.Where(f => !f.IsDocument).ToList() is { Count: > 0 } settings && settings.All(f => f.Offer == ListConfigOffer.Whole)
             ? ListConfigOffer.Whole
             : ListConfigOffer.Changed;
 

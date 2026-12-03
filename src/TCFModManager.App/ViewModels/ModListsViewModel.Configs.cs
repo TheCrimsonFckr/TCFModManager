@@ -59,7 +59,7 @@ public partial class ModListsViewModel
         var chosen = IncludeConfigsWindow.Choose(
             entry.Name,
             entry.Entry.Configs,
-            offer => ListConfigCapture.Capture(installPath, entry.Entry, mods, discovered, offer, ConfigBaselines));
+            offer => ListConfigCapture.Capture(installPath, entry.Entry, mods, discovered, offer, ConfigBaselines, options));
 
         if (chosen is null) return;
 
@@ -110,7 +110,7 @@ public partial class ModListsViewModel
                     : entry.WithConfigs(ListConfigCapture.Refresh(
                         configs,
                         ListConfigCapture.Capture(
-                            installPath, entry, ModsFor(entry, installed), discovered, ListConfigCapture.OfferOf(configs), ConfigBaselines))))
+                            installPath, entry, ModsFor(entry, installed), discovered, ListConfigCapture.OfferOf(configs), ConfigBaselines, options))))
                 .ToList();
         });
 

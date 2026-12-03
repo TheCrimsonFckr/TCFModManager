@@ -15,6 +15,7 @@ public enum ListConfigNoteKind
     VersionDrift,
     NoDefaults,
     KeysMissing,
+    DocumentKept,
 }
 
 public sealed record ListConfigNote(string ModKey, string Path, ListConfigNoteKind Kind, IReadOnlyList<string>? Keys = null);
@@ -168,6 +169,16 @@ public static class ListConfigApplier
         return new ListConfigApplyResult(written, failed);
     }
 
+    public static void UseListsValues(ListConfigPlan plan, ListConfigListState state, string modKey)
+    {
+        foreach (var action in plan.Actions.Where(a =>
+                     a.KeptUsers.Count > 0 && string.Equals(a.ModKey, modKey, StringComparison.OrdinalIgnoreCase)))
+        {
+            if (state.FileFor(action.Source) is not { } file) continue;
+            foreach (var (key, value) in action.KeptUsers) file.LastApplied[key] = value;
+        }
+    }
+
     public static ListConfigRestoreResult RestoreOriginals(
         string installPath,
         ListConfigListState state,
@@ -314,6 +325,17 @@ public static class ListConfigApplier
         var fileState = state.FileFor(file);
         var kept = new Dictionary<string, string>(StringComparer.Ordinal);
         var none = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        if (file.IsDocument)
+        {
+            if (current is not null && take == ListConfigTake.Merge)
+            {
+                notes.Add(new ListConfigNote(modKey, file.Path, ListConfigNoteKind.DocumentKept));
+                return null;
+            }
+
+            return Action(file, modKey, located, take, file.Content ?? string.Empty, current, none, kept);
+        }
 
         if (file.Offer == ListConfigOffer.Whole && (take == ListConfigTake.Whole || current is null))
             return Action(file, modKey, located, take, file.Content ?? string.Empty, current, hostValues ?? none, kept);

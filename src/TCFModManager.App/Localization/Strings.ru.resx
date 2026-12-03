@@ -12693,4 +12693,127 @@
   <data name="ConfigsPreview_LeadFormat" xml:space="preserve">
     <value>Эти конфиги уходят вместе с «{0}». Любой, кто получит список, сможет их прочитать.</value>
   </data>
+  <data name="ModLists_ListConfigsTitle" xml:space="preserve">
+    <value>Конфиги из этого списка</value>
+  </data>
+  <data name="ModLists_ListConfigsLead" xml:space="preserve">
+    <value>Автор этого списка добавил настройки для некоторых его модов. Ваши файлы сохраняются в резервной копии до любых изменений.</value>
+  </data>
+  <data name="ModLists_TakeListConfigs" xml:space="preserve">
+    <value>Брать конфиги из этого списка</value>
+  </data>
+  <data name="ModLists_TakeListConfigsToolTip" xml:space="preserve">
+    <value>Если выключено, конфиги этого списка не трогаются, и ваши настройки остаются как есть</value>
+  </data>
+  <data name="ModLists_ListConfigsMerge" xml:space="preserve">
+    <value>Совместить с моими</value>
+  </data>
+  <data name="ModLists_ListConfigsWhole" xml:space="preserve">
+    <value>Брать целиком</value>
+  </data>
+  <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
+    <value>Совмещение сохраняет остальные ваши настройки и те, что вы изменили после того, как список их задал. Целиком делает файлы такими же, как в списке.</value>
+  </data>
+  <data name="ModLists_ApplyListConfigs" xml:space="preserve">
+    <value>Применить конфиги</value>
+  </data>
+  <data name="ModLists_ApplyListConfigsToolTip" xml:space="preserve">
+    <value>Применить конфиги этого списка сейчас. Игра и сервер должны быть закрыты.</value>
+  </data>
+  <data name="ModLists_PutOriginalsBack" xml:space="preserve">
+    <value>Вернуть мои оригиналы</value>
+  </data>
+  <data name="ModLists_PutOriginalsBackToolTip" xml:space="preserve">
+    <value>Вернуть ваши файлы в состояние до изменений этим списком и больше не брать его конфиги</value>
+  </data>
+  <data name="ModLists_HeldConfigsFormat" xml:space="preserve">
+    <value>Серверные конфиги, сохранённые для игры офлайн: {0}</value>
+  </data>
+  <data name="ModLists_ConfigsWaitForSpt" xml:space="preserve">
+    <value>Конфиги будут применены, когда игра и сервер будут закрыты. Тогда нажмите «Применить конфиги».</value>
+  </data>
+  <data name="ModLists_ConfigsAppliedFormat" xml:space="preserve">
+    <value>Обновлено файлов конфигов: {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsUpToDate" xml:space="preserve">
+    <value>Конфиги уже актуальны.</value>
+  </data>
+  <data name="ModLists_ConfigsFailedFormat" xml:space="preserve">
+    <value>Обновлено файлов конфигов: {0}. Не удалось изменить: {1}. См. журнал.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoredFormat" xml:space="preserve">
+    <value>Ваши исходные конфиги возвращены: {0}. Конфиги этого списка больше не берутся.</value>
+  </data>
+  <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
+    <value>Некоторые оригиналы не удалось вернуть: {0}. См. журнал.</value>
+  </data>
+  <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
+    <value>Больше не брать конфиги</value>
+  </data>
+  <data name="ModLists_ConfigsStopLead" xml:space="preserve">
+    <value>Что делать с настройками, которые этот список уже изменил?</value>
+  </data>
+  <data name="ModLists_ConfigsStopKeep" xml:space="preserve">
+    <value>Оставить текущие настройки</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskTitle" xml:space="preserve">
+    <value>Вернуть мои оригиналы</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsAskLeadFormat" xml:space="preserve">
+    <value>Вернуть ваши файлы в состояние до изменений «{0}»? Конфиги этого списка больше не будут браться.</value>
+  </data>
+  <data name="ModLists_ConfigRowSetFormat" xml:space="preserve">
+    <value>Настроек к установке: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowKeptFormat" xml:space="preserve">
+    <value>Оставлено, как вы изменили: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowUpToDate" xml:space="preserve">
+    <value>Актуально</value>
+  </data>
+  <data name="ModLists_ConfigRowWaits" xml:space="preserve">
+    <value>Будет применено после установки мода</value>
+  </data>
+  <data name="ModLists_ConfigRowHeldFormat" xml:space="preserve">
+    <value>Сохранено для игры офлайн: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowNotTaking" xml:space="preserve">
+    <value>Не берётся</value>
+  </data>
+  <data name="ModLists_ConfigRowNotHere" xml:space="preserve">
+    <value>Не для этого компьютера</value>
+  </data>
+  <data name="ModLists_ConfigRowSkippedFormat" xml:space="preserve">
+    <value>Нельзя применить здесь: {0}</value>
+  </data>
+  <data name="ModLists_ConfigRowTakeToolTip" xml:space="preserve">
+    <value>Брать конфиги этого мода</value>
+  </data>
+  <data name="ModLists_UseListsValues" xml:space="preserve">
+    <value>Взять из списка</value>
+  </data>
+  <data name="ModLists_UseListsValuesToolTip" xml:space="preserve">
+    <value>Взять значения из списка для настроек, которые вы изменили сами</value>
+  </data>
+  <data name="KeepUp_ConfigsUpdated" xml:space="preserve">
+    <value>Конфиги обновлены: {0}</value>
+  </data>
+  <data name="KeepUp_ConfigKeptFormat" xml:space="preserve">
+    <value>{0}: вы изменили {1} настроек, которые задаёт этот список. Они остаются такими, как вы их задали.</value>
+  </data>
+  <data name="KeepUp_ConfigKeepMine" xml:space="preserve">
+    <value>Оставить мои</value>
+  </data>
+  <data name="KeepUp_ConfigsTaking" xml:space="preserve">
+    <value>Этот список содержит конфиги, и они применяются при синхронизации.</value>
+  </data>
+  <data name="KeepUp_ConfigsNotTaking" xml:space="preserve">
+    <value>Этот список содержит конфиги, но вы их не берёте.</value>
+  </data>
+  <data name="KeepUp_ReviewConfigs" xml:space="preserve">
+    <value>Конфиги…</value>
+  </data>
+  <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
+    <value>Открыть этот список в «Списках модов», чтобы выбрать, как брать его конфиги</value>
+  </data>
 </root>
