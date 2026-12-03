@@ -12685,7 +12685,7 @@
     <value>Конфиги из этого списка</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Автор этого списка добавил файлы конфигов для некоторых его модов. Каждый совмещается с вашим, если вы не отметите «Заменить весь файл». Ваши файлы сохраняются в резервной копии до любых изменений.</value>
+    <value>Автор этого списка добавил файлы конфигов для некоторых его модов. Каждый совмещается с вашим, если вы не отметите «Заменить файл». Ваши файлы сохраняются в резервной копии до любых изменений.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Брать конфиги из этого списка</value>
@@ -12694,13 +12694,13 @@
     <value>Если выключено, конфиги этого списка не трогаются, и ваши настройки остаются как есть</value>
   </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Заменить весь файл?</value>
+    <value>Заменить файл</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
     <value>Ваш файл заменяется файлом из списка, включая клавиши и цвета.</value>
   </data>
   <data name="ModLists_ListConfigsMergeHeader" xml:space="preserve">
-    <value>Совместить изменения с вашим файлом</value>
+    <value>Совместить</value>
   </data>
   <data name="ModLists_ListConfigsMergeToolTip" xml:space="preserve">
     <value>Задаются только настройки, которые список изменил относительно значений по умолчанию. Ваши клавиши, цвета и остальные настройки остаются.</value>

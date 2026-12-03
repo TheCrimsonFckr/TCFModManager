@@ -12233,7 +12233,7 @@ Fai clic per mostrarle.</value>
     <value>Configurazioni da questa lista</value>
   </data>
   <data name="ModLists_ListConfigsLead" xml:space="preserve">
-    <value>Chi ha creato questa lista ha incluso file di configurazione per alcune delle sue mod. Ognuno viene unito al tuo, a meno che tu non spunti "Sostituire l'intero file". I tuoi file vengono salvati prima di qualsiasi modifica.</value>
+    <value>Chi ha creato questa lista ha incluso file di configurazione per alcune delle sue mod. Ognuno viene unito al tuo, a meno che tu non spunti "Sostituisci file". I tuoi file vengono salvati prima di qualsiasi modifica.</value>
   </data>
   <data name="ModLists_TakeListConfigs" xml:space="preserve">
     <value>Prendi le configurazioni da questa lista</value>
@@ -12242,13 +12242,13 @@ Fai clic per mostrarle.</value>
     <value>Se disattivato, le configurazioni di questa lista vengono ignorate e le tue impostazioni restano come sono</value>
   </data>
   <data name="ModLists_ListConfigsWhole" xml:space="preserve">
-    <value>Sostituire l'intero file?</value>
+    <value>Sostituisci file</value>
   </data>
   <data name="ModLists_ListConfigsTakeToolTip" xml:space="preserve">
     <value>Il tuo file viene sostituito da quello della lista, tasti e colori compresi.</value>
   </data>
   <data name="ModLists_ListConfigsMergeHeader" xml:space="preserve">
-    <value>Unisci le modifiche al tuo file</value>
+    <value>Unisci modifiche</value>
   </data>
   <data name="ModLists_ListConfigsMergeToolTip" xml:space="preserve">
     <value>Vengono impostate solo le impostazioni che la lista ha cambiato rispetto ai valori predefiniti. I tuoi tasti, colori e le altre impostazioni restano.</value>
