@@ -122,6 +122,34 @@ public static class JsonConfigMerge
         return changed;
     }
 
+    public static Dictionary<string, string>? Values(byte[] utf8)
+    {
+        if (utf8.Length > MaxBytes) return null;
+        if (ReadValues(Body(utf8)) is not { } values || values.Count > MaxValues) return null;
+
+        return values.ToDictionary(v => v.Key, v => Encoding.UTF8.GetString(v.Value.Text), StringComparer.Ordinal);
+    }
+
+    public static JsonConfigSetResult? SetValues(byte[] current, IReadOnlyDictionary<string, string> values)
+    {
+        if (current.Length > MaxBytes) return null;
+        if (ReadValues(Body(current)) is not { } existing || existing.Count > MaxValues) return null;
+
+        var edits = new List<JsonValueSpan>();
+        var missing = new List<string>();
+
+        foreach (var (path, text) in values)
+        {
+            if (existing.TryGetValue(path, out var span))
+                edits.Add(span with { Text = Encoding.UTF8.GetBytes(text) });
+            else
+                missing.Add(path);
+        }
+
+        var content = Splice(current, edits, StartsWithBom(current) ? Bom.Length : 0);
+        return new JsonConfigSetResult(content, missing);
+    }
+
     // left is what TryGetValue handed back, so it is null exactly when the baseline never had the
     // path - which is not the same text as anything.
     private static bool SameText(JsonValueSpan? left, JsonValueSpan right) =>
@@ -269,6 +297,8 @@ public sealed record JsonConfigMergeResult(
 {
     public static JsonConfigMergeResult Stopped(JsonConfigMergeStop stop) => new(null, [], [], [], stop);
 }
+
+public sealed record JsonConfigSetResult(byte[] Content, List<string> Missing);
 
 public enum JsonConfigMergeStop
 {

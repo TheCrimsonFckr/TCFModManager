@@ -20,6 +20,9 @@ public sealed class ListConfigFileState
     public required string ModKey { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Target { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Original { get; set; }
 
     public bool HadNoOriginal { get; set; }
