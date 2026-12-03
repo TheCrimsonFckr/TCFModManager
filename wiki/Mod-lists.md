@@ -45,6 +45,23 @@ What travels is a manifest - "install mod 2426 at version 5" - and never mod fil
 - **Mods the catalog cannot resolve** - GitHub-only mods, hand-built things - are listed by name rather than quietly dropped, so you know what to go and fetch yourself.
 - **A locked version that has since been withdrawn** asks rather than failing: it offers the nearest version and lets you untick anything you would rather skip.
 
+## Configs in a list
+A list can carry mod configs as well as mods. On your own list, the settings button beside a mod's **Server / Client / Headless** tags opens its configs:
+
+- **Only what I changed** sends the settings that differ from the mod's defaults. **The whole config** sends every setting in the file. Tick or untick single settings: keybinds and colours start unticked, and so does anything that looks like a path, a web address or a password.
+- Documents a server mod keeps in a folder of its own, such as SAIN's presets, go as whole files.
+- Save the list to keep them. The mod shows a **Configs: N** badge. **Refresh configs** captures the ticked settings again from your install. **Offer configs** off keeps them on the list but out of anything you publish or export.
+- Publishing or exporting shows what goes out first. A list can carry at most 1 MB of configs.
+
+Configs go to players only, never to a headless. A server mod's configs go too. On a player that doesn't run that mod's server half, they're kept with the list for playing offline later, not applied.
+
+On a list someone else made, imported or served to you, **Configs from this list** shows above its mods:
+
+- **Take configs from this list** turns them on or off. Turning it off asks whether to keep the settings or put your originals back.
+- **Merge into mine** sets the list's values and keeps everything else, including settings you've changed yourself since the list set them (**Use the list's** takes the list's value). **Take them whole** makes the files match the list's. Each mod can be set on its own.
+- **Apply configs** applies them now, and applying the list does it after its installs. The game and server need to be closed.
+- Your own file is copied aside the first time a list changes it. **Put my originals back** restores it and stops taking the list's configs.
+
 ## Importing a list from sp-mod
 sp-mod has Mod Lists of its own, and **New list → Import from sp-mod** brings one in by its address. Paste the link - a private list's share link works too - press **Read list**, and see everything on it before anything is saved. **Find lists on sp-mod** opens the site's lists page, where you can search and filter by SPT version; copy a list's address, come back, and the box fills itself.
 

@@ -140,6 +140,11 @@ automatically**, with **Keep up now** in place of Preview and Install.
 
 It is not offered on the machine that runs the server, or on one that publishes the list.
 
+If the server's list carries configs and you take them, keeping up applies them too, once the game and
+server are closed. Settings you changed yourself are kept and listed under **Needs you** with **Use the
+list's** or **Keep mine**. **Configs…** on the Server map page opens the list to choose how they're
+taken. See [Configs in a list](Mod-lists#configs-in-a-list).
+
 ## Keep my own mods as well as the server's?
 
 You do not have to choose. A server's list and one of your own can be **active at the same time**,

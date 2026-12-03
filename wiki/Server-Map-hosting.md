@@ -126,6 +126,8 @@ The server picks the change up on its own. **It does not need restarting.**
 2. Check the scopes see the next question. This is the step people skip and regret.
 3. With the list selected, open its **⋯** menu and choose **Publish to this server**.
 
+To send mod configs with the list, see [Configs in a list](Mod-lists#configs-in-a-list).
+
 That writes the list into `TCFModManager\data\ServerMap\` on this machine. Nothing is installed,
 enabled or disabled; no files on the game folder change.
 
