@@ -163,6 +163,9 @@ public sealed class ModListEntry
     [JsonIgnore]
     public ModListEntryScope EffectiveScope => Scope ?? ModListEntryScope.Everyone;
 
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ListConfigFile>? Configs { get; init; }
+
     //
     // JsonIgnore on all four computed members here and on ModList below. System.Text.Json writes
     // get-only properties by default, so every .tcfmodlist ever exported carried IsPinned and
