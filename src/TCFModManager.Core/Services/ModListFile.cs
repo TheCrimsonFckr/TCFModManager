@@ -272,6 +272,7 @@ public static class ModListFile
             Folders = entry.Folders,
             FitOverride = entry.FitOverride,
             Scope = ModListEntryScope.Client | ModListEntryScope.Headless,
+            Configs = entry.Configs,
         };
     }
 

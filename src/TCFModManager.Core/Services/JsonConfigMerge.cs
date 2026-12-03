@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace TCFModManager.Core.Services;
@@ -99,6 +100,26 @@ public static class JsonConfigMerge
         var merged = Splice(newDefaults, edits, bom ? Bom.Length : 0);
 
         return new JsonConfigMergeResult(merged, carried, dropped, added, null);
+    }
+
+    public static Dictionary<string, string>? ChangedValues(byte[] baseline, byte[] current)
+    {
+        if (baseline.Length > MaxBytes || current.Length > MaxBytes) return null;
+
+        if (ReadValues(Body(baseline)) is not { } baseValues || ReadValues(Body(current)) is not { } currentValues)
+            return null;
+
+        if (baseValues.Count > MaxValues || currentValues.Count > MaxValues) return null;
+
+        var changed = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var (path, value) in currentValues)
+        {
+            if (baseValues.TryGetValue(path, out var shipped) && !SameText(shipped, value))
+                changed[path] = Encoding.UTF8.GetString(value.Text);
+        }
+
+        return changed;
     }
 
     // left is what TryGetValue handed back, so it is null exactly when the baseline never had the

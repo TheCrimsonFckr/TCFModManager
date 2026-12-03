@@ -462,6 +462,7 @@ public static class SpModListResolver
             Folders = entry.Folders,
             Scope = entry.Scope,
             AddedAt = entry.AddedAt,
+            Configs = entry.Configs,
         };
 
         return new SpModRetargetRow(entry, to, SpModRetargetOutcome.Changed);

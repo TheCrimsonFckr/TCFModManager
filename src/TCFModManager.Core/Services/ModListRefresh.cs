@@ -111,6 +111,7 @@ public static class ModListRefresh
                 FitOverride = entry.IsAddon && candidate.FitOverride,
                 AddedAt = entry.AddedAt,
                 Folders = folders,
+                Configs = entry.Configs,
             });
 
             if (!string.Equals(entry.Version?.Trim(), version, StringComparison.OrdinalIgnoreCase))

@@ -126,6 +126,7 @@ public sealed class ModListStore
                     FitOverride = entry.FitOverride,
                     AddedAt = entry.AddedAt,
                     Scope = ModListEntryScope.Client | ModListEntryScope.Headless,
+                    Configs = entry.Configs,
                 };
             }
         }

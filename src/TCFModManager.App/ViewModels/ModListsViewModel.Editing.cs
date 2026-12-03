@@ -119,6 +119,7 @@ public partial class ModListsViewModel
             // ends up exactly as it was before anyone touched it, rather than carrying a value that
             // means what silence already meant.
             Scope = next,
+            Configs = source.Configs,
         });
         UnsavedCount++;
 
