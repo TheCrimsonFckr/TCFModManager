@@ -81,6 +81,29 @@ public static class ThumbnailLoader
 
     private static string Key(string url, int width) => width == DecodePixelWidth ? url : $"{width}|{url}";
 
+    public static (int Small, long SmallBytes, int Large, long LargeBytes) Held()
+    {
+        int small = 0, large = 0;
+        long smallBytes = 0, largeBytes = 0;
+
+        foreach (var (key, bitmap) in Cache)
+        {
+            var bytes = (long)bitmap.PixelWidth * bitmap.PixelHeight * Math.Max(1, bitmap.Format.BitsPerPixel) / 8;
+            if (key.StartsWith($"{LargeDecodePixelWidth}|", StringComparison.Ordinal))
+            {
+                large++;
+                largeBytes += bytes;
+            }
+            else
+            {
+                small++;
+                smallBytes += bytes;
+            }
+        }
+
+        return (small, smallBytes, large, largeBytes);
+    }
+
     private static async Task LoadAsync(Image image, string url, DependencyProperty property, int width)
     {
         var key = Key(url, width);

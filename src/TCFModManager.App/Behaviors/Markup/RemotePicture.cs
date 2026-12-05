@@ -254,6 +254,11 @@ internal static class PictureCache
         }
     }
 
+    public static (int Count, long Bytes) Held()
+    {
+        lock (Lock) return (ByUrl.Count, _held);
+    }
+
     public static void Add(string url, CachedPicture picture)
     {
         // One picture bigger than the whole budget is shown but not kept.

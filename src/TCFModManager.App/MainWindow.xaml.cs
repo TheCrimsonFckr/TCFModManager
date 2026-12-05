@@ -177,6 +177,9 @@ public partial class MainWindow : FluentWindow
             // Hints while a Find the mod search runs, with Guide me on (OPEN-75).
             Services.SearchHints.Start();
 
+            // How much memory the app holds, in the log (OPEN-88 MEM0).
+            Services.MemoryLog.Start();
+
             // Puts back the mods of a Find the broken mod search the last run didn't finish (OPEN-54 N27).
             _ = AppServices.BrokenModFinder.RecoverAsync();
 
@@ -213,10 +216,10 @@ public partial class MainWindow : FluentWindow
         IsVisibleChanged += (_, _) =>
         {
             if (IsVisible) AppTray.OnWindowShown();
-            TellPlayWhetherAway();
+            TellWhetherAway();
         };
 
-        StateChanged += (_, _) => TellPlayWhetherAway();
+        StateChanged += (_, _) => TellWhetherAway();
 
         // Constructs and shows the mod details dialog when requested.
         AppServices.ModDetailsOverlay.Requested += async (_, request) =>
@@ -297,8 +300,12 @@ public partial class MainWindow : FluentWindow
         });
     }
 
-    private void TellPlayWhetherAway() =>
-        AppServices.Play.SetWindowAway(!IsVisible || WindowState == WindowState.Minimized);
+    private void TellWhetherAway()
+    {
+        var away = !IsVisible || WindowState == WindowState.Minimized;
+        AppServices.Play.SetWindowAway(away);
+        Services.MemoryLog.SetAway(away);
+    }
 
     private static async Task SayServerAlreadyRunningAsync()
     {

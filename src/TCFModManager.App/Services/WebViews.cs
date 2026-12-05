@@ -94,6 +94,24 @@ public static class WebViews
         view.Unloaded += (_, _) => UiScale.Changed -= Apply;
     }
 
+    public static bool CookieReaderOpen => _cookieController is not null;
+
+    /// <summary>The processes the shared environment runs; none when no web view has started.</summary>
+    public static IReadOnlyList<int> ProcessIds()
+    {
+        if (_environment is not { IsCompletedSuccessfully: true } started) return [];
+
+        try
+        {
+            return [.. started.Result.GetProcessInfos().Select(p => p.ProcessId)];
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+        {
+            AppLog.Debug("WebView", $"could not list the web view processes: {ex.Message}");
+            return [];
+        }
+    }
+
     /// <summary>The shared profile's cookies, read through a hidden web view on the main window. Null
     /// without the runtime or when it could not start.</summary>
     public static async Task<CoreWebView2CookieManager?> CookiesAsync()

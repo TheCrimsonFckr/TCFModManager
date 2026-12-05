@@ -17,9 +17,14 @@ namespace TCFModManager.App.Services;
 //
 internal sealed class ModCommentsView(Border host, FrameworkElement none, FrameworkElement fallback) : IDisposable
 {
+    private static int _openCount;
+
     private WebView2? _view;
     private string? _requested;
     private bool _starting;
+    private bool _counted;
+
+    public static int OpenCount => _openCount;
 
     public async Task ShowAsync(string url)
     {
@@ -49,6 +54,8 @@ internal sealed class ModCommentsView(Border host, FrameworkElement none, Framew
                 }
 
                 Hook(_view);
+                _openCount++;
+                _counted = true;
             }
             finally
             {
@@ -111,6 +118,12 @@ internal sealed class ModCommentsView(Border host, FrameworkElement none, Framew
 
     public void Dispose()
     {
+        if (_counted)
+        {
+            _openCount--;
+            _counted = false;
+        }
+
         host.Child = null;
         _view?.Dispose();
         _view = null;

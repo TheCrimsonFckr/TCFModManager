@@ -44,6 +44,8 @@ internal static class SpModActionsFlyout
     private static Uri? _page;
     private static bool _loaded;
 
+    public static bool HasWebView => _view?.CoreWebView2 is not null;
+
     public static void Open(FrameworkElement anchor, int modId)
     {
         if (PageFor(modId) is not { } page) return;
