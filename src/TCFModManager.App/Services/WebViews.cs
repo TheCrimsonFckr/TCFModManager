@@ -23,6 +23,7 @@ public static class WebViews
     private static Task<CoreWebView2Environment>? _environment;
     private static Task<CoreWebView2CookieManager?>? _cookies;
     private static CoreWebView2Controller? _cookieController;
+    private static int _cookieUsers;
     private static readonly ConditionalWeakTable<WebView2, object> FollowingUiScale = new();
 
     public static bool IsAvailable
@@ -112,13 +113,38 @@ public static class WebViews
         }
     }
 
+    /// <summary>Whether any web view has ever run here; before that there are no cookies to read.</summary>
+    public static bool HasProfile => Directory.Exists(Path.Combine(AppPaths.DataDirectory, "webView2"));
+
     /// <summary>The shared profile's cookies, read through a hidden web view on the main window. Null
-    /// without the runtime or when it could not start.</summary>
+    /// without the runtime or when it could not start. Every call is paired with ReleaseCookies, which
+    /// closes the hidden web view once nothing is using it.</summary>
     public static async Task<CoreWebView2CookieManager?> CookiesAsync()
     {
+        _cookieUsers++;
         var cookies = await (_cookies ??= StartCookiesAsync());
         if (cookies is null) _cookies = null;
         return cookies;
+    }
+
+    public static void ReleaseCookies()
+    {
+        if (_cookieUsers > 0) _cookieUsers--;
+        if (_cookieUsers > 0 || _cookies is not { IsCompleted: true }) return;
+
+        _cookies = null;
+        if (_cookieController is not { } controller) return;
+
+        _cookieController = null;
+        try
+        {
+            controller.Close();
+            AppLog.Debug("WebView", "cookie reader closed");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+        {
+            AppLog.Debug("WebView", $"could not close the cookie reader: {ex.Message}");
+        }
     }
 
     private static async Task<CoreWebView2CookieManager?> StartCookiesAsync()

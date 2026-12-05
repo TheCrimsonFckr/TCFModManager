@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Windows.Media.Imaging;
 
 namespace TCFModManager.App.Behaviors;
 
@@ -30,6 +31,22 @@ internal static class ImageSupport
 
     /// <summary>False for bytes this machine's decoder cannot be trusted with.</summary>
     public static bool CanDecode(ReadOnlySpan<byte> bytes) => !(RunningUnderWine.Value && IsGif(bytes));
+
+    /// <summary>A frozen copy of <paramref name="source"/>'s pixels that holds nothing else - not the
+    /// stream it was decoded from.</summary>
+    public static BitmapSource Detached(BitmapSource source)
+    {
+        var stride = (source.PixelWidth * source.Format.BitsPerPixel + 7) / 8;
+        var pixels = new byte[(long)stride * source.PixelHeight];
+        source.CopyPixels(pixels, stride, 0);
+
+        var copy = BitmapSource.Create(source.PixelWidth, source.PixelHeight, source.DpiX, source.DpiY, source.Format, source.Palette, pixels, stride);
+        copy.Freeze();
+        return copy;
+    }
+
+    public static long CostOf(BitmapSource bitmap) =>
+        (long)bitmap.PixelHeight * ((bitmap.PixelWidth * bitmap.Format.BitsPerPixel + 7) / 8);
 
     private static bool IsGif(ReadOnlySpan<byte> bytes) =>
         bytes.Length > 6 && bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == '8';

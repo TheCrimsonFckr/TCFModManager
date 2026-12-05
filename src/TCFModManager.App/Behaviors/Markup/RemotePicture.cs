@@ -215,7 +215,7 @@ public sealed class RemotePicture : Image
             bitmap.Freeze();
 
             // A format the header reader does not know is shown at the width it decoded to.
-            return (bitmap, natural ?? bitmap.PixelWidth);
+            return (ImageSupport.Detached(bitmap), natural ?? bitmap.PixelWidth);
         }
         catch (Exception ex) when (ex is NotSupportedException or ArgumentException or IOException or OverflowException or FileFormatException or InvalidOperationException or System.Runtime.InteropServices.COMException)
         {
@@ -257,6 +257,16 @@ internal static class PictureCache
     public static (int Count, long Bytes) Held()
     {
         lock (Lock) return (ByUrl.Count, _held);
+    }
+
+    public static void Clear()
+    {
+        lock (Lock)
+        {
+            ByUrl.Clear();
+            ByUse.Clear();
+            _held = 0;
+        }
     }
 
     public static void Add(string url, CachedPicture picture)

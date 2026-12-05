@@ -11,6 +11,16 @@ public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = nu
     {
         if (!File.Exists(path)) return null;
 
+        try
+        {
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return JsonSerializer.Deserialize<T>(stream, options);
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException or System.Text.DecoderFallbackException)
+        {
+            AppLog.Debug("Json", $"{Path.GetFileName(path)}: reading it as text instead ({ex.Message})");
+        }
+
         var json = File.ReadAllText(path);
 
         try
@@ -25,7 +35,7 @@ public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = nu
     }
 
     public void Write(T value) =>
-        SafeFile.WriteText(path, JsonSerializer.Serialize(value, options), keepBackups);
+        SafeFile.Write(path, stream => JsonSerializer.Serialize(stream, value, options), keepBackups);
 }
 
 public static class JsonFileOptions
