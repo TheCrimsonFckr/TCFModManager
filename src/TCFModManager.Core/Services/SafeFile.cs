@@ -35,7 +35,10 @@ public static class SafeFile
     public static void WriteText(string path, string text, bool keepBackups = false, Encoding? encoding = null) =>
         WriteBytes(path, (encoding ?? Utf8NoBom).GetPreamble().Concat((encoding ?? Utf8NoBom).GetBytes(text)).ToArray(), keepBackups);
 
-    public static void WriteBytes(string path, byte[] bytes, bool keepBackups = false)
+    public static void WriteBytes(string path, byte[] bytes, bool keepBackups = false) =>
+        Write(path, stream => stream.Write(bytes), keepBackups);
+
+    public static void Write(string path, Action<Stream> write, bool keepBackups = false)
     {
         var full = Path.GetFullPath(path);
         var directory = Path.GetDirectoryName(full)!;
@@ -47,7 +50,7 @@ public static class SafeFile
         {
             using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
-                stream.Write(bytes);
+                write(stream);
                 stream.Flush(flushToDisk: true);
             }
 

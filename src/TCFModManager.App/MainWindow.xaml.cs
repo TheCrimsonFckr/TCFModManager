@@ -305,6 +305,7 @@ public partial class MainWindow : FluentWindow
         var away = !IsVisible || WindowState == WindowState.Minimized;
         AppServices.Play.SetWindowAway(away);
         Services.MemoryLog.SetAway(away);
+        Services.LetGoWhenAway.SetAway(away);
     }
 
     private static async Task SayServerAlreadyRunningAsync()

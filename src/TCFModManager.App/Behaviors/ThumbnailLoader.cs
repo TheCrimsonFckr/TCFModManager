@@ -24,8 +24,9 @@ public static class ThumbnailLoader
     // Decode resolution for LargeSource - the hover preview's picture (OPEN-12 A6), 360 wide on screen.
     private const int LargeDecodePixelWidth = 720;
 
-    // In-memory cache of decoded thumbnails, keyed by URL. Only touched from the UI thread.
-    private static readonly Dictionary<string, BitmapImage> Cache = new();
+    private static readonly BitmapLru Small = new(48L * 1024 * 1024);
+
+    private static readonly BitmapLru Large = new(32L * 1024 * 1024);
 
     // files.sp-mod.com serves images only to requests carrying a Referer from sp-mod.com itself;
     // anything else gets a 403.
@@ -69,7 +70,7 @@ public static class ThumbnailLoader
         image.Source = null;
         if (string.IsNullOrWhiteSpace(url)) return;
 
-        if (Cache.TryGetValue(Key(url, width), out var cached))
+        if (CacheFor(width).Find(url) is { } cached)
         {
             image.Source = cached;
             return;
@@ -79,41 +80,27 @@ public static class ThumbnailLoader
         _ = LoadAsync(image, url, property, width);
     }
 
-    private static string Key(string url, int width) => width == DecodePixelWidth ? url : $"{width}|{url}";
+    private static BitmapLru CacheFor(int width) => width == DecodePixelWidth ? Small : Large;
 
-    public static (int Small, long SmallBytes, int Large, long LargeBytes) Held()
+    public static (int Small, long SmallBytes, int Large, long LargeBytes) Held() =>
+        (Small.Count, Small.Held, Large.Count, Large.Held);
+
+    public static void Clear()
     {
-        int small = 0, large = 0;
-        long smallBytes = 0, largeBytes = 0;
-
-        foreach (var (key, bitmap) in Cache)
-        {
-            var bytes = (long)bitmap.PixelWidth * bitmap.PixelHeight * Math.Max(1, bitmap.Format.BitsPerPixel) / 8;
-            if (key.StartsWith($"{LargeDecodePixelWidth}|", StringComparison.Ordinal))
-            {
-                large++;
-                largeBytes += bytes;
-            }
-            else
-            {
-                small++;
-                smallBytes += bytes;
-            }
-        }
-
-        return (small, smallBytes, large, largeBytes);
+        Small.Clear();
+        Large.Clear();
     }
 
     private static async Task LoadAsync(Image image, string url, DependencyProperty property, int width)
     {
-        var key = Key(url, width);
+        var cache = CacheFor(width);
         var sw = Stopwatch.StartNew();
         await Gate.WaitAsync();
         AppLog.Debug("Thumbnails", $"ThumbnailLoader: gate acquired after {sw.ElapsedMilliseconds}ms for {url}");
         try
         {
             // Re-check the cache in case another card loaded this URL while waiting on the gate.
-            if (Cache.TryGetValue(key, out var cached))
+            if (cache.Find(url) is { } cached)
             {
                 if (image.GetValue(property) as string == url) image.Source = cached;
                 return;
@@ -130,33 +117,44 @@ public static class ThumbnailLoader
                 return;
             }
 
-            BitmapImage bitmap;
-            try
+            var fetched = sw.ElapsedMilliseconds;
+            var bitmap = await DecodeThread.Run(() => Decode(bytes, width));
+            if (bitmap is null)
             {
-                bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.DecodePixelWidth = width;
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.StreamSource = new MemoryStream(bytes);
-                bitmap.EndInit();
-
-                // Freeze so the same instance can be shared with other Images.
-                bitmap.Freeze();
-            }
-            catch (Exception ex) when (ex is NotSupportedException or ArgumentException or IOException or OverflowException)
-            {
-                AppLog.Debug("Thumbnails", $"ThumbnailLoader: {url} could not be decoded - {ex.Message}");
+                AppLog.Debug("Thumbnails", $"ThumbnailLoader: {url} could not be decoded");
                 return;
             }
 
-            AppLog.Debug("Thumbnails", $"ThumbnailLoader: loaded {bytes.Length} bytes after {sw.ElapsedMilliseconds}ms total for {url}");
+            AppLog.Debug("Thumbnails", $"ThumbnailLoader: loaded {bytes.Length} bytes in {fetched}ms, decoded in {sw.ElapsedMilliseconds - fetched}ms for {url}");
 
-            Cache[key] = bitmap;
+            cache.Add(url, bitmap);
             if (image.GetValue(property) as string == url) image.Source = bitmap;
         }
         finally
         {
             Gate.Release();
+        }
+    }
+
+    private static BitmapSource? Decode(byte[] bytes, int width)
+    {
+        try
+        {
+            var bitmap = new BitmapImage();
+            using (var stream = new MemoryStream(bytes))
+            {
+                bitmap.BeginInit();
+                bitmap.DecodePixelWidth = width;
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.StreamSource = stream;
+                bitmap.EndInit();
+            }
+
+            return ImageSupport.Detached(bitmap);
+        }
+        catch (Exception ex) when (ex is NotSupportedException or ArgumentException or IOException or OverflowException or FileFormatException or InvalidOperationException or System.Runtime.InteropServices.COMException)
+        {
+            return null;
         }
     }
 }

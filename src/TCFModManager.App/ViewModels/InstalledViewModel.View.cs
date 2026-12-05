@@ -111,6 +111,31 @@ public partial class InstalledViewModel
         }
     }
 
+    /// <summary>Empties the two views that aren't showing; each rebuilds the next time it is shown.</summary>
+    public void ReleaseHiddenViews()
+    {
+        if (ViewMode != InstalledViewMode.Cards)
+        {
+            _cardsFill.Cancel();
+            Results.Clear();
+            _cardsDirty = true;
+        }
+
+        if (ViewMode != InstalledViewMode.List)
+        {
+            _listFill.Cancel();
+            ListItems.Clear();
+            _listDirty = true;
+        }
+
+        if (ViewMode != InstalledViewMode.Groups)
+        {
+            _sectionsFill.Cancel();
+            Sections.Clear();
+            _sectionsDirty = true;
+        }
+    }
+
     private void RebuildList()
     {
         // Synced rather than cleared, for the same reason the card grid is - see Sync.
