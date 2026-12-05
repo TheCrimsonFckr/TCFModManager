@@ -111,10 +111,11 @@ public static class DependencyBadgeLoader
                     new ModVersionsQuery { Include = "dependencies", Sort = "-version", PerPage = 1 });
                 hasDependencies = result.Data.FirstOrDefault()?.Dependencies?.Count > 0;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Rate limited, network error, etc. - hide the badge rather than fail the card, and
                 // don't cache the answer so it's retried rather than remembered as "no".
+                AppLog.Warn("Dependencies", $"badge for mod {mod.Id} not checked: {ex.GetType().Name}: {ex.Message}");
                 if (GetMod(element)?.Id == mod.Id) element.Visibility = Visibility.Collapsed;
                 return;
             }

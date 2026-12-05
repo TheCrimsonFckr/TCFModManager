@@ -1,5 +1,6 @@
 using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -39,10 +40,12 @@ public partial class BrowseViewModel
             return;
         }
 
+        var timer = new StepTimer();
         var catalog = AppServices.ModCache.AllMods;
         var addons = AppServices.Addons.AllAddons;
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
-        var records = AppServices.InstallManifest.Load().Mods;
+        var records = AppServices.InstallManifest.Snapshot().Mods;
+        timer.Lap("records");
 
         // Scan and match together off the UI thread. The match is the slow half - InstalledViewModel
         // has run it this way since the matching rewrite, and doing it inline here was the last
@@ -50,14 +53,17 @@ public partial class BrowseViewModel
         var matched = await Task.Run(() =>
         {
             var scanned = InstalledScan.Run(installPath, catalog, records);
+            timer.Lap("scan");
 
             // The manifest is passed even though Browse ignores IsAppManaged: it's what lets an
             // app-installed mod resolve to its exact catalog listing rather than a folder-name guess.
-            return InstalledModCardViewModel.BuildFrom(scanned, catalog, sptVersion, records, addons)
+            var built = InstalledModCardViewModel.BuildFrom(scanned, catalog, sptVersion, records, addons)
                 // Browse's cards are mods, so addon cards are left out of both indexes below - an
                 // addon sharing a mod's name would otherwise mark that mod as installed.
                 .Where(m => !m.IsAddon)
                 .ToList();
+            timer.Lap("match");
+            return built;
         });
 
         if (generation != _installedIndexGeneration) return;
@@ -72,25 +78,70 @@ public partial class BrowseViewModel
             .Where(m => !string.IsNullOrWhiteSpace(m.MatchedModName))
             .GroupBy(m => m.MatchedModName!, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        timer.Lap("index");
+        AppLog.Debug("Browse", $"installed index: {timer}");
+    }
+
+    private bool _installChangePending;
+
+    private bool _installChangeRunning;
+
+    private static readonly TimeSpan InstallChangeQuiet = TimeSpan.FromMilliseconds(750);
+
+    // One index refresh once installs stop landing, rather than one per mod of a list apply.
+    private async Task RefreshAfterInstallChangeAsync()
+    {
+        _installChangePending = true;
+        if (_installChangeRunning) return;
+
+        _installChangeRunning = true;
+        try
+        {
+            while (_installChangePending)
+            {
+                _installChangePending = false;
+                await Task.Delay(InstallChangeQuiet);
+                if (_installChangePending) continue;
+
+                await RefreshInstalledIndexAsync();
+                ShowInstalledChange();
+            }
+        }
+        finally
+        {
+            _installChangeRunning = false;
+        }
     }
 
     //
-    // After the installed index changes. With Hide installed ticked the result set itself has
-    // changed - a mod just installed has to leave it - so the filter runs again, on the same page
-    // where there still is one.
+    // After the installed index changes. Only the cards whose install changed are built again; every
+    // other card on the page keeps its object and its container (OPEN-88 O2). With Hide installed
+    // ticked the result set itself has changed - a mod just installed has to leave it - so the
+    // filter runs again, on the same page where there still is one, and the cards after it move up.
     //
     private void ShowInstalledChange()
     {
-        if (!IsOn(ModAttributeFilter.HideInstalled) || !HasLoadedResults)
+        _reusePool = new Dictionary<int, (ModCardViewModel Card, string Install)>(_shownCards);
+        try
         {
-            GoToPage(CurrentPage);
-            return;
-        }
+            if (!IsOn(ModAttributeFilter.HideInstalled) || !HasLoadedResults)
+            {
+                GoToPage(CurrentPage);
+                return;
+            }
 
-        var page = CurrentPage;
-        ApplyFilter();
-        if (page > 1) GoToPage(page);
+            var page = CurrentPage;
+            ApplyFilter();
+            if (page > 1) GoToPage(page);
+        }
+        finally
+        {
+            _reusePool = null;
+        }
     }
+
+    private static string InstallSignature(InstalledModCardViewModel? installed) =>
+        installed is null ? "-" : $"{installed.ModId}|{installed.InstalledVersion}|{installed.IsDisabled}|{installed.IsAppManaged}";
 
     private void ShowIgnoredChange()
     {

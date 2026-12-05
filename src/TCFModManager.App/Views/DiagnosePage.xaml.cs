@@ -1,8 +1,10 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using TCFModManager.App.Behaviors;
 using TCFModManager.App.ViewModels;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.Views;
 
@@ -22,8 +24,20 @@ public partial class DiagnosePage : Page
         AppServices.BrokenModFinder.Ended += async (_, _) => await ViewModel.RefreshCommand.ExecuteAsync(null);
     }
 
-    private async void DiagnosePage_Loaded(object sender, RoutedEventArgs e) =>
-        await ViewModel.RefreshCommand.ExecuteAsync(null);
+    private readonly Services.SeenInstall _seen = new();
+
+    // Read again on an open only when the install or one of the logs has changed since the last open.
+    private async void DiagnosePage_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (await _seen.ChangedAsync(LogStamps)) await ViewModel.RefreshCommand.ExecuteAsync(null);
+    }
+
+    private static string LogStamps(string? installPath)
+    {
+        var files = LogFiles.Find(installPath);
+        return string.Join("|", new[] { files.Server, files.BepInEx, files.GameErrors, files.Launcher }
+            .Select(f => f is not null && new FileInfo(f) is { Exists: true } info ? $"{f}:{info.Length}:{info.LastWriteTimeUtc.Ticks}" : "-"));
+    }
 
     private void Page_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {

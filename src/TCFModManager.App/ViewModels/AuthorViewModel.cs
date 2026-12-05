@@ -81,10 +81,16 @@ public sealed partial class AuthorViewModel : LocalizedViewModel
 
     private string? _siteBase;
 
-    public AuthorViewModel()
+    public void Attach()
     {
-        AppServices.Followed.Changed += (_, _) => RaiseFollow();
+        AppServices.Followed.Changed -= OnFollowedChanged;
+        AppServices.Followed.Changed += OnFollowedChanged;
+        RaiseFollow();
     }
+
+    public void Detach() => AppServices.Followed.Changed -= OnFollowedChanged;
+
+    private void OnFollowedChanged(object? sender, EventArgs e) => RaiseFollow();
 
     private void RaiseFollow()
     {

@@ -183,6 +183,7 @@ public partial class InstalledViewModel
         }
 
         IsBusy = true;
+        var timer = new StepTimer();
         try
         {
             // Reuses whatever's already cached; triggers the one-time catalog fetch if Browse
@@ -219,7 +220,8 @@ public partial class InstalledViewModel
 
             // What this app itself installed, and which folders it placed - identifies those mods
             // exactly instead of inferring them from folder names.
-            var installRecords = AppServices.InstallManifest.Load().Mods;
+            var installRecords = AppServices.InstallManifest.Snapshot().Mods;
+            timer.Lap("records");
 
             // Read once here rather than inside the background work, so a catalog refresh landing
             // mid-scan can't swap the list out from under it.
@@ -233,19 +235,25 @@ public partial class InstalledViewModel
             var (scanned, cards, dependencies, downloads, conflicts, fingerprint) = await Task.Run(() =>
             {
                 var found = InstalledScan.Run(installPath, catalog, installRecords);
+                timer.Lap("scan");
 
                 var built = InstalledModCardViewModel.BuildFrom(found, catalog, sptVersion, installRecords, addons)
                     .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
                     .ToList();
+                timer.Lap("match");
 
                 // Built off the same scan the cards came from, so every link points at an entry
                 // some card owns.
                 var dependencyGraph = ModDependencyGraph.Build(found);
+                timer.Lap("graph");
                 var pendingDownloads = MatchDownloads(found, installPath, installRecords);
+                timer.Lap("downloads");
                 var foundConflicts = ModConflicts.Find(built);
+                timer.Lap("conflicts");
 
                 // Taken last, after MatchDownloads, which can itself update the download ledger.
                 var stamp = InstallFingerprint.Compute(installPath, catalog, addons, sptVersion);
+                timer.Lap("fingerprint");
 
                 return (found, built, dependencyGraph, pendingDownloads, foundConflicts, stamp);
             });
@@ -318,6 +326,7 @@ public partial class InstalledViewModel
             SeedAddonGroups();
             RefreshGroups();
             RefreshNotes();
+            timer.Lap("apply");
 
             // A rescan replaces every card; the ticks were carried over by key above, the anchor is not.
             _selectionAnchor = null;
@@ -343,6 +352,8 @@ public partial class InstalledViewModel
 
             ApplyFilter();
             RefreshActiveView(CurrentPage);
+            timer.Lap("view");
+            AppLog.Debug("Installed", $"rescan: {timer}");
 
             StatusMessage = _all.Count == 0
                 ? Text(Strings.Installed_NoModsFoundFormat, installPath)

@@ -1370,6 +1370,7 @@ internal static class Strings
     internal static string Downloads_ResolvingLink => LocalizationService.Get("Downloads_ResolvingLink");
     internal static string Downloads_NoLinkFormat => LocalizationService.Get("Downloads_NoLinkFormat");
     internal static string Downloads_CheckingDependencies => LocalizationService.Get("Downloads_CheckingDependencies");
+    internal static string Downloads_DependenciesNotCheckedFormat => LocalizationService.Get("Downloads_DependenciesNotCheckedFormat");
     internal static string Downloads_InstalledFormat => LocalizationService.Get("Downloads_InstalledFormat");
     internal static string Downloads_StillDisabled => LocalizationService.Get("Downloads_StillDisabled");
     internal static string Downloads_NotDisabledAgain => LocalizationService.Get("Downloads_NotDisabledAgain");

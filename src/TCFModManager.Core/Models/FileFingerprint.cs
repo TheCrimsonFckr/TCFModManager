@@ -10,7 +10,7 @@ namespace TCFModManager.Core.Models;
 // SHA-256 because it is in the base library: XxHash64 would need the System.IO.Hashing package, and
 // hashing is limited by the disk either way.
 //
-public sealed record FileFingerprint(string Path, long Size, string Sha256)
+public sealed record FileFingerprint(string Path, long Size, string Sha256, long? WrittenUtcTicks = null)
 {
     // Null when the file can't be read - a fingerprint is never guessed.
     public static FileFingerprint? Compute(string fullPath, string recordedPath)
@@ -22,8 +22,9 @@ public sealed record FileFingerprint(string Path, long Size, string Sha256)
 
             var size = stream.Length;
             var hash = Convert.ToHexString(SHA256.HashData(stream));
+            var written = File.GetLastWriteTimeUtc(fullPath).Ticks;
 
-            return new FileFingerprint(recordedPath, size, hash);
+            return new FileFingerprint(recordedPath, size, hash, written);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -33,8 +34,9 @@ public sealed record FileFingerprint(string Path, long Size, string Sha256)
 
     //
     // Whether the file at fullPath is byte-for-byte what this fingerprint describes. The size is
-    // checked first, so a file that differs in length is never hashed. A file that is missing or
-    // can't be read does not match.
+    // checked first, so a file that differs in length is never hashed. A file with the same size and
+    // the same last-write time as when it was fingerprinted is taken as unchanged without hashing
+    // (OPEN-88 O6, R10). A file that is missing or can't be read does not match.
     //
     public bool Matches(string fullPath)
     {
@@ -42,6 +44,7 @@ public sealed record FileFingerprint(string Path, long Size, string Sha256)
         {
             var info = new FileInfo(fullPath);
             if (!info.Exists || info.Length != Size) return false;
+            if (WrittenUtcTicks is { } written && info.LastWriteTimeUtc.Ticks == written) return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

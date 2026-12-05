@@ -27,7 +27,7 @@ public static class MemoryLog
             Settled.Stop();
             Write("settled");
         };
-        Every.Tick += (_, _) => Write("every 30 min");
+        Every.Tick += (_, _) => Write("periodic");
 
         Settled.Start();
         Every.Start();
@@ -39,7 +39,7 @@ public static class MemoryLog
 
         var first = _away is null;
         _away = away;
-        if (!first) Write(away ? "window away" : "window back");
+        if (!first) Write(away ? "away" : "back");
     }
 
     public static void Write(string when)
@@ -89,7 +89,7 @@ public static class MemoryLog
         return (count, bytes);
     }
 
-    private static string Mb(long bytes) => $"{bytes / 1048576.0:0} MB";
+    private static string Mb(long bytes) => (bytes / 1048576.0).ToString("0") + "MB";
 
     private static string OnOff(bool open) => open ? "open" : "closed";
 }

@@ -403,20 +403,27 @@ public partial class PlayViewModel : LocalizedViewModel
         if (_pollUsers > 0 && !_windowAway) _poll.Start();
     }
 
+    private static readonly StepTotals PollTimes = new("Play", "PagePoll", TimeSpan.FromMinutes(1));
+
     [RelayCommand]
     private void Refresh()
     {
+        var timer = new StepTimer();
         var installPath = AppServices.SptEnvironment.InstallPath;
 
-        // Re-read rather than cached, because Options can change either of these while this page is
-        // open and the poll is already running.
-        var settings = new SettingsService().Load();
+        // Read again whenever settings.json has changed, because Options can change either of these
+        // while this page is open and the poll is already running.
+        var settings = new SettingsService().Snapshot();
+        timer.Lap("settings");
 
         Server = SptLaunchService.Describe(installPath, SptLaunchTarget.Server);
+        timer.Lap("server");
         Client = SptLaunchService.Describe(
             installPath, SptLaunchTarget.Client, sparesWindowless: GameCloser.SparesWindowless(settings, installPath));
+        timer.Lap("client");
         Headless = SptLaunchService.Describe(
             installPath, SptLaunchTarget.Headless, settings.HeadlessLauncherPath);
+        timer.Lap("headless");
 
         var roles = settings.Roles;
         PlaysHere = roles.HasFlag(InstallRoles.Player);
@@ -426,12 +433,18 @@ public partial class PlayViewModel : LocalizedViewModel
         StartHeadlessWithServer = settings.StartHeadlessWithServer;
 
         if (ShowServerLog) UpdateServerLog(installPath);
+        timer.Lap("serverLog");
 
         RefreshGame(installPath, settings);
+        timer.Lap("game");
         RefreshServerStop();
         RefreshDirect(installPath, settings);
+        timer.Lap("profiles");
         RefreshStats(installPath);
+        timer.Lap("stats");
         UpdateToolStates();
+        timer.Lap("tools");
+        PollTimes.Add(timer);
     }
 
     [RelayCommand]

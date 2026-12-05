@@ -4848,6 +4848,10 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="Downloads_CheckingDependencies" xml:space="preserve">
     <value>Checking dependencies...</value>
   </data>
+  <data name="Downloads_DependenciesNotCheckedFormat" xml:space="preserve">
+    <value>Dependencies weren't checked: {0}</value>
+    <comment>{0} says why, as a sentence (sp-mod didn't answer, a network error and so on).</comment>
+  </data>
   <data name="Downloads_InstalledFormat" xml:space="preserve">
     <value>Installed {0} {1}.</value>
     <comment>{0} is a mod name, {1} its version.</comment>

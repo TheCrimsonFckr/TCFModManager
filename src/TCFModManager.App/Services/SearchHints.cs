@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Tours;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.Services;
 
@@ -52,10 +53,21 @@ public static class SearchHints
         }
     }
 
-    private static async void Hint(string moment, string target, Func<string> title, Func<string> body)
+    private static void Hint(string moment, string target, Func<string> title, Func<string> body) =>
+        _ = HintAsync(moment, target, title, body);
+
+    private static async Task HintAsync(string moment, string target, Func<string> title, Func<string> body)
     {
         if (!_searched || !AppServices.BrokenModFinder.GuideMe || !Shown.Add(moment)) return;
 
-        if (!await TourRunner.ShowHintAsync(target, title, body)) Shown.Remove(moment);
+        try
+        {
+            if (!await TourRunner.ShowHintAsync(target, title, body)) Shown.Remove(moment);
+        }
+        catch (Exception ex)
+        {
+            Shown.Remove(moment);
+            AppLog.Warn("Hints", $"could not show the {moment} hint: {ex.GetType().Name}: {ex.Message}");
+        }
     }
 }

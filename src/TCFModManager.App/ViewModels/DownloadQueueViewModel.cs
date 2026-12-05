@@ -310,10 +310,27 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         // what CanRetry checks.
         item.Requeue = queued => _channel.Writer.TryWrite(queued);
 
+        TrimFinished();
         Items.Add(item);
         _channel.Writer.TryWrite(item);
         UpdateSummary();
         return item;
+    }
+
+    private const int FinishedKept = 100;
+
+    // OPEN-88 MEM5: the oldest completed and cancelled cards beyond the last 100 go. Failed ones stay
+    // until Clear finished, since they can still be retried.
+    private void TrimFinished()
+    {
+        var finished = Items.Where(i => i.Status is DownloadQueueItemStatus.Completed or DownloadQueueItemStatus.Cancelled).ToList();
+        if (finished.Count < FinishedKept) return;
+
+        foreach (var old in finished.Take(finished.Count - FinishedKept + 1))
+        {
+            old.PropertyChanged -= OnItemChanged;
+            Items.Remove(old);
+        }
     }
 
     private void OnItemChanged(object? sender, PropertyChangedEventArgs e)
@@ -880,6 +897,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         var configs = result.Configs is { } report ? ConfigUpdateWording.Summary(report) : null;
 
         var installed = Text(Strings.Downloads_InstalledFormat, item.ModName, item.VersionLabel);
+        var notChecked = item.DependenciesNotChecked is { } why ? Text(Strings.Downloads_DependenciesNotCheckedFormat, why) : null;
 
         //
         // What the install deliberately didn't do is said on the card (D5): SPT's own files it left
@@ -916,7 +934,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
         item.StatusMessage = string.Join(
             Strings.Common_SentenceSeparator,
-            new[] { installed, leftBehind, disabled, configs, changedOut, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
+            new[] { installed, notChecked, leftBehind, disabled, configs, changedOut, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
         var named = skipped.Concat(result.KeptSettings).Concat(result.PreviousLeftBehind).Concat(result.ChangedMovedOut).ToList();
         item.StatusDetail = named.Count > 0
             ? string.Join(Environment.NewLine, new[] { item.StatusMessage, "" }.Concat(named))
@@ -1118,9 +1136,11 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             item.VersionLabel,
             result.Record.ArchivePath);
 
-        item.StatusMessage = ReplacesConfigs(result.Record, item.InstallPath)
-            ? string.Join(Strings.Common_SentenceSeparator, saved, Strings.Downloads_SavedConfigsNote)
-            : saved;
+        var notChecked = item.DependenciesNotChecked is { } why ? Text(Strings.Downloads_DependenciesNotCheckedFormat, why) : null;
+        item.StatusMessage = string.Join(
+            Strings.Common_SentenceSeparator,
+            new[] { saved, notChecked, ReplacesConfigs(result.Record, item.InstallPath) ? Strings.Downloads_SavedConfigsNote : null }
+                .Where(s => !string.IsNullOrEmpty(s)));
     }
 
     //
@@ -1146,23 +1166,34 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
         if (string.IsNullOrWhiteSpace(sptVersion) || string.IsNullOrWhiteSpace(version.Version)) return;
 
-        List<DependencyNode> nodes;
-        try
+        List<DependencyNode>? nodes = null;
+        for (var failures = 0; nodes is null; failures++)
         {
-            // Both endpoints resolve to ordinary mods, so everything below this point is identical
-            // for an addon - what an addon requires is mods, not other addons. An addon's parent is
-            // deliberately not part of this: it isn't returned here, and it's handled where the
-            // addon is offered instead.
-            var identifier = string.IsNullOrWhiteSpace(target.Guid) ? target.Id.ToString() : target.Guid;
-            var result = target.IsAddon
-                ? await AppServices.SpModApi.GetAddonDependenciesAsync($"{identifier}:{version.Version}", sptVersion)
-                : await AppServices.SpModApi.GetModDependenciesAsync($"{identifier}:{version.Version}", sptVersion);
-            nodes = result.Values.FirstOrDefault() ?? [];
-        }
-        catch (Exception)
-        {
-            // Rate limited, network error, or an unrecognized SPT version - skip the check.
-            return;
+            try
+            {
+                // Both endpoints resolve to ordinary mods, so everything below this point is identical
+                // for an addon - what an addon requires is mods, not other addons. An addon's parent is
+                // deliberately not part of this: it isn't returned here, and it's handled where the
+                // addon is offered instead.
+                var identifier = string.IsNullOrWhiteSpace(target.Guid) ? target.Id.ToString() : target.Guid;
+                var result = target.IsAddon
+                    ? await AppServices.SpModApi.GetAddonDependenciesAsync($"{identifier}:{version.Version}", sptVersion)
+                    : await AppServices.SpModApi.GetModDependenciesAsync($"{identifier}:{version.Version}", sptVersion);
+                nodes = result.Values.FirstOrDefault() ?? [];
+            }
+            catch (Exception ex) when (!item.Token.IsCancellationRequested)
+            {
+                if (failures == 0 && DownloadRetryPolicy.Default.PageDelay(ex, failures, item.Token) is { } wait)
+                {
+                    AppLog.Info("Dependencies", $"{target.Name} {version.Version}: dependency check failed ({ex.Message}); asking again in {wait.TotalSeconds:0}s");
+                    await Task.Delay(wait, item.Token);
+                    continue;
+                }
+
+                AppLog.Warn("Dependencies", $"{target.Name} {version.Version}: dependencies not checked: {ex.GetType().Name}: {ex.Message}");
+                item.DependenciesNotChecked = ApiProblems.Describe(ex);
+                return;
+            }
         }
 
         if (nodes.Count == 0) return;
@@ -1173,7 +1204,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         await AppServices.ModCache.EnsureLoadedAsync();
         var scanned = await Task.Run(() => InstalledScan.Run(installPath));
         var installedMatches = InstalledModCardViewModel.BuildFrom(
-            scanned, AppServices.ModCache.AllMods, sptVersion, AppServices.InstallManifest.Load().Mods,
+            scanned, AppServices.ModCache.AllMods, sptVersion, AppServices.InstallManifest.Snapshot().Mods,
             AppServices.Addons.AllAddons);
 
         // Every dependency node is a mod, so addon cards - whose ModId is an addon id - are left

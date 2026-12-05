@@ -78,20 +78,18 @@ public sealed partial class ModInstallService
     //
     private static List<FileFingerprint> Fingerprint(string installPath, IEnumerable<string> recorded)
     {
-        var prints = new List<FileFingerprint>();
+        var paths = recorded.ToList();
+        var prints = new FileFingerprint?[paths.Count];
 
-        foreach (var path in recorded)
+        Parallel.For(0, paths.Count, new ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
         {
             // CheckPlacedPath: a file this install just put in a new-file-only area (R17) needs its
             // fingerprint more than any - it is the only thing that lets a removal take it back out.
-            if (InstallPathGuard.CheckPlacedPath(installPath, path, out var full) is null
-                && FileFingerprint.Compute(full, path) is { } print)
-            {
-                prints.Add(print);
-            }
-        }
+            if (InstallPathGuard.CheckPlacedPath(installPath, paths[i], out var full) is null)
+                prints[i] = FileFingerprint.Compute(full, paths[i]);
+        });
 
-        return prints;
+        return [.. prints.OfType<FileFingerprint>()];
     }
 
     //

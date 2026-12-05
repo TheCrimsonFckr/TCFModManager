@@ -81,6 +81,12 @@ public partial class BrowseViewModel
     private void NextPage() => GoToPage(CurrentPage + 1);
 
     /// <summary>Replaces Results with exactly one page's worth of cards - never grows it, so only one page's thumbnails are ever in flight.</summary>
+    // The cards on screen, with what their install looked like when each was built.
+    private Dictionary<int, (ModCardViewModel Card, string Install)> _shownCards = [];
+
+    // Set only while ShowInstalledChange runs: cards that may be kept as they are.
+    private Dictionary<int, (ModCardViewModel Card, string Install)>? _reusePool;
+
     private void GoToPage(int page)
     {
         var sw = Stopwatch.StartNew();
@@ -94,9 +100,21 @@ public partial class BrowseViewModel
         var take = IsEndless ? Math.Max(0, _endlessShown - first) : PageSize;
 
         var cards = new List<ModCardViewModel>();
+        var shown = _endlessAppending ? new Dictionary<int, (ModCardViewModel, string)>(_shownCards) : [];
+        var reused = 0;
         foreach (var mod in _filtered.Skip(first).Take(take))
         {
             var installed = FindInstalledMatch(mod);
+            var install = InstallSignature(installed);
+
+            if (_reusePool is not null && _reusePool.TryGetValue(mod.Id, out var kept) && kept.Install == install && ReferenceEquals(kept.Card.Mod, mod))
+            {
+                kept.Card.RefreshPin(pins);
+                cards.Add(kept.Card);
+                shown[mod.Id] = kept;
+                reused++;
+                continue;
+            }
 
             var card = ModCardViewModel.From(
                 mod, installedVersion, installed, _selectedLines, AppServices.SptCatalog.Releases,
@@ -106,7 +124,11 @@ public partial class BrowseViewModel
 
             card.RefreshPin(pins);
             cards.Add(card);
+            shown[mod.Id] = (card, install);
+            _reusePool?.TryAdd(mod.Id, (card, install));
         }
+
+        _shownCards = shown;
 
         // Behind the startup panel the first page is built a couple of cards per frame (see
         // SearchAsync); with the page on screen it is replaced in one go, as it always was.
@@ -119,6 +141,11 @@ public partial class BrowseViewModel
             _startupFill.Cancel();
             foreach (var card in cards) Results.Add(card);
         }
+        else if (_reusePool is not null)
+        {
+            _startupFill.Cancel();
+            ItemsSync.Apply(Results, cards);
+        }
         else
         {
             _startupFill.Cancel();
@@ -126,6 +153,6 @@ public partial class BrowseViewModel
             foreach (var card in cards) Results.Add(card);
         }
 
-        AppLog.Debug("Browse", $"GoToPage: page {CurrentPage}/{TotalPages} rendered in {sw.ElapsedMilliseconds}ms");
+        AppLog.Debug("Browse", $"GoToPage: page {CurrentPage}/{TotalPages} rendered in {sw.ElapsedMilliseconds}ms{(_reusePool is null ? "" : $", {reused} of {cards.Count} card(s) kept")}");
     }
 }

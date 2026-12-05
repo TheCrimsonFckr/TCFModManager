@@ -59,17 +59,26 @@ public partial class PlayViewModel
         _quickPoll.Start();
     }
 
+    private static readonly StepTotals QuickTimes = new("Play", "QuickPoll", TimeSpan.FromMinutes(1));
+
     private void RefreshQuick(bool readProfiles)
     {
+        var timer = new StepTimer();
         var installPath = AppServices.SptEnvironment.InstallPath;
-        var settings = new SettingsService().Load();
+        var settings = new SettingsService().Snapshot();
+        timer.Lap("settings");
 
         Server = SptLaunchService.Describe(installPath, SptLaunchTarget.Server);
+        timer.Lap("server");
         Client = SptLaunchService.Describe(
             installPath, SptLaunchTarget.Client, sparesWindowless: GameCloser.SparesWindowless(settings, installPath));
+        timer.Lap("client");
 
         RefreshGame(installPath, settings);
+        timer.Lap("game");
         RefreshDirect(installPath, settings, readProfiles);
+        timer.Lap("profiles");
+        QuickTimes.Add(timer);
     }
 
     [RelayCommand(CanExecute = nameof(CanQuickPlay))]

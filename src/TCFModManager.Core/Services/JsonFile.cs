@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 
 namespace TCFModManager.Core.Services;
@@ -34,8 +35,38 @@ public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = nu
         }
     }
 
-    public void Write(T value) =>
+    public void Write(T value)
+    {
         SafeFile.Write(path, stream => JsonSerializer.Serialize(stream, value, options), keepBackups);
+        JsonFileCache.Forget(path);
+    }
+}
+
+//
+// OPEN-88 O9: what a store last loaded from its file, handed out again while the file's size and
+// last-write time are unchanged. Only for callers that read and never change what they are given;
+// load-change-save keeps using the store's own Load.
+//
+public static class JsonFileCache
+{
+    private static readonly ConcurrentDictionary<string, (long Length, DateTime Written, object Value)> Loaded =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    public static T Shared<T>(string path, Func<T> load) where T : class
+    {
+        var full = Path.GetFullPath(path);
+        var info = new FileInfo(full);
+        if (!info.Exists) return load();
+
+        if (Loaded.TryGetValue(full, out var hit) && hit.Length == info.Length && hit.Written == info.LastWriteTimeUtc && hit.Value is T value)
+            return value;
+
+        var loaded = load();
+        Loaded[full] = (info.Length, info.LastWriteTimeUtc, loaded);
+        return loaded;
+    }
+
+    public static void Forget(string path) => Loaded.TryRemove(Path.GetFullPath(path), out _);
 }
 
 public static class JsonFileOptions

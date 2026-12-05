@@ -223,7 +223,7 @@ public sealed class ModListStore
     public ModList? GetSnapshot() => Load().Snapshot;
 
     public IReadOnlySet<string> GetPins() =>
-        new HashSet<string>(Load().NeverAutoDisable, StringComparer.OrdinalIgnoreCase);
+        new HashSet<string>(JsonFileCache.Shared(_file.FilePath, Load).NeverAutoDisable, StringComparer.OrdinalIgnoreCase);
 
     public void SetPinned(IEnumerable<string> keys, bool pinned)
     {

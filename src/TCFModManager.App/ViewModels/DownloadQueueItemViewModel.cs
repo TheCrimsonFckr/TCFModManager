@@ -50,6 +50,9 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     // Whether the worker should resolve this item's dependency tree and offer to queue anything missing before downloading it. False for items added as a dependency of another queued item.
     public bool CheckDependencies { get; }
 
+    // Why the dependency check before the download couldn't be made, for the finished card; null when it was.
+    public string? DependenciesNotChecked { get; set; }
+
     //
     // Monitor mode: save the archive for the user to install instead of installing it. Fixed when
     // the item is queued, so changing the Options setting doesn't turn a queued install into a
@@ -403,6 +406,7 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
         UnpackedBytes = null;
         ArchivePath = null;
         Asked = false;
+        DependenciesNotChecked = null;
         SavedPath = null;
         Failure = null;
         Status = DownloadQueueItemStatus.Pending;

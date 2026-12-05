@@ -137,15 +137,19 @@ public static class AppLog
             System.IO.Directory.CreateDirectory(Directory);
             var file = CurrentFile;
 
-            while (Queue.TryDequeue(out var line))
+            var batch = new System.Text.StringBuilder();
+            while (!Queue.IsEmpty)
             {
+                batch.Clear();
+                while (batch.Length < 64 * 1024 && Queue.TryDequeue(out var line)) batch.Append(line).Append(Environment.NewLine);
+
                 try
                 {
-                    await File.AppendAllTextAsync(file, line + Environment.NewLine).ConfigureAwait(false);
+                    await File.AppendAllTextAsync(file, batch.ToString()).ConfigureAwait(false);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    // Drop this line and carry on rather than spinning on a locked file.
+                    // Drop this batch and carry on rather than spinning on a locked file.
                 }
             }
         }

@@ -26,15 +26,18 @@ public partial class DependenciesPage : Page
         AddHandler(PreviewMouseWheelEvent, new MouseWheelEventHandler(Page_PreviewMouseWheel), true);
     }
 
+    private readonly Services.SeenInstall _seen = new();
+
     // Dependencies resolve on first open only - re-navigating reuses them, and Refresh re-runs them.
-    // Conflicts are rechecked on every open: they come from the install alone and change as soon as a
-    // mod is installed, disabled or removed elsewhere in the app.
+    // Conflicts are rechecked on an open when the install has changed since the last one: they come
+    // from the install alone and change as soon as a mod is installed, disabled or removed elsewhere.
     private async void DependenciesPage_Loaded(object sender, RoutedEventArgs e)
     {
         if (ViewModel.IsBusy) return;
 
-        if (ViewModel.HasLoaded) await ViewModel.RefreshConflictsCommand.ExecuteAsync(null);
-        else await ViewModel.RefreshCommand.ExecuteAsync(null);
+        var changed = await _seen.ChangedAsync();
+        if (!ViewModel.HasLoaded) await ViewModel.RefreshCommand.ExecuteAsync(null);
+        else if (changed) await ViewModel.RefreshConflictsCommand.ExecuteAsync(null);
     }
 
     // Lets the wheel scroll the dependency tree from anywhere on the page, not just while

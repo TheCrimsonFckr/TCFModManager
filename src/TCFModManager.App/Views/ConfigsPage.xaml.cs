@@ -42,12 +42,15 @@ public partial class ConfigsPage : Page
 
     private ScrollViewer? FormScroll() => FormList.Template?.FindName("FormScroll", FormList) as ScrollViewer;
 
+    private readonly Services.SeenInstall _seen = new();
+
     private async void ConfigsPage_Loaded(object sender, RoutedEventArgs e)
     {
         // NavigationCacheMode is Required, so this page instance survives navigating away and back.
-        // Rescanning every time would re-walk the whole install for nothing; the Rescan button is
-        // there for when it's actually wanted.
-        if (_scanned) return;
+        // It scans again on an open only when the install has changed since the last one, and never
+        // over unsaved edits; the Rescan button is there for anything else.
+        var changed = await _seen.ChangedAsync();
+        if (_scanned && (!changed || ViewModel.HasDirty)) return;
 
         _scanned = true;
         await ViewModel.ScanCommand.ExecuteAsync(null);

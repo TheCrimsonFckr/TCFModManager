@@ -12,5 +12,9 @@ public sealed class SettingsService
 
     public AppSettings Load() => _file.Read() ?? new AppSettings();
 
+    /// <summary>The settings as last loaded while settings.json is unchanged, for reading only - never change
+    /// what this returns; Load is for load-change-save.</summary>
+    public AppSettings Snapshot() => JsonFileCache.Shared(_file.FilePath, Load);
+
     public void Save(AppSettings settings) => _file.Write(settings);
 }

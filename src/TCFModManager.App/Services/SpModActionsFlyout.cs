@@ -32,6 +32,7 @@ internal static class SpModActionsFlyout
     private const double Chrome = 10 + BarHeight;
 
     private static Window? _window;
+    private static readonly DispatcherTimer IdleClose = new() { Interval = TimeSpan.FromMinutes(5) };
     private static Border? _host;
     private static ProgressRing? _ring;
     private static TextBlock? _failed;
@@ -115,6 +116,7 @@ internal static class SpModActionsFlyout
         ShowLoading();
 
         AppLog.Debug("SpModActions", $"loading {page}");
+        if (core.IsSuspended) core.Resume();
         core.Navigate(page.AbsoluteUri);
     }
 
@@ -272,8 +274,16 @@ internal static class SpModActionsFlyout
             owner.PreviewMouseDown += SwallowWhileOpen;
             owner.PreviewMouseUp += SwallowRelease;
         }
+        window.IsVisibleChanged += (_, _) => _ = RestAsync(window.IsVisible);
         window.Closed += (_, _) =>
         {
+            IdleClose.Stop();
+            if (window.Owner is { } owner)
+            {
+                owner.PreviewMouseDown -= SwallowWhileOpen;
+                owner.PreviewMouseUp -= SwallowRelease;
+            }
+
             _view?.Dispose();
             _window = null;
             _host = null;
@@ -289,6 +299,50 @@ internal static class SpModActionsFlyout
 
         _window = window;
         return window;
+    }
+
+    // OPEN-88 MEM2: hidden, the web view drops to low memory and is suspended; after five minutes
+    // hidden the window closes, which disposes it. The next Open builds it again.
+    private static async Task RestAsync(bool shown)
+    {
+        if (shown)
+        {
+            IdleClose.Stop();
+            if (_view?.CoreWebView2 is not { } awake) return;
+            if (awake.IsSuspended) awake.Resume();
+            awake.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Normal;
+            return;
+        }
+
+        if (!IdleClose.IsEnabled)
+        {
+            IdleClose.Tick -= CloseIdle;
+            IdleClose.Tick += CloseIdle;
+            IdleClose.Start();
+        }
+
+        if (_view?.CoreWebView2 is not { } core) return;
+
+        try
+        {
+            core.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low;
+            var suspended = await core.TrySuspendAsync();
+            AppLog.Debug("SpModActions", $"hidden: {(suspended ? "suspended" : "not suspended")}");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
+        {
+            AppLog.Debug("SpModActions", $"could not suspend the web view: {ex.Message}");
+        }
+    }
+
+    private static void CloseIdle(object? sender, EventArgs e)
+    {
+        IdleClose.Stop();
+        if (_window is { IsVisible: false } window)
+        {
+            AppLog.Debug("SpModActions", "closed after 5 minutes hidden");
+            window.Close();
+        }
     }
 
     private static void Dismiss(Window window)

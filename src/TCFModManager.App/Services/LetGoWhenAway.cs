@@ -44,6 +44,6 @@ public static class LetGoWhenAway
         GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
 
         AppLog.Info("Memory", "let go after 5 minutes away");
-        MemoryLog.Write("after letting go");
+        MemoryLog.Write("released");
     }
 }

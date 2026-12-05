@@ -21,8 +21,18 @@ public sealed class ModInstallManifestService
 
     public ModInstallManifest Load()
     {
-        lock (Sync) return _file.Read() ?? new ModInstallManifest();
+        lock (Sync)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var manifest = _file.Read() ?? new ModInstallManifest();
+            AppLog.Debug("Manifest", $"read {(File.Exists(_file.FilePath) ? new FileInfo(_file.FilePath).Length : 0)} bytes in {clock.Elapsed.TotalMilliseconds:0} ms");
+            return manifest;
+        }
     }
+
+    /// <summary>The manifest as last loaded while installedMods.json is unchanged, for reading only - never
+    /// change what this returns; Change/ChangeIf are for changes.</summary>
+    public ModInstallManifest Snapshot() => JsonFileCache.Shared(_file.FilePath, Load);
 
     public bool ChangeIf(Func<ModInstallManifest, bool> change)
     {

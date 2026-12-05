@@ -68,19 +68,10 @@ public partial class BrowseViewModel : LocalizedViewModel
         // Category and SPT version are resolved later: both lists are built from the catalog, and
         // neither exists yet - see EnsureCategoryOptionsBuilt/EnsureSptVersionOptionsBuilt.
 
-        // Refreshes each card's install/update status dot once a queued install completes.
-        AppServices.DownloadQueue.ItemInstalled += async (_, _) =>
-        {
-            await RefreshInstalledIndexAsync();
-            ShowInstalledChange();
-        };
-
-        // Refreshes the status dots when a mod is removed from the Installed page.
-        InstalledViewModel.ModRemoved += async (_, _) =>
-        {
-            await RefreshInstalledIndexAsync();
-            ShowInstalledChange();
-        };
+        // Refreshes each card's install/update status dot once a queued install completes, and when
+        // a mod is removed from the Installed page - once the queue has gone quiet (OPEN-88 O2).
+        AppServices.DownloadQueue.ItemInstalled += async (_, _) => await RefreshAfterInstallChangeAsync();
+        InstalledViewModel.ModRemoved += async (_, _) => await RefreshAfterInstallChangeAsync();
 
         //
         // The update watcher swapped fresh listings into the catalog. The cards on screen still

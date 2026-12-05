@@ -15,14 +15,27 @@ public partial class AuthorPage : Page
         InitializeComponent();
         DataContext = ViewModel;
 
-        // A request while this page is already on screen (another author's name clicked from here).
-        AppNavigation.AuthorRequested += async (_, _) =>
+        Unloaded += (_, _) =>
         {
-            if (IsLoaded) await LoadPendingAsync();
+            AppNavigation.AuthorRequested -= OnAuthorRequested;
+            ViewModel.Detach();
         };
     }
 
-    private async void AuthorPage_Loaded(object sender, RoutedEventArgs e) => await LoadPendingAsync();
+    private async void AuthorPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        AppNavigation.AuthorRequested -= OnAuthorRequested;
+        AppNavigation.AuthorRequested += OnAuthorRequested;
+        ViewModel.Attach();
+
+        await LoadPendingAsync();
+    }
+
+    // A request while this page is already on screen (another author's name clicked from here).
+    private async void OnAuthorRequested(object? sender, EventArgs e)
+    {
+        if (IsLoaded) await LoadPendingAsync();
+    }
 
     private async Task LoadPendingAsync()
     {
