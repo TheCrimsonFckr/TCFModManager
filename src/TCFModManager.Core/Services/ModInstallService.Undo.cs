@@ -14,7 +14,10 @@ public sealed partial class ModInstallService
     // Undo for a removal made as part of a batch (OPEN-31 R2): puts back folder's removal and every
     // other removal in its batch, the lead first. A removal outside any batch is undone on its own.
     //
-    public UndoResult UndoRemovalBatch(string installPath, string folder)
+    public UndoResult UndoRemovalBatch(string installPath, string folder) =>
+        InstallGate.Run(InstallWork.Undo, null, () => UndoRemovalBatchInside(installPath, folder));
+
+    private UndoResult UndoRemovalBatchInside(string installPath, string folder)
     {
         var batch = RemovedMods.BatchOf(installPath, folder);
         if (batch.Count == 0) return UndoRemoval(installPath, folder);
@@ -34,7 +37,10 @@ public sealed partial class ModInstallService
         return new UndoResult(ran, putBack, blocked);
     }
 
-    public UndoResult UndoRemoval(string installPath, string folder)
+    public UndoResult UndoRemoval(string installPath, string folder) =>
+        InstallGate.Run(InstallWork.Undo, null, () => UndoRemovalInside(installPath, folder));
+
+    private UndoResult UndoRemovalInside(string installPath, string folder)
     {
         EnsureInstallNotInUse(ModInstallAction.Undo, installPath);
         RecoverInterruptedInstalls(installPath);
@@ -109,10 +115,11 @@ public sealed partial class ModInstallService
         // 5. The record.
         if (log.Record is { } record)
         {
-            var manifest = manifestService.Load();
-            manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
-            manifest.Mods.Add(record);
-            manifestService.Save(manifest);
+            manifestService.Change(manifest =>
+            {
+                manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
+                manifest.Mods.Add(record);
+            });
             _uninstalled.Forget(record.ModId, record.IsAddon);
         }
 

@@ -1877,6 +1877,10 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>{0} {1} was only partly installed - {2} of {3} files were placed before this failed: {4} Close SPT and its server, then install it again.</value>
     <comment>{0} mod name, {1} version, {2} and {3} file counts, {4} the reason Windows gave (arrives in the system's language).</comment>
   </data>
+  <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
+    <value>{0} was only partly removed - {1} couldn't be moved: {2} Close anything using it, then remove it again. Undo puts back what already moved.</value>
+    <comment>OPEN-86 M5: {0} mod name, {1} the folder or file that could not be moved, {2} the reason Windows gave (arrives in the system's language).</comment>
+  </data>
   <data name="ModInstall_DownloadIncompleteFormat" xml:space="preserve">
     <value>The download stopped early - {0} of {1} arrived, so the archive was incomplete and nothing was installed. Retry it; if it keeps stopping, sp-mod.com's file server is cutting the transfer short.</value>
     <comment>{0} and {1} are byte sizes, or the Common_UnknownAmount phrase.</comment>
@@ -8329,6 +8333,22 @@ The details are in the log:
     <value>{0} files it replaced were kept, to put back if it's removed.</value>
     <comment>{0} is a count. Added to a finished install's status line.</comment>
   </data>
+  <data name="Downloads_PreviousLeftBehind_one" xml:space="preserve">
+    <value>1 file of the old version couldn't be moved out, so it's marked partly installed. Install it again to finish.</value>
+    <comment>OPEN-86 M2: {0} is a count. Added to a finished update's status line: files of the previous version that could not be moved out are still recorded.</comment>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_other" xml:space="preserve">
+    <value>{0} files of the old version couldn't be moved out, so it's marked partly installed. Install it again to finish.</value>
+    <comment>OPEN-86 M2: {0} is a count. Added to a finished update's status line: files of the previous version that could not be moved out are still recorded.</comment>
+  </data>
+  <data name="Downloads_ChangedMovedOut_one" xml:space="preserve">
+    <value>1 DLL you had changed isn't in this version, so it went with the old one. Going back brings it back.</value>
+    <comment>OPEN-86 M12: {0} is a count. Added to a finished update's status line: DLLs the user changed that the new version does not ship were held with the old version.</comment>
+  </data>
+  <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
+    <value>{0} DLLs you had changed aren't in this version, so they went with the old one. Going back brings them back.</value>
+    <comment>OPEN-86 M12: {0} is a count. Added to a finished update's status line: DLLs the user changed that the new version does not ship were held with the old version.</comment>
+  </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Undo a removal ({0})</value>
     <comment>Undo button text when more than one removal can be undone; opens a menu to pick one. {0} is how many.</comment>
@@ -9159,6 +9179,34 @@ See Dependencies and Conflicts.</value>
   <data name="Downloads_WaitingForSptFormat" xml:space="preserve">
     <value>Downloaded - waiting for {0} to close</value>
     <comment>OPEN-67: card status while the downloaded archive waits for SPT to stop running from the install. {0} is the list of running executables.</comment>
+  </data>
+  <data name="InstallGate_WaitingInstallFormat" xml:space="preserve">
+    <value>Waiting for the install of {0} to finish</value>
+    <comment>OPEN-86 M1: status while a change to the install waits its turn behind an install. {0} is the mod.</comment>
+  </data>
+  <data name="InstallGate_WaitingRemoveFormat" xml:space="preserve">
+    <value>Waiting for the removal of {0} to finish</value>
+    <comment>OPEN-86 M1: status while a change waits behind a removal. {0} is the mod.</comment>
+  </data>
+  <data name="InstallGate_WaitingGoBackFormat" xml:space="preserve">
+    <value>Waiting for {0} to finish going back to its earlier version</value>
+    <comment>OPEN-86 M1: status while a change waits behind going back to an earlier version. {0} is the mod.</comment>
+  </data>
+  <data name="InstallGate_WaitingApplyListFormat" xml:space="preserve">
+    <value>Waiting for the mod list {0} to finish applying</value>
+    <comment>OPEN-86 M1: status while a change waits behind a mod list being applied. {0} is the list.</comment>
+  </data>
+  <data name="InstallGate_WaitingDisable" xml:space="preserve">
+    <value>Waiting for mods to finish being disabled</value>
+    <comment>OPEN-86 M1: status while a change waits behind mods being disabled.</comment>
+  </data>
+  <data name="InstallGate_WaitingEnable" xml:space="preserve">
+    <value>Waiting for mods to finish being enabled</value>
+    <comment>OPEN-86 M1: status while a change waits behind mods being enabled.</comment>
+  </data>
+  <data name="InstallGate_WaitingOther" xml:space="preserve">
+    <value>Waiting for another change to the install to finish</value>
+    <comment>OPEN-86 M1: status while a change waits behind an undo or another change to the install.</comment>
   </data>
   <data name="Downloads_RetryingFormat" xml:space="preserve">
     <value>The connection dropped - trying again in {0:0} s</value>
@@ -12413,10 +12461,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Installed_GoBack" xml:space="preserve">
     <value>Go back</value>
     <comment>Button in the question before going back to an earlier version.</comment>
-  </data>
-  <data name="Installed_GoBackWaitForInstall" xml:space="preserve">
-    <value>An install is running on the Downloads page. Go back once it has finished.</value>
-    <comment>Status line when going back is asked for while the download queue installs something.</comment>
   </data>
   <data name="Installed_WentBackFormat" xml:space="preserve">
     <value>{0} is back to {1}.</value>

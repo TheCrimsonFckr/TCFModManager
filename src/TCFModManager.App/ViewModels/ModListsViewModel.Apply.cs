@@ -49,6 +49,15 @@ public partial class ModListsViewModel
 
     private bool CanApply => !IsBusy && _preview is not null && !HasUnsavedChanges && _applyBlockers.Count == 0;
 
+    private void WaitingForInstall(InstallGateHolder holder) => StatusMessage = ModInstallWording.Waiting(holder);
+
+    private Task<ModDisableOutcome> RevertMovesAsync(IReadOnlyList<ModMove> moves) =>
+        InstallGate.RunAsync(
+            InstallWork.Undo,
+            null,
+            () => Task.FromResult(ModDisableService.Revert(moves, AppServices.SptEnvironment.InstallPath)),
+            WaitingForInstall);
+
     //
     // Applies the previewed plan. The preview is reused rather than rebuilt, so what runs is what
     // was shown - a rescan in between would silently change it.
@@ -78,7 +87,7 @@ public partial class ModListsViewModel
         {
             var shown = StatusMessage;
             var checking = new Progress<ModListCheckProgress>(p => StatusMessage = CheckStatus(p, shown));
-            var result = await _service.ApplyAsync(preview, ModListPrompts.Default, checking: checking);
+            var result = await _service.ApplyAsync(preview, ModListPrompts.Default, checking: checking, waiting: WaitingForInstall);
 
             // SPT started between the last check and the click: nothing was changed, so the plan
             // stays up with Apply greyed out until it is closed again.
@@ -109,7 +118,7 @@ public partial class ModListsViewModel
 
             if (result.Moves.Count > 0)
             {
-                undone = ModDisableService.Revert(result.Moves, AppServices.SptEnvironment.InstallPath).Moved.Count;
+                undone = (await RevertMovesAsync(result.Moves)).Moved.Count;
             }
 
             var putBack = undone switch
@@ -246,7 +255,7 @@ public partial class ModListsViewModel
             }
             else
             {
-                if (result.Moves.Count > 0) ModDisableService.Revert(result.Moves, AppServices.SptEnvironment.InstallPath);
+                if (result.Moves.Count > 0) await RevertMovesAsync(result.Moves);
                 StatusMessage = Text(Strings.ModLists_UndoFailedFormat, ModListProblems.Describe(result));
             }
 

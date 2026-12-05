@@ -34,6 +34,17 @@ public static class ModInstallWording
         _ => Strings.Install_StageDone,
     };
 
+    public static string Waiting(InstallGateHolder holder) => (holder.Work, holder.Name) switch
+    {
+        (InstallWork.Install, { Length: > 0 } name) => Text(Strings.InstallGate_WaitingInstallFormat, name),
+        (InstallWork.Remove, { Length: > 0 } name) => Text(Strings.InstallGate_WaitingRemoveFormat, name),
+        (InstallWork.GoBack, { Length: > 0 } name) => Text(Strings.InstallGate_WaitingGoBackFormat, name),
+        (InstallWork.ApplyList, { Length: > 0 } name) => Text(Strings.InstallGate_WaitingApplyListFormat, name),
+        (InstallWork.Disable, _) => Strings.InstallGate_WaitingDisable,
+        (InstallWork.Enable, _) => Strings.InstallGate_WaitingEnable,
+        _ => Strings.InstallGate_WaitingOther,
+    };
+
     private static string Text(string format, params object?[] values) =>
         LocalizationService.Text(format, values);
 }

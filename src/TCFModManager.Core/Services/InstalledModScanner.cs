@@ -86,6 +86,9 @@ public static partial class InstalledModScanner
         var results = new List<InstalledMod>();
         if (string.IsNullOrWhiteSpace(installPath) || !Directory.Exists(installPath)) return results;
 
+        var clock = Stopwatch.StartNew();
+        DllReadCache.TakeCounts();
+
         foreach (var container in DisabledModPaths.ClientContainers(installPath))
         {
             var isPatcher = DisabledModPaths.IsPatcherContainer(container);
@@ -98,6 +101,9 @@ public static partial class InstalledModScanner
             ScanServerFolder(installPath, container, results, disabled: false, owners);
             ScanServerFolder(installPath, DisabledModPaths.Disabled(container), results, disabled: true, owners);
         }
+
+        var (cached, read) = DllReadCache.TakeCounts();
+        AppLog.Debug("Scan", $"{results.Count} mod(s) in {clock.ElapsedMilliseconds}ms; DLL reads: {read} from disk, {cached} cached");
 
         return results;
     }
@@ -301,7 +307,7 @@ public static partial class InstalledModScanner
             {
                 try
                 {
-                    using var stream = File.OpenRead(packageJsonPath);
+                    using var stream = ModAssemblyMetadata.OpenShared(packageJsonPath);
                     using var doc = JsonDocument.Parse(stream);
                     var root2 = doc.RootElement;
 
@@ -493,7 +499,10 @@ public static partial class InstalledModScanner
         }
     }
 
-    private static string? TryGetFileVersion(string dllPath)
+    private static string? TryGetFileVersion(string dllPath) =>
+        DllReadCache.Get("fileversion", dllPath, FileVersionFromDisk);
+
+    private static string? FileVersionFromDisk(string dllPath)
     {
         try
         {

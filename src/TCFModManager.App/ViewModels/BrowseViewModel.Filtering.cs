@@ -31,6 +31,7 @@ public partial class BrowseViewModel
         var (publishedFrom, publishedUntil) = DateRangeFilter.Window(SelectedPublishedRange.Value, DateTime.Today, PublishedFrom, PublishedUntil);
         var (updatedFrom, updatedUntil) = DateRangeFilter.Window(SelectedUpdatedRange.Value, DateTime.Today, UpdatedFrom, UpdatedUntil);
         var sptForDates = AppServices.SptEnvironment.InstalledVersion;
+        AppServices.OlderVersions.Look(AppServices.ModCache.AllMods);
 
         // OPEN-36 D1/D7: a mod also matches when one of its addons does. Its other filters still
         // apply to it, so a hidden mod doesn't come back through its addons (D5).
@@ -172,7 +173,7 @@ public partial class BrowseViewModel
 
     private static bool MatchesSptVersionFilter(Mod mod, List<(int Major, int Minor)> selectedLines)
     {
-        var versions = mod.Versions ?? [];
+        var versions = AppServices.OlderVersions.VersionsOf(mod);
         if (versions.Count == 0 || selectedLines.Count == 0) return true;
 
         var readable = versions

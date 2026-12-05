@@ -152,9 +152,12 @@ public sealed class InstallJournal
                 var missing = record.Files.Where(f => !File.Exists(Resolve(installPath, f))).ToList();
                 if (missing.Count > 0 && !record.Incomplete)
                 {
-                    manifest.Mods.Remove(record);
-                    manifest.Mods.Add(MarkedIncomplete(record));
-                    manifestService.Save(manifest);
+                    var marked = MarkedIncomplete(record);
+                    manifestService.Change(m =>
+                    {
+                        m.Mods.RemoveAll(r => r.ModId == marked.ModId && r.IsAddon == marked.IsAddon);
+                        m.Mods.Add(marked);
+                    });
                     recovered.Add(record.Name);
 
                     AppLog.Warn("Install",
@@ -189,9 +192,11 @@ public sealed class InstallJournal
                 Slug = record?.Slug,
             };
 
-            manifest.Mods.RemoveAll(m => m.ModId == entry.ModId && m.IsAddon == entry.IsAddon);
-            manifest.Mods.Add(made);
-            manifestService.Save(manifest);
+            manifestService.Change(m =>
+            {
+                m.Mods.RemoveAll(r => r.ModId == entry.ModId && r.IsAddon == entry.IsAddon);
+                m.Mods.Add(made);
+            });
             recovered.Add(entry.Name);
 
             AppLog.Warn("Install",

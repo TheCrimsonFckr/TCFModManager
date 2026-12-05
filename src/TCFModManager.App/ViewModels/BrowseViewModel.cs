@@ -94,6 +94,8 @@ public partial class BrowseViewModel : LocalizedViewModel
 
         AppServices.ModCache.CatalogChanged += async (_, _) => await RefreshAfterUpdateCheckAsync();
 
+        AppServices.OlderVersions.Found += async (_, _) => await RefreshAfterUpdateCheckAsync();
+
         // Before the subscription below, so applying a saved default doesn't count as a change.
         SavedFilterDefaults.ApplyAttributes(AttributeOptions, _defaults?.Attributes);
 

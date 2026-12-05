@@ -92,13 +92,18 @@ public partial class InstalledViewModel
         IsBusy = true;
         try
         {
-            var timestamp = DateTimeOffset.UtcNow;
-            foreach (var pair in pairs)
+            await Gated(InstallWork.SortOutDuplicate, mod.DisplayTitle, () =>
             {
-                var outcome = ModDisableService.ResolveDuplicate(installPath, pair, keepEnabled, timestamp);
-                moves.AddRange(outcome.Moved);
-                failed.AddRange(outcome.Failed);
-            }
+                var timestamp = DateTimeOffset.UtcNow;
+                foreach (var pair in pairs)
+                {
+                    var outcome = ModDisableService.ResolveDuplicate(installPath, pair, keepEnabled, timestamp);
+                    moves.AddRange(outcome.Moved);
+                    failed.AddRange(outcome.Failed);
+                }
+
+                return Task.CompletedTask;
+            });
         }
         catch (ModInstallException ex)
         {
@@ -141,7 +146,8 @@ public partial class InstalledViewModel
         string message;
         try
         {
-            var outcome = ModDisableService.Revert(_lastMoves, AppServices.SptEnvironment.InstallPath);
+            var undoing = _lastMoves;
+            var outcome = await Gated(InstallWork.Undo, null, () => Task.FromResult(ModDisableService.Revert(undoing, AppServices.SptEnvironment.InstallPath)));
             var put = Strings.Installed_Undone(outcome.Moved.Count);
             message = outcome.Failed.Count == 0 ? put : Sentences(put, DescribeFailures(outcome.Failed));
         }
@@ -236,18 +242,21 @@ public partial class InstalledViewModel
 
         IsBusy = true;
 
-        // A copy of the SPT profiles first, when they changed since the last one (OPEN-12 F4). Not
-        // while SPT runs from the install: the move is refused then, and the server is mid-save.
-        if (AppServices.SptEnvironment.InstallPath is { Length: > 0 } profilesOf
-            && ModInstallService.RunningBlockers(profilesOf).Count == 0)
-        {
-            await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(profilesOf, ProfileBackups.BeforeDisable));
-        }
-
         ModDisableOutcome outcome;
         try
         {
-            outcome = ModDisableService.Apply(entries, disable, AppServices.SptEnvironment.InstallPath);
+            outcome = await Gated(disable ? InstallWork.Disable : InstallWork.Enable, null, async () =>
+            {
+                // A copy of the SPT profiles first, when they changed since the last one (OPEN-12 F4). Not
+                // while SPT runs from the install: the move is refused then, and the server is mid-save.
+                if (AppServices.SptEnvironment.InstallPath is { Length: > 0 } profilesOf
+                    && ModInstallService.RunningBlockers(profilesOf).Count == 0)
+                {
+                    await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(profilesOf, ProfileBackups.BeforeDisable));
+                }
+
+                return ModDisableService.Apply(entries, disable, AppServices.SptEnvironment.InstallPath);
+            });
         }
         catch (ModInstallException ex)
         {

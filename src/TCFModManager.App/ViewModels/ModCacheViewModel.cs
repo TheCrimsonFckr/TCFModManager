@@ -15,6 +15,12 @@ public partial class ModCacheViewModel : LocalizedViewModel
     private readonly ModCacheStore _store = new();
     private Task<List<Mod>>? _loadTask;
 
+    private static readonly TimeSpan ReadAgainAfter = TimeSpan.FromMinutes(20);
+
+    private DateTimeOffset _catalogReadAt;
+    private DateTimeOffset _lastBackgroundStart;
+    private Task? _backgroundRead;
+
     [ObservableProperty]
     private bool _isLoading;
 
@@ -59,7 +65,19 @@ public partial class ModCacheViewModel : LocalizedViewModel
     {
         if (_loadTask is { IsFaulted: true } or { IsCanceled: true }) _loadTask = null;
         _loadTask ??= LoadAsync(CancellationToken.None);
+        if (IsLoaded) ReadAgainIfOld();
         return ct.CanBeCanceled ? _loadTask.WaitAsync(ct) : _loadTask;
+    }
+
+    private void ReadAgainIfOld()
+    {
+        if (IsLoading || _backgroundRead is { IsCompleted: false }) return;
+
+        var now = DateTimeOffset.UtcNow;
+        if (now - _catalogReadAt < ReadAgainAfter || now - _lastBackgroundStart < ReadAgainAfter) return;
+
+        AppLog.Info("Catalog", $"catalog read {(int)(now - _catalogReadAt).TotalMinutes} min ago; reading it again in the background");
+        _backgroundRead = RefreshInBackgroundAsync(CancellationToken.None);
     }
 
     // Forces a fresh live fetch of the catalog, driving IsLoading/LoadedCount/TotalCount for the loading overlay.
@@ -81,7 +99,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Debug("Catalog", $"RefreshAsync: live fetch done, {mods.Count} mods");
             AllMods = mods;
             MarkRead();
-            _ = Task.Run(() => _store.Save(mods), CancellationToken.None);
+            var readAt = _catalogReadAt = DateTimeOffset.UtcNow;
+            _ = Task.Run(() => _store.Save(mods, readAt), CancellationToken.None);
 
             // Replace the memoized task so future EnsureLoadedAsync calls see this fresh fetch.
             _loadTask = Task.FromResult(mods);
@@ -126,7 +145,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
         AllMods = patched;
         _loadTask = Task.FromResult(patched);
-        _ = Task.Run(() => _store.Save(patched));
+        var readAt = _catalogReadAt;
+        _ = Task.Run(() => _store.Save(patched, readAt));
 
         AppLog.Debug("Catalog", $"Patch: replaced {replaced} of {fresh.Count} fetched listings");
         return true;
@@ -148,7 +168,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
         var grown = AllMods.Concat(added).ToList();
         AllMods = grown;
         _loadTask = Task.FromResult(grown);
-        _ = Task.Run(() => _store.Save(grown));
+        var readAt = _catalogReadAt;
+        _ = Task.Run(() => _store.Save(grown, readAt));
 
         AppLog.Debug("Catalog", $"AddNew: added {added.Count} new listings");
         return true;
@@ -170,7 +191,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Debug("Catalog", $"LoadAsync: disk cache hit, {cached.Mods.Count} mods");
             AllMods = cached.Mods;
             SetLastRead(cached.FetchedAt);
-            _ = RefreshInBackgroundAsync(ct);
+            _catalogReadAt = cached.FetchedAt;
+            _backgroundRead = RefreshInBackgroundAsync(ct);
             return cached.Mods;
         }
 
@@ -192,9 +214,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Debug("Catalog", $"LoadAsync: live fetch done, {mods.Count} mods");
             AllMods = mods;
             MarkRead();
+            var readAt = _catalogReadAt = DateTimeOffset.UtcNow;
 
             // Save off the UI thread.
-            _ = Task.Run(() => _store.Save(mods), CancellationToken.None);
+            _ = Task.Run(() => _store.Save(mods, readAt), CancellationToken.None);
 
             return mods;
         }
@@ -207,6 +230,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     private async Task RefreshInBackgroundAsync(CancellationToken ct)
     {
+        _lastBackgroundStart = DateTimeOffset.UtcNow;
+
         try
         {
             var fresh = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
@@ -214,7 +239,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AllMods = fresh;
             MarkRead();
             _loadTask = Task.FromResult(fresh);
-            _store.Save(fresh);
+            _catalogReadAt = DateTimeOffset.UtcNow;
+            _store.Save(fresh, _catalogReadAt);
 
             AppLog.Info("Catalog", $"background refresh: {fresh.Count} mods, {(changed ? "changed since the disk cache" : "unchanged")}");
             if (changed) RaiseCatalogChanged();
@@ -246,6 +272,6 @@ public partial class ModCacheViewModel : LocalizedViewModel
         else dispatcher.BeginInvoke(() => CatalogChanged?.Invoke(this, EventArgs.Empty));
     }
 
-    // Raised on the UI thread when the background refresh at launch replaces the disk-cached catalog with a different one.
+    // Raised on the UI thread when a background read replaces the catalog with a different one.
     public event EventHandler? CatalogChanged;
 }

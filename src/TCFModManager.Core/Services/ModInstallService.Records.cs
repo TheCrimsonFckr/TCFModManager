@@ -18,33 +18,36 @@ public sealed partial class ModInstallService
         List<string>? emptyFolders = null,
         IEnumerable<string>? createdFolders = null)
     {
-        var current = manifestService.Load();
+        InstalledModRecord? record = null;
 
-        var record = new InstalledModRecord
+        manifestService.Change(current =>
         {
-            ModId = target.Id,
-            IsAddon = target.IsAddon,
-            Guid = target.Guid,
-            Name = target.Name,
-            VersionId = version.Id,
-            Version = version.Version ?? "unknown",
-            InstalledAt = DateTimeOffset.UtcNow,
-            Files = placedFiles,
-            Folders = InstalledModFolders.FromPlacedFiles(placedFiles),
-            Incomplete = incomplete,
-            Fingerprints = fingerprints,
-            InstallPath = InstallStamp.Of(installPath),
-            Overwrote = overwrote,
-            EmptyFolders = emptyFolders ?? [],
-            CreatedFolders = [.. (createdFolders ?? []).Order(StringComparer.OrdinalIgnoreCase)],
-            Slug = target.IsAddon ? target.Slug ?? current.Mods.FirstOrDefault(target.Matches)?.Slug : null,
-            FitOverride = target.IsAddon && !string.IsNullOrWhiteSpace(target.FitOverride) ? target.FitOverride.Trim() : null,
-        };
+            record = new InstalledModRecord
+            {
+                ModId = target.Id,
+                IsAddon = target.IsAddon,
+                Guid = target.Guid,
+                Name = target.Name,
+                VersionId = version.Id,
+                Version = version.Version ?? "unknown",
+                InstalledAt = DateTimeOffset.UtcNow,
+                Files = placedFiles,
+                Folders = InstalledModFolders.FromPlacedFiles(placedFiles),
+                Incomplete = incomplete,
+                Fingerprints = fingerprints,
+                InstallPath = InstallStamp.Of(installPath),
+                Overwrote = overwrote,
+                EmptyFolders = emptyFolders ?? [],
+                CreatedFolders = [.. (createdFolders ?? []).Order(StringComparer.OrdinalIgnoreCase)],
+                Slug = target.IsAddon ? target.Slug ?? current.Mods.FirstOrDefault(target.Matches)?.Slug : null,
+                FitOverride = target.IsAddon && !string.IsNullOrWhiteSpace(target.FitOverride) ? target.FitOverride.Trim() : null,
+            };
 
-        current.Mods.RemoveAll(target.Matches);
-        current.Mods.Add(record);
-        manifestService.Save(current);
-        _uninstalled.Forget(record.ModId, record.IsAddon);
+            current.Mods.RemoveAll(target.Matches);
+            current.Mods.Add(record);
+        });
+
+        _uninstalled.Forget(record!.ModId, record.IsAddon);
 
         return record;
     }

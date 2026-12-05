@@ -20,14 +20,28 @@ public sealed partial class ModInstallService
     // OPEN-12 F7 - <paramref name="downloadedArchive"/>: the version's archive, already downloaded
     // (the queue downloads up to three ahead of the one installing). Read where it is - not moved or
     // deleted, that is the caller's - and nothing is downloaded.
-    public async Task<ModInstallResult> InstallAsync(
+    public Task<ModInstallResult> InstallAsync(
         InstallTarget target,
         ModVersion version,
         string installPath,
         IProgress<ModInstallProgress>? status = null,
         IProgress<double>? downloadProgress = null,
         CancellationToken ct = default,
-        string? downloadedArchive = null)
+        string? downloadedArchive = null) =>
+        InstallGate.RunAsync(
+            InstallWork.Install,
+            target.Name,
+            () => InstallInsideAsync(target, version, installPath, status, downloadProgress, ct, downloadedArchive),
+            ct: ct);
+
+    private async Task<ModInstallResult> InstallInsideAsync(
+        InstallTarget target,
+        ModVersion version,
+        string installPath,
+        IProgress<ModInstallProgress>? status,
+        IProgress<double>? downloadProgress,
+        CancellationToken ct,
+        string? downloadedArchive)
     {
         if (string.IsNullOrWhiteSpace(installPath) || !Directory.Exists(installPath))
             throw new ModInstallException(ModInstallFailure.NoInstallFolder);
@@ -310,6 +324,7 @@ public sealed partial class ModInstallService
             };
             _journal.Write(journalEntry);
 
+            UninstallResult? previous = null;
             if (existing is not null)
             {
                 status?.Report(new ModInstallProgress(
@@ -323,7 +338,7 @@ public sealed partial class ModInstallService
                 //
                 // The files Prepare could not copy are named separately and left exactly as they are.
                 //
-                RemoveRecordedFiles(
+                previous = RemoveRecordedFiles(
                     installPath,
                     existing,
                     ConfigAction.Preserve,
@@ -429,7 +444,13 @@ public sealed partial class ModInstallService
 
             var emptyFolders = PlaceEmptyFolders(folderEntries, contentRoot, bareBepInEx, serverRoot, installPath, existing, target, version);
 
-            var record = SaveRecord(target, version, placedFiles, incomplete: false, installPath, overwrote, fingerprints: [], emptyFolders, createdFolders);
+            var placedSet = placedFiles.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var leftBehind = (previous?.FailedRecorded ?? []).Where(f => !placedSet.Contains(f)).ToList();
+            var recordedFiles = leftBehind.Count == 0 ? placedFiles : [.. placedFiles, .. leftBehind];
+            if (leftBehind.Count > 0)
+                AppLog.Warn("Install", $"{target.Name} {version.Version}: {leftBehind.Count} file(s) of {existing?.Version} couldn't be moved out; kept in the record, marked partly installed");
+
+            var record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote, fingerprints: [], emptyFolders, createdFolders);
 
             AppLog.Info("Install",
                 $"{target.Name} {version.Version} placed {placedFiles.Count} file(s) in folders [{string.Join(", ", record.Folders)}]"
@@ -452,8 +473,8 @@ public sealed partial class ModInstallService
             // what is actually on disk now (D21).
             //
             var fingerprintClock = Stopwatch.StartNew();
-            record = SaveRecord(target, version, placedFiles, incomplete: false, installPath, overwrote,
-                KeepSettingsPrints(Fingerprint(installPath, placedFiles), pending, existing), emptyFolders, createdFolders);
+            record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote,
+                KeepSettingsPrints(Fingerprint(installPath, recordedFiles), pending, existing), emptyFolders, createdFolders);
             _journal.Delete(journalEntry);
             AppLog.Debug("Install", $"fingerprinted {record.Fingerprints.Count} file(s) in {fingerprintClock.ElapsedMilliseconds}ms");
 
@@ -470,6 +491,8 @@ public sealed partial class ModInstallService
                 OriginalsKept = overwrote.Count - (existing?.Overwrote.Count ?? 0),
                 KeptSettings = keptSettings,
                 SetAsideAgain = setAsideAgain,
+                ChangedMovedOut = previous?.MovedChanged ?? [],
+                PreviousLeftBehind = leftBehind,
             };
         }
         catch (OperationCanceledException)

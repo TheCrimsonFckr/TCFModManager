@@ -2445,6 +2445,9 @@
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} установлен лишь частично - размещено файлов: {2} из {3}, после чего произошёл сбой: {4} Закройте SPT и его сервер, затем установите мод заново.</value>
   </data>
+  <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
+    <value>{0} удалён лишь частично - не удалось переместить {1}: {2} Закройте то, что его использует, затем удалите мод заново. «Отменить» вернёт то, что уже было перемещено.</value>
+  </data>
   <data name="ModInstall_UnexpectedFormat" xml:space="preserve">
     <value>Не удалось это завершить: {0}.</value>
   </data>
@@ -6961,6 +6964,24 @@
   <data name="Downloads_KeptOriginals_many" xml:space="preserve">
     <value>{0} файлов, которые он заменил, сохранены, чтобы вернуть их при удалении.</value>
   </data>
+  <data name="Downloads_PreviousLeftBehind_one" xml:space="preserve">
+    <value>{0} файл старой версии не удалось переместить, поэтому мод отмечен как установленный частично. Установите его заново, чтобы завершить.</value>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_few" xml:space="preserve">
+    <value>{0} файла старой версии не удалось переместить, поэтому мод отмечен как установленный частично. Установите его заново, чтобы завершить.</value>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_many" xml:space="preserve">
+    <value>{0} файлов старой версии не удалось переместить, поэтому мод отмечен как установленный частично. Установите его заново, чтобы завершить.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_one" xml:space="preserve">
+    <value>{0} изменённая вами DLL отсутствует в этой версии, поэтому она ушла вместе со старой. «Вернуться» вернёт её.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_few" xml:space="preserve">
+    <value>{0} изменённые вами DLL отсутствуют в этой версии, поэтому они ушли вместе со старой. «Вернуться» вернёт их.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_many" xml:space="preserve">
+    <value>{0} изменённых вами DLL отсутствуют в этой версии, поэтому они ушли вместе со старой. «Вернуться» вернёт их.</value>
+  </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Отменить удаление ({0})</value>
   </data>
@@ -7585,6 +7606,27 @@
   </data>
   <data name="Downloads_WaitingForSptFormat" xml:space="preserve">
     <value>Загружено - ждёт, пока {0} закроется</value>
+  </data>
+  <data name="InstallGate_WaitingInstallFormat" xml:space="preserve">
+    <value>Ожидание завершения установки {0}</value>
+  </data>
+  <data name="InstallGate_WaitingRemoveFormat" xml:space="preserve">
+    <value>Ожидание завершения удаления {0}</value>
+  </data>
+  <data name="InstallGate_WaitingGoBackFormat" xml:space="preserve">
+    <value>Ожидание, пока {0} вернётся к прежней версии</value>
+  </data>
+  <data name="InstallGate_WaitingApplyListFormat" xml:space="preserve">
+    <value>Ожидание завершения применения списка модов {0}</value>
+  </data>
+  <data name="InstallGate_WaitingDisable" xml:space="preserve">
+    <value>Ожидание завершения отключения модов</value>
+  </data>
+  <data name="InstallGate_WaitingEnable" xml:space="preserve">
+    <value>Ожидание завершения включения модов</value>
+  </data>
+  <data name="InstallGate_WaitingOther" xml:space="preserve">
+    <value>Ожидание завершения другого изменения установки</value>
   </data>
   <data name="Downloads_RetryingFormat" xml:space="preserve">
     <value>Соединение прервано - повтор через {0:0} с</value>
@@ -10583,9 +10625,6 @@
   </data>
   <data name="Installed_GoBack" xml:space="preserve">
     <value>Вернуться</value>
-  </data>
-  <data name="Installed_GoBackWaitForInstall" xml:space="preserve">
-    <value>На странице загрузок идёт установка. Вернитесь к версии, когда она закончится.</value>
   </data>
   <data name="Installed_WentBackFormat" xml:space="preserve">
     <value>{0} возвращён к {1}.</value>

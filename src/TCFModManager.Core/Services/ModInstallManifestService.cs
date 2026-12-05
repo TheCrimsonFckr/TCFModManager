@@ -8,6 +8,8 @@ namespace TCFModManager.Core.Services;
 // 
 public sealed class ModInstallManifestService
 {
+    private static readonly object Sync = new();
+
     private readonly JsonFile<ModInstallManifest> _file;
 
     public ModInstallManifestService(string? filePath = null) =>
@@ -17,7 +19,29 @@ public sealed class ModInstallManifestService
     // Where the manifest lives - the install journal keeps its notes beside it (InstallJournal.Beside).
     public string FilePath => _file.FilePath;
 
-    public ModInstallManifest Load() => _file.Read() ?? new ModInstallManifest();
+    public ModInstallManifest Load()
+    {
+        lock (Sync) return _file.Read() ?? new ModInstallManifest();
+    }
+
+    public bool ChangeIf(Func<ModInstallManifest, bool> change)
+    {
+        lock (Sync)
+        {
+            var manifest = Load();
+            if (!change(manifest)) return false;
+
+            Save(manifest);
+            return true;
+        }
+    }
+
+    public void Change(Action<ModInstallManifest> change) =>
+        ChangeIf(manifest =>
+        {
+            change(manifest);
+            return true;
+        });
 
     //
     // An install moved or renamed (Chris, 2026-10-12: "G:\Single Player Tarkov 4.1" became "...4.1
@@ -33,18 +57,21 @@ public sealed class ModInstallManifestService
     //
     public int FillAddonSlugs(Func<int, string?> slugFor)
     {
-        var manifest = Load();
         var filled = 0;
 
-        foreach (var record in manifest.Mods.Where(r => r.IsAddon && string.IsNullOrWhiteSpace(r.Slug)))
+        ChangeIf(manifest =>
         {
-            if (slugFor(record.ModId) is not { Length: > 0 } slug) continue;
+            foreach (var record in manifest.Mods.Where(r => r.IsAddon && string.IsNullOrWhiteSpace(r.Slug)))
+            {
+                if (slugFor(record.ModId) is not { Length: > 0 } slug) continue;
 
-            record.Slug = slug.Trim();
-            filled++;
-        }
+                record.Slug = slug.Trim();
+                filled++;
+            }
 
-        if (filled > 0) Save(manifest);
+            return filled > 0;
+        });
+
         return filled;
     }
 
@@ -57,18 +84,21 @@ public sealed class ModInstallManifestService
         if (string.IsNullOrWhiteSpace(installPath) || !Directory.Exists(installPath)) return [];
 
         var current = InstallStamp.Of(installPath);
-        var manifest = Load();
+        var gone = new List<InstalledModRecord>();
 
-        var gone = manifest.Mods
-            .Where(r => r is { IsAddon: true, IsAppManaged: true, Files.Count: > 0 }
-                && string.Equals(r.InstallPath, current, StringComparison.OrdinalIgnoreCase)
-                && !r.Files.Any(f => DisabledModPaths.OnDisk(installPath, f)))
-            .ToList();
+        ChangeIf(manifest =>
+        {
+            gone.AddRange(manifest.Mods
+                .Where(r => r is { IsAddon: true, IsAppManaged: true, Files.Count: > 0 }
+                    && string.Equals(r.InstallPath, current, StringComparison.OrdinalIgnoreCase)
+                    && !r.Files.Any(f => DisabledModPaths.OnDisk(installPath, f))));
 
-        if (gone.Count == 0) return [];
+            if (gone.Count == 0) return false;
 
-        manifest.Mods.RemoveAll(gone.Contains);
-        Save(manifest);
+            manifest.Mods.RemoveAll(gone.Contains);
+            return true;
+        });
+
         return [.. gone.Select(r => r.Name)];
     }
 
@@ -87,13 +117,14 @@ public sealed class ModInstallManifestService
     public bool SetFitOverride(int addonId, string? modVersion)
     {
         var value = string.IsNullOrWhiteSpace(modVersion) ? null : modVersion.Trim();
-        var manifest = Load();
 
-        if (manifest.Find(addonId, isAddon: true) is not { } record || record.FitOverride == value) return false;
+        return ChangeIf(manifest =>
+        {
+            if (manifest.Find(addonId, isAddon: true) is not { } record || record.FitOverride == value) return false;
 
-        record.FitOverride = value;
-        Save(manifest);
-        return true;
+            record.FitOverride = value;
+            return true;
+        });
     }
 
     private int SetAddonFlag(
@@ -102,16 +133,19 @@ public sealed class ModInstallManifestService
         var ids = addonIds.ToHashSet();
         if (ids.Count == 0) return 0;
 
-        var manifest = Load();
         var changed = 0;
 
-        foreach (var record in manifest.Mods.Where(r => r.IsAddon && ids.Contains(r.ModId) && get(r) != value))
+        ChangeIf(manifest =>
         {
-            set(record, value);
-            changed++;
-        }
+            foreach (var record in manifest.Mods.Where(r => r.IsAddon && ids.Contains(r.ModId) && get(r) != value))
+            {
+                set(record, value);
+                changed++;
+            }
 
-        if (changed > 0) Save(manifest);
+            return changed > 0;
+        });
+
         return changed;
     }
 
@@ -121,31 +155,37 @@ public sealed class ModInstallManifestService
 
         var current = InstallStamp.Of(installPath);
         var appInside = InstallStamp.AppIsInside(installPath);
-        var manifest = Load();
         var moved = new List<string>();
 
-        foreach (var record in manifest.Mods)
+        ChangeIf(manifest =>
         {
-            if (record.InstallPath is not { } stamped) continue;
-            if (string.Equals(stamped, current, StringComparison.OrdinalIgnoreCase)) continue;
-            if (Directory.Exists(stamped)) continue;
+            foreach (var record in manifest.Mods)
+            {
+                if (record.InstallPath is not { } stamped) continue;
+                if (string.Equals(stamped, current, StringComparison.OrdinalIgnoreCase)) continue;
+                if (Directory.Exists(stamped)) continue;
 
-            var filesHere = record.Files.Count > 0
-                && record.Files.All(f => File.Exists(Path.Combine(installPath, f.Replace('/', Path.DirectorySeparatorChar))));
-            if (!appInside && !filesHere) continue;
+                var filesHere = record.Files.Count > 0
+                    && record.Files.All(f => File.Exists(Path.Combine(installPath, f.Replace('/', Path.DirectorySeparatorChar))));
+                if (!appInside && !filesHere) continue;
 
-            moved.Add($"{record.Name} ({stamped})");
-            record.InstallPath = current;
-        }
+                moved.Add($"{record.Name} ({stamped})");
+                record.InstallPath = current;
+            }
+
+            return moved.Count > 0;
+        });
 
         if (moved.Count == 0) return 0;
 
-        Save(manifest);
         AppLog.Info("Install", $"re-stamped {moved.Count} records to {current}, their install having moved: {string.Join(", ", moved)}");
         return moved.Count;
     }
 
-    public void Save(ModInstallManifest manifest) => _file.Write(manifest);
+    public void Save(ModInstallManifest manifest)
+    {
+        lock (Sync) _file.Write(manifest);
+    }
 
     //
     // Creates or updates a manually-confirmed installed version for a matched mod - the Installed
@@ -159,35 +199,38 @@ public sealed class ModInstallManifestService
         int modId, string? guid, string name, string version, int? versionId, IReadOnlyList<string> folders,
         bool isAddon = false)
     {
-        var manifest = Load();
-        var existing = manifest.Mods.FirstOrDefault(m => m.ModId == modId && m.IsAddon == isAddon);
+        InstalledModRecord? made = null;
 
-        var record = new InstalledModRecord
+        Change(manifest =>
         {
-            ModId = modId,
-            IsAddon = isAddon,
-            Guid = guid ?? existing?.Guid,
-            Name = existing?.Name ?? name,
-            VersionId = versionId ?? existing?.VersionId,
-            Version = version,
-            InstalledAt = existing?.InstalledAt ?? DateTimeOffset.UtcNow,
-            Files = existing?.Files ?? [],
-            Folders = existing is { Folders.Count: > 0 } ? existing.Folders : folders.ToList(),
-            Incomplete = existing?.Incomplete ?? false,
-            IsAppManaged = existing?.IsAppManaged ?? false,
-            Fingerprints = existing?.Fingerprints ?? [],
-            InstallPath = existing?.InstallPath,
-            Overwrote = existing?.Overwrote ?? [],
-            EmptyFolders = existing?.EmptyFolders ?? [],
-            CreatedFolders = existing?.CreatedFolders ?? [],
-            Slug = existing?.Slug,
-        };
+            var existing = manifest.Mods.FirstOrDefault(m => m.ModId == modId && m.IsAddon == isAddon);
 
-        manifest.Mods.RemoveAll(m => m.ModId == modId && m.IsAddon == isAddon);
-        manifest.Mods.Add(record);
-        Save(manifest);
+            made = new InstalledModRecord
+            {
+                ModId = modId,
+                IsAddon = isAddon,
+                Guid = guid ?? existing?.Guid,
+                Name = existing?.Name ?? name,
+                VersionId = versionId ?? existing?.VersionId,
+                Version = version,
+                InstalledAt = existing?.InstalledAt ?? DateTimeOffset.UtcNow,
+                Files = existing?.Files ?? [],
+                Folders = existing is { Folders.Count: > 0 } ? existing.Folders : folders.ToList(),
+                Incomplete = existing?.Incomplete ?? false,
+                IsAppManaged = existing?.IsAppManaged ?? false,
+                Fingerprints = existing?.Fingerprints ?? [],
+                InstallPath = existing?.InstallPath,
+                Overwrote = existing?.Overwrote ?? [],
+                EmptyFolders = existing?.EmptyFolders ?? [],
+                CreatedFolders = existing?.CreatedFolders ?? [],
+                Slug = existing?.Slug,
+            };
 
-        return record;
+            manifest.Mods.RemoveAll(m => m.ModId == modId && m.IsAddon == isAddon);
+            manifest.Mods.Add(made);
+        });
+
+        return made!;
     }
 
     //
@@ -206,8 +249,7 @@ public sealed class ModInstallManifestService
     //
     public InstalledModRecord ConfirmDownload(DownloadedModRecord download, string? installPath = null)
     {
-        var manifest = Load();
-        var existing = manifest.Mods.FirstOrDefault(m => m.ModId == download.ModId && m.IsAddon == download.IsAddon);
+        var existing = Load().Mods.FirstOrDefault(m => m.ModId == download.ModId && m.IsAddon == download.IsAddon);
 
         if (existing is not { IsAppManaged: true })
         {
@@ -259,9 +301,11 @@ public sealed class ModInstallManifestService
             Slug = existing.Slug,
         };
 
-        manifest.Mods.RemoveAll(m => m.ModId == download.ModId && m.IsAddon == download.IsAddon);
-        manifest.Mods.Add(record);
-        Save(manifest);
+        Change(manifest =>
+        {
+            manifest.Mods.RemoveAll(m => m.ModId == download.ModId && m.IsAddon == download.IsAddon);
+            manifest.Mods.Add(record);
+        });
 
         return record;
     }
@@ -271,13 +315,13 @@ public sealed class ModInstallManifestService
     // its version from the files on disk. No-op for an app-managed record - that reflects a real
     // install, and clearing it would misrepresent what this app actually placed.
     //
-    public void ClearManualVersion(int modId, bool isAddon = false)
-    {
-        var manifest = Load();
-        var existing = manifest.Mods.FirstOrDefault(m => m.ModId == modId && m.IsAddon == isAddon);
-        if (existing is null || existing.IsAppManaged) return;
+    public void ClearManualVersion(int modId, bool isAddon = false) =>
+        ChangeIf(manifest =>
+        {
+            var existing = manifest.Mods.FirstOrDefault(m => m.ModId == modId && m.IsAddon == isAddon);
+            if (existing is null || existing.IsAppManaged) return false;
 
-        manifest.Mods.RemoveAll(m => m.ModId == modId && m.IsAddon == isAddon);
-        Save(manifest);
-    }
+            manifest.Mods.RemoveAll(m => m.ModId == modId && m.IsAddon == isAddon);
+            return true;
+        });
 }

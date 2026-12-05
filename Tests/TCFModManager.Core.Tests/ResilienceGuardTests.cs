@@ -198,6 +198,26 @@ public class ResilienceGuardTests : IDisposable
         Assert.Equal(expected, InstallPathGuard.CheckModFolder(_install, path));
     }
 
+    [Theory]
+    [InlineData("SPT/user/patchers/com.example.mod")]
+    [InlineData("user/patchers/com.example.mod")]
+    [InlineData("BepInEx/plugins/SomeMod")]
+    public void CheckRemovableFolder_PassesAPrepatchFolderAndAModFolder(string relative)
+    {
+        var path = Path.Combine(_install, relative.Replace('/', Path.DirectorySeparatorChar));
+        Assert.Null(InstallPathGuard.CheckRemovableFolder(_install, path));
+    }
+
+    [Theory]
+    [InlineData("SPT/user/patchers")]
+    [InlineData("SPT/user/patchers/com.example.mod/sub")]
+    [InlineData("SPT/user/profiles/abc")]
+    public void CheckRemovableFolder_RefusesAnythingElse(string relative)
+    {
+        var path = Path.Combine(_install, relative.Replace('/', Path.DirectorySeparatorChar));
+        Assert.Equal(PathRefusal.NotAModFolder, InstallPathGuard.CheckRemovableFolder(_install, path));
+    }
+
     [Fact]
     public void CheckModFolder_RefusesTheInstallRootAndAnotherInstall()
     {

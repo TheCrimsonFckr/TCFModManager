@@ -2325,6 +2325,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} wurde nur teilweise installiert - {2} von {3} Dateien waren abgelegt, als es fehlschlug: {4} Schließe SPT und seinen Server und installiere es dann erneut.</value>
   </data>
+  <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
+    <value>{0} wurde nur teilweise entfernt - {1} konnte nicht verschoben werden: {2} Schließe alles, was es verwendet, und entferne ihn dann erneut. Rückgängig legt zurück, was schon verschoben wurde.</value>
+  </data>
   <data name="ModInstall_UnexpectedFormat" xml:space="preserve">
     <value>Das konnte nicht abgeschlossen werden: {0}.</value>
   </data>
@@ -6667,6 +6670,18 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="Downloads_KeptOriginals_other" xml:space="preserve">
     <value>{0} Dateien, die er ersetzt hat, wurden aufbewahrt, um sie beim Entfernen zurückzulegen.</value>
   </data>
+  <data name="Downloads_PreviousLeftBehind_one" xml:space="preserve">
+    <value>1 Datei der alten Version konnte nicht verschoben werden, daher gilt der Mod als teilweise installiert. Installier ihn erneut, um das abzuschließen.</value>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_other" xml:space="preserve">
+    <value>{0} Dateien der alten Version konnten nicht verschoben werden, daher gilt der Mod als teilweise installiert. Installier ihn erneut, um das abzuschließen.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_one" xml:space="preserve">
+    <value>1 DLL, die du geändert hattest, ist in dieser Version nicht enthalten und ging mit der alten. Zurückgehen bringt sie zurück.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
+    <value>{0} DLLs, die du geändert hattest, sind in dieser Version nicht enthalten und gingen mit der alten. Zurückgehen bringt sie zurück.</value>
+  </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Entfernen rückgängig machen ({0})</value>
   </data>
@@ -7261,6 +7276,27 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="Downloads_WaitingForSptFormat" xml:space="preserve">
     <value>Heruntergeladen - wartet, bis {0} geschlossen ist</value>
+  </data>
+  <data name="InstallGate_WaitingInstallFormat" xml:space="preserve">
+    <value>Wartet, bis die Installation von {0} fertig ist</value>
+  </data>
+  <data name="InstallGate_WaitingRemoveFormat" xml:space="preserve">
+    <value>Wartet, bis das Entfernen von {0} fertig ist</value>
+  </data>
+  <data name="InstallGate_WaitingGoBackFormat" xml:space="preserve">
+    <value>Wartet, bis {0} zur früheren Version zurückgekehrt ist</value>
+  </data>
+  <data name="InstallGate_WaitingApplyListFormat" xml:space="preserve">
+    <value>Wartet, bis die Modliste {0} fertig angewendet ist</value>
+  </data>
+  <data name="InstallGate_WaitingDisable" xml:space="preserve">
+    <value>Wartet, bis die Mods fertig deaktiviert sind</value>
+  </data>
+  <data name="InstallGate_WaitingEnable" xml:space="preserve">
+    <value>Wartet, bis die Mods fertig aktiviert sind</value>
+  </data>
+  <data name="InstallGate_WaitingOther" xml:space="preserve">
+    <value>Wartet, bis eine andere Änderung an der Installation fertig ist</value>
   </data>
   <data name="Downloads_RetryingFormat" xml:space="preserve">
     <value>Verbindung abgebrochen - neuer Versuch in {0:0} s</value>
@@ -10193,9 +10229,6 @@ Die Details stehen im Log:
   </data>
   <data name="Installed_GoBack" xml:space="preserve">
     <value>Zurückgehen</value>
-  </data>
-  <data name="Installed_GoBackWaitForInstall" xml:space="preserve">
-    <value>Auf der Download-Seite läuft gerade eine Installation. Geh zurück, sobald sie fertig ist.</value>
   </data>
   <data name="Installed_WentBackFormat" xml:space="preserve">
     <value>{0} ist wieder auf {1}.</value>

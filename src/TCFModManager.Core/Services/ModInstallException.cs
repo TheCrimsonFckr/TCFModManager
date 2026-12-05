@@ -106,6 +106,11 @@ public enum ModInstallFailure
     // duplicate the Installed page offers to sort out (OPEN-49). Refused before anything moves. Carries
     // ModName and Folder (the install-relative mod folder, as the record names it).
     RemovalDuplicate,
+
+    // A removal stopped part way: a folder or file couldn't be moved. What moved before it is held and
+    // can be undone. Carries ModName, Folder (the path that stopped it) and the underlying exception
+    // as InnerException.
+    RemovalStopped,
 }
 
 //

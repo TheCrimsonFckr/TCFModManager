@@ -177,6 +177,24 @@ public static class InstallPathGuard
         return null;
     }
 
+    // CheckModFolder, also passing a server mod's prepatch folder (user\patchers\<ModGuid>).
+    public static PathRefusal? CheckRemovableFolder(string installPath, string path)
+    {
+        var refusal = CheckModFolder(installPath, path);
+        if (refusal != PathRefusal.NotAModFolder) return refusal;
+
+        if (!TryFullPath(path, out var full) || !TryFullPath(installPath, out var root)) return refusal;
+
+        var relative = Path.GetRelativePath(root, full);
+        if (ProtectedInstallPaths.Segments(relative) is not { } segments) return refusal;
+        if (!PrepatchContainers.Any(c => segments.Length == c.Length + 1 && StartsWith(segments, c))) return refusal;
+
+        if (ProtectedInstallPaths.IsProtected(relative)) return PathRefusal.Protected;
+        if (PassesThroughLink(root, full) || IsLink(full) || ContainsLink(full)) return PathRefusal.Link;
+
+        return null;
+    }
+
     //
     // The install-relative path of the mod folder (or loose DLL) a path sits in - the container plus
     // its first segment below - or null when the path isn't inside a mod container.

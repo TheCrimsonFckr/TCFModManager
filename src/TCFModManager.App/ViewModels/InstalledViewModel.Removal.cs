@@ -10,6 +10,12 @@ namespace TCFModManager.App.ViewModels;
 
 public partial class InstalledViewModel
 {
+    private Task Gated(InstallWork work, string? name, Func<Task> body) =>
+        InstallGate.RunAsync(work, name, body, holder => StatusMessage = ModInstallWording.Waiting(holder));
+
+    private Task<T> Gated<T>(InstallWork work, string? name, Func<Task<T>> body) =>
+        InstallGate.RunAsync(work, name, body, holder => StatusMessage = ModInstallWording.Waiting(holder));
+
     /// <summary>Removes a mod from the install: the manifest-precise ModInstallService.UninstallAsync path
     /// for anything IsAppManaged, or RemoveHandInstalled (move the mod's whole folder into holding) otherwise. Both paths
     /// confirm first.</summary>
@@ -65,7 +71,7 @@ public partial class InstalledViewModel
             var options = new ModConfigOptionsStore().Effective();
 
             var configs = ModConfigFiles.InRecord(record, options)
-                .Concat(ModConfigFiles.UserDataOnDisk(installPath, record, options))
+                .Concat(ModConfigFiles.UserDataOnDisk(installPath, record, options, manifest.Mods))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
@@ -98,19 +104,22 @@ public partial class InstalledViewModel
             IsBusy = true;
             try
             {
-                var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
-                var result = await AppServices.ModInstall.UninstallAsync(installPath, record, configAction, batch: batch);
-                var (leftoverKept, taken) = RemoveLeftovers(record.Name, leftovers, installPath, configAction, batch);
-                var shown = taken.Count == 0
-                    ? result
-                    : result with { FoldersLeft = [.. result.FoldersLeft.Where(f => !taken.Contains(f.Folder, StringComparer.OrdinalIgnoreCase))] };
-                StatusMessage = WithRemovedAddons(
-                    DescribeRemoval(mod.DisplayTitle, result.FailedFiles.Count, result.ConfigsKept + leftoverKept.Count,
-                        result.ConfigsFolder ?? leftoverKept.Folder, shown),
-                    removedAddons);
-                if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
-                if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
-                ModRemoved?.Invoke(this, EventArgs.Empty);
+                await Gated(InstallWork.Remove, mod.DisplayTitle, async () =>
+                {
+                    var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
+                    var result = await AppServices.ModInstall.UninstallAsync(installPath, record, configAction, batch: batch);
+                    var (leftoverKept, taken) = RemoveLeftovers(record.Name, leftovers, installPath, configAction, batch);
+                    var shown = taken.Count == 0
+                        ? result
+                        : result with { FoldersLeft = [.. result.FoldersLeft.Where(f => !taken.Contains(f.Folder, StringComparer.OrdinalIgnoreCase))] };
+                    StatusMessage = WithRemovedAddons(
+                        DescribeRemoval(mod.DisplayTitle, result.FailedFiles.Count, result.ConfigsKept + leftoverKept.Count,
+                            result.ConfigsFolder ?? leftoverKept.Folder, shown),
+                        removedAddons);
+                    if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
+                    if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
+                    ModRemoved?.Invoke(this, EventArgs.Empty);
+                });
             }
             catch (ModInstallException ex)
             {
@@ -124,9 +133,7 @@ public partial class InstalledViewModel
         }
         else
         {
-            var paths = new[] { mod.ClientFolderPath, mod.ServerFolderPath }
-                .Where(p => !string.IsNullOrWhiteSpace(p))
-                .ToList();
+            var paths = HandRemovalPaths(mod, installPath);
             if (paths.Count == 0)
             {
                 StatusMessage = Text(Strings.Installed_RemoveNoFolderFormat, mod.DisplayTitle);
@@ -139,18 +146,18 @@ public partial class InstalledViewModel
             //
             foreach (var path in paths)
             {
-                if (InstallPathGuard.CheckModFolder(installPath, path!) is { } refusal)
+                if (InstallPathGuard.CheckRemovableFolder(installPath, path) is { } refusal)
                 {
                     StatusMessage = ModInstallProblems.RemovalRefused(path, refusal);
                     return;
                 }
             }
 
-            var configs = ModInstallService.FindLegacyConfigs(installPath, paths!);
+            var configs = ModInstallService.FindLegacyConfigs(installPath, paths);
             if (ConfirmRemoval(
                     mod,
                     Text(Strings.Installed_RemoveHandLeadFormat, mod.DisplayTitle),
-                    [new(null, [.. HandRemovalShown(mod, paths.Select(p => p!))])],
+                    [new(null, [.. HandRemovalShown(mod, paths)])],
                     [],
                     configs.Count,
                     offer,
@@ -162,27 +169,31 @@ public partial class InstalledViewModel
             IsBusy = true;
             try
             {
-                // Checked before the configs move, so SPT running can't leave them moved out of a mod
-                // whose folder then stays put.
-                ModInstallService.EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
+                await Gated(InstallWork.Remove, mod.DisplayTitle, async () =>
+                {
+                    // Checked before the configs move, so SPT running can't leave them moved out of a mod
+                    // whose folder then stays put.
+                    ModInstallService.EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
 
-                var kept = configAction == ConfigAction.Keep && configs.Count > 0
-                    ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
-                    : new KeptConfigs(0, null);
+                    var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
 
-                var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
-                var held = RemoveByHand(mod, [.. paths.Select(p => p!)], installPath, kept.Folder, batch);
+                    var kept = configAction == ConfigAction.Keep && configs.Count > 0
+                        ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
+                        : new KeptConfigs(0, null);
 
-                // A manually-confirmed version record would otherwise dangle, pointing at a mod
-                // that's no longer on disk.
-                if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
-                    AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
+                    var held = RemoveByHand(mod, paths, installPath, kept.Folder, batch);
 
-                StatusMessage = WithRemovedAddons(
-                    DescribeRemoval(mod.DisplayTitle, failedFiles: 0, kept.Count, kept.Folder, held: held is not null), removedAddons);
-                if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
-                if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
-                ModRemoved?.Invoke(this, EventArgs.Empty);
+                    // A manually-confirmed version record would otherwise dangle, pointing at a mod
+                    // that's no longer on disk.
+                    if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
+                        AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
+
+                    StatusMessage = WithRemovedAddons(
+                        DescribeRemoval(mod.DisplayTitle, failedFiles: 0, kept.Count, kept.Folder, held: held is not null), removedAddons);
+                    if (await offer.CleanAsync() is { } cleaned) StatusMessage = Sentences(StatusMessage, cleaned);
+                    if (TakeOffLists(leaving, listPicks) is { } listsTaken) StatusMessage = Sentences(StatusMessage, listsTaken);
+                    ModRemoved?.Invoke(this, EventArgs.Empty);
+                });
             }
             catch (ModInstallException ex)
             {
@@ -367,48 +378,51 @@ public partial class InstalledViewModel
         IsBusy = true;
         try
         {
-            var manifest = AppServices.InstallManifest.Load();
-
-            foreach (var (mod, batch) in RemovalOrder(targets, batched))
+            await Gated(InstallWork.Remove, null, async () =>
             {
-                try
-                {
-                    foreach (var addon in cardless.GetValueOrDefault(mod) ?? [])
-                    {
-                        var result = await AppServices.ModInstall.UninstallAsync(installPath, addon, ConfigAction.Keep, batch: batch);
-                        if (result.FailedFiles.Count == 0) removed++;
-                        else failed.Add(addon.Name);
-                    }
+                var manifest = AppServices.InstallManifest.Load();
 
-                    if (await RemoveOneQuietlyAsync(mod, installPath, manifest, batch))
+                foreach (var (mod, batch) in RemovalOrder(targets, batched))
+                {
+                    try
                     {
-                        removed++;
-                        if (leftovers.TryGetValue(mod, out var left))
-                            RemoveLeftovers(left.RecordName, left.Folders, installPath, ConfigAction.Keep, batch);
+                        foreach (var addon in cardless.GetValueOrDefault(mod) ?? [])
+                        {
+                            var result = await AppServices.ModInstall.UninstallAsync(installPath, addon, ConfigAction.Keep, batch: batch);
+                            if (result.FailedFiles.Count == 0) removed++;
+                            else failed.Add(addon.Name);
+                        }
+
+                        if (await RemoveOneQuietlyAsync(mod, installPath, manifest, batch))
+                        {
+                            removed++;
+                            if (leftovers.TryGetValue(mod, out var left))
+                                RemoveLeftovers(left.RecordName, left.Folders, installPath, ConfigAction.Keep, batch);
+                        }
+                        else
+                        {
+                            failed.Add(mod.DisplayTitle);
+                        }
                     }
-                    else
+                    catch (ModInstallException ex)
                     {
+                        AppLog.Warn("Remove", $"{mod.Name}: {ModInstallProblems.Describe(ex)}");
+                        failed.Add(mod.DisplayTitle);
+
+                        // SPT started part way through: nothing after this would go either.
+                        if (ex.Reason == ModInstallFailure.InstallInUse)
+                        {
+                            failed.AddRange(RemovalOrder(targets, batched).Select(o => o.Card).SkipWhile(t => t != mod).Skip(1).Select(t => t.DisplayTitle));
+                            break;
+                        }
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        AppLog.Warn("Remove", $"{mod.Name}: {ex.Message}");
                         failed.Add(mod.DisplayTitle);
                     }
                 }
-                catch (ModInstallException ex)
-                {
-                    AppLog.Warn("Remove", $"{mod.Name}: {ModInstallProblems.Describe(ex)}");
-                    failed.Add(mod.DisplayTitle);
-
-                    // SPT started part way through: nothing after this would go either.
-                    if (ex.Reason == ModInstallFailure.InstallInUse)
-                    {
-                        failed.AddRange(RemovalOrder(targets, batched).Select(o => o.Card).SkipWhile(t => t != mod).Skip(1).Select(t => t.DisplayTitle));
-                        break;
-                    }
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    AppLog.Warn("Remove", $"{mod.Name}: {ex.Message}");
-                    failed.Add(mod.DisplayTitle);
-                }
-            }
+            });
         }
         finally
         {
@@ -449,15 +463,12 @@ public partial class InstalledViewModel
             return result.FailedFiles.Count == 0;
         }
 
-        var paths = new[] { mod.ClientFolderPath, mod.ServerFolderPath }
-            .Where(p => !string.IsNullOrWhiteSpace(p))
-            .Select(p => p!)
-            .ToList();
+        var paths = HandRemovalPaths(mod, installPath);
         if (paths.Count == 0) return false;
 
         foreach (var path in paths)
         {
-            if (InstallPathGuard.CheckModFolder(installPath, path) is { } refusal)
+            if (InstallPathGuard.CheckRemovableFolder(installPath, path) is { } refusal)
             {
                 AppLog.Warn("Remove", $"{mod.Name}: {path} refused ({refusal})");
                 return false;
@@ -531,6 +542,33 @@ public partial class InstalledViewModel
             held = AppServices.ModInstall.RemoveHandInstalled(rest, installPath, mod.Name, configsFolder, batch) ?? held;
 
         return held;
+    }
+
+    private static List<string> HandRemovalPaths(InstalledModCardViewModel mod, string installPath)
+    {
+        var paths = new List<string>();
+
+        void Add(string? path)
+        {
+            if (!string.IsNullOrWhiteSpace(path) && !paths.Any(p => IsSamePath(p, path))) paths.Add(path);
+        }
+
+        Add(mod.ClientFolderPath);
+        Add(mod.ServerFolderPath);
+        foreach (var entry in mod.Entries.Where(e => !e.IsShare)) Add(entry.FolderPath);
+
+        foreach (var server in mod.Entries.Where(e => e.Target == InstalledModTarget.Server))
+        {
+            if (Path.GetDirectoryName(Path.GetDirectoryName(server.FolderPath)) is not { } user) continue;
+
+            foreach (var guid in server.AllGuids)
+            {
+                var prepatch = Path.Combine(user, "patchers", guid);
+                if (Directory.Exists(prepatch) && InstallPathGuard.CheckRemovableFolder(installPath, prepatch) is null) Add(prepatch);
+            }
+        }
+
+        return paths;
     }
 
     // The addon cards whose parent is this mod's card (OPEN-31).

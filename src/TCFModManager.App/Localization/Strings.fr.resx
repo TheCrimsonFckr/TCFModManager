@@ -2325,6 +2325,9 @@ Voir Dépendances et conflits.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} n'a été que partiellement installé - {2} fichiers sur {3} ont été placés avant l'échec : {4} Fermez SPT et son serveur, puis installez-le à nouveau.</value>
   </data>
+  <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
+    <value>{0} n'a été que partiellement supprimé - {1} n'a pas pu être déplacé : {2} Fermez ce qui l'utilise, puis supprimez-le à nouveau. Annuler remet ce qui a déjà été déplacé.</value>
+  </data>
   <data name="ModInstall_UnexpectedFormat" xml:space="preserve">
     <value>Impossible de terminer : {0}.</value>
   </data>
@@ -6667,6 +6670,18 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="Downloads_KeptOriginals_other" xml:space="preserve">
     <value>{0} fichiers qu'il a remplacés ont été conservés, pour être remis s'il est supprimé.</value>
   </data>
+  <data name="Downloads_PreviousLeftBehind_one" xml:space="preserve">
+    <value>{0} fichier de l'ancienne version n'a pas pu être déplacé, le mod est donc marqué comme installé en partie. Installez-le à nouveau pour terminer.</value>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_other" xml:space="preserve">
+    <value>{0} fichiers de l'ancienne version n'ont pas pu être déplacés, le mod est donc marqué comme installé en partie. Installez-le à nouveau pour terminer.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_one" xml:space="preserve">
+    <value>{0} DLL que vous aviez modifiée n'est pas dans cette version, elle est donc partie avec l'ancienne. Revenir la remet.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
+    <value>{0} DLL que vous aviez modifiées ne sont pas dans cette version, elles sont donc parties avec l'ancienne. Revenir les remet.</value>
+  </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Annuler une suppression ({0})</value>
   </data>
@@ -7261,6 +7276,27 @@ Voir Dépendances et conflits.</value>
   </data>
   <data name="Downloads_WaitingForSptFormat" xml:space="preserve">
     <value>Téléchargé - attend la fermeture de {0}</value>
+  </data>
+  <data name="InstallGate_WaitingInstallFormat" xml:space="preserve">
+    <value>En attente de la fin de l'installation de {0}</value>
+  </data>
+  <data name="InstallGate_WaitingRemoveFormat" xml:space="preserve">
+    <value>En attente de la fin de la suppression de {0}</value>
+  </data>
+  <data name="InstallGate_WaitingGoBackFormat" xml:space="preserve">
+    <value>En attente du retour de {0} à sa version précédente</value>
+  </data>
+  <data name="InstallGate_WaitingApplyListFormat" xml:space="preserve">
+    <value>En attente de la fin de l'application de la liste de mods {0}</value>
+  </data>
+  <data name="InstallGate_WaitingDisable" xml:space="preserve">
+    <value>En attente de la fin de la désactivation des mods</value>
+  </data>
+  <data name="InstallGate_WaitingEnable" xml:space="preserve">
+    <value>En attente de la fin de l'activation des mods</value>
+  </data>
+  <data name="InstallGate_WaitingOther" xml:space="preserve">
+    <value>En attente de la fin d'une autre modification de l'installation</value>
   </data>
   <data name="Downloads_RetryingFormat" xml:space="preserve">
     <value>La connexion a été coupée - nouvel essai dans {0:0} s</value>
@@ -10193,9 +10229,6 @@ Les détails sont dans le journal :
   </data>
   <data name="Installed_GoBack" xml:space="preserve">
     <value>Revenir</value>
-  </data>
-  <data name="Installed_GoBackWaitForInstall" xml:space="preserve">
-    <value>Une installation est en cours sur la page Téléchargements. Revenez en arrière une fois qu'elle est terminée.</value>
   </data>
   <data name="Installed_WentBackFormat" xml:space="preserve">
     <value>{0} est revenu à {1}.</value>

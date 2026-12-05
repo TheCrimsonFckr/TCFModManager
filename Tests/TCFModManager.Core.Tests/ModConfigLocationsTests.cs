@@ -185,6 +185,42 @@ public class ModConfigLocationsTests : IDisposable
             ModConfigFiles.UserDataOnDisk(install, record, map));
     }
 
+    // OPEN-86 M3: an addon placed in its parent's folder leaves the parent's presets where they are.
+    [Fact]
+    public void AnAddonInItsParentsFolderTakesNoneOfTheParentsUserData()
+    {
+        var install = Path.Combine(_root, "install-addon");
+        var presets = Path.Combine(install, "user", "mods", "SomeMod", "Presets");
+        Directory.CreateDirectory(presets);
+        File.WriteAllText(Path.Combine(presets, "mine.json"), "{}");
+
+        var parent = new InstalledModRecord
+        {
+            ModId = 1,
+            Name = "SomeMod",
+            Version = "1.0.0",
+            InstalledAt = DateTimeOffset.UtcNow,
+            Files = ["user/mods/SomeMod/config.json"],
+        };
+        var addon = new InstalledModRecord
+        {
+            ModId = 7,
+            IsAddon = true,
+            Name = "SomeMod Extra",
+            Version = "1.0.0",
+            InstalledAt = DateTimeOffset.UtcNow,
+            Files = ["user/mods/SomeMod/extra.json"],
+        };
+
+        var map = new Dictionary<string, ModConfigOptions>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["somemod"] = Options(userData: ["Presets"]),
+        };
+
+        Assert.Empty(ModConfigFiles.UserDataOnDisk(install, addon, map, [parent, addon]));
+        Assert.Equal(["user/mods/SomeMod/Presets/mine.json"], ModConfigFiles.UserDataOnDisk(install, parent, map, [parent, addon]));
+    }
+
     // The guard rail: a folder holding a database was opted in by mistake, and is not walked.
     [Fact]
     public void AUserDataFolderWithTooManyFilesIsRefused()

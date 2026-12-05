@@ -53,6 +53,23 @@ public sealed record DownloadRetryPolicy(
 
     public TimeSpan MaxRateLimitWait { get; init; } = TimeSpan.FromHours(1);
 
+    // The wait before asking for a catalog page again after it failed attempt+1 times, or null to give up.
+    public TimeSpan? PageDelay(Exception ex, int attempt, CancellationToken ct)
+    {
+        var cause = ex is SpModApi.SpModApiException api && !ct.IsCancellationRequested
+            ? IsServerSide(api.StatusCode) ? DownloadRetryCause.Server : (DownloadRetryCause?)null
+            : Classify(ex, ct);
+
+        var delays = cause switch
+        {
+            DownloadRetryCause.Server => ServerDelays,
+            DownloadRetryCause.Connection => ConnectionDelays,
+            _ => [],
+        };
+
+        return attempt < delays.Count ? delays[attempt] : null;
+    }
+
     public static bool IsServerSide(HttpStatusCode status) =>
         (int)status >= 500 || status is HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests;
 

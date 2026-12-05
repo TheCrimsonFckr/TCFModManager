@@ -539,6 +539,7 @@ internal static class Strings
     internal static string ModInstall_UnrecognisedArchiveFormat => LocalizationService.Get("ModInstall_UnrecognisedArchiveFormat");
     internal static string ModInstall_SeveralEditionsFormat => LocalizationService.Get("ModInstall_SeveralEditionsFormat");
     internal static string ModInstall_PartlyInstalledFormat => LocalizationService.Get("ModInstall_PartlyInstalledFormat");
+    internal static string ModInstall_RemovalStoppedFormat => LocalizationService.Get("ModInstall_RemovalStoppedFormat");
     internal static string ModInstall_DownloadIncompleteFormat => LocalizationService.Get("ModInstall_DownloadIncompleteFormat");
     internal static string ModInstall_UnsafeArchiveEntryFormat => LocalizationService.Get("ModInstall_UnsafeArchiveEntryFormat");
     internal static string ModInstall_ArchiveContainsLinkFormat => LocalizationService.Get("ModInstall_ArchiveContainsLinkFormat");
@@ -2313,6 +2314,10 @@ internal static class Strings
         LocalizationService.Plural("Downloads_KeptSettings", count, values);
     internal static string Downloads_KeptOriginals(int count, params object?[] values) =>
         LocalizationService.Plural("Downloads_KeptOriginals", count, values);
+    internal static string Downloads_PreviousLeftBehind(int count, params object?[] values) =>
+        LocalizationService.Plural("Downloads_PreviousLeftBehind", count, values);
+    internal static string Downloads_ChangedMovedOut(int count, params object?[] values) =>
+        LocalizationService.Plural("Downloads_ChangedMovedOut", count, values);
     internal static string Installed_UndoRemovalPickFormat => LocalizationService.Get("Installed_UndoRemovalPickFormat");
     internal static string Installed_UndoRemovalItemFormat => LocalizationService.Get("Installed_UndoRemovalItemFormat");
     internal static string Installed_LeftoverFormat => LocalizationService.Get("Installed_LeftoverFormat");
@@ -2531,6 +2536,13 @@ internal static class Strings
     internal static string Downloads_WaitingToDownload => LocalizationService.Get("Downloads_WaitingToDownload");
     internal static string Downloads_WaitingToInstall => LocalizationService.Get("Downloads_WaitingToInstall");
     internal static string Downloads_WaitingForSptFormat => LocalizationService.Get("Downloads_WaitingForSptFormat");
+    internal static string InstallGate_WaitingInstallFormat => LocalizationService.Get("InstallGate_WaitingInstallFormat");
+    internal static string InstallGate_WaitingRemoveFormat => LocalizationService.Get("InstallGate_WaitingRemoveFormat");
+    internal static string InstallGate_WaitingGoBackFormat => LocalizationService.Get("InstallGate_WaitingGoBackFormat");
+    internal static string InstallGate_WaitingApplyListFormat => LocalizationService.Get("InstallGate_WaitingApplyListFormat");
+    internal static string InstallGate_WaitingDisable => LocalizationService.Get("InstallGate_WaitingDisable");
+    internal static string InstallGate_WaitingEnable => LocalizationService.Get("InstallGate_WaitingEnable");
+    internal static string InstallGate_WaitingOther => LocalizationService.Get("InstallGate_WaitingOther");
     internal static string Downloads_RetryingFormat => LocalizationService.Get("Downloads_RetryingFormat");
     internal static string Downloads_RetryingServerSpModFormat => LocalizationService.Get("Downloads_RetryingServerSpModFormat");
     internal static string Downloads_RetryingServerHostFormat => LocalizationService.Get("Downloads_RetryingServerHostFormat");
@@ -3411,7 +3423,6 @@ internal static class Strings
     internal static string Installed_GoBackConfigs => LocalizationService.Get("Installed_GoBackConfigs");
     internal static string Installed_GoBackForwardFormat => LocalizationService.Get("Installed_GoBackForwardFormat");
     internal static string Installed_GoBack => LocalizationService.Get("Installed_GoBack");
-    internal static string Installed_GoBackWaitForInstall => LocalizationService.Get("Installed_GoBackWaitForInstall");
     internal static string Installed_WentBackFormat => LocalizationService.Get("Installed_WentBackFormat");
     internal static string Installed_WentBackBlockedFormat => LocalizationService.Get("Installed_WentBackBlockedFormat");
     internal static string ModLink_Menu => LocalizationService.Get("ModLink_Menu");

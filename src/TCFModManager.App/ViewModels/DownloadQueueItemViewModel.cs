@@ -390,6 +390,11 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     {
         if (!CanRetry) return;
 
+        foreach (var dependency in _dependencies)
+        {
+            if (dependency is { Status: DownloadQueueItemStatus.Cancelled, CanRetry: true }) dependency.Retry();
+        }
+
         var previous = _cancellation;
         _cancellation = new CancellationTokenSource();
         previous.Dispose();

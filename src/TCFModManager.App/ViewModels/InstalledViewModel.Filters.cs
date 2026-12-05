@@ -310,7 +310,25 @@ public partial class InstalledViewModel
         settings.Save(current);
     }
 
-    partial void OnSearchTextChanged(string value) => AutoApplyFilter();
+    private System.Windows.Threading.DispatcherTimer? _searchDelay;
+
+    partial void OnSearchTextChanged(string value)
+    {
+        if (_suppressAutoApplyFilter) return;
+
+        if (_searchDelay is null)
+        {
+            _searchDelay = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+            _searchDelay.Tick += (_, _) =>
+            {
+                _searchDelay.Stop();
+                AutoApplyFilter();
+            };
+        }
+
+        _searchDelay.Stop();
+        _searchDelay.Start();
+    }
 
 
     partial void OnViewModeChanged(InstalledViewMode value)

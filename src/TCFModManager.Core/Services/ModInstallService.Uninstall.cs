@@ -15,24 +15,28 @@ public sealed partial class ModInstallService
         InstalledModRecord record,
         ConfigAction configs = ConfigAction.Keep,
         CancellationToken ct = default,
-        RemovalBatch? batch = null)
-    {
-        EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
-        EnsureRecordBelongsHere(record, installPath);
-        EnsureNotOnDiskTwice(record, installPath);
-        RecoverInterruptedInstalls(installPath);
+        RemovalBatch? batch = null) =>
+        Task.FromResult(InstallGate.Run(InstallWork.Remove, record.Name, () =>
+        {
+            EnsureRecordBelongsHere(record, installPath);
+            if (manifestService.Load().Find(record.ModId, record.IsAddon) is { } fresh) record = fresh;
 
-        // The SPT profiles as they were before the removal (OPEN-12 F4).
-        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove);
+            EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
+            EnsureRecordBelongsHere(record, installPath);
+            EnsureNotOnDiskTwice(record, installPath);
+            RecoverInterruptedInstalls(installPath);
 
-        var result = RemoveRecordedFiles(installPath, record, configs, null, null, RemovalKind.AppInstalled, ct, batch);
+            // The SPT profiles as they were before the removal (OPEN-12 F4).
+            profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove);
 
-        // A mod that is gone has no shipped copies worth keeping. An update does not come through
-        // here, which is why this is safe to do unconditionally - see InstallAsync.
-        _configs.Baselines.Remove(record.ModId, record.IsAddon);
+            var result = RemoveRecordedFiles(installPath, record, configs, null, null, RemovalKind.AppInstalled, ct, batch);
 
-        return Task.FromResult(result);
-    }
+            // A mod that is gone has no shipped copies worth keeping. An update does not come through
+            // here, which is why this is safe to do unconditionally - see InstallAsync.
+            if (result.FailedRecorded.Count == 0) _configs.Baselines.Remove(record.ModId, record.IsAddon);
+
+            return result;
+        }));
 
     //
     // Installs this app was stopped in the middle of, settled so every file they placed is owned by a
@@ -45,7 +49,7 @@ public sealed partial class ModInstallService
 
         try
         {
-            return _journal.Recover(installPath, manifestService);
+            return InstallGate.Run(InstallWork.Install, null, () => _journal.Recover(installPath, manifestService));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -117,6 +121,8 @@ public sealed partial class ModInstallService
         RemovalBatch? batch = null)
     {
         var failed = new List<string>();
+        var failedRecorded = new List<string>();
+        var movedChanged = new List<string>();
         var refused = new List<string>();
         var keptChanged = new List<string>();
         var keptOwned = new List<string>();
@@ -155,7 +161,7 @@ public sealed partial class ModInstallService
             ?
             [
                 .. ModConfigFiles.InRecord(record, options).Select(onDiskOf),
-                .. ModConfigFiles.UserDataOnDisk(installPath, record, options),
+                .. ModConfigFiles.UserDataOnDisk(installPath, record, options, manifestService.Load().Mods),
             ]
             : [];
 
@@ -219,13 +225,18 @@ public sealed partial class ModInstallService
                 continue;
             }
 
+            var changedDll = false;
             if (record.FingerprintFor(relative) is { } print
                 && !print.Matches(fullPath)
                 && !(kind == RemovalKind.ReplacedByUpdate && incoming is not null && incoming.Contains(relative)))
             {
-                keptChanged.Add(onDisk);
-                session.Note(onDisk, RemovalOutcome.KeptChangedSinceInstall);
-                continue;
+                changedDll = kind == RemovalKind.ReplacedByUpdate && relative.EndsWith(".dll", StringComparison.OrdinalIgnoreCase);
+                if (!changedDll)
+                {
+                    keptChanged.Add(onDisk);
+                    session.Note(onDisk, RemovalOutcome.KeptChangedSinceInstall);
+                    continue;
+                }
             }
 
             try
@@ -233,12 +244,18 @@ public sealed partial class ModInstallService
                 session.MoveFileIn(fullPath, onDisk);
                 session.Note(onDisk, RemovalOutcome.Moved);
                 moved++;
+                if (changedDll)
+                {
+                    movedChanged.Add(onDisk);
+                    AppLog.Info("Remove", $"{record.Name}: {onDisk} changed since install and the update doesn't ship it; held with the old version");
+                }
                 NoteFoldersToTidy(installPath, fullPath, touchedDirectories);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 AppLog.Warn("Remove", $"{record.Name}: couldn't move {onDisk} out: {ex.Message}");
                 failed.Add(onDisk);
+                failedRecorded.Add(relative);
                 session.Note(onDisk, RemovalOutcome.Failed);
             }
         }
@@ -277,10 +294,17 @@ public sealed partial class ModInstallService
         var foldersLeft = kind == RemovalKind.ReplacedByUpdate ? [] : FoldersLeftBehind(installPath, record, onDiskOf);
         session.Log.FoldersLeft = [.. foldersLeft.Select(f => f.Folder)];
 
-        var manifest = manifestService.Load();
-        manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
-        manifestService.Save(manifest);
-        if (kind != RemovalKind.ReplacedByUpdate) _uninstalled.Add(record.ModId, record.IsAddon);
+        var leftBehind = kind == RemovalKind.AppInstalled && failedRecorded.Count > 0 ? LeftBehind(record, failedRecorded) : null;
+        manifestService.Change(manifest =>
+        {
+            manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
+            if (leftBehind is not null) manifest.Mods.Add(leftBehind);
+        });
+
+        if (leftBehind is not null)
+            AppLog.Warn("Remove", $"{record.Name}: {failedRecorded.Count} file(s) couldn't be moved; kept a partly-installed record for them");
+        else if (kind != RemovalKind.ReplacedByUpdate)
+            _uninstalled.Add(record.ModId, record.IsAddon);
 
         var holding = _removed.Finish(session);
 
@@ -291,7 +315,25 @@ public sealed partial class ModInstallService
             OriginalsRestored = restored,
             HoldingFolder = holding,
             FoldersLeft = foldersLeft,
+            FailedRecorded = failedRecorded,
+            MovedChanged = movedChanged,
         };
+    }
+
+    private static InstalledModRecord LeftBehind(InstalledModRecord record, List<string> files)
+    {
+        var keep = files.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var node = System.Text.Json.JsonSerializer.SerializeToNode(record)!.AsObject();
+
+        node[nameof(InstalledModRecord.Files)] = System.Text.Json.JsonSerializer.SerializeToNode(files);
+        node[nameof(InstalledModRecord.Folders)] = System.Text.Json.JsonSerializer.SerializeToNode(InstalledModFolders.FromPlacedFiles(files));
+        node[nameof(InstalledModRecord.Fingerprints)] =
+            System.Text.Json.JsonSerializer.SerializeToNode(record.Fingerprints.Where(p => keep.Contains(p.Path)).ToList());
+        node[nameof(InstalledModRecord.Overwrote)] = new System.Text.Json.Nodes.JsonArray();
+        node[nameof(InstalledModRecord.EmptyFolders)] = new System.Text.Json.Nodes.JsonArray();
+        node[nameof(InstalledModRecord.Incomplete)] = true;
+
+        return System.Text.Json.JsonSerializer.Deserialize<InstalledModRecord>(node)!;
     }
 
     //
@@ -478,7 +520,11 @@ public sealed partial class ModInstallService
     // where KeepLegacyConfigs put the mod's configs, if it did, so Undo can bring them back too.
     //
     public string? RemoveHandInstalled(
-        IReadOnlyList<string> paths, string installPath, string modName, string? configsFolder = null, RemovalBatch? batch = null)
+        IReadOnlyList<string> paths, string installPath, string modName, string? configsFolder = null, RemovalBatch? batch = null) =>
+        InstallGate.Run(InstallWork.Remove, modName, () => RemoveHandInstalledInside(paths, installPath, modName, configsFolder, batch));
+
+    private string? RemoveHandInstalledInside(
+        IReadOnlyList<string> paths, string installPath, string modName, string? configsFolder, RemovalBatch? batch)
     {
         if (string.IsNullOrWhiteSpace(installPath))
             throw new ModInstallException(ModInstallFailure.NoInstallFolder);
@@ -488,7 +534,7 @@ public sealed partial class ModInstallService
 
         foreach (var path in paths)
         {
-            if (InstallPathGuard.CheckModFolder(installPath, path) is { } refusal)
+            if (InstallPathGuard.CheckRemovableFolder(installPath, path) is { } refusal)
             {
                 AppLog.Warn("Remove", $"refused to remove {path} ({refusal})");
                 throw new ModInstallException(ModInstallFailure.RemovalRefused) { Folder = path, Refusal = refusal };
@@ -500,23 +546,45 @@ public sealed partial class ModInstallService
         var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch);
         session.Log.ConfigsKeptFolder = configsFolder;
 
-        foreach (var path in paths)
+        string? held = null;
+        try
         {
-            var full = Path.GetFullPath(path);
-            var relative = Path.GetRelativePath(Path.GetFullPath(installPath), full).Replace('\\', '/');
-
-            if (Directory.Exists(full)) session.MoveFolderIn(full, relative);
-            else if (File.Exists(full)) session.MoveFileIn(full, relative);
-            else
+            foreach (var path in paths)
             {
-                session.Note(relative, RemovalOutcome.AlreadyGone);
-                continue;
-            }
+                var full = Path.GetFullPath(path);
+                var relative = Path.GetRelativePath(Path.GetFullPath(installPath), full).Replace('\\', '/');
 
-            session.Note(relative, RemovalOutcome.Moved);
+                try
+                {
+                    if (Directory.Exists(full)) session.MoveFolderIn(full, relative);
+                    else if (File.Exists(full)) session.MoveFileIn(full, relative);
+                    else
+                    {
+                        session.Note(relative, RemovalOutcome.AlreadyGone);
+                        continue;
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    session.Note(relative, RemovalOutcome.Failed);
+                    throw Stopped(modName, path, ex);
+                }
+
+                session.Note(relative, RemovalOutcome.Moved);
+            }
+        }
+        finally
+        {
+            held = _removed.Finish(session);
         }
 
-        return _removed.Finish(session);
+        return held;
+    }
+
+    private static ModInstallException Stopped(string modName, string path, Exception ex)
+    {
+        AppLog.Warn("Remove", $"{modName}: stopped at {path}: {ex.Message}");
+        return new ModInstallException(ModInstallFailure.RemovalStopped, ex) { ModName = modName, Folder = path };
     }
 
     //
@@ -525,10 +593,14 @@ public sealed partial class ModInstallService
     // A whole-folder entry goes through RemoveHandInstalled as before.
     //
     public string? RemoveHandInstalledShare(
-        InstalledMod share, string installPath, string modName, string? configsFolder = null, RemovalBatch? batch = null)
+        InstalledMod share, string installPath, string modName, string? configsFolder = null, RemovalBatch? batch = null) =>
+        InstallGate.Run(InstallWork.Remove, modName, () => RemoveHandInstalledShareInside(share, installPath, modName, configsFolder, batch));
+
+    private string? RemoveHandInstalledShareInside(
+        InstalledMod share, string installPath, string modName, string? configsFolder, RemovalBatch? batch)
     {
         if (share.OwnedFiles is not { } owned)
-            return RemoveHandInstalled([share.FolderPath], installPath, modName, configsFolder, batch);
+            return RemoveHandInstalledInside([share.FolderPath], installPath, modName, configsFolder, batch);
 
         if (string.IsNullOrWhiteSpace(installPath))
             throw new ModInstallException(ModInstallFailure.NoInstallFolder);
@@ -570,20 +642,37 @@ public sealed partial class ModInstallService
         session.Log.ConfigsKeptFolder = configsFolder;
         var touched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var (full, relative) in files)
+        string? held = null;
+        try
         {
-            if (!File.Exists(full))
+            foreach (var (full, relative) in files)
             {
-                session.Note(relative, RemovalOutcome.AlreadyGone);
-                continue;
-            }
+                if (!File.Exists(full))
+                {
+                    session.Note(relative, RemovalOutcome.AlreadyGone);
+                    continue;
+                }
 
-            session.MoveFileIn(full, relative);
-            session.Note(relative, RemovalOutcome.Moved);
-            NoteFoldersToTidy(installPath, full, touched);
+                try
+                {
+                    session.MoveFileIn(full, relative);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    session.Note(relative, RemovalOutcome.Failed);
+                    throw Stopped(modName, full, ex);
+                }
+
+                session.Note(relative, RemovalOutcome.Moved);
+                NoteFoldersToTidy(installPath, full, touched);
+            }
+        }
+        finally
+        {
+            TidyEmptyFolders(installPath, touched);
+            held = _removed.Finish(session);
         }
 
-        TidyEmptyFolders(installPath, touched);
-        return _removed.Finish(session);
+        return held;
     }
 }

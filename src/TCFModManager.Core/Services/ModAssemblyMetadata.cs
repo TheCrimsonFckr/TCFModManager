@@ -26,19 +26,42 @@ public static class ModAssemblyMetadata
     // BepInEx.BepInDependency.DependencyFlags.SoftDependency.
     private const int SoftDependencyFlag = 2;
 
+    public static FileStream OpenShared(string path) =>
+        new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+
     //
     // [BepInPlugin(guid, name, version)] from the first type carrying one, and every
     // [BepInDependency] on any type. Guid is null when the DLL has no plugin attribute.
     //
-    public static DeclaredMetadata ReadPlugin(string dllPath)
+    public static DeclaredMetadata ReadPlugin(string dllPath) => ReadClient(dllPath).Plugin;
+
+    private sealed record ClientRead(DeclaredMetadata Plugin, (string? Name, string? Version) Identity);
+
+    private static readonly ClientRead NothingRead = new(DeclaredMetadata.Empty, (null, null));
+
+    private static ClientRead ReadClient(string dllPath) => DllReadCache.Get("client", dllPath, ReadClientFromDisk);
+
+    private static ClientRead ReadClientFromDisk(string dllPath)
     {
         try
         {
-            using var stream = File.OpenRead(dllPath);
+            using var stream = OpenShared(dllPath);
             using var peReader = new PEReader(stream);
-            if (!peReader.HasMetadata) return DeclaredMetadata.Empty;
+            if (!peReader.HasMetadata) return NothingRead;
 
             var reader = peReader.GetMetadataReader();
+            return new ClientRead(PluginOf(reader), IdentityOf(reader));
+        }
+        catch (Exception)
+        {
+            return NothingRead;
+        }
+    }
+
+    private static DeclaredMetadata PluginOf(MetadataReader reader)
+    {
+        try
+        {
             string? guid = null, name = null, version = null;
             var dependencies = new List<ModDependencyRef>();
 
@@ -81,15 +104,12 @@ public static class ModAssemblyMetadata
     // The assembly's own name and version from its definition row, or nulls for a file that isn't a
     // managed assembly - a native DLL, a netmodule, or anything unreadable. Reads headers only.
     //
-    public static (string? Name, string? Version) ReadIdentity(string dllPath)
+    public static (string? Name, string? Version) ReadIdentity(string dllPath) => ReadClient(dllPath).Identity;
+
+    private static (string? Name, string? Version) IdentityOf(MetadataReader reader)
     {
         try
         {
-            using var stream = File.OpenRead(dllPath);
-            using var peReader = new PEReader(stream);
-            if (!peReader.HasMetadata) return (null, null);
-
-            var reader = peReader.GetMetadataReader();
             if (!reader.IsAssembly) return (null, null);
 
             var definition = reader.GetAssemblyDefinition();
@@ -106,11 +126,14 @@ public static class ModAssemblyMetadata
     // name starts with - for Diagnose logs to tell whose code a line came from. Empty for anything
     // that isn't managed code.
     //
-    public static IReadOnlySet<string> ReadNamespaces(string dllPath)
+    public static IReadOnlySet<string> ReadNamespaces(string dllPath) =>
+        DllReadCache.Get("namespaces", dllPath, ReadNamespacesFromDisk);
+
+    private static IReadOnlySet<string> ReadNamespacesFromDisk(string dllPath)
     {
         try
         {
-            using var stream = File.OpenRead(dllPath);
+            using var stream = OpenShared(dllPath);
             using var peReader = new PEReader(stream);
             if (!peReader.HasMetadata) return new HashSet<string>();
 
@@ -136,11 +159,14 @@ public static class ModAssemblyMetadata
     // The SPT 4.x server mod metadata record in this DLL, or null when there isn't one - a bundled
     // library, an SPT 3.x mod's helper DLL, or anything that isn't managed code.
     //
-    public static DeclaredMetadata? ReadServer(string dllPath)
+    public static DeclaredMetadata? ReadServer(string dllPath) =>
+        DllReadCache.Get("server", dllPath, ReadServerFromDisk);
+
+    private static DeclaredMetadata? ReadServerFromDisk(string dllPath)
     {
         try
         {
-            using var stream = File.OpenRead(dllPath);
+            using var stream = OpenShared(dllPath);
             using var peReader = new PEReader(stream);
             if (!peReader.HasMetadata) return null;
 

@@ -217,21 +217,22 @@ public partial class DependenciesViewModel : LocalizedViewModel
         var removed = new List<string>();
         try
         {
-            var manifest = AppServices.InstallManifest.Load();
-
             foreach (var (card, entries) in others)
             {
                 try
                 {
-                    if (card is { IsAppManaged: true, ModId: { } id } && manifest.Find(id, card.IsAddon) is { } record)
+                    await InstallGate.RunAsync(InstallWork.Remove, card.DisplayTitle, async () =>
                     {
-                        await AppServices.ModInstall.UninstallAsync(installPath, record, ConfigAction.Keep);
-                    }
-                    else
-                    {
-                        var paths = entries.Select(e => e.FolderPath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-                        await Task.Run(() => AppServices.ModInstall.RemoveHandInstalled(paths, installPath, card.DisplayTitle));
-                    }
+                        if (card is { IsAppManaged: true, ModId: { } id } && AppServices.InstallManifest.Load().Find(id, card.IsAddon) is { } record)
+                        {
+                            await AppServices.ModInstall.UninstallAsync(installPath, record, ConfigAction.Keep);
+                        }
+                        else
+                        {
+                            var paths = entries.Select(e => e.FolderPath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                            await Task.Run(() => AppServices.ModInstall.RemoveHandInstalled(paths, installPath, card.DisplayTitle));
+                        }
+                    }, holder => StatusMessage = ModInstallWording.Waiting(holder));
 
                     removed.Add(card.DisplayTitle);
                     AppLog.Info("Conflicts", $"kept {keep.ModName} ({keep.Location}); removed {card.DisplayTitle}");
@@ -645,8 +646,11 @@ public partial class DependenciesViewModel : LocalizedViewModel
         ModDisableOutcome outcome;
         try
         {
-            await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeDisable));
-            outcome = ModDisableService.Apply(entries, true, installPath);
+            outcome = await InstallGate.RunAsync(InstallWork.Disable, card.DisplayTitle, async () =>
+            {
+                await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeDisable));
+                return ModDisableService.Apply(entries, true, installPath);
+            }, holder => StatusMessage = ModInstallWording.Waiting(holder));
         }
         catch (ModInstallException ex)
         {

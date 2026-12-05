@@ -50,6 +50,9 @@ public sealed record ModListApplyOptions
     // who keeps a dedicated server on one drive and the install they play on another.
     //
     public string? InstallPath { get; init; }
+
+    // Told who holds the install when the apply has to wait its turn (InstallGate).
+    public Action<InstallGateHolder>? Waiting { get; init; }
 }
 //
 // Why an apply stopped before it finished.
@@ -167,7 +170,12 @@ public static class ModListApplier
         {
             try
             {
-                enabled = ModDisableService.Apply(Entries(enables), disable: false, options.InstallPath);
+                enabled = await InstallGate.RunAsync(
+                    InstallWork.ApplyList,
+                    options.SnapshotName,
+                    () => Task.FromResult(ModDisableService.Apply(Entries(enables), disable: false, options.InstallPath)),
+                    options.Waiting,
+                    ct);
             }
             //
             // ModInstallException, not InvalidOperationException: EnsureInstallNotInUse threw the
@@ -208,7 +216,12 @@ public static class ModListApplier
         {
             try
             {
-                disabled = ModDisableService.Apply(Entries(disables), disable: true, options.InstallPath);
+                disabled = await InstallGate.RunAsync(
+                    InstallWork.ApplyList,
+                    options.SnapshotName,
+                    () => Task.FromResult(ModDisableService.Apply(Entries(disables), disable: true, options.InstallPath)),
+                    options.Waiting,
+                    ct).ConfigureAwait(false);
             }
             catch (ModInstallException ex)
             {

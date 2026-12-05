@@ -18,6 +18,7 @@ public sealed class AddonCacheService(SpModApiClient spModApi)
         var all = new List<Addon>();
         var seen = new HashSet<int>();
         var page = 1;
+        var failures = 0;
 
         while (true)
         {
@@ -43,6 +44,15 @@ public sealed class AddonCacheService(SpModApiClient spModApi)
                 await Task.Delay(ex.RetryAfter ?? TimeSpan.FromSeconds(5), ct).ConfigureAwait(false);
                 continue;
             }
+            catch (Exception ex) when (DownloadRetryPolicy.Default.PageDelay(ex, failures, ct) is { } wait)
+            {
+                failures++;
+                AppLog.Warn("Addons", $"page {page} failed ({ex.Message}); asking again in {wait.TotalSeconds:F0}s");
+                await Task.Delay(wait, ct).ConfigureAwait(false);
+                continue;
+            }
+
+            failures = 0;
 
             all.AddRange(result.Data.Where(a => seen.Add(a.Id)));
             progress?.Report((all.Count, result.Meta?.Total));

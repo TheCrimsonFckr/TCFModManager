@@ -289,6 +289,16 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             downloadSubfolder = dependencyOf.DownloadSubfolder;
         }
 
+        if (Items.FirstOrDefault(i => !i.IsFinished
+                && i.Target.Id == target.Id
+                && i.Target.IsAddon == target.IsAddon
+                && i.DownloadOnly == downloadOnly
+                && string.Equals(i.InstallPath, installPath, StringComparison.OrdinalIgnoreCase)) is { } already)
+        {
+            AppLog.Info("Downloads", $"{target.Name}: already in the queue ({already.VersionLabel}); not queued again");
+            return already;
+        }
+
         var item = new DownloadQueueItemViewModel(
             target, versionLabel, installPath, resolveVersion, checkDependencies, totalBytes,
             downloadOnly, downloadSubfolder);
@@ -808,8 +818,13 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
                 try
                 {
-                    var result = await AppServices.ModInstall.InstallAsync(
-                        item.Target, turn.Version, item.InstallPath, status, null, turn.Token, downloadedArchive: archive);
+                    var result = await InstallGate.RunAsync(
+                        InstallWork.Install,
+                        item.ModName,
+                        () => AppServices.ModInstall.InstallAsync(
+                            item.Target, turn.Version, item.InstallPath, status, null, turn.Token, downloadedArchive: archive),
+                        holder => item.StatusMessage = ModInstallWording.Waiting(holder),
+                        turn.Token);
 
                     Installed(item, result);
                     break;
@@ -892,10 +907,17 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             null => null,
         };
 
+        var leftBehind = result.PreviousLeftBehind.Count > 0
+            ? Strings.Downloads_PreviousLeftBehind(result.PreviousLeftBehind.Count, result.PreviousLeftBehind.Count)
+            : null;
+        var changedOut = result.ChangedMovedOut.Count > 0
+            ? Strings.Downloads_ChangedMovedOut(result.ChangedMovedOut.Count, result.ChangedMovedOut.Count)
+            : null;
+
         item.StatusMessage = string.Join(
             Strings.Common_SentenceSeparator,
-            new[] { installed, disabled, configs, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
-        var named = skipped.Concat(result.KeptSettings).ToList();
+            new[] { installed, leftBehind, disabled, configs, changedOut, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
+        var named = skipped.Concat(result.KeptSettings).Concat(result.PreviousLeftBehind).Concat(result.ChangedMovedOut).ToList();
         item.StatusDetail = named.Count > 0
             ? string.Join(Environment.NewLine, new[] { item.StatusMessage, "" }.Concat(named))
             : null;
@@ -1166,7 +1188,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         // finds it) or isn't - removed since, failed, cancelled, or only downloaded in Monitor mode -
         // and is offered again.
         var queuedIds = Items
-            .Where(i => !i.IsFinished && !i.Target.IsAddon)
+            .Where(i => !i.IsFinished && !i.Target.IsAddon && (!i.DownloadOnly || item.DownloadOnly))
             .Select(i => i.Target.Id)
             .ToHashSet();
 

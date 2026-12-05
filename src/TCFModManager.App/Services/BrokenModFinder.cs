@@ -557,11 +557,11 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
         ModDisableOutcome outcome;
         try
         {
-            outcome = await Task.Run(() =>
+            outcome = await InstallGate.RunAsync(InstallWork.Disable, mod.Title, () => Task.Run(() =>
             {
                 AppServices.ProfileBackups.BackupIfChanged(install, ProfileBackups.BeforeDisable);
                 return ModDisableService.Apply([target, .. cascade], true, install);
-            });
+            }), holder => StatusMessage = ModInstallWording.Waiting(holder));
         }
         catch (ModInstallException ex)
         {

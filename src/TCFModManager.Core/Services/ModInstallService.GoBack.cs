@@ -11,8 +11,14 @@ public sealed partial class ModInstallService
     // current one's list of the originals it replaced, so a later removal still puts them back. A path
     // something else now occupies is never overwritten: it is reported and stays held.
     //
-    public UndoResult RevertUpdate(string installPath, InstalledModRecord current, string folder)
+    public UndoResult RevertUpdate(string installPath, InstalledModRecord current, string folder) =>
+        InstallGate.Run(InstallWork.GoBack, current.Name, () => RevertUpdateInside(installPath, current, folder));
+
+    private UndoResult RevertUpdateInside(string installPath, InstalledModRecord current, string folder)
     {
+        EnsureRecordBelongsHere(current, installPath);
+        if (manifestService.Load().Find(current.ModId, current.IsAddon) is { } fresh) current = fresh;
+
         EnsureInstallNotInUse(ModInstallAction.Undo, installPath);
         EnsureRecordBelongsHere(current, installPath);
         RecoverInterruptedInstalls(installPath);
@@ -62,10 +68,11 @@ public sealed partial class ModInstallService
         old.Overwrote.Clear();
         old.Overwrote.AddRange(merged);
 
-        var manifest = manifestService.Load();
-        manifest.Mods.RemoveAll(m => m.ModId == old.ModId && m.IsAddon == old.IsAddon);
-        manifest.Mods.Add(old);
-        manifestService.Save(manifest);
+        manifestService.Change(manifest =>
+        {
+            manifest.Mods.RemoveAll(m => m.ModId == old.ModId && m.IsAddon == old.IsAddon);
+            manifest.Mods.Add(old);
+        });
         _uninstalled.Forget(old.ModId, old.IsAddon);
 
         var blocked = new List<string>();

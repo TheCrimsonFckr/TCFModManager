@@ -34,14 +34,14 @@ public sealed class ModCacheStore
         return data;
     }
 
-    public void Save(IReadOnlyList<Mod> mods)
+    public void Save(IReadOnlyList<Mod> mods, DateTimeOffset fetchedAt)
     {
         try
         {
             var data = new CachedCatalog
             {
                 SchemaVersion = SchemaVersion,
-                FetchedAt = DateTimeOffset.UtcNow,
+                FetchedAt = fetchedAt,
                 Mods = mods.ToList(),
             };
             _file.Write(data);

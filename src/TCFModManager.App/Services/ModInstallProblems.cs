@@ -115,6 +115,13 @@ public static class ModInstallProblems
             problem.ModName,
             problem.Folder?.Replace('/', '\\')),
 
+        ModInstallFailure.RemovalStopped => string.Format(
+            CultureInfo.CurrentCulture,
+            Strings.ModInstall_RemovalStoppedFormat,
+            problem.ModName,
+            problem.Folder,
+            problem.InnerException?.Message),
+
         _ => string.Format(CultureInfo.CurrentCulture, Strings.ModInstall_UnexpectedFormat, problem.Reason),
     };
 

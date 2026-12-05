@@ -69,16 +69,10 @@ public partial class InstalledViewModel
             return;
         }
 
-        if (AppServices.DownloadQueue.Items.Any(i => i.Status == DownloadQueueItemStatus.Installing))
-        {
-            StatusMessage = Strings.Installed_GoBackWaitForInstall;
-            return;
-        }
-
         IsBusy = true;
         try
         {
-            var result = await Task.Run(() => AppServices.ModInstall.RevertUpdate(installPath, record, held.Folder));
+            var result = await Gated(InstallWork.GoBack, title, () => Task.Run(() => AppServices.ModInstall.RevertUpdate(installPath, record, held.Folder)));
 
             StatusMessage = !result.Ran
                 ? Strings.Installed_UndoNothing

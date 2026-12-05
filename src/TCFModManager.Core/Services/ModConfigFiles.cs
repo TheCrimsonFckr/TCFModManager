@@ -198,13 +198,24 @@ public static class ModConfigFiles
     public static List<string> UserDataOnDisk(
         string installPath,
         InstalledModRecord record,
-        IReadOnlyDictionary<string, ModConfigOptions>? options)
+        IReadOnlyDictionary<string, ModConfigOptions>? options,
+        IEnumerable<InstalledModRecord>? allRecords = null)
     {
         var results = new List<string>();
         if (options is null || options.Count == 0) return results;
 
+        var others = record.IsAddon && allRecords is not null
+            ? allRecords.Where(r => !(r.ModId == record.ModId && r.IsAddon)).SelectMany(r => r.Files).ToList()
+            : [];
+
         foreach (var prefix in ServerModPrefixes(record))
         {
+            if (others.Any(f => f.Replace('\\', '/').StartsWith(prefix + "/", StringComparison.OrdinalIgnoreCase)))
+            {
+                AppLog.Debug("Configs", $"{record.Name}: {prefix} belongs to another mod; its user data stays with it");
+                continue;
+            }
+
             if (EntryForFolder(Path.GetFileName(prefix), options) is not { } entry) continue;
 
             foreach (var relative in entry.UserData)

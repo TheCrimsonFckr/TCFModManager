@@ -142,7 +142,7 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
     {
         var newest = LatestVersion(mod);
         var shown = PickDisplayVersion(mod, installedSptVersion) ?? newest;
-        var constraints = (mod.Versions ?? []).Select(v => v.SptVersionConstraint).ToList();
+        var constraints = AppServices.OlderVersions.VersionsOf(mod).Select(v => v.SptVersionConstraint).ToList();
 
         // The glyph answers "does what's shown here actually run on my SPT". When a filter is
         // ticked, that has to look only at the constraints relevant to the ticked lines - not the
@@ -227,11 +227,10 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
     // version overall when none of them do. Shared with Browse's Install command so the card always
     // describes the version that installing would actually fetch.
     // 
-    // Only sees the versions the catalog carries (the API embeds the latest few), so a
-    // compatible release older than that window won't be found.
+    // Sees the versions the catalog carries plus the older fitting ones OlderModVersions found.
     public static ModVersionSummary? PickDisplayVersion(Mod mod, string? installedSptVersion)
     {
-        var candidates = NewestFittingVersion.Newest(mod.Versions ?? [], v => v.PublishedAt, v => v.Version)
+        var candidates = NewestFittingVersion.Newest(AppServices.OlderVersions.VersionsOf(mod), v => v.PublishedAt, v => v.Version)
             .ToList();
 
         return candidates.FirstOrDefault(v => SptVersionMatcher.IsSatisfiedBy(v.SptVersionConstraint, installedSptVersion) == true)

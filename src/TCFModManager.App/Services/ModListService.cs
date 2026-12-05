@@ -462,7 +462,8 @@ public sealed class ModListService
         ModListPrompts? prompts = null,
         bool takeSnapshot = true,
         CancellationToken ct = default,
-        IProgress<ModListCheckProgress>? checking = null)
+        IProgress<ModListCheckProgress>? checking = null,
+        Action<InstallGateHolder>? waiting = null)
     {
         prompts ??= ModListPrompts.Reject;
 
@@ -484,6 +485,7 @@ public sealed class ModListService
                 SnapshotAddonVersions = CatalogAddonVersions(),
                 SptVersion = preview.Install.SptVersion,
                 InstallPath = preview.Install.InstallPath,
+                Waiting = waiting,
             },
             ct: ct);
 

@@ -39,7 +39,11 @@ public static class ModDisableService
     // second SPT running elsewhere on the machine isn't a reason to refuse. Optional only because
     // not every caller has the root in hand; passing it is always better.
     public static ModDisableOutcome Apply(
-        IEnumerable<InstalledMod> mods, bool disable, string? installPath = null, bool serverMayRun = false)
+        IEnumerable<InstalledMod> mods, bool disable, string? installPath = null, bool serverMayRun = false) =>
+        InstallGate.Run(disable ? InstallWork.Disable : InstallWork.Enable, null, () => ApplyInside(mods, disable, installPath, serverMayRun));
+
+    private static ModDisableOutcome ApplyInside(
+        IEnumerable<InstalledMod> mods, bool disable, string? installPath, bool serverMayRun)
     {
         var targets = mods.Where(mod => mod.IsDisabled != disable).ToList();
         if (targets.Count == 0) return ModDisableOutcome.Empty;
@@ -90,7 +94,10 @@ public static class ModDisableService
     // ResolveDuplicate. Walked in reverse, since a run that moved two things through the same path
     // (ResolveDuplicate keeping the disabled copy) only unwinds correctly last-move-first.
     //
-    public static ModDisableOutcome Revert(IEnumerable<ModMove> moves, string? installPath = null)
+    public static ModDisableOutcome Revert(IEnumerable<ModMove> moves, string? installPath = null) =>
+        InstallGate.Run(InstallWork.Undo, null, () => RevertInside(moves, installPath));
+
+    private static ModDisableOutcome RevertInside(IEnumerable<ModMove> moves, string? installPath)
     {
         var pending = moves.ToList();
         if (pending.Count == 0) return ModDisableOutcome.Empty;
@@ -155,6 +162,10 @@ public static class ModDisableService
     // ignores it and the scanner stops listing it. The returned moves undo through Revert.
     //
     public static ModDisableOutcome ResolveDuplicate(
+        string installPath, ModDuplicatePair pair, bool keepEnabled, DateTimeOffset timestamp) =>
+        InstallGate.Run(InstallWork.SortOutDuplicate, pair.Enabled.Name, () => ResolveDuplicateInside(installPath, pair, keepEnabled, timestamp));
+
+    private static ModDisableOutcome ResolveDuplicateInside(
         string installPath, ModDuplicatePair pair, bool keepEnabled, DateTimeOffset timestamp)
     {
         ModInstallService.EnsureInstallNotInUse(ModInstallAction.SortOutDuplicate, installPath);

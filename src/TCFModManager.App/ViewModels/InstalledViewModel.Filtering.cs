@@ -60,6 +60,8 @@ public partial class InstalledViewModel
 
         _filtered = SortMods(matched, SelectedSortOption.Value).ToList();
 
+        UntickHidden();
+
         // Every view now disagrees with _filtered, including the two that aren't on screen - they
         // catch up when switched to.
         _cardsDirty = _listDirty = _sectionsDirty = true;
@@ -81,6 +83,16 @@ public partial class InstalledViewModel
         // Keeps the status line up to date as soon as a filter/search control changes; skipped when
         // _all is empty since ScanAsync's own "No mods found under ..." message is more useful there.
         if (_all.Count > 0) StatusMessage = DescribeCounts();
+    }
+
+    private void UntickHidden()
+    {
+        if (!_all.Any(m => m.IsSelected)) return;
+
+        var shown = _filtered.ToHashSet();
+        foreach (var hidden in _all.Where(m => m.IsSelected && !shown.Contains(m))) hidden.IsSelected = false;
+
+        if (_selectionAnchor is { } anchor && !shown.Contains(anchor)) _selectionAnchor = null;
     }
 
     // How many mods are shown out of how many are installed, plus how many of them are disabled.

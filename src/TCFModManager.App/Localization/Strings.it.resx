@@ -2325,6 +2325,9 @@ Vedi Dipendenze e conflitti.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} è stato installato solo in parte - {2} file su {3} erano stati messi al loro posto prima dell'errore: {4} Chiudi SPT e il suo server, poi installalo di nuovo.</value>
   </data>
+  <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
+    <value>{0} è stata rimossa solo in parte - non è stato possibile spostare {1}: {2} Chiudi ciò che lo sta usando, poi rimuovila di nuovo. Annulla rimette ciò che era già stato spostato.</value>
+  </data>
   <data name="ModInstall_UnexpectedFormat" xml:space="preserve">
     <value>Impossibile completare l'operazione: {0}.</value>
   </data>
@@ -6667,6 +6670,18 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="Downloads_KeptOriginals_other" xml:space="preserve">
     <value>{0} file che ha sostituito sono stati conservati, per rimetterli se la mod viene rimossa.</value>
   </data>
+  <data name="Downloads_PreviousLeftBehind_one" xml:space="preserve">
+    <value>1 file della versione precedente non è stato spostato, quindi la mod risulta installata solo in parte. Installala di nuovo per completare.</value>
+  </data>
+  <data name="Downloads_PreviousLeftBehind_other" xml:space="preserve">
+    <value>{0} file della versione precedente non sono stati spostati, quindi la mod risulta installata solo in parte. Installala di nuovo per completare.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_one" xml:space="preserve">
+    <value>1 DLL che avevi modificato non è in questa versione, quindi è stata tolta con la vecchia. Torna indietro la rimette.</value>
+  </data>
+  <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
+    <value>{0} DLL che avevi modificato non sono in questa versione, quindi sono state tolte con la vecchia. Torna indietro le rimette.</value>
+  </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Annulla una rimozione ({0})</value>
   </data>
@@ -7261,6 +7276,27 @@ Vedi Dipendenze e conflitti.</value>
   </data>
   <data name="Downloads_WaitingForSptFormat" xml:space="preserve">
     <value>Scaricato - in attesa che {0} venga chiuso</value>
+  </data>
+  <data name="InstallGate_WaitingInstallFormat" xml:space="preserve">
+    <value>In attesa che finisca l'installazione di {0}</value>
+  </data>
+  <data name="InstallGate_WaitingRemoveFormat" xml:space="preserve">
+    <value>In attesa che finisca la rimozione di {0}</value>
+  </data>
+  <data name="InstallGate_WaitingGoBackFormat" xml:space="preserve">
+    <value>In attesa che {0} finisca di tornare alla versione precedente</value>
+  </data>
+  <data name="InstallGate_WaitingApplyListFormat" xml:space="preserve">
+    <value>In attesa che finisca l'applicazione della lista di mod {0}</value>
+  </data>
+  <data name="InstallGate_WaitingDisable" xml:space="preserve">
+    <value>In attesa che le mod finiscano di essere disattivate</value>
+  </data>
+  <data name="InstallGate_WaitingEnable" xml:space="preserve">
+    <value>In attesa che le mod finiscano di essere attivate</value>
+  </data>
+  <data name="InstallGate_WaitingOther" xml:space="preserve">
+    <value>In attesa che finisca un'altra modifica all'installazione</value>
   </data>
   <data name="Downloads_RetryingFormat" xml:space="preserve">
     <value>Connessione interrotta - nuovo tentativo tra {0:0} s</value>
@@ -10193,9 +10229,6 @@ I dettagli sono nel log:
   </data>
   <data name="Installed_GoBack" xml:space="preserve">
     <value>Torna indietro</value>
-  </data>
-  <data name="Installed_GoBackWaitForInstall" xml:space="preserve">
-    <value>Un'installazione è in corso nella pagina Download. Torna indietro quando è finita.</value>
   </data>
   <data name="Installed_WentBackFormat" xml:space="preserve">
     <value>{0} è tornata a {1}.</value>

@@ -18,6 +18,7 @@ public sealed class ModCacheService(SpModApiClient spModApi)
         var all = new List<Mod>();
         var seen = new HashSet<int>();
         var page = 1;
+        var failures = 0;
         var dropped = 0;
 
         while (true)
@@ -45,6 +46,15 @@ public sealed class ModCacheService(SpModApiClient spModApi)
                 await Task.Delay(ex.RetryAfter ?? TimeSpan.FromSeconds(5), ct).ConfigureAwait(false);
                 continue;
             }
+            catch (Exception ex) when (DownloadRetryPolicy.Default.PageDelay(ex, failures, ct) is { } wait)
+            {
+                failures++;
+                AppLog.Warn("Catalog", $"page {page} failed ({ex.Message}); asking again in {wait.TotalSeconds:F0}s");
+                await Task.Delay(wait, ct).ConfigureAwait(false);
+                continue;
+            }
+
+            failures = 0;
 
             var fresh = result.Data.Where(m => seen.Add(m.Id)).ToList();
             var kept = fresh.Where(StillRunsOnASupportedRelease).ToList();

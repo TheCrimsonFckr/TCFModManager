@@ -213,6 +213,12 @@ public sealed record ModInstallResult(
     // OPEN-50: null when the previous version wasn't wholly disabled; true when the update was set
     // aside into ".disabled" again; false when it couldn't be, so it is live.
     public bool? SetAsideAgain { get; init; }
+
+    // DLLs changed since install that this version no longer ships, held with the previous version.
+    public IReadOnlyList<string> ChangedMovedOut { get; init; } = [];
+
+    // Files of the previous version that couldn't be moved out; still recorded, so the mod reads as partly installed.
+    public IReadOnlyList<string> PreviousLeftBehind { get; init; } = [];
 }
 
 // Result of ModInstallService.UninstallAsync. FailedFiles lists files that couldn't be
@@ -238,6 +244,12 @@ public sealed record UninstallResult(
 
     // The mod's folders that stayed because they hold files it didn't install.
     public List<FolderLeft> FoldersLeft { get; init; } = [];
+
+    // FailedFiles as the record names them; on a real removal they stay in a partly-installed record.
+    public List<string> FailedRecorded { get; init; } = [];
+
+    // On an update: DLLs changed since install that the new version doesn't ship, held with the old version.
+    public List<string> MovedChanged { get; init; } = [];
 }
 
 // A mod folder a removal left in place, install-relative, and how many files in it the mod didn't install.

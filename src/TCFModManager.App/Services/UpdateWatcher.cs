@@ -87,7 +87,7 @@ internal sealed class UpdateWatcher
     //
     public Task<UpdateCheckOutcome> CheckNowAsync() => CheckAsync(_loop?.Token ?? CancellationToken.None);
 
-    public static readonly TimeSpan RescanReadsAfter = TimeSpan.FromMinutes(15);
+    public static readonly TimeSpan RescanReadsAfter = TimeSpan.FromMinutes(1);
 
     public bool CatalogIsStale =>
         AppServices.ModCache.LastReadAt is not { } at || DateTimeOffset.UtcNow - at > RescanReadsAfter;
@@ -96,8 +96,8 @@ internal sealed class UpdateWatcher
     {
         if (CatalogIsStale) return true;
 
-        var minutes = (int)(DateTimeOffset.UtcNow - AppServices.ModCache.LastReadAt!.Value).TotalMinutes;
-        AppLog.Info("Updates", $"rescan: catalog read {minutes} min ago, not checking sp-mod");
+        var seconds = (int)(DateTimeOffset.UtcNow - AppServices.ModCache.LastReadAt!.Value).TotalSeconds;
+        AppLog.Info("Updates", $"rescan: sp-mod asked {seconds}s ago, not asking again");
         return false;
     }
 
@@ -108,7 +108,7 @@ internal sealed class UpdateWatcher
 
         AppLog.Info("Updates", lastRead is null
             ? "rescan: catalog never read this session, asking sp-mod about installed mods"
-            : $"rescan: catalog read {(int)(DateTimeOffset.UtcNow - lastRead.Value).TotalMinutes} min ago, asking sp-mod about installed mods");
+            : $"rescan: sp-mod last asked {(int)(DateTimeOffset.UtcNow - lastRead.Value).TotalSeconds}s ago, asking about installed mods");
         var outcome = await CheckAsync(ct, announce: false);
         return outcome.Result == UpdateCheckResult.Checked;
     }
