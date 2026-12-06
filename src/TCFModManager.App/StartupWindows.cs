@@ -36,13 +36,21 @@ internal static class StartupWindows
         AppServices.Startup.Ready += (_, _) => Reveal();
 
         var hide = _splash is not null && !WineHost.IsWine;
+        var maximized = hide && main.WindowState == WindowState.Maximized;
         if (hide)
         {
             main.ShowActivated = false;
+            if (maximized) main.WindowState = WindowState.Normal;
             main.SourceInitialized += (_, _) => _cloaked = DwmWindow.Cloak(main, true);
         }
 
         main.Show();
+
+        if (hide)
+        {
+            main.ShowActivated = true;
+            if (maximized) main.WindowState = WindowState.Maximized;
+        }
 
         if (!_cloaked)
         {
