@@ -158,17 +158,9 @@ public partial class MainWindow : FluentWindow
             AppServices.DownloadQueue.RestoreRemembered();
             StartupTimeline.Mark(StartupPoint.PollingAndDownloadsRestored);
             AppTray.ShowIcon();
+            AppServices.Startup.Begin();
             RootNavigationView.Navigate(AppNavigation.StartOnInstalled ? typeof(InstalledPage) : typeof(BrowsePage));
             StartupTimeline.Mark(StartupPoint.StartPageNavigated);
-
-            // Fire-and-forget: whether a newer build of this app exists on sp-mod.com has no
-            // bearing on the window opening, and a failed check just leaves the banner down.
-            _ = StartupTimeline.Track(StartupPoint.AppUpdateCheck, AppServices.AppUpdate.CheckOnStartupAsync());
-
-            // Same arrangement, same reason: a server that is off, unreachable or simply not
-            // configured just leaves the Server Map item out of the sidebar, so nothing here is
-            // worth holding the window open for.
-            _ = StartupTimeline.Track(StartupPoint.ServerMapConnect, AppServices.ServerMap.ConnectOnStartupAsync());
 
             // Closes the game when the server stops, if that is ticked on the Play page.
             Services.GameCloser.Start();

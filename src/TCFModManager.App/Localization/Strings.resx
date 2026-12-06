@@ -233,13 +233,6 @@
   <data name="Browse_AddonBadgeToolTip" xml:space="preserve">
     <value>Open this mod to see and install its addons</value>
   </data>
-  <data name="Browse_StartupProgressFormat" xml:space="preserve">
-    <value>{0:N0} of {1:N0} mods</value>
-    <comment>First-run progress while the catalog downloads. {0} is how many have arrived, {1} the total.</comment>
-  </data>
-  <data name="Browse_FirstLaunchNote" xml:space="preserve">
-    <value>The first launch downloads the mod catalog. After that it's read from disk and this is over in a moment.</value>
-  </data>
   <data name="Installed_MultiSelect" xml:space="preserve">
     <value>Multi select</value>
     <comment>Button label - turns the card grid into a tick list.</comment>
@@ -1363,16 +1356,6 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="Nav_Options" xml:space="preserve">
     <value>Options</value>
     <comment>Sidebar item.</comment>
-  </data>
-  <data name="MainWindow_LoadingCatalog" xml:space="preserve">
-    <value>Loading mod catalog...</value>
-  </data>
-  <data name="MainWindow_LoadingCatalogNote" xml:space="preserve">
-    <value>Fetching the full sp-mod.com catalog - this only happens once, future launches load instantly from cache.</value>
-  </data>
-  <data name="MainWindow_ModsLoadedFormat" xml:space="preserve">
-    <value>{0:N0} mods loaded</value>
-    <comment>{0} is a count. Keep the :N0.</comment>
   </data>
   <data name="InstallRole_Title" xml:space="preserve">
     <value>This looks like a headless machine</value>
@@ -4027,25 +4010,6 @@ Expected it here? Check the address, and that the list reached the server's conf
   </data>
   <data name="Footprint_Status_other" xml:space="preserve">
     <value>{0} mods read from what they ship on disk.</value>
-  </data>
-  <data name="Browse_StageStarting" xml:space="preserve">
-    <value>Starting up...</value>
-    <comment>Shown while the page loads, before the first stage is known.</comment>
-  </data>
-  <data name="Browse_StageSptVersions" xml:space="preserve">
-    <value>Checking SPT versions...</value>
-  </data>
-  <data name="Browse_StageCatalog" xml:space="preserve">
-    <value>Loading the mod catalog...</value>
-  </data>
-  <data name="Browse_StageAddons" xml:space="preserve">
-    <value>Loading addons...</value>
-  </data>
-  <data name="Browse_StageInstalled" xml:space="preserve">
-    <value>Checking what you have installed...</value>
-  </data>
-  <data name="Browse_StageSorting" xml:space="preserve">
-    <value>Sorting results...</value>
   </data>
   <data name="Browse_TimedOutLoading" xml:space="preserve">
     <value>Timed out reaching sp-mod.com - check your connection and revisit Browse to retry.</value>
@@ -15189,5 +15153,237 @@ Click to show them.</value>
   </data>
   <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
     <value>Open this list on Mod lists to choose how its configs are taken</value>
+  </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Starting up</value>
+    <comment>Title of the startup screen shown while the app opens.</comment>
+  </data>
+  <data name="Startup_CatalogReadTitle" xml:space="preserve">
+    <value>Reading the mod catalog from sp-mod</value>
+    <comment>Title of the same screen while Refresh reads the whole catalog again. sp-mod is the site's name and stays as it is.</comment>
+  </data>
+  <data name="Startup_FirstReadNote" xml:space="preserve">
+    <value>The first start reads every mod on sp-mod once. Later starts use the saved copy and open much faster.</value>
+    <comment>Shown under the title only while the catalog is read from sp-mod at startup, which happens when there is no saved copy.</comment>
+  </data>
+  <data name="Startup_InBackground" xml:space="preserve">
+    <value>In the background</value>
+    <comment>Tag beside a step that doesn't hold the start up.</comment>
+  </data>
+  <data name="Startup_Step_GettingReady" xml:space="preserve">
+    <value>Getting ready</value>
+    <comment>Startup step: settings, folder migrations, unfinished installs.</comment>
+  </data>
+  <data name="Startup_Step_SptVersions" xml:space="preserve">
+    <value>SPT versions</value>
+    <comment>Startup step.</comment>
+  </data>
+  <data name="Startup_Step_ModCatalog" xml:space="preserve">
+    <value>Mod catalog</value>
+    <comment>Startup step.</comment>
+  </data>
+  <data name="Startup_Step_Addons" xml:space="preserve">
+    <value>Addons</value>
+    <comment>Startup step.</comment>
+  </data>
+  <data name="Startup_Step_InstalledMods" xml:space="preserve">
+    <value>Your installed mods</value>
+    <comment>Startup step.</comment>
+  </data>
+  <data name="Startup_Step_ModLists" xml:space="preserve">
+    <value>Mod lists</value>
+    <comment>Startup step. Translate as in Nav_ModLists.</comment>
+  </data>
+  <data name="Startup_Step_ServerMap" xml:space="preserve">
+    <value>Server map</value>
+    <comment>Startup step. Translate as in Nav_ServerMap.</comment>
+  </data>
+  <data name="Startup_Step_KeepUp" xml:space="preserve">
+    <value>Keep up with the server</value>
+    <comment>Startup step. The same feature as ServerMap_KeepUpTitle.</comment>
+  </data>
+  <data name="Startup_Step_AppUpdate" xml:space="preserve">
+    <value>App update</value>
+    <comment>Startup step. Translate as in Nav_AppUpdate.</comment>
+  </data>
+  <data name="Startup_State_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+    <comment>A step's state, read out by screen readers and shown as a tooltip on its icon.</comment>
+  </data>
+  <data name="Startup_State_Working" xml:space="preserve">
+    <value>Working</value>
+    <comment>A step's state.</comment>
+  </data>
+  <data name="Startup_State_Done" xml:space="preserve">
+    <value>Done</value>
+    <comment>A step's state.</comment>
+  </data>
+  <data name="Startup_State_Skipped" xml:space="preserve">
+    <value>Skipped</value>
+    <comment>A step's state.</comment>
+  </data>
+  <data name="Startup_State_Failed" xml:space="preserve">
+    <value>Didn't work</value>
+    <comment>A step's state.</comment>
+  </data>
+  <data name="Startup_ReadyFact" xml:space="preserve">
+    <value>Settings and folders checked.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
+    <value>1 install left unfinished last time is marked as partly installed.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
+    <value>{0} installs left unfinished last time are marked as partly installed.</value>
+    <comment>{0} is how many installs the app was stopped in the middle of last time.</comment>
+  </data>
+  <data name="Startup_YourSptFormat" xml:space="preserve">
+    <value>Your SPT is {0}.</value>
+    <comment>{0} is the installed SPT version, e.g. 4.1.0.</comment>
+  </data>
+  <data name="Startup_SptReleases_one" xml:space="preserve">
+    <value>1 SPT release known.</value>
+  </data>
+  <data name="Startup_SptReleases_other" xml:space="preserve">
+    <value>{0} SPT releases known.</value>
+    <comment>{0} is how many published SPT releases the app knows of.</comment>
+  </data>
+  <data name="Startup_SptVersionsFailed" xml:space="preserve">
+    <value>Couldn't read SPT's releases from sp-mod.</value>
+  </data>
+  <data name="Startup_ReadingSavedCopy" xml:space="preserve">
+    <value>Reading the saved copy.</value>
+    <comment>The catalog step, while the copy saved on disk is read.</comment>
+  </data>
+  <data name="Startup_CatalogStarting" xml:space="preserve">
+    <value>Reading sp-mod.</value>
+    <comment>The catalog step, before sp-mod has said how many mods there are.</comment>
+  </data>
+  <data name="Startup_CatalogProgressFormat" xml:space="preserve">
+    <value>Reading sp-mod: {0:N0} of {1:N0} mods.</value>
+    <comment>{0} is how many mods have arrived, {1} the total. Keep the :N0.</comment>
+  </data>
+  <data name="Startup_CatalogRead_one" xml:space="preserve">
+    <value>1 mod read from sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogRead_other" xml:space="preserve">
+    <value>{0:N0} mods read from sp-mod.</value>
+    <comment>{0} is how many mods the catalog holds. Keep the :N0.</comment>
+  </data>
+  <data name="Startup_CatalogFromCopy_one" xml:space="preserve">
+    <value>1 mod, from the copy saved at {1}.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_other" xml:space="preserve">
+    <value>{0:N0} mods, from the copy saved at {1}.</value>
+    <comment>{0} is how many mods the catalog holds. {1} is when the saved copy was read: a time today, otherwise a date and time.</comment>
+  </data>
+  <data name="Startup_Addons_one" xml:space="preserve">
+    <value>1 addon.</value>
+  </data>
+  <data name="Startup_Addons_other" xml:space="preserve">
+    <value>{0:N0} addons.</value>
+    <comment>{0} is how many addons sp-mod lists.</comment>
+  </data>
+  <data name="Startup_InstalledReading" xml:space="preserve">
+    <value>Reading your SPT folder.</value>
+  </data>
+  <data name="Startup_InstalledFound_one" xml:space="preserve">
+    <value>1 mod found.</value>
+  </data>
+  <data name="Startup_InstalledFound_other" xml:space="preserve">
+    <value>{0:N0} mods found.</value>
+    <comment>{0} is how many mods are installed.</comment>
+  </data>
+  <data name="Startup_InstalledUpdates_one" xml:space="preserve">
+    <value>1 has an update.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_other" xml:space="preserve">
+    <value>{0:N0} have updates.</value>
+    <comment>Follows Startup_InstalledFound, joined by Common_SentenceSeparator. {0} is how many of those mods have an update.</comment>
+  </data>
+  <data name="Startup_Lists_one" xml:space="preserve">
+    <value>1 mod list.</value>
+  </data>
+  <data name="Startup_Lists_other" xml:space="preserve">
+    <value>{0:N0} mod lists.</value>
+    <comment>{0} is how many mod lists are saved.</comment>
+  </data>
+  <data name="Startup_ListsFollowingFormat" xml:space="preserve">
+    <value>Following {0}.</value>
+    <comment>{0} is the name of the mod list this install follows. Follows Startup_Lists, joined by Common_SentenceSeparator.</comment>
+  </data>
+  <data name="Startup_ListsServingFormat" xml:space="preserve">
+    <value>Serving {0}.</value>
+    <comment>{0} is the name of the mod list this machine serves on the Server map.</comment>
+  </data>
+  <data name="Startup_ServerMapNotSetUp" xml:space="preserve">
+    <value>Not set up.</value>
+  </data>
+  <data name="Startup_ServerMapConnectingFormat" xml:space="preserve">
+    <value>Connecting to {0}.</value>
+    <comment>{0} is the server's address.</comment>
+  </data>
+  <data name="Startup_ServerMapConnectedFormat" xml:space="preserve">
+    <value>Connected to {0}.</value>
+    <comment>{0} is the server's address.</comment>
+  </data>
+  <data name="Startup_KeepUpOff" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="Startup_KeepUpWaitsForMap" xml:space="preserve">
+    <value>Waits for the Server map.</value>
+    <comment>Server map is the page name - translate it as in Nav_ServerMap.</comment>
+  </data>
+  <data name="Startup_KeepUpRunningFormat" xml:space="preserve">
+    <value>Bringing this install in line with {0}.</value>
+    <comment>{0} is the name of the server's mod list.</comment>
+  </data>
+  <data name="Startup_KeepUpUpToDateFormat" xml:space="preserve">
+    <value>Up to date with {0}, revision {1}.</value>
+    <comment>{0} is the name of the server's mod list, {1} its revision number.</comment>
+  </data>
+  <data name="Startup_KeepUpChangedFormat" xml:space="preserve">
+    <value>Brought in line with {0}, revision {1}.</value>
+    <comment>{0} is the name of the server's mod list, {1} its revision number.</comment>
+  </data>
+  <data name="Startup_KeepUpWaitingForSpt" xml:space="preserve">
+    <value>Waiting for SPT to close.</value>
+  </data>
+  <data name="Startup_KeepUpNothingToDo" xml:space="preserve">
+    <value>Nothing to do on this install.</value>
+  </data>
+  <data name="Startup_AppUpdateChecking" xml:space="preserve">
+    <value>Checking sp-mod.</value>
+  </data>
+  <data name="Startup_AppUpdateUpToDate" xml:space="preserve">
+    <value>Up to date.</value>
+  </data>
+  <data name="Startup_AppUpdateAvailableFormat" xml:space="preserve">
+    <value>{0} is out.</value>
+    <comment>{0} is the new version of this app, e.g. 1.36.0-beta.</comment>
+  </data>
+  <data name="Startup_TimedOut" xml:space="preserve">
+    <value>sp-mod didn't answer in time.</value>
+  </data>
+  <data name="Startup_FailedFormat" xml:space="preserve">
+    <value>Didn't finish: {0}</value>
+    <comment>{0} is the error's own message, in English.</comment>
+  </data>
+  <data name="Help_Start_Opening_Title" xml:space="preserve">
+    <value>What happens as the app opens</value>
+    <comment>Help how-to title (OPEN-87 Part C).</comment>
+  </data>
+  <data name="Help_Start_Opening_Step1" xml:space="preserve">
+    <value>If opening takes more than a moment, a checklist shows each thing the app does: settings, SPT versions, the mod catalog, addons, your installed mods, mod lists, the Server map and app updates. Each line says what it found.</value>
+  </data>
+  <data name="Help_Start_Opening_Step2" xml:space="preserve">
+    <value>Lines marked {0} don't hold up the start. Once the window is ready, their results show where they always do: the {1} page and the {2} page.</value>
+    <comment>{0} is the tag Startup_InBackground, {1} the Server map page's name, {2} the App update page's name.</comment>
+  </data>
+  <data name="Help_Start_Opening_Note" xml:space="preserve">
+    <value>The first start reads every mod on sp-mod once, which takes a while. Later starts use the saved copy.</value>
+  </data>
+  <data name="Help_Start_Opening_Keywords" xml:space="preserve">
+    <value>startup, start screen, loading, splash, slow start, opening, catalog, checklist</value>
+    <comment>Search words for this how-to, comma separated. Add any your language would use.</comment>
   </data>
 </root>

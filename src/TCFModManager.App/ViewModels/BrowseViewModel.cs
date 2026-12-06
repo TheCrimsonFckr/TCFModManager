@@ -147,27 +147,16 @@ public partial class BrowseViewModel : LocalizedViewModel
     [ObservableProperty]
     private bool _isBusy;
 
-    //
-    // Drives the startup panel over the results area, and only on the first load of a session -
-    // a later search keeps the results that are already there rather than blanking them.
-    //
-    // The catalog is cached on disk, so most launches spend well under a second here; a first run
-    // with no cache fetches ~3000 mods a page at a time and can take considerably longer, which is
-    // the case this exists for. Everything it needed to say was already being tracked and simply
-    // had nothing bound to it.
-    //
+    // The first load of a session, while the startup screen (OPEN-87) covers the window.
     [ObservableProperty]
     private bool _isStartingUp;
-
-    [ObservableProperty]
-    private string _startupStage = Strings.Browse_StageStarting;
 
     [ObservableProperty]
     private string? _statusMessage;
 
     public ObservableCollection<ModCardViewModel> Results { get; } = [];
 
-    // The first page at startup only - see GoToPage. Two cards a frame keeps the startup panel's
+    // The first page at startup only - see GoToPage. Two cards a frame keeps the startup screen's
     // spinner turning while they are built.
     private readonly GradualFill<ModCardViewModel> _startupFill = new(batchSize: 2);
 
@@ -184,24 +173,20 @@ public partial class BrowseViewModel : LocalizedViewModel
         try
         {
             StartupMark(StartupPoint.BrowseStarted);
-            StartupStage = Strings.Browse_StageSptVersions;
             await AppServices.SptCatalog.EnsureLoadedAsync();
             StartupMark(StartupPoint.BrowseSptVersions);
 
-            StartupStage = Strings.Browse_StageCatalog;
             await AppServices.ModCache.EnsureLoadedAsync();
             StartupMark(StartupPoint.BrowseCatalog);
 
-            StartupStage = Strings.Browse_StageAddons;
             await AppServices.Addons.EnsureLoadedAsync();
             StartupMark(StartupPoint.BrowseAddons);
 
-            StartupStage = Strings.Browse_StageInstalled;
+            if (IsStartingUp) AppServices.Startup.InstalledReading();
             await RefreshInstalledIndexAsync();
             StartupMark(StartupPoint.BrowseInstalledIndex);
 
             AppLog.Debug("Browse", "SearchAsync: ModCache ready, applying filter");
-            StartupStage = Strings.Browse_StageSorting;
             EnsureSptVersionOptionsBuilt();
             EnsureCategoryOptionsBuilt();
             ApplyFilter();
@@ -209,7 +194,7 @@ public partial class BrowseViewModel : LocalizedViewModel
             StartupMark(StartupPoint.BrowseFirstPage);
 
             //
-            // Keeps the startup panel up until the first page of cards has been built and drawn
+            // Keeps the startup screen up until the first page of cards has been built and drawn
             // underneath it. Building them is ~300ms of WPF work; done after the panel had gone, that
             // was a frozen, empty results area. Built a couple per frame behind the panel instead,
             // the spinner keeps turning and the cards are simply there when it lifts.
@@ -240,7 +225,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         }
         finally
         {
-            if (IsStartingUp) StartupTimeline.Ready("Browse");
+            if (IsStartingUp) AppServices.Startup.PageReady("Browse");
             IsBusy = false;
             IsStartingUp = false;
             AppLog.Debug("Browse", "SearchAsync: end");

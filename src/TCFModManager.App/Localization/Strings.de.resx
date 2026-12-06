@@ -370,9 +370,6 @@
   <data name="Browse_FeaturedFilterToolTip" xml:space="preserve">
     <value>Ob auf sp-mod.com vorgestellte Mods enthalten sind</value>
   </data>
-  <data name="Browse_FirstLaunchNote" xml:space="preserve">
-    <value>Beim ersten Start wird der Mod-Katalog heruntergeladen. Danach wird er von der Festplatte gelesen und das hier ist im Nu vorbei.</value>
-  </data>
   <data name="Browse_InstallCancelledFormat" xml:space="preserve">
     <value>Installation abgebrochen - die Seite von {0} wurde nicht als gelesen bestätigt.</value>
   </data>
@@ -423,27 +420,6 @@
   </data>
   <data name="Browse_SptVersionUnknown" xml:space="preserve">
     <value>SPT-Version unbekannt</value>
-  </data>
-  <data name="Browse_StageAddons" xml:space="preserve">
-    <value>Addons werden geladen...</value>
-  </data>
-  <data name="Browse_StageCatalog" xml:space="preserve">
-    <value>Mod-Katalog wird geladen...</value>
-  </data>
-  <data name="Browse_StageInstalled" xml:space="preserve">
-    <value>Es wird geprüft, was du installiert hast...</value>
-  </data>
-  <data name="Browse_StageSorting" xml:space="preserve">
-    <value>Ergebnisse werden sortiert...</value>
-  </data>
-  <data name="Browse_StageSptVersions" xml:space="preserve">
-    <value>SPT-Versionen werden geprüft...</value>
-  </data>
-  <data name="Browse_StageStarting" xml:space="preserve">
-    <value>Wird gestartet...</value>
-  </data>
-  <data name="Browse_StartupProgressFormat" xml:space="preserve">
-    <value>{0:N0} von {1:N0} Mods</value>
   </data>
   <data name="Browse_ThisMod" xml:space="preserve">
     <value>dieser Mod</value>
@@ -2258,15 +2234,6 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="InstallRole_Title" xml:space="preserve">
     <value>Das sieht nach einer Headless-Maschine aus</value>
-  </data>
-  <data name="MainWindow_LoadingCatalog" xml:space="preserve">
-    <value>Mod-Katalog wird geladen...</value>
-  </data>
-  <data name="MainWindow_LoadingCatalogNote" xml:space="preserve">
-    <value>Der vollständige Katalog von sp-mod.com wird geholt - das passiert nur einmal, künftige Starts laden sofort aus dem Cache.</value>
-  </data>
-  <data name="MainWindow_ModsLoadedFormat" xml:space="preserve">
-    <value>{0:N0} Mods geladen</value>
   </data>
   <data name="MainWindow_NoInstallMessage" xml:space="preserve">
     <value>Du musst zuerst dein SPT-Stammverzeichnis in den Einstellungen festlegen</value>
@@ -12393,5 +12360,194 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
     <value>Diese Liste unter Modlisten öffnen, um festzulegen, wie ihre Konfigurationen übernommen werden</value>
+  </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Wird gestartet</value>
+  </data>
+  <data name="Startup_CatalogReadTitle" xml:space="preserve">
+    <value>Mod-Katalog wird von sp-mod gelesen</value>
+  </data>
+  <data name="Startup_FirstReadNote" xml:space="preserve">
+    <value>Beim ersten Start wird jede Mod auf sp-mod einmal gelesen. Spätere Starts nutzen die gespeicherte Kopie und öffnen viel schneller.</value>
+  </data>
+  <data name="Startup_InBackground" xml:space="preserve">
+    <value>Im Hintergrund</value>
+  </data>
+  <data name="Startup_Step_GettingReady" xml:space="preserve">
+    <value>Vorbereitung</value>
+  </data>
+  <data name="Startup_Step_SptVersions" xml:space="preserve">
+    <value>SPT-Versionen</value>
+  </data>
+  <data name="Startup_Step_ModCatalog" xml:space="preserve">
+    <value>Mod-Katalog</value>
+  </data>
+  <data name="Startup_Step_Addons" xml:space="preserve">
+    <value>Addons</value>
+  </data>
+  <data name="Startup_Step_InstalledMods" xml:space="preserve">
+    <value>Deine installierten Mods</value>
+  </data>
+  <data name="Startup_Step_ModLists" xml:space="preserve">
+    <value>Modlisten</value>
+  </data>
+  <data name="Startup_Step_ServerMap" xml:space="preserve">
+    <value>Server-Map</value>
+  </data>
+  <data name="Startup_Step_KeepUp" xml:space="preserve">
+    <value>Mit dem Server aktuell bleiben</value>
+  </data>
+  <data name="Startup_Step_AppUpdate" xml:space="preserve">
+    <value>App-Update</value>
+  </data>
+  <data name="Startup_State_Waiting" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="Startup_State_Working" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="Startup_State_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Startup_State_Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Startup_State_Failed" xml:space="preserve">
+    <value>Hat nicht geklappt</value>
+  </data>
+  <data name="Startup_ReadyFact" xml:space="preserve">
+    <value>Einstellungen und Ordner geprüft.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
+    <value>1 beim letzten Mal unterbrochene Installation ist als teilweise installiert markiert.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
+    <value>{0} beim letzten Mal unterbrochene Installationen sind als teilweise installiert markiert.</value>
+  </data>
+  <data name="Startup_YourSptFormat" xml:space="preserve">
+    <value>Dein SPT ist {0}.</value>
+  </data>
+  <data name="Startup_SptReleases_one" xml:space="preserve">
+    <value>1 SPT-Release bekannt.</value>
+  </data>
+  <data name="Startup_SptReleases_other" xml:space="preserve">
+    <value>{0} SPT-Releases bekannt.</value>
+  </data>
+  <data name="Startup_SptVersionsFailed" xml:space="preserve">
+    <value>Die SPT-Releases konnten nicht von sp-mod gelesen werden.</value>
+  </data>
+  <data name="Startup_ReadingSavedCopy" xml:space="preserve">
+    <value>Gespeicherte Kopie wird gelesen.</value>
+  </data>
+  <data name="Startup_CatalogStarting" xml:space="preserve">
+    <value>sp-mod wird gelesen.</value>
+  </data>
+  <data name="Startup_CatalogProgressFormat" xml:space="preserve">
+    <value>sp-mod wird gelesen: {0:N0} von {1:N0} Mods.</value>
+  </data>
+  <data name="Startup_CatalogRead_one" xml:space="preserve">
+    <value>1 Mod von sp-mod gelesen.</value>
+  </data>
+  <data name="Startup_CatalogRead_other" xml:space="preserve">
+    <value>{0:N0} Mods von sp-mod gelesen.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_one" xml:space="preserve">
+    <value>1 Mod, aus der Kopie von {1}.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_other" xml:space="preserve">
+    <value>{0:N0} Mods, aus der Kopie von {1}.</value>
+  </data>
+  <data name="Startup_Addons_one" xml:space="preserve">
+    <value>1 Addon.</value>
+  </data>
+  <data name="Startup_Addons_other" xml:space="preserve">
+    <value>{0:N0} Addons.</value>
+  </data>
+  <data name="Startup_InstalledReading" xml:space="preserve">
+    <value>Dein SPT-Ordner wird gelesen.</value>
+  </data>
+  <data name="Startup_InstalledFound_one" xml:space="preserve">
+    <value>1 Mod gefunden.</value>
+  </data>
+  <data name="Startup_InstalledFound_other" xml:space="preserve">
+    <value>{0:N0} Mods gefunden.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_one" xml:space="preserve">
+    <value>1 hat ein Update.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_other" xml:space="preserve">
+    <value>{0:N0} haben Updates.</value>
+  </data>
+  <data name="Startup_Lists_one" xml:space="preserve">
+    <value>1 Modliste.</value>
+  </data>
+  <data name="Startup_Lists_other" xml:space="preserve">
+    <value>{0:N0} Modlisten.</value>
+  </data>
+  <data name="Startup_ListsFollowingFormat" xml:space="preserve">
+    <value>Folgt {0}.</value>
+  </data>
+  <data name="Startup_ListsServingFormat" xml:space="preserve">
+    <value>Stellt {0} bereit.</value>
+  </data>
+  <data name="Startup_ServerMapNotSetUp" xml:space="preserve">
+    <value>Nicht eingerichtet.</value>
+  </data>
+  <data name="Startup_ServerMapConnectingFormat" xml:space="preserve">
+    <value>Verbindung mit {0} wird hergestellt.</value>
+  </data>
+  <data name="Startup_ServerMapConnectedFormat" xml:space="preserve">
+    <value>Verbunden mit {0}.</value>
+  </data>
+  <data name="Startup_KeepUpOff" xml:space="preserve">
+    <value>Aus.</value>
+  </data>
+  <data name="Startup_KeepUpWaitsForMap" xml:space="preserve">
+    <value>Wartet auf die Server-Map.</value>
+  </data>
+  <data name="Startup_KeepUpRunningFormat" xml:space="preserve">
+    <value>Diese Installation wird an {0} angeglichen.</value>
+  </data>
+  <data name="Startup_KeepUpUpToDateFormat" xml:space="preserve">
+    <value>Aktuell mit {0}, Revision {1}.</value>
+  </data>
+  <data name="Startup_KeepUpChangedFormat" xml:space="preserve">
+    <value>An {0} angeglichen, Revision {1}.</value>
+  </data>
+  <data name="Startup_KeepUpWaitingForSpt" xml:space="preserve">
+    <value>Wartet, bis SPT geschlossen ist.</value>
+  </data>
+  <data name="Startup_KeepUpNothingToDo" xml:space="preserve">
+    <value>Für diese Installation gibt es nichts zu tun.</value>
+  </data>
+  <data name="Startup_AppUpdateChecking" xml:space="preserve">
+    <value>sp-mod wird geprüft.</value>
+  </data>
+  <data name="Startup_AppUpdateUpToDate" xml:space="preserve">
+    <value>Aktuell.</value>
+  </data>
+  <data name="Startup_AppUpdateAvailableFormat" xml:space="preserve">
+    <value>{0} ist erschienen.</value>
+  </data>
+  <data name="Startup_TimedOut" xml:space="preserve">
+    <value>sp-mod hat nicht rechtzeitig geantwortet.</value>
+  </data>
+  <data name="Startup_FailedFormat" xml:space="preserve">
+    <value>Nicht abgeschlossen: {0}</value>
+  </data>
+  <data name="Help_Start_Opening_Title" xml:space="preserve">
+    <value>Was beim Öffnen der App passiert</value>
+  </data>
+  <data name="Help_Start_Opening_Step1" xml:space="preserve">
+    <value>Dauert das Öffnen länger als einen Augenblick, zeigt eine Checkliste alles, was die App tut: Einstellungen, SPT-Versionen, den Mod-Katalog, Addons, deine installierten Mods, Modlisten, die Server-Map und App-Updates. Jede Zeile sagt, was sie gefunden hat.</value>
+  </data>
+  <data name="Help_Start_Opening_Step2" xml:space="preserve">
+    <value>Mit {0} markierte Zeilen halten den Start nicht auf. Sobald das Fenster bereit ist, stehen ihre Ergebnisse dort, wo sie immer stehen: auf den Seiten {1} und {2}.</value>
+  </data>
+  <data name="Help_Start_Opening_Note" xml:space="preserve">
+    <value>Der erste Start liest jede Mod auf sp-mod einmal, das dauert eine Weile. Spätere Starts nutzen die gespeicherte Kopie.</value>
+  </data>
+  <data name="Help_Start_Opening_Keywords" xml:space="preserve">
+    <value>Start, Startbildschirm, Laden, Ladebildschirm, langsamer Start, Öffnen, Katalog, Checkliste</value>
   </data>
 </root>

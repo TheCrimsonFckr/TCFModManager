@@ -53,8 +53,6 @@ internal static class Strings
     internal static string Common_FlagContainsAds => LocalizationService.Get("Common_FlagContainsAds");
     internal static string Browse_BadgeHasDependencies => LocalizationService.Get("Browse_BadgeHasDependencies");
     internal static string Browse_AddonBadgeToolTip => LocalizationService.Get("Browse_AddonBadgeToolTip");
-    internal static string Browse_StartupProgressFormat => LocalizationService.Get("Browse_StartupProgressFormat");
-    internal static string Browse_FirstLaunchNote => LocalizationService.Get("Browse_FirstLaunchNote");
     internal static string Installed_MultiSelect => LocalizationService.Get("Installed_MultiSelect");
     internal static string Installed_MultiSelectToolTip => LocalizationService.Get("Installed_MultiSelectToolTip");
     internal static string Installed_ExpandAllToolTip => LocalizationService.Get("Installed_ExpandAllToolTip");
@@ -391,9 +389,6 @@ internal static class Strings
     internal static string Nav_Downloads => LocalizationService.Get("Nav_Downloads");
     internal static string Nav_AppUpdate => LocalizationService.Get("Nav_AppUpdate");
     internal static string Nav_Options => LocalizationService.Get("Nav_Options");
-    internal static string MainWindow_LoadingCatalog => LocalizationService.Get("MainWindow_LoadingCatalog");
-    internal static string MainWindow_LoadingCatalogNote => LocalizationService.Get("MainWindow_LoadingCatalogNote");
-    internal static string MainWindow_ModsLoadedFormat => LocalizationService.Get("MainWindow_ModsLoadedFormat");
     internal static string InstallRole_Title => LocalizationService.Get("InstallRole_Title");
     internal static string InstallRole_Intro => LocalizationService.Get("InstallRole_Intro");
     internal static string InstallRole_WhatHeadlessNeeds => LocalizationService.Get("InstallRole_WhatHeadlessNeeds");
@@ -1156,12 +1151,6 @@ internal static class Strings
     internal static string Footprint_StatusNone => LocalizationService.Get("Footprint_StatusNone");
     internal static string Footprint_Status(int count, params object?[] values) =>
         LocalizationService.Plural("Footprint_Status", count, values);
-    internal static string Browse_StageStarting => LocalizationService.Get("Browse_StageStarting");
-    internal static string Browse_StageSptVersions => LocalizationService.Get("Browse_StageSptVersions");
-    internal static string Browse_StageCatalog => LocalizationService.Get("Browse_StageCatalog");
-    internal static string Browse_StageAddons => LocalizationService.Get("Browse_StageAddons");
-    internal static string Browse_StageInstalled => LocalizationService.Get("Browse_StageInstalled");
-    internal static string Browse_StageSorting => LocalizationService.Get("Browse_StageSorting");
     internal static string Browse_TimedOutLoading => LocalizationService.Get("Browse_TimedOutLoading");
     internal static string Browse_UnexpectedLoadFormat => LocalizationService.Get("Browse_UnexpectedLoadFormat");
     internal static string Browse_TimedOutRefreshing => LocalizationService.Get("Browse_TimedOutRefreshing");
@@ -4142,4 +4131,67 @@ internal static class Strings
     internal static string KeepUp_ConfigsNotTaking => LocalizationService.Get("KeepUp_ConfigsNotTaking");
     internal static string KeepUp_ReviewConfigs => LocalizationService.Get("KeepUp_ReviewConfigs");
     internal static string KeepUp_ReviewConfigsToolTip => LocalizationService.Get("KeepUp_ReviewConfigsToolTip");
+    internal static string Startup_Title => LocalizationService.Get("Startup_Title");
+    internal static string Startup_CatalogReadTitle => LocalizationService.Get("Startup_CatalogReadTitle");
+    internal static string Startup_FirstReadNote => LocalizationService.Get("Startup_FirstReadNote");
+    internal static string Startup_InBackground => LocalizationService.Get("Startup_InBackground");
+    internal static string Startup_Step_GettingReady => LocalizationService.Get("Startup_Step_GettingReady");
+    internal static string Startup_Step_SptVersions => LocalizationService.Get("Startup_Step_SptVersions");
+    internal static string Startup_Step_ModCatalog => LocalizationService.Get("Startup_Step_ModCatalog");
+    internal static string Startup_Step_Addons => LocalizationService.Get("Startup_Step_Addons");
+    internal static string Startup_Step_InstalledMods => LocalizationService.Get("Startup_Step_InstalledMods");
+    internal static string Startup_Step_ModLists => LocalizationService.Get("Startup_Step_ModLists");
+    internal static string Startup_Step_ServerMap => LocalizationService.Get("Startup_Step_ServerMap");
+    internal static string Startup_Step_KeepUp => LocalizationService.Get("Startup_Step_KeepUp");
+    internal static string Startup_Step_AppUpdate => LocalizationService.Get("Startup_Step_AppUpdate");
+    internal static string Startup_State_Waiting => LocalizationService.Get("Startup_State_Waiting");
+    internal static string Startup_State_Working => LocalizationService.Get("Startup_State_Working");
+    internal static string Startup_State_Done => LocalizationService.Get("Startup_State_Done");
+    internal static string Startup_State_Skipped => LocalizationService.Get("Startup_State_Skipped");
+    internal static string Startup_State_Failed => LocalizationService.Get("Startup_State_Failed");
+    internal static string Startup_ReadyFact => LocalizationService.Get("Startup_ReadyFact");
+    internal static string Startup_UnfinishedInstalls(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_UnfinishedInstalls", count, values);
+    internal static string Startup_YourSptFormat => LocalizationService.Get("Startup_YourSptFormat");
+    internal static string Startup_SptReleases(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_SptReleases", count, values);
+    internal static string Startup_SptVersionsFailed => LocalizationService.Get("Startup_SptVersionsFailed");
+    internal static string Startup_ReadingSavedCopy => LocalizationService.Get("Startup_ReadingSavedCopy");
+    internal static string Startup_CatalogStarting => LocalizationService.Get("Startup_CatalogStarting");
+    internal static string Startup_CatalogProgressFormat => LocalizationService.Get("Startup_CatalogProgressFormat");
+    internal static string Startup_CatalogRead(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_CatalogRead", count, values);
+    internal static string Startup_CatalogFromCopy(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_CatalogFromCopy", count, values);
+    internal static string Startup_Addons(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_Addons", count, values);
+    internal static string Startup_InstalledReading => LocalizationService.Get("Startup_InstalledReading");
+    internal static string Startup_InstalledFound(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_InstalledFound", count, values);
+    internal static string Startup_InstalledUpdates(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_InstalledUpdates", count, values);
+    internal static string Startup_Lists(int count, params object?[] values) =>
+        LocalizationService.Plural("Startup_Lists", count, values);
+    internal static string Startup_ListsFollowingFormat => LocalizationService.Get("Startup_ListsFollowingFormat");
+    internal static string Startup_ListsServingFormat => LocalizationService.Get("Startup_ListsServingFormat");
+    internal static string Startup_ServerMapNotSetUp => LocalizationService.Get("Startup_ServerMapNotSetUp");
+    internal static string Startup_ServerMapConnectingFormat => LocalizationService.Get("Startup_ServerMapConnectingFormat");
+    internal static string Startup_ServerMapConnectedFormat => LocalizationService.Get("Startup_ServerMapConnectedFormat");
+    internal static string Startup_KeepUpOff => LocalizationService.Get("Startup_KeepUpOff");
+    internal static string Startup_KeepUpWaitsForMap => LocalizationService.Get("Startup_KeepUpWaitsForMap");
+    internal static string Startup_KeepUpRunningFormat => LocalizationService.Get("Startup_KeepUpRunningFormat");
+    internal static string Startup_KeepUpUpToDateFormat => LocalizationService.Get("Startup_KeepUpUpToDateFormat");
+    internal static string Startup_KeepUpChangedFormat => LocalizationService.Get("Startup_KeepUpChangedFormat");
+    internal static string Startup_KeepUpWaitingForSpt => LocalizationService.Get("Startup_KeepUpWaitingForSpt");
+    internal static string Startup_KeepUpNothingToDo => LocalizationService.Get("Startup_KeepUpNothingToDo");
+    internal static string Startup_AppUpdateChecking => LocalizationService.Get("Startup_AppUpdateChecking");
+    internal static string Startup_AppUpdateUpToDate => LocalizationService.Get("Startup_AppUpdateUpToDate");
+    internal static string Startup_AppUpdateAvailableFormat => LocalizationService.Get("Startup_AppUpdateAvailableFormat");
+    internal static string Startup_TimedOut => LocalizationService.Get("Startup_TimedOut");
+    internal static string Startup_FailedFormat => LocalizationService.Get("Startup_FailedFormat");
+    internal static string Help_Start_Opening_Title => LocalizationService.Get("Help_Start_Opening_Title");
+    internal static string Help_Start_Opening_Step1 => LocalizationService.Get("Help_Start_Opening_Step1");
+    internal static string Help_Start_Opening_Step2 => LocalizationService.Get("Help_Start_Opening_Step2");
+    internal static string Help_Start_Opening_Note => LocalizationService.Get("Help_Start_Opening_Note");
+    internal static string Help_Start_Opening_Keywords => LocalizationService.Get("Help_Start_Opening_Keywords");
 }

@@ -112,6 +112,9 @@ internal static class AppServices
     // check rather than each running their own.
     public static AppUpdateViewModel AppUpdate { get; } = new();
 
+    // The startup screen's checklist (OPEN-87 Part C).
+    public static StartupViewModel Startup { get; } = new();
+
     // Whether the mod-page gate is switched off, and the wording the install buttons use to say so.
     // Shared so one setting change updates every button at once - see ModPageGateViewModel.
     public static ModPageGateViewModel ModPageGate { get; } = new();

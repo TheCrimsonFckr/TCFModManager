@@ -180,6 +180,11 @@ public partial class InstalledViewModel
             ApplyFilter();
             RefreshActiveView(CurrentPage);
             StatusMessage = AppMessages.NoSptInstallFolder;
+            if (firstScan)
+            {
+                AppServices.Startup.InstalledSkipped();
+                AppServices.Startup.PageReadyWhenDrawn("Installed");
+            }
             return;
         }
 
@@ -203,7 +208,11 @@ public partial class InstalledViewModel
                 catalogUnavailable = true;
             }
 
-            if (firstScan) StartupTimeline.Mark(StartupPoint.InstalledCatalog);
+            if (firstScan)
+            {
+                StartupTimeline.Mark(StartupPoint.InstalledCatalog);
+                AppServices.Startup.InstalledReading();
+            }
 
             // Addon records written before slugs were stored (OPEN-31 R4).
             if (AppServices.Addons.AllAddons.Count > 0)
@@ -359,7 +368,11 @@ public partial class InstalledViewModel
             RefreshActiveView(CurrentPage);
             timer.Lap("view");
             AppLog.Debug("Installed", $"rescan: {timer}");
-            if (firstScan) StartupTimeline.Mark(StartupPoint.InstalledView);
+            if (firstScan)
+            {
+                StartupTimeline.Mark(StartupPoint.InstalledView);
+                AppServices.Startup.InstalledFound(_all.Count, _all.Count(m => m.UpdateAvailable == true && !m.IsDisabled));
+            }
 
             StatusMessage = _all.Count == 0
                 ? Text(Strings.Installed_NoModsFoundFormat, installPath)
@@ -373,7 +386,7 @@ public partial class InstalledViewModel
             IsBusy = false;
         }
 
-        if (firstScan) StartupTimeline.ReadyWhenDrawn("Installed");
+        if (firstScan) AppServices.Startup.PageReadyWhenDrawn("Installed");
 
         await OfferDownloadConfirmationsAsync();
 

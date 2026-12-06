@@ -130,7 +130,7 @@ public partial class BrowseViewModel
 
         _shownCards = shown;
 
-        // Behind the startup panel the first page is built a couple of cards per frame (see
+        // Behind the startup screen the first page is built a couple of cards per frame (see
         // SearchAsync); with the page on screen it is replaced in one go, as it always was.
         if (IsStartingUp)
         {

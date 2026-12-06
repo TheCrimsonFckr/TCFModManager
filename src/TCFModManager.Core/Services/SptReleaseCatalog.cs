@@ -19,6 +19,9 @@ public sealed class SptReleaseCatalog(SpModApiClient api)
     private readonly JsonFile<CachedReleases> _file =
         new(Path.Combine(AppPaths.DataDirectory, "sptVersions.json"), preserveDamaged: false);
 
+    private readonly Lock _gate = new();
+    private Task? _loading;
+
     private List<SptRelease> _releases = [];
 
     // Known releases at or above the floor, newest first. Empty until loaded.
@@ -38,7 +41,17 @@ public sealed class SptReleaseCatalog(SpModApiClient api)
     // Loads from disk, refetching when the cache is missing or stale. A failed fetch keeps whatever
     // was cached, so the UI degrades to the last known list rather than to nothing.
     // 
-    public async Task EnsureLoadedAsync(CancellationToken ct = default)
+    public Task EnsureLoadedAsync(CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            if (_loading is { IsCompleted: false } running) return ct.CanBeCanceled ? running.WaitAsync(ct) : running;
+            _loading = LoadAsync(CancellationToken.None);
+            return ct.CanBeCanceled ? _loading.WaitAsync(ct) : _loading;
+        }
+    }
+
+    private async Task LoadAsync(CancellationToken ct)
     {
         var cached = LoadFromDisk();
         if (cached is not null)

@@ -376,9 +376,6 @@
   <data name="Browse_FeaturedFilterToolTip" xml:space="preserve">
     <value>Показывать ли моды, рекомендованные на sp-mod.com</value>
   </data>
-  <data name="Browse_FirstLaunchNote" xml:space="preserve">
-    <value>При первом запуске загружается каталог модов. Дальше он читается с диска, и это занимает мгновение.</value>
-  </data>
   <data name="Browse_InstallCancelledFormat" xml:space="preserve">
     <value>Установка отменена - страница мода {0} не отмечена как прочитанная.</value>
   </data>
@@ -429,27 +426,6 @@
   </data>
   <data name="Browse_SptVersionUnknown" xml:space="preserve">
     <value>Версия SPT неизвестна</value>
-  </data>
-  <data name="Browse_StageAddons" xml:space="preserve">
-    <value>Загрузка аддонов...</value>
-  </data>
-  <data name="Browse_StageCatalog" xml:space="preserve">
-    <value>Загрузка каталога модов...</value>
-  </data>
-  <data name="Browse_StageInstalled" xml:space="preserve">
-    <value>Проверка установленных модов...</value>
-  </data>
-  <data name="Browse_StageSorting" xml:space="preserve">
-    <value>Сортировка результатов...</value>
-  </data>
-  <data name="Browse_StageSptVersions" xml:space="preserve">
-    <value>Проверка версий SPT...</value>
-  </data>
-  <data name="Browse_StageStarting" xml:space="preserve">
-    <value>Запуск...</value>
-  </data>
-  <data name="Browse_StartupProgressFormat" xml:space="preserve">
-    <value>{0:N0} из {1:N0} модов</value>
   </data>
   <data name="Browse_ThisMod" xml:space="preserve">
     <value>этот мод</value>
@@ -2378,15 +2354,6 @@
   </data>
   <data name="InstallRole_Title" xml:space="preserve">
     <value>Похоже, это headless-машина</value>
-  </data>
-  <data name="MainWindow_LoadingCatalog" xml:space="preserve">
-    <value>Загрузка каталога модов...</value>
-  </data>
-  <data name="MainWindow_LoadingCatalogNote" xml:space="preserve">
-    <value>Загружается полный каталог sp-mod.com - это происходит только один раз, следующие запуски мгновенно читают его из кэша.</value>
-  </data>
-  <data name="MainWindow_ModsLoadedFormat" xml:space="preserve">
-    <value>Загружено модов: {0:N0}</value>
   </data>
   <data name="MainWindow_NoInstallMessage" xml:space="preserve">
     <value>Сначала нужно указать корневую папку SPT на странице Параметры</value>
@@ -12851,5 +12818,242 @@
   </data>
   <data name="KeepUp_ReviewConfigsToolTip" xml:space="preserve">
     <value>Открыть этот список в «Списках модов», чтобы выбрать, как брать его конфиги</value>
+  </data>
+  <data name="Startup_Title" xml:space="preserve">
+    <value>Запуск</value>
+  </data>
+  <data name="Startup_CatalogReadTitle" xml:space="preserve">
+    <value>Чтение каталога модов с sp-mod</value>
+  </data>
+  <data name="Startup_FirstReadNote" xml:space="preserve">
+    <value>При первом запуске каждый мод на sp-mod читается один раз. Следующие запуски используют сохранённую копию и открываются гораздо быстрее.</value>
+  </data>
+  <data name="Startup_InBackground" xml:space="preserve">
+    <value>В фоне</value>
+  </data>
+  <data name="Startup_Step_GettingReady" xml:space="preserve">
+    <value>Подготовка</value>
+  </data>
+  <data name="Startup_Step_SptVersions" xml:space="preserve">
+    <value>Версии SPT</value>
+  </data>
+  <data name="Startup_Step_ModCatalog" xml:space="preserve">
+    <value>Каталог модов</value>
+  </data>
+  <data name="Startup_Step_Addons" xml:space="preserve">
+    <value>Аддоны</value>
+  </data>
+  <data name="Startup_Step_InstalledMods" xml:space="preserve">
+    <value>Установленные моды</value>
+  </data>
+  <data name="Startup_Step_ModLists" xml:space="preserve">
+    <value>Списки модов</value>
+  </data>
+  <data name="Startup_Step_ServerMap" xml:space="preserve">
+    <value>Карта сервера</value>
+  </data>
+  <data name="Startup_Step_KeepUp" xml:space="preserve">
+    <value>Следовать за сервером</value>
+  </data>
+  <data name="Startup_Step_AppUpdate" xml:space="preserve">
+    <value>Обновление приложения</value>
+  </data>
+  <data name="Startup_State_Waiting" xml:space="preserve">
+    <value>Ожидание</value>
+  </data>
+  <data name="Startup_State_Working" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="Startup_State_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Startup_State_Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Startup_State_Failed" xml:space="preserve">
+    <value>Не удалось</value>
+  </data>
+  <data name="Startup_ReadyFact" xml:space="preserve">
+    <value>Настройки и папки проверены.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
+    <value>{0} установка, прерванная в прошлый раз, отмечена как установленная частично.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_few" xml:space="preserve">
+    <value>{0} установки, прерванные в прошлый раз, отмечены как установленные частично.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_many" xml:space="preserve">
+    <value>{0} установок, прерванных в прошлый раз, отмечены как установленные частично.</value>
+  </data>
+  <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
+    <value>{0} установок, прерванных в прошлый раз, отмечены как установленные частично.</value>
+  </data>
+  <data name="Startup_YourSptFormat" xml:space="preserve">
+    <value>Ваш SPT: {0}.</value>
+  </data>
+  <data name="Startup_SptReleases_one" xml:space="preserve">
+    <value>Известен {0} выпуск SPT.</value>
+  </data>
+  <data name="Startup_SptReleases_few" xml:space="preserve">
+    <value>Известно {0} выпуска SPT.</value>
+  </data>
+  <data name="Startup_SptReleases_many" xml:space="preserve">
+    <value>Известно {0} выпусков SPT.</value>
+  </data>
+  <data name="Startup_SptReleases_other" xml:space="preserve">
+    <value>Известно {0} выпусков SPT.</value>
+  </data>
+  <data name="Startup_SptVersionsFailed" xml:space="preserve">
+    <value>Не удалось прочитать выпуски SPT с sp-mod.</value>
+  </data>
+  <data name="Startup_ReadingSavedCopy" xml:space="preserve">
+    <value>Чтение сохранённой копии.</value>
+  </data>
+  <data name="Startup_CatalogStarting" xml:space="preserve">
+    <value>Чтение sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogProgressFormat" xml:space="preserve">
+    <value>Чтение sp-mod: {0:N0} из {1:N0} модов.</value>
+  </data>
+  <data name="Startup_CatalogRead_one" xml:space="preserve">
+    <value>{0:N0} мод прочитан с sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogRead_few" xml:space="preserve">
+    <value>{0:N0} мода прочитано с sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogRead_many" xml:space="preserve">
+    <value>{0:N0} модов прочитано с sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogRead_other" xml:space="preserve">
+    <value>{0:N0} модов прочитано с sp-mod.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_one" xml:space="preserve">
+    <value>{0:N0} мод из копии, сохранённой в {1}.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_few" xml:space="preserve">
+    <value>{0:N0} мода из копии, сохранённой в {1}.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_many" xml:space="preserve">
+    <value>{0:N0} модов из копии, сохранённой в {1}.</value>
+  </data>
+  <data name="Startup_CatalogFromCopy_other" xml:space="preserve">
+    <value>{0:N0} модов из копии, сохранённой в {1}.</value>
+  </data>
+  <data name="Startup_Addons_one" xml:space="preserve">
+    <value>{0:N0} аддон.</value>
+  </data>
+  <data name="Startup_Addons_few" xml:space="preserve">
+    <value>{0:N0} аддона.</value>
+  </data>
+  <data name="Startup_Addons_many" xml:space="preserve">
+    <value>{0:N0} аддонов.</value>
+  </data>
+  <data name="Startup_Addons_other" xml:space="preserve">
+    <value>{0:N0} аддонов.</value>
+  </data>
+  <data name="Startup_InstalledReading" xml:space="preserve">
+    <value>Чтение папки SPT.</value>
+  </data>
+  <data name="Startup_InstalledFound_one" xml:space="preserve">
+    <value>Найден {0:N0} мод.</value>
+  </data>
+  <data name="Startup_InstalledFound_few" xml:space="preserve">
+    <value>Найдено {0:N0} мода.</value>
+  </data>
+  <data name="Startup_InstalledFound_many" xml:space="preserve">
+    <value>Найдено {0:N0} модов.</value>
+  </data>
+  <data name="Startup_InstalledFound_other" xml:space="preserve">
+    <value>Найдено {0:N0} модов.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_one" xml:space="preserve">
+    <value>У {0:N0} есть обновление.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_few" xml:space="preserve">
+    <value>У {0:N0} есть обновления.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_many" xml:space="preserve">
+    <value>У {0:N0} есть обновления.</value>
+  </data>
+  <data name="Startup_InstalledUpdates_other" xml:space="preserve">
+    <value>У {0:N0} есть обновления.</value>
+  </data>
+  <data name="Startup_Lists_one" xml:space="preserve">
+    <value>{0:N0} список модов.</value>
+  </data>
+  <data name="Startup_Lists_few" xml:space="preserve">
+    <value>{0:N0} списка модов.</value>
+  </data>
+  <data name="Startup_Lists_many" xml:space="preserve">
+    <value>{0:N0} списков модов.</value>
+  </data>
+  <data name="Startup_Lists_other" xml:space="preserve">
+    <value>{0:N0} списков модов.</value>
+  </data>
+  <data name="Startup_ListsFollowingFormat" xml:space="preserve">
+    <value>Отслеживается «{0}».</value>
+  </data>
+  <data name="Startup_ListsServingFormat" xml:space="preserve">
+    <value>Раздаётся «{0}».</value>
+  </data>
+  <data name="Startup_ServerMapNotSetUp" xml:space="preserve">
+    <value>Не настроена.</value>
+  </data>
+  <data name="Startup_ServerMapConnectingFormat" xml:space="preserve">
+    <value>Подключение к {0}.</value>
+  </data>
+  <data name="Startup_ServerMapConnectedFormat" xml:space="preserve">
+    <value>Подключено к {0}.</value>
+  </data>
+  <data name="Startup_KeepUpOff" xml:space="preserve">
+    <value>Выключено.</value>
+  </data>
+  <data name="Startup_KeepUpWaitsForMap" xml:space="preserve">
+    <value>Ждёт карту сервера.</value>
+  </data>
+  <data name="Startup_KeepUpRunningFormat" xml:space="preserve">
+    <value>Установка приводится в соответствие с «{0}».</value>
+  </data>
+  <data name="Startup_KeepUpUpToDateFormat" xml:space="preserve">
+    <value>Соответствует «{0}», ревизия {1}.</value>
+  </data>
+  <data name="Startup_KeepUpChangedFormat" xml:space="preserve">
+    <value>Приведена в соответствие с «{0}», ревизия {1}.</value>
+  </data>
+  <data name="Startup_KeepUpWaitingForSpt" xml:space="preserve">
+    <value>Ожидание закрытия SPT.</value>
+  </data>
+  <data name="Startup_KeepUpNothingToDo" xml:space="preserve">
+    <value>Для этой установки делать нечего.</value>
+  </data>
+  <data name="Startup_AppUpdateChecking" xml:space="preserve">
+    <value>Проверка sp-mod.</value>
+  </data>
+  <data name="Startup_AppUpdateUpToDate" xml:space="preserve">
+    <value>Актуальная версия.</value>
+  </data>
+  <data name="Startup_AppUpdateAvailableFormat" xml:space="preserve">
+    <value>Вышла версия {0}.</value>
+  </data>
+  <data name="Startup_TimedOut" xml:space="preserve">
+    <value>sp-mod не ответил вовремя.</value>
+  </data>
+  <data name="Startup_FailedFormat" xml:space="preserve">
+    <value>Не завершено: {0}</value>
+  </data>
+  <data name="Help_Start_Opening_Title" xml:space="preserve">
+    <value>Что происходит при открытии приложения</value>
+  </data>
+  <data name="Help_Start_Opening_Step1" xml:space="preserve">
+    <value>Если открытие занимает больше мгновения, список показывает всё, что делает приложение: настройки, версии SPT, каталог модов, аддоны, установленные моды, списки модов, карту сервера и обновления приложения. Каждая строка говорит, что найдено.</value>
+  </data>
+  <data name="Help_Start_Opening_Step2" xml:space="preserve">
+    <value>Строки с пометкой «{0}» не задерживают запуск. Когда окно готово, их результаты видны там же, где и всегда: на страницах «{1}» и «{2}».</value>
+  </data>
+  <data name="Help_Start_Opening_Note" xml:space="preserve">
+    <value>Первый запуск один раз читает каждый мод на sp-mod, это занимает время. Следующие запуски используют сохранённую копию.</value>
+  </data>
+  <data name="Help_Start_Opening_Keywords" xml:space="preserve">
+    <value>запуск, экран запуска, загрузка, медленный запуск, открытие, каталог, список</value>
   </data>
 </root>

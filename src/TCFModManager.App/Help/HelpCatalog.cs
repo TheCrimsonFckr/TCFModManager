@@ -39,6 +39,14 @@ internal static class HelpCatalog
                 .WithKeywords(() => Strings.Help_Start_Version_Keywords)
                 .WithPage(typeof(OptionsPage)),
 
+            // OPEN-87 Part C.
+            Topic("start.opening", () => Strings.Help_Start_Opening_Title,
+                Step(() => Strings.Help_Start_Opening_Step1),
+                Step(() => Strings.Help_Start_Opening_Step2,
+                    () => Strings.Startup_InBackground, () => Strings.Nav_ServerMap, () => Strings.Nav_AppUpdate))
+                .WithNote(() => Strings.Help_Start_Opening_Note)
+                .WithKeywords(() => Strings.Help_Start_Opening_Keywords),
+
             // OPEN-52 N20/N21.
             Topic("start.keys", () => Strings.Help_Start_Keys_Title,
                 Step(() => Strings.Help_Start_Keys_Step1),

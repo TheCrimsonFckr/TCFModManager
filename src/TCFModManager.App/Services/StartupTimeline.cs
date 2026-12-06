@@ -1,6 +1,4 @@
 using System.Diagnostics;
-using System.Windows;
-using System.Windows.Threading;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.Services;
@@ -129,13 +127,6 @@ public static class StartupTimeline
         }
 
         AppLog.Info("Startup", $"{page} ready {at:0} ms after the app started");
-    }
-
-    public static void ReadyWhenDrawn(string page)
-    {
-        if (IsStartPageReady || Application.Current?.Dispatcher is not { } dispatcher) return;
-
-        _ = dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => Ready(page));
     }
 
     private static bool IsAfterReady(double at) => _readyAt is { } ready && at > ready;

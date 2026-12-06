@@ -37,6 +37,7 @@ public partial class BrowseViewModel
         {
             _installedByGuid = new(StringComparer.OrdinalIgnoreCase);
             _installedByName = new(StringComparer.OrdinalIgnoreCase);
+            if (IsStartingUp) AppServices.Startup.InstalledSkipped();
             return;
         }
 
@@ -67,6 +68,8 @@ public partial class BrowseViewModel
         });
 
         if (generation != _installedIndexGeneration) return;
+
+        if (IsStartingUp) AppServices.Startup.InstalledFound(matched.Count, matched.Count(m => m.UpdateAvailable == true && !m.IsDisabled));
 
         // Keyed by Guid when available, MatchedModName as a fallback. Only matched entries are indexed.
         _installedByGuid = matched
