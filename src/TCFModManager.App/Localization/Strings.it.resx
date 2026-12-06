@@ -4450,6 +4450,9 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="KeepUp_AskConflictFormat" xml:space="preserve">
     <value>Dopo l'aggiornamento automatico: {0} Annullare l'ultimo aggiornamento automatico?</value>
   </data>
+  <data name="KeepUp_AskConflictNameFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Installa</value>
   </data>
@@ -5187,6 +5190,9 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   </data>
   <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
     <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CopyModLineFormat" xml:space="preserve">
+    <value>{0} {1}</value>
   </data>
   <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
     <value>In linea con «{1}» ({0} mod).</value>

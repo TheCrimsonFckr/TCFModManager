@@ -462,6 +462,7 @@ internal static class Strings
     internal static string KeepUp_AskInProfilesFormat => LocalizationService.Get("KeepUp_AskInProfilesFormat");
     internal static string KeepUp_AskDowngradeFormat => LocalizationService.Get("KeepUp_AskDowngradeFormat");
     internal static string KeepUp_AskConflictFormat => LocalizationService.Get("KeepUp_AskConflictFormat");
+    internal static string KeepUp_AskConflictNameFormat => LocalizationService.Get("KeepUp_AskConflictNameFormat");
     internal static string KeepUp_AskInstall => LocalizationService.Get("KeepUp_AskInstall");
     internal static string KeepUp_AskInstallAnyway => LocalizationService.Get("KeepUp_AskInstallAnyway");
     internal static string KeepUp_AskTurnOff => LocalizationService.Get("KeepUp_AskTurnOff");
@@ -1813,6 +1814,7 @@ internal static class Strings
     internal static string ServerMap_CopyModList => LocalizationService.Get("ServerMap_CopyModList");
     internal static string ServerMap_CopyMissing => LocalizationService.Get("ServerMap_CopyMissing");
     internal static string ServerMap_CopyNeedLineFormat => LocalizationService.Get("ServerMap_CopyNeedLineFormat");
+    internal static string ServerMap_CopyModLineFormat => LocalizationService.Get("ServerMap_CopyModLineFormat");
     internal static string ServerMap_CardUpToDate(int count, params object?[] values) =>
         LocalizationService.Plural("ServerMap_CardUpToDate", count, values);
     internal static string ServerMap_CardNeeds(int count, params object?[] values) =>

@@ -1612,6 +1612,10 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>After keeping up: {0} Undo the last automatic update?</value>
     <comment>{0} is a full sentence describing the conflict, from the Dependencies and Conflicts page.</comment>
   </data>
+  <data name="KeepUp_AskConflictNameFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} is the name of the mod the update brought in; {1} is what it clashes over, as the Dependencies and Conflicts page names it.</comment>
+  </data>
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Install</value>
   </data>
@@ -6488,6 +6492,10 @@ The details are in the log:
   </data>
   <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
     <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CopyModLineFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+    <comment>One line of the copied mod list: {0} is the mod's name, {1} its version (or ServerMap_ModDisabledFormat).</comment>
   </data>
   <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
     <value>Up to date with "{1}" (1 mod).</value>

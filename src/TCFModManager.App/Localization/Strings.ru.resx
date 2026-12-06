@@ -4639,6 +4639,9 @@
   <data name="KeepUp_AskConflictFormat" xml:space="preserve">
     <value>После синхронизации: {0} Отменить последнее автоматическое обновление?</value>
   </data>
+  <data name="KeepUp_AskConflictNameFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Установить</value>
   </data>
@@ -5400,6 +5403,9 @@
   </data>
   <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
     <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CopyModLineFormat" xml:space="preserve">
+    <value>{0} {1}</value>
   </data>
   <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
     <value>Соответствует «{1}» ({0} мод).</value>

@@ -4450,6 +4450,9 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="KeepUp_AskConflictFormat" xml:space="preserve">
     <value>Après le suivi : {0} Annuler la dernière mise à jour automatique ?</value>
   </data>
+  <data name="KeepUp_AskConflictNameFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Installer</value>
   </data>
@@ -5187,6 +5190,9 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   </data>
   <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
     <value>{0} : {1}</value>
+  </data>
+  <data name="ServerMap_CopyModLineFormat" xml:space="preserve">
+    <value>{0} {1}</value>
   </data>
   <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
     <value>À jour avec « {1} » ({0} mod).</value>

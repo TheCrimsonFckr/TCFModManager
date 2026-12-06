@@ -4450,6 +4450,9 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="KeepUp_AskConflictFormat" xml:space="preserve">
     <value>Nach dem Aktualisieren: {0} Die letzte automatische Aktualisierung rückgängig machen?</value>
   </data>
+  <data name="KeepUp_AskConflictNameFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Installieren</value>
   </data>
@@ -5187,6 +5190,9 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   </data>
   <data name="ServerMap_CopyNeedLineFormat" xml:space="preserve">
     <value>{0}: {1}</value>
+  </data>
+  <data name="ServerMap_CopyModLineFormat" xml:space="preserve">
+    <value>{0} {1}</value>
   </data>
   <data name="ServerMap_CardUpToDate_one" xml:space="preserve">
     <value>Auf dem Stand von „{1}“ ({0} Mod).</value>

@@ -275,7 +275,7 @@ public sealed class MapMachineViewModel : LocalizedViewModel
     }
 
     private string ModListText() =>
-        string.Join(Environment.NewLine, _mods.Select(m => $"{m.Name} {ModDetail(m)}"));
+        string.Join(Environment.NewLine, _mods.Select(m => Text(Strings.ServerMap_CopyModLineFormat, m.Name, ModDetail(m))));
 
     private string MissingText() =>
         string.Join(Environment.NewLine, NeedRows.Select(r => Text(Strings.ServerMap_CopyNeedLineFormat, r.Name, r.Status)));

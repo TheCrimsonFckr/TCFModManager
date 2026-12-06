@@ -133,7 +133,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Add(details, Strings.KeepUp_Dropped, run.Dropped);
             Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
             Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
-            Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => $"{f.ModName} ({f.Reason})")]);
+            Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => LocalizationService.Text(Strings.ModLists_FetchFailureFormat, f.ModName, f.Reason))]);
             Add(details, Strings.KeepUp_ConfigsUpdated, run.ConfigsUpdated);
             if (run.ConfigsWaitForSpt) details.Add(Strings.ModLists_ConfigsWaitForSpt);
 
@@ -568,7 +568,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                     .FirstOrDefault(c => c?.ModId is { } id && ids.Contains(id));
                 if (caused is null) continue;
 
-                Ask(asks, KeepUpAskKind.Conflict, $"{caused.Name} ({conflict.Identifier})",
+                Ask(asks, KeepUpAskKind.Conflict, LocalizationService.Text(Strings.KeepUp_AskConflictNameFormat, caused.Name, conflict.Identifier),
                     LocalizationService.Text(Strings.KeepUp_AskConflictFormat, ModConflicts.Explanation(conflict)), Strings.KeepUp_AskUndo);
             }
         }
@@ -585,7 +585,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         foreach (var name in run.Installed.Concat(run.Updated)) _undone.Add(name);
 
         var result = await AppServices.ModListWorkflow.RevertAsync(ModListPrompts.Reject);
-        AppLog.Info("ServerMap", result is { Completed: true }
+        AppLog.Info("ServerMap", result?.Completed == true
             ? $"keep up: undid the last automatic update of \"{run.ListName}\""
             : $"keep up: couldn't undo the last automatic update ({result?.Stopped})");
     }
@@ -651,14 +651,11 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     private static void Log(ServerAutoUpdateRun run)
     {
         var quiet = run.Finished && !run.ChangedAnything && run.WaitingForSpt.Count + run.Asks.Count + run.Failed.Count == 0;
-        var line =
+        AppLog.Write(quiet ? LogLevel.Debug : LogLevel.Info, "ServerMap",
             $"keep up: \"{run.ListName}\" revision {run.Revision} {(run.Finished ? "done" : $"not finished ({run.Stopped})")} - "
             + $"installed {run.Installed.Count}, updated {run.Updated.Count}, turned off {run.TurnedOff.Count}, "
             + $"turned off as gone from the list {run.Dropped.Count}, "
             + $"turned off once SPT closes {run.WaitingForSpt.Count}, left disabled {run.LeftDisabled.Count}, "
-            + $"waiting for an answer {run.Asks.Count}, failed {run.Failed.Count}";
-
-        if (quiet) AppLog.Debug("ServerMap", line);
-        else AppLog.Info("ServerMap", line);
+            + $"waiting for an answer {run.Asks.Count}, failed {run.Failed.Count}");
     }
 }

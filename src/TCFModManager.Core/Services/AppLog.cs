@@ -112,7 +112,7 @@ public static class AppLog
         }
     }
 
-    private static void Write(LogLevel level, string area, string message)
+    public static void Write(LogLevel level, string area, string message)
     {
         if (level < MinimumLevel) return;
 
