@@ -28,7 +28,7 @@
                 <ui:Button
                     Appearance="Primary"
                     Content="{loc:Str Play_OpenLauncher}"
-                    Icon="{ui:SymbolIcon Play24}"
+                    Icon="{ui:SymbolIcon Play24, Filled=True}"
                     IsEnabled="{Binding CanStartClient}"
                     Command="{Binding StartClientCommand}" />
                 <ui:Button

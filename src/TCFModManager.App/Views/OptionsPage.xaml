@@ -1320,7 +1320,7 @@
                 <Border Style="{StaticResource SubSetting}">
                     <StackPanel>
                         <ui:Button
-                            Icon="{ui:SymbolIcon Play24}"
+                            Icon="{ui:SymbolIcon Play24, Filled=True}"
                             Content="{loc:Str Options_QuickShortcutButton}"
                             Command="{Binding CreateQuickShortcutCommand}" />
                         <TextBlock

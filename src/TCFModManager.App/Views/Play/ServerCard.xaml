@@ -34,7 +34,7 @@
                     Command="{Binding StartServerCommand}">
                     <ui:Button.Style>
                         <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-                            <Setter Property="Icon" Value="{ui:SymbolIcon Play24}" />
+                            <Setter Property="Icon" Value="{ui:SymbolIcon Play24, Filled=True}" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsServerRunning}" Value="True">
                                     <Setter Property="Icon" Value="{ui:SymbolIcon CheckmarkCircle24}" />
@@ -52,7 +52,7 @@
                 <ui:Button
                     Margin="8,0,0,0"
                     Content="{loc:Str Play_Stop}"
-                    Icon="{ui:SymbolIcon Stop24}"
+                    Icon="{ui:SymbolIcon Stop24, Filled=True}"
                     ToolTip="{loc:Str Play_StopServerToolTip}"
                     Command="{Binding AskStopServerCommand}" />
                 <TextBlock
@@ -106,7 +106,7 @@
                     <ui:Button
                         Appearance="Danger"
                         Content="{loc:Str Play_StopServerConfirm}"
-                        Icon="{ui:SymbolIcon Stop24}"
+                        Icon="{ui:SymbolIcon Stop24, Filled=True}"
                         Command="{Binding ConfirmStopCommand}" />
                     <ui:Button
                         Margin="8,0,0,0"

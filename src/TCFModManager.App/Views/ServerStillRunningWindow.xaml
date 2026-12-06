@@ -47,7 +47,7 @@
                 x:Name="StopButton"
                 Style="{StaticResource DialogButton}"
                 Appearance="Danger"
-                Icon="{ui:SymbolIcon Stop24}"
+                Icon="{ui:SymbolIcon Stop24, Filled=True}"
                 Click="Stop_Click" />
             <ui:Button
                 x:Name="LeaveButton"

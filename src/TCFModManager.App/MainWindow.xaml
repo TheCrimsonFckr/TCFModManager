@@ -377,7 +377,7 @@
                 <!-- OPEN-43 Quick play: a button, not a page - no TargetPageType, so a click runs the
                      command and navigates nowhere. -->
                 <ui:NavigationViewItem
-                    Icon="{ui:SymbolIcon Play24}"
+                    Icon="{ui:SymbolIcon Play24, Filled=True}"
                     behaviors:TourTarget.Key="profile.quickplay"
                     DataContext="{x:Static app:AppServices.Play}"
                     Command="{Binding QuickPlayCommand}"

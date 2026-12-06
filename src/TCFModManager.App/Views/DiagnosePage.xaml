@@ -101,7 +101,7 @@
                                 <ui:Button
                                     Appearance="Primary"
                                     Content="{loc:Str Search_Start}"
-                                    Icon="{ui:SymbolIcon Play24}"
+                                    Icon="{ui:SymbolIcon Play24, Filled=True}"
                                     Command="{Binding StartCommand}"
                                     Visibility="{Binding ShowsStart, Converter={StaticResource BoolToVisibility}}" />
                                 <ui:Button
@@ -266,7 +266,7 @@
                                     VerticalAlignment="Center"
                                     Appearance="Primary"
                                     Content="{loc:Str Play_StartServer}"
-                                    Icon="{ui:SymbolIcon Play24}"
+                                    Icon="{ui:SymbolIcon Play24, Filled=True}"
                                     Command="{Binding StartServerCommand}"
                                     Visibility="{Binding ShowsStartServer, Converter={StaticResource BoolToVisibility}}" />
                                 <TextBlock

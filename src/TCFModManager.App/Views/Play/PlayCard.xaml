@@ -85,7 +85,7 @@
                         Appearance="Primary"
                         FontWeight="SemiBold"
                         Content="{loc:Str Play_DirectPlay}"
-                        Icon="{ui:SymbolIcon Play24}"
+                        Icon="{ui:SymbolIcon Play24, Filled=True}"
                         ToolTip="{loc:Str Play_DirectPlayToolTip}"
                         Command="{Binding PlayCommand}" />
                     <ui:Button

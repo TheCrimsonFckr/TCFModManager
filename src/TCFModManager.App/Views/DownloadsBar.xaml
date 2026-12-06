@@ -92,7 +92,7 @@
                 Cursor="Arrow"
                 ToolTip="{Binding PauseLabel}"
                 Command="{Binding TogglePauseCommand}">
-                <ui:SymbolIcon Symbol="{Binding PauseSymbol}" />
+                <ui:SymbolIcon Symbol="{Binding PauseSymbol}" Filled="True" />
             </ui:Button>
         </Grid>
     </Border>

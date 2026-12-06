@@ -1095,7 +1095,7 @@
                     <ui:Button
                         Margin="8,0,0,0"
                         Appearance="Secondary"
-                        Icon="{ui:SymbolIcon Play24}"
+                        Icon="{ui:SymbolIcon Play24, Filled=True}"
                         Content="{loc:Str ModLists_PreviewAsPlayer}"
                         ToolTip="{loc:Str ModLists_PreviewAsPlayerToolTip}"
                         Visibility="{Binding ShowPreviewAsPlayer, Converter={StaticResource BoolToVis}}"
