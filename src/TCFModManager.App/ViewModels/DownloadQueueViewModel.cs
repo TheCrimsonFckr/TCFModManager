@@ -312,6 +312,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
         TrimFinished();
         Items.Add(item);
+        if (!downloadOnly && AppServices.ServerRun is { Step: ServerRunStep.Installing } run && run.IsFor(installPath)) _runItems.Add(item);
         _channel.Writer.TryWrite(item);
         UpdateSummary();
         return item;
@@ -356,6 +357,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     {
         var unfinished = Items.Where(i => !i.IsFinished).ToList();
 
+        UpdateServerButtons(unfinished);
         UpdateBar(unfinished);
 
         if (unfinished.Count == 0)
@@ -434,6 +436,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
             BarTitle = IsPaused && installing is null
                 ? Strings.Downloads_BarPaused
+                : RunTitle() is { } runTitle ? runTitle
                 : installing is not null ? Strings.Downloads_BarInstalling
                 : waitingForSpt ? Strings.Downloads_BarWaitingForSpt
                 : Strings.Downloads_BarDownloading;
@@ -445,18 +448,36 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             return;
         }
 
-        if (!_barBusy) return;
+        if (!_barBusy && !_barShowsRun && !AppServices.ServerRun.IsActive) return;
 
-        // The queue has just emptied: say so for a moment, then step out of the way.
-        _barBusy = false;
-        AppServices.ListFollower.QueueEmptied();
-        _spaceChecked = false;
-        SpaceWarning = null;
-        BarTitle = Strings.Downloads_BarFinished;
-        BarDetail = Items.Any(i => i.Status is DownloadQueueItemStatus.Failed)
-            ? Strings.Downloads_BarSomeFailed
-            : Text(Strings.Downloads_BarDoneFormat, Items.Count(i => i.Status == DownloadQueueItemStatus.Completed), total);
+        if (_barBusy)
+        {
+            // The queue has just emptied: say so for a moment, then step out of the way.
+            _barBusy = false;
+            AppServices.ListFollower.QueueEmptied();
+            _spaceChecked = false;
+            SpaceWarning = null;
+            _finishedDetail = Items.Any(i => i.Status is DownloadQueueItemStatus.Failed)
+                ? Strings.Downloads_BarSomeFailed
+                : Text(Strings.Downloads_BarDoneFormat, Items.Count(i => i.Status == DownloadQueueItemStatus.Completed), total);
+        }
+
         BarFraction = 1;
+
+        // OPEN-87 Part A: the server is still down for the run, or starting again.
+        if (AppServices.ServerRun.IsActive && RunTitle() is { } title)
+        {
+            _barTimer?.Stop();
+            _barShowsRun = true;
+            BarVisible = true;
+            BarTitle = title;
+            BarDetail = string.Empty;
+            return;
+        }
+
+        BarTitle = Strings.Downloads_BarFinished;
+        BarDetail = _barShowsRun && AppServices.ServerRun.Note is { } note ? note : _finishedDetail;
+        _barShowsRun = false;
 
         _barTimer ??= new System.Windows.Threading.DispatcherTimer { Interval = BarLinger };
         _barTimer.Tick -= OnBarTimer;
@@ -467,7 +488,103 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     private void OnBarTimer(object? sender, EventArgs e)
     {
         _barTimer?.Stop();
-        if (!_barBusy) BarVisible = false;
+        if (!_barBusy && !_barShowsRun) BarVisible = false;
+    }
+
+    // ---- OPEN-87 Part A: stop the server, install, start it again (Services/ServerUpdateRun) ----
+
+    private bool _barShowsRun;
+    private string _finishedDetail = string.Empty;
+
+    // What this run installs: what was waiting when the server stopped, and anything queued for the
+    // same install while it is down (A-Q4).
+    private readonly HashSet<DownloadQueueItemViewModel> _runItems = [];
+
+    [ObservableProperty]
+    private bool _canStopServerForUpdates;
+
+    public string? ServerRunNote => AppServices.ServerRun.Note;
+
+    public bool HasServerRunNote => ServerRunNote is not null;
+
+    private static bool IsServerExe(string executable) =>
+        !executable.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase);
+
+    private static bool ForInstall(DownloadQueueItemViewModel item, string installPath) =>
+        !item.IsFinished && !item.DownloadOnly && string.Equals(item.InstallPath, installPath, StringComparison.OrdinalIgnoreCase);
+
+    private static bool WaitsOnServer(DownloadQueueItemViewModel item) =>
+        !item.IsFinished && !item.DownloadOnly && item.IsWaitingForSpt && item.WaitingFor.Any(IsServerExe);
+
+    internal bool HasDownloadsFor(string installPath) =>
+        Items.Any(i => ForInstall(i, installPath) && !i.IsWaitingForSpt
+            && (i.Status == DownloadQueueItemStatus.Pending || (i.Status == DownloadQueueItemStatus.Downloading && i.Progress < 1)));
+
+    internal bool IsBusyFor(string installPath) =>
+        Items.Any(i => ForInstall(i, installPath)
+            && (!i.IsWaitingForSpt || i.WaitingFor.Any(IsServerExe))
+            && (!IsPaused || i.Status == DownloadQueueItemStatus.Installing));
+
+    internal bool WaitsOnServer(string installPath) =>
+        Items.Any(i => WaitsOnServer(i) && string.Equals(i.InstallPath, installPath, StringComparison.OrdinalIgnoreCase));
+
+    internal DownloadQueueItemViewModel? FirstWaitingOnServer() => Items.FirstOrDefault(WaitsOnServer);
+
+    internal void ServerStopped(string installPath)
+    {
+        _runItems.Clear();
+        foreach (var item in Items.Where(i => ForInstall(i, installPath))) _runItems.Add(item);
+        UpdateSummary();
+    }
+
+    internal void ServerRunEnded()
+    {
+        _runItems.Clear();
+        UpdateSummary();
+    }
+
+    internal void ServerRunChanged()
+    {
+        OnPropertyChanged(nameof(ServerRunNote));
+        OnPropertyChanged(nameof(HasServerRunNote));
+        UpdateSummary();
+    }
+
+    private string? RunTitle()
+    {
+        var run = AppServices.ServerRun;
+        return run.Step switch
+        {
+            ServerRunStep.WaitingForDownloads => Strings.Downloads_BarRunWaitingForDownloads,
+            ServerRunStep.WaitingForRaid => Strings.Downloads_BarWaitingForRaid,
+            ServerRunStep.Stopping => Strings.Downloads_BarStoppingServer,
+            ServerRunStep.Installing when _runItems.Count > 0 => Text(Strings.Downloads_BarInstallingCountFormat,
+                Math.Min(_runItems.Count(i => i.IsFinished) + 1, _runItems.Count), _runItems.Count),
+            ServerRunStep.Installing => Strings.Downloads_BarInstalling,
+            ServerRunStep.Starting => Strings.Downloads_BarStartingServer,
+            _ => null,
+        };
+    }
+
+    private void UpdateServerButtons(List<DownloadQueueItemViewModel> unfinished)
+    {
+        var run = AppServices.ServerRun;
+        var any = false;
+
+        foreach (var item in Items)
+        {
+            var can = WaitsOnServer(item) && run.CanGo(item.InstallPath);
+            item.CanStopServer = can;
+            any |= can;
+        }
+
+        CanStopServerForUpdates = any && unfinished.Count > 0;
+    }
+
+    [RelayCommand]
+    private async Task StopServerForUpdatesAsync()
+    {
+        if (Items.FirstOrDefault(i => i.CanStopServer) is { } item) await AppServices.ServerRun.GoAsync(item.InstallPath);
     }
 
     //
@@ -854,7 +971,16 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
                 catch (ModInstallException ex) when (ex.Reason == ModInstallFailure.InstallInUse && !turn.Token.IsCancellationRequested && turn.Token == item.Token)
                 {
                     placing = false;
-                    AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: SPT started before the install placed anything; waiting again");
+                    if (!item.NeedsServerDown && ex.Running.Any(IsServerExe))
+                    {
+                        item.NeedsServerDown = true;
+                        AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: has files the server reads; waiting for the server to close");
+                    }
+                    else
+                    {
+                        AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: SPT started before the install placed anything; waiting again");
+                    }
+
                     item.Status = DownloadQueueItemStatus.Downloading;
                 }
             }
@@ -872,7 +998,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     //
     // OPEN-67: the archive is kept while SPT runs from the install, and installed once it has gone.
     //
-    private static async Task WaitForSptAsync(DownloadQueueItemViewModel item, CancellationToken token)
+    private async Task WaitForSptAsync(DownloadQueueItemViewModel item, CancellationToken token)
     {
         var waiting = new Progress<IReadOnlyList<string>>(running =>
         {
@@ -881,12 +1007,17 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             if (!item.IsWaitingForSpt)
                 AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: waiting for {string.Join(", ", running)} to close before installing");
 
+            item.WaitingFor = running;
             item.IsWaitingForSpt = true;
             item.Progress = 1.0;
             item.StatusMessage = Text(Strings.Downloads_WaitingForSptFormat, TextLists.Join(running));
+            UpdateSummary();
+            AppServices.ServerRun.ItemWaiting(item.InstallPath, running);
         });
 
-        if (!await ModInstallService.WaitUntilNotInUseAsync(item.InstallPath, waiting, token)) return;
+        var waited = await ModInstallService.WaitUntilNotInUseAsync(item.InstallPath, waiting, token, gameOnly: !item.NeedsServerDown);
+        item.WaitingFor = [];
+        if (!waited) return;
 
         AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: SPT has closed, installing");
         item.IsWaitingForSpt = false;

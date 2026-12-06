@@ -781,6 +781,23 @@
                 SelectedItem="{Binding SelectedUpdateWait}" />
         </ui:CardControl>
 
+        <!-- OPEN-87 A-Q1: an update waiting on the server waits, or stops it between raids and starts it again. -->
+        <ui:CardControl
+            Style="{StaticResource SettingRow}"
+            Icon="{ui:SymbolIcon ArrowSync24}"
+            ToolTip="{loc:Str Options_ServerRunningToolTip}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerRunningHeader}" />
+                    <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerRunningHint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ComboBox
+                MinWidth="200"
+                ItemsSource="{Binding ServerRunningOptions}"
+                SelectedItem="{Binding SelectedServerRunning}" />
+        </ui:CardControl>
+
         <!-- OPEN-87 Part B: own mod lists move with the versions installs leave. -->
         <ui:CardControl
             Style="{StaticResource SettingRow}"

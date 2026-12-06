@@ -1,0 +1,2 @@
+HTTP 200
+[{"nickname":"TheCrimsonZero","level":21,"activity":1,"activityStartedTimestamp":1796576869,"raidInformation":{"location":"factory4_day","side":0,"time":0,"started":true,"matchId":"6ac8acae28793133fcefe63e"}}]

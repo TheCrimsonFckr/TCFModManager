@@ -13188,4 +13188,97 @@
   <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
     <value>отслеживать мод, следить за модом, ждать обновления, выпуск для моего SPT, уведомить, отслеживаемые моды</value>
   </data>
+  <data name="Downloads_StopServerButton" xml:space="preserve">
+    <value>Остановить сервер, установить и запустить снова</value>
+  </data>
+  <data name="Downloads_StopServerToolTip" xml:space="preserve">
+    <value>Останавливает сервер этой установки SPT, когда её загрузки закончатся, устанавливает всё, что его ждёт, и запускает сервер снова. Все, кто в рейде на нём, будут отключены.</value>
+  </data>
+  <data name="Downloads_BarRunWaitingForDownloads" xml:space="preserve">
+    <value>Загрузка перед остановкой сервера</value>
+  </data>
+  <data name="Downloads_BarWaitingForRaid" xml:space="preserve">
+    <value>Ждёт окончания рейда</value>
+  </data>
+  <data name="Downloads_BarStoppingServer" xml:space="preserve">
+    <value>Остановка сервера</value>
+  </data>
+  <data name="Downloads_BarInstallingCountFormat" xml:space="preserve">
+    <value>Установка {0} из {1}</value>
+  </data>
+  <data name="Downloads_BarStartingServer" xml:space="preserve">
+    <value>Запуск сервера</value>
+  </data>
+  <data name="ServerRun_AskTitle" xml:space="preserve">
+    <value>Остановить сервер для установки?</value>
+  </data>
+  <data name="ServerRun_AskLead" xml:space="preserve">
+    <value>Когда загрузки закончатся, сервер остановится, всё, что его ждёт, установится, и сервер сам запустится снова.</value>
+  </data>
+  <data name="ServerRun_AskButton" xml:space="preserve">
+    <value>Остановить, установить и запустить</value>
+  </data>
+  <data name="ServerRun_ListAskLead" xml:space="preserve">
+    <value>Сервер остановится, список будет применён, и сервер сам запустится снова, когда загрузки из списка установятся.</value>
+  </data>
+  <data name="ServerRun_ListAskButton" xml:space="preserve">
+    <value>Остановить, применить и запустить</value>
+  </data>
+  <data name="ServerRun_GameRunning" xml:space="preserve">
+    <value>Игра запущена из этой папки SPT, поэтому сервер продолжает работать - ради обновления игра никогда не закрывается. Всё ждущее установится, когда SPT закроется.</value>
+  </data>
+  <data name="ServerRun_StopFailedFormat" xml:space="preserve">
+    <value>Не удалось остановить сервер, поэтому обновления по-прежнему его ждут. {0}</value>
+  </data>
+  <data name="ServerRun_StartFailedFormat" xml:space="preserve">
+    <value>Сервер был остановлен для обновлений, но запустить его снова не удалось. {0}</value>
+  </data>
+  <data name="ServerRun_NotUpFormat" xml:space="preserve">
+    <value>Сервер снова запущен после обновлений, но пока не отвечает - подробнее на странице «{0}».</value>
+  </data>
+  <data name="ServerRun_StartedAgain" xml:space="preserve">
+    <value>Сервер был остановлен для обновлений и снова работает.</value>
+  </data>
+  <data name="ServerRun_StartedPlayWayFormat" xml:space="preserve">
+    <value>Сервер был остановлен для обновлений и снова работает. Он запущен так, как его запускает страница «{0}», - возможно, не так, как раньше.</value>
+  </data>
+  <data name="ServerRun_HeadlessNotStarted" xml:space="preserve">
+    <value>Не удалось снова запустить headless-клиент.</value>
+  </data>
+  <data name="ModLists_StopServerAndApply" xml:space="preserve">
+    <value>Остановить сервер, применить и запустить снова</value>
+  </data>
+  <data name="ModLists_StopServerAndApplyToolTip" xml:space="preserve">
+    <value>Останавливает сервер этой установки SPT, применяет список и запускает сервер снова, когда загрузки из списка установятся. Все, кто в рейде на нём, будут отключены.</value>
+  </data>
+  <data name="Options_ServerRunningHeader" xml:space="preserve">
+    <value>Если при обновлении сервер работает</value>
+  </data>
+  <data name="Options_ServerRunningHint" xml:space="preserve">
+    <value>Сам по себе он останавливается, только когда на нём не идёт рейд.</value>
+  </data>
+  <data name="Options_ServerRunningToolTip" xml:space="preserve">
+    <value>Обновление мода, который читает сервер, нельзя установить, пока сервер работает. «Ждать» оставляет его до остановки сервера. Другой вариант останавливает сервер, когда Fika сообщает, что рейдов нет (проверка раз в минуту), устанавливает и снова запускает сервер. Моды только с файлами BepInEx устанавливаются при работающем сервере, а игра никогда не закрывается.</value>
+  </data>
+  <data name="Options_ServerRunningWait" xml:space="preserve">
+    <value>Ждать, пока он закроется</value>
+  </data>
+  <data name="Options_ServerRunningStop" xml:space="preserve">
+    <value>Самому остановить, установить и запустить</value>
+  </data>
+  <data name="Help_Downloads_Server_Title" xml:space="preserve">
+    <value>Обновление при работающем сервере</value>
+  </data>
+  <data name="Help_Downloads_Server_Step1" xml:space="preserve">
+    <value>Обновление мода, который читает сервер, ждёт, пока сервер работает, и его карточка об этом сообщает. Моды только с файлами BepInEx устанавливаются сразу.</value>
+  </data>
+  <data name="Help_Downloads_Server_Step2" xml:space="preserve">
+    <value>Нажмите «{0}» на карточке или на панели загрузок. Когда загрузки закончатся, сервер остановится, всё ждущее установится, и сервер запустится снова.</value>
+  </data>
+  <data name="Help_Downloads_Server_Note" xml:space="preserve">
+    <value>Чтобы это происходило само, настройте «{0}» в разделе «{1}». Сервер останавливается, только когда нет рейдов, а игра никогда не закрывается. Список модов, заблокированный сервером, предлагает то же самое.</value>
+  </data>
+  <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
+    <value>сервер работает, остановить сервер, перезапустить сервер, ждёт SPT, установить обновление, рейд, headless</value>
+  </data>
 </root>

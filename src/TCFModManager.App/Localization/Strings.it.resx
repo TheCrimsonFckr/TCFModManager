@@ -12676,4 +12676,97 @@ Fai clic per mostrarle.</value>
   <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
     <value>seguire mod, osservare mod, aspettare aggiornamento, release per il mio SPT, avvisami, mod seguiti</value>
   </data>
+  <data name="Downloads_StopServerButton" xml:space="preserve">
+    <value>Ferma il server, installa e riavvialo</value>
+  </data>
+  <data name="Downloads_StopServerToolTip" xml:space="preserve">
+    <value>Ferma il server di questa installazione SPT quando i suoi download sono finiti, installa tutto ciò che è in attesa e riavvia il server. Chi è in un raid su di esso viene disconnesso.</value>
+  </data>
+  <data name="Downloads_BarRunWaitingForDownloads" xml:space="preserve">
+    <value>Download prima di fermare il server</value>
+  </data>
+  <data name="Downloads_BarWaitingForRaid" xml:space="preserve">
+    <value>In attesa che il raid finisca</value>
+  </data>
+  <data name="Downloads_BarStoppingServer" xml:space="preserve">
+    <value>Arresto del server</value>
+  </data>
+  <data name="Downloads_BarInstallingCountFormat" xml:space="preserve">
+    <value>Installazione {0} di {1}</value>
+  </data>
+  <data name="Downloads_BarStartingServer" xml:space="preserve">
+    <value>Avvio del server</value>
+  </data>
+  <data name="ServerRun_AskTitle" xml:space="preserve">
+    <value>Fermare il server per installare?</value>
+  </data>
+  <data name="ServerRun_AskLead" xml:space="preserve">
+    <value>Quando i download sono finiti, il server si ferma, tutto ciò che è in attesa viene installato e il server si riavvia da solo.</value>
+  </data>
+  <data name="ServerRun_AskButton" xml:space="preserve">
+    <value>Ferma, installa e riavvia</value>
+  </data>
+  <data name="ServerRun_ListAskLead" xml:space="preserve">
+    <value>Il server si ferma, la lista viene applicata e il server si riavvia da solo quando i download della lista sono installati.</value>
+  </data>
+  <data name="ServerRun_ListAskButton" xml:space="preserve">
+    <value>Ferma, applica e riavvia</value>
+  </data>
+  <data name="ServerRun_GameRunning" xml:space="preserve">
+    <value>Il gioco è in esecuzione da questa cartella SPT, quindi il server resta acceso - il gioco non viene mai chiuso per un aggiornamento. Ciò che è in attesa verrà installato quando SPT sarà chiuso.</value>
+  </data>
+  <data name="ServerRun_StopFailedFormat" xml:space="preserve">
+    <value>Non è stato possibile fermare il server, quindi gli aggiornamenti lo attendono ancora. {0}</value>
+  </data>
+  <data name="ServerRun_StartFailedFormat" xml:space="preserve">
+    <value>Il server è stato fermato per gli aggiornamenti ma non è stato possibile riavviarlo. {0}</value>
+  </data>
+  <data name="ServerRun_NotUpFormat" xml:space="preserve">
+    <value>Il server è stato riavviato dopo gli aggiornamenti ma non risponde ancora - la pagina {0} dice di più.</value>
+  </data>
+  <data name="ServerRun_StartedAgain" xml:space="preserve">
+    <value>Il server è stato fermato per gli aggiornamenti ed è di nuovo in esecuzione.</value>
+  </data>
+  <data name="ServerRun_StartedPlayWayFormat" xml:space="preserve">
+    <value>Il server è stato fermato per gli aggiornamenti ed è di nuovo in esecuzione, avviato come lo avvia la pagina {0} - forse non come era stato avviato prima.</value>
+  </data>
+  <data name="ServerRun_HeadlessNotStarted" xml:space="preserve">
+    <value>Non è stato possibile riavviare il client headless.</value>
+  </data>
+  <data name="ModLists_StopServerAndApply" xml:space="preserve">
+    <value>Ferma il server, applica e riavvialo</value>
+  </data>
+  <data name="ModLists_StopServerAndApplyToolTip" xml:space="preserve">
+    <value>Ferma il server di questa installazione SPT, applica la lista e riavvia il server quando i download della lista sono installati. Chi è in un raid su di esso viene disconnesso.</value>
+  </data>
+  <data name="Options_ServerRunningHeader" xml:space="preserve">
+    <value>Quando un aggiornamento trova il server acceso</value>
+  </data>
+  <data name="Options_ServerRunningHint" xml:space="preserve">
+    <value>Viene fermato da solo solo se su di esso non è in corso alcun raid.</value>
+  </data>
+  <data name="Options_ServerRunningToolTip" xml:space="preserve">
+    <value>Un aggiornamento di un mod letto dal server non può essere installato mentre il server è acceso. Attendi lo lascia in attesa finché il server non viene fermato. L'altra scelta ferma il server quando Fika dice che non è in corso alcun raid (controllato ogni minuto), installa e riavvia il server. I mod con soli file BepInEx si installano con il server acceso, e il gioco non viene mai chiuso.</value>
+  </data>
+  <data name="Options_ServerRunningWait" xml:space="preserve">
+    <value>Attendi che venga chiuso</value>
+  </data>
+  <data name="Options_ServerRunningStop" xml:space="preserve">
+    <value>Ferma, installa e riavvia da solo</value>
+  </data>
+  <data name="Help_Downloads_Server_Title" xml:space="preserve">
+    <value>Aggiornare mentre il server è acceso</value>
+  </data>
+  <data name="Help_Downloads_Server_Step1" xml:space="preserve">
+    <value>Un aggiornamento di un mod letto dal server attende finché il server è acceso, e la sua scheda lo dice. I mod con soli file BepInEx si installano subito.</value>
+  </data>
+  <data name="Help_Downloads_Server_Step2" xml:space="preserve">
+    <value>Premi {0} sulla scheda o nella barra dei download. Quando i download sono finiti, il server si ferma, tutto ciò che è in attesa viene installato e il server si riavvia.</value>
+  </data>
+  <data name="Help_Downloads_Server_Note" xml:space="preserve">
+    <value>Perché accada da solo, imposta {0} in {1}. Il server viene fermato solo se non è in corso alcun raid, e il gioco non viene mai chiuso. Una lista di mod bloccata dal server offre la stessa cosa.</value>
+  </data>
+  <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
+    <value>server acceso, fermare il server, riavviare il server, in attesa di SPT, installare aggiornamento, raid, headless</value>
+  </data>
 </root>

@@ -1,0 +1,2 @@
+HTTP 200
+[{"nickname":"TheCrimsonZero","level":21,"activity":0,"activityStartedTimestamp":1796576727,"raidInformation":null}]

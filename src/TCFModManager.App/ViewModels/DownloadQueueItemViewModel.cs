@@ -125,6 +125,18 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     [ObservableProperty]
     private bool _isWaitingForSpt;
 
+    // OPEN-87 Part A: what it waits on, and whether this version (or the one it replaces) has files
+    // the server reads, so the server has to be down too (A-Q7).
+    internal IReadOnlyList<string> WaitingFor { get; set; } = [];
+
+    internal bool NeedsServerDown { get; set; }
+
+    [ObservableProperty]
+    private bool _canStopServer;
+
+    [RelayCommand]
+    private Task StopServerAsync() => AppServices.ServerRun.GoAsync(InstallPath);
+
     //
     // Recent progress, as (when, how many bytes had arrived) - the rate and the estimate are both
     // measured across this window rather than from the start of the download.

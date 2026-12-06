@@ -37,6 +37,7 @@ public sealed class SptLauncherApi : IDisposable
     public const string BundlesPath = "/singleplayer/bundles";
     public const string BundleFilePath = "/files/bundle/";
     public const string FikaHeadlessesPath = "/fika/headless/get";
+    public const string FikaPresencePath = "/fika/presence/get";
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -170,6 +171,12 @@ public sealed class SptLauncherApi : IDisposable
             .ToDictionary(h => h.Key, h => h.Value?.State ?? 0, StringComparer.OrdinalIgnoreCase)
         ?? new Dictionary<string, int>();
 
+    // OPEN-87 S1: everyone connected to a Fika server and what they are doing. A bare list, not wrapped.
+    public async Task<IReadOnlyList<FikaPresence>> FikaPresenceAsync(CancellationToken ct = default) =>
+        (await GetAsync<List<FikaPresence>>(FikaPresencePath, ct).ConfigureAwait(false)) is { } players
+            ? [.. players.Where(p => p is not null)]
+            : throw new JsonException("no presence list");
+
     public async Task<IReadOnlyList<SptBundleEntry>> BundlesAsync(CancellationToken ct = default) =>
         await GetAsync<List<SptBundleEntry>>(BundlesPath, ct).ConfigureAwait(false) ?? [];
 
@@ -302,6 +309,14 @@ public sealed record SptMiniProfile
 
     [JsonPropertyName("invalidOrUnloadableProfile")]
     public bool Invalid { get; init; }
+}
+
+/// <summary>One player in Fika's /fika/presence/get (EFikaPlayerPresences as a number).</summary>
+public sealed record FikaPresence
+{
+    public string Nickname { get; init; } = "";
+
+    public int Activity { get; init; }
 }
 
 /// <summary>One entry of the server's bundle list (SPT 4.1.3 and later).</summary>

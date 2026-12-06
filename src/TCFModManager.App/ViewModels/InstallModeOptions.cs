@@ -37,6 +37,16 @@ public sealed class UpdateWaitItem(string key, int days) : LocalizedViewModel
     public override string ToString() => Label;
 }
 
+// One entry in Options' When an update finds the server running dropdown (OPEN-87 A-Q1).
+public sealed class ServerRunningItem(string key, ServerRunningOnUpdate value) : LocalizedViewModel
+{
+    public ServerRunningOnUpdate Value { get; } = value;
+
+    public string Label => LocalizationService.Get(key);
+
+    public override string ToString() => Label;
+}
+
 // One entry in the Monitor mode card's "when a downloaded mod shows up installed" dropdown (R2).
 public sealed class DownloadConfirmationItem(string key, DownloadConfirmation value) : LocalizedViewModel
 {

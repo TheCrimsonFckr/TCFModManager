@@ -36,6 +36,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="240" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <ui:SymbolIcon
@@ -70,8 +71,21 @@
                 Maximum="1"
                 Value="{Binding BarFraction, Mode=OneWay}" />
 
+            <!-- OPEN-87 A-Q1: while an install waits on the server. -->
             <ui:Button
                 Grid.Column="4"
+                Margin="12,0,0,0"
+                Padding="10,4"
+                VerticalAlignment="Center"
+                Cursor="Arrow"
+                Icon="{ui:SymbolIcon ArrowSync24}"
+                Content="{loc:Str Downloads_StopServerButton}"
+                ToolTip="{loc:Str Downloads_StopServerToolTip}"
+                Command="{Binding StopServerForUpdatesCommand}"
+                Visibility="{Binding CanStopServerForUpdates, Converter={StaticResource BoolToVis}}" />
+
+            <ui:Button
+                Grid.Column="5"
                 Margin="12,0,0,0"
                 Padding="8,4"
                 VerticalAlignment="Center"

@@ -146,6 +146,32 @@ public partial class ModListsViewModel
         });
     }
 
+    // OPEN-87 A-Q6: the server stopped for the apply, and started again once the list's downloads have installed.
+    [RelayCommand(CanExecute = nameof(CanStopServerAndApply))]
+    private async Task StopServerAndApplyAsync()
+    {
+        if (_preview is not { } preview || !ServerUpdateRun.AskForList()) return;
+
+        var installPath = preview.Install.InstallPath;
+        if (!await AppServices.ServerRun.HoldForListAsync(installPath))
+        {
+            if (AppServices.ServerRun.Note is { } note) StatusMessage = note;
+            return;
+        }
+
+        try
+        {
+            SetApplyBlockers(await Task.Run(() => ApplyBlockers(preview)));
+            if (_applyBlockers.Count == 0 && ReferenceEquals(preview, _preview)) await ApplyAsync();
+        }
+        finally
+        {
+            AppServices.ServerRun.ReleaseList();
+        }
+    }
+
+    private bool CanStopServerAndApply => !IsBusy && _preview is not null && !HasUnsavedChanges && CanStopServerToApply;
+
     private ModListApplyResult? _stoppedApply;
 
     // OPEN-44 R11: each mod an apply couldn't fetch and why, when it fetched none of them.

@@ -15543,4 +15543,118 @@ Click to show them.</value>
     <value>follow mod, watch mod, waiting for update, release for my SPT, notify me, followed mods</value>
     <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
   </data>
+  <data name="Downloads_StopServerButton" xml:space="preserve">
+    <value>Stop the server, install and start it again</value>
+    <comment>Button on the downloads bar and on a card waiting for the server (OPEN-87 Part A).</comment>
+  </data>
+  <data name="Downloads_StopServerToolTip" xml:space="preserve">
+    <value>Stops this SPT install's server once its downloads have finished, installs everything waiting for it, and starts the server again. Anyone in a raid on it is dropped.</value>
+  </data>
+  <data name="Downloads_BarRunWaitingForDownloads" xml:space="preserve">
+    <value>Downloading before the server stops</value>
+    <comment>Downloads bar title while a stop, install and start run waits for downloads to finish.</comment>
+  </data>
+  <data name="Downloads_BarWaitingForRaid" xml:space="preserve">
+    <value>Waiting for the raid to end</value>
+    <comment>Downloads bar title: the server is stopped by itself only once no raid is running on it.</comment>
+  </data>
+  <data name="Downloads_BarStoppingServer" xml:space="preserve">
+    <value>Stopping the server</value>
+    <comment>Downloads bar title.</comment>
+  </data>
+  <data name="Downloads_BarInstallingCountFormat" xml:space="preserve">
+    <value>Installing {0} of {1}</value>
+    <comment>Downloads bar title while the server is down for the updates. {0} is which install this is, {1} how many there are.</comment>
+  </data>
+  <data name="Downloads_BarStartingServer" xml:space="preserve">
+    <value>Starting the server</value>
+    <comment>Downloads bar title.</comment>
+  </data>
+  <data name="ServerRun_AskTitle" xml:space="preserve">
+    <value>Stop the server to install?</value>
+    <comment>Question window title (OPEN-87 Part A).</comment>
+  </data>
+  <data name="ServerRun_AskLead" xml:space="preserve">
+    <value>Once the downloads have finished, the server stops, everything waiting for it installs, and the server starts again by itself.</value>
+  </data>
+  <data name="ServerRun_AskButton" xml:space="preserve">
+    <value>Stop, install and start again</value>
+    <comment>Button in the question window.</comment>
+  </data>
+  <data name="ServerRun_ListAskLead" xml:space="preserve">
+    <value>The server stops, the list is applied, and the server starts again by itself once the list's downloads have installed.</value>
+  </data>
+  <data name="ServerRun_ListAskButton" xml:space="preserve">
+    <value>Stop, apply and start again</value>
+    <comment>Button in the question window.</comment>
+  </data>
+  <data name="ServerRun_GameRunning" xml:space="preserve">
+    <value>The game is running from this SPT folder, so the server is left running - the game is never closed for an update. What waits installs once SPT has closed.</value>
+  </data>
+  <data name="ServerRun_StopFailedFormat" xml:space="preserve">
+    <value>The server couldn't be stopped, so the updates still wait for it. {0}</value>
+    <comment>{0} says why, as a whole sentence.</comment>
+  </data>
+  <data name="ServerRun_StartFailedFormat" xml:space="preserve">
+    <value>The server was stopped for the updates but couldn't be started again. {0}</value>
+    <comment>{0} says why, as a whole sentence.</comment>
+  </data>
+  <data name="ServerRun_NotUpFormat" xml:space="preserve">
+    <value>The server was started again after the updates but isn't answering yet - the {0} page says more.</value>
+    <comment>{0} is the Server page's name (Nav_Server).</comment>
+  </data>
+  <data name="ServerRun_StartedAgain" xml:space="preserve">
+    <value>The server was stopped for the updates and is running again.</value>
+  </data>
+  <data name="ServerRun_StartedPlayWayFormat" xml:space="preserve">
+    <value>The server was stopped for the updates and is running again, started the way the {0} page starts it - which may not be how it was started before.</value>
+    <comment>Said when the server running before wasn't started from this app. {0} is the Server page's name (Nav_Server).</comment>
+  </data>
+  <data name="ServerRun_HeadlessNotStarted" xml:space="preserve">
+    <value>The headless client couldn't be started again.</value>
+  </data>
+  <data name="ModLists_StopServerAndApply" xml:space="preserve">
+    <value>Stop the server, apply and start it again</value>
+    <comment>Button under the warning that the server blocks Apply (OPEN-87 A-Q6).</comment>
+  </data>
+  <data name="ModLists_StopServerAndApplyToolTip" xml:space="preserve">
+    <value>Stops this SPT install's server, applies the list, and starts the server again once the list's downloads have installed. Anyone in a raid on it is dropped.</value>
+  </data>
+  <data name="Options_ServerRunningHeader" xml:space="preserve">
+    <value>When an update finds the server running</value>
+    <comment>Options &gt; Updates (OPEN-87 A-Q1).</comment>
+  </data>
+  <data name="Options_ServerRunningHint" xml:space="preserve">
+    <value>Stopping it by itself only happens when no raid is running on it.</value>
+  </data>
+  <data name="Options_ServerRunningToolTip" xml:space="preserve">
+    <value>An update to a mod the server reads can't install while the server runs. Wait leaves it until the server is stopped. The other choice stops the server once Fika says no raid is running, checking every minute, installs, and starts the server again. Mods with only BepInEx files install with the server running, and the game is never closed.</value>
+  </data>
+  <data name="Options_ServerRunningWait" xml:space="preserve">
+    <value>Wait for it to close</value>
+    <comment>Dropdown choice; the default.</comment>
+  </data>
+  <data name="Options_ServerRunningStop" xml:space="preserve">
+    <value>Stop, install and start again by itself</value>
+    <comment>Dropdown choice.</comment>
+  </data>
+  <data name="Help_Downloads_Server_Title" xml:space="preserve">
+    <value>Updating while the server runs</value>
+    <comment>Help how-to title (OPEN-87 Part A).</comment>
+  </data>
+  <data name="Help_Downloads_Server_Step1" xml:space="preserve">
+    <value>An update to a mod the server reads waits while the server runs, and its card says so. Mods with only BepInEx files install straight away.</value>
+  </data>
+  <data name="Help_Downloads_Server_Step2" xml:space="preserve">
+    <value>Press {0} on the card or the downloads bar. Once the downloads finish, the server stops, everything waiting installs, and the server starts again.</value>
+    <comment>{0} is the button Downloads_StopServerButton.</comment>
+  </data>
+  <data name="Help_Downloads_Server_Note" xml:space="preserve">
+    <value>To have this happen by itself, set {0} in {1}. It only stops the server when no raid is running, and the game is never closed. A mod list blocked by the server offers the same.</value>
+    <comment>{0} is the Options setting Options_ServerRunningHeader, {1} the Options page's name.</comment>
+  </data>
+  <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
+    <value>server running, stop server, restart server, waiting for SPT, install update, raid, headless</value>
+    <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
+  </data>
 </root>

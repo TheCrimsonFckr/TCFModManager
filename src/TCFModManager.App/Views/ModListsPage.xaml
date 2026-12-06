@@ -1210,6 +1210,16 @@
                     IsOpen="{Binding IsApplyBlocked, Mode=OneWay}"
                     Message="{Binding ApplyBlockedWarning}" />
 
+                <!-- OPEN-87 A-Q6: blocked by the server alone. -->
+                <ui:Button
+                    Margin="0,8,0,0"
+                    Appearance="Primary"
+                    Icon="{ui:SymbolIcon ArrowSync24}"
+                    Content="{loc:Str ModLists_StopServerAndApply}"
+                    ToolTip="{loc:Str ModLists_StopServerAndApplyToolTip}"
+                    Command="{Binding StopServerAndApplyCommand}"
+                    Visibility="{Binding CanStopServerToApply, Converter={StaticResource BoolToVis}}" />
+
                 <ui:InfoBar
                     Margin="0,16,0,0"
                     Severity="Warning"

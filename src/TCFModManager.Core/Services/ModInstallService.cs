@@ -165,13 +165,14 @@ public sealed partial class ModInstallService(
     public static async Task<bool> WaitUntilNotInUseAsync(
         string installPath,
         IProgress<IReadOnlyList<string>>? waiting = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        bool gameOnly = false)
     {
         IReadOnlyList<string>? last = null;
 
         while (true)
         {
-            var running = await Task.Run(() => RunningBlockers(installPath), ct);
+            var running = await Task.Run(() => RunningBlockers(installPath, gameOnly), ct);
             if (running.Count == 0) return last is not null;
 
             if (last is null || !last.SequenceEqual(running, StringComparer.OrdinalIgnoreCase))

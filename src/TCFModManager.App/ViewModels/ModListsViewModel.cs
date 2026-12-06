@@ -588,6 +588,7 @@ public partial class ModListsViewModel : LocalizedViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanRevert))]
     [NotifyCanExecuteChangedFor(nameof(ApplyCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StopServerAndApplyCommand))]
     [NotifyCanExecuteChangedFor(nameof(RevertCommand))]
     [NotifyCanExecuteChangedFor(nameof(RefreshFromServerCommand))]
     [NotifyCanExecuteChangedFor(nameof(ImportFromSpModCommand))]

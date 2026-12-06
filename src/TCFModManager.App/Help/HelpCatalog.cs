@@ -755,6 +755,13 @@ internal static class HelpCatalog
                 Step(() => Strings.Help_Downloads_Pause_Step2, () => Strings.Downloads_Resume))
                 .WithNote(() => Strings.Help_Downloads_Pause_Note, () => Strings.Downloads_SpaceDownloadAnyway)
                 .WithKeywords(() => Strings.Help_Downloads_Pause_Keywords),
+
+            // OPEN-87 Part A.
+            Topic("downloads.server", () => Strings.Help_Downloads_Server_Title,
+                Step(() => Strings.Help_Downloads_Server_Step1),
+                Step(() => Strings.Help_Downloads_Server_Step2, () => Strings.Downloads_StopServerButton))
+                .WithNote(() => Strings.Help_Downloads_Server_Note, () => Strings.Options_ServerRunningHeader, () => Strings.Nav_Options)
+                .WithKeywords(() => Strings.Help_Downloads_Server_Keywords),
         ]),
 
         new("monitor", () => Strings.Help_Monitor_Title, SymbolRegular.DocumentSave24, null,

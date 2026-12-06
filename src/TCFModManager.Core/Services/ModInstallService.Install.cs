@@ -53,7 +53,7 @@ public sealed partial class ModInstallService
                 Version = version.Version,
             };
 
-        EnsureInstallNotInUse(ModInstallAction.Install, installPath);
+        EnsureInstallNotInUse(ModInstallAction.Install, installPath, gameOnly: true);
 
         AppLog.Info("Install",
             $"{target.Name} {version.Version} ({(target.IsAddon ? "addon" : "mod")} {target.Id}) -> {installPath}");
@@ -156,20 +156,6 @@ public sealed partial class ModInstallService
 
             ct.ThrowIfCancellationRequested();
 
-            // Re-checked now the download is finished: SPT may have been started while it ran, and
-            // everything past this point deletes or places files inside the install.
-            EnsureInstallNotInUse(ModInstallAction.Install, installPath);
-            RecoverInterruptedInstalls(installPath);
-
-            var manifest = manifestService.Load();
-            var existing = manifest.Mods.FirstOrDefault(target.Matches);
-
-            if (existing is not null)
-            {
-                EnsureRecordBelongsHere(existing, installPath);
-                EnsureNotOnDiskTwice(existing, installPath, ModInstallAction.Install);
-            }
-
             //
             // Where each source file is going, worked out before anything is removed: the config
             // files the archive is about to place over have to be known while they are still there.
@@ -195,6 +181,24 @@ public sealed partial class ModInstallService
 
             if (leftBeside.Count > 0)
                 AppLog.Info("Install", $"{target.Name} {version.Version}: not placed (beside the content): {string.Join(", ", leftBeside)}");
+
+            // Re-checked now the download is finished: SPT may have been started while it ran, and
+            // everything past this point deletes or places files inside the install. OPEN-87 A-Q7: the
+            // server only blocks when this version or the one it replaces has files outside BepInEx\.
+            var previousFiles = manifestService.Load().Mods.FirstOrDefault(target.Matches)?.Files ?? [];
+            var serverReads = ServerSideFiles.Touched(allPlacements.Select(p => p.Forward).Concat(previousFiles));
+            if (!serverReads) AppLog.Debug("Install", $"{target.Name} {version.Version}: only BepInEx files, the server can keep running");
+            EnsureInstallNotInUse(ModInstallAction.Install, installPath, gameOnly: !serverReads);
+            RecoverInterruptedInstalls(installPath);
+
+            var manifest = manifestService.Load();
+            var existing = manifest.Mods.FirstOrDefault(target.Matches);
+
+            if (existing is not null)
+            {
+                EnsureRecordBelongsHere(existing, installPath);
+                EnsureNotOnDiskTwice(existing, installPath, ModInstallAction.Install);
+            }
 
             //
             // Every destination is judged before anything in the install is removed or placed (D3, D7).

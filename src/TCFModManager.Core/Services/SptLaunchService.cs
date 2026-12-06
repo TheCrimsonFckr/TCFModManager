@@ -207,7 +207,7 @@ public static partial class SptLaunchService
             {
                 if (hidden && target == SptLaunchTarget.Server)
                 {
-                    StartHidden(info.ExePath!);
+                    Launched[StartHidden(info.ExePath!)] = 0;
                     return new SptLaunchResult { Info = info, Started = true };
                 }
 
@@ -225,6 +225,7 @@ public static partial class SptLaunchService
                 UseShellExecute = true,
             });
 
+            if (process is not null) Launched[process.Id] = 0;
             return new SptLaunchResult { Info = info, Started = true };
             }
         }
@@ -246,7 +247,7 @@ public static partial class SptLaunchService
     //
     // Not tied to this app: closing the app leaves the server running, as a visible one does.
     //
-    private static void StartHidden(string exePath)
+    private static int StartHidden(string exePath)
     {
         using var process = Process.Start(new ProcessStartInfo
         {
@@ -258,6 +259,34 @@ public static partial class SptLaunchService
         }) ?? throw new InvalidOperationException("the server process did not start");
 
         process.StandardInput.Close();
+        return process.Id;
+    }
+
+    // Process ids this app started, this session (OPEN-87 A-Q5).
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, byte> Launched = new();
+
+    /// <summary>Whether a running process of this target was started by this app since it opened.</summary>
+    public static bool WasStartedHere(string? installPath, SptLaunchTarget target, string? headlessExePath = null)
+    {
+        var info = Describe(installPath, target, headlessExePath);
+        if (!info.IsRunning) return false;
+
+        var found = false;
+        foreach (var process in ProcessesFor(info))
+        {
+            using (process)
+            {
+                try
+                {
+                    found |= Launched.ContainsKey(process.Id);
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            }
+        }
+
+        return found;
     }
 
     //

@@ -12676,4 +12676,97 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
     <value>Mod folgen, Mod beobachten, auf Update warten, Release für mein SPT, benachrichtigen, gefolgte Mods</value>
   </data>
+  <data name="Downloads_StopServerButton" xml:space="preserve">
+    <value>Server stoppen, installieren und neu starten</value>
+  </data>
+  <data name="Downloads_StopServerToolTip" xml:space="preserve">
+    <value>Stoppt den Server dieser SPT-Installation, sobald ihre Downloads fertig sind, installiert alles, was auf ihn wartet, und startet den Server wieder. Wer gerade in einem Raid darauf ist, fliegt raus.</value>
+  </data>
+  <data name="Downloads_BarRunWaitingForDownloads" xml:space="preserve">
+    <value>Lädt herunter, bevor der Server stoppt</value>
+  </data>
+  <data name="Downloads_BarWaitingForRaid" xml:space="preserve">
+    <value>Wartet, bis der Raid endet</value>
+  </data>
+  <data name="Downloads_BarStoppingServer" xml:space="preserve">
+    <value>Server wird gestoppt</value>
+  </data>
+  <data name="Downloads_BarInstallingCountFormat" xml:space="preserve">
+    <value>Installiere {0} von {1}</value>
+  </data>
+  <data name="Downloads_BarStartingServer" xml:space="preserve">
+    <value>Server wird gestartet</value>
+  </data>
+  <data name="ServerRun_AskTitle" xml:space="preserve">
+    <value>Server zum Installieren stoppen?</value>
+  </data>
+  <data name="ServerRun_AskLead" xml:space="preserve">
+    <value>Sobald die Downloads fertig sind, stoppt der Server, alles, was auf ihn wartet, wird installiert, und der Server startet von selbst wieder.</value>
+  </data>
+  <data name="ServerRun_AskButton" xml:space="preserve">
+    <value>Stoppen, installieren, neu starten</value>
+  </data>
+  <data name="ServerRun_ListAskLead" xml:space="preserve">
+    <value>Der Server stoppt, die Liste wird angewendet, und der Server startet von selbst wieder, sobald die Downloads der Liste installiert sind.</value>
+  </data>
+  <data name="ServerRun_ListAskButton" xml:space="preserve">
+    <value>Stoppen, anwenden, neu starten</value>
+  </data>
+  <data name="ServerRun_GameRunning" xml:space="preserve">
+    <value>Das Spiel läuft aus diesem SPT-Ordner, deshalb läuft der Server weiter - für ein Update wird das Spiel nie geschlossen. Was wartet, wird installiert, sobald SPT geschlossen ist.</value>
+  </data>
+  <data name="ServerRun_StopFailedFormat" xml:space="preserve">
+    <value>Der Server konnte nicht gestoppt werden, deshalb warten die Updates weiter auf ihn. {0}</value>
+  </data>
+  <data name="ServerRun_StartFailedFormat" xml:space="preserve">
+    <value>Der Server wurde für die Updates gestoppt, konnte aber nicht wieder gestartet werden. {0}</value>
+  </data>
+  <data name="ServerRun_NotUpFormat" xml:space="preserve">
+    <value>Der Server wurde nach den Updates wieder gestartet, antwortet aber noch nicht - mehr steht auf der Seite {0}.</value>
+  </data>
+  <data name="ServerRun_StartedAgain" xml:space="preserve">
+    <value>Der Server wurde für die Updates gestoppt und läuft wieder.</value>
+  </data>
+  <data name="ServerRun_StartedPlayWayFormat" xml:space="preserve">
+    <value>Der Server wurde für die Updates gestoppt und läuft wieder, gestartet so, wie die Seite {0} ihn startet - vielleicht anders, als er vorher gestartet wurde.</value>
+  </data>
+  <data name="ServerRun_HeadlessNotStarted" xml:space="preserve">
+    <value>Der Headless-Client konnte nicht wieder gestartet werden.</value>
+  </data>
+  <data name="ModLists_StopServerAndApply" xml:space="preserve">
+    <value>Server stoppen, anwenden und neu starten</value>
+  </data>
+  <data name="ModLists_StopServerAndApplyToolTip" xml:space="preserve">
+    <value>Stoppt den Server dieser SPT-Installation, wendet die Liste an und startet den Server wieder, sobald die Downloads der Liste installiert sind. Wer gerade in einem Raid darauf ist, fliegt raus.</value>
+  </data>
+  <data name="Options_ServerRunningHeader" xml:space="preserve">
+    <value>Wenn ein Update den Server laufend vorfindet</value>
+  </data>
+  <data name="Options_ServerRunningHint" xml:space="preserve">
+    <value>Von selbst wird er nur gestoppt, wenn auf ihm kein Raid läuft.</value>
+  </data>
+  <data name="Options_ServerRunningToolTip" xml:space="preserve">
+    <value>Ein Update einer Mod, die der Server liest, kann nicht installiert werden, solange der Server läuft. Warten lässt es liegen, bis der Server gestoppt wird. Die andere Wahl stoppt den Server, sobald Fika meldet, dass kein Raid läuft (jede Minute geprüft), installiert und startet den Server wieder. Mods mit nur BepInEx-Dateien werden bei laufendem Server installiert, und das Spiel wird nie geschlossen.</value>
+  </data>
+  <data name="Options_ServerRunningWait" xml:space="preserve">
+    <value>Warten, bis er geschlossen ist</value>
+  </data>
+  <data name="Options_ServerRunningStop" xml:space="preserve">
+    <value>Von selbst stoppen, installieren und neu starten</value>
+  </data>
+  <data name="Help_Downloads_Server_Title" xml:space="preserve">
+    <value>Updaten, während der Server läuft</value>
+  </data>
+  <data name="Help_Downloads_Server_Step1" xml:space="preserve">
+    <value>Ein Update einer Mod, die der Server liest, wartet, solange der Server läuft, und seine Karte sagt das. Mods mit nur BepInEx-Dateien werden sofort installiert.</value>
+  </data>
+  <data name="Help_Downloads_Server_Step2" xml:space="preserve">
+    <value>Drücke {0} auf der Karte oder in der Download-Leiste. Sobald die Downloads fertig sind, stoppt der Server, alles Wartende wird installiert, und der Server startet wieder.</value>
+  </data>
+  <data name="Help_Downloads_Server_Note" xml:space="preserve">
+    <value>Damit das von selbst passiert, stelle {0} in {1} ein. Der Server wird nur gestoppt, wenn kein Raid läuft, und das Spiel wird nie geschlossen. Eine Mod-Liste, die der Server blockiert, bietet dasselbe an.</value>
+  </data>
+  <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
+    <value>Server läuft, Server stoppen, Server neu starten, wartet auf SPT, Update installieren, Raid, Headless</value>
+  </data>
 </root>

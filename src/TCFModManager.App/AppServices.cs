@@ -76,6 +76,9 @@ internal static class AppServices
     // Saves a mod's archive for the user to install by hand, instead of installing it.
     public static ModArchiveService ModArchive { get; } = new(Downloads, DownloadLedger);
 
+    // OPEN-87 Part A: stop the server, install, start it again. Before the queue, which reads it.
+    public static ServerUpdateRun ServerRun { get; } = new();
+
     // App-lifetime download queue. Declared before Browse because BrowseViewModel's
     // constructor subscribes to DownloadQueue.ItemInstalled and needs it already constructed.
     public static DownloadQueueViewModel DownloadQueue { get; } = new();

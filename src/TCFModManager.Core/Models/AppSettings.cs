@@ -234,6 +234,10 @@ public sealed class AppSettings
     // OPEN-87 Part B: own mod lists move to a newer version an install leaves, and the served one is served again.
     public bool ListsFollowUpdates { get; set; } = true;
 
+    // OPEN-87 A-Q1: what an install waiting on this install's server does.
+    [JsonConverter(typeof(JsonStringEnumConverter<ServerRunningOnUpdate>))]
+    public ServerRunningOnUpdate WhenServerRunning { get; set; } = ServerRunningOnUpdate.Wait;
+
     // Whether Browse shows the addons a search matches in a bar above the results (OPEN-36).
     public bool ShowAddonMatches { get; set; } = true;
 

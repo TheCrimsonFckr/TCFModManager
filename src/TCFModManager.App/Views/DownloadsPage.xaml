@@ -114,6 +114,14 @@
                         Text="{Binding SpaceWarning}" />
                 </DockPanel>
 
+                <!-- OPEN-87 Part A: how the last stop, install and start went. -->
+                <TextBlock
+                    Margin="0,6,0,0"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding ServerRunNote}"
+                    Visibility="{Binding HasServerRunNote, Converter={StaticResource BoolToVisibility}}" />
+
                 <!-- How far through the whole queue we are. Matters most for a mod list, which can
                      put forty items here at once; the per-card boxes answer how one of them is
                      doing, not how long until you can play. -->
@@ -338,6 +346,18 @@
                                         ToolTip="{loc:Str Downloads_CancelToolTip}"
                                         Command="{Binding CancelCommand}"
                                         Visibility="{Binding CanCancel, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <!-- OPEN-87 A-Q1: downloaded and waiting on the server. -->
+                                    <ui:Button
+                                        Margin="0,8,0,0"
+                                        Padding="10,4"
+                                        HorizontalAlignment="Right"
+                                        Appearance="Primary"
+                                        Icon="{ui:SymbolIcon ArrowSync24}"
+                                        Content="{loc:Str Downloads_StopServerButton}"
+                                        ToolTip="{loc:Str Downloads_StopServerToolTip}"
+                                        Command="{Binding StopServerCommand}"
+                                        Visibility="{Binding CanStopServer, Converter={StaticResource BoolToVisibility}}" />
 
                                     <!-- Takes the place of Cancel once an item has failed or been
                                          cancelled: the same card goes back on the end of the queue.

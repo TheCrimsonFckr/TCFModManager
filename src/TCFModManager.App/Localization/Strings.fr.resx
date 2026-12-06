@@ -12676,4 +12676,97 @@ Cliquez pour les afficher.</value>
   <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
     <value>suivre un mod, surveiller un mod, attendre une mise à jour, version pour mon SPT, me prévenir, mods suivis</value>
   </data>
+  <data name="Downloads_StopServerButton" xml:space="preserve">
+    <value>Arrêter le serveur, installer et le relancer</value>
+  </data>
+  <data name="Downloads_StopServerToolTip" xml:space="preserve">
+    <value>Arrête le serveur de cette installation SPT une fois ses téléchargements terminés, installe tout ce qui l'attend, puis relance le serveur. Toute personne en raid dessus est déconnectée.</value>
+  </data>
+  <data name="Downloads_BarRunWaitingForDownloads" xml:space="preserve">
+    <value>Téléchargement avant l'arrêt du serveur</value>
+  </data>
+  <data name="Downloads_BarWaitingForRaid" xml:space="preserve">
+    <value>En attente de la fin du raid</value>
+  </data>
+  <data name="Downloads_BarStoppingServer" xml:space="preserve">
+    <value>Arrêt du serveur</value>
+  </data>
+  <data name="Downloads_BarInstallingCountFormat" xml:space="preserve">
+    <value>Installation {0} sur {1}</value>
+  </data>
+  <data name="Downloads_BarStartingServer" xml:space="preserve">
+    <value>Démarrage du serveur</value>
+  </data>
+  <data name="ServerRun_AskTitle" xml:space="preserve">
+    <value>Arrêter le serveur pour installer ?</value>
+  </data>
+  <data name="ServerRun_AskLead" xml:space="preserve">
+    <value>Une fois les téléchargements terminés, le serveur s'arrête, tout ce qui l'attend s'installe, puis le serveur redémarre tout seul.</value>
+  </data>
+  <data name="ServerRun_AskButton" xml:space="preserve">
+    <value>Arrêter, installer et relancer</value>
+  </data>
+  <data name="ServerRun_ListAskLead" xml:space="preserve">
+    <value>Le serveur s'arrête, la liste est appliquée, et le serveur redémarre tout seul une fois les téléchargements de la liste installés.</value>
+  </data>
+  <data name="ServerRun_ListAskButton" xml:space="preserve">
+    <value>Arrêter, appliquer et relancer</value>
+  </data>
+  <data name="ServerRun_GameRunning" xml:space="preserve">
+    <value>Le jeu tourne depuis ce dossier SPT, le serveur reste donc lancé - le jeu n'est jamais fermé pour une mise à jour. Ce qui attend s'installera une fois SPT fermé.</value>
+  </data>
+  <data name="ServerRun_StopFailedFormat" xml:space="preserve">
+    <value>Le serveur n'a pas pu être arrêté, les mises à jour l'attendent donc toujours. {0}</value>
+  </data>
+  <data name="ServerRun_StartFailedFormat" xml:space="preserve">
+    <value>Le serveur a été arrêté pour les mises à jour mais n'a pas pu être relancé. {0}</value>
+  </data>
+  <data name="ServerRun_NotUpFormat" xml:space="preserve">
+    <value>Le serveur a été relancé après les mises à jour mais ne répond pas encore - la page {0} en dit plus.</value>
+  </data>
+  <data name="ServerRun_StartedAgain" xml:space="preserve">
+    <value>Le serveur a été arrêté pour les mises à jour et tourne de nouveau.</value>
+  </data>
+  <data name="ServerRun_StartedPlayWayFormat" xml:space="preserve">
+    <value>Le serveur a été arrêté pour les mises à jour et tourne de nouveau, lancé comme le fait la page {0} - peut-être pas comme il avait été lancé avant.</value>
+  </data>
+  <data name="ServerRun_HeadlessNotStarted" xml:space="preserve">
+    <value>Le client headless n'a pas pu être relancé.</value>
+  </data>
+  <data name="ModLists_StopServerAndApply" xml:space="preserve">
+    <value>Arrêter le serveur, appliquer et le relancer</value>
+  </data>
+  <data name="ModLists_StopServerAndApplyToolTip" xml:space="preserve">
+    <value>Arrête le serveur de cette installation SPT, applique la liste, puis relance le serveur une fois les téléchargements de la liste installés. Toute personne en raid dessus est déconnectée.</value>
+  </data>
+  <data name="Options_ServerRunningHeader" xml:space="preserve">
+    <value>Quand une mise à jour trouve le serveur lancé</value>
+  </data>
+  <data name="Options_ServerRunningHint" xml:space="preserve">
+    <value>Il n'est arrêté tout seul que si aucun raid n'est en cours dessus.</value>
+  </data>
+  <data name="Options_ServerRunningToolTip" xml:space="preserve">
+    <value>Une mise à jour d'un mod lu par le serveur ne peut pas s'installer tant que le serveur tourne. Attendre la laisse en attente jusqu'à l'arrêt du serveur. L'autre choix arrête le serveur dès que Fika indique qu'aucun raid n'est en cours (vérifié chaque minute), installe, puis relance le serveur. Les mods n'ayant que des fichiers BepInEx s'installent serveur lancé, et le jeu n'est jamais fermé.</value>
+  </data>
+  <data name="Options_ServerRunningWait" xml:space="preserve">
+    <value>Attendre sa fermeture</value>
+  </data>
+  <data name="Options_ServerRunningStop" xml:space="preserve">
+    <value>Arrêter, installer et relancer tout seul</value>
+  </data>
+  <data name="Help_Downloads_Server_Title" xml:space="preserve">
+    <value>Mettre à jour pendant que le serveur tourne</value>
+  </data>
+  <data name="Help_Downloads_Server_Step1" xml:space="preserve">
+    <value>Une mise à jour d'un mod lu par le serveur attend tant que le serveur tourne, et sa carte l'indique. Les mods n'ayant que des fichiers BepInEx s'installent tout de suite.</value>
+  </data>
+  <data name="Help_Downloads_Server_Step2" xml:space="preserve">
+    <value>Appuyez sur {0} sur la carte ou dans la barre des téléchargements. Une fois les téléchargements terminés, le serveur s'arrête, tout ce qui attend s'installe, puis le serveur redémarre.</value>
+  </data>
+  <data name="Help_Downloads_Server_Note" xml:space="preserve">
+    <value>Pour que cela se fasse tout seul, réglez {0} dans {1}. Le serveur n'est arrêté que si aucun raid n'est en cours, et le jeu n'est jamais fermé. Une liste de mods bloquée par le serveur propose la même chose.</value>
+  </data>
+  <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
+    <value>serveur lancé, arrêter le serveur, relancer le serveur, attente de SPT, installer la mise à jour, raid, headless</value>
+  </data>
 </root>
