@@ -247,6 +247,9 @@ internal sealed class UpdateWatcher
         // OPEN-12 A4 (R7): new mods from followed authors, announced the same way.
         var catalogGrew = await AnnounceFollowedAsync(ct);
 
+        // OPEN-87 Part D: new releases of followed mods and addons that aren't installed.
+        await AnnounceFollowedModsAsync(cards, sptVersion, ct);
+
         AppLog.Info("Updates",
             $"checked {mods.Count} mods and {addonIds.Count} addons: {answer?.Updated.Count ?? 0} moved on The Forge, "
             + $"{answer?.NotRecognised.Count ?? 0} read directly, "
@@ -297,6 +300,43 @@ internal sealed class UpdateWatcher
         {
             AppLog.Warn("Authors", $"couldn't check followed authors for new mods: {ex.Message}");
             return false;
+        }
+    }
+
+    //
+    // OPEN-87 Part D (D-Q2 to D-Q9): reads the listings of the followed mods and addons that aren't
+    // installed and announces each one's new release once (FollowedModAnnouncer). Installed ones are
+    // left to the update notification, and one gone from sp-mod is marked and not read again. A failure
+    // here is logged and leaves the rest of the check standing.
+    //
+    private async Task AnnounceFollowedModsAsync(IReadOnlyList<InstalledModCardViewModel> cards, string sptVersion, CancellationToken ct)
+    {
+        var followed = AppServices.FollowedMods.All;
+        if (followed.Count == 0) return;
+
+        var installed = cards.Where(c => c.ModId is not null).Select(c => (c.ModId!.Value, c.IsAddon)).ToHashSet();
+        var toCheck = FollowedModAnnouncer.ToCheck(followed, installed).ToList();
+        if (toCheck.Count == 0) return;
+
+        try
+        {
+            var modIds = toCheck.Where(f => !f.IsAddon).Select(f => f.Id).ToList();
+            var addonIds = toCheck.Where(f => f.IsAddon).Select(f => f.Id).ToList();
+            IReadOnlyList<Mod> mods = modIds.Count == 0 ? [] : await _checker.FetchModsAsync(modIds, ct);
+            IReadOnlyList<Addon> addons = addonIds.Count == 0 ? [] : await _checker.FetchAddonsAsync(addonIds, ct);
+
+            var (news, now) = FollowedModAnnouncer.Pick(followed, installed, mods, addons, sptVersion);
+            var gone = now.Count(f => f.Gone) - followed.Count(f => f.Gone);
+            AppServices.FollowedMods.Replace(now);
+            UpdateToasts.ShowFollowedMods(news);
+
+            AppLog.Info("Following", $"read {toCheck.Count} followed mod(s) and addon(s) not installed: {news.Count} with a new release" +
+                (news.Count == 0 ? "" : $" ({string.Join(", ", news.Select(n => $"{n.Name} {n.Version}"))})") +
+                (gone > 0 ? $", {gone} no longer on sp-mod" : ""));
+        }
+        catch (Exception ex) when (ex is SpModApiException or HttpRequestException)
+        {
+            AppLog.Warn("Following", $"couldn't check followed mods for new releases: {ex.Message}");
         }
     }
 

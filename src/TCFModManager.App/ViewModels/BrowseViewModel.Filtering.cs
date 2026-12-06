@@ -42,6 +42,9 @@ public partial class BrowseViewModel
             .ToDictionary(g => g.Key, g => (IReadOnlyList<Addon>)[.. g]);
         var byAddon = _addonMatchesByMod;
 
+        // OPEN-87 Part D: a followed mod, or a mod with a followed addon.
+        var followedMods = IsOn(ModAttributeFilter.FollowedMods) ? FollowedModIds() : null;
+
         var matched = AppServices.ModCache.AllMods
             // This app's own sp-mod.com listing is hidden here rather than dropped from the cached
             // catalog, which the self-updater still needs to be able to read. It just has no
@@ -74,6 +77,7 @@ public partial class BrowseViewModel
             .Where(m => !IsOn(ModAttributeFilter.HasAddons) || AppServices.Addons.CountFor(m.Id) > 0)
             .Where(m => !IsOn(ModAttributeFilter.HideInstalled) || FindInstalledMatch(m) is null)
             .Where(m => !IsOn(ModAttributeFilter.ByFollowedAuthors) || AppServices.Followed.IsByFollowed(m))
+            .Where(m => followedMods is null || followedMods.Contains(m.Id))
             .Where(m => IsOn(ModAttributeFilter.IgnoredOnly) == AppServices.Ignored.IsIgnored(m.Id))
             // Only mods already known to have dependencies. A mod nobody has looked at yet is not
             // claimed either way, so it drops out of this filter rather than being asserted clean.

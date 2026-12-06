@@ -93,6 +93,12 @@ public partial class InstalledViewModel
         new(ModAttributeFilter.HasInstalledAddons,
             nameof(Strings.Filter_HasInstalledAddons),
             nameof(Strings.Filter_HasInstalledAddonsToolTip)),
+        new(ModAttributeFilter.ByFollowedAuthors,
+            nameof(Strings.Filter_ByFollowedAuthors),
+            nameof(Strings.Filter_ByFollowedAuthorsToolTip)),
+        new(ModAttributeFilter.FollowedMods,
+            nameof(Strings.Filter_FollowedMods),
+            nameof(Strings.Filter_FollowedModsInstalledToolTip)),
     ];
 
     //

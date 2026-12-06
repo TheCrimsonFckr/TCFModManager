@@ -15446,4 +15446,101 @@ Click to show them.</value>
     <value>follow updates, list behind, revision, version bump, auto update list, republish, serve</value>
     <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
   </data>
+  <data name="Filter_FollowedMods" xml:space="preserve">
+    <value>Mods you follow</value>
+    <comment>Filter tick box on Browse and Installed (OPEN-87 Part D), and the Options section.</comment>
+  </data>
+  <data name="Filter_FollowedModsBrowseToolTip" xml:space="preserve">
+    <value>Only mods you follow, and mods with an addon you follow</value>
+  </data>
+  <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
+    <value>Only the mods and addons you follow</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Follow</value>
+    <comment>Right-click menu item and details button: follow this mod or addon.</comment>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Stop following</value>
+  </data>
+  <data name="Follow_Unfollow" xml:space="preserve">
+    <value>Unfollow</value>
+    <comment>Button on a followed mod's row in Options.</comment>
+  </data>
+  <data name="Follow_FollowedFormat" xml:space="preserve">
+    <value>Following {0}. You'll get a notification when it has a new release for your SPT. To see the mods you follow, open {1} and tick {2}.</value>
+    <comment>{0} is the mod, {1} the Filters button (Filter_More), {2} the Filter_FollowedMods tick box.</comment>
+  </data>
+  <data name="Follow_UnfollowedFormat" xml:space="preserve">
+    <value>Stopped following {0}.</value>
+  </data>
+  <data name="Follow_AlsoUnignoredFormat" xml:space="preserve">
+    <value>{0} is no longer ignored.</value>
+    <comment>Follows Follow_FollowedFormat when the mod had been ignored: following and ignoring rule each other out.</comment>
+  </data>
+  <data name="Follow_AlsoUnfollowedFormat" xml:space="preserve">
+    <value>You no longer follow {0}.</value>
+    <comment>Follows Browse_IgnoredFormat when the mod had been followed.</comment>
+  </data>
+  <data name="FollowedMods_Header" xml:space="preserve">
+    <value>Mods you follow</value>
+    <comment>Options section.</comment>
+  </data>
+  <data name="FollowedMods_Empty" xml:space="preserve">
+    <value>You don't follow any mods yet. Right-click a mod on Browse or Installed, or open its details, and choose Follow.</value>
+    <comment>Browse, Installed and Follow are names shown in the app - use the same words as Nav_Browse, Nav_Installed and Follow_Menu.</comment>
+  </data>
+  <data name="FollowedMods_SummaryFormat" xml:space="preserve">
+    <value>{0} followed - their new releases come with the update notifications</value>
+    <comment>{0} is how many mods and addons are followed.</comment>
+  </data>
+  <data name="FollowedMods_Gone" xml:space="preserve">
+    <value>No longer on sp-mod</value>
+  </data>
+  <data name="FollowedMods_ModNewestFormat" xml:space="preserve">
+    <value>Mod - newest for your SPT: {0}</value>
+    <comment>{0} is a version.</comment>
+  </data>
+  <data name="FollowedMods_AddonNewestFormat" xml:space="preserve">
+    <value>Addon - newest: {0}</value>
+    <comment>{0} is a version.</comment>
+  </data>
+  <data name="FollowedMods_ModNoRelease" xml:space="preserve">
+    <value>Mod - no release for your SPT yet</value>
+  </data>
+  <data name="FollowedMods_AddonNoRelease" xml:space="preserve">
+    <value>Addon - no release yet</value>
+  </data>
+  <data name="FollowedModsToast_Title" xml:space="preserve">
+    <value>New releases of mods you follow</value>
+    <comment>Notification title.</comment>
+  </data>
+  <data name="FollowedModsToast_ItemFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+    <comment>{0} is the mod, {1} its new version.</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Title" xml:space="preserve">
+    <value>Follow a mod</value>
+    <comment>Help how-to title (OPEN-87 Part D).</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Step1" xml:space="preserve">
+    <value>Right-click a mod on {0} or {1}, or open its details, and choose {2}. Addons can be followed too.</value>
+    <comment>{0} is Browse, {1} Installed, {2} the Follow menu item.</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Step2" xml:space="preserve">
+    <value>When a mod you follow but don't have gets a new release for your SPT, a notification comes with the update notifications. Its Open shows {0} on {1}.</value>
+    <comment>{0} is the Mods you follow filter, {1} Browse.</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Step3" xml:space="preserve">
+    <value>To see the mods you follow on either page, open {0} and tick {1}.</value>
+    <comment>{0} is the Filters button, {1} the Mods you follow tick box.</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Note" xml:space="preserve">
+    <value>A mod you already have gets the update notification instead. Following a mod you ignored stops ignoring it, and ignoring one you follow stops following it. The list is in {0}, under {1}.</value>
+    <comment>{0} is Options, {1} the Mods you follow section.</comment>
+  </data>
+  <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
+    <value>follow mod, watch mod, waiting for update, release for my SPT, notify me, followed mods</value>
+    <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
+  </data>
 </root>

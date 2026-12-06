@@ -335,6 +335,28 @@ internal static class AppNavigation
         return pending;
     }
 
+    // Browse with "Mods you follow" ticked - a followed-mods notification's Open (OPEN-87 D-Q8).
+    private static bool _showFollowedModsPending;
+
+    public static event EventHandler? ShowFollowedModsRequested;
+
+    public static void ShowFollowedModsInBrowse()
+    {
+        _showFollowedModsPending = true;
+        ShowFollowedModsRequested?.Invoke(null, EventArgs.Empty);
+
+        if (Application.Current?.MainWindow is { } window) WindowActivation.BringForward(window);
+
+        _navigation?.Navigate(typeof(BrowsePage));
+    }
+
+    public static bool TakeShowFollowedMods()
+    {
+        var pending = _showFollowedModsPending;
+        _showFollowedModsPending = false;
+        return pending;
+    }
+
     //
     // Installed searched for one mod - Diagnose logs' Show the mod. Same shape as ShowInstalledUpdates.
     //

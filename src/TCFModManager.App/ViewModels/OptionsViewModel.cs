@@ -141,6 +141,9 @@ public partial class OptionsViewModel : LocalizedViewModel
     // The authors the user follows (OPEN-12 A4) - see FollowedAuthorsViewModel.
     public FollowedAuthorsViewModel Followed { get; } = new();
 
+    // The mods and addons the user follows (OPEN-87 Part D) - see FollowedModsViewModel.
+    public FollowedModsViewModel FollowedMods { get; } = new();
+
     // The mods the user ignored (OPEN-30) - see IgnoredModsViewModel.
     public IgnoredModsViewModel Ignored { get; } = new();
 

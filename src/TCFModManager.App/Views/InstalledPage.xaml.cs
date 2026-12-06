@@ -257,6 +257,16 @@ public partial class InstalledPage : Page
                     ViewModel.ToggleFollowAuthorCommand, mod);
             }
 
+            // OPEN-87 Part D: following the mod or addon itself.
+            if (mod.ModId is { } followId)
+            {
+                if (mod.AuthorId is null) menu.Items.Add(new Separator());
+                var following = AppServices.FollowedMods.IsFollowing(followId, mod.IsAddon);
+                Add(following ? Strings.Follow_MenuStop : Strings.Follow_Menu,
+                    following ? "StarDismiss24" : "StarAdd24",
+                    ViewModel.ToggleFollowModCommand, mod);
+            }
+
             menu.Items.Add(new Separator());
             Add(Strings.Installed_Remove, "Delete24", ViewModel.RemoveCommand, mod);
         }

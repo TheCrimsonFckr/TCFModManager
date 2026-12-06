@@ -48,6 +48,12 @@
                 DockPanel.Dock="Right"
                 Margin="8,0,0,0"
                 Click="OpenMod_Click" />
+            <!-- OPEN-87 Part D: Follow / Stop following, worded in code-behind. -->
+            <ui:Button
+                x:Name="FollowButton"
+                DockPanel.Dock="Right"
+                Margin="8,0,0,0"
+                Click="FollowButton_Click" />
             <TextBlock
                 x:Name="AddonForText"
                 VerticalAlignment="Center"

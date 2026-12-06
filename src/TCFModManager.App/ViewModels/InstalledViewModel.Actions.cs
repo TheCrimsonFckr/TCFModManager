@@ -91,6 +91,32 @@ public partial class InstalledViewModel
         if (mod?.AuthorId is { } id) AppServices.Followed.Toggle(id, mod.Author);
     }
 
+    // OPEN-87 Part D: Follow / Unfollow the mod or addon itself, from the right-click menu.
+    [RelayCommand]
+    private void ToggleFollowMod(InstalledModCardViewModel? mod)
+    {
+        if (mod?.ModId is not { } id) return;
+
+        var following = AppServices.FollowedMods.IsFollowing(id, mod.IsAddon);
+        var unignored = AppServices.FollowedMods.Set(id, mod.IsAddon, mod.DisplayTitle, !following, NewestNow(id, mod.IsAddon));
+
+        StatusMessage = following
+            ? Text(Strings.Follow_UnfollowedFormat, mod.DisplayTitle)
+            : Text(Strings.Follow_FollowedFormat, mod.DisplayTitle, Strings.Filter_More, Strings.Filter_FollowedMods);
+        if (unignored) StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Text(Strings.Follow_AlsoUnignoredFormat, mod.DisplayTitle));
+    }
+
+    private static string? NewestNow(int id, bool isAddon) => isAddon
+        ? AppServices.Addons.ById(id) is { } addon ? FollowedModAnnouncer.NewestFor(addon) : null
+        : AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == id) is { } listing
+            ? FollowedModAnnouncer.NewestFor(listing, AppServices.SptEnvironment.InstalledVersion)
+            : null;
+
+    private static HashSet<int> ModsByFollowedAuthors() =>
+        AppServices.Followed.All.Count == 0
+            ? []
+            : AppServices.ModCache.AllMods.Where(AppServices.Followed.IsByFollowed).Select(m => m.Id).ToHashSet();
+
     public static string? ModPageUrl(InstalledModCardViewModel mod) =>
         mod.ModId is not { } id
             ? null

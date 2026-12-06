@@ -277,9 +277,12 @@ public sealed class AppSettings
 
     public List<CardLayout> CardLayouts { get; set; } = [];
 
-    // The sp-mod authors the user follows (OPEN-12 A4) - a Browse filter, a list in Options, and
+    // The sp-mod authors the user follows (OPEN-12 A4) - a Browse and Installed filter, a list in Options, and
     // notifications of their new mods alongside update notifications (R7).
     public List<FollowedAuthor> FollowedAuthors { get; set; } = [];
+
+    // OPEN-87 Part D: the mods and addons the user follows.
+    public List<FollowedMod> FollowedMods { get; set; } = [];
 
     // sp-mod listings left out of Browse, the Author page and new-mod notifications (OPEN-30).
     public List<IgnoredMod> IgnoredMods { get; set; } = [];

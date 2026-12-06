@@ -172,6 +172,16 @@ public partial class InstalledViewModel : LocalizedViewModel
             await ScanCommand.ExecuteAsync(null);
         };
 
+        // OPEN-87 Part D: following an author or a mod changes what the two follow filters match.
+        AppServices.Followed.Changed += (_, _) =>
+        {
+            if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
+        };
+        AppServices.FollowedMods.Changed += (_, _) =>
+        {
+            if (IsOn(ModAttributeFilter.FollowedMods)) AutoApplyFilter();
+        };
+
         AppServices.ModCache.CatalogChanged += async (_, _) =>
         {
             if (!_hasScanned || ScanCommand.IsRunning) return;

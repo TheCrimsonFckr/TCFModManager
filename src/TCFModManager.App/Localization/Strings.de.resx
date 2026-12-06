@@ -12598,4 +12598,82 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
     <value>Updates folgen, Liste veraltet, Revision, Version, Liste automatisch aktualisieren, erneut bereitstellen</value>
   </data>
+  <data name="Filter_FollowedMods" xml:space="preserve">
+    <value>Mods, denen du folgst</value>
+  </data>
+  <data name="Filter_FollowedModsBrowseToolTip" xml:space="preserve">
+    <value>Nur Mods, denen du folgst, und Mods mit einem Addon, dem du folgst</value>
+  </data>
+  <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
+    <value>Nur die Mods und Addons, denen du folgst</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Folgen</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Nicht mehr folgen</value>
+  </data>
+  <data name="Follow_Unfollow" xml:space="preserve">
+    <value>Entfolgen</value>
+  </data>
+  <data name="Follow_FollowedFormat" xml:space="preserve">
+    <value>Du folgst {0}. Du bekommst eine Benachrichtigung, wenn es ein neues Release für dein SPT gibt. Um die Mods zu sehen, denen du folgst, öffne {1} und hake {2} an.</value>
+  </data>
+  <data name="Follow_UnfollowedFormat" xml:space="preserve">
+    <value>Du folgst {0} nicht mehr.</value>
+  </data>
+  <data name="Follow_AlsoUnignoredFormat" xml:space="preserve">
+    <value>{0} wird nicht mehr ignoriert.</value>
+  </data>
+  <data name="Follow_AlsoUnfollowedFormat" xml:space="preserve">
+    <value>Du folgst {0} nicht mehr.</value>
+  </data>
+  <data name="FollowedMods_Header" xml:space="preserve">
+    <value>Mods, denen du folgst</value>
+  </data>
+  <data name="FollowedMods_Empty" xml:space="preserve">
+    <value>Du folgst noch keinen Mods. Klicke auf Durchsuchen oder Installiert mit der rechten Maustaste auf eine Mod oder öffne ihre Details und wähle Folgen.</value>
+  </data>
+  <data name="FollowedMods_SummaryFormat" xml:space="preserve">
+    <value>{0} gefolgt - ihre neuen Releases kommen mit den Update-Benachrichtigungen</value>
+  </data>
+  <data name="FollowedMods_Gone" xml:space="preserve">
+    <value>Nicht mehr auf sp-mod</value>
+  </data>
+  <data name="FollowedMods_ModNewestFormat" xml:space="preserve">
+    <value>Mod - neuestes für dein SPT: {0}</value>
+  </data>
+  <data name="FollowedMods_AddonNewestFormat" xml:space="preserve">
+    <value>Addon - neuestes: {0}</value>
+  </data>
+  <data name="FollowedMods_ModNoRelease" xml:space="preserve">
+    <value>Mod - noch kein Release für dein SPT</value>
+  </data>
+  <data name="FollowedMods_AddonNoRelease" xml:space="preserve">
+    <value>Addon - noch kein Release</value>
+  </data>
+  <data name="FollowedModsToast_Title" xml:space="preserve">
+    <value>Neue Releases von Mods, denen du folgst</value>
+  </data>
+  <data name="FollowedModsToast_ItemFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Title" xml:space="preserve">
+    <value>Einer Mod folgen</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step1" xml:space="preserve">
+    <value>Klicke auf {0} oder {1} mit der rechten Maustaste auf eine Mod oder öffne ihre Details und wähle {2}. Auch Addons kann man folgen.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step2" xml:space="preserve">
+    <value>Wenn eine Mod, der du folgst, die du aber nicht hast, ein neues Release für dein SPT bekommt, kommt eine Benachrichtigung mit den Update-Benachrichtigungen. Ihr Öffnen zeigt {0} auf {1}.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step3" xml:space="preserve">
+    <value>Um die Mods, denen du folgst, auf einer der beiden Seiten zu sehen, öffne {0} und hake {1} an.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Note" xml:space="preserve">
+    <value>Für eine Mod, die du schon hast, kommt stattdessen die Update-Benachrichtigung. Einer ignorierten Mod zu folgen hebt das Ignorieren auf, und eine gefolgte Mod zu ignorieren beendet das Folgen. Die Liste steht in {0} unter {1}.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
+    <value>Mod folgen, Mod beobachten, auf Update warten, Release für mein SPT, benachrichtigen, gefolgte Mods</value>
+  </data>
 </root>

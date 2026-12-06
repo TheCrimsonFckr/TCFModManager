@@ -92,6 +92,11 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
 
     public bool IsIgnored => AppServices.Ignored.IsIgnored(Mod.Id);
 
+    // OPEN-87 Part D.
+    public bool IsFollowed => AppServices.FollowedMods.IsFollowing(Mod.Id, isAddon: false);
+
+    public void RefreshFollowed() => OnPropertyChanged(nameof(IsFollowed));
+
     // The card's install status, using the same vocabulary and icons as the Installed and
     // Dependencies pages.
     public ModStatus Status => (IsInstalled, IsDisabled, UpdateAvailable) switch

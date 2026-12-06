@@ -560,6 +560,61 @@
             </StackPanel>
         </ui:CardExpander>
 
+        <!-- The mods and addons the user follows (OPEN-87 Part D): open each one, or unfollow. -->
+        <ui:CardExpander
+            Style="{StaticResource SettingExpander}"
+            Icon="{ui:SymbolIcon Star24}"
+            DataContext="{Binding FollowedMods}">
+            <ui:CardExpander.Header>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str FollowedMods_Header}" />
+                    <TextBlock Style="{StaticResource SettingHint}" Text="{Binding Summary}" />
+                </StackPanel>
+            </ui:CardExpander.Header>
+
+            <StackPanel>
+                <TextBlock
+                    Style="{StaticResource SettingNote}"
+                    Text="{loc:Str FollowedMods_Empty}"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+
+                <ItemsControl ItemsSource="{Binding Mods}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource ListSubSetting}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                            Text="{Binding Detail}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <ui:Button
+                                            Margin="8,0,0,0"
+                                            Content="{loc:Str Followed_Open}"
+                                            IsEnabled="{Binding CanOpen}"
+                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}" />
+                                        <ui:Button
+                                            Margin="8,0,0,0"
+                                            Content="{loc:Str Follow_Unfollow}"
+                                            Command="{Binding DataContext.UnfollowCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ui:CardExpander>
+
         <!-- The mods the user ignored (OPEN-30): open each one's page, or stop ignoring it. -->
         <ui:CardExpander
             Style="{StaticResource SettingExpander}"

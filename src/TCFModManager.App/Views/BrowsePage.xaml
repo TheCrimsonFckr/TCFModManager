@@ -635,6 +635,18 @@
                                     Visibility="{Binding Guid, Converter={StaticResource NullToCollapsed}}" />
                                 <Separator />
                                 <MenuItem
+                                    Header="{loc:Str Follow_Menu}"
+                                    Icon="{ui:SymbolIcon StarAdd24}"
+                                    Command="{Binding MenuFollowCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsFollowed, Converter={StaticResource FalseToVisible}}" />
+                                <MenuItem
+                                    Header="{loc:Str Follow_MenuStop}"
+                                    Icon="{ui:SymbolIcon StarDismiss24}"
+                                    Command="{Binding MenuUnfollowCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsFollowed, Converter={StaticResource TrueToVisible}}" />
+                                <MenuItem
                                     Header="{loc:Str Browse_MenuIgnore}"
                                     Icon="{ui:SymbolIcon EyeOff24}"
                                     Command="{Binding MenuIgnoreCommand, Source={x:Static app:AppServices.Browse}}"

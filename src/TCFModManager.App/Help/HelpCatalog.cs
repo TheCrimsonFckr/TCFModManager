@@ -192,6 +192,15 @@ internal static class HelpCatalog
                 .WithNote(() => Strings.Help_Browse_Follow_Note, () => Strings.Nav_Options, () => Strings.Followed_Header)
                 .WithKeywords(() => Strings.Help_Browse_Follow_Keywords),
 
+            // OPEN-87 Part D.
+            Topic("browse.followmods", () => Strings.Help_Browse_FollowMods_Title,
+                Step(() => Strings.Help_Browse_FollowMods_Step1,
+                    () => Strings.Nav_Browse, () => Strings.Nav_Installed, () => Strings.Follow_Menu),
+                Step(() => Strings.Help_Browse_FollowMods_Step2, () => Strings.Filter_FollowedMods, () => Strings.Nav_Browse),
+                Step(() => Strings.Help_Browse_FollowMods_Step3, () => Strings.Filter_More, () => Strings.Filter_FollowedMods))
+                .WithNote(() => Strings.Help_Browse_FollowMods_Note, () => Strings.Nav_Options, () => Strings.FollowedMods_Header)
+                .WithKeywords(() => Strings.Help_Browse_FollowMods_Keywords),
+
             Topic("browse.ignore", () => Strings.Help_Browse_Ignore_Title,
                 Step(() => Strings.Help_Browse_Ignore_Step1, () => Strings.Nav_Browse, () => Strings.Browse_MenuIgnore),
                 Step(() => Strings.Help_Browse_Ignore_Step2,

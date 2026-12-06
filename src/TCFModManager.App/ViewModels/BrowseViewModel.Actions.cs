@@ -5,6 +5,7 @@ using TCFModManager.App.Services;
 using TCFModManager.App.Views;
 using TCFModManager.Core.SpModApi;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -67,8 +68,28 @@ public partial class BrowseViewModel
     private void MenuIgnore(ModCardViewModel? card)
     {
         if (card is null) return;
-        AppServices.Ignored.Set(card.Mod.Id, card.Mod.Name, ignore: true);
+        var unfollowed = AppServices.Ignored.Set(card.Mod.Id, card.Mod.Name, ignore: true);
         StatusMessage = Text(Strings.Browse_IgnoredFormat, card.Mod.Name, Strings.Filter_More, Strings.Filter_IgnoredOnly);
+        if (unfollowed) StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Text(Strings.Follow_AlsoUnfollowedFormat, card.Mod.Name));
+    }
+
+    // OPEN-87 Part D.
+    [RelayCommand]
+    private void MenuFollow(ModCardViewModel? card)
+    {
+        if (card is null) return;
+        var unignored = AppServices.FollowedMods.Set(card.Mod.Id, isAddon: false, card.Mod.Name, follow: true,
+            FollowedModAnnouncer.NewestFor(card.Mod, AppServices.SptEnvironment.InstalledVersion));
+        StatusMessage = Text(Strings.Follow_FollowedFormat, card.Mod.Name, Strings.Filter_More, Strings.Filter_FollowedMods);
+        if (unignored) StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Text(Strings.Follow_AlsoUnignoredFormat, card.Mod.Name));
+    }
+
+    [RelayCommand]
+    private void MenuUnfollow(ModCardViewModel? card)
+    {
+        if (card is null) return;
+        AppServices.FollowedMods.Set(card.Mod.Id, isAddon: false, card.Mod.Name, follow: false);
+        StatusMessage = Text(Strings.Follow_UnfollowedFormat, card.Mod.Name);
     }
 
     [RelayCommand]

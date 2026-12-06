@@ -27,9 +27,10 @@ public sealed class IgnoredMods
 
     public bool IsIgnored(int modId) => _all.Any(m => m.Id == modId);
 
-    public void Set(int modId, string? name, bool ignore)
+    // Returns true when ignoring the mod also stopped following it (OPEN-87 D-Q7).
+    public bool Set(int modId, string? name, bool ignore)
     {
-        if (ignore == IsIgnored(modId)) return;
+        if (ignore == IsIgnored(modId)) return false;
 
         if (ignore)
             _all = [.. _all, new IgnoredMod { Id = modId, Name = name, IgnoredAt = DateTimeOffset.Now }];
@@ -41,6 +42,11 @@ public sealed class IgnoredMods
         _settings.Save(settings);
 
         AppLog.Info("Ignored", $"{(ignore ? "ignored" : "stopped ignoring")} {name} ({modId})");
+
+        var unfollowed = ignore && AppServices.FollowedMods.IsFollowing(modId, isAddon: false);
+        if (unfollowed) AppServices.FollowedMods.Set(modId, isAddon: false, name, follow: false);
+
         Changed?.Invoke(this, EventArgs.Empty);
+        return unfollowed;
     }
 }

@@ -13110,4 +13110,82 @@
   <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
     <value>следовать за обновлениями, список отстаёт, ревизия, версия, автообновление списка, раздать заново</value>
   </data>
+  <data name="Filter_FollowedMods" xml:space="preserve">
+    <value>Отслеживаемые моды</value>
+  </data>
+  <data name="Filter_FollowedModsBrowseToolTip" xml:space="preserve">
+    <value>Только отслеживаемые моды и моды с отслеживаемым аддоном</value>
+  </data>
+  <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
+    <value>Только отслеживаемые моды и аддоны</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Отслеживать</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Не отслеживать</value>
+  </data>
+  <data name="Follow_Unfollow" xml:space="preserve">
+    <value>Не отслеживать</value>
+  </data>
+  <data name="Follow_FollowedFormat" xml:space="preserve">
+    <value>Вы отслеживаете {0}. Когда выйдет новый выпуск для вашего SPT, придёт уведомление. Чтобы увидеть отслеживаемые моды, откройте «{1}» и отметьте «{2}».</value>
+  </data>
+  <data name="Follow_UnfollowedFormat" xml:space="preserve">
+    <value>Вы больше не отслеживаете {0}.</value>
+  </data>
+  <data name="Follow_AlsoUnignoredFormat" xml:space="preserve">
+    <value>{0} больше не игнорируется.</value>
+  </data>
+  <data name="Follow_AlsoUnfollowedFormat" xml:space="preserve">
+    <value>Вы больше не отслеживаете {0}.</value>
+  </data>
+  <data name="FollowedMods_Header" xml:space="preserve">
+    <value>Отслеживаемые моды</value>
+  </data>
+  <data name="FollowedMods_Empty" xml:space="preserve">
+    <value>Вы пока не отслеживаете моды. Щёлкните правой кнопкой по моду в разделе «Обзор» или «Установленные» либо откройте его подробности и выберите «Отслеживать».</value>
+  </data>
+  <data name="FollowedMods_SummaryFormat" xml:space="preserve">
+    <value>Отслеживается: {0} - их новые выпуски приходят вместе с уведомлениями об обновлениях</value>
+  </data>
+  <data name="FollowedMods_Gone" xml:space="preserve">
+    <value>Больше нет на sp-mod</value>
+  </data>
+  <data name="FollowedMods_ModNewestFormat" xml:space="preserve">
+    <value>Мод - новейший для вашего SPT: {0}</value>
+  </data>
+  <data name="FollowedMods_AddonNewestFormat" xml:space="preserve">
+    <value>Аддон - новейший: {0}</value>
+  </data>
+  <data name="FollowedMods_ModNoRelease" xml:space="preserve">
+    <value>Мод - для вашего SPT выпусков пока нет</value>
+  </data>
+  <data name="FollowedMods_AddonNoRelease" xml:space="preserve">
+    <value>Аддон - выпусков пока нет</value>
+  </data>
+  <data name="FollowedModsToast_Title" xml:space="preserve">
+    <value>Новые выпуски отслеживаемых модов</value>
+  </data>
+  <data name="FollowedModsToast_ItemFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Title" xml:space="preserve">
+    <value>Отслеживать мод</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step1" xml:space="preserve">
+    <value>Щёлкните правой кнопкой по моду на странице «{0}» или «{1}» либо откройте его подробности и выберите «{2}». Аддоны тоже можно отслеживать.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step2" xml:space="preserve">
+    <value>Когда у отслеживаемого мода, которого у вас нет, выходит новый выпуск для вашего SPT, приходит уведомление вместе с уведомлениями об обновлениях. Его кнопка «Открыть» показывает «{0}» на странице «{1}».</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step3" xml:space="preserve">
+    <value>Чтобы увидеть отслеживаемые моды на любой из этих страниц, откройте «{0}» и отметьте «{1}».</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Note" xml:space="preserve">
+    <value>Для мода, который у вас уже есть, приходит уведомление об обновлении. Отслеживание игнорируемого мода снимает игнорирование, а игнорирование отслеживаемого прекращает отслеживание. Список находится на странице «{0}» в разделе «{1}».</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
+    <value>отслеживать мод, следить за модом, ждать обновления, выпуск для моего SPT, уведомить, отслеживаемые моды</value>
+  </data>
 </root>

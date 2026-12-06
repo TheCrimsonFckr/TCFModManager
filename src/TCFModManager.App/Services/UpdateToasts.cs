@@ -34,6 +34,10 @@ internal static class UpdateToasts
     private const string FollowedPage = "followed";
     private const string NewModsTag = "new-mods";
 
+    // OPEN-87 D-Q8: a followed-mods notification opens Browse filtered to the mods you follow.
+    private const string FollowedModsPage = "followed-mods";
+    private const string FollowedModsTag = "followed-mods";
+
     private const string ActionArgument = "action";
     private const string OpenAction = "open";
 
@@ -158,6 +162,45 @@ internal static class UpdateToasts
         }
     }
 
+    //
+    // OPEN-87 D-Q8: new releases of followed mods and addons you don't have - one notification per
+    // check, its own tag, the same shape as the new-mods one.
+    //
+    public static void ShowFollowedMods(IReadOnlyList<FollowedModRelease> releases)
+    {
+        if (WineHost.IsWine) return;
+        if (releases.Count == 0) return;
+
+        try
+        {
+            Listen();
+
+            var named = Math.Min(releases.Count, NamedInText);
+            var parts = releases
+                .Take(named)
+                .Select(r => LocalizationService.Text(Strings.FollowedModsToast_ItemFormat, r.Name, r.Version))
+                .ToList();
+            if (releases.Count > named) parts.Add(Strings.UpdateToast_More(releases.Count - named, releases.Count - named));
+
+            new ToastContentBuilder()
+                .AddArgument(PageArgument, FollowedModsPage)
+                .AddText(Strings.FollowedModsToast_Title)
+                .AddText(TextLists.Join(parts))
+                .AddButton(new ToastButton()
+                    .SetContent(Strings.UpdateToast_Open)
+                    .AddArgument(PageArgument, FollowedModsPage))
+                .Show(toast =>
+                {
+                    toast.Tag = FollowedModsTag;
+                    toast.Group = Group;
+                });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("Following", $"couldn't show the notification: {ex.Message}");
+        }
+    }
+
     // "SAIN 4.5.2", "SAIN 4.5.2 and UI Fixes 6.0.2", "SAIN 4.5.2, UI Fixes 6.0.2 and 1 more".
     internal static string Body(IReadOnlyList<UpdateCandidate> updates)
     {
@@ -272,6 +315,11 @@ internal static class UpdateToasts
         {
             AppLog.Info("Updates", "notification clicked - opening Installed on the updates");
             dispatcher?.BeginInvoke(AppNavigation.ShowInstalledUpdates);
+        }
+        else if (args.TryGetValue(PageArgument, out var followedMods) && followedMods == FollowedModsPage)
+        {
+            AppLog.Info("Following", "notification clicked - opening Browse on followed mods");
+            dispatcher?.BeginInvoke(AppNavigation.ShowFollowedModsInBrowse);
         }
         else if (args.TryGetValue(PageArgument, out var followed) && followed == FollowedPage)
         {

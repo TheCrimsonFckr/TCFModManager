@@ -20,6 +20,11 @@ public partial class InstalledViewModel
             .Select(c => c.ParentModId!.Value)
             .ToHashSet();
 
+        // OPEN-87 Part D: both follow filters, the authors one read off each card's catalog listing so
+        // co-authors count, as on Browse.
+        var byFollowedAuthors = IsOn(ModAttributeFilter.ByFollowedAuthors) ? ModsByFollowedAuthors() : null;
+        var followsOn = IsOn(ModAttributeFilter.FollowedMods);
+
         var matched = _all
             .Where(m => SelectedUpdateFilter.Value switch
             {
@@ -55,6 +60,8 @@ public partial class InstalledViewModel
                 || (m.InstalledAt is { } at && at >= recentSince))
             .Where(m => !IsOn(ModAttributeFilter.HasInstalledAddons)
                 || (FamilyOf(m) is { } family && parentsWithAddons.Contains(family)))
+            .Where(m => byFollowedAuthors is null || (m is { IsAddon: false, ModId: { } byId } && byFollowedAuthors.Contains(byId)))
+            .Where(m => !followsOn || (m.ModId is { } followId && AppServices.FollowedMods.IsFollowing(followId, m.IsAddon)))
             .Where(m => _family is not { } focus || FamilyOf(m) == focus.ModId)
             .Where(InNeededByFocus);
 

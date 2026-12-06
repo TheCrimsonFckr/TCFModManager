@@ -114,6 +114,18 @@ public partial class BrowseViewModel : LocalizedViewModel
         {
             if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
         };
+
+        // OPEN-87 Part D: the same for followed mods, and the Follow item on every card's menu.
+        if (AppNavigation.TakeShowFollowedMods()) ShowFollowedMods();
+        AppNavigation.ShowFollowedModsRequested += (_, _) =>
+        {
+            if (AppNavigation.TakeShowFollowedMods()) ShowFollowedMods();
+        };
+        AppServices.FollowedMods.Changed += (_, _) =>
+        {
+            foreach (var card in Results) card.RefreshFollowed();
+            if (IsOn(ModAttributeFilter.FollowedMods)) AutoApplyFilter();
+        };
         AppServices.Ignored.Changed += (_, _) => ShowIgnoredChange();
 
         // The addon catalog usually settles after the first page has already rendered, so the

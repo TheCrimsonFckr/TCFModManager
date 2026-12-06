@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Controls;
 using TCFModManager.App.Localization;
 using TCFModManager.App.ViewModels;
+using TCFModManager.Core.Services;
+using Wpf.Ui.Controls;
 
 namespace TCFModManager.App.Views;
 
@@ -23,6 +25,22 @@ public partial class AddonDetailsContentDialog : Wpf.Ui.Controls.ContentDialog
         AddonForText.Text = LocalizationService.Text(Strings.Browse_AddonForFormat, parent.Name);
         OpenModButton.Content = LocalizationService.Text(Strings.AddonDetails_OpenModFormat, parent.Name);
         Row.DataContext = new AddonRowViewModel(request.Addon, parent.Name, request.ParentInstalledVersion, record, parent.Versions);
+        ShowFollow();
+    }
+
+    // OPEN-87 Part D.
+    private void ShowFollow()
+    {
+        var following = AppServices.FollowedMods.IsFollowing(_request.Addon.Id, isAddon: true);
+        FollowButton.Content = following ? Strings.Follow_MenuStop : Strings.Follow_Menu;
+        FollowButton.Icon = new SymbolIcon { Symbol = following ? SymbolRegular.StarDismiss24 : SymbolRegular.StarAdd24 };
+    }
+
+    private void FollowButton_Click(object sender, RoutedEventArgs e)
+    {
+        AppServices.FollowedMods.Toggle(_request.Addon.Id, isAddon: true, _request.Addon.Name,
+            FollowedModAnnouncer.NewestFor(_request.Addon));
+        ShowFollow();
     }
 #pragma warning restore CS0618
 

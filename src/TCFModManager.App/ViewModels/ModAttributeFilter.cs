@@ -40,7 +40,7 @@ public enum ModAttributeFilter
     // Installed only.
     InstalledRecently,
 
-    // Only mods by an author the user follows, as owner or co-author (OPEN-12 A4, R23). Browse only.
+    // Only mods by an author the user follows, as owner or co-author (OPEN-12 A4, R23).
     ByFollowedAuthors,
 
     // Only the mods the user ignored, which are otherwise always hidden (OPEN-30). Browse only.
@@ -55,6 +55,10 @@ public enum ModAttributeFilter
 
     // Only mods whose release sp-mod gives no Fika answer for, same release as NotFikaCompatible.
     FikaUnknown,
+
+    // Only the mods and addons the user follows (OPEN-87 Part D). On Browse, a mod with a followed
+    // addon too.
+    FollowedMods,
 }
 
 //

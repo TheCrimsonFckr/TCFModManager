@@ -12598,4 +12598,82 @@ Fai clic per mostrarle.</value>
   <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
     <value>seguire aggiornamenti, lista indietro, revisione, versione, aggiornare lista automaticamente, servire di nuovo</value>
   </data>
+  <data name="Filter_FollowedMods" xml:space="preserve">
+    <value>Mod che segui</value>
+  </data>
+  <data name="Filter_FollowedModsBrowseToolTip" xml:space="preserve">
+    <value>Solo i mod che segui e i mod con un addon che segui</value>
+  </data>
+  <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
+    <value>Solo i mod e gli addon che segui</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Segui</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Smetti di seguire</value>
+  </data>
+  <data name="Follow_Unfollow" xml:space="preserve">
+    <value>Smetti di seguire</value>
+  </data>
+  <data name="Follow_FollowedFormat" xml:space="preserve">
+    <value>Segui {0}. Riceverai una notifica quando avrà una nuova release per il tuo SPT. Per vedere i mod che segui, apri {1} e spunta {2}.</value>
+  </data>
+  <data name="Follow_UnfollowedFormat" xml:space="preserve">
+    <value>Non segui più {0}.</value>
+  </data>
+  <data name="Follow_AlsoUnignoredFormat" xml:space="preserve">
+    <value>{0} non è più ignorato.</value>
+  </data>
+  <data name="Follow_AlsoUnfollowedFormat" xml:space="preserve">
+    <value>Non segui più {0}.</value>
+  </data>
+  <data name="FollowedMods_Header" xml:space="preserve">
+    <value>Mod che segui</value>
+  </data>
+  <data name="FollowedMods_Empty" xml:space="preserve">
+    <value>Non segui ancora nessun mod. Fai clic destro su un mod in Sfoglia o Installati, o apri i suoi dettagli, e scegli Segui.</value>
+  </data>
+  <data name="FollowedMods_SummaryFormat" xml:space="preserve">
+    <value>{0} seguiti - le loro nuove release arrivano con le notifiche degli aggiornamenti</value>
+  </data>
+  <data name="FollowedMods_Gone" xml:space="preserve">
+    <value>Non più su sp-mod</value>
+  </data>
+  <data name="FollowedMods_ModNewestFormat" xml:space="preserve">
+    <value>Mod - la più recente per il tuo SPT: {0}</value>
+  </data>
+  <data name="FollowedMods_AddonNewestFormat" xml:space="preserve">
+    <value>Addon - il più recente: {0}</value>
+  </data>
+  <data name="FollowedMods_ModNoRelease" xml:space="preserve">
+    <value>Mod - ancora nessuna release per il tuo SPT</value>
+  </data>
+  <data name="FollowedMods_AddonNoRelease" xml:space="preserve">
+    <value>Addon - ancora nessuna release</value>
+  </data>
+  <data name="FollowedModsToast_Title" xml:space="preserve">
+    <value>Nuove release dei mod che segui</value>
+  </data>
+  <data name="FollowedModsToast_ItemFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Title" xml:space="preserve">
+    <value>Seguire un mod</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step1" xml:space="preserve">
+    <value>Fai clic destro su un mod in {0} o {1}, o apri i suoi dettagli, e scegli {2}. Si possono seguire anche gli addon.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step2" xml:space="preserve">
+    <value>Quando un mod che segui ma non hai riceve una nuova release per il tuo SPT, arriva una notifica insieme a quelle degli aggiornamenti. Il suo Apri mostra {0} in {1}.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Step3" xml:space="preserve">
+    <value>Per vedere i mod che segui su una delle due pagine, apri {0} e spunta {1}.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Note" xml:space="preserve">
+    <value>Per un mod che hai già arriva invece la notifica di aggiornamento. Seguire un mod ignorato smette di ignorarlo, e ignorare un mod che segui smette di seguirlo. L'elenco è in {0}, sotto {1}.</value>
+  </data>
+  <data name="Help_Browse_FollowMods_Keywords" xml:space="preserve">
+    <value>seguire mod, osservare mod, aspettare aggiornamento, release per il mio SPT, avvisami, mod seguiti</value>
+  </data>
 </root>

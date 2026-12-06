@@ -169,6 +169,20 @@ public partial class BrowseViewModel
             if (option.Value == ModAttributeFilter.ByFollowedAuthors) option.IsSelected = true;
     }
 
+    // Ticks "Mods you follow" (the followed-mods notification's Open, OPEN-87 D-Q8).
+    private void ShowFollowedMods()
+    {
+        foreach (var option in AttributeOptions)
+            if (option.Value == ModAttributeFilter.FollowedMods) option.IsSelected = true;
+    }
+
+    private static HashSet<int> FollowedModIds()
+    {
+        var ids = AppServices.FollowedMods.All.Where(f => !f.IsAddon).Select(f => f.Id).ToHashSet();
+        ids.UnionWith(AppServices.FollowedMods.ModsWithFollowedAddons());
+        return ids;
+    }
+
     // Whether this listing is installed, as far as the last scan Browse made knows (OPEN-12 A4).
     public bool IsInstalled(Mod mod) => FindInstalledMatch(mod) is not null;
 

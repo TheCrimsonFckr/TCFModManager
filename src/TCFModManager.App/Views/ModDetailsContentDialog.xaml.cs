@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using TCFModManager.App.ViewModels;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.Services;
 using Wpf.Ui.Controls;
 
 namespace TCFModManager.App.Views;
@@ -33,6 +35,7 @@ public partial class ModDetailsContentDialog : ContentDialog
         DataContext = _mod;
         AddonsHost.DataContext = _addons;
         Title = _mod.Name;
+        ShowFollow();
 
         // Fire-and-forget: the section is collapsed until it has something to show, so the dialog
         // opens at once whether or not this mod has addons.
@@ -79,6 +82,21 @@ public partial class ModDetailsContentDialog : ContentDialog
 
         Hide();
         AppNavigation.ShowAuthor(owner.Id, owner.Name);
+    }
+
+    // OPEN-87 Part D.
+    private void ShowFollow()
+    {
+        var following = AppServices.FollowedMods.IsFollowing(_mod.Id, isAddon: false);
+        FollowButton.Content = following ? Strings.Follow_MenuStop : Strings.Follow_Menu;
+        FollowButton.Icon = new SymbolIcon { Symbol = following ? SymbolRegular.StarDismiss24 : SymbolRegular.StarAdd24 };
+    }
+
+    private void FollowButton_Click(object sender, RoutedEventArgs e)
+    {
+        AppServices.FollowedMods.Toggle(_mod.Id, isAddon: false, _mod.Name,
+            FollowedModAnnouncer.NewestFor(_mod, AppServices.SptEnvironment.InstalledVersion));
+        ShowFollow();
     }
 
     private void ViewModPageButton_Click(object sender, RoutedEventArgs e)

@@ -44,6 +44,9 @@ internal static class AppServices
     // The authors the user follows (OPEN-12 A4). Before Browse, which reads it as it is built.
     public static FollowedAuthors Followed { get; } = new();
 
+    // The mods and addons the user follows (OPEN-87 Part D).
+    public static FollowedMods FollowedMods { get; } = new();
+
     // The sp-mod listings the user ignored (OPEN-30). Before Browse, which reads it as it is built.
     public static IgnoredMods Ignored { get; } = new();
 
