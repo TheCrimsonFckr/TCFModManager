@@ -25,6 +25,18 @@ public static class SptVersionMatcher
     // Shared with ModVersionMatcher, which reads the same constraint syntax against a mod's version.
     internal static Version? ParseVersion(string raw)
     {
+        if (Versions.TryGetValue(raw, out var known)) return known;
+
+        var parsed = ParseVersionUncached(raw);
+        if (Versions.Count >= 4096) Versions.Clear();
+        Versions[raw] = parsed;
+        return parsed;
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Version?> Versions = new(StringComparer.Ordinal);
+
+    private static Version? ParseVersionUncached(string raw)
+    {
         // Drop any pre-release/build suffix (e.g. "3.11.4-dev" -> "3.11.4").
         var core = raw.Split('-', 2)[0];
         var parts = core.Split('.');

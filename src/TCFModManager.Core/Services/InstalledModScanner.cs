@@ -104,6 +104,7 @@ public static partial class InstalledModScanner
 
         var (cached, read) = DllReadCache.TakeCounts();
         AppLog.Debug("Scan", $"{results.Count} mod(s) in {clock.ElapsedMilliseconds}ms; DLL reads: {read} from disk, {cached} cached");
+        DllReadCache.Save();
 
         return results;
     }

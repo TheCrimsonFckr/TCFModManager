@@ -36,7 +36,7 @@ public partial class PlayViewModel
     private bool _gameCloserHooked;
 
     // From Refresh: whether the game is up, and the tick box as settings have it.
-    private void RefreshGame(string? installPath, AppSettings settings)
+    private void RefreshGame(AppSettings settings, bool gameRunning)
     {
         if (!_gameCloserHooked)
         {
@@ -49,7 +49,7 @@ public partial class PlayViewModel
             };
         }
 
-        IsGameRunning = SptLaunchService.IsGameRunning(installPath, GameCloser.SparesWindowless(settings, installPath));
+        IsGameRunning = gameRunning;
         if (!IsGameRunning) ConfirmingCloseGame = false;
 
         _readingCloseGameSetting = true;

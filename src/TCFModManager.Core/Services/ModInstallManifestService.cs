@@ -68,6 +68,7 @@ public sealed class ModInstallManifestService
     public int FillAddonSlugs(Func<int, string?> slugFor)
     {
         var filled = 0;
+        if (!Snapshot().Mods.Any(r => r.IsAddon && string.IsNullOrWhiteSpace(r.Slug) && slugFor(r.ModId) is { Length: > 0 })) return 0;
 
         ChangeIf(manifest =>
         {
@@ -96,12 +97,16 @@ public sealed class ModInstallManifestService
         var current = InstallStamp.Of(installPath);
         var gone = new List<InstalledModRecord>();
 
+        bool Gone(InstalledModRecord r) =>
+            r is { IsAddon: true, IsAppManaged: true, Files.Count: > 0 }
+            && string.Equals(r.InstallPath, current, StringComparison.OrdinalIgnoreCase)
+            && !r.Files.Any(f => DisabledModPaths.OnDisk(installPath, f));
+
+        if (!Snapshot().Mods.Any(Gone)) return [];
+
         ChangeIf(manifest =>
         {
-            gone.AddRange(manifest.Mods
-                .Where(r => r is { IsAddon: true, IsAppManaged: true, Files.Count: > 0 }
-                    && string.Equals(r.InstallPath, current, StringComparison.OrdinalIgnoreCase)
-                    && !r.Files.Any(f => DisabledModPaths.OnDisk(installPath, f))));
+            gone.AddRange(manifest.Mods.Where(Gone));
 
             if (gone.Count == 0) return false;
 

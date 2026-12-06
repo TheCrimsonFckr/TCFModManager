@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 
 namespace TCFModManager.Core.Services;
@@ -73,6 +74,26 @@ public static partial class SptVersionRange
     {
         bounds = default;
         if (string.IsNullOrWhiteSpace(constraint)) return false;
+
+        if (Parsed.TryGetValue((constraint, bareMajorIsExact), out var known))
+        {
+            bounds = known.Bounds;
+            return known.Ok;
+        }
+
+        var ok = ParseUncached(constraint, bareMajorIsExact, out bounds);
+        if (Parsed.Count >= MaxParsed) Parsed.Clear();
+        Parsed[(constraint, bareMajorIsExact)] = (ok, bounds);
+        return ok;
+    }
+
+    private const int MaxParsed = 4096;
+
+    private static readonly ConcurrentDictionary<(string Constraint, bool BareMajorIsExact), (bool Ok, SptVersionBounds Bounds)> Parsed = new();
+
+    private static bool ParseUncached(string constraint, bool bareMajorIsExact, out SptVersionBounds bounds)
+    {
+        bounds = default;
 
         Version? min = null;
         Version? maxExclusive = null;

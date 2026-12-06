@@ -155,13 +155,16 @@ public sealed partial class ModInstallService
         // user-data half is read off disk rather than from the record: SVM's presets are written by its
         // own generator and appear in no file list, which is exactly the case worth rescuing.
         //
+        // Read once: the install gate holds the manifest still for the whole removal.
+        var records = manifestService.Load().Mods;
+
         var kept = new KeptConfigs(0, null);
 
         List<string> configFiles = configs == ConfigAction.Keep
             ?
             [
                 .. ModConfigFiles.InRecord(record, options).Select(onDiskOf),
-                .. ModConfigFiles.UserDataOnDisk(installPath, record, options, manifestService.Load().Mods),
+                .. ModConfigFiles.UserDataOnDisk(installPath, record, options, records),
             ]
             : [];
 
@@ -175,7 +178,7 @@ public sealed partial class ModInstallService
             : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         // Every file another record lists - those stay with their other owner (D9).
-        var owned = manifestService.Load().Mods
+        var owned = records
             .Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon))
             .SelectMany(m => m.Files)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -267,7 +270,7 @@ public sealed partial class ModInstallService
 
         // The empty folders the archive shipped go too, while still empty and no other record lists
         // them. An update's own install creates them again.
-        var otherEmptyFolders = manifestService.Load().Mods
+        var otherEmptyFolders = records
             .Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon))
             .SelectMany(m => m.EmptyFolders)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -280,7 +283,7 @@ public sealed partial class ModInstallService
 
         TidyEmptyFolders(installPath, touchedDirectories);
 
-        var otherCreatedFolders = manifestService.Load().Mods
+        var otherCreatedFolders = records
             .Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon))
             .SelectMany(m => m.CreatedFolders)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);

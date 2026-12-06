@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -52,7 +53,7 @@ public partial class PlayViewModel
 
         _quickPoll.Tick += (_, _) =>
         {
-            if (_pollUsers == 0 || _windowAway) RefreshQuick(readProfiles: Profiles.Count == 0);
+            if (_pollUsers == 0 || _windowAway) _ = QuickPollAsync(readProfiles: Profiles.Count == 0);
         };
 
         RefreshQuick(readProfiles: true);
@@ -66,15 +67,40 @@ public partial class PlayViewModel
         var timer = new StepTimer();
         var installPath = AppServices.SptEnvironment.InstallPath;
         var settings = new SettingsService().Snapshot();
-        timer.Lap("settings");
+        var readings = ReadProcesses(installPath, settings, withHeadless: false);
+        timer.Lap("processes");
 
-        Server = SptLaunchService.Describe(installPath, SptLaunchTarget.Server);
-        timer.Lap("server");
-        Client = SptLaunchService.Describe(
-            installPath, SptLaunchTarget.Client, sparesWindowless: GameCloser.SparesWindowless(settings, installPath));
-        timer.Lap("client");
+        ApplyQuick(installPath, settings, readings, readProfiles, timer);
+    }
 
-        RefreshGame(installPath, settings);
+    private bool _quickPolling;
+
+    private async Task QuickPollAsync(bool readProfiles)
+    {
+        if (_quickPolling || _polling) return;
+        _quickPolling = true;
+        try
+        {
+            var timer = new StepTimer();
+            var installPath = AppServices.SptEnvironment.InstallPath;
+            var settings = new SettingsService().Snapshot();
+            var readings = await Task.Run(() => ReadProcesses(installPath, settings, withHeadless: false));
+            timer.Lap("background");
+
+            if (!string.Equals(installPath, AppServices.SptEnvironment.InstallPath, StringComparison.OrdinalIgnoreCase)) return;
+            ApplyQuick(installPath, settings, readings, readProfiles, timer);
+        }
+        finally
+        {
+            _quickPolling = false;
+        }
+    }
+
+    private void ApplyQuick(string? installPath, AppSettings settings, ProcessReadings readings, bool readProfiles, StepTimer timer)
+    {
+        Server = readings.Server;
+        Client = readings.Client;
+        RefreshGame(settings, readings.GameRunning);
         timer.Lap("game");
         RefreshDirect(installPath, settings, readProfiles);
         timer.Lap("profiles");

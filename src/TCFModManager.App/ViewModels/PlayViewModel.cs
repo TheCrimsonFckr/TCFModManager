@@ -231,7 +231,7 @@ public partial class PlayViewModel : LocalizedViewModel
 
     public PlayViewModel()
     {
-        _poll.Tick += (_, _) => Refresh();
+        _poll.Tick += async (_, _) => await PollAsync();
 
         // The folder is set on the Options page, and this page has to notice when it changes
         // rather than showing what it found the first time it was opened.
@@ -405,6 +405,44 @@ public partial class PlayViewModel : LocalizedViewModel
 
     private static readonly StepTotals PollTimes = new("Play", "PagePoll", TimeSpan.FromMinutes(1));
 
+    // What the polls look up about the server, launcher, headless and game - process look-ups and
+    // file checks, so the timer ticks gather them off the UI thread (OPEN-88 P1).
+    private sealed record ProcessReadings(
+        SptLaunchTargetInfo Server, SptLaunchTargetInfo Client, SptLaunchTargetInfo? Headless, bool GameRunning);
+
+    private static ProcessReadings ReadProcesses(string? installPath, AppSettings settings, bool withHeadless)
+    {
+        var spares = GameCloser.SparesWindowless(settings, installPath);
+        return new ProcessReadings(
+            SptLaunchService.Describe(installPath, SptLaunchTarget.Server),
+            SptLaunchService.Describe(installPath, SptLaunchTarget.Client, sparesWindowless: spares),
+            withHeadless ? SptLaunchService.Describe(installPath, SptLaunchTarget.Headless, settings.HeadlessLauncherPath) : null,
+            SptLaunchService.IsGameRunning(installPath, spares));
+    }
+
+    private bool _polling;
+
+    private async Task PollAsync()
+    {
+        if (_polling) return;
+        _polling = true;
+        try
+        {
+            var timer = new StepTimer();
+            var installPath = AppServices.SptEnvironment.InstallPath;
+            var settings = new SettingsService().Snapshot();
+            var readings = await Task.Run(() => ReadProcesses(installPath, settings, withHeadless: true));
+            timer.Lap("background");
+
+            if (!string.Equals(installPath, AppServices.SptEnvironment.InstallPath, StringComparison.OrdinalIgnoreCase)) return;
+            ApplyPoll(installPath, settings, readings, timer);
+        }
+        finally
+        {
+            _polling = false;
+        }
+    }
+
     [RelayCommand]
     private void Refresh()
     {
@@ -414,16 +452,18 @@ public partial class PlayViewModel : LocalizedViewModel
         // Read again whenever settings.json has changed, because Options can change either of these
         // while this page is open and the poll is already running.
         var settings = new SettingsService().Snapshot();
-        timer.Lap("settings");
+        var readings = ReadProcesses(installPath, settings, withHeadless: true);
+        timer.Lap("processes");
 
-        Server = SptLaunchService.Describe(installPath, SptLaunchTarget.Server);
-        timer.Lap("server");
-        Client = SptLaunchService.Describe(
-            installPath, SptLaunchTarget.Client, sparesWindowless: GameCloser.SparesWindowless(settings, installPath));
-        timer.Lap("client");
-        Headless = SptLaunchService.Describe(
-            installPath, SptLaunchTarget.Headless, settings.HeadlessLauncherPath);
-        timer.Lap("headless");
+        ApplyPoll(installPath, settings, readings, timer);
+    }
+
+    private void ApplyPoll(string? installPath, AppSettings settings, ProcessReadings readings, StepTimer timer)
+    {
+        Server = readings.Server;
+        Client = readings.Client;
+        Headless = readings.Headless!;
+        timer.Lap("targets");
 
         var roles = settings.Roles;
         PlaysHere = roles.HasFlag(InstallRoles.Player);
@@ -435,7 +475,7 @@ public partial class PlayViewModel : LocalizedViewModel
         if (ShowServerLog) UpdateServerLog(installPath);
         timer.Lap("serverLog");
 
-        RefreshGame(installPath, settings);
+        RefreshGame(settings, readings.GameRunning);
         timer.Lap("game");
         RefreshServerStop();
         RefreshDirect(installPath, settings);
