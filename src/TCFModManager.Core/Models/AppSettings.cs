@@ -231,6 +231,9 @@ public sealed class AppSettings
 
     public bool ModListsCompactRows { get; set; }
 
+    // OPEN-87 Part B: own mod lists move to a newer version an install leaves, and the served one is served again.
+    public bool ListsFollowUpdates { get; set; } = true;
+
     // Whether Browse shows the addons a search matches in a bar above the results (OPEN-36).
     public bool ShowAddonMatches { get; set; } = true;
 

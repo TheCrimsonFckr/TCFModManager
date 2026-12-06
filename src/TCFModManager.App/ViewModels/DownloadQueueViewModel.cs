@@ -449,6 +449,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
         // The queue has just emptied: say so for a moment, then step out of the way.
         _barBusy = false;
+        AppServices.ListFollower.QueueEmptied();
         _spaceChecked = false;
         SpaceWarning = null;
         BarTitle = Strings.Downloads_BarFinished;
@@ -835,6 +836,9 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
                 try
                 {
+                    var previous = AppServices.InstallManifest.Snapshot().Mods
+                        .FirstOrDefault(r => r.ModId == item.Target.Id && r.IsAddon == item.Target.IsAddon)?.Version;
+
                     var result = await InstallGate.RunAsync(
                         InstallWork.Install,
                         item.ModName,
@@ -844,6 +848,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
                         turn.Token);
 
                     Installed(item, result);
+                    AppServices.ListFollower.Note(item, previous, result.Record);
                     break;
                 }
                 catch (ModInstallException ex) when (ex.Reason == ModInstallFailure.InstallInUse && !turn.Token.IsCancellationRequested && turn.Token == item.Token)

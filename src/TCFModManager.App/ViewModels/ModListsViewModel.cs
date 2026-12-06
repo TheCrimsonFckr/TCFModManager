@@ -454,6 +454,7 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         ApplySort();
         HookKeepUp();
+        HookFollow();
     }
 
     public ObservableCollection<ModListActionRowViewModel> PlanRows { get; } = [];

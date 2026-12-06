@@ -12553,4 +12553,49 @@ Cliquez pour les afficher.</value>
   <data name="Startup_Preparing" xml:space="preserve">
     <value>Vérification des paramètres et des dossiers.</value>
   </data>
+  <data name="Downloads_ListRevisionFormat" xml:space="preserve">
+    <value>{0} (rév. {1})</value>
+  </data>
+  <data name="Downloads_ListServedRevisionFormat" xml:space="preserve">
+    <value>{0} (rév. {1}, servie)</value>
+  </data>
+  <data name="Downloads_AlsoInLists_one" xml:space="preserve">
+    <value>Aussi mis à jour dans {0} liste : {1}.</value>
+  </data>
+  <data name="Downloads_AlsoInLists_other" xml:space="preserve">
+    <value>Aussi mis à jour dans {0} listes : {1}.</value>
+  </data>
+  <data name="ModLists_FollowAddedEntryFormat" xml:space="preserve">
+    <value>{0} {1} (ajouté)</value>
+  </data>
+  <data name="ModLists_FollowedFormat" xml:space="preserve">
+    <value>{0} est passée à la révision {1} avec la mise à jour : {2}.</value>
+  </data>
+  <data name="ModLists_FollowedServedFormat" xml:space="preserve">
+    <value>{0} est passée à la révision {1} avec la mise à jour et est de nouveau servie : {2}.</value>
+  </data>
+  <data name="Options_ListsFollowHeader" xml:space="preserve">
+    <value>Les listes de mods suivent les mises à jour</value>
+  </data>
+  <data name="Options_ListsFollowHint" xml:space="preserve">
+    <value>Vos propres listes qui contiennent un mod mis à jour passent à sa nouvelle version. Une liste que vous servez est de nouveau servie.</value>
+  </data>
+  <data name="Options_ListsFollowToolTip" xml:space="preserve">
+    <value>Quand les téléchargements sont terminés, chacune de vos listes de mods qui contient un mod qui vient d'être mis à jour passe à la version maintenant installée et monte d'une révision. Les entrées sans version restent ainsi, et une dépendance apportée par la mise à jour rejoint la liste. Revenir à une version plus ancienne ne change aucune liste.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Title" xml:space="preserve">
+    <value>Listes qui suivent les mises à jour</value>
+  </data>
+  <data name="Help_ModLists_Follow_Step1" xml:space="preserve">
+    <value>Mettez à jour un mod comme d'habitude. Quand les téléchargements sont terminés, chacune de vos listes qui le contient passe à la nouvelle version et monte d'une révision, et la carte de téléchargement indique quelles listes ont changé.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Step2" xml:space="preserve">
+    <value>Une liste que vous servez sur la {0} est de nouveau servie aussitôt, et les joueurs qui suivent le serveur la reçoivent en quelques minutes.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Note" xml:space="preserve">
+    <value>Revenir à une version plus ancienne, Annuler ou retélécharger la même version laisse les listes telles quelles. Désactivez-le avec {0} dans {1}.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
+    <value>suivre les mises à jour, liste en retard, révision, version, mise à jour automatique de la liste, servir à nouveau</value>
+  </data>
 </root>

@@ -87,7 +87,7 @@ public partial class ModListsViewModel
     private bool CanPublish() => Selected is { List.Origin: not ModListOrigin.Server, List.IsSnapshot: false };
 
     // Matches PublishedModList.PreferredFileName on the server side.
-    private const string PublishedFileName = "published.tcfmodlist";
+    internal const string PublishedFileName = "published.tcfmodlist";
 
     // OPEN-44 R7: when the copy the Map serves was written, while the published list has changed since.
     private DateTimeOffset? _unpublishedSince;

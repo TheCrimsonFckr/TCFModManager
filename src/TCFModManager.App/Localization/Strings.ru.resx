@@ -13059,4 +13059,55 @@
   <data name="Startup_Preparing" xml:space="preserve">
     <value>Проверка настроек и папок.</value>
   </data>
+  <data name="Downloads_ListRevisionFormat" xml:space="preserve">
+    <value>«{0}» (ред. {1})</value>
+  </data>
+  <data name="Downloads_ListServedRevisionFormat" xml:space="preserve">
+    <value>«{0}» (ред. {1}, раздаётся)</value>
+  </data>
+  <data name="Downloads_AlsoInLists_one" xml:space="preserve">
+    <value>Также обновлено в {0} списке: {1}.</value>
+  </data>
+  <data name="Downloads_AlsoInLists_few" xml:space="preserve">
+    <value>Также обновлено в {0} списках: {1}.</value>
+  </data>
+  <data name="Downloads_AlsoInLists_many" xml:space="preserve">
+    <value>Также обновлено в {0} списках: {1}.</value>
+  </data>
+  <data name="Downloads_AlsoInLists_other" xml:space="preserve">
+    <value>Также обновлено в {0} списках: {1}.</value>
+  </data>
+  <data name="ModLists_FollowAddedEntryFormat" xml:space="preserve">
+    <value>{0} {1} (добавлен)</value>
+  </data>
+  <data name="ModLists_FollowedFormat" xml:space="preserve">
+    <value>«{0}» перешёл на ревизию {1} вместе с обновлением: {2}.</value>
+  </data>
+  <data name="ModLists_FollowedServedFormat" xml:space="preserve">
+    <value>«{0}» перешёл на ревизию {1} вместе с обновлением и снова раздаётся: {2}.</value>
+  </data>
+  <data name="Options_ListsFollowHeader" xml:space="preserve">
+    <value>Списки модов следуют за обновлениями</value>
+  </data>
+  <data name="Options_ListsFollowHint" xml:space="preserve">
+    <value>Ваши списки, где есть обновлённый мод, переходят на его новую версию. Раздаваемый список раздаётся заново.</value>
+  </data>
+  <data name="Options_ListsFollowToolTip" xml:space="preserve">
+    <value>Когда загрузки завершены, каждый ваш список модов, где есть только что обновлённый мод, переходит на установленную сейчас версию и получает следующую ревизию. Записи без версии остаются такими, а зависимость, пришедшая с обновлением, добавляется в список. Возврат к более старой версии списки не меняет.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Title" xml:space="preserve">
+    <value>Списки, которые следуют за обновлениями</value>
+  </data>
+  <data name="Help_ModLists_Follow_Step1" xml:space="preserve">
+    <value>Обновите мод как обычно. Когда загрузки завершены, каждый ваш список, где он есть, переходит на новую версию и получает следующую ревизию, а карточка загрузки показывает, какие списки изменились.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Step2" xml:space="preserve">
+    <value>Список, который вы раздаёте на странице «{0}», сразу раздаётся заново, и игроки, следующие за сервером, получат его в течение нескольких минут.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Note" xml:space="preserve">
+    <value>Возврат к более старой версии, отмена или повторная загрузка той же версии списки не меняют. Отключается переключателем «{0}» на странице «{1}».</value>
+  </data>
+  <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
+    <value>следовать за обновлениями, список отстаёт, ревизия, версия, автообновление списка, раздать заново</value>
+  </data>
 </root>

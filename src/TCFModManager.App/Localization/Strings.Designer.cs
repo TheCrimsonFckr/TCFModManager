@@ -4195,4 +4195,19 @@ internal static class Strings
     internal static string Help_Start_Opening_Note => LocalizationService.Get("Help_Start_Opening_Note");
     internal static string Help_Start_Opening_Keywords => LocalizationService.Get("Help_Start_Opening_Keywords");
     internal static string Startup_Preparing => LocalizationService.Get("Startup_Preparing");
+    internal static string Downloads_ListRevisionFormat => LocalizationService.Get("Downloads_ListRevisionFormat");
+    internal static string Downloads_ListServedRevisionFormat => LocalizationService.Get("Downloads_ListServedRevisionFormat");
+    internal static string Downloads_AlsoInLists(int count, params object?[] values) =>
+        LocalizationService.Plural("Downloads_AlsoInLists", count, values);
+    internal static string ModLists_FollowAddedEntryFormat => LocalizationService.Get("ModLists_FollowAddedEntryFormat");
+    internal static string ModLists_FollowedFormat => LocalizationService.Get("ModLists_FollowedFormat");
+    internal static string ModLists_FollowedServedFormat => LocalizationService.Get("ModLists_FollowedServedFormat");
+    internal static string Options_ListsFollowHeader => LocalizationService.Get("Options_ListsFollowHeader");
+    internal static string Options_ListsFollowHint => LocalizationService.Get("Options_ListsFollowHint");
+    internal static string Options_ListsFollowToolTip => LocalizationService.Get("Options_ListsFollowToolTip");
+    internal static string Help_ModLists_Follow_Title => LocalizationService.Get("Help_ModLists_Follow_Title");
+    internal static string Help_ModLists_Follow_Step1 => LocalizationService.Get("Help_ModLists_Follow_Step1");
+    internal static string Help_ModLists_Follow_Step2 => LocalizationService.Get("Help_ModLists_Follow_Step2");
+    internal static string Help_ModLists_Follow_Note => LocalizationService.Get("Help_ModLists_Follow_Note");
+    internal static string Help_ModLists_Follow_Keywords => LocalizationService.Get("Help_ModLists_Follow_Keywords");
 }

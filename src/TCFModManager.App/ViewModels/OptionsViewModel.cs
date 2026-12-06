@@ -385,6 +385,7 @@ public partial class OptionsViewModel : LocalizedViewModel
         _showWebPagesPage = settings.ShowWebPagesPage;
         _startLauncherAfterServer = settings.StartLauncherAfterServer;
         _hideServerWindow = settings.HideServerWindow;
+        _listsFollowUpdates = settings.ListsFollowUpdates;
         _showServerOnProfile = settings.ShowServerOnProfile;
         _directLaunch = settings.DirectLaunch;
         _minimizeWhilePlaying = settings.MinimizeWhilePlaying;
@@ -544,6 +545,21 @@ public partial class OptionsViewModel : LocalizedViewModel
         _settings.Save(settings);
 
         AppLog.Info("Launch", value ? "launcher follows the server" : "launcher no longer follows the server");
+    }
+
+    // OPEN-87 Part B: own mod lists follow the versions installs leave.
+    [ObservableProperty]
+    private bool _listsFollowUpdates;
+
+    partial void OnListsFollowUpdatesChanged(bool value)
+    {
+        if (!_loaded) return;
+
+        var settings = _settings.Load();
+        settings.ListsFollowUpdates = value;
+        _settings.Save(settings);
+
+        AppLog.Info("ModLists", value ? "own lists follow updates" : "own lists no longer follow updates");
     }
 
     // Whether Start server runs it with no console window - see AppSettings.

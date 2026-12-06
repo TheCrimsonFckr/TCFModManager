@@ -15390,4 +15390,60 @@ Click to show them.</value>
     <value>Checking settings and folders.</value>
     <comment>The Getting ready step while it runs, as the splash window opens.</comment>
   </data>
+  <data name="Downloads_ListRevisionFormat" xml:space="preserve">
+    <value>{0} (rev {1})</value>
+    <comment>A mod list that followed this install: {0} its name, {1} its new revision.</comment>
+  </data>
+  <data name="Downloads_ListServedRevisionFormat" xml:space="preserve">
+    <value>{0} (rev {1}, served)</value>
+    <comment>The same, for the list this machine serves on the Server map, which went out again.</comment>
+  </data>
+  <data name="Downloads_AlsoInLists_one" xml:space="preserve">
+    <value>Also updated in 1 list: {1}.</value>
+  </data>
+  <data name="Downloads_AlsoInLists_other" xml:space="preserve">
+    <value>Also updated in {0} lists: {1}.</value>
+    <comment>On a download card, after the install line. {0} is how many mod lists moved with this install, {1} the lists, each as Downloads_ListRevisionFormat, joined by Common_ListSeparator.</comment>
+  </data>
+  <data name="ModLists_FollowAddedEntryFormat" xml:space="preserve">
+    <value>{0} {1} (added)</value>
+    <comment>A dependency an update brought in, added to the list. {0} is the mod, {1} its version.</comment>
+  </data>
+  <data name="ModLists_FollowedFormat" xml:space="preserve">
+    <value>{0} moved to revision {1} with the update: {2}.</value>
+    <comment>{0} is the list, {1} its new revision, {2} what moved, each as ModLists_VersionChangeEntryFormat.</comment>
+  </data>
+  <data name="ModLists_FollowedServedFormat" xml:space="preserve">
+    <value>{0} moved to revision {1} with the update and is served again: {2}.</value>
+    <comment>The same, for the list this machine serves on the Server map.</comment>
+  </data>
+  <data name="Options_ListsFollowHeader" xml:space="preserve">
+    <value>Mod lists follow updates</value>
+    <comment>Options switch (OPEN-87 Part B).</comment>
+  </data>
+  <data name="Options_ListsFollowHint" xml:space="preserve">
+    <value>Your own lists that name an updated mod move to its new version. A list you serve is served again.</value>
+  </data>
+  <data name="Options_ListsFollowToolTip" xml:space="preserve">
+    <value>When the downloads finish, each of your own mod lists that names a mod that was just updated moves to the version now installed and goes up one revision. Entries with no version stay that way, and a dependency the update brought in joins the list. Going back to an older version changes no list.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Title" xml:space="preserve">
+    <value>Lists that follow updates</value>
+    <comment>Help how-to title (OPEN-87 Part B).</comment>
+  </data>
+  <data name="Help_ModLists_Follow_Step1" xml:space="preserve">
+    <value>Update a mod as usual. When the downloads finish, each of your own lists that names it moves to the new version and goes up one revision, and the download card says which lists moved.</value>
+  </data>
+  <data name="Help_ModLists_Follow_Step2" xml:space="preserve">
+    <value>A list you serve on the {0} is served again straight away, so players who keep up with the server get it within a few minutes.</value>
+    <comment>{0} is the Server map page's name.</comment>
+  </data>
+  <data name="Help_ModLists_Follow_Note" xml:space="preserve">
+    <value>Going back to an older version, Undo or downloading the same version again leaves lists as they are. Turn it off with {0} in {1}.</value>
+    <comment>{0} is the Options switch Options_ListsFollowHeader, {1} the Options page's name.</comment>
+  </data>
+  <data name="Help_ModLists_Follow_Keywords" xml:space="preserve">
+    <value>follow updates, list behind, revision, version bump, auto update list, republish, serve</value>
+    <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
+  </data>
 </root>

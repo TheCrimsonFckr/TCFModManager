@@ -465,7 +465,13 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
 
     internal Task<ModVersion?> ResolveVersionAsync() => _resolveVersion();
 
-    internal void AddDependency(DownloadQueueItemViewModel item) => _dependencies.Add(item);
+    internal void AddDependency(DownloadQueueItemViewModel item)
+    {
+        _dependencies.Add(item);
+        item.DependencyOf ??= this;
+    }
+
+    internal DownloadQueueItemViewModel? DependencyOf { get; private set; }
 
     internal IReadOnlyList<DownloadQueueItemViewModel> Dependencies => _dependencies;
 

@@ -328,7 +328,8 @@ public sealed class ModListStore
     // The revision moves here and nowhere else. Editing a list is thinking about it; applying one
     // is the arrangement of mods that actually existed on disk, and that is the thing worth
     // numbering - both for the person reading "rev 4" and for a receiver deciding whether the copy
-    // they were sent is newer than the one they have.
+    // they were sent is newer than the one they have. A list following an install (OPEN-87 Part B)
+    // is the same kind of move: the mods on disk changed, and the list moved with them.
     //
     // Local lists only. The revision of a list somebody else wrote is theirs to number: bumping it
     // here would leave their next revision looking older than this copy of it.

@@ -447,6 +447,13 @@ internal static class HelpCatalog
                 .WithNote(() => Strings.Help_ModLists_Edit_Note, () => Strings.ModLists_MakeCopy)
                 .WithKeywords(() => Strings.Help_ModLists_Edit_Keywords),
 
+            // OPEN-87 Part B.
+            Topic("modlists.follow", () => Strings.Help_ModLists_Follow_Title,
+                Step(() => Strings.Help_ModLists_Follow_Step1),
+                Step(() => Strings.Help_ModLists_Follow_Step2, () => Strings.Nav_ServerMap))
+                .WithNote(() => Strings.Help_ModLists_Follow_Note, () => Strings.Options_ListsFollowHeader, () => Strings.Nav_Options)
+                .WithKeywords(() => Strings.Help_ModLists_Follow_Keywords),
+
             Topic("modlists.share", () => Strings.Help_ModLists_Share_Title,
                 Step(() => Strings.Help_ModLists_Share_Step1,
                     () => Strings.Nav_ModLists, () => Strings.ModLists_Export),

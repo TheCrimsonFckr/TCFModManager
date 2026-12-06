@@ -115,6 +115,9 @@ internal static class AppServices
     // The startup screen's checklist (OPEN-87 Part C).
     public static StartupViewModel Startup { get; } = new();
 
+    // Own mod lists following what the download queue installs (OPEN-87 Part B).
+    public static ModListFollower ListFollower { get; } = new();
+
     // Whether the mod-page gate is switched off, and the wording the install buttons use to say so.
     // Shared so one setting change updates every button at once - see ModPageGateViewModel.
     public static ModPageGateViewModel ModPageGate { get; } = new();
