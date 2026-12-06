@@ -74,8 +74,6 @@ public sealed partial class StartupStepViewModel(StartupStep step, bool runsInBa
 
     public string? Fact => _fact?.Invoke();
 
-    public bool HasFact => !string.IsNullOrEmpty(Fact);
-
     public bool HasProgress => ProgressTotal > 0 && State == StartupStepState.Working;
 
     public bool IsWaiting => State == StartupStepState.Waiting;
@@ -96,7 +94,6 @@ public sealed partial class StartupStepViewModel(StartupStep step, bool runsInBa
         State = state;
         if (state != StartupStepState.Working) ProgressTotal = 0;
         OnPropertyChanged(nameof(Fact));
-        OnPropertyChanged(nameof(HasFact));
         OnPropertyChanged(nameof(HasProgress));
     }
 
@@ -106,6 +103,5 @@ public sealed partial class StartupStepViewModel(StartupStep step, bool runsInBa
         ProgressDone = done;
         ProgressTotal = total;
         OnPropertyChanged(nameof(Fact));
-        OnPropertyChanged(nameof(HasFact));
     }
 }

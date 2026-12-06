@@ -13,6 +13,7 @@ public partial class SplashWindow : Window
         Icon = AppIcons.ForWindow;
         AppIcon.Source = AppIcons.ForTitleBar;
         SourceInitialized += (_, _) => DwmWindow.RoundCorners(this);
+        ContentRendered += (_, _) => SizeToContent = SizeToContent.Manual;
     }
 
     private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
