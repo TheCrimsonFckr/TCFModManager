@@ -15373,7 +15373,7 @@ Click to show them.</value>
     <comment>Help how-to title (OPEN-87 Part C).</comment>
   </data>
   <data name="Help_Start_Opening_Step1" xml:space="preserve">
-    <value>If opening takes more than a moment, a checklist shows each thing the app does: settings, SPT versions, the mod catalog, addons, your installed mods, mod lists, the Server map and app updates. Each line says what it found.</value>
+    <value>While the app opens, a small window lists each thing it does: settings, SPT versions, the mod catalog, addons, your installed mods, mod lists, the Server map and app updates. Each line says what it found. The main window opens when its first page is ready.</value>
   </data>
   <data name="Help_Start_Opening_Step2" xml:space="preserve">
     <value>Lines marked {0} don't hold up the start. Once the window is ready, their results show where they always do: the {1} page and the {2} page.</value>
@@ -15385,5 +15385,9 @@ Click to show them.</value>
   <data name="Help_Start_Opening_Keywords" xml:space="preserve">
     <value>startup, start screen, loading, splash, slow start, opening, catalog, checklist</value>
     <comment>Search words for this how-to, comma separated. Add any your language would use.</comment>
+  </data>
+  <data name="Startup_Preparing" xml:space="preserve">
+    <value>Checking settings and folders.</value>
+    <comment>The Getting ready step while it runs, as the splash window opens.</comment>
   </data>
 </root>

@@ -12,6 +12,7 @@ public enum StartupPoint
     LogStarted,
     Language,
     ThemeAndBehaviours,
+    SplashShown,
     OlderFolderMigrations,
     PageGates,
     AppUpdateSweep,

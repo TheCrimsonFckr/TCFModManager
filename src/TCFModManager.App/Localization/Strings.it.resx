@@ -12539,7 +12539,7 @@ Fai clic per mostrarle.</value>
     <value>Cosa succede all'apertura dell'app</value>
   </data>
   <data name="Help_Start_Opening_Step1" xml:space="preserve">
-    <value>Se l'apertura richiede più di un attimo, una lista mostra ogni cosa che fa l'app: impostazioni, versioni di SPT, catalogo mod, addon, i tuoi mod installati, liste mod, mappa server e aggiornamenti dell'app. Ogni riga dice cosa ha trovato.</value>
+    <value>Mentre l'app si apre, una piccola finestra elenca ogni cosa che fa: impostazioni, versioni di SPT, catalogo mod, addon, i tuoi mod installati, liste mod, mappa server e aggiornamenti dell'app. Ogni riga dice cosa ha trovato. La finestra principale si apre quando la sua prima pagina è pronta.</value>
   </data>
   <data name="Help_Start_Opening_Step2" xml:space="preserve">
     <value>Le righe segnate {0} non rallentano l'avvio. Quando la finestra è pronta, i loro risultati compaiono dove compaiono sempre: le pagine {1} e {2}.</value>
@@ -12549,5 +12549,8 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="Help_Start_Opening_Keywords" xml:space="preserve">
     <value>avvio, schermata di avvio, caricamento, avvio lento, apertura, catalogo, lista</value>
+  </data>
+  <data name="Startup_Preparing" xml:space="preserve">
+    <value>Controllo di impostazioni e cartelle.</value>
   </data>
 </root>

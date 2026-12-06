@@ -1,0 +1,40 @@
+<!--
+    OPEN-87 Part C, C-Q4: the first window the app opens. It shows the startup checklist while the
+    main window loads hidden behind it (see StartupWindows), and closes when the start page is ready.
+-->
+<Window
+    x:Class="TCFModManager.App.Views.SplashWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="clr-namespace:TCFModManager.App"
+    xmlns:core="clr-namespace:TCFModManager.Core.Services;assembly=TCFModManager.Core"
+    xmlns:local="clr-namespace:TCFModManager.App.Views"
+    Width="460"
+    SizeToContent="Height"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    ShowInTaskbar="True"
+    Title="{x:Static core:AppVersion.DisplayTitle}"
+    Background="{DynamicResource ApplicationBackgroundBrush}"
+    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+    BorderThickness="1"
+    DataContext="{x:Static app:AppServices.Startup}"
+    MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <StackPanel Margin="24,20,24,24">
+        <DockPanel Margin="0,0,0,16">
+            <Image
+                x:Name="AppIcon"
+                Width="24"
+                Height="24"
+                Margin="0,0,10,0"
+                DockPanel.Dock="Left" />
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{x:Static core:AppVersion.DisplayTitle}" />
+        </DockPanel>
+
+        <local:StartupChecklist />
+    </StackPanel>
+</Window>

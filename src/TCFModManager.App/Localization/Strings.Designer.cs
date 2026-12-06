@@ -4194,4 +4194,5 @@ internal static class Strings
     internal static string Help_Start_Opening_Step2 => LocalizationService.Get("Help_Start_Opening_Step2");
     internal static string Help_Start_Opening_Note => LocalizationService.Get("Help_Start_Opening_Note");
     internal static string Help_Start_Opening_Keywords => LocalizationService.Get("Help_Start_Opening_Keywords");
+    internal static string Startup_Preparing => LocalizationService.Get("Startup_Preparing");
 }

@@ -86,6 +86,12 @@ public partial class App : Application
         Motion.ApplyFrameRate();
         StartupTimeline.Mark(StartupPoint.ThemeAndBehaviours);
 
+        // The first window (OPEN-87 C-Q4): the startup checklist, while the rest of this runs and the
+        // main window loads behind it.
+        AppServices.Startup.Preparing();
+        StartupWindows.ShowSplash();
+        StartupTimeline.Mark(StartupPoint.SplashShown);
+
         // TEMPORARY, ADDED IN v1.5.0 - DELETE WHEN THE APP LEAVES BETA, along with the method
         // itself. Carries a pre-v1.5.0 LegacyConfigs folder from beside the exe into Data\. A no-op
         // on every launch after the first, and on any install that never had one.
@@ -125,6 +131,7 @@ public partial class App : Application
         }
         StartupTimeline.Mark(StartupPoint.InstallRecovery);
         AppServices.Startup.Prepared(unfinishedInstalls);
+        StartupWindows.Paint();
 
         // Removed mods whose time is up under Keep removed mods are deleted from the install's holding
         // folder (D27) - off the UI thread, since a large held mod takes a moment to delete.
@@ -172,7 +179,7 @@ public partial class App : Application
         var window = new MainWindow();
         StartupTimeline.Mark(StartupPoint.WindowBuilt);
         MainWindow = window;
-        window.Show();
+        StartupWindows.ShowMain(window);
         StartupTimeline.Mark(StartupPoint.WindowShown);
 
         if (CrashFile.Take() is { } lastCrash)

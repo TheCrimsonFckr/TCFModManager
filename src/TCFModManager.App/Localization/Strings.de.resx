@@ -12539,7 +12539,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Was beim Öffnen der App passiert</value>
   </data>
   <data name="Help_Start_Opening_Step1" xml:space="preserve">
-    <value>Dauert das Öffnen länger als einen Augenblick, zeigt eine Checkliste alles, was die App tut: Einstellungen, SPT-Versionen, den Mod-Katalog, Addons, deine installierten Mods, Modlisten, die Server-Map und App-Updates. Jede Zeile sagt, was sie gefunden hat.</value>
+    <value>Während die App öffnet, listet ein kleines Fenster alles auf, was sie tut: Einstellungen, SPT-Versionen, den Mod-Katalog, Addons, deine installierten Mods, Modlisten, die Server-Map und App-Updates. Jede Zeile sagt, was sie gefunden hat. Das Hauptfenster öffnet sich, sobald seine erste Seite bereit ist.</value>
   </data>
   <data name="Help_Start_Opening_Step2" xml:space="preserve">
     <value>Mit {0} markierte Zeilen halten den Start nicht auf. Sobald das Fenster bereit ist, stehen ihre Ergebnisse dort, wo sie immer stehen: auf den Seiten {1} und {2}.</value>
@@ -12549,5 +12549,8 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="Help_Start_Opening_Keywords" xml:space="preserve">
     <value>Start, Startbildschirm, Laden, Ladebildschirm, langsamer Start, Öffnen, Katalog, Checkliste</value>
+  </data>
+  <data name="Startup_Preparing" xml:space="preserve">
+    <value>Einstellungen und Ordner werden geprüft.</value>
   </data>
 </root>

@@ -12,16 +12,13 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.ViewModels;
 
 //
-// OPEN-87 Part C: the window-wide startup screen. One checklist of what the app does as it opens,
-// shown once the start takes more than half a second (C-Q3), lifted when the start page can be used.
-// Also covers a catalog read from sp-mod after startup (Refresh), with just the catalog step.
+// OPEN-87 Part C: the startup checklist. One list of what the app does as it opens, shown by the
+// splash window until the start page can be used (C-Q4, see StartupWindows). The same list covers the
+// main window while Refresh reads the catalog from sp-mod, with just the catalog step.
 //
 public sealed partial class StartupViewModel : LocalizedViewModel
 {
-    private static readonly TimeSpan ShowAfter = TimeSpan.FromMilliseconds(500);
-
     private readonly Dictionary<StartupStep, StartupStepViewModel> _byStep = [];
-    private DispatcherTimer? _showTimer;
     private bool _begun;
     private bool _ready;
     private bool _catalogReadLive;
@@ -57,6 +54,16 @@ public sealed partial class StartupViewModel : LocalizedViewModel
 
     public StartupStepViewModel this[StartupStep step] => _byStep[step];
 
+    public event EventHandler? Ready;
+
+    public void Preparing() =>
+        this[StartupStep.GettingReady].Set(StartupStepState.Working, () => Strings.Startup_Preparing);
+
+    public void ShowInWindow()
+    {
+        if (!_ready) IsShown = true;
+    }
+
     public void Prepared(int unfinishedInstalls) =>
         this[StartupStep.GettingReady].Set(StartupStepState.Done, () => unfinishedInstalls > 0
             ? Strings.Startup_UnfinishedInstalls(unfinishedInstalls)
@@ -67,13 +74,7 @@ public sealed partial class StartupViewModel : LocalizedViewModel
         if (_begun) return;
         _begun = true;
 
-        if (this[StartupStep.GettingReady].IsWaiting) Prepared(0);
-
-        _showTimer = new DispatcherTimer(ShowAfter, DispatcherPriority.Normal, (_, _) =>
-        {
-            _showTimer?.Stop();
-            if (!_ready) IsShown = true;
-        }, Dispatcher.CurrentDispatcher);
+        if (this[StartupStep.GettingReady] is { IsWaiting: true } or { IsWorking: true }) Prepared(0);
 
         AppServices.ModCache.PropertyChanged += OnCatalogChanged;
 
@@ -89,10 +90,10 @@ public sealed partial class StartupViewModel : LocalizedViewModel
         _ready = true;
 
         StartupTimeline.Ready(page);
-        _showTimer?.Stop();
         IsShown = false;
         ShowsFirstReadNote = false;
         OnPropertyChanged(nameof(IsStarting));
+        Ready?.Invoke(this, EventArgs.Empty);
     }
 
     public void PageReadyWhenDrawn(string page)
