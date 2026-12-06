@@ -109,7 +109,7 @@ public static class ThumbnailLoader
             byte[] bytes;
             try
             {
-                bytes = await Http.GetByteArrayAsync(url);
+                bytes = await PictureDiskCache.GetAsync(url, () => Http.GetByteArrayAsync(url));
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or UriFormatException or InvalidOperationException)
             {
@@ -121,6 +121,7 @@ public static class ThumbnailLoader
             var bitmap = await DecodeThread.Run(() => Decode(bytes, width));
             if (bitmap is null)
             {
+                PictureDiskCache.Forget(url);
                 AppLog.Debug("Thumbnails", $"ThumbnailLoader: {url} could not be decoded");
                 return;
             }

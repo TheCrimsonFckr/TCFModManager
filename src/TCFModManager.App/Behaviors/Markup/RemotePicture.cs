@@ -107,7 +107,7 @@ public sealed class RemotePicture : Image
             try
             {
                 if (Url != url) return;
-                bytes = await Http.GetByteArrayAsync(url);
+                bytes = await PictureDiskCache.GetAsync(url, () => Http.GetByteArrayAsync(url));
             }
             catch (HttpRequestException ex) when (ex.StatusCode is { } status && (int)status is >= 400 and < 500 && (int)status is not (408 or 429))
             {
@@ -148,6 +148,7 @@ public sealed class RemotePicture : Image
 
         if (decoded is null)
         {
+            PictureDiskCache.Forget(url);
             if (Url != url) return;
             AppLog.Debug("Markup", $"picture {url} could not be read");
             Failed?.Invoke(this, EventArgs.Empty);

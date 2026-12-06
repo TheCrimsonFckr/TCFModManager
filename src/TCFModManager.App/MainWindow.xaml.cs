@@ -180,6 +180,9 @@ public partial class MainWindow : FluentWindow
             // How much memory the app holds, in the log (OPEN-88 MEM0).
             Services.MemoryLog.Start();
 
+            // Keeps the pictures kept on disk under 200 MB (OPEN-88 O7).
+            Behaviors.PictureDiskCache.TrimAtStart();
+
             // Puts back the mods of a Find the broken mod search the last run didn't finish (OPEN-54 N27).
             _ = AppServices.BrokenModFinder.RecoverAsync();
 

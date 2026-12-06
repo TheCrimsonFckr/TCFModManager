@@ -11,9 +11,27 @@ public sealed class ModCacheService(SpModApiClient spModApi)
 {
     private const int PageSize = 50; // sp-mod.com API's per_page max.
 
-    public async Task<List<Mod>> FetchAllAsync(
+    public Task<List<Mod>> FetchAllAsync(
         IProgress<(int Loaded, int? Total)>? progress = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default) =>
+        FetchAsync(null, progress, ct);
+
+    //
+    // OPEN-88 O8: only the listings sp-mod says changed since the day before since - publishing a
+    // version moves a listing's updated_at. Below-floor listings are kept in the answer, so a caller
+    // merging them can take out a listing that no longer reaches the floor.
+    //
+    public Task<List<Mod>> FetchChangedSinceAsync(DateTimeOffset since, CancellationToken ct = default)
+    {
+        var from = since.UtcDateTime.AddDays(-1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var to = DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        return FetchAsync($"{from},{to}", null, ct);
+    }
+
+    private async Task<List<Mod>> FetchAsync(
+        string? updatedBetween,
+        IProgress<(int Loaded, int? Total)>? progress,
+        CancellationToken ct)
     {
         var all = new List<Mod>();
         var seen = new HashSet<int>();
@@ -37,6 +55,7 @@ public sealed class ModCacheService(SpModApiClient spModApi)
                         Sort = "created_at",
                         Page = page,
                         PerPage = PageSize,
+                        FilterUpdatedBetween = updatedBetween,
                     },
                     ct).ConfigureAwait(false);
             }
@@ -57,7 +76,7 @@ public sealed class ModCacheService(SpModApiClient spModApi)
             failures = 0;
 
             var fresh = result.Data.Where(m => seen.Add(m.Id)).ToList();
-            var kept = fresh.Where(StillRunsOnASupportedRelease).ToList();
+            var kept = updatedBetween is null ? fresh.Where(StillRunsOnASupportedRelease).ToList() : fresh;
             dropped += fresh.Count - kept.Count;
             all.AddRange(kept);
             progress?.Report((all.Count, result.Meta?.Total));
@@ -72,7 +91,8 @@ public sealed class ModCacheService(SpModApiClient spModApi)
             await Task.Delay(150, ct).ConfigureAwait(false);
         }
 
-        AppLog.Info("Catalog", $"fetched {all.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}");
+        if (updatedBetween is null) AppLog.Info("Catalog", $"fetched {all.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}");
+        else AppLog.Info("Catalog", $"fetched {all.Count} mod(s) updated {updatedBetween}");
         return all;
     }
 
@@ -81,7 +101,7 @@ public sealed class ModCacheService(SpModApiClient spModApi)
     // <see cref="SptReleases.Floor"/>. Mods that only ever supported older releases are left out of
     // the catalog: nobody can install them, and they only pad out search and the version filter.
     // 
-    private static bool StillRunsOnASupportedRelease(Mod mod)
+    public static bool StillRunsOnASupportedRelease(Mod mod)
     {
         var versions = mod.Versions ?? [];
         if (versions.Count == 0) return true;

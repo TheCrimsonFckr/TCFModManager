@@ -17,7 +17,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     private static readonly TimeSpan ReadAgainAfter = TimeSpan.FromMinutes(20);
 
+    private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(1);
+
     private DateTimeOffset _catalogReadAt;
+    private DateTimeOffset _fullReadAt;
     private DateTimeOffset _lastBackgroundStart;
     private Task? _backgroundRead;
 
@@ -99,8 +102,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Debug("Catalog", $"RefreshAsync: live fetch done, {mods.Count} mods");
             AllMods = mods;
             MarkRead();
-            var readAt = _catalogReadAt = DateTimeOffset.UtcNow;
-            _ = Task.Run(() => _store.Save(mods, readAt), CancellationToken.None);
+            var readAt = _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
+            _ = Task.Run(() => _store.Save(mods, readAt, readAt), CancellationToken.None);
 
             // Replace the memoized task so future EnsureLoadedAsync calls see this fresh fetch.
             _loadTask = Task.FromResult(mods);
@@ -145,8 +148,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
         AllMods = patched;
         _loadTask = Task.FromResult(patched);
-        var readAt = _catalogReadAt;
-        _ = Task.Run(() => _store.Save(patched, readAt));
+        var (readAt, fullAt) = (_catalogReadAt, _fullReadAt);
+        _ = Task.Run(() => _store.Save(patched, readAt, fullAt));
 
         AppLog.Debug("Catalog", $"Patch: replaced {replaced} of {fresh.Count} fetched listings");
         return true;
@@ -168,8 +171,8 @@ public partial class ModCacheViewModel : LocalizedViewModel
         var grown = AllMods.Concat(added).ToList();
         AllMods = grown;
         _loadTask = Task.FromResult(grown);
-        var readAt = _catalogReadAt;
-        _ = Task.Run(() => _store.Save(grown, readAt));
+        var (readAt, fullAt) = (_catalogReadAt, _fullReadAt);
+        _ = Task.Run(() => _store.Save(grown, readAt, fullAt));
 
         AppLog.Debug("Catalog", $"AddNew: added {added.Count} new listings");
         return true;
@@ -192,6 +195,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AllMods = cached.Mods;
             SetLastRead(cached.FetchedAt);
             _catalogReadAt = cached.FetchedAt;
+            _fullReadAt = cached.FullReadAt ?? cached.FetchedAt;
             _backgroundRead = RefreshInBackgroundAsync(ct);
             return cached.Mods;
         }
@@ -214,10 +218,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Debug("Catalog", $"LoadAsync: live fetch done, {mods.Count} mods");
             AllMods = mods;
             MarkRead();
-            var readAt = _catalogReadAt = DateTimeOffset.UtcNow;
+            var readAt = _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
 
             // Save off the UI thread.
-            _ = Task.Run(() => _store.Save(mods, readAt), CancellationToken.None);
+            _ = Task.Run(() => _store.Save(mods, readAt, readAt), CancellationToken.None);
 
             return mods;
         }
@@ -234,13 +238,19 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
         try
         {
+            if (AllMods.Count > 0 && DateTimeOffset.UtcNow - _fullReadAt < FullReadEvery)
+            {
+                await ReadChangesAsync(ct).ConfigureAwait(false);
+                return;
+            }
+
             var fresh = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
             var changed = !SameListings(AllMods, fresh);
             AllMods = fresh;
             MarkRead();
             _loadTask = Task.FromResult(fresh);
-            _catalogReadAt = DateTimeOffset.UtcNow;
-            _store.Save(fresh, _catalogReadAt);
+            _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
+            _store.Save(fresh, _catalogReadAt, _fullReadAt);
 
             AppLog.Info("Catalog", $"background refresh: {fresh.Count} mods, {(changed ? "changed since the disk cache" : "unchanged")}");
             if (changed) RaiseCatalogChanged();
@@ -257,6 +267,54 @@ public partial class ModCacheViewModel : LocalizedViewModel
         {
             AppLog.Warn("Catalog", $"background refresh failed, keeping the disk cache: {ex.Message}");
         }
+    }
+
+    //
+    // OPEN-88 O8: between the daily full reads, only the listings updated since the last read are
+    // fetched and merged in - replaced where the catalog has them, added where it doesn't, and taken
+    // out where they no longer reach the SPT floor. Deleted listings and download counts catch up at
+    // the next full read.
+    //
+    private async Task ReadChangesAsync(CancellationToken ct)
+    {
+        var since = _catalogReadAt;
+        var readAt = DateTimeOffset.UtcNow;
+        var fresh = await _cacheService.FetchChangedSinceAsync(since, ct).ConfigureAwait(false);
+
+        var byId = fresh.GroupBy(m => m.Id).ToDictionary(g => g.Key, g => g.Last());
+        int replaced = 0, dropped = 0, releases = 0;
+        var merged = new List<Mod>(AllMods.Count + fresh.Count);
+
+        foreach (var mod in AllMods)
+        {
+            if (!byId.Remove(mod.Id, out var listing))
+            {
+                merged.Add(mod);
+                continue;
+            }
+
+            if (!ModCacheService.StillRunsOnASupportedRelease(listing))
+            {
+                dropped++;
+                continue;
+            }
+
+            if (ReleasesOf(listing) != ReleasesOf(mod)) releases++;
+            replaced++;
+            merged.Add(listing);
+        }
+
+        var added = byId.Values.Where(ModCacheService.StillRunsOnASupportedRelease).ToList();
+        merged.AddRange(added);
+
+        AllMods = merged;
+        MarkRead();
+        _loadTask = Task.FromResult(merged);
+        _catalogReadAt = readAt;
+        _store.Save(merged, readAt, _fullReadAt);
+
+        AppLog.Info("Catalog", $"background refresh, changes only: {fresh.Count} listing(s) read, {replaced} replaced ({releases} with new releases), {added.Count} added, {dropped} dropped below SPT {SptReleases.Floor}");
+        if (releases + added.Count + dropped > 0) RaiseCatalogChanged();
     }
 
     private static bool SameListings(IReadOnlyList<Mod> current, IReadOnlyList<Mod> fresh) =>
