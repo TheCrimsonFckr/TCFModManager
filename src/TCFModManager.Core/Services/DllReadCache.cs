@@ -167,8 +167,16 @@ internal static class DllReadCache
             try
             {
                 var entries = new List<StoredEntry>(Entries.Count);
+                var gone = 0;
                 foreach (var ((kind, path), entry) in Entries)
                 {
+                    if (!File.Exists(path))
+                    {
+                        Entries.TryRemove((kind, path), out _);
+                        gone++;
+                        continue;
+                    }
+
                     var json = entry.HasValue
                         ? JsonSerializer.SerializeToElement(entry.Value, entry.Value?.GetType() ?? typeof(object), Options)
                         : entry.Stored;
@@ -177,6 +185,7 @@ internal static class DllReadCache
                 }
 
                 SafeFile.Write(FilePath, stream => JsonSerializer.Serialize(stream, new StoredFile(FileVersion, entries), Options));
+                if (gone > 0) AppLog.Debug("Scan", $"DLL read cache: {entries.Count} kept, {gone} for files no longer there dropped");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
             {
