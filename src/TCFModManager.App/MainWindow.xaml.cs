@@ -25,6 +25,7 @@ public partial class MainWindow : FluentWindow
     public MainWindow()
     {
         InitializeComponent();
+        StartupTimeline.Mark(StartupPoint.WindowInitialized);
 
         WindowScaling.Attach(this);
         UiScaleKeys.UseSnackbars(RootSnackbarPresenter);
@@ -139,6 +140,7 @@ public partial class MainWindow : FluentWindow
 
         Loaded += (_, _) =>
         {
+            StartupTimeline.Mark(StartupPoint.WindowLoaded);
             HelpButtonToolTip();
 
             // The theme itself was applied at startup. This hooks up the two things that need a
@@ -150,20 +152,23 @@ public partial class MainWindow : FluentWindow
             // Installed when this launch came from clicking an update notification (§6), Browse
             // otherwise. Attached first, so a click landing from here on navigates by itself.
             AppNavigation.Attach(RootNavigationView);
+            StartupTimeline.Mark(StartupPoint.NavigationAttached);
             AppServices.Play.StartQuickPolling();
             AppServices.WebPages.Start();
             AppServices.DownloadQueue.RestoreRemembered();
+            StartupTimeline.Mark(StartupPoint.PollingAndDownloadsRestored);
             AppTray.ShowIcon();
             RootNavigationView.Navigate(AppNavigation.StartOnInstalled ? typeof(InstalledPage) : typeof(BrowsePage));
+            StartupTimeline.Mark(StartupPoint.StartPageNavigated);
 
             // Fire-and-forget: whether a newer build of this app exists on sp-mod.com has no
             // bearing on the window opening, and a failed check just leaves the banner down.
-            _ = AppServices.AppUpdate.CheckOnStartupAsync();
+            _ = StartupTimeline.Track(StartupPoint.AppUpdateCheck, AppServices.AppUpdate.CheckOnStartupAsync());
 
             // Same arrangement, same reason: a server that is off, unreachable or simply not
             // configured just leaves the Server Map item out of the sidebar, so nothing here is
             // worth holding the window open for.
-            _ = AppServices.ServerMap.ConnectOnStartupAsync();
+            _ = StartupTimeline.Track(StartupPoint.ServerMapConnect, AppServices.ServerMap.ConnectOnStartupAsync());
 
             // Closes the game when the server stops, if that is ticked on the Play page.
             Services.GameCloser.Start();
@@ -184,13 +189,14 @@ public partial class MainWindow : FluentWindow
             Behaviors.PictureDiskCache.TrimAtStart();
 
             // Puts back the mods of a Find the broken mod search the last run didn't finish (OPEN-54 N27).
-            _ = AppServices.BrokenModFinder.RecoverAsync();
+            _ = StartupTimeline.Track(StartupPoint.BrokenModRecovery, AppServices.BrokenModFinder.RecoverAsync());
 
             // Whether the sp-mod sign-in from last time still holds (OPEN-76).
-            _ = AppServices.SpModAccount.StartAsync();
+            _ = StartupTimeline.Track(StartupPoint.SpModSignInCheck, AppServices.SpModAccount.StartAsync());
 
             // A server already up as the app opens - left running last time, perhaps with no window.
             _ = SayServerAlreadyRunningAsync();
+            StartupTimeline.Mark(StartupPoint.WindowLoadedDone);
         };
 
         //

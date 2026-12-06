@@ -183,17 +183,22 @@ public partial class BrowseViewModel : LocalizedViewModel
         IsStartingUp = !HasLoadedResults;
         try
         {
+            StartupMark(StartupPoint.BrowseStarted);
             StartupStage = Strings.Browse_StageSptVersions;
             await AppServices.SptCatalog.EnsureLoadedAsync();
+            StartupMark(StartupPoint.BrowseSptVersions);
 
             StartupStage = Strings.Browse_StageCatalog;
             await AppServices.ModCache.EnsureLoadedAsync();
+            StartupMark(StartupPoint.BrowseCatalog);
 
             StartupStage = Strings.Browse_StageAddons;
             await AppServices.Addons.EnsureLoadedAsync();
+            StartupMark(StartupPoint.BrowseAddons);
 
             StartupStage = Strings.Browse_StageInstalled;
             await RefreshInstalledIndexAsync();
+            StartupMark(StartupPoint.BrowseInstalledIndex);
 
             AppLog.Debug("Browse", "SearchAsync: ModCache ready, applying filter");
             StartupStage = Strings.Browse_StageSorting;
@@ -201,6 +206,7 @@ public partial class BrowseViewModel : LocalizedViewModel
             EnsureCategoryOptionsBuilt();
             ApplyFilter();
             HasLoadedResults = true;
+            StartupMark(StartupPoint.BrowseFirstPage);
 
             //
             // Keeps the startup panel up until the first page of cards has been built and drawn
@@ -234,10 +240,16 @@ public partial class BrowseViewModel : LocalizedViewModel
         }
         finally
         {
+            if (IsStartingUp) StartupTimeline.Ready("Browse");
             IsBusy = false;
             IsStartingUp = false;
             AppLog.Debug("Browse", "SearchAsync: end");
         }
+    }
+
+    private void StartupMark(StartupPoint point)
+    {
+        if (IsStartingUp) StartupTimeline.Mark(point);
     }
 
     /// <summary>Forces a fresh fetch of the whole sp-mod.com catalog, bypassing any cache, then re-applies the current filters.</summary>

@@ -169,6 +169,7 @@ public partial class InstalledViewModel
     [RelayCommand]
     private async Task ScanAsync()
     {
+        var firstScan = !_hasScanned;
         _hasScanned = true;
 
         var installPath = AppServices.SptEnvironment.InstallPath;
@@ -201,6 +202,8 @@ public partial class InstalledViewModel
                 AppLog.Warn("Installed", $"catalog unavailable, listing the SPT folder only: {ex.GetType().Name}: {ex.Message}");
                 catalogUnavailable = true;
             }
+
+            if (firstScan) StartupTimeline.Mark(StartupPoint.InstalledCatalog);
 
             // Addon records written before slugs were stored (OPEN-31 R4).
             if (AppServices.Addons.AllAddons.Count > 0)
@@ -257,6 +260,8 @@ public partial class InstalledViewModel
 
                 return (found, built, dependencyGraph, pendingDownloads, foundConflicts, stamp);
             });
+
+            if (firstScan) StartupTimeline.Mark(StartupPoint.InstalledScanned);
 
             _fingerprint = fingerprint;
 
@@ -354,6 +359,7 @@ public partial class InstalledViewModel
             RefreshActiveView(CurrentPage);
             timer.Lap("view");
             AppLog.Debug("Installed", $"rescan: {timer}");
+            if (firstScan) StartupTimeline.Mark(StartupPoint.InstalledView);
 
             StatusMessage = _all.Count == 0
                 ? Text(Strings.Installed_NoModsFoundFormat, installPath)
@@ -366,6 +372,8 @@ public partial class InstalledViewModel
         {
             IsBusy = false;
         }
+
+        if (firstScan) StartupTimeline.ReadyWhenDrawn("Installed");
 
         await OfferDownloadConfirmationsAsync();
 

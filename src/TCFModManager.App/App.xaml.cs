@@ -21,6 +21,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        StartupTimeline.Mark(StartupPoint.OnStartup);
 
         //
         // First, before anything reads or writes Data\. A second launch from the same folder asks
@@ -30,6 +31,7 @@ public partial class App : Application
         // would open it even for a copy that is on its way out.
         //
         AppUpdateInstaller.WaitForPreviousCopy(e.Args);
+        StartupTimeline.Mark(StartupPoint.WaitedForPreviousCopy);
 
         var quickPlay = DesktopShortcut.IsQuickPlay(e.Args);
 
@@ -43,13 +45,17 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        StartupTimeline.Mark(StartupPoint.SingleInstanceClaimed);
 
         // TEMPORARY, ADDED IN v1.32.0 - DELETE WHEN THE APP LEAVES BETA, along with DataFolderMigration.
         // Gives an older build's folders and files their camelCase names (OPEN-74) before anything
         // reads them.
         DataFolderMigration.Run();
+        StartupTimeline.Mark(StartupPoint.DataFolderMigration);
 
         AppLog.Start($"{AppVersion.Current}, SPT install: {AppServices.SptEnvironment.InstallPath ?? "(not set)"}");
+        StartupTimeline.LogStarted();
+        StartupTimeline.Mark(StartupPoint.LogStarted);
 
         // Before the theme and before any string is read, so the first frame is drawn in the right
         // language rather than re-read a moment later.
@@ -60,6 +66,7 @@ public partial class App : Application
         _ = LocalizationService.Instance;
 
         ApplyElementLanguage();
+        StartupTimeline.Mark(StartupPoint.Language);
 
         // Before the main window exists, so it is painted in the right theme rather than repainted a
         // moment after it opens. Following the OS needs a real window and is set up in MainWindow.
@@ -77,6 +84,7 @@ public partial class App : Application
 
         // Animations at the display's refresh rate rather than WPF's default 60 (OPEN-26).
         Motion.ApplyFrameRate();
+        StartupTimeline.Mark(StartupPoint.ThemeAndBehaviours);
 
         // TEMPORARY, ADDED IN v1.5.0 - DELETE WHEN THE APP LEAVES BETA, along with the method
         // itself. Carries a pre-v1.5.0 LegacyConfigs folder from beside the exe into Data\. A no-op
@@ -88,6 +96,7 @@ public partial class App : Application
         // and into Data\ServerMap\, so a hand-deploy that replaces TCFModManager\ stops taking the
         // operator's key with it. A no-op unless this machine runs the server mod.
         ServerMapConfigFolder.MigrateLegacyFolder(new SettingsService().Load().SptInstallPath);
+        StartupTimeline.Mark(StartupPoint.OlderFolderMigrations);
 
         // So the install buttons know from the first frame whether they are skipping mod pages.
         AppServices.ModPageGate.Refresh();
@@ -96,10 +105,12 @@ public partial class App : Application
         // gaining one a moment after it opens.
         AppServices.FootprintGate.Refresh();
         AppServices.ServerPageGate.Refresh();
+        StartupTimeline.Mark(StartupPoint.PageGates);
 
         // Reports how a self-update went (the script doing the swap runs after the previous process
         // is gone, so its own log is the only record of it) and clears out the staged files.
         AppUpdateInstaller.SweepAfterStartup();
+        StartupTimeline.Mark(StartupPoint.AppUpdateSweep);
 
         var pruneInstall = SptInstallationService.ToGameRoot(new SettingsService().Load().SptInstallPath);
 
@@ -111,6 +122,7 @@ public partial class App : Application
             AppServices.InstallManifest.AdoptMovedInstall(pruneInstall);
             AppServices.ModInstall.RecoverInterruptedInstalls(pruneInstall);
         }
+        StartupTimeline.Mark(StartupPoint.InstallRecovery);
 
         // Removed mods whose time is up under Keep removed mods are deleted from the install's holding
         // folder (D27) - off the UI thread, since a large held mod takes a moment to delete.
@@ -153,10 +165,13 @@ public partial class App : Application
 
         // Before the window, so a launch that came from clicking a notification opens on Installed.
         UpdateToasts.Initialize(e.Args, new SettingsService().Load().UpdateNotifications.Enabled);
+        StartupTimeline.Mark(StartupPoint.UpdateToasts);
 
         var window = new MainWindow();
+        StartupTimeline.Mark(StartupPoint.WindowBuilt);
         MainWindow = window;
         window.Show();
+        StartupTimeline.Mark(StartupPoint.WindowShown);
 
         if (CrashFile.Take() is { } lastCrash)
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => OfferLastCrash(lastCrash));
@@ -169,6 +184,7 @@ public partial class App : Application
 
         // A no-op unless the page is on and the user agreed to report to this server (D9).
         AppServices.ServerMapReporter.Start();
+        StartupTimeline.Mark(StartupPoint.OnStartupDone);
     }
 
     private static void OfferLastCrash(LastCrash crash)
