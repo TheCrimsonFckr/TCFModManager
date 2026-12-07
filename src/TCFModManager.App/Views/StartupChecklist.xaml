@@ -46,7 +46,7 @@
                             <ui:SymbolIcon
                                 Symbol="Circle24"
                                 FontSize="18"
-                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                Foreground="{DynamicResource AppIconNeutralBrush}"
                                 Visibility="{Binding IsWaiting, Converter={StaticResource BoolToVis}}" />
                             <ui:ProgressRing
                                 Width="16"
@@ -56,17 +56,17 @@
                             <ui:SymbolIcon
                                 Symbol="CheckmarkCircle24"
                                 FontSize="18"
-                                Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                                Foreground="{DynamicResource AppIconSuccessBrush}"
                                 Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}" />
                             <ui:SymbolIcon
                                 Symbol="SubtractCircle24"
                                 FontSize="18"
-                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                Foreground="{DynamicResource AppIconNeutralBrush}"
                                 Visibility="{Binding IsSkipped, Converter={StaticResource BoolToVis}}" />
                             <ui:SymbolIcon
                                 Symbol="ErrorCircle24"
                                 FontSize="18"
-                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                Foreground="{DynamicResource AppIconCriticalBrush}"
                                 Visibility="{Binding IsFailed, Converter={StaticResource BoolToVis}}" />
                         </Grid>
 

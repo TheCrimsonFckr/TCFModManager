@@ -44,7 +44,7 @@
                 Margin="0,0,10,0"
                 VerticalAlignment="Center"
                 FontSize="18"
-                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                Foreground="{DynamicResource AppIconAccentBrush}"
                 Symbol="ArrowDownload24" />
 
             <TextBlock

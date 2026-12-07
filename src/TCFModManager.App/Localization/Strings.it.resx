@@ -12805,4 +12805,34 @@ Fai clic per mostrarle.</value>
   <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
     <value>{0} mod con configurazioni, {1} prese</value>
   </data>
+  <data name="ThemeEditor_SectionIcons" xml:space="preserve">
+    <value>Icone</value>
+  </data>
+  <data name="ThemeEditor_IconSameAsFormat" xml:space="preserve">
+    <value>Come {0}</value>
+  </data>
+  <data name="ThemeEditor_ColourIconSuccess" xml:space="preserve">
+    <value>Icone OK</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCaution" xml:space="preserve">
+    <value>Icone di avviso</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCritical" xml:space="preserve">
+    <value>Icone di problema</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAttention" xml:space="preserve">
+    <value>Icone informative</value>
+  </data>
+  <data name="ThemeEditor_ColourIconNeutral" xml:space="preserve">
+    <value>Icone neutre</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAccent" xml:space="preserve">
+    <value>Icone in evidenza (puntine)</value>
+  </data>
+  <data name="ThemeEditor_ColourIconFollowed" xml:space="preserve">
+    <value>Icone dei seguiti (stella, autore)</value>
+  </data>
+  <data name="Follow_AuthorIconToolTip" xml:space="preserve">
+    <value>Segui questo autore</value>
+  </data>
 </root>

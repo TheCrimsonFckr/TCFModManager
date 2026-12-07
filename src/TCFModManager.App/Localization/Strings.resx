@@ -15702,4 +15702,37 @@ Click to show them.</value>
   <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
     <value>{0} mods with configs, {1} taken</value>
   </data>
+  <data name="ThemeEditor_SectionIcons" xml:space="preserve">
+    <value>Icons</value>
+    <comment>Theme editor section: icon colours, each following another colour until set.</comment>
+  </data>
+  <data name="ThemeEditor_IconSameAsFormat" xml:space="preserve">
+    <value>Same as {0}</value>
+    <comment>Placeholder in an unset icon colour box. {0} is the colour's name it follows, e.g. ThemeEditor_ColourSuccess.</comment>
+  </data>
+  <data name="ThemeEditor_ColourIconSuccess" xml:space="preserve">
+    <value>OK icons</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCaution" xml:space="preserve">
+    <value>Warning icons</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCritical" xml:space="preserve">
+    <value>Problem icons</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAttention" xml:space="preserve">
+    <value>Information icons</value>
+  </data>
+  <data name="ThemeEditor_ColourIconNeutral" xml:space="preserve">
+    <value>Neutral icons</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAccent" xml:space="preserve">
+    <value>Highlight icons (pins)</value>
+  </data>
+  <data name="ThemeEditor_ColourIconFollowed" xml:space="preserve">
+    <value>Followed icons (star, author)</value>
+  </data>
+  <data name="Follow_AuthorIconToolTip" xml:space="preserve">
+    <value>You follow this author</value>
+    <comment>Tooltip on the person icon beside a card's title when you follow its author.</comment>
+  </data>
 </root>

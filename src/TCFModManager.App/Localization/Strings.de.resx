@@ -12805,4 +12805,34 @@ Klicken, um sie anzuzeigen.</value>
   <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
     <value>{0} Mods mit Konfigurationen, {1} übernommen</value>
   </data>
+  <data name="ThemeEditor_SectionIcons" xml:space="preserve">
+    <value>Symbole</value>
+  </data>
+  <data name="ThemeEditor_IconSameAsFormat" xml:space="preserve">
+    <value>Wie {0}</value>
+  </data>
+  <data name="ThemeEditor_ColourIconSuccess" xml:space="preserve">
+    <value>OK-Symbole</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCaution" xml:space="preserve">
+    <value>Warnsymbole</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCritical" xml:space="preserve">
+    <value>Problemsymbole</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAttention" xml:space="preserve">
+    <value>Infosymbole</value>
+  </data>
+  <data name="ThemeEditor_ColourIconNeutral" xml:space="preserve">
+    <value>Neutrale Symbole</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAccent" xml:space="preserve">
+    <value>Hervorhebungssymbole (Pins)</value>
+  </data>
+  <data name="ThemeEditor_ColourIconFollowed" xml:space="preserve">
+    <value>Gefolgt-Symbole (Stern, Autor)</value>
+  </data>
+  <data name="Follow_AuthorIconToolTip" xml:space="preserve">
+    <value>Du folgst diesem Autor</value>
+  </data>
 </root>

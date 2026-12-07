@@ -280,7 +280,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="18"
                                         Symbol="ErrorCircle24"
-                                        Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        Foreground="{DynamicResource AppIconCriticalBrush}" />
                                     <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Title}" />
                                 </StackPanel>
                                 <TextBlock

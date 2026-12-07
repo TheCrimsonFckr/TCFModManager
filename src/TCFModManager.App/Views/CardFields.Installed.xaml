@@ -148,7 +148,7 @@
             FontSize="14"
             Margin="0,0,6,0"
             VerticalAlignment="Center"
-            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+            Foreground="{DynamicResource AppIconAccentBrush}"
             ToolTip="{loc:Str Common_PinnedToolTip}"
             Visibility="{Binding IsPinned, Converter={StaticResource CardBoolToVis}}" />
     </DataTemplate>
@@ -387,7 +387,7 @@
                     <ui:SymbolIcon
                         Symbol="Pin24"
                         FontSize="14"
-                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                        Foreground="{DynamicResource AppIconAccentBrush}"
                         ToolTip="{loc:Str Common_PinnedToolTip}"
                         Visibility="{Binding IsPinned, Converter={StaticResource CardBoolToVis}}" />
                 </Border>
@@ -426,10 +426,14 @@
                 VerticalAlignment="Top"
                 MinHeight="{Binding (controls:CardLayoutScope.Layout).HeaderMinHeight, RelativeSource={RelativeSource Self}, FallbackValue=92}">
                 <DockPanel>
-                    <ui:SymbolIcon
-                        DockPanel.Dock="Left"
-                        Style="{StaticResource FollowedStar}"
-                        Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedAuthorIcon}"
+                            Visibility="{Binding IsAuthorFollowed, Converter={StaticResource CardBoolToVis}}" />
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedStar}"
+                            Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    </StackPanel>
                     <TextBlock
                         FontSize="{DynamicResource CardTitleFontSize}"
                         FontWeight="SemiBold"
@@ -479,10 +483,14 @@
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                 <DockPanel>
-                    <ui:SymbolIcon
-                        DockPanel.Dock="Left"
-                        Style="{StaticResource FollowedStar}"
-                        Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedAuthorIcon}"
+                            Visibility="{Binding IsAuthorFollowed, Converter={StaticResource CardBoolToVis}}" />
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedStar}"
+                            Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    </StackPanel>
                     <TextBlock
                         FontSize="{DynamicResource CardTitleFontSize}"
                         FontWeight="SemiBold"
@@ -593,7 +601,7 @@
                     FontSize="12"
                     Margin="0,1,0,0"
                     HorizontalAlignment="Center"
-                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                    Foreground="{DynamicResource AppIconAccentBrush}"
                     ToolTip="{loc:Str Common_PinnedToolTip}"
                     Visibility="{Binding IsPinned, Converter={StaticResource CardBoolToVis}}" />
                 </Border>

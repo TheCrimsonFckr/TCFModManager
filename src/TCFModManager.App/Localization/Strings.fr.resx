@@ -12805,4 +12805,34 @@ Cliquez pour les afficher.</value>
   <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
     <value>{0} mods avec des configurations, {1} pris</value>
   </data>
+  <data name="ThemeEditor_SectionIcons" xml:space="preserve">
+    <value>Icônes</value>
+  </data>
+  <data name="ThemeEditor_IconSameAsFormat" xml:space="preserve">
+    <value>Comme {0}</value>
+  </data>
+  <data name="ThemeEditor_ColourIconSuccess" xml:space="preserve">
+    <value>Icônes OK</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCaution" xml:space="preserve">
+    <value>Icônes d'avertissement</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCritical" xml:space="preserve">
+    <value>Icônes de problème</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAttention" xml:space="preserve">
+    <value>Icônes d'information</value>
+  </data>
+  <data name="ThemeEditor_ColourIconNeutral" xml:space="preserve">
+    <value>Icônes neutres</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAccent" xml:space="preserve">
+    <value>Icônes de mise en avant (épingles)</value>
+  </data>
+  <data name="ThemeEditor_ColourIconFollowed" xml:space="preserve">
+    <value>Icônes de suivi (étoile, auteur)</value>
+  </data>
+  <data name="Follow_AuthorIconToolTip" xml:space="preserve">
+    <value>Vous suivez cet auteur</value>
+  </data>
 </root>

@@ -112,6 +112,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         };
         AppServices.Followed.Changed += (_, _) =>
         {
+            foreach (var card in Results) card.RefreshFollowed();
             if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
         };
 

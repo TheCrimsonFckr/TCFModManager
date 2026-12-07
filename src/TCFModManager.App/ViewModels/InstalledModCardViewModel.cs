@@ -594,7 +594,13 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     // OPEN-87 Part D: the star beside the title.
     public bool IsFollowed => ModId is { } id && AppServices.FollowedMods.IsFollowing(id, IsAddon);
 
-    public void RefreshFollowed() => OnPropertyChanged(nameof(IsFollowed));
+    public bool IsAuthorFollowed => AppServices.Followed.IsFollowing(AuthorId);
+
+    public void RefreshFollowed()
+    {
+        OnPropertyChanged(nameof(IsFollowed));
+        OnPropertyChanged(nameof(IsAuthorFollowed));
+    }
 
     public string PinLabel => IsPinned ? Strings.Installed_Unpin : Strings.Installed_Pin;
 

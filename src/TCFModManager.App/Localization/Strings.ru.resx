@@ -13323,4 +13323,34 @@
   <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
     <value>{0} мода с конфигами, взято: {1}</value>
   </data>
+  <data name="ThemeEditor_SectionIcons" xml:space="preserve">
+    <value>Значки</value>
+  </data>
+  <data name="ThemeEditor_IconSameAsFormat" xml:space="preserve">
+    <value>Как «{0}»</value>
+  </data>
+  <data name="ThemeEditor_ColourIconSuccess" xml:space="preserve">
+    <value>Значки «в порядке»</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCaution" xml:space="preserve">
+    <value>Значки предупреждения</value>
+  </data>
+  <data name="ThemeEditor_ColourIconCritical" xml:space="preserve">
+    <value>Значки проблем</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAttention" xml:space="preserve">
+    <value>Информационные значки</value>
+  </data>
+  <data name="ThemeEditor_ColourIconNeutral" xml:space="preserve">
+    <value>Нейтральные значки</value>
+  </data>
+  <data name="ThemeEditor_ColourIconAccent" xml:space="preserve">
+    <value>Выделяющие значки (закрепление)</value>
+  </data>
+  <data name="ThemeEditor_ColourIconFollowed" xml:space="preserve">
+    <value>Значки отслеживания (звезда, автор)</value>
+  </data>
+  <data name="Follow_AuthorIconToolTip" xml:space="preserve">
+    <value>Вы отслеживаете этого автора</value>
+  </data>
 </root>

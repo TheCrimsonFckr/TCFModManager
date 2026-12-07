@@ -111,7 +111,7 @@
                     Margin="6,0,0,0"
                     VerticalAlignment="Center"
                     Symbol="ErrorCircle24"
-                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                    Foreground="{DynamicResource AppIconCriticalBrush}"
                     ToolTip="{loc:Str Configs_ColorToolTip}"
                     Visibility="{Binding IsColorValid, Converter={StaticResource FalseToVisible}}" />
             </StackPanel>

@@ -210,10 +210,14 @@
 
             <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">
                 <DockPanel>
-                    <ui:SymbolIcon
-                        DockPanel.Dock="Left"
-                        Style="{StaticResource FollowedStar}"
-                        Visibility="{Binding IsFollowed, Converter={StaticResource BrowseCardBoolToVis}}" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedAuthorIcon}"
+                            Visibility="{Binding IsAuthorFollowed, Converter={StaticResource BrowseCardBoolToVis}}" />
+                        <ui:SymbolIcon
+                            Style="{StaticResource FollowedStar}"
+                            Visibility="{Binding IsFollowed, Converter={StaticResource BrowseCardBoolToVis}}" />
+                    </StackPanel>
                     <TextBlock
                         Text="{Binding Name}"
                         FontSize="{DynamicResource CardTitleFontSize}"

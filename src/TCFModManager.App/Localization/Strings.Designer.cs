@@ -4279,4 +4279,14 @@ internal static class Strings
     internal static string ModLists_ImportedTitle => LocalizationService.Get("ModLists_ImportedTitle");
     internal static string ModLists_ListConfigsSummary(int count, params object?[] values) =>
         LocalizationService.Plural("ModLists_ListConfigsSummary", count, values);
+    internal static string ThemeEditor_SectionIcons => LocalizationService.Get("ThemeEditor_SectionIcons");
+    internal static string ThemeEditor_IconSameAsFormat => LocalizationService.Get("ThemeEditor_IconSameAsFormat");
+    internal static string ThemeEditor_ColourIconSuccess => LocalizationService.Get("ThemeEditor_ColourIconSuccess");
+    internal static string ThemeEditor_ColourIconCaution => LocalizationService.Get("ThemeEditor_ColourIconCaution");
+    internal static string ThemeEditor_ColourIconCritical => LocalizationService.Get("ThemeEditor_ColourIconCritical");
+    internal static string ThemeEditor_ColourIconAttention => LocalizationService.Get("ThemeEditor_ColourIconAttention");
+    internal static string ThemeEditor_ColourIconNeutral => LocalizationService.Get("ThemeEditor_ColourIconNeutral");
+    internal static string ThemeEditor_ColourIconAccent => LocalizationService.Get("ThemeEditor_ColourIconAccent");
+    internal static string ThemeEditor_ColourIconFollowed => LocalizationService.Get("ThemeEditor_ColourIconFollowed");
+    internal static string Follow_AuthorIconToolTip => LocalizationService.Get("Follow_AuthorIconToolTip");
 }

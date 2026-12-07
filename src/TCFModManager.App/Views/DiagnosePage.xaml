@@ -244,7 +244,7 @@
                                     Margin="0,1,6,0"
                                     VerticalAlignment="Top"
                                     FontSize="14"
-                                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                    Foreground="{DynamicResource AppIconCautionBrush}"
                                     Symbol="Warning24" />
                                 <TextBlock
                                     FontSize="12"
@@ -412,7 +412,7 @@
                                 Margin="0,1,6,0"
                                 VerticalAlignment="Top"
                                 FontSize="14"
-                                Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                Foreground="{DynamicResource AppIconCautionBrush}"
                                 Symbol="Warning24" />
                             <TextBlock
                                 FontSize="12"

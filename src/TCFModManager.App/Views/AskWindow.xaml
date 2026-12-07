@@ -146,7 +146,7 @@
                         VerticalAlignment="Top"
                         FontSize="20"
                         Symbol="Warning24"
-                        Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+                        Foreground="{DynamicResource AppIconCautionBrush}" />
                     <TextBox
                         x:Name="WarningText"
                         Grid.Column="1"

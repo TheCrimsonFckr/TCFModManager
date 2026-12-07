@@ -44,6 +44,20 @@ public class ThemeFileTests
     }
 
     [Fact]
+    public void WriteThenRead_KeepsIconColours()
+    {
+        var original = Steam();
+        original.Colors = original.Colors with { IconCaution = ThemeColor.Parse("#FFC82C"), IconFollowed = ThemeColor.Parse("#FFD400") };
+
+        var read = ThemeFile.Read(ThemeFile.Write(original));
+
+        Assert.True(read.Succeeded);
+        Assert.Equal(ThemeColor.Parse("#FFC82C"), read.Theme!.Colors.IconCaution);
+        Assert.Equal(ThemeColor.Parse("#FFD400"), read.Theme.Colors.IconFollowed);
+        Assert.Null(read.Theme.Colors.IconSuccess);
+    }
+
+    [Fact]
     public void WriteThenRead_KeepsAccentShadesSetByHand()
     {
         var original = Steam();

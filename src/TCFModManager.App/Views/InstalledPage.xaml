@@ -1300,7 +1300,7 @@
                                                                 FontSize="12"
                                                                 Margin="0,1,0,0"
                                                                 HorizontalAlignment="Center"
-                                                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                                Foreground="{DynamicResource AppIconAccentBrush}"
                                                                 ToolTip="{loc:Str Common_PinnedToolTip}"
                                                                 Visibility="{Binding IsPinned, Converter={StaticResource BoolToVis}}" />
                                                             </Border>

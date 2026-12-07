@@ -175,6 +175,7 @@ public partial class InstalledViewModel : LocalizedViewModel
         // OPEN-87 Part D: following an author or a mod changes what the two follow filters match.
         AppServices.Followed.Changed += (_, _) =>
         {
+            foreach (var card in _all) card.RefreshFollowed();
             if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
         };
         AppServices.FollowedMods.Changed += (_, _) =>

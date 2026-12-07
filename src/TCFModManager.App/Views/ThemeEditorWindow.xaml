@@ -130,7 +130,7 @@
                     Margin="8,0,0,0"
                     HorizontalAlignment="Left"
                     Symbol="Warning24"
-                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Foreground="{DynamicResource AppIconCautionBrush}"
                     ToolTip="{loc:Str ThemeEditor_InvalidColour}"
                     Visibility="{Binding IsInvalid, Converter={StaticResource BoolToVis}}" />
             </Grid>
@@ -242,7 +242,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
-                            <ui:SymbolIcon Symbol="Warning24" FontSize="14" Margin="0,0,6,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+                            <ui:SymbolIcon Symbol="Warning24" FontSize="14" Margin="0,0,6,0" Foreground="{DynamicResource AppIconCautionBrush}" />
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}" />
                         </StackPanel>
                     </DataTemplate>

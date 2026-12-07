@@ -89,4 +89,21 @@ public sealed record ThemeColors
     public ThemeColor? FootprintDisk { get; init; }
 
     public ThemeColor? FootprintNeutral { get; init; }
+
+    // Icons, apart from the colours they followed before (Chris, 2026-12-07). Unset, each follows
+    // that colour: status icons the status colours, IconNeutral the tertiary text, IconAccent the
+    // accent text, and IconFollowed (the star and a followed author) Caution.
+    public ThemeColor? IconSuccess { get; init; }
+
+    public ThemeColor? IconCaution { get; init; }
+
+    public ThemeColor? IconCritical { get; init; }
+
+    public ThemeColor? IconAttention { get; init; }
+
+    public ThemeColor? IconNeutral { get; init; }
+
+    public ThemeColor? IconAccent { get; init; }
+
+    public ThemeColor? IconFollowed { get; init; }
 }

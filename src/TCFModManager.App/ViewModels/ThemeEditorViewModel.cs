@@ -244,6 +244,14 @@ public sealed partial class ThemeEditorViewModel : LocalizedViewModel
                 (nameof(Strings.ThemeEditor_ColourFootprintStartup), nameof(ThemeColors.FootprintStartup)),
                 (nameof(Strings.ThemeEditor_ColourFootprintDisk), nameof(ThemeColors.FootprintDisk)),
                 (nameof(Strings.ThemeEditor_ColourFootprintNeutral), nameof(ThemeColors.FootprintNeutral))),
+            Group(nameof(Strings.ThemeEditor_SectionIcons),
+                (nameof(Strings.ThemeEditor_ColourIconSuccess), nameof(ThemeColors.IconSuccess)),
+                (nameof(Strings.ThemeEditor_ColourIconCaution), nameof(ThemeColors.IconCaution)),
+                (nameof(Strings.ThemeEditor_ColourIconCritical), nameof(ThemeColors.IconCritical)),
+                (nameof(Strings.ThemeEditor_ColourIconAttention), nameof(ThemeColors.IconAttention)),
+                (nameof(Strings.ThemeEditor_ColourIconNeutral), nameof(ThemeColors.IconNeutral)),
+                (nameof(Strings.ThemeEditor_ColourIconAccent), nameof(ThemeColors.IconAccent)),
+                (nameof(Strings.ThemeEditor_ColourIconFollowed), nameof(ThemeColors.IconFollowed))),
         ];
 
         RefreshStartOptions();
@@ -412,11 +420,53 @@ public sealed partial class ThemeEditorViewModel : LocalizedViewModel
         foreach (var row in _rows)
         {
             var own = (ThemeColor?)row.Property!.GetValue(_working.Colors);
+
+            if (IconFollows.TryGetValue(row.Property.Name, out var follows))
+            {
+                row.Load(own, FollowedColour(follows.Property, fallback), Text(Strings.ThemeEditor_IconSameAsFormat, LocalizationService.Get(follows.Label)));
+                continue;
+            }
+
             var basis = (ThemeColor?)row.Property.GetValue(fallback)
                 ?? (footprint.TryGetValue(row.Property.Name, out var f) ? f : null);
 
             row.Load(own, basis, basis?.ToString() ?? "");
         }
+    }
+
+    // What each icon colour follows while the theme leaves it unset: a colour of the theme (null for the accent) and its label.
+    private static readonly Dictionary<string, (string? Property, string Label)> IconFollows = new(StringComparer.Ordinal)
+    {
+        [nameof(ThemeColors.IconSuccess)] = (nameof(ThemeColors.Success), nameof(Strings.ThemeEditor_ColourSuccess)),
+        [nameof(ThemeColors.IconCaution)] = (nameof(ThemeColors.Caution), nameof(Strings.ThemeEditor_ColourCaution)),
+        [nameof(ThemeColors.IconCritical)] = (nameof(ThemeColors.Critical), nameof(Strings.ThemeEditor_ColourCritical)),
+        [nameof(ThemeColors.IconAttention)] = (nameof(ThemeColors.Attention), nameof(Strings.ThemeEditor_ColourAttention)),
+        [nameof(ThemeColors.IconNeutral)] = (nameof(ThemeColors.TextTertiary), nameof(Strings.ThemeEditor_ColourTextTertiary)),
+        [nameof(ThemeColors.IconAccent)] = (null, nameof(Strings.ThemeEditor_ColourAccent)),
+        [nameof(ThemeColors.IconFollowed)] = (nameof(ThemeColors.Caution), nameof(Strings.ThemeEditor_ColourCaution)),
+    };
+
+    private ThemeColor? FollowedColour(string? property, ThemeColors fallback)
+    {
+        if (property is null) return _working.Accent ?? _working.AccentShades?.Primary;
+
+        var info = ColourProperties.Single(p => p.Name == property);
+        return (ThemeColor?)info.GetValue(_working.Colors) ?? (ThemeColor?)info.GetValue(fallback);
+    }
+
+    private void RefreshIconRows()
+    {
+        var fallback = ThemeMath.BaseColors(_working.Base);
+        var wasLoading = _loading;
+        _loading = true;
+
+        foreach (var row in _rows.Where(r => IconFollows.ContainsKey(r.Property!.Name)))
+        {
+            var follows = IconFollows[row.Property!.Name];
+            row.Load(row.Value, FollowedColour(follows.Property, fallback), Text(Strings.ThemeEditor_IconSameAsFormat, LocalizationService.Get(follows.Label)));
+        }
+
+        _loading = wasLoading;
     }
 
     private static Dictionary<string, ThemeColor> FootprintDefaults()
@@ -472,6 +522,8 @@ public sealed partial class ThemeEditorViewModel : LocalizedViewModel
             row.Property!.SetValue(copy, row.Value);
             _working.Colors = copy;
         }
+
+        if (!IconFollows.ContainsKey(row.Property?.Name ?? "")) RefreshIconRows();
 
         MarkChanged();
     }

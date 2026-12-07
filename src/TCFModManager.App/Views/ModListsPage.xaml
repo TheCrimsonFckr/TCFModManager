@@ -173,7 +173,7 @@
                                     FontSize="14"
                                     Margin="0,0,6,0"
                                     VerticalAlignment="Center"
-                                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                    Foreground="{DynamicResource AppIconAccentBrush}"
                                     ToolTip="{loc:Str Common_PinnedToolTip}"
                                     Visibility="{Binding IsPinnedHere, Converter={StaticResource BoolToVis}}" />
 
@@ -455,7 +455,7 @@
                                 FontSize="16"
                                 Margin="0,0,6,0"
                                 VerticalAlignment="Center"
-                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                Foreground="{DynamicResource AppIconAccentBrush}"
                                 ToolTip="{loc:Str Common_PinnedToolTip}"
                                 Visibility="{Binding IsPinnedHere, Converter={StaticResource BoolToVis}}" />
 
@@ -1446,7 +1446,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Symbol="ArrowSync24"
-                                        Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+                                        Foreground="{DynamicResource AppIconCautionBrush}" />
                                     <TextBlock
                                         Margin="6,0,10,0"
                                         VerticalAlignment="Center"
@@ -1492,7 +1492,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Symbol="Info24"
-                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                        Foreground="{DynamicResource AppIconAccentBrush}" />
                                     <TextBlock
                                         Margin="6,0,10,0"
                                         VerticalAlignment="Center"

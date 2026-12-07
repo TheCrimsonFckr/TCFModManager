@@ -50,7 +50,7 @@
                     VerticalAlignment="Top"
                     FontSize="20"
                     Symbol="Warning24"
-                    Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+                    Foreground="{DynamicResource AppIconCautionBrush}" />
                 <StackPanel Grid.Column="1">
                     <TextBlock Style="{StaticResource ReportText}" FontWeight="SemiBold" Text="{Binding Warning}" />
                     <TextBlock

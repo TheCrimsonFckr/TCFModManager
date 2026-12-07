@@ -148,25 +148,25 @@
                 the coloured states need a trigger.
             -->
             <Style x:Key="StatusIcon" TargetType="ui:SymbolIcon">
-                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AppIconNeutralBrush}" />
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding Status}" Value="Installed">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconSuccessBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="UpdateAvailable">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="NotInstalled">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCriticalBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="Conflict">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCriticalBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="TooNew">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Status}" Value="InstalledAnyway">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -179,22 +179,22 @@
             <Style x:Key="WorstStatusIcon" TargetType="ui:SymbolIcon" BasedOn="{StaticResource StatusIcon}">
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding Worst}" Value="Installed">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconSuccessBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Worst}" Value="UpdateAvailable">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Worst}" Value="NotInstalled">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCriticalBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Worst}" Value="Conflict">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCriticalBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Worst}" Value="TooNew">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Worst}" Value="InstalledAnyway">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -258,16 +258,16 @@
                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding Tone}" Value="Good">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconSuccessBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Tone}" Value="Warn">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCautionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Tone}" Value="Disabled">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconAttentionBrush}" />
                     </DataTrigger>
                     <DataTrigger Binding="{Binding Tone}" Value="Bad">
-                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource AppIconCriticalBrush}" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -817,7 +817,7 @@
                                         ToolTip="{loc:Str Filter_UnpinToolTip}"
                                         Command="{Binding FilterPins.ToggleCommand}"
                                         CommandParameter="{Binding (behaviors:FilterPin.Section), RelativeSource={RelativeSource TemplatedParent}}">
-                                        <ui:SymbolIcon Symbol="Pin24" Filled="True" FontSize="14" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                        <ui:SymbolIcon Symbol="Pin24" Filled="True" FontSize="14" Foreground="{DynamicResource AppIconAccentBrush}" />
                                     </ui:Button>
                                 </Grid>
                                 <ContentPresenter
@@ -916,7 +916,7 @@
                                                 <ui:SymbolIcon
                                                     Symbol="Checkmark16"
                                                     FontSize="14"
-                                                    Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                    Foreground="{DynamicResource AppIconAccentBrush}"
                                                     Visibility="{Binding IsActive, Converter={StaticResource PresetBoolToVis}}" />
                                             </Grid>
                                             <TextBlock
@@ -1133,10 +1133,15 @@
                 <Setter Property="Symbol" Value="Star24" />
                 <Setter Property="Filled" Value="True" />
                 <Setter Property="FontSize" Value="14" />
-                <Setter Property="Margin" Value="0,0,5,0" />
+                <Setter Property="Margin" Value="6,0,0,0" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AppIconFollowedBrush}" />
                 <Setter Property="ToolTip" Value="{loc:Str Follow_StarToolTip}" />
+            </Style>
+
+            <Style x:Key="FollowedAuthorIcon" TargetType="ui:SymbolIcon" BasedOn="{StaticResource FollowedStar}">
+                <Setter Property="Symbol" Value="PersonStar24" />
+                <Setter Property="ToolTip" Value="{loc:Str Follow_AuthorIconToolTip}" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>

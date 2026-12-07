@@ -95,7 +95,13 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
     // OPEN-87 Part D.
     public bool IsFollowed => AppServices.FollowedMods.IsFollowing(Mod.Id, isAddon: false);
 
-    public void RefreshFollowed() => OnPropertyChanged(nameof(IsFollowed));
+    public bool IsAuthorFollowed => AppServices.Followed.IsByFollowed(Mod);
+
+    public void RefreshFollowed()
+    {
+        OnPropertyChanged(nameof(IsFollowed));
+        OnPropertyChanged(nameof(IsAuthorFollowed));
+    }
 
     // The card's install status, using the same vocabulary and icons as the Installed and
     // Dependencies pages.

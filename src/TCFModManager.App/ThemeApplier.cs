@@ -46,6 +46,34 @@ internal static class ThemeApplier
 
     public static ThemeDefinition? Active { get; private set; }
 
+    // Each icon brush, the theme colour that sets it, and the brush it follows when that is unset.
+    private static readonly (string Key, Func<ThemeColors, ThemeColor?> Own, string Follows)[] IconBrushes =
+    [
+        ("AppIconSuccessBrush", c => c.IconSuccess, "SystemFillColorSuccessBrush"),
+        ("AppIconCautionBrush", c => c.IconCaution, "SystemFillColorCautionBrush"),
+        ("AppIconCriticalBrush", c => c.IconCritical, "SystemFillColorCriticalBrush"),
+        ("AppIconAttentionBrush", c => c.IconAttention, "SystemFillColorAttentionBrush"),
+        ("AppIconNeutralBrush", c => c.IconNeutral, "TextFillColorTertiaryBrush"),
+        ("AppIconAccentBrush", c => c.IconAccent, "AccentTextFillColorPrimaryBrush"),
+        ("AppIconFollowedBrush", c => c.IconFollowed, "SystemFillColorCautionBrush"),
+    ];
+
+    //
+    // Run last after every theme change: an icon colour the theme doesn't set copies the brush it
+    // follows as that brush is now.
+    //
+    public static void WriteIcons()
+    {
+        if (Application.Current is not { } app) return;
+
+        var own = Active?.Colors;
+        foreach (var (key, ownOf, follows) in IconBrushes)
+        {
+            if (own is not null && ownOf(own) is { } color) app.Resources[key] = FrozenBrush(color);
+            else if (app.TryFindResource(follows) is Brush brush) app.Resources[key] = brush;
+        }
+    }
+
     public static void Apply(ThemeDefinition theme)
     {
         if (Application.Current is not { } app) return;
