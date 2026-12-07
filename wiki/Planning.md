@@ -95,4 +95,5 @@
 - History of every change to your mods, and putting them back as they were at any point - *Planned*
 - Moving to a new SPT install - bring your mods, at versions that fit, and their settings across - *Planned*
 - Copies of your character from a friend's Fika server, kept on your PC - *Planned*
+- Proton - confirming it on a real Proton / Steam Deck setup (Linux under Wine shipped in 1.28.0) - Proton testers welcome
 - More ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues)

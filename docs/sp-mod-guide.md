@@ -105,6 +105,11 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 
 ## Planning
 
+- Addons as their own cards on Browse, showing only addons on Browse or Installed, and endorsing and reacting to addons from the app
+- Mods whose download holds more than one edition (LiveRaid's Single and Online) - pick the edition once and the app remembers it (in progress)
+- History of every change to your mods, and putting them back as they were at any point
+- Moving to a new SPT install - bring your mods, at versions that fit, and their settings across
+- Copies of your character from a friend's Fika server, kept on your PC
 - Proton - confirming it on a real Proton / Steam Deck setup. Linux under Wine shipped in 1.28.0; Proton testers welcome
 
 Ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues).
