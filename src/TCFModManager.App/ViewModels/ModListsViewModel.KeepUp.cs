@@ -27,6 +27,7 @@ public partial class ModListsViewModel
     private async Task KeepUpNowAsync()
     {
         if (Selected?.List is not { } list) return;
+        if (AppServices.ServerMap.List is { } served && served.Id == list.Id) list = served;
 
         ClearPlan();
         await AppServices.ServerAutoUpdate.RunNowAsync(list);
@@ -41,6 +42,16 @@ public partial class ModListsViewModel
     {
         if (e.PropertyName is null or "" or nameof(ServerMapGateViewModel.KeepUpWithServer) or nameof(ServerMapGateViewModel.List))
             OnPropertyChanged(nameof(SelectionIsKeptUp));
+
+        if (e.PropertyName == nameof(ServerMapGateViewModel.List)
+            && !IsBusy
+            && AppServices.ServerMap.List is { } served
+            && Selected?.List is { } shown
+            && shown.Id == served.Id
+            && shown.Revision != served.Revision)
+        {
+            Refresh(served.Id);
+        }
     }
 
     [RelayCommand]

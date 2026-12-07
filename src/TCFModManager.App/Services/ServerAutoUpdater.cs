@@ -242,7 +242,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         var key = KeyFor(list);
         if (_failedThisSession.Contains(key)) return;
 
-        if (AppServices.BrokenModFinder.IsActive)
+        if (AppServices.BrokenModFinder is { IsRunning: true } or { IsInterrupted: true })
         {
             AppLog.Debug("ServerMap", $"keep up: \"{list.Name}\" revision {list.Revision} waits - Find the broken mod is in progress");
             return;
