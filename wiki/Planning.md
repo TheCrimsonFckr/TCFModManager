@@ -63,9 +63,13 @@
 - A crash bar when the server, the game or the Fika headless crashes, naming the mod when it can - *Completed*
 - Diagnose cards for a server that gave up while starting, and for Fika's own problems - *Completed*
 - Back and Forward through the pages you've visited - *Completed*
+- Find the mod causing it - start the server or the game with halves of your mods off until the one breaking it is found - *Completed*
 
 ## Planned
 
-- Find the mod causing it - start the server with halves of your server mods off until the one stopping it is found - *Planned*
+- Addons as their own cards on Browse, showing only addons on Browse or Installed, and endorsing and reacting to addons from the app - *Planned*
+- Mods whose download holds more than one edition (LiveRaid's Single and Online) - pick the edition once and the app remembers it - *In progress*
+- History of every change to your mods, and putting them back as they were at any point - *Planned*
+- Moving to a new SPT install - bring your mods, at versions that fit, and their settings across - *Planned*
 - Copies of your character from a friend's Fika server, kept on your PC - *Planned*
 - More ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues)
