@@ -454,7 +454,8 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         {
             // The queue has just emptied: say so for a moment, then step out of the way.
             _barBusy = false;
-            AppServices.ListFollower.QueueEmptied();
+            System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
+                System.Windows.Threading.DispatcherPriority.Background, new Action(AppServices.ListFollower.QueueEmptied));
             _spaceChecked = false;
             SpaceWarning = null;
             _finishedDetail = Items.Any(i => i.Status is DownloadQueueItemStatus.Failed)
