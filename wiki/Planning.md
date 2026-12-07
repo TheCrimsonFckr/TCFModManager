@@ -64,6 +64,29 @@
 - Diagnose cards for a server that gave up while starting, and for Fika's own problems - *Completed*
 - Back and Forward through the pages you've visited - *Completed*
 - Find the mod causing it - start the server or the game with halves of your mods off until the one breaking it is found - *Completed*
+- Stop the server by itself once you've closed the game - *Completed*
+- On a Fika client, the host's profiles on the Profile page, with the host deciding which ones other machines can see and delete - *Completed*
+- A Fika headless that runs from the server's own SPT folder - *Completed*
+- Mod lists say where each mod goes (server, players, headless) and where this install stands, without pressing Preview - *Completed*
+- Configs as a form you can read at a glance, by mod, with Changed settings and Keybinds - *Completed*
+- Options laid out like Windows Settings - *Completed*
+- Update, redownload or remove a disabled mod without enabling it first - *Completed*
+- Copy any text in the app - *Completed*
+- Your own card layouts - choose what a card shows, in what order - *Completed*
+- Installs wait for SPT to close instead of failing, and anything else that needs SPT closed offers to stop the server first - *Completed*
+- Feature tours on every page - *Completed*
+- Wait a few days before an update is offered - *Completed*
+- Check client mods for ones built for another version - *Completed*
+- Web interface pages - open your server mods' web pages from the app - *Completed*
+- Purge old logs, and hide sidebar items you don't use - *Completed*
+- Sign in to sp-mod, so your downloads count, and endorse and react to mods from their cards - *Completed*
+- The app's version history on the update page - *Completed*
+- Keep up with a server's mod list automatically - *Completed*
+- Mod configs carried in a mod list - *Experimental*
+- Bigger text and icons - *Completed*
+- A startup window that says what it's loading, and a faster start using less memory - *Completed*
+- Updates that restart the server for you, and your own lists following your updates - *Completed*
+- Follow mods you're waiting on, and add mods to a list from the right-click menu - *Completed*
 
 ## Planned
 
