@@ -32,7 +32,7 @@ public partial class AddonDetailsContentDialog : Wpf.Ui.Controls.ContentDialog
     private void ShowFollow()
     {
         var following = AppServices.FollowedMods.IsFollowing(_request.Addon.Id, isAddon: true);
-        FollowButton.Content = following ? Strings.Follow_MenuStop : Strings.Follow_Menu;
+        FollowButton.Content = following ? Strings.Follow_MenuAddonStop : Strings.Follow_MenuAddon;
         FollowButton.Icon = new SymbolIcon { Symbol = following ? SymbolRegular.StarDismiss24 : SymbolRegular.StarAdd24 };
     }
 

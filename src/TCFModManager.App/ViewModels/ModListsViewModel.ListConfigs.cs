@@ -77,6 +77,15 @@ public partial class ModListsViewModel
 
     public bool ShowsListConfigs => Selected is { IsEditable: false } row && row.List.HasConfigs;
 
+    public string ListConfigsSummary
+    {
+        get
+        {
+            var taking = TakesListConfigs ? ListConfigRows.Count(r => r.IsTaking) : 0;
+            return Strings.ModLists_ListConfigsSummary(ListConfigRows.Count, ListConfigRows.Count, taking);
+        }
+    }
+
     public bool TakesListConfigs
     {
         get => _configState?.Taking ?? true;
@@ -174,6 +183,7 @@ public partial class ModListsViewModel
 
     private void ConfigRowChanged(ListConfigModRow row)
     {
+        OnPropertyChanged(nameof(ListConfigsSummary));
         if (_settingConfigs || _configState is null) return;
 
         var taking = _configState.NotTakingForMods.FindIndex(k => string.Equals(k, row.ModKey, StringComparison.OrdinalIgnoreCase));
@@ -322,6 +332,7 @@ public partial class ModListsViewModel
         OnPropertyChanged(nameof(TakesListConfigs));
         OnPropertyChanged(nameof(HeldConfigsLine));
         OnPropertyChanged(nameof(HasConfigOriginals));
+        OnPropertyChanged(nameof(ListConfigsSummary));
     }
 
     private static string RowDetail(ListConfigPlan plan, string modKey)

@@ -13119,12 +13119,6 @@
   <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
     <value>Только отслеживаемые моды и аддоны</value>
   </data>
-  <data name="Follow_Menu" xml:space="preserve">
-    <value>Отслеживать</value>
-  </data>
-  <data name="Follow_MenuStop" xml:space="preserve">
-    <value>Не отслеживать</value>
-  </data>
   <data name="Follow_Unfollow" xml:space="preserve">
     <value>Не отслеживать</value>
   </data>
@@ -13280,5 +13274,53 @@
   </data>
   <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
     <value>сервер работает, остановить сервер, перезапустить сервер, ждёт SPT, установить обновление, рейд, headless</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Отслеживать мод</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Не отслеживать мод</value>
+  </data>
+  <data name="Follow_MenuAddon" xml:space="preserve">
+    <value>Отслеживать аддон</value>
+  </data>
+  <data name="Follow_MenuAddonStop" xml:space="preserve">
+    <value>Не отслеживать аддон</value>
+  </data>
+  <data name="Follow_StarToolTip" xml:space="preserve">
+    <value>Отслеживается</value>
+  </data>
+  <data name="Installed_AddToList" xml:space="preserve">
+    <value>Добавить в список</value>
+  </data>
+  <data name="Installed_NewListMenu" xml:space="preserve">
+    <value>Новый список...</value>
+  </data>
+  <data name="Installed_AddedToListFormat" xml:space="preserve">
+    <value>{0}: добавлено в «{1}», теперь ревизия {2}.</value>
+  </data>
+  <data name="Installed_AddedToServedListFormat" xml:space="preserve">
+    <value>{0}: добавлено в «{1}», теперь ревизия {2}, список снова раздаётся.</value>
+  </data>
+  <data name="Installed_TakenOffListFormat" xml:space="preserve">
+    <value>{0}: убрано из «{1}», теперь ревизия {2}.</value>
+  </data>
+  <data name="Installed_TakenOffServedListFormat" xml:space="preserve">
+    <value>{0}: убрано из «{1}», теперь ревизия {2}, список снова раздаётся.</value>
+  </data>
+  <data name="ModLists_ImportedTitle" xml:space="preserve">
+    <value>Только чтение - от другого человека</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_one" xml:space="preserve">
+    <value>{0} мод с конфигами, взято: {1}</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_few" xml:space="preserve">
+    <value>{0} мода с конфигами, взято: {1}</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_many" xml:space="preserve">
+    <value>{0} модов с конфигами, взято: {1}</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
+    <value>{0} мода с конфигами, взято: {1}</value>
   </data>
 </root>

@@ -209,11 +209,17 @@
             </Image>
 
             <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock
-                    Text="{Binding Name}"
-                    FontSize="{DynamicResource CardTitleFontSize}"
-                    FontWeight="SemiBold"
-                    TextTrimming="CharacterEllipsis" />
+                <DockPanel>
+                    <ui:SymbolIcon
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource FollowedStar}"
+                        Visibility="{Binding IsFollowed, Converter={StaticResource BrowseCardBoolToVis}}" />
+                    <TextBlock
+                        Text="{Binding Name}"
+                        FontSize="{DynamicResource CardTitleFontSize}"
+                        FontWeight="SemiBold"
+                        TextTrimming="CharacterEllipsis" />
+                </DockPanel>
                 <controls:CardFieldsPanel
                     TemplatePrefix="CardField.Browse."
                     Fields="{Binding (controls:CardLayoutScope.Layout).Fields, RelativeSource={RelativeSource Self}}" />

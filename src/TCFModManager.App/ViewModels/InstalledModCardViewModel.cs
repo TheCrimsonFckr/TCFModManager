@@ -591,6 +591,11 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(PinTooltip))]
     private bool _isPinned;
 
+    // OPEN-87 Part D: the star beside the title.
+    public bool IsFollowed => ModId is { } id && AppServices.FollowedMods.IsFollowing(id, IsAddon);
+
+    public void RefreshFollowed() => OnPropertyChanged(nameof(IsFollowed));
+
     public string PinLabel => IsPinned ? Strings.Installed_Unpin : Strings.Installed_Pin;
 
     public string PinGlyph => IsPinned ? "PinOff24" : "Pin24";

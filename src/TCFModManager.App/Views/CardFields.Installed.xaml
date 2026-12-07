@@ -425,12 +425,18 @@
                 Grid.Column="3"
                 VerticalAlignment="Top"
                 MinHeight="{Binding (controls:CardLayoutScope.Layout).HeaderMinHeight, RelativeSource={RelativeSource Self}, FallbackValue=92}">
-                <TextBlock
-                    FontSize="{DynamicResource CardTitleFontSize}"
-                    FontWeight="SemiBold"
-                    TextTrimming="CharacterEllipsis"
-                    Text="{Binding DisplayTitle}"
-                    ToolTip="{Binding DisplayTitle}" />
+                <DockPanel>
+                    <ui:SymbolIcon
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource FollowedStar}"
+                        Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    <TextBlock
+                        FontSize="{DynamicResource CardTitleFontSize}"
+                        FontWeight="SemiBold"
+                        TextTrimming="CharacterEllipsis"
+                        Text="{Binding DisplayTitle}"
+                        ToolTip="{Binding DisplayTitle}" />
+                </DockPanel>
                 <controls:CardFieldsPanel
                     TemplatePrefix="CardField.Installed."
                     Fields="{Binding (controls:CardLayoutScope.Layout).Fields, RelativeSource={RelativeSource Self}}" />
@@ -472,11 +478,17 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock
-                    FontSize="{DynamicResource CardTitleFontSize}"
-                    FontWeight="SemiBold"
-                    TextTrimming="CharacterEllipsis"
-                    Text="{Binding DisplayTitle}" />
+                <DockPanel>
+                    <ui:SymbolIcon
+                        DockPanel.Dock="Left"
+                        Style="{StaticResource FollowedStar}"
+                        Visibility="{Binding IsFollowed, Converter={StaticResource CardBoolToVis}}" />
+                    <TextBlock
+                        FontSize="{DynamicResource CardTitleFontSize}"
+                        FontWeight="SemiBold"
+                        TextTrimming="CharacterEllipsis"
+                        Text="{Binding DisplayTitle}" />
+                </DockPanel>
                 <controls:CardFieldsPanel
                     TemplatePrefix="CardField.Installed."
                     Fields="{Binding (controls:CardLayoutScope.Layout).ListFields, RelativeSource={RelativeSource Self}}" />

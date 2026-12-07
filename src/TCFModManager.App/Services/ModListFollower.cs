@@ -104,7 +104,7 @@ public sealed class ModListFollower
         return Strings.Downloads_AlsoInLists(lists.Count, lists.Count, named);
     }
 
-    private static bool Republish(ModList list)
+    internal static bool Republish(ModList list)
     {
         var installPath = new SettingsService().Load().SptInstallPath;
         if (!ServerMapConfigFolder.TryFind(installPath, out var directory)) return false;

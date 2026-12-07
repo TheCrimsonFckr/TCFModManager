@@ -211,6 +211,7 @@ public partial class InstalledPage : Page
             Add(Strings.Installed_EnableSelected, "PlugConnected24", ViewModel.EnableSelectedCommand);
             Add(Strings.Installed_DisableSelected, "PlugDisconnected24", ViewModel.DisableSelectedCommand);
             menu.Items.Add(GroupMenu(mod));
+            menu.Items.Add(ListMenu(mod));
             AddCopy(Strings.Copy_List, ViewModel.SelectedListText());
             menu.Items.Add(new Separator());
             Add(Strings.Installed_RemoveSelected, "Delete24", ViewModel.RemoveSelectedCommand);
@@ -233,6 +234,7 @@ public partial class InstalledPage : Page
             foreach (var (addonId, addonName) in InstalledViewModel.LinkedAddonsOf(mod))
                 Add(LocalizationService.Text(Strings.ModLink_EditAddonFilesFormat, addonName), "DocumentEdit24", ViewModel.EditAddonFilesCommand, (mod, addonId, addonName));
             menu.Items.Add(GroupMenu(mod));
+            menu.Items.Add(ListMenu(mod));
 
             if (mod.ClientFolderLink is not null || mod.ServerFolderLink is not null || InstalledViewModel.ModPageUrl(mod) is not null)
                 menu.Items.Add(new Separator());
@@ -262,7 +264,9 @@ public partial class InstalledPage : Page
             {
                 if (mod.AuthorId is null) menu.Items.Add(new Separator());
                 var following = AppServices.FollowedMods.IsFollowing(followId, mod.IsAddon);
-                Add(following ? Strings.Follow_MenuStop : Strings.Follow_Menu,
+                Add(mod.IsAddon
+                        ? following ? Strings.Follow_MenuAddonStop : Strings.Follow_MenuAddon
+                        : following ? Strings.Follow_MenuStop : Strings.Follow_Menu,
                     following ? "StarDismiss24" : "StarAdd24",
                     ViewModel.ToggleFollowModCommand, mod);
             }
@@ -316,6 +320,41 @@ public partial class InstalledPage : Page
             remove.Click += (_, _) => ViewModel.MoveModsToGroup(targets, null);
             root.Items.Add(remove);
         }
+
+        return root;
+    }
+
+    private MenuItem ListMenu(InstalledModCardViewModel mod)
+    {
+        var targets = ViewModel.GroupTargets(mod);
+        var root = new MenuItem
+        {
+            Header = Strings.Installed_AddToList,
+            Icon = new Wpf.Ui.Controls.SymbolIcon { Symbol = Wpf.Ui.Controls.SymbolRegular.TextBulletListSquare24 },
+        };
+
+        foreach (var list in InstalledViewModel.ListsForMenu())
+        {
+            var item = new MenuItem
+            {
+                Header = list.Name,
+                IsCheckable = false,
+                IsChecked = InstalledViewModel.AllOnList(list, targets),
+            };
+            var id = list.Id;
+            item.Click += (_, _) => ViewModel.ToggleOnList(targets, id);
+            root.Items.Add(item);
+        }
+
+        if (root.Items.Count > 0) root.Items.Add(new Separator());
+
+        var create = new MenuItem
+        {
+            Header = Strings.Installed_NewListMenu,
+            Icon = new Wpf.Ui.Controls.SymbolIcon { Symbol = Wpf.Ui.Controls.SymbolRegular.Add24 },
+        };
+        create.Click += (_, _) => ViewModel.AddToNewList(targets);
+        root.Items.Add(create);
 
         return root;
     }

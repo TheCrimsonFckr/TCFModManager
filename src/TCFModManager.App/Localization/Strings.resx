@@ -15456,13 +15456,6 @@ Click to show them.</value>
   <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
     <value>Only the mods and addons you follow</value>
   </data>
-  <data name="Follow_Menu" xml:space="preserve">
-    <value>Follow</value>
-    <comment>Right-click menu item and details button: follow this mod or addon.</comment>
-  </data>
-  <data name="Follow_MenuStop" xml:space="preserve">
-    <value>Stop following</value>
-  </data>
   <data name="Follow_Unfollow" xml:space="preserve">
     <value>Unfollow</value>
     <comment>Button on a followed mod's row in Options.</comment>
@@ -15656,5 +15649,57 @@ Click to show them.</value>
   <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
     <value>server running, stop server, restart server, waiting for SPT, install update, raid, headless</value>
     <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Follow mod</value>
+    <comment>Right-click menu item and the mod details button (OPEN-87 Part D).</comment>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Stop following mod</value>
+  </data>
+  <data name="Follow_MenuAddon" xml:space="preserve">
+    <value>Follow addon</value>
+    <comment>Right-click menu item on an addon's card and the addon details button.</comment>
+  </data>
+  <data name="Follow_MenuAddonStop" xml:space="preserve">
+    <value>Stop following addon</value>
+  </data>
+  <data name="Follow_StarToolTip" xml:space="preserve">
+    <value>Following</value>
+    <comment>Tooltip on the star beside the title of a mod or addon you follow.</comment>
+  </data>
+  <data name="Installed_AddToList" xml:space="preserve">
+    <value>Add to list</value>
+    <comment>Installed right-click submenu: your own mod lists, ticked where the mod is already on it.</comment>
+  </data>
+  <data name="Installed_NewListMenu" xml:space="preserve">
+    <value>New list...</value>
+  </data>
+  <data name="Installed_AddedToListFormat" xml:space="preserve">
+    <value>Added {0} to {1}, now revision {2}.</value>
+    <comment>{0} is the mod or mods, {1} the list, {2} its new revision.</comment>
+  </data>
+  <data name="Installed_AddedToServedListFormat" xml:space="preserve">
+    <value>Added {0} to {1}, now revision {2} and served again.</value>
+    <comment>{0} is the mod or mods, {1} the list this machine serves, {2} its new revision.</comment>
+  </data>
+  <data name="Installed_TakenOffListFormat" xml:space="preserve">
+    <value>Took {0} off {1}, now revision {2}.</value>
+    <comment>{0} is the mod or mods, {1} the list, {2} its new revision.</comment>
+  </data>
+  <data name="Installed_TakenOffServedListFormat" xml:space="preserve">
+    <value>Took {0} off {1}, now revision {2} and served again.</value>
+    <comment>{0} is the mod or mods, {1} the list this machine serves, {2} its new revision.</comment>
+  </data>
+  <data name="ModLists_ImportedTitle" xml:space="preserve">
+    <value>Read only - from someone else</value>
+    <comment>Short notice on a list made elsewhere; ModLists_ImportedNotice is its tooltip.</comment>
+  </data>
+  <data name="ModLists_ListConfigsSummary_one" xml:space="preserve">
+    <value>{0} mod with configs, {1} taken</value>
+    <comment>Under Configs from this list. {0} is how many mods carry configs, {1} how many of them are taken.</comment>
+  </data>
+  <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
+    <value>{0} mods with configs, {1} taken</value>
   </data>
 </root>

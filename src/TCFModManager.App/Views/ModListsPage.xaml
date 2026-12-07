@@ -1431,73 +1431,116 @@
                             </StackPanel>
                         </ui:Card>
 
-                        <ui:InfoBar
-                            Margin="6,0,6,8"
-                            Severity="Warning"
-                            IsClosable="False"
-                            IsOpen="{Binding SelectionIsKeptUp, Mode=OneWay}"
-                            Title="{loc:Str ModLists_KeptUpTitle}"
-                            Message="{loc:Str ModLists_KeptUpNotice}">
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <ui:Button
-                                    Icon="{ui:SymbolIcon Dismiss24}"
-                                    Content="{loc:Str ModLists_KeptUpTurnOff}"
-                                    ToolTip="{loc:Str ModLists_KeptUpTurnOffToolTip}"
-                                    Command="{Binding TurnOffKeepUpCommand}" />
-                                <StackPanel
-                                    Orientation="Horizontal"
-                                    Margin="16,0,0,0"
-                                    DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
-                                    Visibility="{Binding HasAsks, Converter={StaticResource BoolToVis}}">
+                        <!-- Short notices; the full wording is in each tooltip (Chris, 2026-12-07). -->
+                        <WrapPanel Margin="6,0,6,8">
+                            <Border
+                                Margin="0,0,8,4"
+                                Padding="10,4"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"
+                                Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                                ToolTip="{loc:Str ModLists_KeptUpNotice}"
+                                ToolTipService.ShowDuration="30000"
+                                Visibility="{Binding SelectionIsKeptUp, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        Symbol="ArrowSync24"
+                                        Foreground="{DynamicResource SystemFillColorCautionBrush}" />
                                     <TextBlock
+                                        Margin="6,0,10,0"
                                         VerticalAlignment="Center"
                                         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                        Text="{Binding AsksNote}" />
+                                        Text="{loc:Str ModLists_KeptUpTitle}" />
                                     <ui:Button
-                                        Margin="8,0,0,0"
-                                        Content="{loc:Str ModLists_KeptUpShow}"
-                                        Click="ShowKeepUpAsks_Click" />
+                                        Padding="8,2"
+                                        FontSize="12"
+                                        VerticalAlignment="Center"
+                                        Content="{loc:Str ModLists_KeptUpTurnOff}"
+                                        ToolTip="{loc:Str ModLists_KeptUpTurnOffToolTip}"
+                                        Command="{Binding TurnOffKeepUpCommand}" />
+                                    <StackPanel
+                                        Orientation="Horizontal"
+                                        Margin="10,0,0,0"
+                                        DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
+                                        Visibility="{Binding HasAsks, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                            Text="{Binding AsksNote}" />
+                                        <ui:Button
+                                            Margin="8,0,0,0"
+                                            Padding="8,2"
+                                            FontSize="12"
+                                            VerticalAlignment="Center"
+                                            Content="{loc:Str ModLists_KeptUpShow}"
+                                            Click="ShowKeepUpAsks_Click" />
+                                    </StackPanel>
                                 </StackPanel>
-                            </StackPanel>
-                        </ui:InfoBar>
+                            </Border>
 
-                        <ui:InfoBar
-                            Margin="6,0,6,8"
-                            Severity="Informational"
-                            IsClosable="False"
-                            IsOpen="{Binding SelectionIsImported, Mode=OneWay}"
-                            Message="{loc:Str ModLists_ImportedNotice}">
-                            <ui:Button
-                                Margin="0,0,0,4"
-                                Icon="{ui:SymbolIcon Branch24}"
-                                Content="{loc:Str ModLists_MakeCopy}"
-                                ToolTip="{loc:Str ModLists_MakeCopyToolTip}"
-                                Command="{Binding ForkCommand}" />
-                        </ui:InfoBar>
+                            <Border
+                                Margin="0,0,8,4"
+                                Padding="10,4"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{loc:Str ModLists_ImportedNotice}"
+                                ToolTipService.ShowDuration="30000"
+                                Visibility="{Binding SelectionIsImported, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        Symbol="Info24"
+                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                    <TextBlock
+                                        Margin="6,0,10,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                        Text="{loc:Str ModLists_ImportedTitle}" />
+                                    <ui:Button
+                                        Padding="8,2"
+                                        FontSize="12"
+                                        VerticalAlignment="Center"
+                                        Icon="{ui:SymbolIcon Branch24}"
+                                        Content="{loc:Str ModLists_MakeCopy}"
+                                        ToolTip="{loc:Str ModLists_MakeCopyToolTip}"
+                                        Command="{Binding ForkCommand}" />
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
 
                         <!-- OPEN-85: the configs a followed or imported list carries, and how this machine takes them. -->
-                        <Border
+                        <!-- Folded away by default, so a list offering many configs doesn't take over the page (Chris, 2026-12-07). -->
+                        <ui:CardExpander
                             Margin="6,0,6,8"
-                            Padding="12,10"
-                            CornerRadius="{DynamicResource ControlCornerRadius}"
-                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                            IsExpanded="False"
+                            Icon="{ui:SymbolIcon EditSettings24}"
                             Visibility="{Binding ShowsListConfigs, Converter={StaticResource BoolToVis}}">
-                            <StackPanel>
-                                <TextBlock FontWeight="SemiBold" Text="{loc:Str ModLists_ListConfigsTitle}" />
-                                <TextBlock
-                                    Margin="0,2,0,8"
-                                    FontSize="12"
-                                    TextWrapping="Wrap"
-                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{loc:Str ModLists_ListConfigsLead}" />
-
-                                <WrapPanel>
+                            <ui:CardExpander.Header>
+                                <Grid ToolTip="{loc:Str ModLists_ListConfigsLead}" ToolTipService.ShowDuration="30000">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock FontWeight="SemiBold" Text="{loc:Str ModLists_ListConfigsTitle}" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding ListConfigsSummary}" />
+                                    </StackPanel>
                                     <ui:ToggleSwitch
-                                        Margin="0,0,16,6"
+                                        Grid.Column="1"
+                                        Margin="14,0,12,0"
                                         VerticalAlignment="Center"
                                         Content="{loc:Str ModLists_TakeListConfigs}"
                                         ToolTip="{loc:Str ModLists_TakeListConfigsToolTip}"
                                         IsChecked="{Binding TakesListConfigs, Mode=TwoWay}" />
+                                </Grid>
+                            </ui:CardExpander.Header>
+                            <StackPanel>
+                                <WrapPanel>
                                     <ui:Button
                                         Margin="0,0,8,6"
                                         Icon="{ui:SymbolIcon EditSettings24}"
@@ -1605,7 +1648,7 @@
                                 </ItemsControl>
                                 </StackPanel>
                             </StackPanel>
-                        </Border>
+                        </ui:CardExpander>
 
                         <Border
                             Margin="6,0,6,8"

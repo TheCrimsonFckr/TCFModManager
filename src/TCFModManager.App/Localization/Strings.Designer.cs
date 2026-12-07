@@ -4213,8 +4213,6 @@ internal static class Strings
     internal static string Filter_FollowedMods => LocalizationService.Get("Filter_FollowedMods");
     internal static string Filter_FollowedModsBrowseToolTip => LocalizationService.Get("Filter_FollowedModsBrowseToolTip");
     internal static string Filter_FollowedModsInstalledToolTip => LocalizationService.Get("Filter_FollowedModsInstalledToolTip");
-    internal static string Follow_Menu => LocalizationService.Get("Follow_Menu");
-    internal static string Follow_MenuStop => LocalizationService.Get("Follow_MenuStop");
     internal static string Follow_Unfollow => LocalizationService.Get("Follow_Unfollow");
     internal static string Follow_FollowedFormat => LocalizationService.Get("Follow_FollowedFormat");
     internal static string Follow_UnfollowedFormat => LocalizationService.Get("Follow_UnfollowedFormat");
@@ -4267,4 +4265,18 @@ internal static class Strings
     internal static string Help_Downloads_Server_Step2 => LocalizationService.Get("Help_Downloads_Server_Step2");
     internal static string Help_Downloads_Server_Note => LocalizationService.Get("Help_Downloads_Server_Note");
     internal static string Help_Downloads_Server_Keywords => LocalizationService.Get("Help_Downloads_Server_Keywords");
+    internal static string Follow_Menu => LocalizationService.Get("Follow_Menu");
+    internal static string Follow_MenuStop => LocalizationService.Get("Follow_MenuStop");
+    internal static string Follow_MenuAddon => LocalizationService.Get("Follow_MenuAddon");
+    internal static string Follow_MenuAddonStop => LocalizationService.Get("Follow_MenuAddonStop");
+    internal static string Follow_StarToolTip => LocalizationService.Get("Follow_StarToolTip");
+    internal static string Installed_AddToList => LocalizationService.Get("Installed_AddToList");
+    internal static string Installed_NewListMenu => LocalizationService.Get("Installed_NewListMenu");
+    internal static string Installed_AddedToListFormat => LocalizationService.Get("Installed_AddedToListFormat");
+    internal static string Installed_AddedToServedListFormat => LocalizationService.Get("Installed_AddedToServedListFormat");
+    internal static string Installed_TakenOffListFormat => LocalizationService.Get("Installed_TakenOffListFormat");
+    internal static string Installed_TakenOffServedListFormat => LocalizationService.Get("Installed_TakenOffServedListFormat");
+    internal static string ModLists_ImportedTitle => LocalizationService.Get("ModLists_ImportedTitle");
+    internal static string ModLists_ListConfigsSummary(int count, params object?[] values) =>
+        LocalizationService.Plural("ModLists_ListConfigsSummary", count, values);
 }

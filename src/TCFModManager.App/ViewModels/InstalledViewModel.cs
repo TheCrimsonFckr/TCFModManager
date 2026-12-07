@@ -179,6 +179,7 @@ public partial class InstalledViewModel : LocalizedViewModel
         };
         AppServices.FollowedMods.Changed += (_, _) =>
         {
+            foreach (var card in _all) card.RefreshFollowed();
             if (IsOn(ModAttributeFilter.FollowedMods)) AutoApplyFilter();
         };
 

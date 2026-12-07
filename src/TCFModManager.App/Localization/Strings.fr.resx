@@ -12607,12 +12607,6 @@ Cliquez pour les afficher.</value>
   <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
     <value>Seulement les mods et addons que vous suivez</value>
   </data>
-  <data name="Follow_Menu" xml:space="preserve">
-    <value>Suivre</value>
-  </data>
-  <data name="Follow_MenuStop" xml:space="preserve">
-    <value>Ne plus suivre</value>
-  </data>
   <data name="Follow_Unfollow" xml:space="preserve">
     <value>Ne plus suivre</value>
   </data>
@@ -12768,5 +12762,47 @@ Cliquez pour les afficher.</value>
   </data>
   <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
     <value>serveur lancé, arrêter le serveur, relancer le serveur, attente de SPT, installer la mise à jour, raid, headless</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Suivre le mod</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Ne plus suivre le mod</value>
+  </data>
+  <data name="Follow_MenuAddon" xml:space="preserve">
+    <value>Suivre l'addon</value>
+  </data>
+  <data name="Follow_MenuAddonStop" xml:space="preserve">
+    <value>Ne plus suivre l'addon</value>
+  </data>
+  <data name="Follow_StarToolTip" xml:space="preserve">
+    <value>Suivi</value>
+  </data>
+  <data name="Installed_AddToList" xml:space="preserve">
+    <value>Ajouter à une liste</value>
+  </data>
+  <data name="Installed_NewListMenu" xml:space="preserve">
+    <value>Nouvelle liste...</value>
+  </data>
+  <data name="Installed_AddedToListFormat" xml:space="preserve">
+    <value>{0} ajouté à {1}, maintenant révision {2}.</value>
+  </data>
+  <data name="Installed_AddedToServedListFormat" xml:space="preserve">
+    <value>{0} ajouté à {1}, maintenant révision {2} et de nouveau servie.</value>
+  </data>
+  <data name="Installed_TakenOffListFormat" xml:space="preserve">
+    <value>{0} retiré de {1}, maintenant révision {2}.</value>
+  </data>
+  <data name="Installed_TakenOffServedListFormat" xml:space="preserve">
+    <value>{0} retiré de {1}, maintenant révision {2} et de nouveau servie.</value>
+  </data>
+  <data name="ModLists_ImportedTitle" xml:space="preserve">
+    <value>Lecture seule - vient de quelqu'un d'autre</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_one" xml:space="preserve">
+    <value>{0} mod avec des configurations, {1} pris</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
+    <value>{0} mods avec des configurations, {1} pris</value>
   </data>
 </root>

@@ -12607,12 +12607,6 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Filter_FollowedModsInstalledToolTip" xml:space="preserve">
     <value>Nur die Mods und Addons, denen du folgst</value>
   </data>
-  <data name="Follow_Menu" xml:space="preserve">
-    <value>Folgen</value>
-  </data>
-  <data name="Follow_MenuStop" xml:space="preserve">
-    <value>Nicht mehr folgen</value>
-  </data>
   <data name="Follow_Unfollow" xml:space="preserve">
     <value>Entfolgen</value>
   </data>
@@ -12768,5 +12762,47 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="Help_Downloads_Server_Keywords" xml:space="preserve">
     <value>Server läuft, Server stoppen, Server neu starten, wartet auf SPT, Update installieren, Raid, Headless</value>
+  </data>
+  <data name="Follow_Menu" xml:space="preserve">
+    <value>Mod folgen</value>
+  </data>
+  <data name="Follow_MenuStop" xml:space="preserve">
+    <value>Mod nicht mehr folgen</value>
+  </data>
+  <data name="Follow_MenuAddon" xml:space="preserve">
+    <value>Addon folgen</value>
+  </data>
+  <data name="Follow_MenuAddonStop" xml:space="preserve">
+    <value>Addon nicht mehr folgen</value>
+  </data>
+  <data name="Follow_StarToolTip" xml:space="preserve">
+    <value>Gefolgt</value>
+  </data>
+  <data name="Installed_AddToList" xml:space="preserve">
+    <value>Zu Liste hinzufügen</value>
+  </data>
+  <data name="Installed_NewListMenu" xml:space="preserve">
+    <value>Neue Liste...</value>
+  </data>
+  <data name="Installed_AddedToListFormat" xml:space="preserve">
+    <value>{0} zu {1} hinzugefügt, jetzt Revision {2}.</value>
+  </data>
+  <data name="Installed_AddedToServedListFormat" xml:space="preserve">
+    <value>{0} zu {1} hinzugefügt, jetzt Revision {2} und erneut bereitgestellt.</value>
+  </data>
+  <data name="Installed_TakenOffListFormat" xml:space="preserve">
+    <value>{0} aus {1} entfernt, jetzt Revision {2}.</value>
+  </data>
+  <data name="Installed_TakenOffServedListFormat" xml:space="preserve">
+    <value>{0} aus {1} entfernt, jetzt Revision {2} und erneut bereitgestellt.</value>
+  </data>
+  <data name="ModLists_ImportedTitle" xml:space="preserve">
+    <value>Schreibgeschützt - von jemand anderem</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_one" xml:space="preserve">
+    <value>{0} Mod mit Konfigurationen, {1} übernommen</value>
+  </data>
+  <data name="ModLists_ListConfigsSummary_other" xml:space="preserve">
+    <value>{0} Mods mit Konfigurationen, {1} übernommen</value>
   </data>
 </root>

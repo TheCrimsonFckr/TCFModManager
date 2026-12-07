@@ -1127,6 +1127,17 @@
                     </Trigger>
                 </Style.Triggers>
             </Style>
+
+            <!-- OPEN-87 Part D: a mod or addon you follow, beside its title on Browse and Installed. -->
+            <Style x:Key="FollowedStar" TargetType="ui:SymbolIcon">
+                <Setter Property="Symbol" Value="Star24" />
+                <Setter Property="Filled" Value="True" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="0,0,5,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                <Setter Property="ToolTip" Value="{loc:Str Follow_StarToolTip}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

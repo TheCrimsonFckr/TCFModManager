@@ -965,6 +965,10 @@ public sealed class ModListService
     // network. A catalog Mod carries only its six most recent versions, so anything older resolves
     // to a mod id and a version string without an id - which the planner and applier both handle.
     //
+    // Installed's Add to list: entries for these installed mods, locked to what is installed, as a capture builds them.
+    public static IReadOnlyList<ModListEntry> EntriesFor(IEnumerable<ModListCandidate> candidates) =>
+        ModListCapture.BuildEntries(candidates, CatalogVersions(), includeDisabled: true, CatalogAddonVersions(), addedAt: DateTimeOffset.UtcNow);
+
     private static ModListCapture.VersionLookup CatalogVersions()
     {
         var byId = AppServices.ModCache.AllMods
