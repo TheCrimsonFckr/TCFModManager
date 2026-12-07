@@ -12677,7 +12677,7 @@ Fai clic per mostrarle.</value>
     <value>seguire mod, osservare mod, aspettare aggiornamento, release per il mio SPT, avvisami, mod seguiti</value>
   </data>
   <data name="Downloads_StopServerButton" xml:space="preserve">
-    <value>Ferma il server, installa e riavvialo</value>
+    <value>Riavvia il server per installare</value>
   </data>
   <data name="Downloads_StopServerToolTip" xml:space="preserve">
     <value>Ferma il server di questa installazione SPT quando i suoi download sono finiti, installa tutto ciò che è in attesa e riavvia il server. Chi è in un raid su di esso viene disconnesso.</value>

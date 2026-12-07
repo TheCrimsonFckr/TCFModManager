@@ -15544,7 +15544,7 @@ Click to show them.</value>
     <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
   </data>
   <data name="Downloads_StopServerButton" xml:space="preserve">
-    <value>Stop the server, install and start it again</value>
+    <value>Restart server to install</value>
     <comment>Button on the downloads bar and on a card waiting for the server (OPEN-87 Part A).</comment>
   </data>
   <data name="Downloads_StopServerToolTip" xml:space="preserve">

@@ -12677,7 +12677,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Mod folgen, Mod beobachten, auf Update warten, Release für mein SPT, benachrichtigen, gefolgte Mods</value>
   </data>
   <data name="Downloads_StopServerButton" xml:space="preserve">
-    <value>Server stoppen, installieren und neu starten</value>
+    <value>Server zum Installieren neu starten</value>
   </data>
   <data name="Downloads_StopServerToolTip" xml:space="preserve">
     <value>Stoppt den Server dieser SPT-Installation, sobald ihre Downloads fertig sind, installiert alles, was auf ihn wartet, und startet den Server wieder. Wer gerade in einem Raid darauf ist, fliegt raus.</value>
