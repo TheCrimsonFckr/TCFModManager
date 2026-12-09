@@ -324,7 +324,15 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
     [ObservableProperty]
     private bool _showRaw;
 
-    public bool CanUseForm => ShowModView && SelectedEntry?.Entry.Format == ModConfigFormat.BepInExCfg && _current is not null;
+    public bool CanUseForm => ShowModView && SelectedEntry is not null && _current?.Parsed is not null;
+
+    public string? FormUnavailableNote => ShowModView && _current is { IsCfg: false } current && current.Parsed is null
+        ? current.FormUnavailable switch
+        {
+            JsonConfigUnreadable.TooLarge => Strings.Configs_FormTooLarge,
+            _ => Strings.Configs_FormNotPlainJson,
+        }
+        : null;
 
     public bool ShowFormView => CanUseForm && !ShowRaw;
 
@@ -343,6 +351,7 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
     private void SyncForm()
     {
         OnPropertyChanged(nameof(CanUseForm));
+        OnPropertyChanged(nameof(FormUnavailableNote));
         OnPropertyChanged(nameof(ShowFormView));
         OnPropertyChanged(nameof(ShowRawView));
         OnPropertyChanged(nameof(ShowFormList));
@@ -413,6 +422,15 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
         _formStale = true;
         _current.Text = value;
         FileChanged(_current);
+
+        if (!_current.IsCfg)
+        {
+            OnPropertyChanged(nameof(CanUseForm));
+            OnPropertyChanged(nameof(ShowFormView));
+            OnPropertyChanged(nameof(ShowRawView));
+            OnPropertyChanged(nameof(ShowToolbar));
+            OnPropertyChanged(nameof(FormUnavailableNote));
+        }
     }
 
     partial void OnSelectedEntryChanged(ConfigEntryViewModel? value)
@@ -468,13 +486,15 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
                     .Select(e => Row(e, history))
                     .ToList();
                 var cards = InstalledModCardViewModel.BuildFrom(installed, catalog, null, records, addons);
+                var contexts = ConfigJsonContexts.Build(installPath, records);
 
-                return (Entries: entries, Mods: ModRows(entries, cards), Files: ReadCfgFiles(entries));
+                return (Entries: entries, Mods: ModRows(entries, cards), Files: ReadFormFiles(entries, contexts), Contexts: contexts);
             });
 
             var reopen = SelectedEntry?.FullPath;
 
             _all = scan.Entries;
+            _jsonContexts = scan.Contexts;
             Adopt(scan.Files);
             _mods = scan.Mods;
             foreach (var mod in _mods) Recount(mod);

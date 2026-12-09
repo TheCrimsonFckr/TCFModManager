@@ -3193,6 +3193,12 @@ internal static class Strings
     internal static string Configs_EmptyValue => LocalizationService.Get("Configs_EmptyValue");
     internal static string Configs_NoSettingsMatch => LocalizationService.Get("Configs_NoSettingsMatch");
     internal static string Configs_FormNoSettings => LocalizationService.Get("Configs_FormNoSettings");
+    internal static string Configs_FormNotPlainJson => LocalizationService.Get("Configs_FormNotPlainJson");
+    internal static string Configs_FormTooLarge => LocalizationService.Get("Configs_FormTooLarge");
+    internal static string Configs_FormWriteRefused => LocalizationService.Get("Configs_FormWriteRefused");
+    internal static string Configs_EditInRaw => LocalizationService.Get("Configs_EditInRaw");
+    internal static string Configs_EditInRawToolTip => LocalizationService.Get("Configs_EditInRawToolTip");
+    internal static string Configs_SectionToggleToolTip => LocalizationService.Get("Configs_SectionToggleToolTip");
     internal static string Configs_PressAKey => LocalizationService.Get("Configs_PressAKey");
     internal static string Configs_KeyNotUsable => LocalizationService.Get("Configs_KeyNotUsable");
     internal static string Configs_NoKey => LocalizationService.Get("Configs_NoKey");

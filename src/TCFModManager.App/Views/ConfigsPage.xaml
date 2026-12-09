@@ -125,6 +125,27 @@
             <ui:TextBox Width="260" Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
         </DataTemplate>
 
+        <DataTemplate x:Key="ReadOnlyValue">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    MaxWidth="260"
+                    VerticalAlignment="Center"
+                    TextTrimming="CharacterEllipsis"
+                    FontFamily="Consolas, Cascadia Mono, Courier New, DejaVu Sans Mono, Liberation Mono, Tahoma"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding TextValue, Mode=OneWay}"
+                    ToolTip="{Binding TextValue, Mode=OneWay}" />
+                <ui:Button
+                    Margin="8,0,0,0"
+                    Padding="8,4"
+                    Appearance="Transparent"
+                    Content="{loc:Str Configs_EditInRaw}"
+                    Icon="{ui:SymbolIcon Code24}"
+                    ToolTip="{loc:Str Configs_EditInRawToolTip}"
+                    Command="{Binding DataContext.UseRawCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+            </StackPanel>
+        </DataTemplate>
+
         <tcf:ConfigValueTemplateSelector
             x:Key="ConfigValueTemplates"
             Boolean="{StaticResource BooleanValue}"
@@ -134,16 +155,50 @@
             Flags="{StaticResource FlagsValue}"
             Color="{StaticResource ColorValue}"
             Shortcut="{StaticResource ShortcutValue}"
-            Text="{StaticResource TextValue}" />
+            Text="{StaticResource TextValue}"
+            ReadOnly="{StaticResource ReadOnlyValue}" />
 
         <DataTemplate DataType="{x:Type viewmodels:ConfigSectionItem}">
             <Border
                 Padding="16,12,16,10"
-                CornerRadius="6,6,0,0"
-                BorderThickness="1,1,1,0"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6,6,0,0" />
+                        <Setter Property="BorderThickness" Value="1,1,1,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCollapsed}" Value="True">
+                                <Setter Property="CornerRadius" Value="6" />
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="Margin" Value="0,0,0,12" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <DockPanel>
+                    <ui:Button
+                        DockPanel.Dock="Left"
+                        Margin="-8,-4,4,-4"
+                        Padding="4"
+                        MinWidth="0"
+                        MinHeight="0"
+                        Appearance="Transparent"
+                        ToolTip="{loc:Str Configs_SectionToggleToolTip}"
+                        Command="{Binding ToggleCommand}">
+                        <ui:SymbolIcon FontSize="14">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Setter Property="Symbol" Value="ChevronDown24" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCollapsed}" Value="True">
+                                            <Setter Property="Symbol" Value="ChevronRight24" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
+                    </ui:Button>
                     <ui:Button
                         DockPanel.Dock="Right"
                         Margin="8,-4,0,-4"
@@ -752,6 +807,13 @@
                             Foreground="{DynamicResource SystemFillColorCautionBrush}"
                             Text="{Binding RunningWarning}"
                             Visibility="{Binding RunningWarning, Converter={StaticResource NullToCollapsed}}" />
+
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            TextWrapping="Wrap"
+                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                            Text="{Binding FormUnavailableNote}"
+                            Visibility="{Binding FormUnavailableNote, Converter={StaticResource NullToCollapsed}}" />
 
                         <TextBlock
                             Margin="0,6,0,0"

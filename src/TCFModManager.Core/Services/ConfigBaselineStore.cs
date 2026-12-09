@@ -1,3 +1,5 @@
+using TCFModManager.Core.Models;
+
 namespace TCFModManager.Core.Services;
 
 //
@@ -51,6 +53,23 @@ public sealed class ConfigBaselineStore(string? root = null)
     }
 
     // Drops every version of this mod's baseline except the ones named.
+    public byte[]? ReadShipped(string installPath, string fullPath, IEnumerable<InstalledModRecord> records)
+    {
+        var relative = Path.GetRelativePath(installPath, fullPath).Replace('\\', '/');
+        var owner = records.FirstOrDefault(r => r.Files.Contains(relative, StringComparer.OrdinalIgnoreCase));
+        if (owner is null || Find(owner.ModId, owner.IsAddon, owner.Version, relative) is not { } shipped) return null;
+
+        try
+        {
+            return File.ReadAllBytes(shipped);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Configs", $"couldn't read the shipped copy of {relative}: {ex.Message}");
+            return null;
+        }
+    }
+
     public void Prune(int modId, bool isAddon, params string?[] keepVersions)
     {
         var modDir = ModDirectory(modId, isAddon);

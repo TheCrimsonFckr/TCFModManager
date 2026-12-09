@@ -5,15 +5,16 @@ namespace TCFModManager.App.ViewModels;
 
 public sealed class ConfigOpenFile
 {
-    private BepInExConfigFile? _parsed;
+    private IConfigSettingsFile? _parsed;
 
     private string? _parsedText;
 
-    public ConfigOpenFile(ConfigEntryViewModel entry, ModConfigDocument loaded)
+    public ConfigOpenFile(ConfigEntryViewModel entry, ModConfigDocument loaded, JsonConfigContext? jsonContext = null)
     {
         Entry = entry;
         Loaded = loaded;
         Text = loaded.Text;
+        JsonContext = jsonContext;
     }
 
     public ConfigEntryViewModel Entry { get; internal set; }
@@ -22,24 +23,38 @@ public sealed class ConfigOpenFile
 
     public string Text { get; set; }
 
+    public JsonConfigContext? JsonContext { get; }
+
     public bool IsDirty => !string.Equals(Text, Loaded.Text, StringComparison.Ordinal);
 
     public bool IsCfg => Entry.Entry.Format == ModConfigFormat.BepInExCfg;
 
-    public BepInExConfigFile? Parsed
+    public JsonConfigUnreadable? FormUnavailable { get; private set; }
+
+    public IConfigSettingsFile? Parsed
     {
         get
         {
-            if (!IsCfg) return null;
-            if (_parsed is null || !string.Equals(_parsedText, Text, StringComparison.Ordinal))
+            if (_parsedText is not null && string.Equals(_parsedText, Text, StringComparison.Ordinal)) return _parsed;
+
+            FormUnavailable = null;
+
+            if (IsCfg)
             {
                 _parsed = BepInExConfigFile.Parse(Text);
-                _parsedText = Text;
+            }
+            else
+            {
+                _parsed = JsonConfigFile.Read(Text, JsonContext, out var reason);
+                FormUnavailable = reason;
             }
 
+            _parsedText = Text;
             return _parsed;
         }
     }
+
+    public bool WriteRefused => _parsed is JsonConfigFile { WriteRefused: true };
 
     public int ChangedCount => Parsed?.ChangedFromDefaultCount ?? 0;
 

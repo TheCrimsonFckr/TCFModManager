@@ -11584,6 +11584,24 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Configs_FormNoSettings" xml:space="preserve">
     <value>This file has no settings to show here. Use Raw to see it as text.</value>
   </data>
+  <data name="Configs_FormNotPlainJson" xml:space="preserve">
+    <value>This file isn't plain JSON (it may be JSON5), so it can only be edited as text.</value>
+  </data>
+  <data name="Configs_FormTooLarge" xml:space="preserve">
+    <value>This file is too big to show as a form, so it can only be edited as text.</value>
+  </data>
+  <data name="Configs_FormWriteRefused" xml:space="preserve">
+    <value>That change couldn't be written safely, so it wasn't applied. Use Raw to edit the file as text.</value>
+  </data>
+  <data name="Configs_EditInRaw" xml:space="preserve">
+    <value>Edit in Raw</value>
+  </data>
+  <data name="Configs_EditInRawToolTip" xml:space="preserve">
+    <value>Lists and empty values can only be changed in the file's text.</value>
+  </data>
+  <data name="Configs_SectionToggleToolTip" xml:space="preserve">
+    <value>Show or hide this section</value>
+  </data>
   <data name="Configs_PressAKey" xml:space="preserve">
     <value>Press a key…</value>
   </data>

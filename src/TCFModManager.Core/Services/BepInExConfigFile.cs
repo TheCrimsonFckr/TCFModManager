@@ -15,7 +15,7 @@ namespace TCFModManager.Core.Services;
 // in. That matters more here than it looks - a mod's .cfg is often the only documentation its
 // settings have, and a rewrite that dropped the comments would take that with it.
 //
-public sealed class BepInExConfigFile
+public sealed class BepInExConfigFile : IConfigSettingsFile
 {
     private readonly List<string> _lines;
 
@@ -354,6 +354,8 @@ public sealed class BepInExConfigSetting
     // True for a flags enum, where the value is a comma-separated combination rather than one choice.
     public bool AllowsMultipleValues { get; init; }
 
+    public bool IsReadOnly { get; init; }
+
     // What the file held when it was last read or saved. Kept so an edit can be recognised, and
     // undone. Backed by a field rather than a plain init-only property because a successful save has
     // to move it forward without rebuilding the setting.
@@ -387,7 +389,7 @@ public sealed class BepInExConfigSetting
 
     public void ResetToDefault()
     {
-        if (DefaultValue is not null) Value = DefaultValue;
+        if (DefaultValue is not null && !IsReadOnly) Value = DefaultValue;
     }
 
     public void Revert() => Value = OriginalValue;

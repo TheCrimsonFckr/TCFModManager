@@ -23,6 +23,8 @@ public sealed partial class ConfigsViewModel
 
     private ConfigOpenFile? _current;
 
+    private ConfigJsonContexts _jsonContexts = ConfigJsonContexts.Empty;
+
     private List<ConfigModRow> _mods = [];
 
     private bool _syncingEditor;
@@ -145,7 +147,7 @@ public sealed partial class ConfigsViewModel
     {
         if (SelectedMod is null) return;
 
-        Form.ResetFiles(CfgFiles(SelectedMod));
+        Form.ResetFiles(FormFiles(SelectedMod));
         _formStale = true;
         SyncForm();
     }
@@ -153,7 +155,7 @@ public sealed partial class ConfigsViewModel
     private bool CanResetEverything => ShowChangedView && TotalChanged > 0;
 
     [RelayCommand(CanExecute = nameof(CanResetEverything))]
-    private void ResetEverything() => Form.ResetFiles(_mods.SelectMany(CfgFiles).ToList());
+    private void ResetEverything() => Form.ResetFiles(_mods.SelectMany(FormFiles).ToList());
 
     private bool CanCopyChanges => ShowModView ? SelectedMod is { HasChanges: true } : ShowChangedView && TotalChanged > 0;
 
@@ -161,7 +163,7 @@ public sealed partial class ConfigsViewModel
     private void CopyChanges()
     {
         IReadOnlyList<ConfigModRow> mods = ShowModView && SelectedMod is { } mod ? [mod] : _mods;
-        var files = mods.SelectMany(m => CfgFiles(m).Select(f => (Text(Strings.Configs_CopyHeadingFormat, m.Title, f.Entry.FileName), f)));
+        var files = mods.SelectMany(m => FormFiles(m).Select(f => (Text(Strings.Configs_CopyHeadingFormat, m.Title, f.Entry.FileName), f)));
 
         try
         {
@@ -264,6 +266,7 @@ public sealed partial class ConfigsViewModel
     private void OnFormEdited(ConfigOpenFile file)
     {
         if (ReferenceEquals(file, _current)) SetEditor(file.Text);
+        if (file.WriteRefused) EditorError = Strings.Configs_FormWriteRefused;
         FileChanged(file);
     }
 
@@ -293,7 +296,7 @@ public sealed partial class ConfigsViewModel
 
     private void RecountTotals()
     {
-        var files = _mods.SelectMany(CfgFiles).ToList();
+        var files = _mods.SelectMany(FormFiles).ToList();
 
         TotalChanged = _mods.Sum(m => m.ChangedCount);
         TotalKeybinds = files.Sum(f => f.Parsed!.Settings.Count(s => s.Kind == BepInExValueKind.Shortcut));
@@ -330,8 +333,7 @@ public sealed partial class ConfigsViewModel
     {
         var sources = _mods
             .SelectMany(m => m.Files
-                .Where(f => f.Entry.Format == ModConfigFormat.BepInExCfg)
-                .Select(f => TryOpen(f) is { } file ? new ConfigFormSource(m, file) : null))
+                .Select(f => TryOpen(f) is { Parsed: not null } file ? new ConfigFormSource(m, file) : null))
             .OfType<ConfigFormSource>()
             .ToList();
 
@@ -350,7 +352,8 @@ public sealed partial class ConfigsViewModel
             return file;
         }
 
-        file = new ConfigOpenFile(entry, ModConfigStore.Load(entry.FullPath));
+        var loaded = ModConfigStore.Load(entry.FullPath);
+        file = new ConfigOpenFile(entry, loaded, _jsonContexts.For(entry, loaded.Text));
         _open[entry.FullPath] = file;
         return file;
     }
@@ -370,12 +373,11 @@ public sealed partial class ConfigsViewModel
 
     private ConfigOpenFile? OpenedFile(ConfigEntryViewModel entry) => _open.GetValueOrDefault(entry.FullPath);
 
-    private IEnumerable<ConfigOpenFile> CfgFiles(ConfigModRow mod) =>
+    private IEnumerable<ConfigOpenFile> FormFiles(ConfigModRow mod) =>
         mod.Files
-            .Where(f => f.Entry.Format == ModConfigFormat.BepInExCfg)
             .Select(OpenedFile)
             .OfType<ConfigOpenFile>()
-            .Where(f => f.IsCfg);
+            .Where(f => f.Parsed is not null);
 
     private void Adopt(IReadOnlyList<ConfigOpenFile> fresh)
     {
@@ -398,15 +400,16 @@ public sealed partial class ConfigsViewModel
             _current = _open.GetValueOrDefault(_current.Entry.FullPath);
     }
 
-    private static List<ConfigOpenFile> ReadCfgFiles(IEnumerable<ConfigEntryViewModel> entries)
+    private static List<ConfigOpenFile> ReadFormFiles(IEnumerable<ConfigEntryViewModel> entries, ConfigJsonContexts contexts)
     {
         var files = new List<ConfigOpenFile>();
 
-        foreach (var entry in entries.Where(e => e.Entry.Format == ModConfigFormat.BepInExCfg))
+        foreach (var entry in entries)
         {
             try
             {
-                var file = new ConfigOpenFile(entry, ModConfigStore.Load(entry.FullPath));
+                var loaded = ModConfigStore.Load(entry.FullPath);
+                var file = new ConfigOpenFile(entry, loaded, contexts.For(entry, loaded.Text));
                 _ = file.Parsed;
                 files.Add(file);
             }

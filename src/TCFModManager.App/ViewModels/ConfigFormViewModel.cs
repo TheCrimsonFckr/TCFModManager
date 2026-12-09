@@ -73,7 +73,7 @@ public sealed partial class ConfigFormViewModel : LocalizedViewModel
         _files = [file];
         _groups = (file.Parsed?.Sections ?? [])
             .Where(s => s.Settings.Count > 0)
-            .Select(s => (new ConfigSectionItem(s.DisplayName), s.Settings.Select(setting => new ConfigSettingRow(this, file, setting)).ToList()))
+            .Select(s => (Section(s.DisplayName), s.Settings.Select(setting => new ConfigSettingRow(this, file, setting)).ToList()))
             .ToList();
 
         Rebuild();
@@ -93,7 +93,7 @@ public sealed partial class ConfigFormViewModel : LocalizedViewModel
             if (rows.Count == 0) continue;
 
             var files = mod.Select(s => s.File).ToList();
-            _groups.Add((new ConfigSectionItem(mod.Key.Title, () => ResetFiles(files)), rows));
+            _groups.Add((Section(mod.Key.Title, () => ResetFiles(files)), rows));
         }
 
         Rebuild();
@@ -122,13 +122,13 @@ public sealed partial class ConfigFormViewModel : LocalizedViewModel
             var sharedRows = shared
                 .Select(r => new ConfigSettingRow(this, r.File, r.Setting, string.Concat(r.ModTitle, Arrow, r.Context), r.ModTitle))
                 .ToList();
-            _groups.Add((new ConfigSectionItem(Strings.Configs_SharedKeysHeading), sharedRows));
+            _groups.Add((Section(Strings.Configs_SharedKeysHeading), sharedRows));
         }
 
         foreach (var (mod, rows) in byMod)
         {
             var own = rows.Where(r => !shared.Any(s => ReferenceEquals(s.Setting, r.Setting))).ToList();
-            if (own.Count > 0) _groups.Add((new ConfigSectionItem(mod.Title), own));
+            if (own.Count > 0) _groups.Add((Section(mod.Title), own));
         }
 
         NoteClashes();
@@ -285,6 +285,8 @@ public sealed partial class ConfigFormViewModel : LocalizedViewModel
             if (shown.Count == 0) continue;
 
             items.Add(header);
+            if (header.IsCollapsed && term.Length == 0) continue;
+
             for (var i = 0; i < shown.Count; i++)
             {
                 shown[i].IsLast = i == shown.Count - 1;
@@ -296,6 +298,13 @@ public sealed partial class ConfigFormViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(HasItems));
         OnPropertyChanged(nameof(EmptyMessage));
         Rebuilt?.Invoke(this, EventArgs.Empty);
+    }
+
+    private ConfigSectionItem Section(string name, Action? reset = null)
+    {
+        var section = new ConfigSectionItem(name, reset);
+        section.Toggled += (_, _) => Rebuild();
+        return section;
     }
 
     private void NotifyCounts()
@@ -314,7 +323,7 @@ public abstract partial class ConfigFormItem : LocalizedViewModel
     private bool _isLast;
 }
 
-public sealed class ConfigSectionItem : ConfigFormItem
+public sealed partial class ConfigSectionItem : ConfigFormItem
 {
     public ConfigSectionItem(string name, Action? reset = null)
     {
@@ -322,9 +331,21 @@ public sealed class ConfigSectionItem : ConfigFormItem
         if (reset is not null) ResetCommand = new RelayCommand(reset);
     }
 
+    public event EventHandler? Toggled;
+
     public string Name { get; }
 
     public IRelayCommand? ResetCommand { get; }
 
     public bool CanReset => ResetCommand is not null;
+
+    [ObservableProperty]
+    private bool _isCollapsed;
+
+    [RelayCommand]
+    private void Toggle()
+    {
+        IsCollapsed = !IsCollapsed;
+        Toggled?.Invoke(this, EventArgs.Empty);
+    }
 }

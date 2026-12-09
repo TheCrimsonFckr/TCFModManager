@@ -12,6 +12,7 @@ public enum BepInExValueKind
     Flags,
     Color,
     Shortcut,
+    ReadOnly,
 }
 
 public readonly record struct BepInExColor(byte R, byte G, byte B, byte A);
@@ -38,6 +39,7 @@ public static class BepInExConfigValues
 
     public static BepInExValueKind KindOf(BepInExConfigSetting setting)
     {
+        if (setting.IsReadOnly) return BepInExValueKind.ReadOnly;
         if (setting.IsBoolean) return BepInExValueKind.Boolean;
         if (setting.HasChoices) return setting.AllowsMultipleValues ? BepInExValueKind.Flags : BepInExValueKind.Choice;
 

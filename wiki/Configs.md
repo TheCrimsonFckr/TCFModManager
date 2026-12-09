@@ -16,7 +16,15 @@ A `.cfg` file opens as a form: one card per section, each setting with its descr
 - **Reset mod** puts every setting in the mod back to its default; **Copy changes** copies the ones you changed, as text, for sharing.
 - To set a key, click it and press the key or combination. **Esc** cancels, **✕** clears it. A few keys BepInEx can't be sure of - the Windows keys, Print Screen, media keys - are refused.
 
-Server mods' JSON files are edited as text, as before.
+### Server mods' JSON files
+A server mod's JSON config opens as a form too. Each setting gets a control that fits its value - a switch, a number box or a text box - and the comment above it in the file, if there is one, as its description. Settings inside other settings are grouped into sections named by where they sit in the file (`Bots › Scav`). Click a section's arrow to fold it away.
+
+- **Reset** puts back the value the mod shipped, when the app recorded it at install.
+- Lists and empty (`null`) values are shown but not edited here: **Edit in Raw** opens the text.
+- A file that isn't plain JSON (JSON5, for example) or is too big for a form opens as text only, and says why.
+- A setting named by a profile id shows that profile's name.
+
+**Mods that describe their settings.** If a mod ships a JSON Schema - named by `"$schema"` at the top of its config, or a `<name>.schema.json` beside it - the form uses it: fixed choices become a dropdown, a range becomes a slider, and the schema's descriptions and defaults are used. Schemas are only read from the mod's own folder, never downloaded. Configurable Softcore ships one.
 
 ## Changed settings and Keybinds
 Two entries at the top of the list look across every mod at once:

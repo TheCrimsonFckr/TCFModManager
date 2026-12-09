@@ -23,6 +23,8 @@ public sealed class ConfigValueTemplateSelector : DataTemplateSelector
 
     public DataTemplate? Text { get; set; }
 
+    public DataTemplate? ReadOnly { get; set; }
+
     public override DataTemplate? SelectTemplate(object item, DependencyObject container) => item is not ConfigSettingRow row
         ? null
         : row.Kind switch
@@ -33,6 +35,7 @@ public sealed class ConfigValueTemplateSelector : DataTemplateSelector
             BepInExValueKind.Flags => Flags,
             BepInExValueKind.Color => Color,
             BepInExValueKind.Shortcut => Shortcut,
+            BepInExValueKind.ReadOnly => ReadOnly,
             _ => Text,
         };
 }
