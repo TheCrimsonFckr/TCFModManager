@@ -290,7 +290,7 @@ public partial class InstalledViewModel
     // OPEN-91: reads any sp-mod dependency lists not cached yet, and rebuilds the graph when one arrived.
     private async Task RefreshListedDependenciesAsync()
     {
-        if (!await AppServices.ListedDependencies.RefreshAsync() || _all.Count == 0) return;
+        if (_all.Count == 0 || !await AppServices.ListedDependencies.RefreshAsync([.. _all.SelectMany(c => c.Entries)]) || _all.Count == 0) return;
 
         var entries = _all.SelectMany(c => c.Entries).ToList();
         _dependencies = ModDependencyGraph.Build(entries, AppServices.ListedDependencies.For(entries));
@@ -328,7 +328,9 @@ public partial class InstalledViewModel
                 disable
                     ? link.IsSoft
                         ? Strings.Installed_ImpactOptionallyUsesFormat
-                        : Strings.Installed_ImpactNeedsFormat
+                        : link.IsByHand
+                            ? Strings.Installed_ImpactNeedsByHandFormat
+                            : Strings.Installed_ImpactNeedsFormat
                     : link.IsSoft
                         ? Strings.Installed_ImpactOptionallyUsedByFormat
                         : Strings.Installed_ImpactNeededByFormat,

@@ -5558,7 +5558,7 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>In {0}, premi il pulsante di accensione sulla scheda o sulla riga del mod.</value>
   </data>
   <data name="Help_Installed_Disable_Step2" xml:space="preserve">
-    <value>Se un altro mod ne dipende, ti viene mostrato quale, e puoi disattivarlo insieme.</value>
+    <value>Se un altro mod ne ha bisogno - secondo i suoi file o, per un mod installato da questa app, la sua pagina sp-mod - ti viene mostrato quale, e puoi disattivarlo insieme.</value>
   </data>
   <data name="Help_Installed_Disable_Step3" xml:space="preserve">
     <value>Premi di nuovo lo stesso pulsante per riattivarlo.</value>
@@ -5771,7 +5771,7 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>Premi {0}, poi {1}.</value>
   </data>
   <data name="Help_Configs_Original_Note" xml:space="preserve">
-    <value>Vale per i file .cfg. Il JSON di un mod server non registra valori predefiniti: apri il file contrassegnato {0} accanto, se il mod ne fornisce uno, e copia il valore. Ogni salvataggio tiene anche il file precedente in data\configBackups, nella cartella di questa app.</value>
+    <value>Il file JSON di un mod server funziona allo stesso modo se il mod è stato installato da questa app o se fornisce uno schema. Altrimenti apri il file contrassegnato {0} accanto, se il mod ne fornisce uno, e copia il valore. Ogni salvataggio tiene anche il file precedente in data\configBackups, nella cartella di questa app.</value>
   </data>
   <data name="Help_Configs_Leftover_Title" xml:space="preserve">
     <value>Trovare le impostazioni lasciate da un mod rimosso</value>
@@ -12879,5 +12879,20 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
     <value>L'archivio di {0} {1} non contiene più l'edizione {3} usata finora. Contiene {2}. Riprova per sceglierne una.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Title" xml:space="preserve">
+    <value>Installare un mod disponibile in più edizioni</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step1" xml:space="preserve">
+    <value>Installalo come al solito. Se il suo archivio contiene più edizioni - ad esempio Single e Online - ti viene chiesto quale. Quella adatta è selezionata: cooperativa se Fika è installato, altrimenti singola.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step2" xml:space="preserve">
+    <value>Premi {0}.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Note" xml:space="preserve">
+    <value>Gli aggiornamenti e le liste di mod mantengono questa edizione. Per cambiarla, apri la finestra di aggiornamento della mod e premi {0} accanto all'edizione.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
+    <value>edizione, variante, single, online, singolo, cooperativa, coop, fika, offline, liveraid</value>
   </data>
 </root>

@@ -762,6 +762,13 @@ internal static class HelpCatalog
                 Step(() => Strings.Help_Downloads_Server_Step2, () => Strings.Downloads_StopServerButton))
                 .WithNote(() => Strings.Help_Downloads_Server_Note, () => Strings.Options_ServerRunningHeader, () => Strings.Nav_Options)
                 .WithKeywords(() => Strings.Help_Downloads_Server_Keywords),
+
+            // OPEN-84.
+            Topic("downloads.editions", () => Strings.Help_Downloads_Editions_Title,
+                Step(() => Strings.Help_Downloads_Editions_Step1),
+                Step(() => Strings.Help_Downloads_Editions_Step2, () => Strings.Edition_Install))
+                .WithNote(() => Strings.Help_Downloads_Editions_Note, () => Strings.ModUpdate_ChangeEdition)
+                .WithKeywords(() => Strings.Help_Downloads_Editions_Keywords),
         ]),
 
         new("monitor", () => Strings.Help_Monitor_Title, SymbolRegular.DocumentSave24, null,

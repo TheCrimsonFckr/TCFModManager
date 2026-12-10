@@ -7,8 +7,9 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.Services;
 
 //
-// OPEN-91: the dependencies sp-mod lists for mods this app installed, cached per mod version
+// OPEN-91: the dependencies sp-mod lists for installed mods, cached per mod version
 // (ListedDependencyStore) and handed to ModDependencyGraph.Build as ListedDependency rows.
+// OPEN-93: hand installs too, tied to sp-mod by a record, a folder link or a GUID only one listing carries.
 //
 public sealed class ListedDependencies
 {
@@ -27,7 +28,7 @@ public sealed class ListedDependencies
         Dictionary<string, ListedDependencyStore.Entry> lists;
         lock (_lock) lists = new(Lists, StringComparer.OrdinalIgnoreCase);
 
-        return ListedDependencyLinks.Map(scanned, records, lists);
+        return ListedDependencyLinks.Map(scanned, Dependents(scanned, records, Catalog()), lists);
     }
 
     public IReadOnlyList<ListedDependency> For(IReadOnlyCollection<InstalledMod> scanned) =>
@@ -37,7 +38,7 @@ public sealed class ListedDependencies
     // Asks sp-mod about the installed mod versions with no list yet, or whose listing changed since
     // theirs was read. True when something new was stored.
     //
-    public async Task<bool> RefreshAsync()
+    public async Task<bool> RefreshAsync(IReadOnlyCollection<InstalledMod> scanned)
     {
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
         if (string.IsNullOrWhiteSpace(sptVersion)) return false;
@@ -47,9 +48,7 @@ public sealed class ListedDependencies
         {
             await AppServices.ModCache.EnsureLoadedAsync();
 
-            var catalog = AppServices.ModCache.AllMods
-                .GroupBy(m => m.Id)
-                .ToDictionary(g => g.Key, g => g.First());
+            var catalog = Catalog();
 
             Dictionary<string, ListedDependencyStore.Entry> known;
             lock (_lock) known = new(Lists, StringComparer.OrdinalIgnoreCase);
@@ -57,15 +56,15 @@ public sealed class ListedDependencies
             var due = new List<(string Key, string Pair)>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var record in AppServices.InstallManifest.Load().Mods.Where(r => r is { IsAddon: false, IsAppManaged: true }))
+            foreach (var dependent in Dependents(scanned, AppServices.InstallManifest.Load().Mods, catalog))
             {
-                if (!catalog.TryGetValue(record.ModId, out var mod)) continue;
+                if (dependent.Version is not { } installed || !catalog.TryGetValue(dependent.ModId, out var mod)) continue;
 
-                var key = ListedDependencyStore.Key(record.ModId, record.Version);
+                var key = ListedDependencyStore.Key(dependent.ModId, installed);
                 if (!seen.Add(key)) continue;
                 if (known.TryGetValue(key, out var held) && (mod.UpdatedAt is not { } updated || held.CheckedAt >= updated)) continue;
 
-                if (QueryVersion(mod, record.Version) is not { } version) continue;
+                if (QueryVersion(mod, installed) is not { } version) continue;
                 due.Add((key, $"{Identifier(mod)}:{version}"));
             }
 
@@ -128,6 +127,35 @@ public sealed class ListedDependencies
         {
             _refreshing.Release();
         }
+    }
+
+    private static Dictionary<int, Mod> Catalog() =>
+        AppServices.ModCache.AllMods
+            .GroupBy(m => m.Id)
+            .ToDictionary(g => g.Key, g => g.First());
+
+    //
+    // OPEN-93 D3: a hand install whose files give no version is asked about as the newest release for
+    // this SPT, the version its card already assumes.
+    //
+    private static IReadOnlyList<ListedDependent> Dependents(
+        IReadOnlyCollection<InstalledMod> scanned, IReadOnlyList<InstalledModRecord> records, Dictionary<int, Mod> catalog)
+    {
+        var guidOwners = catalog.Values
+            .Where(m => !string.IsNullOrWhiteSpace(m.Guid))
+            .GroupBy(m => m.Guid!, StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Select(m => m.Id).Distinct().Count() == 1)
+            .ToDictionary(g => g.Key, g => g.First().Id, StringComparer.OrdinalIgnoreCase);
+
+        var sptVersion = AppServices.SptEnvironment.InstalledVersion;
+
+        return
+        [
+            .. ListedDependencyLinks.Dependents(scanned, records, AppServices.ModLinks.Load(), guidOwners)
+                .Select(d => d is { ByHand: true, Version: null } && catalog.TryGetValue(d.ModId, out var mod)
+                    ? d with { Version = ModCardViewModel.PickDisplayVersion(mod, sptVersion)?.Version }
+                    : d),
+        ];
     }
 
     private static string? QueryVersion(Mod mod, string installed)

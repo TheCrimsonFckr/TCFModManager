@@ -3696,6 +3696,10 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>needs {0}</value>
     <comment>Why disabling one mod reaches another. {0} is a mod name. Shown as a line in the confirmation list, not a full sentence.</comment>
   </data>
+  <data name="Installed_ImpactNeedsByHandFormat" xml:space="preserve">
+    <value>installed by hand, needs {0}</value>
+    <comment>Like Installed_ImpactNeedsFormat, for a mod installed by hand that the app tied to its sp-mod page (OPEN-93). The mod on this line was installed by hand, not {0}. {0} is a mod name.</comment>
+  </data>
   <data name="Installed_ImpactOptionallyUsesFormat" xml:space="preserve">
     <value>optionally uses {0}</value>
     <comment>{0} is a mod name.</comment>
@@ -6929,7 +6933,7 @@ The details are in the log:
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_Installed_Disable_Step2" xml:space="preserve">
-    <value>If another mod depends on it, you're shown which, and can turn those off with it.</value>
+    <value>If another mod needs it - as its own files say, or its sp-mod page for a mod this app installed - you're shown which, and can turn those off with it.</value>
   </data>
   <data name="Help_Installed_Disable_Step3" xml:space="preserve">
     <value>Press the same button again to turn it back on.</value>
@@ -7198,7 +7202,7 @@ The details are in the log:
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_Configs_Original_Note" xml:space="preserve">
-    <value>That covers .cfg files. A server mod's JSON records no defaults: open the file marked {0} beside it, if the mod ships one, and copy the value across. Every save also keeps the previous file in data\configBackups, in this app's folder.</value>
+    <value>A server mod's JSON file works the same way when this app installed the mod, or the mod ships a schema. Otherwise open the file marked {0} beside it, if the mod ships one, and copy the value across. Every save also keeps the previous file in data\configBackups, in this app's folder.</value>
     <comment>data\configBackups is a literal folder name.</comment>
   </data>
   <data name="Help_Configs_Leftover_Title" xml:space="preserve">
@@ -15812,5 +15816,25 @@ Click to show them.</value>
   <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
     <value>{0} {1}'s archive no longer holds the {3} edition used before. It holds {2}. Retry to pick one.</value>
     <comment>{0} is a mod name, {1} a version, {2} the archive's edition folder names joined into a list, {3} the edition used before. Folder names stay as they are. "Retry" is the Downloads card's button.</comment>
+  </data>
+  <data name="Help_Downloads_Editions_Title" xml:space="preserve">
+    <value>Install a mod that comes in more than one edition</value>
+    <comment>Help how-to title (OPEN-84).</comment>
+  </data>
+  <data name="Help_Downloads_Editions_Step1" xml:space="preserve">
+    <value>Install it as usual. When its archive holds more than one edition - Single and Online, say - you're asked which. The one that fits is ticked: co-op when Fika is installed, solo when it isn't.</value>
+    <comment>Fika is a mod name and stays as it is. Single and Online are example folder names and stay as they are.</comment>
+  </data>
+  <data name="Help_Downloads_Editions_Step2" xml:space="preserve">
+    <value>Press {0}.</value>
+    <comment>{0} is the button Edition_Install.</comment>
+  </data>
+  <data name="Help_Downloads_Editions_Note" xml:space="preserve">
+    <value>Updates and mod lists keep that edition. To switch, open the mod's update window and press {0} beside the edition.</value>
+    <comment>{0} is the button ModUpdate_ChangeEdition.</comment>
+  </data>
+  <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
+    <value>edition, variant, single, online, solo, coop, co-op, fika, offline, liveraid</value>
+    <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
   </data>
 </root>

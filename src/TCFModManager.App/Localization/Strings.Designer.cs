@@ -1065,6 +1065,7 @@ internal static class Strings
     internal static string Installed_EnabledCount(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_EnabledCount", count, values);
     internal static string Installed_ImpactNeedsFormat => LocalizationService.Get("Installed_ImpactNeedsFormat");
+    internal static string Installed_ImpactNeedsByHandFormat => LocalizationService.Get("Installed_ImpactNeedsByHandFormat");
     internal static string Installed_ImpactOptionallyUsesFormat => LocalizationService.Get("Installed_ImpactOptionallyUsesFormat");
     internal static string Installed_ImpactNeededByFormat => LocalizationService.Get("Installed_ImpactNeededByFormat");
     internal static string Installed_ImpactOptionallyUsedByFormat => LocalizationService.Get("Installed_ImpactOptionallyUsedByFormat");
@@ -4295,4 +4296,24 @@ internal static class Strings
     internal static string ThemeEditor_ColourIconAccent => LocalizationService.Get("ThemeEditor_ColourIconAccent");
     internal static string ThemeEditor_ColourIconFollowed => LocalizationService.Get("ThemeEditor_ColourIconFollowed");
     internal static string Follow_AuthorIconToolTip => LocalizationService.Get("Follow_AuthorIconToolTip");
+    internal static string Edition_AskTitle => LocalizationService.Get("Edition_AskTitle");
+    internal static string Edition_AskLeadFormat => LocalizationService.Get("Edition_AskLeadFormat");
+    internal static string Edition_ChangeLeadFormat => LocalizationService.Get("Edition_ChangeLeadFormat");
+    internal static string Edition_GoneWarningFormat => LocalizationService.Get("Edition_GoneWarningFormat");
+    internal static string Edition_PicksHeading => LocalizationService.Get("Edition_PicksHeading");
+    internal static string Edition_PickedForFikaFormat => LocalizationService.Get("Edition_PickedForFikaFormat");
+    internal static string Edition_PickedForSoloFormat => LocalizationService.Get("Edition_PickedForSoloFormat");
+    internal static string Edition_InstalledNow => LocalizationService.Get("Edition_InstalledNow");
+    internal static string Edition_Footnote => LocalizationService.Get("Edition_Footnote");
+    internal static string Edition_Install => LocalizationService.Get("Edition_Install");
+    internal static string ModUpdate_EditionFormat => LocalizationService.Get("ModUpdate_EditionFormat");
+    internal static string ModUpdate_ChangeEdition => LocalizationService.Get("ModUpdate_ChangeEdition");
+    internal static string ModUpdate_EditionChangeQueuedFormat => LocalizationService.Get("ModUpdate_EditionChangeQueuedFormat");
+    internal static string ModLists_EntryEditionFormat => LocalizationService.Get("ModLists_EntryEditionFormat");
+    internal static string ModInstall_EditionGoneFormat => LocalizationService.Get("ModInstall_EditionGoneFormat");
+    internal static string Help_Downloads_Editions_Title => LocalizationService.Get("Help_Downloads_Editions_Title");
+    internal static string Help_Downloads_Editions_Step1 => LocalizationService.Get("Help_Downloads_Editions_Step1");
+    internal static string Help_Downloads_Editions_Step2 => LocalizationService.Get("Help_Downloads_Editions_Step2");
+    internal static string Help_Downloads_Editions_Note => LocalizationService.Get("Help_Downloads_Editions_Note");
+    internal static string Help_Downloads_Editions_Keywords => LocalizationService.Get("Help_Downloads_Editions_Keywords");
 }

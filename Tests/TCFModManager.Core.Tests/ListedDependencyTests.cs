@@ -35,8 +35,16 @@ public class ListedDependencyTests
             },
         };
 
-    private static ModDependencyGraph Build(List<InstalledMod> scanned, List<InstalledModRecord>? records = null) =>
-        ModDependencyGraph.Build(scanned, ListedDependencyLinks.Map(scanned, records ?? Records, Lists()));
+    private static Dictionary<string, int> TgcGuid() => new(StringComparer.OrdinalIgnoreCase) { ["com.emilanderss0n.tgc"] = 1125 };
+
+    private static ModDependencyGraph Build(
+        List<InstalledMod> scanned,
+        List<InstalledModRecord>? records = null,
+        ModLinks? links = null,
+        Dictionary<string, int>? guidOwners = null) =>
+        ModDependencyGraph.Build(
+            scanned,
+            ListedDependencyLinks.Map(scanned, ListedDependencyLinks.Dependents(scanned, records ?? Records, links, guidOwners), Lists()));
 
     [Fact]
     public void Disabling_a_listed_dependency_reaches_its_dependent()
@@ -92,15 +100,73 @@ public class ListedDependencyTests
     }
 
     [Fact]
-    public void A_mod_not_installed_by_the_app_gets_no_listed_links()
+    public void A_confirmed_hand_install_gets_listed_links_and_reads_like_an_app_install()
     {
         var records = new List<InstalledModRecord>
         {
             new() { ModId = 1125, Name = "TGC", Version = "3.0.0", InstalledAt = DateTimeOffset.UnixEpoch, Folders = ["TGC"], IsAppManaged = false },
             Records[1],
         };
+        var tgc = Server("TGC");
         var painter = Server("Painter");
 
-        Assert.Empty(Build([Server("TGC"), painter], records).DisableImpact([painter]));
+        var link = Assert.Single(Build([tgc, painter], records).DisableImpact([painter]));
+        Assert.Same(tgc, link.Dependent);
+        Assert.False(link.IsByHand);
+    }
+
+    [Fact]
+    public void A_linked_hand_install_uses_the_version_its_files_report()
+    {
+        var tgc = new InstalledMod
+        {
+            Name = "TGCByHand",
+            Version = "3.0.0",
+            Target = InstalledModTarget.Server,
+            FolderPath = Path.Combine("C:", "SPT", "user", "mods", "TGCByHand"),
+        };
+        var painter = Server("Painter");
+        var links = new ModLinks { Folders = { ["TGCByHand"] = new ModLink(1125, IsAddon: false) } };
+
+        var link = Assert.Single(Build([tgc, painter], [Records[1]], links).DisableImpact([painter]));
+        Assert.Same(tgc, link.Dependent);
+        Assert.True(link.IsByHand);
+    }
+
+    [Fact]
+    public void A_hand_install_is_found_by_a_guid_only_one_listing_carries()
+    {
+        var tgc = Server("TGCByHand", guid: "com.emilanderss0n.tgc");
+        var painter = Server("Painter");
+
+        var dependents = ListedDependencyLinks.Dependents(
+            [tgc, painter], [Records[1]], guidOwners: TgcGuid());
+
+        var dependent = Assert.Single(dependents, d => d.ByHand);
+        Assert.Equal(1125, dependent.ModId);
+        Assert.Null(dependent.Version);
+        Assert.Same(tgc, Assert.Single(dependent.Entries));
+    }
+
+    [Fact]
+    public void A_hand_install_with_no_link_or_known_guid_is_not_a_dependent()
+    {
+        var painter = Server("Painter");
+
+        Assert.Empty(Build([Server("TGCByHand", guid: "com.someone.else"), painter], [Records[1]],
+            guidOwners: new(StringComparer.OrdinalIgnoreCase) { ["com.emilanderss0n.tgc"] = 1125 }).DisableImpact([painter]));
+    }
+
+    [Fact]
+    public void A_record_wins_over_a_hand_copy_of_the_same_mod()
+    {
+        var tgc = Server("TGC");
+        var copy = Server("TGCByHand", guid: "com.emilanderss0n.tgc");
+        var painter = Server("Painter");
+
+        var dependents = ListedDependencyLinks.Dependents(
+            [tgc, copy, painter], Records, guidOwners: TgcGuid());
+
+        Assert.DoesNotContain(dependents, d => d.ByHand);
     }
 }

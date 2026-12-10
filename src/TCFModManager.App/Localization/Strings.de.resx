@@ -5558,7 +5558,7 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Klicke unter {0} auf die Ein/Aus-Schaltfläche auf der Karte oder Zeile des Mods.</value>
   </data>
   <data name="Help_Installed_Disable_Step2" xml:space="preserve">
-    <value>Hängt ein anderer Mod davon ab, wird dir gezeigt, welcher, und du kannst ihn gleich mit ausschalten.</value>
+    <value>Braucht ein anderer Mod ihn - laut dessen eigenen Dateien oder, bei Mods aus dieser App, laut seiner sp-mod-Seite -, wird dir gezeigt, welcher, und du kannst ihn gleich mit ausschalten.</value>
   </data>
   <data name="Help_Installed_Disable_Step3" xml:space="preserve">
     <value>Klicke noch einmal auf dieselbe Schaltfläche, um ihn wieder einzuschalten.</value>
@@ -5771,7 +5771,7 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Klicke auf {0}, dann auf {1}.</value>
   </data>
   <data name="Help_Configs_Original_Note" xml:space="preserve">
-    <value>Das gilt für .cfg-Dateien. Die JSON eines Server-Mods enthält keine Standardwerte: Öffne die daneben mit {0} markierte Datei, falls der Mod eine mitliefert, und übernimm den Wert. Jedes Speichern legt außerdem die vorherige Datei in data\configBackups im Ordner dieser App ab.</value>
+    <value>Die JSON-Datei eines Server-Mods funktioniert genauso, wenn diese App den Mod installiert hat oder der Mod ein Schema mitliefert. Sonst öffne die daneben mit {0} markierte Datei, falls der Mod eine mitliefert, und übernimm den Wert. Jedes Speichern legt außerdem die vorherige Datei in data\configBackups im Ordner dieser App ab.</value>
   </data>
   <data name="Help_Configs_Leftover_Title" xml:space="preserve">
     <value>Einstellungen finden, die ein entfernter Mod zurückgelassen hat</value>
@@ -12879,5 +12879,20 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
     <value>Das Archiv von {0} {1} enthält die bisher genutzte Ausgabe {3} nicht mehr. Es enthält {2}. Wähle über „Erneut versuchen“ eine aus.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Title" xml:space="preserve">
+    <value>Einen Mod mit mehreren Ausgaben installieren</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step1" xml:space="preserve">
+    <value>Installiere ihn wie gewohnt. Enthält sein Archiv mehr als eine Ausgabe - etwa Single und Online -, wirst du gefragt, welche. Die passende ist ausgewählt: Koop, wenn Fika installiert ist, sonst Solo.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step2" xml:space="preserve">
+    <value>Drücke {0}.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Note" xml:space="preserve">
+    <value>Updates und Mod-Listen behalten diese Ausgabe. Zum Wechseln öffne das Update-Fenster der Mod und drücke {0} neben der Ausgabe.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
+    <value>Ausgabe, Edition, Variante, Single, Online, Solo, Koop, Fika, Offline, LiveRaid</value>
   </data>
 </root>

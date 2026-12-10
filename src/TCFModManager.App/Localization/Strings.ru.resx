@@ -5825,7 +5825,7 @@
     <value>На странице {0} нажмите кнопку включения на карточке или в строке мода.</value>
   </data>
   <data name="Help_Installed_Disable_Step2" xml:space="preserve">
-    <value>Если от него зависит другой мод, вам покажут какой, и его можно отключить вместе с ним.</value>
+    <value>Если он нужен другому моду - по его собственным файлам или, для модов, установленных этим приложением, по его странице на sp-mod, - вам покажут какой, и его можно отключить вместе с ним.</value>
   </data>
   <data name="Help_Installed_Disable_Step3" xml:space="preserve">
     <value>Нажмите ту же кнопку ещё раз, чтобы снова его включить.</value>
@@ -6038,7 +6038,7 @@
     <value>Нажмите {0}, затем {1}.</value>
   </data>
   <data name="Help_Configs_Original_Note" xml:space="preserve">
-    <value>Это касается файлов .cfg. В JSON серверного мода значения по умолчанию не записаны: откройте рядом файл с пометкой {0}, если мод его поставляет, и перенесите значение. При каждом сохранении предыдущий файл также кладётся в data\configBackups в папке приложения.</value>
+    <value>JSON-файл серверного мода работает так же, если мод установлен этим приложением или поставляет схему. Иначе откройте рядом файл с пометкой {0}, если мод его поставляет, и перенесите значение. При каждом сохранении предыдущий файл также кладётся в data\configBackups в папке приложения.</value>
   </data>
   <data name="Help_Configs_Leftover_Title" xml:space="preserve">
     <value>Найти настройки, оставшиеся от удалённого мода</value>
@@ -13397,5 +13397,20 @@
   </data>
   <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
     <value>В архиве {0} {1} больше нет ранее использованной редакции {3}. В нём есть {2}. Нажмите «Повторить», чтобы выбрать.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Title" xml:space="preserve">
+    <value>Установить мод с несколькими редакциями</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step1" xml:space="preserve">
+    <value>Установите его как обычно. Если в архиве несколько редакций - например, Single и Online, - вас спросят, какую. Подходящая уже выбрана: кооператив, если установлен Fika, иначе одиночная.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Step2" xml:space="preserve">
+    <value>Нажмите {0}.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Note" xml:space="preserve">
+    <value>Обновления и списки модов сохраняют эту редакцию. Чтобы сменить её, откройте окно обновления мода и нажмите {0} рядом с редакцией.</value>
+  </data>
+  <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
+    <value>редакция, версия, вариант, одиночная, онлайн, кооператив, fika, офлайн, liveraid</value>
   </data>
 </root>

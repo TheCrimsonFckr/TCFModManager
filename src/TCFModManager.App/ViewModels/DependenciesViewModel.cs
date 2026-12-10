@@ -617,8 +617,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
         foreach (var e in c.Entries)
             cardByEntry[e] = c;
 
-        await AppServices.ListedDependencies.RefreshAsync();
         var scanned = cards.SelectMany(c => c.Entries).ToList();
+        await AppServices.ListedDependencies.RefreshAsync(scanned);
         var graph = ModDependencyGraph.Build(scanned, AppServices.ListedDependencies.For(scanned));
         var targets = new List<InstalledModCardViewModel> { card };
         var affected = new List<(InstalledModCardViewModel Card, ModDisableImpactRow Row)>();
@@ -628,7 +628,11 @@ public partial class DependenciesViewModel : LocalizedViewModel
             if (!cardByEntry.TryGetValue(link.Dependent, out var reached) || targets.Contains(reached) || affected.Any(a => a.Card == reached)) continue;
 
             var neededName = cardByEntry.TryGetValue(link.Dependency, out var other) ? other.DisplayTitle : link.Dependency.Name;
-            var detail = Text(link.IsSoft ? Strings.Installed_ImpactOptionallyUsesFormat : Strings.Installed_ImpactNeedsFormat, neededName);
+            var detail = Text(
+                link.IsSoft ? Strings.Installed_ImpactOptionallyUsesFormat
+                : link.IsByHand ? Strings.Installed_ImpactNeedsByHandFormat
+                : Strings.Installed_ImpactNeedsFormat,
+                neededName);
             affected.Add((reached, new ModDisableImpactRow(reached.DisplayTitle, detail, link.IsSoft)));
         }
 

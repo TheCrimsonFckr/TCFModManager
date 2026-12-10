@@ -523,7 +523,7 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
             return;
         }
 
-        await AppServices.ListedDependencies.RefreshAsync();
+        await AppServices.ListedDependencies.RefreshAsync(scanned);
         var graph = ModDependencyGraph.Build(scanned, AppServices.ListedDependencies.For(scanned));
 
         var targets = new List<InstalledMod> { target };
@@ -531,7 +531,11 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
         foreach (var link in graph.DisableImpact([target]))
         {
             if (link.Dependent.IsDisabled || targets.Contains(link.Dependent) || impact.Any(i => i.Name == TitleOf(link.Dependent))) continue;
-            var detail = T(link.IsSoft ? Strings.Installed_ImpactOptionallyUsesFormat : Strings.Installed_ImpactNeedsFormat, TitleOf(link.Dependency));
+            var detail = T(
+                link.IsSoft ? Strings.Installed_ImpactOptionallyUsesFormat
+                : link.IsByHand ? Strings.Installed_ImpactNeedsByHandFormat
+                : Strings.Installed_ImpactNeedsFormat,
+                TitleOf(link.Dependency));
             impact.Add(new ModDisableImpactRow(TitleOf(link.Dependent), detail, link.IsSoft));
         }
 

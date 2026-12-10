@@ -3,10 +3,11 @@ using TCFModManager.Core.Models;
 namespace TCFModManager.Core.Services;
 
 // One mod needing another, as declared by the dependent itself, or as its sp-mod listing says (IsListed).
-public sealed record ModDependencyLink(InstalledMod Dependent, InstalledMod Dependency, bool IsSoft, bool IsListed = false);
+// IsByHand: the dependent is a hand install tied to its listing by a folder link or its GUID (OPEN-93).
+public sealed record ModDependencyLink(InstalledMod Dependent, InstalledMod Dependency, bool IsSoft, bool IsListed = false, bool IsByHand = false);
 
 // OPEN-91: a dependency sp-mod lists for an installed mod, and the scanned folders that provide it.
-public sealed record ListedDependency(InstalledMod Dependent, IReadOnlyList<InstalledMod> Providers, string Name);
+public sealed record ListedDependency(InstalledMod Dependent, IReadOnlyList<InstalledMod> Providers, string Name, bool ByHand = false);
 
 //
 // Who needs whom among the mods actually installed, built from what each mod declares in its own
@@ -118,7 +119,7 @@ public sealed class ModDependencyGraph
             {
                 if (DependenciesOf(item.Dependent).Any(l => ReferenceEquals(l.Dependency, provider))) continue;
 
-                var link = new ModDependencyLink(item.Dependent, provider, IsSoft: false, IsListed: true);
+                var link = new ModDependencyLink(item.Dependent, provider, IsSoft: false, IsListed: true, IsByHand: item.ByHand);
                 List(_dependencies, item.Dependent).Add(link);
                 List(_dependents, provider).Add(link);
             }
