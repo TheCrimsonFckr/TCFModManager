@@ -31,6 +31,14 @@ public static class ModInstallProblems
             problem.ModName,
             problem.Version),
 
+        ModInstallFailure.SeveralEditions when problem.Edition is { } gone => string.Format(
+            CultureInfo.CurrentCulture,
+            Strings.ModInstall_EditionGoneFormat,
+            problem.ModName,
+            problem.Version,
+            TextLists.Join(problem.Editions),
+            gone),
+
         ModInstallFailure.SeveralEditions => string.Format(
             CultureInfo.CurrentCulture,
             Strings.ModInstall_SeveralEditionsFormat,

@@ -35,6 +35,12 @@ public sealed record InstallTarget(
 
     // FitOverride: for an addon installed anyway (OPEN-37), the mod version it goes against; written to its record.
 
+    // OPEN-84: the edition to install when the archive holds several (a list entry's), ahead of the one on the record.
+    public string? Edition { get; init; }
+
+    // OPEN-84 Q5: ask which edition even though one is stored.
+    public bool ChangeEdition { get; init; }
+
     // True when this target and a manifest record describe the same thing.
     public bool Matches(InstalledModRecord record) => record.ModId == Id && record.IsAddon == IsAddon;
 }

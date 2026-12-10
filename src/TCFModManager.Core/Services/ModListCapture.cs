@@ -41,6 +41,9 @@ public sealed record ModListCandidate
     // An addon installed anyway (OPEN-37), carried onto its list entry.
     public bool FitOverride { get; init; }
 
+    // The edition installed from an archive that holds several (OPEN-84), carried onto its list entry.
+    public string? Edition { get; init; }
+
     //
     // Which machines a list entry built from this card is for, from where the mod's files actually
     // land: BepInEx\plugins is a client mod, user\mods is a server one, and a card covering both
@@ -175,6 +178,7 @@ public static class ModListCapture
                 // feature is byte-identical to one written before it existed.
                 Scope = keptScope ? scope : candidate.Scope,
                 FitOverride = candidate.IsAddon && candidate.FitOverride,
+                Edition = candidate.Edition,
                 AddedAt = candidate.InstalledAt ?? addedAt,
                 Folders = [.. candidate.Folders
                     .Where(f => !string.IsNullOrWhiteSpace(f))

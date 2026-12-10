@@ -238,6 +238,7 @@ public sealed class ModInstallManifestService
                 Overwrote = existing?.Overwrote ?? [],
                 EmptyFolders = existing?.EmptyFolders ?? [],
                 CreatedFolders = existing?.CreatedFolders ?? [],
+                Edition = existing?.Edition,
                 Slug = existing?.Slug,
             };
 
@@ -306,6 +307,7 @@ public sealed class ModInstallManifestService
                 : InstalledModFolders.FromPlacedFiles(files),
             Incomplete = false,
             IsAppManaged = true,
+            Edition = download.Edition ?? existing.Edition,
 
             // The originals an earlier install replaced are still in Data and still owed back.
             Fingerprints = fingerprints,

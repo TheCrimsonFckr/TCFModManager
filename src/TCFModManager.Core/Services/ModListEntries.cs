@@ -64,6 +64,7 @@ public static class ModListEntries
         Guid = source.Guid,
         Folders = [.. source.Folders],
         FitOverride = source.FitOverride,
+        Edition = source.Edition,
         AddedAt = source.AddedAt,
         Scope = scope,
     };
@@ -79,6 +80,7 @@ public static class ModListEntries
         Guid = source.Guid,
         Folders = [.. source.Folders],
         FitOverride = source.FitOverride,
+        Edition = source.Edition,
         AddedAt = at,
         Scope = source.Scope,
     };

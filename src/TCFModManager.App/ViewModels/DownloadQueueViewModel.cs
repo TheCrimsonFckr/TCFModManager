@@ -281,12 +281,14 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         DownloadQueueItemViewModel? dependencyOf = null,
         long? totalBytes = null,
         bool downloadOnly = false,
-        string? downloadSubfolder = null)
+        string? downloadSubfolder = null,
+        bool attended = false)
     {
         if (dependencyOf is not null)
         {
             downloadOnly = dependencyOf.DownloadOnly;
             downloadSubfolder = dependencyOf.DownloadSubfolder;
+            attended = dependencyOf.CanAskEdition;
         }
 
         if (Items.FirstOrDefault(i => !i.IsFinished
@@ -302,6 +304,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         var item = new DownloadQueueItemViewModel(
             target, versionLabel, installPath, resolveVersion, checkDependencies, totalBytes,
             downloadOnly, downloadSubfolder);
+        item.CanAskEdition = attended && !downloadOnly;
         dependencyOf?.AddDependency(item);
         item.PropertyChanged += OnItemChanged;
 
@@ -961,7 +964,8 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
                         InstallWork.Install,
                         item.ModName,
                         () => AppServices.ModInstall.InstallAsync(
-                            item.Target, turn.Version, item.InstallPath, status, null, turn.Token, downloadedArchive: archive),
+                            item.Target, turn.Version, item.InstallPath, status, null, turn.Token, downloadedArchive: archive,
+                            chooseEdition: item.CanAskEdition ? (question, ct) => EditionPrompt.AskAsync(item, question, ct) : null),
                         holder => item.StatusMessage = ModInstallWording.Waiting(holder),
                         turn.Token);
 
@@ -1257,8 +1261,13 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         var downloadProgress = new Progress<double>(p => item.Progress = p);
         item.ArchivePath ??= ModArchiveService.NewPartPath(folder, item.DownloadSubfolder);
 
+        var target = item.Target.Edition is null
+            && AppServices.InstallManifest.Snapshot().Mods.FirstOrDefault(item.Target.Matches)?.Edition is { } stored
+                ? item.Target with { Edition = stored }
+                : item.Target;
+
         var result = await AppServices.ModArchive.SaveArchiveAsync(
-            item.Target, version, folder, item.InstallPath, item.DownloadSubfolder, downloadProgress, token,
+            target, version, folder, item.InstallPath, item.DownloadSubfolder, downloadProgress, token,
             Retrying(item, token, saving), pause, item.ArchivePath);
 
         if (token != item.Token || item.IsFinished) return;

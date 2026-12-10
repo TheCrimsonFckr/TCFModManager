@@ -190,6 +190,7 @@ public sealed class InstallJournal
                 InstallPath = entry.InstallPath,
                 Overwrote = entry.Overwrote,
                 Slug = record?.Slug,
+                Edition = record?.Edition,
             };
 
             manifestService.Change(m =>

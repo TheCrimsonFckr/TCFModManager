@@ -383,6 +383,10 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     //
     internal Action<DownloadQueueItemViewModel>? Requeue { get; set; }
 
+    // OPEN-84 Q4: whether someone is there to ask which edition of an archive to install. Queued from
+    // a click on a mod or retried by hand: yes. A list apply, Update selected or an update from the server: no.
+    public bool CanAskEdition { get; set; }
+
     // Only what has stopped, one way or the other, and only while the queue can still take it back.
     public bool CanRetry =>
         Requeue is not null && Status is DownloadQueueItemStatus.Failed or DownloadQueueItemStatus.Cancelled;
@@ -418,6 +422,7 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
         UnpackedBytes = null;
         ArchivePath = null;
         Asked = false;
+        CanAskEdition = !DownloadOnly;
         DependenciesNotChecked = null;
         SavedPath = null;
         Failure = null;

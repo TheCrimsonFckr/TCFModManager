@@ -447,6 +447,9 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     // mod with only a manually-confirmed version (see IsManualOverride).
     public bool IsAppManaged { get; init; }
 
+    // The edition installed from an archive that holds several (OPEN-84).
+    public string? Edition { get; init; }
+
     // True when InstalledVersion comes from the user manually confirming/overriding it (Installed
     // page's "manage version" controls) rather than from an app install or the files on disk.
     public bool IsManualOverride { get; init; }

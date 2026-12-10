@@ -124,6 +124,10 @@ public sealed class ModListEntry
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool FitOverride { get; init; }
 
+    // The edition to install when the mod's archive holds several (OPEN-84).
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Edition { get; init; }
+
     // When the entry was put on the list: the mod's install time for a capture, the moment for an add.
     // Null on entries from before this was recorded. Not part of what a list says to a receiver.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -176,6 +180,7 @@ public sealed class ModListEntry
         Guid = Guid,
         Folders = [.. Folders],
         FitOverride = FitOverride,
+        Edition = Edition,
         AddedAt = AddedAt,
         Scope = Scope,
         Configs = configs is { Count: > 0 } ? configs : null,

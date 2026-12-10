@@ -1857,8 +1857,8 @@ Expected it here? Check the address, and that the list reached the server's conf
     <comment>{0} is a mod name, {1} a version. BepInEx, user and SPT are folder names and stay as they are.</comment>
   </data>
   <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
-    <value>{0} {1}'s archive holds more than one edition ({2}). Pick one and unpack it into your SPT folder by hand.</value>
-    <comment>{0} is a mod name, {1} a version, {2} the archive's edition folder names joined into a list (e.g. "Online and Single"). The folder names stay as they are.</comment>
+    <value>{0} {1}'s archive holds more than one edition ({2}). Retry to pick one.</value>
+    <comment>{0} is a mod name, {1} a version, {2} the archive's edition folder names joined into a list (e.g. "Online and Single"). The folder names stay as they are. "Retry" is the Downloads card's button.</comment>
   </data>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} was only partly installed - {2} of {3} files were placed before this failed: {4} Close SPT and its server, then install it again.</value>
@@ -15752,5 +15752,65 @@ Click to show them.</value>
   <data name="Follow_AuthorIconToolTip" xml:space="preserve">
     <value>You follow this author</value>
     <comment>Tooltip on the person icon beside a card's title when you follow its author.</comment>
+  </data>
+  <data name="Edition_AskTitle" xml:space="preserve">
+    <value>Pick an edition</value>
+    <comment>Title of the window that asks which edition of a mod to install (OPEN-84).</comment>
+  </data>
+  <data name="Edition_AskLeadFormat" xml:space="preserve">
+    <value>{0} {1} comes in more than one edition. Which one should be installed?</value>
+    <comment>{0} is a mod name, {1} a version.</comment>
+  </data>
+  <data name="Edition_ChangeLeadFormat" xml:space="preserve">
+    <value>{0} {1} is installed as {2}. Which edition should replace it?</value>
+    <comment>{0} is a mod name, {1} a version, {2} the edition folder name installed now (e.g. "Single").</comment>
+  </data>
+  <data name="Edition_GoneWarningFormat" xml:space="preserve">
+    <value>This version no longer has the {0} edition you had before.</value>
+    <comment>{0} is an edition folder name (e.g. "Single").</comment>
+  </data>
+  <data name="Edition_PicksHeading" xml:space="preserve">
+    <value>Editions</value>
+    <comment>Heading above the list of editions to pick from.</comment>
+  </data>
+  <data name="Edition_PickedForFikaFormat" xml:space="preserve">
+    <value>Fika is installed here, so {0} is picked.</value>
+    <comment>{0} is an edition folder name (e.g. "Online"). Fika is a mod name and stays as it is.</comment>
+  </data>
+  <data name="Edition_PickedForSoloFormat" xml:space="preserve">
+    <value>Fika isn't installed here, so {0} is picked.</value>
+    <comment>{0} is an edition folder name (e.g. "Single"). Fika is a mod name and stays as it is.</comment>
+  </data>
+  <data name="Edition_InstalledNow" xml:space="preserve">
+    <value>Installed now</value>
+    <comment>Shown under the edition that is installed at the moment.</comment>
+  </data>
+  <data name="Edition_Footnote" xml:space="preserve">
+    <value>Updates keep this edition. To switch later, use Change in the mod's update window.</value>
+    <comment>"Change" is the button ModUpdate_ChangeEdition.</comment>
+  </data>
+  <data name="Edition_Install" xml:space="preserve">
+    <value>Install</value>
+    <comment>Button that installs the picked edition.</comment>
+  </data>
+  <data name="ModUpdate_EditionFormat" xml:space="preserve">
+    <value>Edition: {0}</value>
+    <comment>{0} is an edition folder name (e.g. "Single").</comment>
+  </data>
+  <data name="ModUpdate_ChangeEdition" xml:space="preserve">
+    <value>Change</value>
+    <comment>Button beside the edition line in the update window; reinstalls the same version in another edition.</comment>
+  </data>
+  <data name="ModUpdate_EditionChangeQueuedFormat" xml:space="preserve">
+    <value>{0} {1} queued to install again. You'll be asked which edition.</value>
+    <comment>{0} is a mod name, {1} a version.</comment>
+  </data>
+  <data name="ModLists_EntryEditionFormat" xml:space="preserve">
+    <value>Edition: {0}</value>
+    <comment>On a mod list entry. {0} is an edition folder name (e.g. "Online").</comment>
+  </data>
+  <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
+    <value>{0} {1}'s archive no longer holds the {3} edition used before. It holds {2}. Retry to pick one.</value>
+    <comment>{0} is a mod name, {1} a version, {2} the archive's edition folder names joined into a list, {3} the edition used before. Folder names stay as they are. "Retry" is the Downloads card's button.</comment>
   </data>
 </root>

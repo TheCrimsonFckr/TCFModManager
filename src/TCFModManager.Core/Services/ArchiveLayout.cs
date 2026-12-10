@@ -95,6 +95,25 @@ public static class ArchiveLayout
         return found.Count >= 2 ? found : [];
     }
 
+    private static readonly string[] OnlineWords = ["online", "fika", "coop", "co-op", "multiplayer"];
+    private static readonly string[] SoloWords = ["single", "solo", "offline"];
+
+    //
+    // OPEN-84 Q2: the edition to have ticked when asking - the one named for co-op when Fika is
+    // installed, the one named for solo play when it isn't, else none. <paramref name="current"/>, when
+    // changing edition, is never the one ticked; with only one other, that one is.
+    //
+    public static string? PreselectEdition(IReadOnlyList<string> editions, bool fikaInstalled, string? current = null)
+    {
+        var others = editions.Where(e => !string.Equals(e, current, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (current is not null && others.Count == 1) return others[0];
+
+        var words = fikaInstalled ? OnlineWords : SoloWords;
+        var named = others.Where(e => words.Any(w => e.Contains(w, StringComparison.OrdinalIgnoreCase))).ToList();
+
+        return named.Count == 1 ? named[0] : null;
+    }
+
     //
     // Where a content-relative path (forward slashes) goes in the install, before the server-root
     // remap - or null when it is not placed: a file beside the content at its top, or, in a bare
@@ -211,7 +230,7 @@ public static class ArchiveLayout
     // read, has an entry escaping its own root, or has no known root folder comes back
     // Recognised: false with nothing listed.
     //
-    public static ArchivePlan Plan(string archivePath, string serverRoot)
+    public static ArchivePlan Plan(string archivePath, string serverRoot, string? edition = null)
     {
         List<ArchiveFileEntry> entries;
 
@@ -228,7 +247,7 @@ public static class ArchiveLayout
             return ArchivePlan.Unrecognised;
         }
 
-        return Plan(entries, serverRoot);
+        return Plan(entries, serverRoot, edition);
     }
 
     // Every file in the archive unpacked, in bytes; null when it can't be listed or an entry has no stored size.
@@ -247,7 +266,7 @@ public static class ArchiveLayout
     }
 
     // The entry-list half of Plan, separate so it can be tested without building archives.
-    public static ArchivePlan Plan(IReadOnlyList<ArchiveFileEntry> entries, string serverRoot)
+    public static ArchivePlan Plan(IReadOnlyList<ArchiveFileEntry> entries, string serverRoot, string? edition = null)
     {
         var normalised = new List<ArchiveFileEntry>(entries.Count);
 
@@ -263,13 +282,24 @@ public static class ArchiveLayout
         }
 
         var prefix = FindContentPrefix(normalised.Select(e => e.Path).ToList());
-        var content = normalised.Where(e => e.Path.StartsWith(prefix, StringComparison.Ordinal)).ToList();
+        var (content, topFolders, topFiles) = Level(normalised, prefix);
+        string? placedEdition = null;
 
-        var topLevel = content.Select(e => e.Path[prefix.Length..].Split('/', 2)).ToList();
-        var topFolders = topLevel.Where(p => p.Length == 2).Select(p => p[0]).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        var topFiles = topLevel.Where(p => p.Length == 1).Select(p => p[0]).ToList();
+        if (!IsRecognised(topFolders, topFiles))
+        {
+            // OPEN-84: one edition folder of an archive that holds several, when told which.
+            var named = topFolders.FirstOrDefault(f => string.Equals(f, edition?.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (named is null) return ArchivePlan.Unrecognised;
 
-        if (!IsRecognised(topFolders, topFiles)) return ArchivePlan.Unrecognised;
+            var inside = prefix + named + "/";
+            var within = content.Where(e => e.Path.StartsWith(inside, StringComparison.OrdinalIgnoreCase)).Select(e => e.Path[inside.Length..]).ToList();
+            prefix = inside + FindContentPrefix(within);
+            (content, topFolders, topFiles) = Level(content, prefix);
+
+            if (!IsRecognised(topFolders, topFiles)) return ArchivePlan.Unrecognised;
+            placedEdition = named;
+        }
+
         var bare = IsBareBepInEx(topFolders, topFiles);
 
         var files = content
@@ -282,7 +312,20 @@ public static class ArchiveLayout
             .Where(e => !ProtectedInstallPaths.IsProtected(e.Path))
             .ToList();
 
-        return new ArchivePlan(true, files, InstalledModFolders.FromPlacedFiles(files.Select(f => f.Path)));
+        return new ArchivePlan(true, files, InstalledModFolders.FromPlacedFiles(files.Select(f => f.Path))) { Edition = placedEdition };
+    }
+
+    // The entries under a prefix, and the folder and file names directly at that level.
+    private static (List<ArchiveFileEntry> Content, List<string> Folders, List<string> Files) Level(
+        IEnumerable<ArchiveFileEntry> entries, string prefix)
+    {
+        var content = entries.Where(e => e.Path.StartsWith(prefix, StringComparison.Ordinal)).ToList();
+        var topLevel = content.Select(e => e.Path[prefix.Length..].Split('/', 2)).ToList();
+
+        return (
+            content,
+            topLevel.Where(p => p.Length == 2).Select(p => p[0]).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+            topLevel.Where(p => p.Length == 1).Select(p => p[0]).ToList());
     }
 
     //
@@ -385,5 +428,8 @@ public sealed record ArchiveFileEntry(string Path, long Size);
 //
 public sealed record ArchivePlan(bool Recognised, IReadOnlyList<ArchiveFileEntry> Files, IReadOnlyList<string> Folders)
 {
+    // The edition folder the files were worked out for, when the archive holds several (OPEN-84).
+    public string? Edition { get; init; }
+
     public static ArchivePlan Unrecognised { get; } = new(false, [], []);
 }

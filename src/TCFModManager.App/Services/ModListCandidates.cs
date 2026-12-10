@@ -58,6 +58,7 @@ public static class ModListCandidates
                 CanBeDisabled = false,
                 InstalledAt = record.InstalledAt,
                 FitOverride = record.FitOverride is not null,
+                Edition = record.Edition,
 
                 // Deliberately no folders: the ones this record names are its parent's, and putting
                 // them on the addon would let a list entry match the parent by folder name when the
@@ -118,6 +119,7 @@ public static class ModListCandidates
         Guid = card.Guid,
         IsDisabled = card.IsDisabled,
         FitOverride = card.IsAddon && card.IsFitOverridden,
+        Edition = card.Edition,
 
         // A half-installed mod reports the version it was installed as, so without this the planner
         // reads it as satisfied and the missing half never comes back.

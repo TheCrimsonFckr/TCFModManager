@@ -42,6 +42,10 @@ public sealed class DownloadedModRecord
     //
     public bool Unrecognised { get; init; }
 
+    // The edition the expected files were worked out for, when the archive holds several (OPEN-84).
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Edition { get; init; }
+
     [JsonConverter(typeof(JsonStringEnumConverter<DownloadState>))]
     public DownloadState State { get; set; } = DownloadState.Pending;
 }

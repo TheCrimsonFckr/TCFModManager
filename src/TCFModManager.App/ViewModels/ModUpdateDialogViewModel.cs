@@ -154,6 +154,48 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
     }
     public string? InstalledVersionText => _mod.InstalledVersion;
 
+    // OPEN-84 Q5: the edition installed from an archive that holds several, and a way to switch it.
+    public string? EditionText => _mod.Edition is { } edition ? Text(Strings.ModUpdate_EditionFormat, edition) : null;
+
+    private ModVersionRowViewModel? InstalledRow =>
+        _allVersions.FirstOrDefault(v => v.IsInstalled)
+        ?? _allVersions.FirstOrDefault(v => string.Equals(v.VersionText, _mod.InstalledVersion, StringComparison.OrdinalIgnoreCase));
+
+    private bool CanChangeEdition() => _mod is { Edition: not null, IsAppManaged: true, IsDisabled: false } && InstalledRow is not null;
+
+    [RelayCommand(CanExecute = nameof(CanChangeEdition))]
+    private void ChangeEdition()
+    {
+        if (InstalledRow is not { } installed) return;
+
+        var installPath = AppServices.SptEnvironment.InstallPath;
+        if (string.IsNullOrWhiteSpace(installPath))
+        {
+            StatusMessage = AppMessages.NoSptInstallFolder;
+            return;
+        }
+
+        var target = _mod.IsAddon
+            ? _catalogAddon is { } addon ? InstallTarget.For(addon) : null
+            : _catalogMod is { } catalogMod ? InstallTarget.For(catalogMod) : null;
+
+        if (target is null)
+        {
+            StatusMessage = Text(Strings.ModUpdate_NotInCatalogFormat, _mod.DisplayTitle);
+            return;
+        }
+
+        AppServices.DownloadQueue.Enqueue(
+            target with { ChangeEdition = true }, installed.VersionText, installPath, () => Task.FromResult<ModVersion?>(installed.Raw),
+            checkDependencies: false,
+            totalBytes: installed.Raw.ContentLength,
+            attended: true);
+
+        AppLog.Info("Install", $"{_mod.DisplayTitle} {installed.VersionText}: queued to change edition from {_mod.Edition}");
+        StatusMessage = Text(Strings.ModUpdate_EditionChangeQueuedFormat, _mod.DisplayTitle, installed.VersionText);
+        MadeChanges = true;
+    }
+
     // The matched catalog listing's sp-mod.com page; null until LoadAsync resolves it, or if no match was found.
     public string? ModPageUrl => _mod.IsAddon ? _catalogAddon?.DetailUrl : _catalogMod?.DetailUrl;
 
@@ -250,6 +292,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(HiddenVersionCount));
         OnPropertyChanged(nameof(ShowVersionFilterNotice));
         OnPropertyChanged(nameof(HiddenVersionsNotice));
+        ChangeEditionCommand.NotifyCanExecuteChanged();
 
         // Below a release sp-mod holds back, the card's own target - the newest that breaks nothing.
         SelectedVersion = ((_mod.HeldBack is not null || _mod.WaitingVersion is not null) && _mod.UpdateVersion is { } target
@@ -641,7 +684,8 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
         var item = AppServices.DownloadQueue.Enqueue(
             target, selectedVersion.VersionText, installPath, () => Task.FromResult<ModVersion?>(selectedVersion.Raw),
             totalBytes: selectedVersion.Raw.ContentLength,
-            downloadOnly: downloadOnly);
+            downloadOnly: downloadOnly,
+            attended: true);
 
         var queuedAddons = new List<string>();
         foreach (var change in addonChanges)
@@ -661,7 +705,8 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
             together.Add(AppServices.DownloadQueue.Enqueue(
                 InstallTarget.For(mod), partner.Version, installPath,
                 () => AppServices.SpModApi.FindModVersionAsync(mod.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), partner.Version),
-                downloadOnly: downloadOnly));
+                downloadOnly: downloadOnly,
+                attended: true));
         }
 
         if (together.Count > 1) DownloadQueueViewModel.MarkTogether(together);

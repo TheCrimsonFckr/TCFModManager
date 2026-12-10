@@ -2422,7 +2422,7 @@
     <value>Архив {0} {1} не похож на обычный пакет мода SPT (в нём не найдено папки BepInEx/user/SPT) - установите его вручную.</value>
   </data>
   <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
-    <value>Архив {0} {1} содержит несколько редакций ({2}). Выберите одну и распакуйте её вручную в папку SPT.</value>
+    <value>Архив {0} {1} содержит несколько редакций ({2}). Нажмите «Повторить», чтобы выбрать.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Элемент архива «{0}» распаковался бы за пределы целевой папки - распаковка отменена.</value>
@@ -13352,5 +13352,50 @@
   </data>
   <data name="Follow_AuthorIconToolTip" xml:space="preserve">
     <value>Вы отслеживаете этого автора</value>
+  </data>
+  <data name="Edition_AskTitle" xml:space="preserve">
+    <value>Выберите редакцию</value>
+  </data>
+  <data name="Edition_AskLeadFormat" xml:space="preserve">
+    <value>{0} {1} выходит в нескольких редакциях. Какую установить?</value>
+  </data>
+  <data name="Edition_ChangeLeadFormat" xml:space="preserve">
+    <value>{0} {1} установлен как {2}. Какой редакцией её заменить?</value>
+  </data>
+  <data name="Edition_GoneWarningFormat" xml:space="preserve">
+    <value>В этой версии больше нет редакции {0}, которая была у вас.</value>
+  </data>
+  <data name="Edition_PicksHeading" xml:space="preserve">
+    <value>Редакции</value>
+  </data>
+  <data name="Edition_PickedForFikaFormat" xml:space="preserve">
+    <value>Здесь установлен Fika, поэтому выбрано {0}.</value>
+  </data>
+  <data name="Edition_PickedForSoloFormat" xml:space="preserve">
+    <value>Fika здесь не установлен, поэтому выбрано {0}.</value>
+  </data>
+  <data name="Edition_InstalledNow" xml:space="preserve">
+    <value>Установлена сейчас</value>
+  </data>
+  <data name="Edition_Footnote" xml:space="preserve">
+    <value>Обновления сохранят эту редакцию. Чтобы сменить её позже, нажмите «Сменить» в окне обновления мода.</value>
+  </data>
+  <data name="Edition_Install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="ModUpdate_EditionFormat" xml:space="preserve">
+    <value>Редакция: {0}</value>
+  </data>
+  <data name="ModUpdate_ChangeEdition" xml:space="preserve">
+    <value>Сменить</value>
+  </data>
+  <data name="ModUpdate_EditionChangeQueuedFormat" xml:space="preserve">
+    <value>{0} {1} поставлен в очередь на переустановку. Вас спросят о редакции.</value>
+  </data>
+  <data name="ModLists_EntryEditionFormat" xml:space="preserve">
+    <value>Редакция: {0}</value>
+  </data>
+  <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
+    <value>В архиве {0} {1} больше нет ранее использованной редакции {3}. В нём есть {2}. Нажмите «Повторить», чтобы выбрать.</value>
   </data>
 </root>

@@ -444,6 +444,7 @@ public partial class ModListsViewModel
 
         if (entry.IsAddon) parts.Add(Strings.ModLists_EntryAddon);
         if (entry is { IsAddon: true, FitOverride: true }) parts.Add(Strings.ModLists_EntryInstalledAnyway);
+        if (!string.IsNullOrWhiteSpace(entry.Edition)) parts.Add(LocalizationService.Text(Strings.ModLists_EntryEditionFormat, entry.Edition));
 
         //
         // The folders on disk this entry covers.

@@ -300,7 +300,8 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
             installPath,
             () => Task.FromResult<ModVersion?>(version),
             totalBytes: selected.Raw.ContentLength,
-            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate));
+            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate),
+            attended: true);
 
         StatusMessage = Text(Strings.Addon_QueuedFormat, Name, selected.VersionText);
     }

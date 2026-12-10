@@ -108,6 +108,10 @@ public sealed class InstalledModRecord
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? FitOverride { get; set; }
 
+    // The edition folder installed from an archive that holds several (OPEN-84). Null for an ordinary archive.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Edition { get; set; }
+
     public FileFingerprint? FingerprintFor(string path) =>
         Fingerprints.FirstOrDefault(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase));
 }

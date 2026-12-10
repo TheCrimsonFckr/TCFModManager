@@ -441,6 +441,7 @@ public partial class ModListsViewModel
                 Version = installed.Version,
                 Folders = [.. installed.Folders],
                 FitOverride = installed.IsAddon && installed.FitOverride,
+                Edition = installed.Edition,
             }
             : null);
 

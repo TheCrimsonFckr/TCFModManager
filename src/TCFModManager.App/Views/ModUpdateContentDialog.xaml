@@ -72,6 +72,21 @@
             <TextBlock
                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                 Text="{Binding InstalledVersionText, StringFormat={loc:Str ModUpdate_CurrentlyInstalledFormat}, TargetNullValue={loc:Str Common_Unknown}}" />
+            <StackPanel
+                Margin="0,4,0,0"
+                Orientation="Horizontal"
+                Visibility="{Binding EditionText, Converter={StaticResource NullToCollapsed}}">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding EditionText}" />
+                <ui:Button
+                    Margin="8,0,0,0"
+                    Padding="8,2"
+                    VerticalAlignment="Center"
+                    Command="{Binding ChangeEditionCommand}"
+                    Content="{loc:Str ModUpdate_ChangeEdition}" />
+            </StackPanel>
             <TextBlock
                 Margin="0,4,0,0"
                 TextWrapping="Wrap"

@@ -16,7 +16,8 @@ public sealed partial class ModInstallService
         List<OverwrittenFile> overwrote,
         List<FileFingerprint> fingerprints,
         List<string>? emptyFolders = null,
-        IEnumerable<string>? createdFolders = null)
+        IEnumerable<string>? createdFolders = null,
+        string? edition = null)
     {
         InstalledModRecord? record = null;
 
@@ -41,6 +42,7 @@ public sealed partial class ModInstallService
                 CreatedFolders = [.. (createdFolders ?? []).Order(StringComparer.OrdinalIgnoreCase)],
                 Slug = target.IsAddon ? target.Slug ?? current.Mods.FirstOrDefault(target.Matches)?.Slug : null,
                 FitOverride = target.IsAddon && !string.IsNullOrWhiteSpace(target.FitOverride) ? target.FitOverride.Trim() : null,
+                Edition = edition,
             };
 
             current.Mods.RemoveAll(target.Matches);

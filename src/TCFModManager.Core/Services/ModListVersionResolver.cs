@@ -205,7 +205,7 @@ public static class ModListVersionResolver
             if (!action.IsAddon)
             {
                 if (context.Mods.GetValueOrDefault(id) is { } mod)
-                    lookups.Add(new Lookup(i, action, InstallTarget.For(mod), id, false, null, null));
+                    lookups.Add(new Lookup(i, action, InstallTarget.For(mod) with { Edition = action.Entry?.Edition }, id, false, null, null));
                 else
                     slots[i] = new ModListUnavailable(action, ModListUnavailableReason.NoListing);
 
@@ -229,7 +229,7 @@ public static class ModListVersionResolver
             lookups.Add(new Lookup(
                 i,
                 action,
-                InstallTarget.For(addon),
+                InstallTarget.For(addon) with { Edition = action.Entry?.Edition },
                 id,
                 true,
                 addon.ModId is { } parent ? parentVersions.GetValueOrDefault(parent) : null,

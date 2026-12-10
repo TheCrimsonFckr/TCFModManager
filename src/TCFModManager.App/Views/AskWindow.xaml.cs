@@ -50,6 +50,13 @@ public sealed class AskPick
     public bool IsChecked { get; set; } = true;
 
     public object? Tag { get; init; }
+
+    // Picks sharing a group are radio buttons, only one ticked at a time; without one they are check boxes.
+    public string? Group { get; init; }
+
+    public bool IsOne => Group is not null;
+
+    public bool IsMany => Group is null;
 }
 
 public sealed record AskPicks(string Heading, string? Explain, IReadOnlyList<AskPick> Items)

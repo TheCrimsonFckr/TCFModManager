@@ -27,11 +27,12 @@ public sealed partial class ModInstallService
         IProgress<ModInstallProgress>? status = null,
         IProgress<double>? downloadProgress = null,
         CancellationToken ct = default,
-        string? downloadedArchive = null) =>
+        string? downloadedArchive = null,
+        Func<EditionQuestion, CancellationToken, Task<string?>>? chooseEdition = null) =>
         InstallGate.RunAsync(
             InstallWork.Install,
             target.Name,
-            () => InstallInsideAsync(target, version, installPath, status, downloadProgress, ct, downloadedArchive),
+            () => InstallInsideAsync(target, version, installPath, status, downloadProgress, ct, downloadedArchive, chooseEdition),
             ct: ct);
 
     private async Task<ModInstallResult> InstallInsideAsync(
@@ -41,7 +42,8 @@ public sealed partial class ModInstallService
         IProgress<ModInstallProgress>? status,
         IProgress<double>? downloadProgress,
         CancellationToken ct,
-        string? downloadedArchive)
+        string? downloadedArchive,
+        Func<EditionQuestion, CancellationToken, Task<string?>>? chooseEdition)
     {
         if (string.IsNullOrWhiteSpace(installPath) || !Directory.Exists(installPath))
             throw new ModInstallException(ModInstallFailure.NoInstallFolder);
@@ -117,30 +119,29 @@ public sealed partial class ModInstallService
             var contentRoot = ArchiveLayout.FindContentRoot(extractDir);
             var topFolders = Directory.GetDirectories(contentRoot).Select(d => Path.GetFileName(d)!).ToList();
             var topFiles = Directory.GetFiles(contentRoot).Select(f => Path.GetFileName(f)!).ToList();
+            string? edition = null;
             if (!ArchiveLayout.IsRecognised(topFolders, topFiles))
             {
-                AppLog.Warn("Install",
-                    $"{target.Name} {version.Version} archive has no known root folder; top level: " +
-                    string.Join(", ", Directory.GetFileSystemEntries(contentRoot).Select(Path.GetFileName)));
-
                 var editions = ArchiveLayout.Editions(contentRoot);
-                if (editions.Count > 0)
+                if (editions.Count == 0)
                 {
-                    AppLog.Info("Install", $"{target.Name} {version.Version}: editions {string.Join(", ", editions)}");
+                    AppLog.Warn("Install",
+                        $"{target.Name} {version.Version} archive has no known root folder; top level: " +
+                        string.Join(", ", Directory.GetFileSystemEntries(contentRoot).Select(Path.GetFileName)));
 
-                    throw new ModInstallException(ModInstallFailure.SeveralEditions)
+                    throw new ModInstallException(ModInstallFailure.UnrecognisedArchive)
                     {
                         ModName = target.Name,
                         Version = version.Version,
-                        Editions = editions,
                     };
                 }
 
-                throw new ModInstallException(ModInstallFailure.UnrecognisedArchive)
-                {
-                    ModName = target.Name,
-                    Version = version.Version,
-                };
+                AppLog.Info("Install", $"{target.Name} {version.Version}: editions {string.Join(", ", editions)}");
+                edition = await PickEditionAsync(target, version, editions, chooseEdition, ct).ConfigureAwait(false);
+
+                contentRoot = ArchiveLayout.FindContentRoot(Path.Combine(contentRoot, edition));
+                topFolders = Directory.GetDirectories(contentRoot).Select(d => Path.GetFileName(d)!).ToList();
+                topFiles = Directory.GetFiles(contentRoot).Select(f => Path.GetFileName(f)!).ToList();
             }
 
             // Archives package server-side content as "user/..."; remap it to wherever this install
@@ -431,7 +432,7 @@ public sealed partial class ModInstallService
                 // interrupted update leaves the old version deleted and the new one untracked. The
                 // originals kept so far are recorded too - they are owed back whatever happens next.
                 SaveRecord(target, version, placedFiles, incomplete: true, installPath, overwrote,
-                    KeepSettingsPrints(Fingerprint(installPath, placedFiles), pending, existing), createdFolders: createdFolders);
+                    KeepSettingsPrints(Fingerprint(installPath, placedFiles), pending, existing), createdFolders: createdFolders, edition: edition);
                 _journal.Delete(journalEntry);
 
                 AppLog.Error("Install",
@@ -454,7 +455,7 @@ public sealed partial class ModInstallService
             if (leftBehind.Count > 0)
                 AppLog.Warn("Install", $"{target.Name} {version.Version}: {leftBehind.Count} file(s) of {existing?.Version} couldn't be moved out; kept in the record, marked partly installed");
 
-            var record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote, fingerprints: [], emptyFolders, createdFolders);
+            var record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote, fingerprints: [], emptyFolders, createdFolders, edition);
 
             AppLog.Info("Install",
                 $"{target.Name} {version.Version} placed {placedFiles.Count} file(s) in folders [{string.Join(", ", record.Folders)}]"
@@ -478,7 +479,7 @@ public sealed partial class ModInstallService
             //
             var fingerprintClock = Stopwatch.StartNew();
             record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote,
-                KeepSettingsPrints(Fingerprint(installPath, recordedFiles), pending, existing), emptyFolders, createdFolders);
+                KeepSettingsPrints(Fingerprint(installPath, recordedFiles), pending, existing), emptyFolders, createdFolders, edition);
             _journal.Delete(journalEntry);
             AppLog.Debug("Install", $"fingerprinted {record.Fingerprints.Count} file(s) in {fingerprintClock.ElapsedMilliseconds}ms");
 

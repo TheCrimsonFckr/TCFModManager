@@ -534,7 +534,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
 
         AppServices.DownloadQueue.Enqueue(
             InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
-            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false));
+            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false),
+            attended: true);
 
         row.IsQueued = true;
         StatusMessage = Text(Strings.Dependencies_QueuedFormat, row.DependentName, version);
@@ -585,7 +586,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
 
         AppServices.DownloadQueue.Enqueue(
             InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
-            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false));
+            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false),
+            attended: true);
 
         StatusMessage = Text(Strings.Dependencies_QueuedFormat, report.DependencyName, version);
     }
@@ -703,7 +705,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
         // checkDependencies stays on: a dependency can have dependencies of its own.
         AppServices.DownloadQueue.Enqueue(
             InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
-            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate));
+            downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate),
+            attended: true);
 
         row.IsQueued = true;
         StatusMessage = Text(Strings.Dependencies_QueuedFormat, row.Name, version);

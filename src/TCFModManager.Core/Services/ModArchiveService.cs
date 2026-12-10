@@ -86,7 +86,7 @@ public sealed class ModArchiveService(ModDownloadService downloadService, Downlo
 
         SptInstallationService.TryGetServerRoot(installPath, out var serverRoot);
 
-        var plan = ArchiveLayout.Plan(archivePath, serverRoot);
+        var plan = ArchiveLayout.Plan(archivePath, serverRoot, target.Edition);
 
         var record = new DownloadedModRecord
         {
@@ -101,6 +101,7 @@ public sealed class ModArchiveService(ModDownloadService downloadService, Downlo
             ExpectedFolders = [.. plan.Folders],
             ExpectedFiles = [.. plan.Files.Select(f => new ExpectedFile(f.Path, f.Size))],
             Unrecognised = !plan.Recognised,
+            Edition = plan.Edition,
         };
 
         ledger.Record(record);

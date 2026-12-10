@@ -113,6 +113,7 @@ public partial class ModListsViewModel
             Guid = source.Guid,
             Folders = [.. source.Folders],
             FitOverride = source.FitOverride,
+            Edition = source.Edition,
             AddedAt = source.AddedAt,
 
             // Cycling back round to Everyone stores null - see ModListEntry.Scope - so the entry

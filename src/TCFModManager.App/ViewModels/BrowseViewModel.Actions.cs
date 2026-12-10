@@ -188,7 +188,8 @@ public partial class BrowseViewModel
         var chosenVersion = chosen.Version;
         AppServices.DownloadQueue.Enqueue(
             InstallTarget.For(mod), chosenVersion, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), chosenVersion),
-            downloadOnly: downloadOnly);
+            downloadOnly: downloadOnly,
+            attended: true);
         StatusMessage = Text(Strings.Browse_QueuedFormat, mod.Name, chosenVersion);
     }
 

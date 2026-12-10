@@ -210,17 +210,39 @@
                     <ItemsControl Margin="8,4,0,0" Focusable="False" ItemsSource="{Binding Items}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type local:AskPick}">
-                                <CheckBox Margin="0,2,0,2" VerticalContentAlignment="Top" IsChecked="{Binding IsChecked, Mode=TwoWay}">
-                                    <StackPanel>
-                                        <TextBlock Style="{StaticResource AskText}" Text="{Binding Text}" />
-                                        <TextBlock
-                                            FontSize="11"
-                                            TextWrapping="Wrap"
-                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                            Text="{Binding Detail}"
-                                            Visibility="{Binding HasDetail, Converter={StaticResource AskBoolToVis}}" />
-                                    </StackPanel>
-                                </CheckBox>
+                                <Grid>
+                                    <CheckBox
+                                        Margin="0,2,0,2"
+                                        VerticalContentAlignment="Top"
+                                        IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                        Visibility="{Binding IsMany, Converter={StaticResource AskBoolToVis}}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource AskText}" Text="{Binding Text}" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                TextWrapping="Wrap"
+                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                Text="{Binding Detail}"
+                                                Visibility="{Binding HasDetail, Converter={StaticResource AskBoolToVis}}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                    <RadioButton
+                                        Margin="0,2,0,2"
+                                        VerticalContentAlignment="Top"
+                                        GroupName="{Binding Group}"
+                                        IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                        Visibility="{Binding IsOne, Converter={StaticResource AskBoolToVis}}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource AskText}" Text="{Binding Text}" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                TextWrapping="Wrap"
+                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                Text="{Binding Detail}"
+                                                Visibility="{Binding HasDetail, Converter={StaticResource AskBoolToVis}}" />
+                                        </StackPanel>
+                                    </RadioButton>
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

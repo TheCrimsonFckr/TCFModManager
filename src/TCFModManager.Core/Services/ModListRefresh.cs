@@ -82,7 +82,8 @@ public static class ModListRefresh
             var same = string.Equals(entry.Version?.Trim(), version, StringComparison.OrdinalIgnoreCase)
                 && entry.VersionId == versionId
                 && folders.SequenceEqual(entry.Folders, StringComparer.OrdinalIgnoreCase)
-                && entry.FitOverride == (entry.IsAddon && candidate.FitOverride);
+                && entry.FitOverride == (entry.IsAddon && candidate.FitOverride)
+                && string.Equals(entry.Edition, candidate.Edition, StringComparison.OrdinalIgnoreCase);
 
             if (same)
             {
@@ -109,6 +110,7 @@ public static class ModListRefresh
 
                 Scope = entry.Scope,
                 FitOverride = entry.IsAddon && candidate.FitOverride,
+                Edition = candidate.Edition,
                 AddedAt = entry.AddedAt,
                 Folders = folders,
                 Configs = entry.Configs,

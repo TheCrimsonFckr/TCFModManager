@@ -115,6 +115,7 @@ public static class ModListFollow
                 : entry.Guid,
             Scope = entry.Scope,
             FitOverride = entry.FitOverride,
+            Edition = entry.Edition,
             AddedAt = entry.AddedAt,
             Folders = folders.Count > 0 ? folders : [.. entry.Folders],
             Configs = entry.Configs,

@@ -2302,7 +2302,7 @@ Siehe Abhängigkeiten und Konflikte.</value>
     <value>Das Archiv von {0} {1} sieht nicht nach einem normalen SPT-Mod-Paket aus (kein BepInEx-, user- oder SPT-Ordner darin gefunden) - installiere es stattdessen von Hand.</value>
   </data>
   <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
-    <value>Das Archiv von {0} {1} enthält mehr als eine Ausgabe ({2}). Wähle eine aus und entpacke sie von Hand in deinen SPT-Ordner.</value>
+    <value>Das Archiv von {0} {1} enthält mehr als eine Ausgabe ({2}). Wähle über „Erneut versuchen“ eine aus.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Der Archiveintrag "{0}" würde außerhalb des Zielordners entpackt - das wird abgelehnt.</value>
@@ -12834,5 +12834,50 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="Follow_AuthorIconToolTip" xml:space="preserve">
     <value>Du folgst diesem Autor</value>
+  </data>
+  <data name="Edition_AskTitle" xml:space="preserve">
+    <value>Ausgabe wählen</value>
+  </data>
+  <data name="Edition_AskLeadFormat" xml:space="preserve">
+    <value>{0} {1} gibt es in mehr als einer Ausgabe. Welche soll installiert werden?</value>
+  </data>
+  <data name="Edition_ChangeLeadFormat" xml:space="preserve">
+    <value>{0} {1} ist als {2} installiert. Welche Ausgabe soll sie ersetzen?</value>
+  </data>
+  <data name="Edition_GoneWarningFormat" xml:space="preserve">
+    <value>Diese Version enthält die Ausgabe {0}, die du vorher hattest, nicht mehr.</value>
+  </data>
+  <data name="Edition_PicksHeading" xml:space="preserve">
+    <value>Ausgaben</value>
+  </data>
+  <data name="Edition_PickedForFikaFormat" xml:space="preserve">
+    <value>Fika ist hier installiert, daher ist {0} ausgewählt.</value>
+  </data>
+  <data name="Edition_PickedForSoloFormat" xml:space="preserve">
+    <value>Fika ist hier nicht installiert, daher ist {0} ausgewählt.</value>
+  </data>
+  <data name="Edition_InstalledNow" xml:space="preserve">
+    <value>Jetzt installiert</value>
+  </data>
+  <data name="Edition_Footnote" xml:space="preserve">
+    <value>Updates behalten diese Ausgabe. Um später zu wechseln, nutze „Ändern“ im Update-Fenster der Mod.</value>
+  </data>
+  <data name="Edition_Install" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="ModUpdate_EditionFormat" xml:space="preserve">
+    <value>Ausgabe: {0}</value>
+  </data>
+  <data name="ModUpdate_ChangeEdition" xml:space="preserve">
+    <value>Ändern</value>
+  </data>
+  <data name="ModUpdate_EditionChangeQueuedFormat" xml:space="preserve">
+    <value>{0} {1} wird erneut installiert. Du wirst nach der Ausgabe gefragt.</value>
+  </data>
+  <data name="ModLists_EntryEditionFormat" xml:space="preserve">
+    <value>Ausgabe: {0}</value>
+  </data>
+  <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
+    <value>Das Archiv von {0} {1} enthält die bisher genutzte Ausgabe {3} nicht mehr. Es enthält {2}. Wähle über „Erneut versuchen“ eine aus.</value>
   </data>
 </root>

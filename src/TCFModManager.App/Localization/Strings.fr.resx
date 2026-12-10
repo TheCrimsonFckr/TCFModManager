@@ -2302,7 +2302,7 @@ Voir Dépendances et conflits.</value>
     <value>L'archive de {0} {1} ne ressemble pas à un paquet de mod SPT normal (aucun dossier BepInEx/user/SPT trouvé dedans) - installez-le manuellement à la place.</value>
   </data>
   <data name="ModInstall_SeveralEditionsFormat" xml:space="preserve">
-    <value>L'archive de {0} {1} contient plusieurs éditions ({2}). Choisissez-en une et décompressez-la vous-même dans votre dossier SPT.</value>
+    <value>L'archive de {0} {1} contient plusieurs éditions ({2}). Réessayez pour en choisir une.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>L'entrée d'archive « {0} » s'extrairait hors du dossier cible - extraction refusée.</value>
@@ -12834,5 +12834,50 @@ Cliquez pour les afficher.</value>
   </data>
   <data name="Follow_AuthorIconToolTip" xml:space="preserve">
     <value>Vous suivez cet auteur</value>
+  </data>
+  <data name="Edition_AskTitle" xml:space="preserve">
+    <value>Choisir une édition</value>
+  </data>
+  <data name="Edition_AskLeadFormat" xml:space="preserve">
+    <value>{0} {1} existe en plusieurs éditions. Laquelle installer ?</value>
+  </data>
+  <data name="Edition_ChangeLeadFormat" xml:space="preserve">
+    <value>{0} {1} est installé en édition {2}. Quelle édition doit la remplacer ?</value>
+  </data>
+  <data name="Edition_GoneWarningFormat" xml:space="preserve">
+    <value>Cette version ne contient plus l'édition {0} que vous aviez.</value>
+  </data>
+  <data name="Edition_PicksHeading" xml:space="preserve">
+    <value>Éditions</value>
+  </data>
+  <data name="Edition_PickedForFikaFormat" xml:space="preserve">
+    <value>Fika est installé ici, donc {0} est sélectionné.</value>
+  </data>
+  <data name="Edition_PickedForSoloFormat" xml:space="preserve">
+    <value>Fika n'est pas installé ici, donc {0} est sélectionné.</value>
+  </data>
+  <data name="Edition_InstalledNow" xml:space="preserve">
+    <value>Installée actuellement</value>
+  </data>
+  <data name="Edition_Footnote" xml:space="preserve">
+    <value>Les mises à jour gardent cette édition. Pour changer plus tard, utilisez « Changer » dans la fenêtre de mise à jour du mod.</value>
+  </data>
+  <data name="Edition_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="ModUpdate_EditionFormat" xml:space="preserve">
+    <value>Édition : {0}</value>
+  </data>
+  <data name="ModUpdate_ChangeEdition" xml:space="preserve">
+    <value>Changer</value>
+  </data>
+  <data name="ModUpdate_EditionChangeQueuedFormat" xml:space="preserve">
+    <value>{0} {1} est en file pour être réinstallé. L'édition vous sera demandée.</value>
+  </data>
+  <data name="ModLists_EntryEditionFormat" xml:space="preserve">
+    <value>Édition : {0}</value>
+  </data>
+  <data name="ModInstall_EditionGoneFormat" xml:space="preserve">
+    <value>L'archive de {0} {1} ne contient plus l'édition {3} utilisée jusqu'ici. Elle contient {2}. Réessayez pour en choisir une.</value>
   </data>
 </root>

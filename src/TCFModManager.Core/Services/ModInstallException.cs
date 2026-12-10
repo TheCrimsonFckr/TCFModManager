@@ -50,7 +50,7 @@ public enum ModInstallFailure
     UnrecognisedArchive,
 
     // The archive holds two or more complete packages side by side, one per folder (OPEN-84).
-    // Carries ModName, Version and Editions.
+    // Carries ModName, Version and Editions, and Edition when the one asked for isn't among them.
     SeveralEditions,
 
     // Files were already being written when something failed, so the install is half-done. Carries
@@ -141,6 +141,9 @@ public sealed class ModInstallException(ModInstallFailure reason, Exception? inn
     public string? ArchiveEntry { get; init; }
 
     public IReadOnlyList<string> Editions { get; init; } = [];
+
+    // The edition asked for that the archive no longer holds (OPEN-84 Q6).
+    public string? Edition { get; init; }
 
     // Content-Length, and how much of it actually arrived.
     public long? ExpectedBytes { get; init; }
