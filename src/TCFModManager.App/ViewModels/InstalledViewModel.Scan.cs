@@ -256,7 +256,7 @@ public partial class InstalledViewModel
 
                 // Built off the same scan the cards came from, so every link points at an entry
                 // some card owns.
-                var dependencyGraph = ModDependencyGraph.Build(found);
+                var dependencyGraph = ModDependencyGraph.Build(found, AppServices.ListedDependencies.For(found, installRecords));
                 timer.Lap("graph");
                 var pendingDownloads = MatchDownloads(found, installPath, installRecords);
                 timer.Lap("downloads");
@@ -393,6 +393,7 @@ public partial class InstalledViewModel
         // Asked after the cards are on screen, so the page never waits on sp-mod. A changed answer
         // rescans (the Changed subscription above); the same answer does nothing.
         _ = RefreshHeldBackAsync();
+        _ = RefreshListedDependenciesAsync();
     }
 
     // OPEN-12 F11: which of the installed mods' updates sp-mod holds back - see HeldBackUpdates.

@@ -615,7 +615,9 @@ public partial class DependenciesViewModel : LocalizedViewModel
         foreach (var e in c.Entries)
             cardByEntry[e] = c;
 
-        var graph = ModDependencyGraph.Build(cards.SelectMany(c => c.Entries));
+        await AppServices.ListedDependencies.RefreshAsync();
+        var scanned = cards.SelectMany(c => c.Entries).ToList();
+        var graph = ModDependencyGraph.Build(scanned, AppServices.ListedDependencies.For(scanned));
         var targets = new List<InstalledModCardViewModel> { card };
         var affected = new List<(InstalledModCardViewModel Card, ModDisableImpactRow Row)>();
 

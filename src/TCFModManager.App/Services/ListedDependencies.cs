@@ -1,0 +1,148 @@
+using System.Net.Http;
+using TCFModManager.App.ViewModels;
+using TCFModManager.Core.Models;
+using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
+
+namespace TCFModManager.App.Services;
+
+//
+// OPEN-91: the dependencies sp-mod lists for mods this app installed, cached per mod version
+// (ListedDependencyStore) and handed to ModDependencyGraph.Build as ListedDependency rows.
+//
+public sealed class ListedDependencies
+{
+    private const int BatchSize = 25;
+
+    private readonly ListedDependencyStore _store = new();
+    private readonly SemaphoreSlim _refreshing = new(1, 1);
+    private readonly object _lock = new();
+
+    private Dictionary<string, ListedDependencyStore.Entry>? _lists;
+
+    private Dictionary<string, ListedDependencyStore.Entry> Lists => _lists ??= _store.Load();
+
+    public IReadOnlyList<ListedDependency> For(IReadOnlyCollection<InstalledMod> scanned, IReadOnlyList<InstalledModRecord> records)
+    {
+        Dictionary<string, ListedDependencyStore.Entry> lists;
+        lock (_lock) lists = new(Lists, StringComparer.OrdinalIgnoreCase);
+
+        return ListedDependencyLinks.Map(scanned, records, lists);
+    }
+
+    public IReadOnlyList<ListedDependency> For(IReadOnlyCollection<InstalledMod> scanned) =>
+        For(scanned, AppServices.InstallManifest.Load().Mods);
+
+    //
+    // Asks sp-mod about the installed mod versions with no list yet, or whose listing changed since
+    // theirs was read. True when something new was stored.
+    //
+    public async Task<bool> RefreshAsync()
+    {
+        var sptVersion = AppServices.SptEnvironment.InstalledVersion;
+        if (string.IsNullOrWhiteSpace(sptVersion)) return false;
+
+        await _refreshing.WaitAsync();
+        try
+        {
+            await AppServices.ModCache.EnsureLoadedAsync();
+
+            var catalog = AppServices.ModCache.AllMods
+                .GroupBy(m => m.Id)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            Dictionary<string, ListedDependencyStore.Entry> known;
+            lock (_lock) known = new(Lists, StringComparer.OrdinalIgnoreCase);
+
+            var due = new List<(string Key, string Pair)>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var record in AppServices.InstallManifest.Load().Mods.Where(r => r is { IsAddon: false, IsAppManaged: true }))
+            {
+                if (!catalog.TryGetValue(record.ModId, out var mod)) continue;
+
+                var key = ListedDependencyStore.Key(record.ModId, record.Version);
+                if (!seen.Add(key)) continue;
+                if (known.TryGetValue(key, out var held) && (mod.UpdatedAt is not { } updated || held.CheckedAt >= updated)) continue;
+
+                if (QueryVersion(mod, record.Version) is not { } version) continue;
+                due.Add((key, $"{Identifier(mod)}:{version}"));
+            }
+
+            if (due.Count == 0) return false;
+
+            var learned = new Dictionary<string, ListedDependencyStore.Entry>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var batch in due.Chunk(BatchSize))
+            {
+                Dictionary<string, List<DependencyNode>> answer;
+                try
+                {
+                    answer = new(
+                        await AppServices.SpModApi.GetModDependenciesAsync(string.Join(",", batch.Select(b => b.Pair)), sptVersion),
+                        StringComparer.OrdinalIgnoreCase);
+                }
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
+                {
+                    AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists for {batch.Length} mod(s): {ex.Message}");
+                    break;
+                }
+
+                var checkedAt = DateTimeOffset.UtcNow;
+                foreach (var (key, pair) in batch)
+                {
+                    learned[key] = new ListedDependencyStore.Entry
+                    {
+                        CheckedAt = checkedAt,
+                        Dependencies = answer.TryGetValue(pair, out var nodes)
+                            ? [.. nodes
+                                .Where(n => n.Id > 0)
+                                .Select(n => new ListedDependencyStore.Dependency { ModId = n.Id, Guid = n.Guid, Name = n.Name })]
+                            : [],
+                    };
+                }
+            }
+
+            if (learned.Count == 0) return false;
+
+            Dictionary<string, ListedDependencyStore.Entry> snapshot;
+            lock (_lock)
+            {
+                foreach (var (key, entry) in learned) Lists[key] = entry;
+                snapshot = new(Lists, StringComparer.OrdinalIgnoreCase);
+            }
+
+            await Task.Run(() => _store.Save(snapshot));
+
+            AppLog.Info("Dependencies",
+                $"read sp-mod's dependency lists for {learned.Count} mod version(s), {learned.Values.Count(e => e.Dependencies.Count > 0)} list some");
+
+            return true;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
+        {
+            AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists: {ex.Message}");
+            return false;
+        }
+        finally
+        {
+            _refreshing.Release();
+        }
+    }
+
+    private static string? QueryVersion(Mod mod, string installed)
+    {
+        var published = mod.Versions ?? [];
+
+        var exact = published.FirstOrDefault(v => string.Equals(v.Version, installed, StringComparison.OrdinalIgnoreCase));
+        if (exact?.Version is not null) return exact.Version;
+
+        var equivalent = published.FirstOrDefault(v => ModVersionComparer.SameNumbers(installed, v.Version));
+        if (equivalent?.Version is not null) return equivalent.Version;
+
+        return ModCardViewModel.LatestVersion(mod)?.Version;
+    }
+
+    private static string Identifier(Mod mod) =>
+        string.IsNullOrWhiteSpace(mod.Guid) ? mod.Id.ToString(System.Globalization.CultureInfo.InvariantCulture) : mod.Guid!;
+}

@@ -209,7 +209,8 @@ public partial class PlayViewModel : LocalizedViewModel
 
             var needing = await Task.Run(() =>
             {
-                var graph = ModDependencyGraph.Build(cards.SelectMany(c => c.Entries));
+                var entries = cards.SelectMany(c => c.Entries).ToList();
+                var graph = ModDependencyGraph.Build(entries, AppServices.ListedDependencies.For(entries));
                 var loaded = InstalledModScanner.LoadedPluginGuids(installPath);
                 return cards.Where(c => !c.IsDisabled && graph.MissingFor(c.Entries, loaded).Count > 0).ToList();
             });

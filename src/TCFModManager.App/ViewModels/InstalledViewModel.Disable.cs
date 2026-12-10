@@ -207,6 +207,8 @@ public partial class InstalledViewModel
             return null;
         }
 
+        if (confirm) await RefreshListedDependenciesAsync();
+
         var affected = AffectedCards(targets, disable);
         var addonRows = AddonRows(targets, disable, affected);
         affected.AddRange(addonRows.Select(a => (a.Card, a.Detail, IsSoft: false)));
@@ -283,6 +285,20 @@ public partial class InstalledViewModel
         StatusMessage = message;
 
         return moves;
+    }
+
+    // OPEN-91: reads any sp-mod dependency lists not cached yet, and rebuilds the graph when one arrived.
+    private async Task RefreshListedDependenciesAsync()
+    {
+        if (!await AppServices.ListedDependencies.RefreshAsync() || _all.Count == 0) return;
+
+        var entries = _all.SelectMany(c => c.Entries).ToList();
+        _dependencies = ModDependencyGraph.Build(entries, AppServices.ListedDependencies.For(entries));
+
+        foreach (var card in _all)
+            card.HasDependencies = card.Entries.Any(e => _dependencies.DependenciesOf(e).Count > 0);
+
+        ApplyRelations(_all, _dependencies);
     }
 
     //

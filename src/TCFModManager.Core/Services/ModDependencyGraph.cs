@@ -2,8 +2,11 @@ using TCFModManager.Core.Models;
 
 namespace TCFModManager.Core.Services;
 
-// One mod needing another, as declared by the dependent itself.
-public sealed record ModDependencyLink(InstalledMod Dependent, InstalledMod Dependency, bool IsSoft);
+// One mod needing another, as declared by the dependent itself, or as its sp-mod listing says (IsListed).
+public sealed record ModDependencyLink(InstalledMod Dependent, InstalledMod Dependency, bool IsSoft, bool IsListed = false);
+
+// OPEN-91: a dependency sp-mod lists for an installed mod, and the scanned folders that provide it.
+public sealed record ListedDependency(InstalledMod Dependent, IReadOnlyList<InstalledMod> Providers, string Name);
 
 //
 // Who needs whom among the mods actually installed, built from what each mod declares in its own
@@ -25,7 +28,7 @@ public sealed class ModDependencyGraph
 
     private ModDependencyGraph() { }
 
-    public static ModDependencyGraph Build(IEnumerable<InstalledMod> mods)
+    public static ModDependencyGraph Build(IEnumerable<InstalledMod> mods, IReadOnlyList<ListedDependency>? listed = null)
     {
         var all = mods.ToList();
         var graph = new ModDependencyGraph();
@@ -92,7 +95,37 @@ public sealed class ModDependencyGraph
             }
         }
 
+        if (listed is { Count: > 0 }) graph.AddListed(all, listed);
+
         return graph;
+    }
+
+    private void AddListed(List<InstalledMod> all, IReadOnlyList<ListedDependency> listed)
+    {
+        var present = new HashSet<InstalledMod>(all, ReferenceEqualityComparer.Instance);
+
+        foreach (var item in listed)
+        {
+            if (!present.Contains(item.Dependent)) continue;
+
+            var providers = item.Providers
+                .Where(p => present.Contains(p) && !ReferenceEquals(p, item.Dependent))
+                .Distinct()
+                .ToList();
+            if (providers.Count == 0) continue;
+
+            foreach (var provider in providers)
+            {
+                if (DependenciesOf(item.Dependent).Any(l => ReferenceEquals(l.Dependency, provider))) continue;
+
+                var link = new ModDependencyLink(item.Dependent, provider, IsSoft: false, IsListed: true);
+                List(_dependencies, item.Dependent).Add(link);
+                List(_dependents, provider).Add(link);
+            }
+
+            if (!item.Dependent.IsDisabled && providers.All(p => p.IsDisabled))
+                AddMissing(item.Dependent, new ModMissingDependency(item.Name, providers[0]));
+        }
     }
 
     // Mods that declare a dependency on <paramref name="mod"/>, whatever their own state.
