@@ -268,6 +268,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Asks = run.Asks;
             Tell(run, previous);
 
+            if (run.ChangedAnything) _ = AppServices.ServerMap.RefreshAfterModsChangedAsync();
+
             if (!run.Finished && !run.IsWaiting) _failedThisSession.Add(key);
         }
         catch (Exception ex)
@@ -588,6 +590,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         AppLog.Info("ServerMap", result?.Completed == true
             ? $"keep up: undid the last automatic update of \"{run.ListName}\""
             : $"keep up: couldn't undo the last automatic update ({result?.Stopped})");
+
+        if (result?.Completed == true) _ = AppServices.ServerMap.RefreshAfterModsChangedAsync();
     }
 
     private bool? Answer(KeepUpAskKind kind, string name) =>

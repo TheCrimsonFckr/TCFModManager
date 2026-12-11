@@ -31,6 +31,8 @@ public sealed partial class ServerMapGateViewModel
 
     partial void OnListChanged(ModList? value)
     {
+        foreach (var card in Machines) card.UseList(value);
+
         OnPropertyChanged(nameof(CanKeepUp));
         OnPropertyChanged(nameof(OffersKeepUp));
         OnPropertyChanged(nameof(OffersHeadlessRestart));

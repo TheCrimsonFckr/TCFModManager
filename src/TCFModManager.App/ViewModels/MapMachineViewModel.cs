@@ -61,6 +61,8 @@ public sealed class MapMachineViewModel : LocalizedViewModel
         if (Shown() != before) OnPropertyChanged(string.Empty);
     }
 
+    public void UseList(ModList? list) => Update(_machine, _intervalSeconds, list);
+
     private void Load(MapMachine machine, int intervalSeconds, ModList? list)
     {
         _machine = machine;

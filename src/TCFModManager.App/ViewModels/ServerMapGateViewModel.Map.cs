@@ -329,6 +329,15 @@ public sealed partial class ServerMapGateViewModel
         }
     }
 
+    public async Task RefreshAfterModsChangedAsync()
+    {
+        HookReporter();
+
+        AppServices.ServerMapReporter.InventoryChanged();
+        await AppServices.ServerMapReporter.ReportNowAsync();
+        await RefreshMapAsync();
+    }
+
     private const int AwayRank = 4;
 
     private static int MachineRank(MapMachine machine, int intervalSeconds) =>
