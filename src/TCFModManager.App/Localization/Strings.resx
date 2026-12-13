@@ -9120,6 +9120,10 @@ See Dependencies and Conflicts.</value>
     <value>Update to {0} held back: no compatible SPT {2} release for {1}.</value>
     <comment>sp-mod holds the update back because a dependency has no release that suits both the update and this SPT (OPEN-83), e.g. "Update to 1.2.5 held back: no compatible SPT 4.1.6 release for UnityToolkit and WTT - CommonLib." {0} is the version, {1} the dependencies, joined, {2} the installed SPT version.</comment>
   </data>
+  <data name="Installed_HeldBackPinnedFormat" xml:space="preserve">
+    <value>{0} {1} is only tagged for SPT {2}.</value>
+    <comment>Added after Installed_HeldBackMissingFormat when that dependency's newest release is tagged for one earlier SPT release on this line (OPEN-94), e.g. "WTT - CommonLib 3.0.8 is only tagged for SPT 4.1.3." {0} is the dependency, {1} its newest version, {2} the SPT release it is tagged for.</comment>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Updates together with {0}.</value>
     <comment>On a mod whose update sp-mod holds back, but which can update together with other held-back mods (OPEN-58), e.g. "Updates together with ISB Special Forces 2.0.4." {0} is each other mod with the version it goes to, joined.</comment>

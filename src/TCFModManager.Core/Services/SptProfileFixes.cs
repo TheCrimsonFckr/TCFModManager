@@ -10,6 +10,13 @@ public enum SptProfileFixState
     On,
 }
 
+public enum SptProfileFixKind
+{
+    None,
+    RemoveModItemsAndTraders,
+    PurgeDisabledModdedContent,
+}
+
 public enum SptProfileFixOutcome
 {
     TurnedOn,
@@ -19,16 +26,18 @@ public enum SptProfileFixOutcome
 
 //
 // OPEN-52 N29: SPT's own fix for a profile it won't load - core.json's removeModItemsFromProfile and
-// removeInvalidTradersFromProfile. Only those two values are changed; the file as it was is kept
-// beside it the first time.
+// removeInvalidTradersFromProfile, or purgeDisabledModdedContent where core.json has it (SPT 5.0, 4.1.7)
+// (OPEN-95). Only those values are changed; the file as it was is kept beside it the first time.
 //
 public static partial class SptProfileFixes
 {
     public static readonly string[] Switches = ["removeModItemsFromProfile", "removeInvalidTradersFromProfile"];
 
+    public const string PurgeSwitch = "purgeDisabledModdedContent";
+
     public const string BackupSuffix = ".before-tcfmm";
 
-    [GeneratedRegex(@"(""(?<name>removeModItemsFromProfile|removeInvalidTradersFromProfile)""\s*:\s*)(?<value>true|false)")]
+    [GeneratedRegex(@"(""(?<name>removeModItemsFromProfile|removeInvalidTradersFromProfile|purgeDisabledModdedContent)""\s*:\s*)(?<value>true|false)")]
     private static partial Regex Switch();
 
     // SPT 4 keeps core.json in SPT_Data/configs, SPT 3 in SPT_Data/Server/configs.
@@ -46,36 +55,37 @@ public static partial class SptProfileFixes
             .FirstOrDefault(File.Exists);
     }
 
-    public static SptProfileFixState Read(string? configPath)
-    {
-        if (configPath is null || !File.Exists(configPath)) return SptProfileFixState.NotFound;
+    public static SptProfileFixState Read(string? configPath) =>
+        ReadText(configPath) is { } json ? StateOf(json) : SptProfileFixState.NotFound;
 
-        try
-        {
-            return StateOf(File.ReadAllText(configPath));
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            AppLog.Debug("Diagnose", $"couldn't read {configPath}: {ex.Message}");
-            return SptProfileFixState.NotFound;
-        }
-    }
+    public static SptProfileFixKind ReadKind(string? configPath) =>
+        ReadText(configPath) is { } json ? KindOf(json) : SptProfileFixKind.None;
+
+    public static SptProfileFixKind KindOf(string json) => KindOf(Values(json));
+
+    public static IReadOnlyList<string> SwitchesFor(SptProfileFixKind kind) => kind switch
+    {
+        SptProfileFixKind.PurgeDisabledModdedContent => [PurgeSwitch],
+        SptProfileFixKind.RemoveModItemsAndTraders => Switches,
+        _ => [],
+    };
 
     public static SptProfileFixState StateOf(string json)
     {
-        var values = Switch().Matches(json)
-            .GroupBy(m => m.Groups["name"].Value)
-            .ToDictionary(g => g.Key, g => g.All(m => m.Groups["value"].Value == "true"));
+        var values = Values(json);
+        var wanted = SwitchesFor(KindOf(values));
 
-        if (Switches.Any(s => !values.ContainsKey(s))) return SptProfileFixState.NotFound;
-        return values.Values.All(on => on) ? SptProfileFixState.On : SptProfileFixState.Off;
+        if (wanted.Count == 0) return SptProfileFixState.NotFound;
+        return wanted.All(s => values[s]) ? SptProfileFixState.On : SptProfileFixState.Off;
     }
 
     public static string? TurnedOn(string json)
     {
-        if (StateOf(json) == SptProfileFixState.NotFound) return null;
+        var wanted = SwitchesFor(KindOf(json));
+        if (wanted.Count == 0) return null;
 
-        var changed = Switch().Replace(json, m => m.Groups[1].Value + "true");
+        var changed = Switch().Replace(json,
+            m => wanted.Contains(m.Groups["name"].Value) ? m.Groups[1].Value + "true" : m.Value);
         try
         {
             using var _ = JsonDocument.Parse(changed,
@@ -100,7 +110,7 @@ public static partial class SptProfileFixes
             if (!File.Exists(backup)) File.Copy(configPath, backup);
 
             SafeFile.WriteText(configPath, changed);
-            AppLog.Info("Diagnose", $"turned on {string.Join(", ", Switches)} in {configPath}");
+            AppLog.Info("Diagnose", $"turned on {string.Join(", ", SwitchesFor(KindOf(json)))} in {configPath}");
             return SptProfileFixOutcome.TurnedOn;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -109,4 +119,29 @@ public static partial class SptProfileFixes
             return SptProfileFixOutcome.Failed;
         }
     }
+
+    private static string? ReadText(string? configPath)
+    {
+        if (configPath is null || !File.Exists(configPath)) return null;
+
+        try
+        {
+            return File.ReadAllText(configPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Debug("Diagnose", $"couldn't read {configPath}: {ex.Message}");
+            return null;
+        }
+    }
+
+    private static Dictionary<string, bool> Values(string json) =>
+        Switch().Matches(json)
+            .GroupBy(m => m.Groups["name"].Value)
+            .ToDictionary(g => g.Key, g => g.All(m => m.Groups["value"].Value == "true"));
+
+    private static SptProfileFixKind KindOf(Dictionary<string, bool> values) =>
+        values.ContainsKey(PurgeSwitch) ? SptProfileFixKind.PurgeDisabledModdedContent
+        : Switches.All(values.ContainsKey) ? SptProfileFixKind.RemoveModItemsAndTraders
+        : SptProfileFixKind.None;
 }

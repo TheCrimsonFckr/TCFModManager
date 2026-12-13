@@ -7232,6 +7232,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Installed_HeldBackMissingFormat" xml:space="preserve">
     <value>Update auf {0} zurückgehalten: keine mit SPT {2} kompatible Version von {1}.</value>
   </data>
+  <data name="Installed_HeldBackPinnedFormat" xml:space="preserve">
+    <value>{0} {1} ist nur für SPT {2} gekennzeichnet.</value>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Wird zusammen mit {0} aktualisiert.</value>
   </data>

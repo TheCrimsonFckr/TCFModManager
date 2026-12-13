@@ -82,6 +82,46 @@ public class OpenQuickWinsTests
         Assert.Null(SptProfileFixes.TurnedOn(partial));
     }
 
+    private const string CoreJson50 = """
+        {
+          "fixes": {
+            "fixShotgunDispersion": true,
+            "purgeDisabledModdedContent": false,
+            "fixProfileBreakingInventoryItemIssues": false
+          }
+        }
+        """;
+
+    [Fact]
+    public void ProfileFixes_KnowWhichSettingsThisSptHas()
+    {
+        Assert.Equal(SptProfileFixKind.RemoveModItemsAndTraders, SptProfileFixes.KindOf(CoreJson));
+        Assert.Equal(SptProfileFixKind.PurgeDisabledModdedContent, SptProfileFixes.KindOf(CoreJson50));
+        Assert.Equal(SptProfileFixKind.None, SptProfileFixes.KindOf("""{ "fixes": {} }"""));
+    }
+
+    [Fact]
+    public void ProfileFixes_TurnOnOnlyThePurgeWhereCoreJsonHasIt()
+    {
+        Assert.Equal(SptProfileFixState.Off, SptProfileFixes.StateOf(CoreJson50));
+
+        var on = SptProfileFixes.TurnedOn(CoreJson50);
+        Assert.NotNull(on);
+        Assert.Equal(SptProfileFixState.On, SptProfileFixes.StateOf(on!));
+        Assert.Equal(CoreJson50.Replace("\"purgeDisabledModdedContent\": false", "\"purgeDisabledModdedContent\": true"), on);
+    }
+
+    [Fact]
+    public void ProfileFixes_PreferThePurgeWhenBothAreThere()
+    {
+        const string both = """{ "fixes": { "removeModItemsFromProfile": false, "removeInvalidTradersFromProfile": false, "purgeDisabledModdedContent": false } }""";
+
+        Assert.Equal(SptProfileFixKind.PurgeDisabledModdedContent, SptProfileFixes.KindOf(both));
+        Assert.Equal(
+            """{ "fixes": { "removeModItemsFromProfile": false, "removeInvalidTradersFromProfile": false, "purgeDisabledModdedContent": true } }""",
+            SptProfileFixes.TurnedOn(both));
+    }
+
     [Fact]
     public void ProfileFixes_TurnOnKeepsTheOldFileBeside()
     {

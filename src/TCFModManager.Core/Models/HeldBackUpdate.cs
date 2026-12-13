@@ -55,4 +55,14 @@ public sealed record HeldBackBlocker(int ModId, string? Name, string? Constraint
 public sealed record HeldBackPartner(int ModId, string? Name, string Version);
 
 // A dependency of the held release with no release that fits.
-public sealed record HeldBackMissing(int ModId, string? Name);
+public sealed record HeldBackMissing(int ModId, string? Name)
+{
+    //
+    // OPEN-94: its newest release and the one SPT release that is tagged for, when the tag is a bare
+    // SPT version earlier on the installed SPT's line - CommonLib 3.0.8 tagged "4.1.3" on 4.1.6. Null
+    // otherwise.
+    //
+    public string? PinnedVersion { get; init; }
+
+    public string? PinnedSpt { get; init; }
+}

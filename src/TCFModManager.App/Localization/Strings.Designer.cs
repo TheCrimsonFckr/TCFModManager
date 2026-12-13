@@ -2519,6 +2519,7 @@ internal static class Strings
     internal static string Installed_HeldBackChainFormat => LocalizationService.Get("Installed_HeldBackChainFormat");
     internal static string Installed_HeldBackPlainFormat => LocalizationService.Get("Installed_HeldBackPlainFormat");
     internal static string Installed_HeldBackMissingFormat => LocalizationService.Get("Installed_HeldBackMissingFormat");
+    internal static string Installed_HeldBackPinnedFormat => LocalizationService.Get("Installed_HeldBackPinnedFormat");
     internal static string Installed_HeldBackTogetherFormat => LocalizationService.Get("Installed_HeldBackTogetherFormat");
     internal static string Installed_UpdateTogetherAddedFormat => LocalizationService.Get("Installed_UpdateTogetherAddedFormat");
     internal static string Downloads_NotForFikaTitle => LocalizationService.Get("Downloads_NotForFikaTitle");

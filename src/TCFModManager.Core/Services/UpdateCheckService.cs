@@ -192,7 +192,7 @@ public sealed class UpdateCheckService(SpModApiClient api)
             AppLog.Warn("Updates", $"couldn't read which dependencies hold back {missing.Count} update(s): {ex.Message}");
         }
 
-        return [.. heldBack.Select(h =>
+        List<HeldBackUpdate> found = [.. heldBack.Select(h =>
         {
             if (h.Reason != HeldBackUpdate.MissingReason || !trees.TryGetValue(h.ModId, out var nodes)) return h;
 
@@ -205,7 +205,59 @@ public sealed class UpdateCheckService(SpModApiClient api)
             AppLog.Debug("Updates", $"{h.ModId} {h.Version} held back, missing: {(named.Count == 0 ? "none found" : string.Join(", ", named.Select(m => $"{m.ModId} {m.Name}")))}");
             return h with { Missing = named };
         })];
+
+        var pins = await PinnedAsync([.. found.SelectMany(h => h.Missing).Select(m => m.ModId).Distinct()], sptVersion, ct).ConfigureAwait(false);
+        if (pins.Count == 0) return found;
+
+        return [.. found.Select(h => h.Missing.Any(m => pins.ContainsKey(m.ModId))
+            ? h with
+            {
+                Missing = [.. h.Missing.Select(m => pins.TryGetValue(m.ModId, out var pin) ? m with { PinnedVersion = pin.Version, PinnedSpt = pin.Spt } : m)],
+            }
+            : h)];
     }
+
+    //
+    // OPEN-94: the missing dependencies whose newest release is tagged with a bare SPT version earlier
+    // on this SPT's line. sp-mod reads such a tag as that one release, so the newest release doesn't
+    // fit. One versions call per dependency; a failed call gives no pin.
+    //
+    private async Task<Dictionary<int, (string Version, string Spt)>> PinnedAsync(
+        IReadOnlyList<int> modIds, string sptVersion, CancellationToken ct)
+    {
+        var pins = new Dictionary<int, (string Version, string Spt)>();
+        if (modIds.Count == 0 || !Version.TryParse(sptVersion, out var spt)) return pins;
+
+        foreach (var id in modIds)
+        {
+            try
+            {
+                var page = await api.GetModVersionsAsync(id.ToString(CultureInfo.InvariantCulture),
+                    new ModVersionsQuery { Sort = "-version", PerPage = 1 }, ct).ConfigureAwait(false);
+                if (page.Data.FirstOrDefault() is not { Version: { Length: > 0 } version } newest) continue;
+                if (PinnedBefore(newest.SptVersionConstraint, spt) is not { } pinned) continue;
+
+                pins[id] = (version, pinned);
+                AppLog.Debug("Updates", $"{id} newest release {version} is tagged for SPT {pinned} only");
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                AppLog.Warn("Updates", $"couldn't read the newest release of {id}: {ex.Message}");
+            }
+        }
+
+        return pins;
+    }
+
+    // The SPT release a bare constraint names, when it is earlier on the same major.minor line as spt.
+    internal static string? PinnedBefore(string? constraint, Version spt) =>
+        SptVersionRange.TryParse(constraint, out var bounds)
+        && bounds.Exact is { } exact
+        && exact.Major == spt.Major
+        && exact.Minor == spt.Minor
+        && exact.Build < Math.Max(spt.Build, 0)
+            ? $"{exact.Major}.{exact.Minor}.{exact.Build}"
+            : null;
 
     private async Task FetchTreesAsync(
         IReadOnlyList<HeldBackUpdate> held, Dictionary<int, IReadOnlyList<DependencyNode>> trees,

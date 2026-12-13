@@ -48,12 +48,20 @@ public class HeldBackMissingTests
 
     private static bool IsDependencies(Uri uri) => uri.AbsolutePath.EndsWith("/mods/dependencies", StringComparison.Ordinal);
 
+    private static bool IsVersions(Uri uri) => uri.AbsolutePath.EndsWith("/versions", StringComparison.Ordinal);
+
+    private static string Newest(string version, string constraint) => $$"""
+        {"success":true,"data":[{"id":16733,"version":"{{version}}","spt_version_constraint":"{{constraint}}"}]}
+        """;
+
+    private const string NoVersions = """{"success":true,"data":[]}""";
+
     private static (int, string?)[] Named(HeldBackUpdate held) => [.. held.Missing.Select(m => (m.ModId, m.Name))];
 
     [Fact]
     public async Task OneMissingAtTheTop_IsNamed()
     {
-        var handler = new RoutingHandler(uri => IsDependencies(uri) ? Trees(LighthouseTree) : Updates(LighthouseHeld));
+        var handler = new RoutingHandler(uri => IsDependencies(uri) ? Trees(LighthouseTree) : IsVersions(uri) ? NoVersions : Updates(LighthouseHeld));
         using var client = new SpModApiClient(new HttpClient(handler));
 
         var check = await new UpdateCheckService(client).FindUpdatedModsAsync([(Lighthouse, "1.0.6")], "4.1.6");
@@ -61,7 +69,8 @@ public class HeldBackMissingTests
         var held = Assert.Single(check.HeldBack);
         Assert.Equal(HeldBackUpdate.MissingReason, held.Reason);
         Assert.Equal([(UnityToolkit, "UnityToolkit")], Named(held));
-        Assert.Equal(2, handler.Requests.Count);
+        Assert.Equal(3, handler.Requests.Count);
+        Assert.Equal($"/api/v0/mod/{UnityToolkit}/versions", handler.Requests.Single(IsVersions).AbsolutePath);
         Assert.Equal(new Dictionary<int, string> { [Lighthouse] = "1.0.8" }, RoutingHandler.Mods(handler.Requests.Single(IsDependencies)));
     }
 
@@ -120,6 +129,72 @@ public class HeldBackMissingTests
         Assert.Equal(HeldBackUpdate.MissingReason, held.Reason);
         Assert.Empty(held.Missing);
     }
+
+    // OPEN-94: Eco's Attachment Emporium 3.1.0 on 4.1.6 needs CommonLib 3.0.8, tagged "4.1.3" only.
+    private const int Eco = 2882;
+
+    private static readonly string EcoHeld = Missing(Eco, "Eco's Attachment Emporium", "3.0.0", "3.1.0");
+
+    private const string EcoTree = """
+        "2882:3.1.0":[{"id":2310,"name":"WTT - CommonLib","latest_compatible_version":null,"conflict":false,"dependencies":[]}]
+        """;
+
+    private static async Task<InstalledUpdateCheck> CheckEco(RoutingHandler handler)
+    {
+        using var client = new SpModApiClient(new HttpClient(handler));
+        return await new UpdateCheckService(client).FindUpdatedModsAsync([(Eco, "3.0.0"), (CommonLib, "3.0.7")], "4.1.6");
+    }
+
+    [Fact]
+    public async Task ANewestReleaseTaggedForAnEarlierPatch_IsPinned()
+    {
+        var handler = new RoutingHandler(uri => IsDependencies(uri) ? Trees(EcoTree) : IsVersions(uri) ? Newest("3.0.8", "4.1.3") : Updates(EcoHeld));
+
+        var missing = Assert.Single(Assert.Single((await CheckEco(handler)).HeldBack).Missing);
+
+        Assert.Equal((CommonLib, "WTT - CommonLib", "3.0.8", "4.1.3"), (missing.ModId, missing.Name, missing.PinnedVersion, missing.PinnedSpt));
+        var versions = handler.Requests.Single(IsVersions);
+        Assert.Equal($"/api/v0/mod/{CommonLib}/versions", versions.AbsolutePath);
+        Assert.Contains("sort=-version", Uri.UnescapeDataString(versions.Query));
+        Assert.Contains("per_page=1", versions.Query);
+    }
+
+    [Fact]
+    public async Task ANewestReleaseTaggedForARange_IsNotPinned()
+    {
+        var handler = new RoutingHandler(uri => IsDependencies(uri) ? Trees(EcoTree) : IsVersions(uri) ? Newest("3.0.8", "~4.1.3") : Updates(EcoHeld));
+
+        var missing = Assert.Single(Assert.Single((await CheckEco(handler)).HeldBack).Missing);
+
+        Assert.Equal(CommonLib, missing.ModId);
+        Assert.Null(missing.PinnedVersion);
+        Assert.Null(missing.PinnedSpt);
+    }
+
+    [Fact]
+    public async Task AFailedVersionsCall_KeepsTheName()
+    {
+        var handler = new RoutingHandler(uri => IsDependencies(uri) ? Trees(EcoTree) : IsVersions(uri) ? throw new HttpRequestException("offline") : Updates(EcoHeld));
+
+        var missing = Assert.Single(Assert.Single((await CheckEco(handler)).HeldBack).Missing);
+
+        Assert.Equal((CommonLib, "WTT - CommonLib"), (missing.ModId, missing.Name));
+        Assert.Null(missing.PinnedVersion);
+    }
+
+    [Theory]
+    [InlineData("4.1.3", "4.1.6", "4.1.3")]
+    [InlineData(" 4.1.3 ", "4.1.6", "4.1.3")]
+    [InlineData("=4.1.3", "4.1.6", "4.1.3")]
+    [InlineData("4.1.6", "4.1.6", null)]
+    [InlineData("4.1.7", "4.1.6", null)]
+    [InlineData("4.0.13", "4.1.6", null)]
+    [InlineData("~4.1.3", "4.1.6", null)]
+    [InlineData(">=4.1.3", "4.1.6", null)]
+    [InlineData("4.1.x", "4.1.6", null)]
+    [InlineData(null, "4.1.6", null)]
+    public void PinnedBefore_OnlyABareEarlierPatchOnTheSameLine(string? constraint, string spt, string? expected) =>
+        Assert.Equal(expected, UpdateCheckService.PinnedBefore(constraint, Version.Parse(spt)));
 
     [Fact]
     public async Task OtherReasons_FetchNoTree()

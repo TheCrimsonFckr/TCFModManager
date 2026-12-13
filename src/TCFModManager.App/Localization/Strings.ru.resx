@@ -7562,6 +7562,9 @@
   <data name="Installed_HeldBackMissingFormat" xml:space="preserve">
     <value>Обновление до {0} задержано: нет версии {1}, совместимой с SPT {2}.</value>
   </data>
+  <data name="Installed_HeldBackPinnedFormat" xml:space="preserve">
+    <value>{0} {1} отмечен только для SPT {2}.</value>
+  </data>
   <data name="Installed_HeldBackTogetherFormat" xml:space="preserve">
     <value>Обновляется вместе с {0}.</value>
   </data>
