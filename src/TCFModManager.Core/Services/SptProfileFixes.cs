@@ -26,7 +26,7 @@ public enum SptProfileFixOutcome
 
 //
 // OPEN-52 N29: SPT's own fix for a profile it won't load - core.json's removeModItemsFromProfile and
-// removeInvalidTradersFromProfile, or purgeDisabledModdedContent where core.json has it (SPT 5.0, 4.1.7)
+// removeInvalidTradersFromProfile, or purgeDisabledModdedContent where core.json has it (SPT 5.0)
 // (OPEN-95). Only those values are changed; the file as it was is kept beside it the first time.
 //
 public static partial class SptProfileFixes
