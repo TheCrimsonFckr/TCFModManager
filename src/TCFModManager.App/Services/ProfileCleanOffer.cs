@@ -230,7 +230,9 @@ internal sealed partial class ProfileCleanOffer
         ? null
         : LocalizationService.Text(Removing ? Strings.ServerValues_RemoveNoteFormat : Strings.ServerValues_NoteFormat, TextLists.Join(AddingValues));
 
-    public string? Warning => Losses.Count > 0 ? Strings.ProfileItems_Intro : AddingNote;
+    public string? Warning => Losses.Count > 0
+        ? KeepsContent() ? Strings.ProfileItems_Intro : Strings.ProfileItems_IntroSptKeeps
+        : AddingNote;
 
     public IReadOnlyList<AskSection> Sections => Losses.Count > 0 ? [ProfileItemsWarning.Section(Losses)] : [];
 

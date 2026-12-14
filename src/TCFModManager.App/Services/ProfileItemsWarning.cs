@@ -81,7 +81,7 @@ internal static class ProfileItemsWarning
     public static bool Confirm(ProfileCleanOffer offer, string goAhead)
     {
         var detail = new List<string>();
-        if (offer.Losses.Count > 0) detail.Add(Strings.ProfileItems_Outro);
+        if (offer.Losses.Count > 0 && ProfileCleanOffer.KeepsContent()) detail.Add(Strings.ProfileItems_Outro);
         detail.AddRange(offer.Notes);
 
         return Views.AskWindow.Show(new Views.AskRequest

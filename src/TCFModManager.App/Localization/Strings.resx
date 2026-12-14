@@ -12356,6 +12356,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Some of your profiles hold things these mods add. Without the mod, SPT may not load that profile.</value>
     <comment>Warning band text above the list of profiles</comment>
   </data>
+  <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
+    <value>Some of your profiles hold things these mods add. SPT keeps them while the mod is off and gives them back when it returns.</value>
+    <comment>Warning before mods go, on SPT 5.0, which keeps a missing mod's content in the profile itself</comment>
+  </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
     <value>Profiles holding things from these mods:</value>
     <comment>Section heading over lines like 'Main - Some Weapon Pack: 71 items'</comment>
