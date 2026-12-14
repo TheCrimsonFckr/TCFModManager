@@ -8,6 +8,19 @@ namespace TCFModManager.Core.Services;
 /// <summary>One mod's content a keeping clean put aside in a profile.</summary>
 public sealed record KeptEntry(int Index, string Mod, IReadOnlyList<string> Guids, DateTimeOffset? Kept, int Skills, int Traders, int Builds, int Items);
 
+/// <summary>One profile file and the kept entries in it that a put back would restore.</summary>
+public sealed record KeptProfile(string ProfilePath, string ProfileName, IReadOnlyList<KeptEntry> Entries);
+
+public enum PutBackFailure
+{
+    BackupFailed,
+    Unreadable,
+    WriteFailed,
+}
+
+/// <summary>A put back's outcome: each profile changed and what went back into it, or why none were.</summary>
+public sealed record PutBackFilesResult(IReadOnlyList<(KeptProfile Profile, PutBackResult Result)> Done, PutBackFailure? Failure = null, string? FailedProfile = null);
+
 /// <summary>What a put back added to a profile. Skills counts ones added or raised; Mails is the messages written.</summary>
 public sealed record PutBackResult(int Skills, int Traders, int Builds, int Items, int Mails)
 {
@@ -45,6 +58,94 @@ public static class ProfileKeptContent
     {
         var wanted = guids.ToHashSet(StringComparer.OrdinalIgnoreCase);
         return [.. entries.Where(e => e.Guids.Any(wanted.Contains))];
+    }
+
+    // Every profile of the install holding kept entries that <paramref name="which"/> picks.
+    public static IReadOnlyList<KeptProfile> Find(string? installPath, Func<IReadOnlyList<KeptEntry>, IReadOnlyList<KeptEntry>> which)
+    {
+        if (ProfileBackups.ProfilesFolder(installPath) is not { } folder) return [];
+
+        var found = new List<KeptProfile>();
+        try
+        {
+            foreach (var file in Directory.EnumerateFiles(folder, "*.json", SearchOption.TopDirectoryOnly).Order(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    var json = File.ReadAllText(file);
+                    if (!json.Contains(ProfileCleaner.KeptKey, StringComparison.Ordinal)) continue;
+                    if (which(Entries(json)) is not { Count: > 0 } entries) continue;
+                    if (JsonNode.Parse(json) is JsonObject root) found.Add(new KeptProfile(file, ProfileCleaner.DisplayName(root), entries));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+                {
+                    AppLog.Debug("Profiles", $"couldn't read profile {file}: {ex.Message}");
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Debug("Profiles", $"couldn't list {folder}: {ex.Message}");
+        }
+
+        return found;
+    }
+
+    // Backs up every profile, then puts back the chosen entries of the chosen profiles - all or none.
+    public static PutBackFilesResult PutBack(string installPath, IReadOnlyList<KeptProfile> chosen, Func<string, string> mailText, ProfileBackups backups,
+        DateTimeOffset now)
+    {
+        if (chosen.Count == 0) return new([]);
+        if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforePutBack)) return new([], PutBackFailure.BackupFailed);
+
+        var work = new List<(KeptProfile Profile, string Before, string After, PutBackResult Result)>();
+        foreach (var profile in chosen)
+        {
+            string before;
+            try
+            {
+                before = File.ReadAllText(profile.ProfilePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Warn("Profiles", $"couldn't read {profile.ProfilePath} to put kept content back: {ex.Message}");
+                return new([], PutBackFailure.Unreadable, profile.ProfileName);
+            }
+
+            var indexes = profile.Entries.Select(e => e.Index).ToList();
+            if (PutBack(before, indexes, mailText, now) is not { } done) return new([], PutBackFailure.Unreadable, profile.ProfileName);
+            if (!ReferenceEquals(done.Json, before)) work.Add((profile, before, done.Json, done.Result));
+        }
+
+        var written = new List<(KeptProfile Profile, string Before)>();
+        foreach (var (profile, before, after, _) in work)
+        {
+            try
+            {
+                SafeFile.WriteText(profile.ProfilePath, after);
+                written.Add((profile, before));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Warn("Profiles", $"couldn't write {profile.ProfilePath}: {ex.Message} - restoring the {written.Count} already changed");
+                foreach (var (done, original) in written)
+                {
+                    try { SafeFile.WriteText(done.ProfilePath, original); }
+                    catch (Exception again) when (again is IOException or UnauthorizedAccessException)
+                    {
+                        AppLog.Warn("Profiles", $"couldn't restore {done.ProfilePath}: {again.Message}");
+                    }
+                }
+
+                return new([], PutBackFailure.WriteFailed, profile.ProfileName);
+            }
+        }
+
+        foreach (var (profile, _, _, result) in work)
+            AppLog.Info("Profiles", $"put back into {profile.ProfileName} ({Path.GetFileName(profile.ProfilePath)}): "
+                + $"{string.Join(", ", profile.Entries.Select(e => e.Mod.Length > 0 ? e.Mod : "-"))} - {result.Skills} skills, {result.Traders} traders, {result.Builds} builds, {result.Items} items by mail");
+
+        return new([.. work.Select(w => (w.Profile, w.Result))]);
     }
 
     //

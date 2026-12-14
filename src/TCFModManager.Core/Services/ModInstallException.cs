@@ -27,6 +27,9 @@ public enum ModInstallAction
     // OPEN-60: taking what mods left out of the SPT profiles.
     CleanProfiles,
 
+    // OPEN-96: putting back what a clean kept in the SPT profiles.
+    PutBackProfiles,
+
     // OPEN-73: Purge logs on Diagnose logs.
     PurgeLogs,
 }

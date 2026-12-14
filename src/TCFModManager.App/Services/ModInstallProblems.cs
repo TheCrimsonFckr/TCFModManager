@@ -190,6 +190,7 @@ public static class ModInstallProblems
         ModInstallAction.SortOutDuplicate => Strings.ModInstall_InUseSortOutFormat,
         ModInstallAction.RestoreProfiles => Strings.ModInstall_InUseRestoreProfilesFormat,
         ModInstallAction.CleanProfiles => Strings.ModInstall_InUseCleanProfilesFormat,
+        ModInstallAction.PutBackProfiles => Strings.ModInstall_InUsePutBackFormat,
         ModInstallAction.PurgeLogs => Strings.ModInstall_InUsePurgeLogsFormat,
         _ => Strings.ModInstall_InUseGenericFormat,
     };

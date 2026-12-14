@@ -499,7 +499,7 @@ public static class ProfileCleaner
             if (Get(entry, "items") is JsonArray items && emptied.Contains(items)) insurance.Remove(entry);
     }
 
-    private static string DisplayName(JsonObject root)
+    internal static string DisplayName(JsonObject root)
     {
         var nickname = Text(Get(Get(Get(root["characters"], "pmc"), "Info"), "Nickname"));
         return string.IsNullOrEmpty(nickname) ? Text(Get(root["info"], "username")) ?? string.Empty : nickname;

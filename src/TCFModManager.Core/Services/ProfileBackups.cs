@@ -45,6 +45,7 @@ public sealed class ProfileBackups(string? root = null, int keep = 10)
     public const string BeforeWipe = "wipe";
     public const string BeforeProfileDelete = "profile-delete";
     public const string BeforeClean = "clean";
+    public const string BeforePutBack = "put-back";
 
     // OPEN-54 N27: before Find the broken mod turns server mods off.
     public const string BeforeSearch = "search";

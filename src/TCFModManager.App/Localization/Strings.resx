@@ -12776,6 +12776,110 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Every profile is backed up first, under {0}, {1}. On SPT 4.0 and 4.1, what comes out is kept and offered back if the mod returns.</value>
     <comment>Help note on cleaning profiles, on SPT 4.0/4.1. {0} = Options page name, {1} = profile backups heading</comment>
   </data>
+  <data name="ProfileKept_Title" xml:space="preserve">
+    <value>Put back what was kept</value>
+    <comment>Title of the window offering to put kept profile content back (OPEN-96)</comment>
+  </data>
+  <data name="ProfileKept_Warning" xml:space="preserve">
+    <value>Your profiles kept things from these mods while they were off.</value>
+    <comment>Warning line of the put-back window</comment>
+  </data>
+  <data name="ProfileKept_Lead" xml:space="preserve">
+    <value>Do you want to put them back?</value>
+    <comment>Question of the put-back window</comment>
+  </data>
+  <data name="ProfileKept_Heading" xml:space="preserve">
+    <value>Put back into these profiles</value>
+    <comment>Heading over the tick list of profiles in the put-back window</comment>
+  </data>
+  <data name="ProfileKept_LineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>One mod's kept content under a profile. {0} = mod name, {1} = counts such as 2 skills, 7 items</comment>
+  </data>
+  <data name="ProfileKept_NoMod" xml:space="preserve">
+    <value>Mods no longer installed</value>
+    <comment>Stands in for the mod name when kept content belongs to no known mod</comment>
+  </data>
+  <data name="ProfileKept_Note" xml:space="preserve">
+    <value>Items come back by mail. Insurance, quick slots and favourites don't.</value>
+    <comment>Note in the put-back window</comment>
+  </data>
+  <data name="ProfileKept_PutBack" xml:space="preserve">
+    <value>Put back</value>
+    <comment>Button that puts kept content back</comment>
+  </data>
+  <data name="ProfileKept_NotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Button that closes the put-back window without changing anything</comment>
+  </data>
+  <data name="ProfileKept_MailFormat" xml:space="preserve">
+    <value>Kept while {0} was off</value>
+    <comment>Text of the in-game mail carrying a mod's kept items back. {0} = mod name</comment>
+  </data>
+  <data name="ProfileKept_MailNoMod" xml:space="preserve">
+    <value>Kept while a mod was off</value>
+    <comment>Text of the in-game mail carrying kept items of no known mod back</comment>
+  </data>
+  <data name="ProfileKept_BackupFailed" xml:space="preserve">
+    <value>The profiles couldn't be backed up, so nothing was put back.</value>
+    <comment>Status when the backup before a put back failed</comment>
+  </data>
+  <data name="ProfileKept_FailedFormat" xml:space="preserve">
+    <value>{0} couldn't be changed, so nothing was put back.</value>
+    <comment>Status when a profile couldn't be read or written. {0} = profile name</comment>
+  </data>
+  <data name="ProfileKept_ReportTitle" xml:space="preserve">
+    <value>Put back</value>
+    <comment>Title of the report after a put back</comment>
+  </data>
+  <data name="ProfileKept_ReportLead" xml:space="preserve">
+    <value>This went back into your profiles:</value>
+    <comment>Lead of the report after a put back</comment>
+  </data>
+  <data name="ProfileKept_ReportBackupFormat" xml:space="preserve">
+    <value>A copy of every profile from before is in {0} &gt; {1}.</value>
+    <comment>Report line about the backup. {0} = Options page name, {1} = profile backups heading</comment>
+  </data>
+  <data name="Profiles_ReasonPutBack" xml:space="preserve">
+    <value>Before putting kept content back</value>
+    <comment>Why a profile backup was made: before a put back</comment>
+  </data>
+  <data name="ModInstall_InUsePutBackFormat" xml:space="preserve">
+    <value>Close {0} before putting kept content back - the SPT server saves the profiles when it closes, and would save over them.</value>
+    <comment>{0} = the running programs</comment>
+  </data>
+  <data name="ProfileKept_Skills_one" xml:space="preserve">
+    <value>{0} skill</value>
+    <comment>Count of skills kept or put back</comment>
+  </data>
+  <data name="ProfileKept_Skills_other" xml:space="preserve">
+    <value>{0} skills</value>
+    <comment>Count of skills kept or put back</comment>
+  </data>
+  <data name="ProfileKept_Builds_one" xml:space="preserve">
+    <value>{0} build</value>
+    <comment>Count of weapon, gear or magazine builds kept or put back</comment>
+  </data>
+  <data name="ProfileKept_Builds_other" xml:space="preserve">
+    <value>{0} builds</value>
+    <comment>Count of weapon, gear or magazine builds kept or put back</comment>
+  </data>
+  <data name="ProfileKept_ItemsByMail_one" xml:space="preserve">
+    <value>{0} item by mail</value>
+    <comment>Count of items sent back by in-game mail</comment>
+  </data>
+  <data name="ProfileKept_ItemsByMail_other" xml:space="preserve">
+    <value>{0} items by mail</value>
+    <comment>Count of items sent back by in-game mail</comment>
+  </data>
+  <data name="ProfileKept_Done_one" xml:space="preserve">
+    <value>Put back into {0} profile; a backup was kept.</value>
+    <comment>Status after a put back. {0} = profiles changed</comment>
+  </data>
+  <data name="ProfileKept_Done_other" xml:space="preserve">
+    <value>Put back into {0} profiles; a backup was kept.</value>
+    <comment>Status after a put back. {0} = profiles changed</comment>
+  </data>
   <data name="Help_Installed_CleanProfiles_Keywords" xml:space="preserve">
     <value>clean profile, profile won't open, skills extended, mod skills, remove skills, broken profile, leftover items</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>

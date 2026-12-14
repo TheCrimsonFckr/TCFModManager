@@ -427,6 +427,27 @@ public class ProfileCleanerTests : IDisposable
     }
 
     [Fact]
+    public void Kept_profiles_are_found_by_mod_and_put_back_after_a_backup()
+    {
+        var folder = MakeInstall(("a.json", KeptProfile()), ("b.json", Profile.Replace("Trapp", "Other")));
+        var backups = new ProfileBackups(Path.Combine(_install, "backups"));
+
+        var found = ProfileKeptContent.Find(_install, entries => ProfileKeptContent.ForMods(entries, ["com.gun"]));
+        var profile = Assert.Single(found);
+        Assert.Equal(("Trapp", Path.Combine(folder, "a.json")), (profile.ProfileName, profile.ProfilePath));
+        Assert.Equal(["Gun mod"], profile.Entries.Select(e => e.Mod));
+        Assert.Empty(ProfileKeptContent.Find(_install, entries => ProfileKeptContent.ForMods(entries, ["com.nothing"])));
+
+        var result = ProfileKeptContent.PutBack(_install, found, mod => $"Kept while {mod} was off", backups, When);
+
+        Assert.Null(result.Failure);
+        Assert.Equal(new PutBackResult(0, 0, 2, 7, 1), Assert.Single(result.Done).Result);
+        Assert.Contains("Kept while Gun mod was off", File.ReadAllText(Path.Combine(folder, "a.json")));
+        Assert.Equal(["Skills mod", ""], ProfileKeptContent.Entries(File.ReadAllText(Path.Combine(folder, "a.json"))).Select(e => e.Mod));
+        Assert.Equal(ProfileBackups.BeforePutBack, Assert.Single(backups.List(_install)).Reason);
+    }
+
+    [Fact]
     public void A_profile_that_cant_be_read_stops_the_clean_before_anything_is_written()
     {
         var folder = MakeInstall(("a.json", Profile), ("b.json", Profile.Replace("Trapp", "Second")));

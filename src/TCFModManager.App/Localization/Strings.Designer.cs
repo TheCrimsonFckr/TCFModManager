@@ -3501,6 +3501,32 @@ internal static class Strings
     internal static string Help_Installed_CleanProfiles_Step3 => LocalizationService.Get("Help_Installed_CleanProfiles_Step3");
     internal static string Help_Installed_CleanProfiles_Note => LocalizationService.Get("Help_Installed_CleanProfiles_Note");
     internal static string Help_Installed_CleanProfiles_NoteKept => LocalizationService.Get("Help_Installed_CleanProfiles_NoteKept");
+    internal static string ProfileKept_Title => LocalizationService.Get("ProfileKept_Title");
+    internal static string ProfileKept_Warning => LocalizationService.Get("ProfileKept_Warning");
+    internal static string ProfileKept_Lead => LocalizationService.Get("ProfileKept_Lead");
+    internal static string ProfileKept_Heading => LocalizationService.Get("ProfileKept_Heading");
+    internal static string ProfileKept_LineFormat => LocalizationService.Get("ProfileKept_LineFormat");
+    internal static string ProfileKept_NoMod => LocalizationService.Get("ProfileKept_NoMod");
+    internal static string ProfileKept_Note => LocalizationService.Get("ProfileKept_Note");
+    internal static string ProfileKept_PutBack => LocalizationService.Get("ProfileKept_PutBack");
+    internal static string ProfileKept_NotNow => LocalizationService.Get("ProfileKept_NotNow");
+    internal static string ProfileKept_MailFormat => LocalizationService.Get("ProfileKept_MailFormat");
+    internal static string ProfileKept_MailNoMod => LocalizationService.Get("ProfileKept_MailNoMod");
+    internal static string ProfileKept_BackupFailed => LocalizationService.Get("ProfileKept_BackupFailed");
+    internal static string ProfileKept_FailedFormat => LocalizationService.Get("ProfileKept_FailedFormat");
+    internal static string ProfileKept_ReportTitle => LocalizationService.Get("ProfileKept_ReportTitle");
+    internal static string ProfileKept_ReportLead => LocalizationService.Get("ProfileKept_ReportLead");
+    internal static string ProfileKept_ReportBackupFormat => LocalizationService.Get("ProfileKept_ReportBackupFormat");
+    internal static string Profiles_ReasonPutBack => LocalizationService.Get("Profiles_ReasonPutBack");
+    internal static string ModInstall_InUsePutBackFormat => LocalizationService.Get("ModInstall_InUsePutBackFormat");
+    internal static string ProfileKept_Skills(int count, params object?[] values) =>
+        LocalizationService.Plural("ProfileKept_Skills", count, values);
+    internal static string ProfileKept_Builds(int count, params object?[] values) =>
+        LocalizationService.Plural("ProfileKept_Builds", count, values);
+    internal static string ProfileKept_ItemsByMail(int count, params object?[] values) =>
+        LocalizationService.Plural("ProfileKept_ItemsByMail", count, values);
+    internal static string ProfileKept_Done(int count, params object?[] values) =>
+        LocalizationService.Plural("ProfileKept_Done", count, values);
     internal static string Help_Installed_CleanProfiles_Keywords => LocalizationService.Get("Help_Installed_CleanProfiles_Keywords");
     internal static string Help_Installed_Link_Title => LocalizationService.Get("Help_Installed_Link_Title");
     internal static string Help_Installed_Link_Step1 => LocalizationService.Get("Help_Installed_Link_Step1");
