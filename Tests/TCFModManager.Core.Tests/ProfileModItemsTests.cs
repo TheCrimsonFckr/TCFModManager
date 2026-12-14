@@ -126,6 +126,34 @@ public class ProfileModItemsTests : IDisposable
     }
 
     [Fact]
+    public void Data_a_staying_mod_writes_while_it_runs_does_not_claim_another_mods_items()
+    {
+        var server = Path.Combine(_install, "SPT_Runtime");
+        Directory.CreateDirectory(Path.Combine(server, "SPT_Data", "database", "templates"));
+        Directory.CreateDirectory(Path.Combine(server, "SPT_Data", "database", "traders", BaseTrader));
+        Directory.CreateDirectory(Path.Combine(server, "user", "profiles"));
+        File.WriteAllText(Path.Combine(server, "SPT.Server.exe"), "");
+        File.WriteAllText(Path.Combine(server, "SPT_Data", "database", "templates", "items.json"), $$"""{ "{{BaseItem}}": {} }""");
+        File.WriteAllText(Path.Combine(server, "user", "profiles", "p1.json"), Profile("Trapp", BaseItem, GunId, ScopeId));
+
+        var guns = Path.Combine(server, "user", "mods", "Guns");
+        Directory.CreateDirectory(guns);
+        File.WriteAllText(Path.Combine(guns, "ids.json"), $$"""["{{GunId}}", "{{ScopeId}}"]""");
+
+        var flea = Path.Combine(server, "user", "mods", "Flea");
+        Directory.CreateDirectory(Path.Combine(flea, "configs"));
+        Directory.CreateDirectory(Path.Combine(flea, "data"));
+        File.WriteAllText(Path.Combine(flea, "configs", "prices.json"), $$"""["{{ScopeId}}"]""");
+        File.WriteAllText(Path.Combine(flea, "data", "price-drift.json"), $$"""{ "{{GunId}}": 1, "{{ScopeId}}": 2 }""");
+
+        Assert.Empty(ProfileModItems.Check(_install, [("Guns", [guns])]));
+
+        var shipped = new[] { "SPT_Runtime/user/mods/Flea/configs/prices.json" };
+        var loss = Assert.Single(ProfileModItems.Check(_install, [("Guns", [guns])], shippedFiles: shipped));
+        Assert.Equal([new ProfileLostThing(GunId, ProfileThingKind.Item, 2, null)], loss.Things);
+    }
+
+    [Fact]
     public void An_install_without_SPTs_item_list_says_nothing()
     {
         Directory.CreateDirectory(Path.Combine(_install, "SPT_Runtime", "user", "profiles"));

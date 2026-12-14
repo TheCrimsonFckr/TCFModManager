@@ -104,8 +104,11 @@ public static class ProfileModItems
     // What each profile would lose with these mods gone. <paramref name="leaving"/> is each mod by
     // name with its folders (or loose files); everything else in the install's mod folders stays.
     // Empty when the install has no profiles, or SPT's own item list can't be read.
+    // OPEN-97: <paramref name="shippedFiles"/> (install records' files, relative to the install) limits
+    // a mod folder they cover to the files it shipped with.
     //
-    public static IReadOnlyList<ProfileLoss> Check(string? installPath, IReadOnlyList<(string Mod, IReadOnlyList<string> Paths)> leaving, string? language = null)
+    public static IReadOnlyList<ProfileLoss> Check(string? installPath, IReadOnlyList<(string Mod, IReadOnlyList<string> Paths)> leaving, string? language = null,
+        IEnumerable<string>? shippedFiles = null)
     {
         if (leaving.Count == 0 || string.IsNullOrWhiteSpace(installPath)) return [];
 
@@ -115,15 +118,18 @@ public static class ProfileModItems
         var containers = DisabledModPaths.ServerContainers(installPath).Select(Full).ToList();
         bool OnServer(string path) => containers.Any(c => Inside(path, c));
 
+        var shipped = Shipped(installPath, containers, shippedFiles);
+        IEnumerable<string> Ids(string entry) => IdsOf(entry, containers, shipped);
+
         var gone = leaving.SelectMany(l => l.Paths).Select(Full).Where(OnServer).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var staying = new HashSet<string>(StringComparer.Ordinal);
         foreach (var entry in ServerModEntries(containers))
         {
-            if (!gone.Any(g => Same(g, entry) || Inside(entry, g))) staying.UnionWith(IdsIn(entry));
+            if (!gone.Any(g => Same(g, entry) || Inside(entry, g))) staying.UnionWith(Ids(entry));
         }
 
         var mods = leaving
-            .Select(l => (l.Mod, Ids: (IReadOnlySet<string>)l.Paths.Select(Full).Where(OnServer).SelectMany(IdsIn).ToHashSet(StringComparer.Ordinal)))
+            .Select(l => (l.Mod, Ids: (IReadOnlySet<string>)l.Paths.Select(Full).Where(OnServer).SelectMany(Ids).ToHashSet(StringComparer.Ordinal)))
             .ToList();
         SaveCache();
         return Named(Losses(profiles, mods, staying), leaving, language);
@@ -407,6 +413,42 @@ public static class ProfileModItems
             AppLog.Debug("Profiles", $"couldn't read profile {file}: {ex.Message}");
             return null;
         }
+    }
+
+    // The shipped files under each top-level mod folder name, relative to that folder - the same
+    // whether the mod is in its own container or the disabled one.
+    private static Dictionary<string, List<string>>? Shipped(string installPath, IReadOnlyList<string> containers, IEnumerable<string>? shippedFiles)
+    {
+        if (shippedFiles is null) return null;
+
+        var byFolder = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var relative in shippedFiles)
+        {
+            if (string.IsNullOrWhiteSpace(relative)) continue;
+            var full = Full(Path.Combine(installPath, relative.Replace('/', Path.DirectorySeparatorChar)));
+            if (containers.FirstOrDefault(c => Inside(full, c)) is not { } container) continue;
+
+            var inside = full[(container.Length + 1)..];
+            var cut = inside.IndexOf(Path.DirectorySeparatorChar);
+            if (cut <= 0) continue;
+
+            var folder = inside[..cut];
+            if (!byFolder.TryGetValue(folder, out var files)) byFolder[folder] = files = [];
+            files.Add(inside[(cut + 1)..]);
+        }
+
+        return byFolder;
+    }
+
+    private static IEnumerable<string> IdsOf(string entry, IReadOnlyList<string> containers, Dictionary<string, List<string>>? shipped)
+    {
+        if (shipped is null || !Directory.Exists(entry) || !containers.Any(c => Same(Path.GetDirectoryName(entry) ?? "", c))
+            || !shipped.TryGetValue(Path.GetFileName(entry), out var files))
+        {
+            return IdsIn(entry);
+        }
+
+        return files.Select(f => Path.Combine(entry, f)).Where(File.Exists).SelectMany(IdsIn);
     }
 
     private static string Full(string path) => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);

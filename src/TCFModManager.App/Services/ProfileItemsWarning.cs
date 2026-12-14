@@ -34,7 +34,8 @@ internal static class ProfileItemsWarning
         {
             try
             {
-                var losses = ProfileModItems.Check(installPath, list, language);
+                var shipped = AppServices.InstallManifest.Load().Mods.SelectMany(r => r.Files).ToList();
+                var losses = ProfileModItems.Check(installPath, list, language, shipped);
                 if (losses.Count > 0)
                     AppLog.Info("Profiles", "profiles holding items from mods about to go: " + string.Join("; ", losses.Select(l => $"{l.ProfileName} / {l.ModName}: {l.Items} items, {l.Traders} traders")));
                 return losses;
