@@ -13012,4 +13012,130 @@ Fai clic per mostrarle.</value>
   <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
     <value>Su SPT 4.0 e 4.1 trova anche oggetti e commercianti di mod disattivate o rimosse, e ciò che viene tolto è conservato.</value>
   </data>
+  <data name="Installed_RemoveAppKeepsFolder" xml:space="preserve">
+    <value>I file che ha sostituito vengono rimessi a posto. I file che usa anche un'altra mod restano dove sono.</value>
+  </data>
+  <data name="Installed_RemoveLeftoversHeadingFormat" xml:space="preserve">
+    <value>{0} ha creato questi file da sé dopo l'installazione. Vengono tolti anche loro:</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_one" xml:space="preserve">
+    <value>{0}\ (1 file)</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_other" xml:space="preserve">
+    <value>{0}\ ({1} file)</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoversHeading" xml:space="preserve">
+    <value>Queste mod hanno creato file propri dopo l'installazione. Vengono tolti anche loro:</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoverLineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Installed_ImpactNeedsByHandFormat" xml:space="preserve">
+    <value>installata a mano, richiede {0}</value>
+  </data>
+  <data name="Downloads_DependenciesNotCheckedFormat" xml:space="preserve">
+    <value>Dipendenze non controllate: {0}</value>
+  </data>
+  <data name="ServerMap_OwnersHeader" xml:space="preserve">
+    <value>A chi appartiene ogni profilo</value>
+  </data>
+  <data name="ServerMap_OwnersDescription" xml:space="preserve">
+    <value>Un profilo creato in TCF Mod Manager su un'altra macchina appartiene a quella macchina. Assegna gli altri a una macchina qui. Conta quando le Opzioni nascondono o proteggono i profili delle altre macchine.</value>
+  </data>
+  <data name="ServerMap_OwnersNone" xml:space="preserve">
+    <value>Ancora nessun profilo su questo server.</value>
+  </data>
+  <data name="ServerMap_OwnerNobody" xml:space="preserve">
+    <value>Nessuno - solo questa macchina</value>
+  </data>
+  <data name="ServerMap_OwnerUnknownFormat" xml:space="preserve">
+    <value>Una macchina non più sulla mappa ({0})</value>
+  </data>
+  <data name="ServerMap_OwnerFailed" xml:space="preserve">
+    <value>Impossibile salvare a chi appartiene quel profilo.</value>
+  </data>
+  <data name="ServerMap_OwnerToolTip" xml:space="preserve">
+    <value>La macchina a cui appartiene questo profilo.</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfiles" xml:space="preserve">
+    <value>Nascondi i profili delle altre macchine</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfilesHint" xml:space="preserve">
+    <value>I giocatori sulle altre macchine vedono solo i profili creati da loro in TCF Mod Manager. Assegna i profili più vecchi a una macchina nella pagina Mappa server. Il launcher di SPT mostra comunque tutti i profili.</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfiles" xml:space="preserve">
+    <value>Impedisci alle altre macchine di eliminare profili</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfilesHint" xml:space="preserve">
+    <value>TCF Mod Manager sulle altre macchine può eliminare o azzerare solo i profili creati da quella macchina. Il launcher di SPT non viene bloccato.</value>
+  </data>
+  <data name="Options_ServerMapProfileRulesFailed" xml:space="preserve">
+    <value>Impossibile salvare l'impostazione nel servermap.json di questo server.</value>
+  </data>
+  <data name="Downloads_RateLimitedSpModFormat" xml:space="preserve">
+    <value>Raggiunto il limite di download di sp-mod - si riprende tra {0}</value>
+  </data>
+  <data name="Downloads_RateLimitedHostFormat" xml:space="preserve">
+    <value>Raggiunto il limite di download di {1} - si riprende tra {0}</value>
+  </data>
+  <data name="Play_RemoteSwitchFormat" xml:space="preserve">
+    <value>Gioca sul server connesso ({0})</value>
+  </data>
+  <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
+    <value>Attivo: i profili e Gioca usano il server impostato nella pagina Mappa server. Disattivo: il server di questo PC.</value>
+  </data>
+  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
+    <value>Scegli un profilo e premi Gioca - il gioco si collega a {0}, e il launcher SPT non si apre mai.</value>
+  </data>
+  <data name="Play_RemoteNotPinned" xml:space="preserve">
+    <value>Questa app non ha ancora controllato il certificato del server connesso. Apri una volta la pagina Mappa server, poi riprova.</value>
+  </data>
+  <data name="Play_RemoteUnreachableFormat" xml:space="preserve">
+    <value>{0} non ha risposto. Controlla che il server sia in esecuzione e che questo PC possa raggiungerlo.</value>
+  </data>
+  <data name="Play_RemoteWipeArmedFormat" xml:space="preserve">
+    <value>Il prossimo Gioca fa ripartire {0} con un nuovo personaggio - i progressi vengono cancellati. Il profilo è su un'altra macchina, quindi qui non viene tenuta nessuna copia.</value>
+  </data>
+  <data name="Play_RemoteWipeToolTip" xml:space="preserve">
+    <value>Il prossimo Gioca fa ripartire questo profilo con un nuovo personaggio, come l'azzeramento del launcher SPT. Il profilo è su un'altra macchina, quindi qui non viene tenuta nessuna copia.</value>
+  </data>
+  <data name="Play_RemoteProtected" xml:space="preserve">
+    <value>L'host del server non permette alle altre macchine di eliminare o azzerare questo profilo. Non è stato creato su questa macchina.</value>
+  </data>
+  <data name="Play_RemoteNotClaimedFormat" xml:space="preserve">
+    <value>{0} creato, ma il server non l'ha registrato come di questa macchina, quindi potrebbe non comparire qui. Chiedi all'host di assegnartelo nella sua pagina Mappa server.</value>
+  </data>
+  <data name="Play_RemoteNewProfileToolTip" xml:space="preserve">
+    <value>Crea un profilo sul server connesso - un nome e un'edizione di partenza.</value>
+  </data>
+  <data name="Play_RemoteDeleteProfileToolTip" xml:space="preserve">
+    <value>Rimuovi il profilo dal server connesso, come fa il launcher SPT. Qui non viene tenuta nessuna copia.</value>
+  </data>
+  <data name="Play_RemoteDeleteWarningFormat" xml:space="preserve">
+    <value>Eliminare {0}? Il personaggio e i progressi spariscono dal server connesso. Il profilo è su un'altra macchina, quindi qui non viene tenuta nessuna copia.</value>
+  </data>
+  <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
+    <value>Denaro e storico dei raid richiedono un mod Server Map più recente sul server connesso. Chiedi a chi lo gestisce di aggiornarlo.</value>
+  </data>
+  <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
+    <value>Non è stato possibile leggere denaro e storico dei raid dal server connesso in questo momento. Nuovo tentativo a breve.</value>
+  </data>
+  <data name="Configs_FormNotPlainJson" xml:space="preserve">
+    <value>Questo file non è JSON semplice (forse è JSON5), quindi si può modificare solo come testo.</value>
+  </data>
+  <data name="Configs_FormTooLarge" xml:space="preserve">
+    <value>Questo file è troppo grande per essere mostrato come modulo, quindi si può modificare solo come testo.</value>
+  </data>
+  <data name="Configs_FormWriteRefused" xml:space="preserve">
+    <value>Non è stato possibile scrivere la modifica in sicurezza, quindi non è stata applicata. Usa Testo per modificare il file.</value>
+  </data>
+  <data name="Configs_EditInRaw" xml:space="preserve">
+    <value>Modifica come testo</value>
+  </data>
+  <data name="Configs_EditInRawToolTip" xml:space="preserve">
+    <value>Liste e valori vuoti si possono cambiare solo nel testo del file.</value>
+  </data>
+  <data name="Configs_SectionToggleToolTip" xml:space="preserve">
+    <value>Mostra o nascondi questa sezione</value>
+  </data>
 </root>

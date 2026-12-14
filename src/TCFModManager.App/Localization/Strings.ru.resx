@@ -13554,4 +13554,136 @@
   <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
     <value>В SPT 4.0 и 4.1 она также находит предметы и торговцев от модов, которые выключены или удалены, а убранное сохраняется.</value>
   </data>
+  <data name="Installed_RemoveAppKeepsFolder" xml:space="preserve">
+    <value>Заменённые им файлы вернутся на место. Файлы, которые использует и другой мод, останутся на месте.</value>
+  </data>
+  <data name="Installed_RemoveLeftoversHeadingFormat" xml:space="preserve">
+    <value>{0} сам создал эти файлы после установки. Они тоже будут удалены:</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_one" xml:space="preserve">
+    <value>{0}\ ({1} файл)</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_few" xml:space="preserve">
+    <value>{0}\ ({1} файла)</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_many" xml:space="preserve">
+    <value>{0}\ ({1} файлов)</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_other" xml:space="preserve">
+    <value>{0}\ ({1} файла)</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoversHeading" xml:space="preserve">
+    <value>Эти моды создали свои файлы после установки. Они тоже будут удалены:</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoverLineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Installed_ImpactNeedsByHandFormat" xml:space="preserve">
+    <value>установлен вручную, требует {0}</value>
+  </data>
+  <data name="Downloads_DependenciesNotCheckedFormat" xml:space="preserve">
+    <value>Зависимости не проверены: {0}</value>
+  </data>
+  <data name="ServerMap_OwnersHeader" xml:space="preserve">
+    <value>Чей каждый профиль</value>
+  </data>
+  <data name="ServerMap_OwnersDescription" xml:space="preserve">
+    <value>Профиль, созданный в TCF Mod Manager на другой машине, принадлежит этой машине. Остальные отдайте здесь какой-нибудь машине. Это важно, когда в параметрах скрыты или защищены профили других машин.</value>
+  </data>
+  <data name="ServerMap_OwnersNone" xml:space="preserve">
+    <value>На этом сервере пока нет профилей.</value>
+  </data>
+  <data name="ServerMap_OwnerNobody" xml:space="preserve">
+    <value>Никто - только эта машина</value>
+  </data>
+  <data name="ServerMap_OwnerUnknownFormat" xml:space="preserve">
+    <value>Машина, которой больше нет на карте ({0})</value>
+  </data>
+  <data name="ServerMap_OwnerFailed" xml:space="preserve">
+    <value>Не удалось сохранить, чей это профиль.</value>
+  </data>
+  <data name="ServerMap_OwnerToolTip" xml:space="preserve">
+    <value>Машина, которой принадлежит этот профиль.</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfiles" xml:space="preserve">
+    <value>Скрывать профили других машин</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfilesHint" xml:space="preserve">
+    <value>Игроки на других машинах видят только профили, созданные ими в TCF Mod Manager. Старые профили отдайте машине на странице «Карта сервера». Собственный лаунчер SPT по-прежнему показывает все профили.</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfiles" xml:space="preserve">
+    <value>Не давать другим машинам удалять профили</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfilesHint" xml:space="preserve">
+    <value>TCF Mod Manager на других машинах может удалять или сбрасывать только профили, созданные этой машиной. Собственный лаунчер SPT это не ограничивает.</value>
+  </data>
+  <data name="Options_ServerMapProfileRulesFailed" xml:space="preserve">
+    <value>Не удалось сохранить настройку в servermap.json этого сервера.</value>
+  </data>
+  <data name="Downloads_RateLimitedSpModFormat" xml:space="preserve">
+    <value>Достигнут лимит загрузок sp-mod - продолжим через {0}</value>
+  </data>
+  <data name="Downloads_RateLimitedHostFormat" xml:space="preserve">
+    <value>Достигнут лимит загрузок {1} - продолжим через {0}</value>
+  </data>
+  <data name="Play_RemoteSwitchFormat" xml:space="preserve">
+    <value>Играть на подключённом сервере ({0})</value>
+  </data>
+  <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
+    <value>Вкл.: профили и «Играть» используют сервер, заданный на странице «Карта сервера». Выкл.: собственный сервер этого ПК.</value>
+  </data>
+  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
+    <value>Выберите профиль и нажмите «Играть» - игра подключится к {0}, а лаунчер SPT не откроется.</value>
+  </data>
+  <data name="Play_RemoteNotPinned" xml:space="preserve">
+    <value>Приложение ещё не проверило сертификат подключённого сервера. Откройте один раз страницу «Карта сервера» и попробуйте снова.</value>
+  </data>
+  <data name="Play_RemoteUnreachableFormat" xml:space="preserve">
+    <value>{0} не ответил. Проверьте, что сервер запущен и этот ПК может до него достучаться.</value>
+  </data>
+  <data name="Play_RemoteWipeArmedFormat" xml:space="preserve">
+    <value>Следующее нажатие Играть начнёт {0} заново с новым персонажем - прогресс будет стёрт. Профиль находится на другой машине, поэтому копия здесь не сохраняется.</value>
+  </data>
+  <data name="Play_RemoteWipeToolTip" xml:space="preserve">
+    <value>Следующее нажатие Играть начнёт этот профиль заново с новым персонажем, как сброс в лаунчере SPT. Профиль находится на другой машине, поэтому копия здесь не сохраняется.</value>
+  </data>
+  <data name="Play_RemoteProtected" xml:space="preserve">
+    <value>Хост сервера не даёт другим машинам удалять или сбрасывать этот профиль. Он создан не на этой машине.</value>
+  </data>
+  <data name="Play_RemoteNotClaimedFormat" xml:space="preserve">
+    <value>{0} создан, но сервер не записал его за этой машиной, поэтому он может здесь не показываться. Попросите хоста отдать его вам на его странице «Карта сервера».</value>
+  </data>
+  <data name="Play_RemoteNewProfileToolTip" xml:space="preserve">
+    <value>Создать профиль на подключённом сервере - имя и стартовое издание.</value>
+  </data>
+  <data name="Play_RemoteDeleteProfileToolTip" xml:space="preserve">
+    <value>Удалить профиль с подключённого сервера, как это делает лаунчер SPT. Копия здесь не сохраняется.</value>
+  </data>
+  <data name="Play_RemoteDeleteWarningFormat" xml:space="preserve">
+    <value>Удалить {0}? Персонаж и прогресс исчезнут с подключённого сервера. Профиль находится на другой машине, поэтому копия здесь не сохраняется.</value>
+  </data>
+  <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
+    <value>Для денег и итогов рейдов нужен более новый мод Server Map на подключённом сервере. Попросите того, кто его ведёт, обновить мод.</value>
+  </data>
+  <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
+    <value>Сейчас не удалось прочитать деньги и итоги рейдов с подключённого сервера. Скоро попробуем снова.</value>
+  </data>
+  <data name="Configs_FormNotPlainJson" xml:space="preserve">
+    <value>Этот файл не в чистом JSON (возможно, JSON5), поэтому его можно изменить только как текст.</value>
+  </data>
+  <data name="Configs_FormTooLarge" xml:space="preserve">
+    <value>Этот файл слишком большой для формы, поэтому его можно изменить только как текст.</value>
+  </data>
+  <data name="Configs_FormWriteRefused" xml:space="preserve">
+    <value>Это изменение не удалось записать безопасно, поэтому оно не применено. Измените файл в режиме «Текст».</value>
+  </data>
+  <data name="Configs_EditInRaw" xml:space="preserve">
+    <value>Изменить как текст</value>
+  </data>
+  <data name="Configs_EditInRawToolTip" xml:space="preserve">
+    <value>Списки и пустые значения можно изменить только в тексте файла.</value>
+  </data>
+  <data name="Configs_SectionToggleToolTip" xml:space="preserve">
+    <value>Показать или скрыть этот раздел</value>
+  </data>
 </root>

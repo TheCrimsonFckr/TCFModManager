@@ -13012,4 +13012,130 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
     <value>Auf SPT 4.0 und 4.1 findet sie auch Gegenstände und Händler von Mods, die aus oder weg sind, und was entfernt wird, wird aufbewahrt.</value>
   </data>
+  <data name="Installed_RemoveAppKeepsFolder" xml:space="preserve">
+    <value>Ersetzte Dateien werden zurückgelegt. Dateien, die ein anderer Mod auch nutzt, bleiben, wo sie sind.</value>
+  </data>
+  <data name="Installed_RemoveLeftoversHeadingFormat" xml:space="preserve">
+    <value>{0} hat diese Dateien nach der Installation selbst angelegt. Sie werden auch entfernt:</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_one" xml:space="preserve">
+    <value>{0}\ (1 Datei)</value>
+  </data>
+  <data name="Installed_RemoveLeftoverFolder_other" xml:space="preserve">
+    <value>{0}\ ({1} Dateien)</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoversHeading" xml:space="preserve">
+    <value>Diese Mods haben nach der Installation eigene Dateien angelegt. Sie werden auch entfernt:</value>
+  </data>
+  <data name="Installed_RemoveSelectedLeftoverLineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Installed_ImpactNeedsByHandFormat" xml:space="preserve">
+    <value>von Hand installiert, braucht {0}</value>
+  </data>
+  <data name="Downloads_DependenciesNotCheckedFormat" xml:space="preserve">
+    <value>Abhängigkeiten wurden nicht geprüft: {0}</value>
+  </data>
+  <data name="ServerMap_OwnersHeader" xml:space="preserve">
+    <value>Wem welches Profil gehört</value>
+  </data>
+  <data name="ServerMap_OwnersDescription" xml:space="preserve">
+    <value>Ein Profil, das in TCF Mod Manager auf einer anderen Maschine angelegt wurde, gehört dieser Maschine. Ordne die übrigen hier einer Maschine zu. Das zählt, wenn die Optionen Profile anderer Maschinen ausblenden oder schützen.</value>
+  </data>
+  <data name="ServerMap_OwnersNone" xml:space="preserve">
+    <value>Auf diesem Server gibt es noch keine Profile.</value>
+  </data>
+  <data name="ServerMap_OwnerNobody" xml:space="preserve">
+    <value>Niemand - nur diese Maschine</value>
+  </data>
+  <data name="ServerMap_OwnerUnknownFormat" xml:space="preserve">
+    <value>Eine Maschine, die nicht mehr auf der Map ist ({0})</value>
+  </data>
+  <data name="ServerMap_OwnerFailed" xml:space="preserve">
+    <value>Konnte nicht speichern, wem dieses Profil gehört.</value>
+  </data>
+  <data name="ServerMap_OwnerToolTip" xml:space="preserve">
+    <value>Die Maschine, der dieses Profil gehört.</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfiles" xml:space="preserve">
+    <value>Profile anderer Maschinen ausblenden</value>
+  </data>
+  <data name="Options_ServerMapHideOtherProfilesHint" xml:space="preserve">
+    <value>Spieler auf anderen Maschinen sehen nur die Profile, die sie in TCF Mod Manager angelegt haben. Ältere Profile ordnest du auf der Seite Server-Map einer Maschine zu. Der SPT-eigene Launcher zeigt weiterhin jedes Profil.</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfiles" xml:space="preserve">
+    <value>Andere Maschinen am Löschen von Profilen hindern</value>
+  </data>
+  <data name="Options_ServerMapProtectOtherProfilesHint" xml:space="preserve">
+    <value>TCF Mod Manager auf anderen Maschinen kann nur Profile löschen oder zurücksetzen, die diese Maschine angelegt hat. Der SPT-eigene Launcher wird nicht gehindert.</value>
+  </data>
+  <data name="Options_ServerMapProfileRulesFailed" xml:space="preserve">
+    <value>Die Einstellung konnte nicht in der servermap.json dieses Servers gespeichert werden.</value>
+  </data>
+  <data name="Downloads_RateLimitedSpModFormat" xml:space="preserve">
+    <value>Download-Limit von sp-mod erreicht - geht in {0} weiter</value>
+  </data>
+  <data name="Downloads_RateLimitedHostFormat" xml:space="preserve">
+    <value>Download-Limit von {1} erreicht - geht in {0} weiter</value>
+  </data>
+  <data name="Play_RemoteSwitchFormat" xml:space="preserve">
+    <value>Auf dem verbundenen Server spielen ({0})</value>
+  </data>
+  <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
+    <value>An: Die Profile und Spielen nutzen den Server, der auf der Seite Server-Map eingestellt ist. Aus: der eigene Server dieses PCs.</value>
+  </data>
+  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
+    <value>Wähle ein Profil und drücke Spielen - das Spiel verbindet sich mit {0}, und der SPT-Launcher öffnet sich nie.</value>
+  </data>
+  <data name="Play_RemoteNotPinned" xml:space="preserve">
+    <value>Diese App hat das Zertifikat des verbundenen Servers noch nicht geprüft. Öffne einmal die Seite Server-Map und versuche es dann erneut.</value>
+  </data>
+  <data name="Play_RemoteUnreachableFormat" xml:space="preserve">
+    <value>{0} hat nicht geantwortet. Prüfe, ob der Server läuft und dieser PC ihn erreichen kann.</value>
+  </data>
+  <data name="Play_RemoteWipeArmedFormat" xml:space="preserve">
+    <value>Das nächste Spielen beginnt {0} neu mit einem neuen Charakter - der Fortschritt wird gelöscht. Das Profil liegt auf einer anderen Maschine, daher wird hier keine Kopie angelegt.</value>
+  </data>
+  <data name="Play_RemoteWipeToolTip" xml:space="preserve">
+    <value>Das nächste Spielen beginnt dieses Profil neu mit einem neuen Charakter, wie das Zurücksetzen im SPT-Launcher. Das Profil liegt auf einer anderen Maschine, daher wird hier keine Kopie angelegt.</value>
+  </data>
+  <data name="Play_RemoteProtected" xml:space="preserve">
+    <value>Der Betreiber des Servers lässt andere Maschinen dieses Profil nicht löschen oder zurücksetzen. Es wurde nicht auf dieser Maschine angelegt.</value>
+  </data>
+  <data name="Play_RemoteNotClaimedFormat" xml:space="preserve">
+    <value>{0} angelegt, aber der Server hat es nicht als Profil dieser Maschine vermerkt, daher wird es hier vielleicht nicht angezeigt. Bitte den Betreiber, es dir auf seiner Seite Server-Map zuzuordnen.</value>
+  </data>
+  <data name="Play_RemoteNewProfileToolTip" xml:space="preserve">
+    <value>Ein Profil auf dem verbundenen Server anlegen - ein Name und eine Start-Edition.</value>
+  </data>
+  <data name="Play_RemoteDeleteProfileToolTip" xml:space="preserve">
+    <value>Das Profil vom verbundenen Server entfernen, wie es der SPT-Launcher tut. Hier wird keine Kopie angelegt.</value>
+  </data>
+  <data name="Play_RemoteDeleteWarningFormat" xml:space="preserve">
+    <value>{0} löschen? Charakter und Fortschritt verschwinden vom verbundenen Server. Das Profil liegt auf einer anderen Maschine, daher wird hier keine Kopie angelegt.</value>
+  </data>
+  <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
+    <value>Geld und Raid-Bilanz brauchen einen neueren Server-Map-Mod auf dem verbundenen Server. Bitte den Betreiber, ihn zu aktualisieren.</value>
+  </data>
+  <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
+    <value>Geld und Raid-Bilanz konnten gerade nicht vom verbundenen Server gelesen werden. Gleich wird es erneut versucht.</value>
+  </data>
+  <data name="Configs_FormNotPlainJson" xml:space="preserve">
+    <value>Diese Datei ist kein reines JSON (vielleicht JSON5), daher kann sie nur als Text bearbeitet werden.</value>
+  </data>
+  <data name="Configs_FormTooLarge" xml:space="preserve">
+    <value>Diese Datei ist zu groß für ein Formular, daher kann sie nur als Text bearbeitet werden.</value>
+  </data>
+  <data name="Configs_FormWriteRefused" xml:space="preserve">
+    <value>Diese Änderung konnte nicht sicher geschrieben werden, daher wurde sie nicht übernommen. Bearbeite die Datei unter Text.</value>
+  </data>
+  <data name="Configs_EditInRaw" xml:space="preserve">
+    <value>Als Text bearbeiten</value>
+  </data>
+  <data name="Configs_EditInRawToolTip" xml:space="preserve">
+    <value>Listen und leere Werte lassen sich nur im Text der Datei ändern.</value>
+  </data>
+  <data name="Configs_SectionToggleToolTip" xml:space="preserve">
+    <value>Diesen Abschnitt ein- oder ausblenden</value>
+  </data>
 </root>
