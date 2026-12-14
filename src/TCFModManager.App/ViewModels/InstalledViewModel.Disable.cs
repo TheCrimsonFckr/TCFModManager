@@ -280,6 +280,8 @@ public partial class InstalledViewModel
             : Strings.Installed_EnabledCount(targets.Count);
         if (outcome.Failed.Count > 0) message = Sentences(message, DescribeFailures(outcome.Failed));
         if (outcome.Moved.Count > 0 && await offer.CleanAsync() is { } cleaned) message = Sentences(message, cleaned);
+        if (!disable && outcome.Moved.Count > 0 && await (await ProfileKeptOffer.ForModsAsync(ServerGuids(targets))).OfferAsync() is { } putBack)
+            message = Sentences(message, putBack);
 
         await ScanAsync();
         StatusMessage = message;
@@ -444,6 +446,9 @@ public partial class InstalledViewModel
 
     // Two complete sentences on one status line, rather than one sentence with the other dropped
     // into it - where the break goes is the translator's to decide.
+    private static IEnumerable<string> ServerGuids(IEnumerable<InstalledModCardViewModel> cards) =>
+        cards.SelectMany(c => c.Entries).Where(e => e.Target == InstalledModTarget.Server).SelectMany(e => e.AllGuids);
+
     private static string Sentences(string first, string second) =>
         string.Join(Strings.Common_SentenceSeparator, first, second);
 }
