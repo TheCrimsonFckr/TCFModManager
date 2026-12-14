@@ -33,9 +33,6 @@ internal sealed partial class ProfileCleanOffer
 
     public bool TurnsOnSptFix { get; private init; }
 
-    public SptProfileFixKind SptFixKind { get; private init; }
-
-    private bool IsPurge => SptFixKind == SptProfileFixKind.PurgeDisabledModdedContent;
 
     public bool Keeps => _keep is not null;
 
@@ -83,7 +80,9 @@ internal sealed partial class ProfileCleanOffer
                     .ToList();
 
                 var cleanable = byMod.SelectMany(m => m.Values).Where(v => ProfileCleaner.CanClean(v.EnumType)).ToList();
-                var ids = losses.SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
+                var ids = KeepsContent()
+                    ? losses.SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal)
+                    : new HashSet<string>(StringComparer.Ordinal);
                 var targets = ProfileCleanTargets.For(cleanable, ids);
                 var plans = cleanable.Count > 0 || ids.Count > 0 ? ProfileCleaner.Plan(installPath, targets) : [];
 
@@ -99,8 +98,7 @@ internal sealed partial class ProfileCleanOffer
                         .Where(m => m.Item2.Count > 0)],
                     Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
                     Removing = removing,
-                    TurnsOnSptFix = plans.Count > 0 && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
-                    SptFixKind = ProfileFixActions.KindFor(installPath),
+                    TurnsOnSptFix = plans.Count > 0 && KeepsContent() && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
                 };
             }
             catch (Exception ex)
@@ -165,8 +163,7 @@ internal sealed partial class ProfileCleanOffer
                 _now = true,
                 Losses = losses,
                 Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
-                TurnsOnSptFix = plans.Count > 0 && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
-                SptFixKind = ProfileFixActions.KindFor(installPath),
+                TurnsOnSptFix = plans.Count > 0 && keeps && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
             };
         }
         catch (Exception ex)
@@ -244,7 +241,7 @@ internal sealed partial class ProfileCleanOffer
             var notes = new List<string>();
             if (Losses.Count > 0 && AddingNote is { } adding) notes.Add(adding);
             notes.AddRange(CantClean.Select(c => LocalizationService.Text(Strings.ProfileClean_CantCleanFormat, c.Mod, TextLists.Join(c.Values))));
-            if (TurnsOnSptFix) notes.Add(IsPurge ? Strings.ProfileClean_SptFixNotePurge : Strings.ProfileClean_SptFixNote);
+            if (TurnsOnSptFix) notes.Add(Strings.ProfileClean_SptFixNote);
             return notes;
         }
     }
@@ -308,7 +305,7 @@ internal sealed partial class ProfileCleanOffer
             .ToDictionary(g => g.Key, g => g.First().Name!, StringComparer.Ordinal);
 
         var detail = new List<string> { LocalizationService.Text(Strings.ProfileClean_ReportBackupFormat, Strings.Nav_Options, Strings.Profiles_Header) };
-        if (turnedOn) detail.Add(IsPurge ? Strings.ProfileClean_ReportSptFixPurge : Strings.ProfileClean_ReportSptFix);
+        if (turnedOn) detail.Add(Strings.ProfileClean_ReportSptFix);
 
         AskWindow.Show(new AskRequest
         {

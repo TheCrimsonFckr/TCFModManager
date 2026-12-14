@@ -3457,8 +3457,6 @@ internal static class Strings
     internal static string ProfileClean_DeathCauseFormat => LocalizationService.Get("ProfileClean_DeathCauseFormat");
     internal static string ProfileClean_CantCleanFormat => LocalizationService.Get("ProfileClean_CantCleanFormat");
     internal static string ProfileClean_SptFixNote => LocalizationService.Get("ProfileClean_SptFixNote");
-    internal static string ProfileClean_SptFixNotePurge => LocalizationService.Get("ProfileClean_SptFixNotePurge");
-    internal static string ProfileClean_ReportSptFixPurge => LocalizationService.Get("ProfileClean_ReportSptFixPurge");
     internal static string ProfileClean_BackupFailed => LocalizationService.Get("ProfileClean_BackupFailed");
     internal static string ProfileClean_FailedFormat => LocalizationService.Get("ProfileClean_FailedFormat");
     internal static string Profiles_ReasonClean => LocalizationService.Get("Profiles_ReasonClean");

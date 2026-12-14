@@ -10713,9 +10713,6 @@
   <data name="ProfileClean_SptFixNote" xml:space="preserve">
     <value>Собственная очистка предметов модов в SPT тоже будет включена, чтобы при следующем запуске сервера она убрала всё оставшееся.</value>
   </data>
-  <data name="ProfileClean_SptFixNotePurge" xml:space="preserve">
-    <value>Собственное удаление в SPT тоже будет включено: то, что SPT сохранил от удалённых модов, будет удалено при следующем запуске сервера, а не будет храниться на случай, если мод вернётся.</value>
-  </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Не удалось создать резервную копию профилей, поэтому ни один не очищен.</value>
   </data>
@@ -10784,9 +10781,6 @@
   </data>
   <data name="ProfileClean_ReportSptFix" xml:space="preserve">
     <value>Собственная очистка предметов модов в SPT теперь включена.</value>
-  </data>
-  <data name="ProfileClean_ReportSptFixPurge" xml:space="preserve">
-    <value>Собственное удаление в SPT того, что он сохранил от удалённых модов, теперь включено.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Найти обновления, которые придерживает sp-mod</value>

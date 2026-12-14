@@ -12600,10 +12600,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>SPT's own clean-up of mod items will be turned on too, so it catches anything left over the next time the server starts.</value>
     <comment>Note when cleaning profiles also turns on SPT's own clean-up switches in core.json</comment>
   </data>
-  <data name="ProfileClean_SptFixNotePurge" xml:space="preserve">
-    <value>SPT's own purge will be turned on too, so what SPT kept from removed mods is deleted the next time the server starts, instead of being kept in case the mod comes back.</value>
-    <comment>Note when cleaning profiles also turns on purgeDisabledModdedContent in core.json, on SPT 5.0 (OPEN-95).</comment>
-  </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>The profiles couldn't be backed up, so none were cleaned.</value>
     <comment>Status line when the profiles couldn't be backed up before a clean</comment>
@@ -12719,10 +12715,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="ProfileClean_ReportSptFix" xml:space="preserve">
     <value>SPT's own clean-up of mod items is now turned on.</value>
     <comment>After a clean, when SPT's own mod item clean-up was turned on in core.json</comment>
-  </data>
-  <data name="ProfileClean_ReportSptFixPurge" xml:space="preserve">
-    <value>SPT's own purge of what it kept from removed mods is now turned on.</value>
-    <comment>After a clean on SPT 5.0, when purgeDisabledModdedContent was turned on in core.json (OPEN-95)</comment>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Find updates sp-mod holds back</value>
