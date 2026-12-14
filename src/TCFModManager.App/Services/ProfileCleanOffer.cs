@@ -125,23 +125,45 @@ internal sealed partial class ProfileCleanOffer
                 return null;
             }
 
-            var on = InstalledScan.Run(installPath)
-                .Where(m => m.Target == InstalledModTarget.Server && !m.IsDisabled)
-                .SelectMany(m => m.AllGuids)
-                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var scanned = InstalledScan.Run(installPath).Where(m => m.Target == InstalledModTarget.Server).ToList();
+            var on = scanned.Where(m => !m.IsDisabled).SelectMany(m => m.AllGuids).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var added = ServerPrepatches.Values(installPath).Where(v => on.Contains(v.Guid)).ToList();
 
             var targets = ProfileCleanTargets.Unknown(
                 skills.Concat(added.Where(v => v.EnumType == ProfileCleaner.SkillTypes).Select(v => v.Name)).ToHashSet(StringComparer.Ordinal),
                 roles.Concat(added.Where(v => v.EnumType == ProfileCleaner.WildSpawnType).Select(v => v.Name)).ToHashSet(StringComparer.Ordinal));
+
+            var keeps = KeepsContent();
+            IReadOnlyList<ProfileLoss> losses = [];
+            IReadOnlyList<KeptMod> keep = [];
+            if (keeps)
+            {
+                var off = scanned.Where(m => m.IsDisabled).ToList();
+                string Display(string folder) => folder.Length == 0
+                    ? Strings.ProfileKept_NoMod
+                    : off.FirstOrDefault(m => string.Equals(System.IO.Path.GetFileName(m.FolderPath), folder, StringComparison.OrdinalIgnoreCase))?.Name ?? folder;
+                IReadOnlyList<string> Guids(string folder) =>
+                    [.. off.Where(m => string.Equals(System.IO.Path.GetFileName(m.FolderPath), folder, StringComparison.OrdinalIgnoreCase)).SelectMany(m => m.AllGuids)];
+
+                var shipped = AppServices.InstallManifest.Load().Mods.SelectMany(r => r.Files).ToList();
+                var orphans = ProfileModItems.Orphans(installPath, AppLanguage.Current.TwoLetterISOLanguageName, shipped);
+                losses = [.. orphans.Select(l => l with { ModName = Display(l.ModName) })];
+                keep = KeptMods(
+                    [.. orphans.Where(l => l.ModName.Length > 0).Select(l => l.ModName).Distinct(StringComparer.OrdinalIgnoreCase).Select(f => (Display(f), Guids(f)))],
+                    losses,
+                    []);
+                targets = targets with { Ids = orphans.SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal) };
+            }
+
             var plans = ProfileCleaner.Plan(installPath, targets);
 
             return new ProfileCleanOffer
             {
                 _installPath = installPath,
                 _targets = targets,
-                _keep = KeepsContent() ? [] : null,
+                _keep = keeps ? keep : null,
                 _now = true,
+                Losses = losses,
                 Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
                 TurnsOnSptFix = plans.Count > 0 && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
                 SptFixKind = ProfileFixActions.KindFor(installPath),
