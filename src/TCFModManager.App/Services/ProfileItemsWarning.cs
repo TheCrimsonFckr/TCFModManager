@@ -80,18 +80,17 @@ internal static class ProfileItemsWarning
     // Before a disable or a list apply: true to go ahead. Cancel is the default.
     public static bool Confirm(ProfileCleanOffer offer, string goAhead)
     {
-        var detail = new List<string>();
-        if (offer.Losses.Count > 0 && ProfileCleanOffer.KeepsContent()) detail.Add(Strings.ProfileItems_Outro);
-        detail.AddRange(offer.Notes);
+        var notes = new List<string>();
+        if (offer.Losses.Count > 0 && ProfileCleanOffer.KeepsContent()) notes.Add(Strings.ProfileItems_Outro);
+        notes.AddRange(offer.Notes);
 
         return Views.AskWindow.Show(new Views.AskRequest
         {
             Title = offer.Losses.Count > 0 ? Strings.ProfileItems_Title : Strings.ServerValues_Title,
             Warning = offer.Warning,
-            Lead = Strings.ProfileItems_Lead,
+            Lead = string.Join("\n\n", notes),
             Sections = offer.Sections,
             Picks = offer.PickList,
-            Detail = detail,
             First = goAhead,
             Danger = Views.AskChoice.First,
             Default = Views.AskChoice.Cancel,

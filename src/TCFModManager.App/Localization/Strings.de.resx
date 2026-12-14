@@ -10122,9 +10122,6 @@ Die Details stehen im Log:
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Trotzdem anwenden</value>
   </data>
-  <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Trotzdem fortfahren?</value>
-  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Händler: {0}</value>
   </data>

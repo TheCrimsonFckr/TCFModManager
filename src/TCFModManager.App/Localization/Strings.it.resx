@@ -10122,9 +10122,6 @@ I dettagli sono nel log:
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Applica comunque</value>
   </data>
-  <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Procedere comunque?</value>
-  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Commerciante: {0}</value>
   </data>

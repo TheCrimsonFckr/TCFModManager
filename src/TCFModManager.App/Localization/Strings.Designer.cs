@@ -3396,7 +3396,6 @@ internal static class Strings
     internal static string ProfileItems_Outro => LocalizationService.Get("ProfileItems_Outro");
     internal static string ProfileItems_DisableAnyway => LocalizationService.Get("ProfileItems_DisableAnyway");
     internal static string ProfileItems_ApplyAnyway => LocalizationService.Get("ProfileItems_ApplyAnyway");
-    internal static string ProfileItems_Lead => LocalizationService.Get("ProfileItems_Lead");
     internal static string ProfileItems_TraderFormat => LocalizationService.Get("ProfileItems_TraderFormat");
     internal static string ProfileItems_ItemCountFormat => LocalizationService.Get("ProfileItems_ItemCountFormat");
     internal static string ProfileItems_UnnamedFormat => LocalizationService.Get("ProfileItems_UnnamedFormat");

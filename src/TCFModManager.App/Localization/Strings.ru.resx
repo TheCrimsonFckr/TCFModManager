@@ -10518,9 +10518,6 @@
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Всё равно применить</value>
   </data>
-  <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Всё равно продолжить?</value>
-  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Торговец: {0}</value>
   </data>

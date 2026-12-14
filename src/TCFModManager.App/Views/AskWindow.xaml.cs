@@ -106,6 +106,7 @@ public partial class AskWindow : FluentWindow
         Title = request.Title;
         WindowTitleBar.Title = request.Title;
         LeadText.Text = request.Lead;
+        if (string.IsNullOrEmpty(request.Lead)) LeadText.Visibility = Visibility.Collapsed;
 
         if (string.IsNullOrEmpty(request.Warning)) WarningRow.Visibility = Visibility.Collapsed;
         else WarningText.Text = request.Warning;

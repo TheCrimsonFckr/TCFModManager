@@ -12356,10 +12356,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Apply anyway</value>
     <comment>Button on the profile warning when applying a mod list</comment>
   </data>
-  <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Go ahead anyway?</value>
-    <comment>Question on the profile warning before disabling mods or applying a mod list</comment>
-  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Trader: {0}</value>
     <comment>A trader a mod adds, in the opened list under a profile warning line. {0} the trader's name</comment>
