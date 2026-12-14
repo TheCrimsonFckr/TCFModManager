@@ -10099,7 +10099,7 @@ I dettagli sono nel log:
     <value>Conferma, poi riavvia il server. SPT toglie dal profilo gli oggetti, i mercanti e i vestiti che nessuna mod installata aggiunge - spariscono per sempre.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Attiva le impostazioni di SPT removeModItemsFromProfile e removeInvalidTradersFromProfile in core.json e conserva il file com'era accanto come core.json.before-tcfmm.</value>
+    <value>Attiva le impostazioni di SPT removeModItemsFromProfile e removeInvalidTradersFromProfile in core.json e conserva il file com'era accanto come core.json.before-tcfmm. SPT 5.0 conserva da sé nel profilo gli oggetti di una mod rimossa, quindi lì non viene proposto.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>profilo non si carica, profilo non valido, profilo rotto, oggetti mancanti, core.json</value>
@@ -10305,6 +10305,9 @@ I dettagli sono nel log:
   <data name="ProfileClean_SptFixNote" xml:space="preserve">
     <value>Verrà attivata anche la pulizia degli oggetti delle mod di SPT, così toglie ciò che resta al prossimo avvio del server.</value>
   </data>
+  <data name="ProfileClean_SptFixNotePurge" xml:space="preserve">
+    <value>Verrà attivata anche l'eliminazione di SPT: ciò che SPT ha conservato delle mod rimosse verrà eliminato al prossimo avvio del server, invece di essere tenuto nel caso la mod torni.</value>
+  </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Non è stato possibile fare il backup dei profili, quindi nessuno è stato pulito.</value>
   </data>
@@ -10367,6 +10370,9 @@ I dettagli sono nel log:
   </data>
   <data name="ProfileClean_ReportSptFix" xml:space="preserve">
     <value>La pulizia degli oggetti delle mod di SPT è ora attiva.</value>
+  </data>
+  <data name="ProfileClean_ReportSptFixPurge" xml:space="preserve">
+    <value>L'eliminazione di SPT di ciò che ha conservato delle mod rimosse è ora attiva.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Trovare gli aggiornamenti trattenuti da sp-mod</value>

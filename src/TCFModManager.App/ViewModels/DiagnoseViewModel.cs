@@ -16,10 +16,12 @@ namespace TCFModManager.App.ViewModels;
 /// <summary>One finding on the Diagnose logs page, worded.</summary>
 public sealed class LogFindingRow
 {
-    public LogFindingRow(LogFinding finding, SptProfileFixState profileFix = SptProfileFixState.NotFound)
+    public LogFindingRow(LogFinding finding, SptProfileFixState profileFix = SptProfileFixState.NotFound,
+        SptProfileFixKind profileFixKind = SptProfileFixKind.None)
     {
         Finding = finding;
         ProfileFix = profileFix;
+        ProfileFixKind = profileFixKind;
         (Title, Body) = Word(finding);
 
         var mods = finding.Mod is null ? [] : new[] { finding.Mod }.Concat(finding.Others).ToList();
@@ -70,9 +72,13 @@ public sealed class LogFindingRow
     // OPEN-52 N29: where SPT's own profile clean-up stands in this install's core.json.
     public SptProfileFixState ProfileFix { get; }
 
-    public bool OfferProfileFix => IsAboutProfile && ProfileFix == SptProfileFixState.Off;
+    public SptProfileFixKind ProfileFixKind { get; }
 
-    public string? ProfileFixNote => IsAboutProfile && ProfileFix == SptProfileFixState.On ? Strings.ProfileFix_AlreadyOn : null;
+    private bool ProfileFixApplies => IsAboutProfile && ProfileFixKind == SptProfileFixKind.RemoveModItemsAndTraders;
+
+    public bool OfferProfileFix => ProfileFixApplies && ProfileFix == SptProfileFixState.Off;
+
+    public string? ProfileFixNote => ProfileFixApplies && ProfileFix == SptProfileFixState.On ? Strings.ProfileFix_AlreadyOn : null;
 
     public bool OfferProfileClean => IsAboutProfile || Finding.Kind == LogFindingKind.GameUnknownValue;
 
@@ -224,8 +230,10 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
     private void Show(LogDiagnosis diagnosis)
     {
         Findings.Clear();
-        var profileFix = ProfileFixActions.StateFor(AppServices.SptEnvironment.InstallPath);
-        foreach (var finding in diagnosis.Findings) Findings.Add(new LogFindingRow(finding, profileFix));
+        var installPath = AppServices.SptEnvironment.InstallPath;
+        var profileFix = ProfileFixActions.StateFor(installPath);
+        var profileFixKind = ProfileFixActions.KindFor(installPath);
+        foreach (var finding in diagnosis.Findings) Findings.Add(new LogFindingRow(finding, profileFix, profileFixKind));
 
         StatusMessage = diagnosis.Findings.Count == 0
             ? Strings.Diagnose_NothingFound

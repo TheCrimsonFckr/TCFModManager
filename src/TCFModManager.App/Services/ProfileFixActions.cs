@@ -10,6 +10,9 @@ public static class ProfileFixActions
     public static SptProfileFixState StateFor(string? installPath) =>
         SptProfileFixes.Read(SptProfileFixes.ConfigPath(installPath));
 
+    public static SptProfileFixKind KindFor(string? installPath) =>
+        SptProfileFixes.ReadKind(SptProfileFixes.ConfigPath(installPath));
+
     // The line to show afterwards, or null when the user said no.
     public static string? AskAndTurnOn(string? installPath)
     {

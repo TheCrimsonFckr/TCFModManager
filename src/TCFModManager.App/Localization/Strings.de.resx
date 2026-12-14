@@ -10099,7 +10099,7 @@ Die Details stehen im Log:
     <value>Bestätige und starte den Server neu. SPT entfernt Gegenstände, Händler und Kleidung, die kein installierter Mod hinzufügt, aus dem Profil - die sind dann endgültig weg.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Es schaltet SPTs eigene Einstellungen removeModItemsFromProfile und removeInvalidTradersFromProfile in der core.json ein und bewahrt die alte Datei daneben als core.json.before-tcfmm auf.</value>
+    <value>Es schaltet SPTs eigene Einstellungen removeModItemsFromProfile und removeInvalidTradersFromProfile in der core.json ein und bewahrt die alte Datei daneben als core.json.before-tcfmm auf. SPT 5.0 bewahrt die Gegenstände eines entfernten Mods selbst im Profil auf, daher wird dies dort nicht angeboten.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>Profil lädt nicht, ungültiges Profil, kaputtes Profil, fehlende Gegenstände, core.json</value>
@@ -10305,6 +10305,9 @@ Die Details stehen im Log:
   <data name="ProfileClean_SptFixNote" xml:space="preserve">
     <value>Die eigene Bereinigung von Mod-Gegenständen in SPT wird ebenfalls eingeschaltet, damit sie beim nächsten Serverstart alles Übrige erfasst.</value>
   </data>
+  <data name="ProfileClean_SptFixNotePurge" xml:space="preserve">
+    <value>SPTs eigene Löschung wird ebenfalls eingeschaltet. Was SPT von entfernten Mods aufbewahrt hat, wird beim nächsten Serverstart gelöscht, statt für den Fall aufbewahrt zu werden, dass der Mod zurückkommt.</value>
+  </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Die Profile konnten nicht gesichert werden, deshalb wurde keines bereinigt.</value>
   </data>
@@ -10367,6 +10370,9 @@ Die Details stehen im Log:
   </data>
   <data name="ProfileClean_ReportSptFix" xml:space="preserve">
     <value>Die eigene Bereinigung von Mod-Gegenständen in SPT ist jetzt eingeschaltet.</value>
+  </data>
+  <data name="ProfileClean_ReportSptFixPurge" xml:space="preserve">
+    <value>SPTs eigene Löschung dessen, was es von entfernten Mods aufbewahrt hat, ist jetzt eingeschaltet.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Von sp-mod zurückgehaltene Updates finden</value>

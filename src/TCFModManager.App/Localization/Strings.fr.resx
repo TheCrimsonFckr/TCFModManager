@@ -10099,7 +10099,7 @@ Les détails sont dans le journal :
     <value>Confirmez, puis redémarrez le serveur. SPT retire du profil les objets, marchands et vêtements qu'aucun mod installé n'ajoute - ils disparaissent définitivement.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Cela active les réglages de SPT removeModItemsFromProfile et removeInvalidTradersFromProfile dans core.json, et garde l'ancien fichier à côté sous core.json.before-tcfmm.</value>
+    <value>Cela active les réglages de SPT removeModItemsFromProfile et removeInvalidTradersFromProfile dans core.json, et garde l'ancien fichier à côté sous core.json.before-tcfmm. SPT 5.0 garde lui-même dans le profil les objets d'un mod retiré, donc ce n'est pas proposé là.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>profil ne charge pas, profil invalide, profil cassé, objets manquants, core.json</value>
@@ -10305,6 +10305,9 @@ Les détails sont dans le journal :
   <data name="ProfileClean_SptFixNote" xml:space="preserve">
     <value>Le nettoyage des objets de mods propre à SPT sera aussi activé, pour retirer ce qui reste au prochain démarrage du serveur.</value>
   </data>
+  <data name="ProfileClean_SptFixNotePurge" xml:space="preserve">
+    <value>La purge propre à SPT sera aussi activée : ce que SPT a gardé des mods retirés sera supprimé au prochain démarrage du serveur, au lieu d'être conservé au cas où le mod reviendrait.</value>
+  </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Les profils n'ont pas pu être sauvegardés, donc aucun n'a été nettoyé.</value>
   </data>
@@ -10367,6 +10370,9 @@ Les détails sont dans le journal :
   </data>
   <data name="ProfileClean_ReportSptFix" xml:space="preserve">
     <value>Le nettoyage des objets de mods propre à SPT est maintenant activé.</value>
+  </data>
+  <data name="ProfileClean_ReportSptFixPurge" xml:space="preserve">
+    <value>La purge propre à SPT de ce qu'il a gardé des mods retirés est maintenant activée.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Trouver les mises à jour retenues par sp-mod</value>
