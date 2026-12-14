@@ -1652,9 +1652,7 @@
 
                         <Border
                             Margin="6,0,6,8"
-                            Padding="12,8"
-                            CornerRadius="{DynamicResource ControlCornerRadius}"
-                            Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                            Style="{StaticResource WarningBanner}"
                             Visibility="{Binding HasUnsavedChanges, Converter={StaticResource BoolToVis}}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -1665,9 +1663,7 @@
 
                                 <TextBlock
                                     Grid.Column="0"
-                                    VerticalAlignment="Center"
-                                    TextWrapping="Wrap"
-                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                    Style="{StaticResource WarningBannerText}"
                                     Text="{Binding UnsavedLabel, Mode=OneWay}" />
 
                                 <ui:Button
@@ -1683,6 +1679,7 @@
                                     Grid.Column="2"
                                     Margin="8,0,0,0"
                                     Appearance="Transparent"
+                                    Foreground="{StaticResource WarningBannerForeground}"
                                     Icon="{ui:SymbolIcon ArrowUndo24}"
                                     Content="{loc:Str ModLists_Discard}"
                                     ToolTip="{loc:Str ModLists_DiscardToolTip}"

@@ -592,6 +592,23 @@
                 <Setter Property="Foreground" Value="{StaticResource WarningBannerForeground}" />
             </Style>
 
+            <!-- Every Warning InfoBar drawn as the same amber banner, its close button kept. -->
+            <Style TargetType="{x:Type ui:InfoBar}" BasedOn="{StaticResource {x:Type ui:InfoBar}}">
+                <Style.Resources>
+                    <SolidColorBrush x:Key="InfoBarWarningSeverityBackgroundBrush" Color="#FFC72C" />
+                    <SolidColorBrush x:Key="InfoBarWarningSeverityBorderBrush" Color="#FFC72C" />
+                    <SolidColorBrush x:Key="InfoBarWarningSeverityIconBackground" Color="#1B1B1B" />
+                    <Style TargetType="{x:Type ui:Button}" BasedOn="{StaticResource {x:Type ui:Button}}">
+                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ui:InfoBar}}}" />
+                    </Style>
+                </Style.Resources>
+                <Style.Triggers>
+                    <Trigger Property="Severity" Value="Warning">
+                        <Setter Property="Foreground" Value="{StaticResource WarningBannerForeground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <!-- One active filter above the results on Installed and Browse - see ActiveFilterPill. -->
             <Style x:Key="FilterPill" TargetType="Border">
                 <!-- The same height as the Clear filters button beside the pills (FilterPillButton). -->
