@@ -13416,4 +13416,142 @@
   <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
     <value>редакция, версия, вариант, одиночная, онлайн, кооператив, fika, офлайн, liveraid</value>
   </data>
+  <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
+    <value>В некоторых ваших профилях есть то, что добавляют эти моды. SPT хранит это, пока мод выключен, и возвращает, когда он снова появится.</value>
+  </data>
+  <data name="ProfileClean_ExplainKept" xml:space="preserve">
+    <value>Из отмеченных профилей это будет убрано, чтобы они открывались. Убранное сохраняется, и его предложат вернуть, если мод вернётся.</value>
+  </data>
+  <data name="Installed_LeftoversWarning" xml:space="preserve">
+    <value>В некоторых ваших профилях есть содержимое модов, которые выключены или удалены.</value>
+  </data>
+  <data name="Installed_LeftoversClean" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Diagnose_PutBackKept" xml:space="preserve">
+    <value>Вернуть сохранённое</value>
+  </data>
+  <data name="Diagnose_PutBackKeptToolTip" xml:space="preserve">
+    <value>Вернуть то, что сохранила очистка профилей</value>
+  </data>
+  <data name="ProfileKept_NothingFound" xml:space="preserve">
+    <value>Ни в одном профиле нет сохранённого содержимого.</value>
+  </data>
+  <data name="ProfileClean_FoundWarningItems" xml:space="preserve">
+    <value>В некоторых ваших профилях есть содержимое модов, которые выключены или удалены. Профиль с ним не откроется.</value>
+  </data>
+  <data name="ProfileClean_NothingFoundItems" xml:space="preserve">
+    <value>Ни в одном профиле нет содержимого модов, которые выключены или удалены.</value>
+  </data>
+  <data name="ProfileClean_ReportLeadKept" xml:space="preserve">
+    <value>Убрано, чтобы профили открывались, и сохранено до возвращения мода:</value>
+  </data>
+  <data name="Help_Installed_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Сначала создаётся резервная копия каждого профиля - «{0}», «{1}». В SPT 4.0 и 4.1 убранное сохраняется, и его предложат вернуть, если мод вернётся.</value>
+  </data>
+  <data name="ProfileKept_Title" xml:space="preserve">
+    <value>Вернуть сохранённое</value>
+  </data>
+  <data name="ProfileKept_Warning" xml:space="preserve">
+    <value>Ваши профили сохранили содержимое этих модов, пока они были выключены.</value>
+  </data>
+  <data name="ProfileKept_Lead" xml:space="preserve">
+    <value>Вернуть его?</value>
+  </data>
+  <data name="ProfileKept_Heading" xml:space="preserve">
+    <value>Вернуть в эти профили</value>
+  </data>
+  <data name="ProfileKept_LineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ProfileKept_NoMod" xml:space="preserve">
+    <value>Моды, которых больше нет</value>
+  </data>
+  <data name="ProfileKept_Note" xml:space="preserve">
+    <value>Предметы вернутся по почте. Страховка, быстрые слоты и избранное не вернутся.</value>
+  </data>
+  <data name="ProfileKept_PutBack" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="ProfileKept_NotNow" xml:space="preserve">
+    <value>Не сейчас</value>
+  </data>
+  <data name="ProfileKept_MailFormat" xml:space="preserve">
+    <value>Сохранено, пока {0} был выключен</value>
+  </data>
+  <data name="ProfileKept_MailNoMod" xml:space="preserve">
+    <value>Сохранено, пока мод был выключен</value>
+  </data>
+  <data name="ProfileKept_BackupFailed" xml:space="preserve">
+    <value>Не удалось создать резервную копию профилей, поэтому ничего не возвращено.</value>
+  </data>
+  <data name="ProfileKept_FailedFormat" xml:space="preserve">
+    <value>Не удалось изменить {0}, поэтому ничего не возвращено.</value>
+  </data>
+  <data name="ProfileKept_ReportTitle" xml:space="preserve">
+    <value>Возвращено</value>
+  </data>
+  <data name="ProfileKept_ReportLead" xml:space="preserve">
+    <value>В ваши профили вернулось следующее:</value>
+  </data>
+  <data name="ProfileKept_ReportBackupFormat" xml:space="preserve">
+    <value>Копия каждого профиля до этого хранится в разделе {0} &gt; {1}.</value>
+  </data>
+  <data name="Profiles_ReasonPutBack" xml:space="preserve">
+    <value>Перед возвратом сохранённого</value>
+  </data>
+  <data name="ModInstall_InUsePutBackFormat" xml:space="preserve">
+    <value>Закройте {0}, прежде чем возвращать сохранённое: сервер SPT сохраняет профили при закрытии и перезапишет их.</value>
+  </data>
+  <data name="ProfileKept_Skills_one" xml:space="preserve">
+    <value>{0} навык</value>
+  </data>
+  <data name="ProfileKept_Skills_few" xml:space="preserve">
+    <value>{0} навыка</value>
+  </data>
+  <data name="ProfileKept_Skills_many" xml:space="preserve">
+    <value>{0} навыков</value>
+  </data>
+  <data name="ProfileKept_Skills_other" xml:space="preserve">
+    <value>{0} навыка</value>
+  </data>
+  <data name="ProfileKept_Builds_one" xml:space="preserve">
+    <value>{0} сборка</value>
+  </data>
+  <data name="ProfileKept_Builds_few" xml:space="preserve">
+    <value>{0} сборки</value>
+  </data>
+  <data name="ProfileKept_Builds_many" xml:space="preserve">
+    <value>{0} сборок</value>
+  </data>
+  <data name="ProfileKept_Builds_other" xml:space="preserve">
+    <value>{0} сборки</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_one" xml:space="preserve">
+    <value>{0} предмет по почте</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_few" xml:space="preserve">
+    <value>{0} предмета по почте</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_many" xml:space="preserve">
+    <value>{0} предметов по почте</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_other" xml:space="preserve">
+    <value>{0} предмета по почте</value>
+  </data>
+  <data name="ProfileKept_Done_one" xml:space="preserve">
+    <value>Возвращено в {0} профиль; резервная копия сохранена.</value>
+  </data>
+  <data name="ProfileKept_Done_few" xml:space="preserve">
+    <value>Возвращено в {0} профиля; резервная копия сохранена.</value>
+  </data>
+  <data name="ProfileKept_Done_many" xml:space="preserve">
+    <value>Возвращено в {0} профилей; резервная копия сохранена.</value>
+  </data>
+  <data name="ProfileKept_Done_other" xml:space="preserve">
+    <value>Возвращено в {0} профиля; резервная копия сохранена.</value>
+  </data>
+  <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>В SPT 4.0 и 4.1 она также находит предметы и торговцев от модов, которые выключены или удалены, а убранное сохраняется.</value>
+  </data>
 </root>

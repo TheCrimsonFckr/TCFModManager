@@ -12898,4 +12898,118 @@ Cliquez pour les afficher.</value>
   <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
     <value>édition, variante, single, online, solo, coop, fika, hors ligne, liveraid</value>
   </data>
+  <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
+    <value>Certains de vos profils contiennent des éléments ajoutés par ces mods. SPT les conserve tant que le mod est désactivé et les rend à son retour.</value>
+  </data>
+  <data name="ProfileClean_ExplainKept" xml:space="preserve">
+    <value>Ces éléments sont retirés des profils cochés pour qu'ils s'ouvrent encore. Ce qui est retiré est conservé, et proposé à nouveau si le mod revient.</value>
+  </data>
+  <data name="Installed_LeftoversWarning" xml:space="preserve">
+    <value>Certains de vos profils contiennent des éléments de mods désactivés ou supprimés.</value>
+  </data>
+  <data name="Installed_LeftoversClean" xml:space="preserve">
+    <value>Nettoyer</value>
+  </data>
+  <data name="Diagnose_PutBackKept" xml:space="preserve">
+    <value>Remettre le contenu conservé</value>
+  </data>
+  <data name="Diagnose_PutBackKeptToolTip" xml:space="preserve">
+    <value>Remettre ce qu'un nettoyage de profil a conservé</value>
+  </data>
+  <data name="ProfileKept_NothingFound" xml:space="preserve">
+    <value>Aucun profil ne contient de contenu conservé.</value>
+  </data>
+  <data name="ProfileClean_FoundWarningItems" xml:space="preserve">
+    <value>Certains de vos profils contiennent des éléments de mods désactivés ou supprimés. Un profil qui les contient ne s'ouvrira pas.</value>
+  </data>
+  <data name="ProfileClean_NothingFoundItems" xml:space="preserve">
+    <value>Aucun profil ne contient d'éléments de mods désactivés ou supprimés.</value>
+  </data>
+  <data name="ProfileClean_ReportLeadKept" xml:space="preserve">
+    <value>Retiré pour que vos profils s'ouvrent encore, et conservé jusqu'au retour du mod :</value>
+  </data>
+  <data name="Help_Installed_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Chaque profil est sauvegardé avant, dans {0}, {1}. Sur SPT 4.0 et 4.1, ce qui est retiré est conservé, et proposé à nouveau si le mod revient.</value>
+  </data>
+  <data name="ProfileKept_Title" xml:space="preserve">
+    <value>Remettre ce qui a été conservé</value>
+  </data>
+  <data name="ProfileKept_Warning" xml:space="preserve">
+    <value>Vos profils ont conservé des éléments de ces mods pendant qu'ils étaient désactivés.</value>
+  </data>
+  <data name="ProfileKept_Lead" xml:space="preserve">
+    <value>Voulez-vous les remettre ?</value>
+  </data>
+  <data name="ProfileKept_Heading" xml:space="preserve">
+    <value>Remettre dans ces profils</value>
+  </data>
+  <data name="ProfileKept_LineFormat" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="ProfileKept_NoMod" xml:space="preserve">
+    <value>Mods qui ne sont plus installés</value>
+  </data>
+  <data name="ProfileKept_Note" xml:space="preserve">
+    <value>Les objets reviennent par courrier. L'assurance, l'accès rapide et les favoris, non.</value>
+  </data>
+  <data name="ProfileKept_PutBack" xml:space="preserve">
+    <value>Remettre</value>
+  </data>
+  <data name="ProfileKept_NotNow" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
+  <data name="ProfileKept_MailFormat" xml:space="preserve">
+    <value>Conservé pendant la désactivation de {0}</value>
+  </data>
+  <data name="ProfileKept_MailNoMod" xml:space="preserve">
+    <value>Conservé pendant la désactivation d'un mod</value>
+  </data>
+  <data name="ProfileKept_BackupFailed" xml:space="preserve">
+    <value>Les profils n'ont pas pu être sauvegardés, donc rien n'a été remis.</value>
+  </data>
+  <data name="ProfileKept_FailedFormat" xml:space="preserve">
+    <value>{0} n'a pas pu être modifié, donc rien n'a été remis.</value>
+  </data>
+  <data name="ProfileKept_ReportTitle" xml:space="preserve">
+    <value>Remis en place</value>
+  </data>
+  <data name="ProfileKept_ReportLead" xml:space="preserve">
+    <value>Ceci a été remis dans vos profils :</value>
+  </data>
+  <data name="ProfileKept_ReportBackupFormat" xml:space="preserve">
+    <value>Une copie de chaque profil d'avant est conservée dans {0} &gt; {1}.</value>
+  </data>
+  <data name="Profiles_ReasonPutBack" xml:space="preserve">
+    <value>Avant de remettre le contenu conservé</value>
+  </data>
+  <data name="ModInstall_InUsePutBackFormat" xml:space="preserve">
+    <value>Fermez {0} avant de remettre le contenu conservé - le serveur SPT enregistre les profils en se fermant et les écraserait.</value>
+  </data>
+  <data name="ProfileKept_Skills_one" xml:space="preserve">
+    <value>{0} compétence</value>
+  </data>
+  <data name="ProfileKept_Skills_other" xml:space="preserve">
+    <value>{0} compétences</value>
+  </data>
+  <data name="ProfileKept_Builds_one" xml:space="preserve">
+    <value>{0} build</value>
+  </data>
+  <data name="ProfileKept_Builds_other" xml:space="preserve">
+    <value>{0} builds</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_one" xml:space="preserve">
+    <value>{0} objet par courrier</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_other" xml:space="preserve">
+    <value>{0} objets par courrier</value>
+  </data>
+  <data name="ProfileKept_Done_one" xml:space="preserve">
+    <value>Remis dans {0} profil ; une sauvegarde a été conservée.</value>
+  </data>
+  <data name="ProfileKept_Done_other" xml:space="preserve">
+    <value>Remis dans {0} profils ; une sauvegarde a été conservée.</value>
+  </data>
+  <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Sur SPT 4.0 et 4.1, il trouve aussi les objets et marchands des mods désactivés ou supprimés, et ce qui est retiré est conservé.</value>
+  </data>
 </root>
