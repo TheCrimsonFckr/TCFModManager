@@ -64,25 +64,6 @@ public class OpenQuickWinsTests
         """;
 
     [Fact]
-    public void ProfileFixes_ReadAndTurnOnOnlyTheTwoSwitches()
-    {
-        Assert.Equal(SptProfileFixState.Off, SptProfileFixes.StateOf(CoreJson));
-
-        var on = SptProfileFixes.TurnedOn(CoreJson);
-        Assert.NotNull(on);
-        Assert.Equal(SptProfileFixState.On, SptProfileFixes.StateOf(on!));
-        Assert.Equal(CoreJson.Replace("false", "true"), on);
-    }
-
-    [Fact]
-    public void ProfileFixes_LeaveAFileWithoutBothSwitchesAlone()
-    {
-        const string partial = """{ "fixes": { "removeModItemsFromProfile": false } }""";
-        Assert.Equal(SptProfileFixState.NotFound, SptProfileFixes.StateOf(partial));
-        Assert.Null(SptProfileFixes.TurnedOn(partial));
-    }
-
-    [Fact]
     public void ProfileFixes_SayWhenEitherStripIsOn()
     {
         Assert.False(SptProfileFixes.StripsOnStart(CoreJson));
@@ -107,47 +88,6 @@ public class OpenQuickWinsTests
         Assert.Equal(SptProfileFixKind.RemoveModItemsAndTraders, SptProfileFixes.KindOf(CoreJson));
         Assert.Equal(SptProfileFixKind.PurgeDisabledModdedContent, SptProfileFixes.KindOf(CoreJson50));
         Assert.Equal(SptProfileFixKind.None, SptProfileFixes.KindOf("""{ "fixes": {} }"""));
-    }
-
-    [Fact]
-    public void ProfileFixes_TurnOnOnlyThePurgeWhereCoreJsonHasIt()
-    {
-        Assert.Equal(SptProfileFixState.Off, SptProfileFixes.StateOf(CoreJson50));
-
-        var on = SptProfileFixes.TurnedOn(CoreJson50);
-        Assert.NotNull(on);
-        Assert.Equal(SptProfileFixState.On, SptProfileFixes.StateOf(on!));
-        Assert.Equal(CoreJson50.Replace("\"purgeDisabledModdedContent\": false", "\"purgeDisabledModdedContent\": true"), on);
-    }
-
-    [Fact]
-    public void ProfileFixes_PreferThePurgeWhenBothAreThere()
-    {
-        const string both = """{ "fixes": { "removeModItemsFromProfile": false, "removeInvalidTradersFromProfile": false, "purgeDisabledModdedContent": false } }""";
-
-        Assert.Equal(SptProfileFixKind.PurgeDisabledModdedContent, SptProfileFixes.KindOf(both));
-        Assert.Equal(
-            """{ "fixes": { "removeModItemsFromProfile": false, "removeInvalidTradersFromProfile": false, "purgeDisabledModdedContent": true } }""",
-            SptProfileFixes.TurnedOn(both));
-    }
-
-    [Fact]
-    public void ProfileFixes_TurnOnKeepsTheOldFileBeside()
-    {
-        var folder = Directory.CreateTempSubdirectory("tcfmm-profilefix-");
-        try
-        {
-            var path = Path.Combine(folder.FullName, "core.json");
-            File.WriteAllText(path, CoreJson);
-
-            Assert.Equal(SptProfileFixOutcome.TurnedOn, SptProfileFixes.TurnOn(path));
-            Assert.Equal(SptProfileFixState.On, SptProfileFixes.Read(path));
-            Assert.Equal(CoreJson, File.ReadAllText(path + SptProfileFixes.BackupSuffix));
-        }
-        finally
-        {
-            folder.Delete(recursive: true);
-        }
     }
 
     [Fact]

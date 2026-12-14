@@ -10454,7 +10454,7 @@ See Dependencies and Conflicts.</value>
     <comment>Diagnose logs finding</comment>
   </data>
   <data name="Diagnose_Body_ProfileInvalid" xml:space="preserve">
-    <value>SPT marked profile {0} as invalid and won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod whose items, trader or clothing it holds, restore a profile backup, or make a new profile. Or keep the profile: set removeModItemsFromProfile and removeInvalidTradersFromProfile to true in the server's SPT_Data\configs\core.json and restart the server - SPT then removes what's missing from the profile itself.</value>
+    <value>SPT marked profile {0} as invalid and won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod whose items, trader or clothing it holds, restore a profile backup, or make a new profile. Or keep the profile: Clean profiles takes out the items and traders, and keeps them until the mod returns.</value>
     <comment>Diagnose logs finding. {0} profile id.</comment>
   </data>
   <data name="Diagnose_Body_ProfileClothingMissing" xml:space="preserve">
@@ -10462,11 +10462,11 @@ See Dependencies and Conflicts.</value>
     <comment>Diagnose logs finding. {0} clothing id.</comment>
   </data>
   <data name="Diagnose_Body_ProfileItemMissing" xml:space="preserve">
-    <value>A profile holds an item (id {0}) that no installed mod adds, so SPT won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod that adds the item, restore a profile backup, or make a new profile. Or keep the profile: set removeModItemsFromProfile and removeInvalidTradersFromProfile to true in the server's SPT_Data\configs\core.json and restart the server.</value>
+    <value>A profile holds an item (id {0}) that no installed mod adds, so SPT won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod that adds the item, restore a profile backup, or make a new profile. Or keep the profile: Clean profiles takes out the items and traders, and keeps them until the mod returns.</value>
     <comment>Diagnose logs finding. {0} item id.</comment>
   </data>
   <data name="Diagnose_Body_ProfileTraderMissing" xml:space="preserve">
-    <value>A profile has dealt with a trader (id {0}) that no installed mod adds, so SPT won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod that adds the trader, restore a profile backup, or make a new profile. Or keep the profile: set removeModItemsFromProfile and removeInvalidTradersFromProfile to true in the server's SPT_Data\configs\core.json and restart the server.</value>
+    <value>A profile has dealt with a trader (id {0}) that no installed mod adds, so SPT won't load it - and wiping it won't help, as SPT doesn't save changes to a profile it won't load. Put back the mod that adds the trader, restore a profile backup, or make a new profile. Or keep the profile: Clean profiles takes out the items and traders, and keeps them until the mod returns.</value>
     <comment>Diagnose logs finding. {0} trader id.</comment>
   </data>
   <data name="Diagnose_Body_RaidResultsLost" xml:space="preserve">
@@ -11932,38 +11932,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Their own files name what they need. They may not load. You can still launch.</value>
     <comment>Under the missing-needs warning on the Profile page.</comment>
   </data>
-  <data name="ProfileFix_TurnOn" xml:space="preserve">
-    <value>Let SPT clean the profile</value>
-    <comment>Button on a profile Diagnose card and on Play when SPT won't load a profile. Turns on removeModItemsFromProfile and removeInvalidTradersFromProfile in core.json.</comment>
-  </data>
-  <data name="ProfileFix_Title" xml:space="preserve">
-    <value>Let SPT clean the profile?</value>
-    <comment>Ask window title.</comment>
-  </data>
-  <data name="ProfileFix_Lead" xml:space="preserve">
-    <value>SPT can take items, traders and clothing that no installed mod adds out of a profile when the server starts, instead of refusing the profile. Those items are gone for good. This turns that on for every profile on this server.</value>
-    <comment>Ask window text.</comment>
-  </data>
-  <data name="ProfileFix_DetailFormat" xml:space="preserve">
-    <value>Changes {0}. The file as it is now is kept as {1}. Restart the server for it to take effect.</value>
-    <comment>{0} core.json path, {1} the backup's path.</comment>
-  </data>
-  <data name="ProfileFix_Done" xml:space="preserve">
-    <value>SPT's profile clean-up is on. Restart the server, then try the profile again.</value>
-    <comment>After turning it on.</comment>
-  </data>
-  <data name="ProfileFix_NotChangeable" xml:space="preserve">
-    <value>core.json doesn't hold both settings the way this expects, so nothing was changed. Set them to true by hand.</value>
-    <comment>After a failed attempt.</comment>
-  </data>
-  <data name="ProfileFix_Failed" xml:space="preserve">
-    <value>Couldn't change core.json - it may be open in another program or read-only. The log has the details.</value>
-    <comment>After a failed write.</comment>
-  </data>
-  <data name="ProfileFix_NoCoreJson" xml:space="preserve">
-    <value>Couldn't find the server's core.json in this install.</value>
-    <comment>When there is no core.json.</comment>
-  </data>
   <data name="Play_StartHeadlessWithServer" xml:space="preserve">
     <value>Start the headless with the server</value>
     <comment>Tick box on the headless card.</comment>
@@ -12301,23 +12269,23 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
   <data name="Help_Diagnose_ProfileFix_Title" xml:space="preserve">
-    <value>Fix a profile SPT won't load</value>
+    <value>SPT's own clean-up of mod items</value>
     <comment>Help how-to title.</comment>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step1" xml:space="preserve">
-    <value>When {2} stops because SPT won't load a profile, or {0} finds one, press {1}.</value>
-    <comment>Help step. {0} Diagnose logs, {1} Let SPT clean the profile.</comment>
+    <value>If the profile clean or {0} warns that SPT's own clean-up is on, open SPT_Data\configs\core.json in the server's folder.</value>
+    <comment>Help step. {0} Diagnose logs.</comment>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step2" xml:space="preserve">
-    <value>Say yes, then restart the server. SPT takes the items, traders and clothing no installed mod adds out of the profile - those are gone for good.</value>
+    <value>Set removeModItemsFromProfile and removeInvalidTradersFromProfile to false, save, and restart the server.</value>
     <comment>Help step.</comment>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>It turns on SPT's own removeModItemsFromProfile and removeInvalidTradersFromProfile in core.json, and keeps the file as it was beside it as core.json.before-tcfmm. SPT 5.0 keeps a removed mod's items in the profile itself, so this isn't offered there.</value>
+    <value>With them on, SPT deletes missing mods' items and traders from every profile each time the server starts, and keeps nothing. Clean profiles keeps what it takes out. SPT 5.0 doesn't have these settings.</value>
     <comment>Help note. Keep the setting and file names as they are.</comment>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
-    <value>profile won't load, invalid profile, broken profile, removeModItemsFromProfile, missing items, core.json</value>
+    <value>profile won't load, invalid profile, removeModItemsFromProfile, removeInvalidTradersFromProfile, missing items, core.json, clean-up</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
   <data name="Help_Options_Animations_Title" xml:space="preserve">
@@ -12933,8 +12901,8 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Help step. {0} Clean.</comment>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Note" xml:space="preserve">
-    <value>Items and traders from mods that are gone are left to SPT's own clean-up - {0}.</value>
-    <comment>Help note. {0} Let SPT clean the profile.</comment>
+    <value>SPT keeps items and traders from mods that are gone, and gives them back when the mod returns.</value>
+    <comment>Help note, shown on SPT 5.0.</comment>
   </data>
   <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
     <value>On SPT 4.0 and 4.1 it also finds items and traders from mods that are off or gone, and what comes out is kept.</value>

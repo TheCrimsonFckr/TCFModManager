@@ -613,7 +613,7 @@ internal static class HelpCatalog
 
             // OPEN-52 N29.
             Topic("diagnose.profilefix", () => Strings.Help_Diagnose_ProfileFix_Title,
-                Step(() => Strings.Help_Diagnose_ProfileFix_Step1, () => Strings.Nav_Diagnose, () => Strings.ProfileFix_TurnOn, () => Strings.Play_DirectPlay),
+                Step(() => Strings.Help_Diagnose_ProfileFix_Step1, () => Strings.Nav_Diagnose),
                 Step(() => Strings.Help_Diagnose_ProfileFix_Step2))
                 .WithNote(() => Strings.Help_Diagnose_ProfileFix_Note)
                 .WithKeywords(() => Strings.Help_Diagnose_ProfileFix_Keywords),
@@ -651,7 +651,7 @@ internal static class HelpCatalog
             Topic("diagnose.cleanprofiles", () => Strings.Help_Diagnose_CleanProfiles_Title,
                 Step(() => Strings.Help_Diagnose_CleanProfiles_Step1, () => Strings.Nav_Diagnose, () => Strings.Diagnose_CleanProfiles),
                 Step(() => Strings.Help_Diagnose_CleanProfiles_Step2, () => Strings.ProfileClean_Clean))
-                .WithNote(() => ProfileCleanOffer.KeepsContent() ? Strings.Help_Diagnose_CleanProfiles_NoteKept : Strings.Help_Diagnose_CleanProfiles_Note, () => Strings.ProfileFix_TurnOn)
+                .WithNote(() => ProfileCleanOffer.KeepsContent() ? Strings.Help_Diagnose_CleanProfiles_NoteKept : Strings.Help_Diagnose_CleanProfiles_Note)
                 .WithKeywords(() => Strings.Help_Diagnose_CleanProfiles_Keywords),
         ]),
 

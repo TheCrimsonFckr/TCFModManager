@@ -8280,16 +8280,16 @@ Voir Dépendances et conflits.</value>
     <value>Un mod a journalisé des erreurs dans le jeu</value>
   </data>
   <data name="Diagnose_Body_ProfileInvalid" xml:space="preserve">
-    <value>SPT a marqué le profil {0} comme invalide et ne le charge pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod dont il contient les objets, le marchand ou les vêtements, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : mettez removeModItemsFromProfile et removeInvalidTradersFromProfile à true dans SPT_Data\configs\core.json du serveur et redémarrez-le - SPT retire alors lui-même ce qui manque.</value>
+    <value>SPT a marqué le profil {0} comme invalide et ne le charge pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod dont il contient les objets, le marchand ou les vêtements, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : Nettoyer les profils retire les objets et marchands, et les conserve jusqu'au retour du mod.</value>
   </data>
   <data name="Diagnose_Body_ProfileClothingMissing" xml:space="preserve">
     <value>Un profil a des vêtements (id {0}) qu'aucun mod installé n'ajoute. Selon SPT, cela arrive après la suppression d'un mod de vêtements. Remettez le mod de vêtements, ou restaurez une sauvegarde de profil.</value>
   </data>
   <data name="Diagnose_Body_ProfileItemMissing" xml:space="preserve">
-    <value>Un profil contient un objet (id {0}) qu'aucun mod installé n'ajoute, SPT ne le charge donc pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod qui ajoute l'objet, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : mettez removeModItemsFromProfile et removeInvalidTradersFromProfile à true dans SPT_Data\configs\core.json du serveur et redémarrez-le.</value>
+    <value>Un profil contient un objet (id {0}) qu'aucun mod installé n'ajoute, SPT ne le charge donc pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod qui ajoute l'objet, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : Nettoyer les profils retire les objets et marchands, et les conserve jusqu'au retour du mod.</value>
   </data>
   <data name="Diagnose_Body_ProfileTraderMissing" xml:space="preserve">
-    <value>Un profil a commercé avec un marchand (id {0}) qu'aucun mod installé n'ajoute, SPT ne le charge donc pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod qui ajoute le marchand, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : mettez removeModItemsFromProfile et removeInvalidTradersFromProfile à true dans SPT_Data\configs\core.json du serveur et redémarrez-le.</value>
+    <value>Un profil a commercé avec un marchand (id {0}) qu'aucun mod installé n'ajoute, SPT ne le charge donc pas - le réinitialiser n'aide pas, car SPT n'enregistre pas les changements d'un profil qu'il ne charge pas. Remettez le mod qui ajoute le marchand, restaurez une sauvegarde de profil ou créez un nouveau profil. Ou gardez le profil : Nettoyer les profils retire les objets et marchands, et les conserve jusqu'au retour du mod.</value>
   </data>
   <data name="Diagnose_Body_RaidResultsLost" xml:space="preserve">
     <value>À la fin d'un raid, le jeu a envoyé une valeur {0} que le serveur ne connaît pas, il n'a donc pas pu lire les résultats et le raid n'a pas été enregistré. Le plus probable : un mod qui étend {0} est chargé dans le jeu mais pas sa partie serveur - par exemple son prepatch dans user\patchers manque.</value>
@@ -9807,30 +9807,6 @@ Les détails sont dans le journal :
   <data name="Play_MissingNeedsHint" xml:space="preserve">
     <value>Leurs propres fichiers indiquent ce dont ils ont besoin. Ils risquent de ne pas se charger. Vous pouvez quand même lancer.</value>
   </data>
-  <data name="ProfileFix_TurnOn" xml:space="preserve">
-    <value>Laisser SPT nettoyer le profil</value>
-  </data>
-  <data name="ProfileFix_Title" xml:space="preserve">
-    <value>Laisser SPT nettoyer le profil ?</value>
-  </data>
-  <data name="ProfileFix_Lead" xml:space="preserve">
-    <value>SPT peut retirer d'un profil, au démarrage du serveur, les objets, marchands et vêtements qu'aucun mod installé n'ajoute, au lieu de refuser le profil. Ces objets disparaissent définitivement. Ceci l'active pour tous les profils de ce serveur.</value>
-  </data>
-  <data name="ProfileFix_DetailFormat" xml:space="preserve">
-    <value>Modifie {0}. Le fichier tel qu'il est maintenant est gardé sous {1}. Redémarrez le serveur pour que cela prenne effet.</value>
-  </data>
-  <data name="ProfileFix_Done" xml:space="preserve">
-    <value>Le nettoyage de profil de SPT est activé. Redémarrez le serveur, puis réessayez le profil.</value>
-  </data>
-  <data name="ProfileFix_NotChangeable" xml:space="preserve">
-    <value>core.json ne contient pas les deux réglages comme prévu, rien n'a donc été modifié. Mettez-les à true à la main.</value>
-  </data>
-  <data name="ProfileFix_Failed" xml:space="preserve">
-    <value>Impossible de modifier core.json - il est peut-être ouvert dans un autre programme ou en lecture seule. Le journal donne les détails.</value>
-  </data>
-  <data name="ProfileFix_NoCoreJson" xml:space="preserve">
-    <value>Impossible de trouver le core.json du serveur dans cette installation.</value>
-  </data>
   <data name="Play_StartHeadlessWithServer" xml:space="preserve">
     <value>Démarrer le headless avec le serveur</value>
   </data>
@@ -10084,16 +10060,16 @@ Les détails sont dans le journal :
     <value>headless, headless fika, démarrer headless, démarrage auto</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Title" xml:space="preserve">
-    <value>Réparer un profil que SPT refuse de charger</value>
+    <value>Le nettoyage des objets de mods propre à SPT</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step1" xml:space="preserve">
-    <value>Quand {2} s'arrête parce que SPT refuse un profil, ou que {0} en trouve un, appuyez sur {1}.</value>
+    <value>Si le nettoyage de profils ou {0} signale que le nettoyage propre à SPT est activé, ouvrez SPT_Data\configs\core.json dans le dossier du serveur.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step2" xml:space="preserve">
-    <value>Confirmez, puis redémarrez le serveur. SPT retire du profil les objets, marchands et vêtements qu'aucun mod installé n'ajoute - ils disparaissent définitivement.</value>
+    <value>Mettez removeModItemsFromProfile et removeInvalidTradersFromProfile à false, enregistrez et redémarrez le serveur.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Cela active les réglages de SPT removeModItemsFromProfile et removeInvalidTradersFromProfile dans core.json, et garde l'ancien fichier à côté sous core.json.before-tcfmm. SPT 5.0 garde lui-même dans le profil les objets d'un mod retiré, donc ce n'est pas proposé là.</value>
+    <value>Activés, ils font supprimer par SPT, à chaque démarrage du serveur, les objets et marchands des mods absents de tous les profils, sans rien conserver. Nettoyer les profils conserve ce qu'il retire. SPT 5.0 n'a pas ces réglages.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>profil ne charge pas, profil invalide, profil cassé, objets manquants, core.json</value>
@@ -10447,7 +10423,7 @@ Les détails sont dans le journal :
     <value>Décochez les profils à laisser tels quels et appuyez sur {0}. Chaque profil est sauvegardé avant, et une fenêtre liste ce qui a été retiré.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Note" xml:space="preserve">
-    <value>Les objets et marchands des mods qui ne sont plus là sont laissés au nettoyage propre à SPT - {0}.</value>
+    <value>SPT conserve lui-même les objets et marchands des mods qui ne sont plus là, et les rend au retour du mod.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Keywords" xml:space="preserve">
     <value>nettoyer profil, profil ne s'ouvre pas, compétence inconnue, supprimé à la main, profil cassé</value>

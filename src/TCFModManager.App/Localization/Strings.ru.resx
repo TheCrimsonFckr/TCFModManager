@@ -8628,16 +8628,16 @@
     <value>Мод записал ошибки в игре</value>
   </data>
   <data name="Diagnose_Body_ProfileInvalid" xml:space="preserve">
-    <value>SPT пометил профиль {0} как недействительный и не загружает его - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, чьи предметы, торговца или одежду он содержит, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: задайте removeModItemsFromProfile и removeInvalidTradersFromProfile = true в SPT_Data\configs\core.json сервера и перезапустите его - SPT сам уберёт недостающее.</value>
+    <value>SPT пометил профиль {0} как недействительный и не загружает его - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, чьи предметы, торговца или одежду он содержит, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: «Очистить профили» уберёт предметы и торговцев и сохранит их до возвращения мода.</value>
   </data>
   <data name="Diagnose_Body_ProfileClothingMissing" xml:space="preserve">
     <value>В профиле есть одежда (id {0}), которую не добавляет ни один установленный мод. По словам SPT, так бывает после удаления мода одежды. Верните мод одежды или восстановите резервную копию профиля.</value>
   </data>
   <data name="Diagnose_Body_ProfileItemMissing" xml:space="preserve">
-    <value>В профиле есть предмет (id {0}), который не добавляет ни один установленный мод, поэтому SPT его не загружает - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, добавляющий предмет, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: задайте removeModItemsFromProfile и removeInvalidTradersFromProfile = true в SPT_Data\configs\core.json сервера и перезапустите его.</value>
+    <value>В профиле есть предмет (id {0}), который не добавляет ни один установленный мод, поэтому SPT его не загружает - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, добавляющий предмет, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: «Очистить профили» уберёт предметы и торговцев и сохранит их до возвращения мода.</value>
   </data>
   <data name="Diagnose_Body_ProfileTraderMissing" xml:space="preserve">
-    <value>Профиль имел дело с торговцем (id {0}), которого не добавляет ни один установленный мод, поэтому SPT его не загружает - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, добавляющий торговца, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: задайте removeModItemsFromProfile и removeInvalidTradersFromProfile = true в SPT_Data\configs\core.json сервера и перезапустите его.</value>
+    <value>Профиль имел дело с торговцем (id {0}), которого не добавляет ни один установленный мод, поэтому SPT его не загружает - сброс не поможет, потому что SPT не сохраняет изменения профиля, который не может загрузить. Верните мод, добавляющий торговца, восстановите резервную копию профиля или создайте новый. Или сохраните профиль: «Очистить профили» уберёт предметы и торговцев и сохранит их до возвращения мода.</value>
   </data>
   <data name="Diagnose_Body_RaidResultsLost" xml:space="preserve">
     <value>В конце рейда игра отправила значение {0}, которого сервер не знает, поэтому он не смог прочитать результаты и рейд не сохранён. Скорее всего, мод, расширяющий {0}, загружен в игре, а его серверная часть - нет: например, нет его препатча в user\patchers.</value>
@@ -10191,30 +10191,6 @@
   <data name="Play_MissingNeedsHint" xml:space="preserve">
     <value>Их собственные файлы называют, что им нужно. Они могут не загрузиться. Запустить всё равно можно.</value>
   </data>
-  <data name="ProfileFix_TurnOn" xml:space="preserve">
-    <value>Дать SPT очистить профиль</value>
-  </data>
-  <data name="ProfileFix_Title" xml:space="preserve">
-    <value>Дать SPT очистить профиль?</value>
-  </data>
-  <data name="ProfileFix_Lead" xml:space="preserve">
-    <value>При запуске сервера SPT может удалить из профиля предметы, торговцев и одежду, которых не добавляет ни один установленный мод, вместо того чтобы отклонить профиль. Эти предметы пропадут навсегда. Это включается для всех профилей на этом сервере.</value>
-  </data>
-  <data name="ProfileFix_DetailFormat" xml:space="preserve">
-    <value>Меняет {0}. Файл в нынешнем виде сохраняется как {1}. Перезапустите сервер, чтобы изменения подействовали.</value>
-  </data>
-  <data name="ProfileFix_Done" xml:space="preserve">
-    <value>Очистка профилей SPT включена. Перезапустите сервер и попробуйте профиль снова.</value>
-  </data>
-  <data name="ProfileFix_NotChangeable" xml:space="preserve">
-    <value>В core.json нет обеих настроек в ожидаемом виде, поэтому ничего не изменено. Установите их в true вручную.</value>
-  </data>
-  <data name="ProfileFix_Failed" xml:space="preserve">
-    <value>Не удалось изменить core.json - возможно, он открыт в другой программе или только для чтения. Подробности в журнале.</value>
-  </data>
-  <data name="ProfileFix_NoCoreJson" xml:space="preserve">
-    <value>Не удалось найти core.json сервера в этой установке.</value>
-  </data>
   <data name="Play_StartHeadlessWithServer" xml:space="preserve">
     <value>Запускать headless вместе с сервером</value>
   </data>
@@ -10468,16 +10444,16 @@
     <value>headless, fika headless, запуск headless, автозапуск</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Title" xml:space="preserve">
-    <value>Починить профиль, который SPT не загружает</value>
+    <value>Собственная очистка предметов модов в SPT</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step1" xml:space="preserve">
-    <value>Если «{2}» останавливается, потому что SPT не загружает профиль, или «{0}» находит такой, нажмите «{1}».</value>
+    <value>Если очистка профилей или «{0}» предупреждает, что собственная очистка SPT включена, откройте SPT_Data\configs\core.json в папке сервера.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step2" xml:space="preserve">
-    <value>Подтвердите и перезапустите сервер. SPT удалит из профиля предметы, торговцев и одежду, которых не добавляет ни один установленный мод - они пропадут навсегда.</value>
+    <value>Задайте removeModItemsFromProfile и removeInvalidTradersFromProfile = false, сохраните файл и перезапустите сервер.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Включает собственные настройки SPT removeModItemsFromProfile и removeInvalidTradersFromProfile в core.json, а прежний файл сохраняет рядом как core.json.before-tcfmm. SPT 5.0 сам хранит предметы удалённого мода в профиле, поэтому там это не предлагается.</value>
+    <value>Когда они включены, SPT при каждом запуске сервера удаляет предметы и торговцев отсутствующих модов из всех профилей и ничего не сохраняет. «Очистить профили» сохраняет то, что убирает. В SPT 5.0 этих настроек нет.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>профиль не загружается, недействительный профиль, сломанный профиль, пропавшие предметы, core.json</value>
@@ -10861,7 +10837,7 @@
     <value>Снимите отметку с профилей, которые нужно оставить как есть, и нажмите «{0}». Сначала создаётся резервная копия каждого профиля, а окно показывает, что убрано.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Note" xml:space="preserve">
-    <value>Предметы и торговцы от модов, которых больше нет, остаются собственной очистке SPT - «{0}».</value>
+    <value>Предметы и торговцев от модов, которых больше нет, SPT хранит сам и возвращает, когда мод вернётся.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Keywords" xml:space="preserve">
     <value>очистить профиль, профиль не открывается, неизвестный навык, удалён вручную, сломанный профиль</value>

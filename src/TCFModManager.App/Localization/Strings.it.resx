@@ -8280,16 +8280,16 @@ Vedi Dipendenze e conflitti.</value>
     <value>Un mod ha registrato errori nel gioco</value>
   </data>
   <data name="Diagnose_Body_ProfileInvalid" xml:space="preserve">
-    <value>SPT ha segnato il profilo {0} come non valido e non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod di cui contiene oggetti, mercante o abiti, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: imposta removeModItemsFromProfile e removeInvalidTradersFromProfile a true in SPT_Data\configs\core.json del server e riavvialo - SPT rimuoverà da solo ciò che manca.</value>
+    <value>SPT ha segnato il profilo {0} come non valido e non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod di cui contiene oggetti, mercante o abiti, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: Pulisci profili toglie oggetti e mercanti, e li conserva finché il mod non torna.</value>
   </data>
   <data name="Diagnose_Body_ProfileClothingMissing" xml:space="preserve">
     <value>Un profilo ha abiti (id {0}) che nessun mod installato aggiunge. Secondo SPT succede dopo aver rimosso un mod di abiti. Rimetti il mod di abiti o ripristina un backup del profilo.</value>
   </data>
   <data name="Diagnose_Body_ProfileItemMissing" xml:space="preserve">
-    <value>Un profilo contiene un oggetto (id {0}) che nessun mod installato aggiunge, quindi SPT non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod che aggiunge l'oggetto, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: imposta removeModItemsFromProfile e removeInvalidTradersFromProfile a true in SPT_Data\configs\core.json del server e riavvialo.</value>
+    <value>Un profilo contiene un oggetto (id {0}) che nessun mod installato aggiunge, quindi SPT non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod che aggiunge l'oggetto, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: Pulisci profili toglie oggetti e mercanti, e li conserva finché il mod non torna.</value>
   </data>
   <data name="Diagnose_Body_ProfileTraderMissing" xml:space="preserve">
-    <value>Un profilo ha trattato con un mercante (id {0}) che nessun mod installato aggiunge, quindi SPT non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod che aggiunge il mercante, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: imposta removeModItemsFromProfile e removeInvalidTradersFromProfile a true in SPT_Data\configs\core.json del server e riavvialo.</value>
+    <value>Un profilo ha trattato con un mercante (id {0}) che nessun mod installato aggiunge, quindi SPT non lo carica - azzerarlo non aiuta, perché SPT non salva modifiche a un profilo che non carica. Rimetti il mod che aggiunge il mercante, ripristina un backup del profilo o crea un nuovo profilo. Oppure tieni il profilo: Pulisci profili toglie oggetti e mercanti, e li conserva finché il mod non torna.</value>
   </data>
   <data name="Diagnose_Body_RaidResultsLost" xml:space="preserve">
     <value>Alla fine di un raid il gioco ha inviato un valore {0} che il server non conosce, quindi non ha potuto leggere i risultati e il raid non è stato salvato. Molto probabilmente un mod che estende {0} è caricato nel gioco ma la sua parte server no - per esempio manca il suo prepatch in user\patchers.</value>
@@ -9807,30 +9807,6 @@ I dettagli sono nel log:
   <data name="Play_MissingNeedsHint" xml:space="preserve">
     <value>I loro file indicano ciò di cui hanno bisogno. Potrebbero non caricarsi. Puoi comunque avviare.</value>
   </data>
-  <data name="ProfileFix_TurnOn" xml:space="preserve">
-    <value>Lascia che SPT pulisca il profilo</value>
-  </data>
-  <data name="ProfileFix_Title" xml:space="preserve">
-    <value>Lasciare che SPT pulisca il profilo?</value>
-  </data>
-  <data name="ProfileFix_Lead" xml:space="preserve">
-    <value>SPT può togliere da un profilo, all'avvio del server, gli oggetti, i mercanti e i vestiti che nessuna mod installata aggiunge, invece di rifiutare il profilo. Quegli oggetti spariscono per sempre. Questo lo attiva per tutti i profili di questo server.</value>
-  </data>
-  <data name="ProfileFix_DetailFormat" xml:space="preserve">
-    <value>Modifica {0}. Il file com'è ora viene conservato come {1}. Riavvia il server perché abbia effetto.</value>
-  </data>
-  <data name="ProfileFix_Done" xml:space="preserve">
-    <value>La pulizia dei profili di SPT è attiva. Riavvia il server, poi riprova il profilo.</value>
-  </data>
-  <data name="ProfileFix_NotChangeable" xml:space="preserve">
-    <value>core.json non contiene le due impostazioni come previsto, quindi non è stato cambiato nulla. Impostale a true a mano.</value>
-  </data>
-  <data name="ProfileFix_Failed" xml:space="preserve">
-    <value>Impossibile modificare core.json - forse è aperto in un altro programma o è di sola lettura. Il log ha i dettagli.</value>
-  </data>
-  <data name="ProfileFix_NoCoreJson" xml:space="preserve">
-    <value>Impossibile trovare il core.json del server in questa installazione.</value>
-  </data>
   <data name="Play_StartHeadlessWithServer" xml:space="preserve">
     <value>Avvia l'headless con il server</value>
   </data>
@@ -10084,16 +10060,16 @@ I dettagli sono nel log:
     <value>headless, headless fika, avvia headless, avvio automatico</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Title" xml:space="preserve">
-    <value>Sistemare un profilo che SPT non carica</value>
+    <value>La pulizia degli oggetti delle mod di SPT</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step1" xml:space="preserve">
-    <value>Quando {2} si ferma perché SPT non carica un profilo, o {0} ne trova uno, premi {1}.</value>
+    <value>Se la pulizia dei profili o {0} avvisa che la pulizia di SPT è attiva, apri SPT_Data\configs\core.json nella cartella del server.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Step2" xml:space="preserve">
-    <value>Conferma, poi riavvia il server. SPT toglie dal profilo gli oggetti, i mercanti e i vestiti che nessuna mod installata aggiunge - spariscono per sempre.</value>
+    <value>Imposta removeModItemsFromProfile e removeInvalidTradersFromProfile a false, salva e riavvia il server.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Note" xml:space="preserve">
-    <value>Attiva le impostazioni di SPT removeModItemsFromProfile e removeInvalidTradersFromProfile in core.json e conserva il file com'era accanto come core.json.before-tcfmm. SPT 5.0 conserva da sé nel profilo gli oggetti di una mod rimossa, quindi lì non viene proposto.</value>
+    <value>Se sono attive, a ogni avvio del server SPT elimina da ogni profilo oggetti e mercanti delle mod mancanti, senza conservare nulla. Pulisci profili conserva ciò che toglie. SPT 5.0 non ha queste impostazioni.</value>
   </data>
   <data name="Help_Diagnose_ProfileFix_Keywords" xml:space="preserve">
     <value>profilo non si carica, profilo non valido, profilo rotto, oggetti mancanti, core.json</value>
@@ -10447,7 +10423,7 @@ I dettagli sono nel log:
     <value>Togli la spunta ai profili da lasciare come sono e premi {0}. Prima viene fatto un backup di ogni profilo, e una finestra elenca cosa è stato tolto.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Note" xml:space="preserve">
-    <value>Oggetti e commercianti delle mod non più presenti sono lasciati alla pulizia di SPT - {0}.</value>
+    <value>SPT conserva da sé oggetti e commercianti delle mod non più presenti, e li restituisce quando la mod torna.</value>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Keywords" xml:space="preserve">
     <value>pulire profilo, profilo non si apre, abilità sconosciuta, rimossa a mano, profilo rotto</value>

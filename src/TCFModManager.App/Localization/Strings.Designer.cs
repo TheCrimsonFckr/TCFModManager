@@ -3290,14 +3290,6 @@ internal static class Strings
     internal static string Play_MissingNeeds(int count, params object?[] values) =>
         LocalizationService.Plural("Play_MissingNeeds", count, values);
     internal static string Play_MissingNeedsHint => LocalizationService.Get("Play_MissingNeedsHint");
-    internal static string ProfileFix_TurnOn => LocalizationService.Get("ProfileFix_TurnOn");
-    internal static string ProfileFix_Title => LocalizationService.Get("ProfileFix_Title");
-    internal static string ProfileFix_Lead => LocalizationService.Get("ProfileFix_Lead");
-    internal static string ProfileFix_DetailFormat => LocalizationService.Get("ProfileFix_DetailFormat");
-    internal static string ProfileFix_Done => LocalizationService.Get("ProfileFix_Done");
-    internal static string ProfileFix_NotChangeable => LocalizationService.Get("ProfileFix_NotChangeable");
-    internal static string ProfileFix_Failed => LocalizationService.Get("ProfileFix_Failed");
-    internal static string ProfileFix_NoCoreJson => LocalizationService.Get("ProfileFix_NoCoreJson");
     internal static string Play_StartHeadlessWithServer => LocalizationService.Get("Play_StartHeadlessWithServer");
     internal static string Play_StartHeadlessWithServerToolTip => LocalizationService.Get("Play_StartHeadlessWithServerToolTip");
     internal static string Play_ServerUpHeadlessStarted => LocalizationService.Get("Play_ServerUpHeadlessStarted");
