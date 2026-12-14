@@ -39,7 +39,7 @@ internal sealed partial class ProfileCleanOffer
 
     public bool Keeps => _keep is not null;
 
-    private static bool KeepsContent() =>
+    public static bool KeepsContent() =>
         !(ModListService.InstalledSptLine() is { Major: >= 5 });
 
     public bool IsEmpty => Losses.Count == 0 && AddingValues.Count == 0 && Picks.Count == 0;
@@ -176,7 +176,7 @@ internal sealed partial class ProfileCleanOffer
 
     public AskPicks? PickList => Picks.Count == 0
         ? null
-        : new AskPicks(_now ? Strings.ProfileClean_HeadingNow : Strings.ProfileClean_Heading, Strings.ProfileClean_Explain, Picks);
+        : new AskPicks(_now ? Strings.ProfileClean_HeadingNow : Strings.ProfileClean_Heading, Keeps ? Strings.ProfileClean_ExplainKept : Strings.ProfileClean_Explain, Picks);
 
     //
     // After the mods have gone: cleans the ticked profiles, all or none, after a backup of all of
@@ -238,7 +238,7 @@ internal sealed partial class ProfileCleanOffer
         AskWindow.Show(new AskRequest
         {
             Title = Strings.ProfileClean_ReportTitle,
-            Lead = Strings.ProfileClean_ReportLead,
+            Lead = Keeps ? Strings.ProfileClean_ReportLeadKept : Strings.ProfileClean_ReportLead,
             Sections = [AskSection.WithDetails(null, [.. cleaned
                 .OrderBy(p => p.ProfileName, StringComparer.CurrentCultureIgnoreCase)
                 .Select(p => new AskLine(

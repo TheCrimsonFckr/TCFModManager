@@ -1,4 +1,5 @@
 using TCFModManager.App.Localization;
+using TCFModManager.App.Services;
 using TCFModManager.App.Views;
 using TCFModManager.Core.Services;
 using Wpf.Ui.Controls;
@@ -398,7 +399,7 @@ internal static class HelpCatalog
                 Step(() => Strings.Help_Installed_CleanProfiles_Step1, () => Strings.Nav_Installed, () => Strings.Nav_ModLists),
                 Step(() => Strings.Help_Installed_CleanProfiles_Step2),
                 Step(() => Strings.Help_Installed_CleanProfiles_Step3, () => Strings.ProfileClean_ReportTitle))
-                .WithNote(() => Strings.Help_Installed_CleanProfiles_Note, () => Strings.Nav_Options, () => Strings.Profiles_Header)
+                .WithNote(() => ProfileCleanOffer.KeepsContent() ? Strings.Help_Installed_CleanProfiles_NoteKept : Strings.Help_Installed_CleanProfiles_Note, () => Strings.Nav_Options, () => Strings.Profiles_Header)
                 .WithKeywords(() => Strings.Help_Installed_CleanProfiles_Keywords),
 
             // OPEN-53 N9.

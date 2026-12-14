@@ -3452,6 +3452,7 @@ internal static class Strings
     internal static string ProfileClean_Heading => LocalizationService.Get("ProfileClean_Heading");
     internal static string ProfileClean_HeadingNow => LocalizationService.Get("ProfileClean_HeadingNow");
     internal static string ProfileClean_Explain => LocalizationService.Get("ProfileClean_Explain");
+    internal static string ProfileClean_ExplainKept => LocalizationService.Get("ProfileClean_ExplainKept");
     internal static string ProfileClean_SkillsFormat => LocalizationService.Get("ProfileClean_SkillsFormat");
     internal static string ProfileClean_DeathCauseFormat => LocalizationService.Get("ProfileClean_DeathCauseFormat");
     internal static string ProfileClean_CantCleanFormat => LocalizationService.Get("ProfileClean_CantCleanFormat");
@@ -3475,6 +3476,7 @@ internal static class Strings
         LocalizationService.Plural("ProfileClean_Done", count, values);
     internal static string ProfileClean_ReportTitle => LocalizationService.Get("ProfileClean_ReportTitle");
     internal static string ProfileClean_ReportLead => LocalizationService.Get("ProfileClean_ReportLead");
+    internal static string ProfileClean_ReportLeadKept => LocalizationService.Get("ProfileClean_ReportLeadKept");
     internal static string ProfileClean_ReportLineFormat => LocalizationService.Get("ProfileClean_ReportLineFormat");
     internal static string ProfileClean_SkillFormat => LocalizationService.Get("ProfileClean_SkillFormat");
     internal static string ProfileClean_ReportBackupFormat => LocalizationService.Get("ProfileClean_ReportBackupFormat");
@@ -3498,6 +3500,7 @@ internal static class Strings
     internal static string Help_Installed_CleanProfiles_Step2 => LocalizationService.Get("Help_Installed_CleanProfiles_Step2");
     internal static string Help_Installed_CleanProfiles_Step3 => LocalizationService.Get("Help_Installed_CleanProfiles_Step3");
     internal static string Help_Installed_CleanProfiles_Note => LocalizationService.Get("Help_Installed_CleanProfiles_Note");
+    internal static string Help_Installed_CleanProfiles_NoteKept => LocalizationService.Get("Help_Installed_CleanProfiles_NoteKept");
     internal static string Help_Installed_CleanProfiles_Keywords => LocalizationService.Get("Help_Installed_CleanProfiles_Keywords");
     internal static string Help_Installed_Link_Title => LocalizationService.Get("Help_Installed_Link_Title");
     internal static string Help_Installed_Link_Step1 => LocalizationService.Get("Help_Installed_Link_Step1");

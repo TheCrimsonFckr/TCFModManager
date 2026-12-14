@@ -12580,6 +12580,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Ticked profiles have these taken out, so they still open. Every profile is backed up first. Skill progress taken out doesn't come back if the mod is turned on again - the backup is the way back.</value>
     <comment>Explains the tick list of profiles to clean</comment>
   </data>
+  <data name="ProfileClean_ExplainKept" xml:space="preserve">
+    <value>Ticked profiles have these taken out so they still open. What comes out is kept, and offered back if the mod returns.</value>
+    <comment>Explains the tick list of profiles to clean, on SPT 4.0/4.1 where what comes out is kept in the profile</comment>
+  </data>
   <data name="ProfileClean_SkillsFormat" xml:space="preserve">
     <value>Skills: {0}</value>
     <comment>Under a profile to clean: the skills taken out. {0}: skill names</comment>
@@ -12667,6 +12671,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="ProfileClean_ReportLead" xml:space="preserve">
     <value>This was taken out of your profiles, so they still open:</value>
     <comment>Lead of the window shown after profiles were cleaned, above a line per profile</comment>
+  </data>
+  <data name="ProfileClean_ReportLeadKept" xml:space="preserve">
+    <value>Taken out so your profiles still open, and kept until the mod returns:</value>
+    <comment>Lead of the clean report on SPT 4.0/4.1, where what came out is kept in the profile</comment>
   </data>
   <data name="ProfileClean_ReportLineFormat" xml:space="preserve">
     <value>{0} - {1}</value>
@@ -12763,6 +12771,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Help_Installed_CleanProfiles_Note" xml:space="preserve">
     <value>Every profile is backed up first, under {0}, {1}. Skill progress taken out doesn't come back if the mod is turned on again - restore the backup for that.</value>
     <comment>Help note. {0} Options, {1} SPT profile backups.</comment>
+  </data>
+  <data name="Help_Installed_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Every profile is backed up first, under {0}, {1}. On SPT 4.0 and 4.1, what comes out is kept and offered back if the mod returns.</value>
+    <comment>Help note on cleaning profiles, on SPT 4.0/4.1. {0} = Options page name, {1} = profile backups heading</comment>
   </data>
   <data name="Help_Installed_CleanProfiles_Keywords" xml:space="preserve">
     <value>clean profile, profile won't open, skills extended, mod skills, remove skills, broken profile, leftover items</value>
