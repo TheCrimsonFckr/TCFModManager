@@ -139,6 +139,208 @@ public class ProfileCleanerTests : IDisposable
         Assert.Contains(new ProfileCleanThing(ProfileCleanKind.Trader, Trader, 1), removed);
     }
 
+    private static readonly DateTimeOffset When = new(2026, 12, 14, 9, 0, 0, TimeSpan.Zero);
+
+    private static readonly ProfileKeep Keep = new(
+        [
+            new KeptMod("Gun mod", ["com.gun"], new HashSet<string> { Gun, Scope }, new HashSet<string>()),
+            new KeptMod("Skills mod", ["com.cj.skillsextended"], new HashSet<string> { Trader }, new HashSet<string> { "Hacking" }),
+        ],
+        When);
+
+    private static JsonArray KeptEntries(JsonNode root) => root[ProfileCleaner.KeptKey]!["entries"]!.AsArray();
+
+    private static JsonObject KeptFor(JsonNode root, string mod) => KeptEntries(root).Single(e => (string)e!["mod"]! == mod)!.AsObject();
+
+    private static List<List<string>> Assemblies(JsonObject entry) =>
+        entry["items"]!.AsArray().Select(a => a!.AsArray().Select(i => (string)i!["_id"]!).ToList()).ToList();
+
+    [Fact]
+    public void A_clean_without_keep_keeps_nothing()
+    {
+        var (json, _, _) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader))!.Value;
+
+        Assert.Null(JsonNode.Parse(json)![ProfileCleaner.KeptKey]);
+    }
+
+    [Fact]
+    public void A_keeping_clean_takes_out_the_same_as_a_plain_one()
+    {
+        var (plain, _, plainRemoved) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader))!.Value;
+        var (json, _, removed) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader), Keep)!.Value;
+        var root = JsonNode.Parse(json)!.AsObject();
+
+        Assert.Equal(plainRemoved, removed);
+        root.Remove(ProfileCleaner.KeptKey);
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(plain), root));
+    }
+
+    [Fact]
+    public void What_goes_is_kept_under_the_mod_it_belongs_to()
+    {
+        var (json, _, _) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader), Keep)!.Value;
+        var root = JsonNode.Parse(json)!;
+
+        Assert.Equal(1, (int)root[ProfileCleaner.KeptKey]!["version"]!);
+        Assert.Equal(["Gun mod", "Skills mod", ""], KeptEntries(root).Select(e => (string)e!["mod"]!));
+
+        var gun = KeptFor(root, "Gun mod");
+        Assert.Equal(["com.gun"], gun["guids"]!.AsArray().Select(g => (string)g!));
+        Assert.Equal([Gun, Scope], gun["ids"]!.AsArray().Select(g => (string)g!));
+        Assert.Equal("2026-12-14T09:00:00.0000000Z", (string)gun["kept"]!);
+        Assert.Equal(["b1"], gun["builds"]!["weaponBuilds"]!.AsArray().Select(b => (string)b!["Id"]!));
+        Assert.Equal(["m1"], gun["builds"]!["magazineBuilds"]!.AsArray().Select(b => (string)b!["Id"]!));
+        var assemblies = Assemblies(gun);
+        Assert.Equal(5, assemblies.Count);
+        Assert.Contains(["gun1", "mag1", "round1"], assemblies);
+        Assert.Contains(["scope1"], assemblies);
+        Assert.Contains(["x"], assemblies);
+        Assert.Contains(["y"], assemblies);
+        Assert.Contains(["i1"], assemblies);
+        Assert.Null(gun["skills"]);
+
+        var skills = KeptFor(root, "Skills mod");
+        Assert.Equal(["Hacking"], skills["skills"]!["pmc"]!.AsArray().Select(k => (string)k!["Id"]!));
+        Assert.Equal(250.5, (double)skills["skills"]!["pmc"]![0]!["Progress"]!);
+        Assert.Equal(["Hacking"], skills["skills"]!["scav"]!.AsArray().Select(k => (string)k!["Id"]!));
+        Assert.True((bool)skills["traders"]!["pmc"]![Trader]!["unlocked"]!);
+        Assert.NotNull(skills["traders"]!["scav"]![Trader]);
+        Assert.NotNull(skills["traderPurchases"]![Trader]);
+        Assert.Null(skills["items"]);
+
+        var unclaimed = KeptFor(root, "");
+        Assert.Empty(unclaimed["guids"]!.AsArray());
+        Assert.Equal(["SignalsIntelligence"], unclaimed["skills"]!["pmc"]!.AsArray().Select(k => (string)k!["Id"]!));
+    }
+
+    [Fact]
+    public void A_second_clean_adds_entries_and_leaves_the_kept_ones_alone()
+    {
+        var (first, _, _) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader), Keep)!.Value;
+        var withNewGun = JsonNode.Parse(first)!.AsObject();
+        Pmc(withNewGun)["Inventory"]!["items"]!.AsArray().Add((JsonNode)new JsonObject { ["_id"] = "gun2", ["_tpl"] = Gun, ["parentId"] = "stash", ["slotId"] = "hideout" });
+
+        var (second, _, removed) = ProfileCleaner.Cleaned(withNewGun.ToJsonString(), Leaving(Gun), Keep)!.Value;
+        var entries = KeptEntries(JsonNode.Parse(second)!);
+
+        Assert.Equal([new ProfileCleanThing(ProfileCleanKind.Item, Gun, 1)], removed);
+        Assert.Equal(4, entries.Count);
+        Assert.Equal(5, Assemblies(entries[0]!.AsObject()).Count);
+        Assert.Equal("Gun mod", (string)entries[3]!["mod"]!);
+        Assert.Equal([["gun2"]], Assemblies(entries[3]!.AsObject()));
+    }
+
+    [Fact]
+    public void Nothing_to_take_out_adds_no_kept_entry()
+    {
+        var (first, _, _) = ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader), Keep)!.Value;
+
+        var (again, _, removed) = ProfileCleaner.Cleaned(first, Leaving(Gun, Scope, Trader), Keep)!.Value;
+
+        Assert.Empty(removed);
+        Assert.Same(first, again);
+    }
+
+    private static string KeptProfile() => ProfileCleaner.Cleaned(Profile, Leaving(Gun, Scope, Trader), Keep)!.Value.Json;
+
+    private static (JsonObject Root, PutBackResult Result) PutBack(string json, params int[] indexes)
+    {
+        var (back, result) = ProfileKeptContent.PutBack(json, indexes, mod => $"Kept while {mod} was off", When)!.Value;
+        return (JsonNode.Parse(back)!.AsObject(), result);
+    }
+
+    [Fact]
+    public void Kept_entries_say_what_they_hold_and_are_found_by_guid()
+    {
+        var entries = ProfileKeptContent.Entries(KeptProfile());
+
+        Assert.Equal(
+            [
+                new KeptEntry(0, "Gun mod", ["com.gun"], When, 0, 0, 2, 7),
+                new KeptEntry(1, "Skills mod", ["com.cj.skillsextended"], When, 2, 1, 0, 0),
+                new KeptEntry(2, "", [], When, 1, 0, 0, 0),
+            ],
+            entries,
+            (a, b) => a.Index == b.Index && a.Mod == b.Mod && a.Guids.SequenceEqual(b.Guids) && a.Kept == b.Kept
+                && a.Skills == b.Skills && a.Traders == b.Traders && a.Builds == b.Builds && a.Items == b.Items);
+        Assert.Equal([0], ProfileKeptContent.ForMods(entries, ["COM.GUN"]).Select(e => e.Index));
+        Assert.Empty(ProfileKeptContent.Entries(Profile));
+    }
+
+    [Fact]
+    public void Items_come_back_by_one_system_mail_with_new_ids_and_their_links_kept()
+    {
+        var (root, result) = PutBack(KeptProfile(), 0);
+
+        Assert.Equal(new PutBackResult(0, 0, 2, 7, 1), result);
+        var dialogue = root["dialogues"]![ProfileKeptContent.SystemDialogue]!;
+        Assert.Equal(7, (int)dialogue["type"]!);
+        Assert.Equal(1, (int)dialogue["new"]!);
+        Assert.Equal(1, (int)dialogue["attachmentsNew"]!);
+
+        var message = dialogue["messages"]!.AsArray().Single()!;
+        Assert.Equal("Kept while Gun mod was off", (string)message["text"]!);
+        Assert.Equal(ProfileKeptContent.SystemDialogue, (string)message["uid"]!);
+        Assert.Equal(When.ToUnixTimeSeconds(), (long)message["dt"]!);
+        Assert.Equal(31_536_000, (long)message["maxStorageTime"]!);
+        Assert.True((bool)message["hasRewards"]!);
+        Assert.False((bool)message["rewardCollected"]!);
+
+        var stash = (string)message["items"]!["stash"]!;
+        var data = message["items"]!["data"]!.AsArray().Select(i => i!.AsObject()).ToList();
+        Assert.Equal(7, data.Count);
+        var ids = data.Select(i => (string)i["_id"]!).ToList();
+        Assert.Equal(7, ids.Distinct().Count());
+        Assert.All(ids, id => Assert.Matches("^[0-9a-f]{24}$", id));
+        Assert.DoesNotContain("gun1", ids);
+
+        var roots = data.Where(i => (string)i["parentId"]! == stash).ToList();
+        Assert.Equal(5, roots.Count);
+        Assert.All(roots, r => Assert.Equal("main", (string)r["slotId"]!));
+        var gun = roots.Single(r => (string)r["_tpl"]! == Gun && data.Any(i => (string?)i["parentId"] == (string)r["_id"]!));
+        var mag = data.Single(i => (string?)i["parentId"] == (string)gun["_id"]!);
+        Assert.Equal("mod_magazine", (string)mag["slotId"]!);
+        Assert.Equal("cartridges", (string)data.Single(i => (string?)i["parentId"] == (string)mag["_id"]!)["slotId"]!);
+
+        var weaponBuilds = root["userbuilds"]!["weaponBuilds"]!.AsArray();
+        Assert.Equal(["b2", "b1"], weaponBuilds.Select(b => (string)b!["Id"]!));
+        Assert.NotEqual("r", (string)weaponBuilds[1]!["Items"]![0]!["_id"]!);
+        Assert.Equal(["m1"], root["userbuilds"]!["magazineBuilds"]!.AsArray().Select(b => (string)b!["Id"]!));
+
+        Assert.Equal(["Skills mod", ""], root[ProfileCleaner.KeptKey]!["entries"]!.AsArray().Select(e => (string)e!["mod"]!));
+    }
+
+    [Fact]
+    public void Skills_keep_the_higher_progress_and_traders_come_back_where_they_are_missing()
+    {
+        var kept = JsonNode.Parse(KeptProfile())!.AsObject();
+        Pmc(kept)["Skills"]!["Common"]!.AsArray().Add((JsonNode)new JsonObject { ["Id"] = "Hacking", ["Progress"] = 300 });
+
+        var (root, result) = PutBack(kept.ToJsonString(), 1);
+
+        Assert.Equal(new PutBackResult(1, 1, 0, 0, 0), result);
+        var pmcHacking = Pmc(root)["Skills"]!["Common"]!.AsArray().Where(s => (string)s!["Id"]! == "Hacking").ToList();
+        Assert.Equal(300, (double)pmcHacking.Single()!["Progress"]!);
+        Assert.Equal(5, (double)root["characters"]!["scav"]!["Skills"]!["Common"]![0]!["Progress"]!);
+        Assert.True((bool)Pmc(root)["TradersInfo"]![Trader]!["unlocked"]!);
+        Assert.NotNull(root["characters"]!["scav"]!["TradersInfo"]![Trader]);
+        Assert.NotNull(root["traderPurchases"]![Trader]);
+        Assert.Null(root["dialogues"]![ProfileKeptContent.SystemDialogue]);
+    }
+
+    [Fact]
+    public void A_lower_kept_skill_is_raised_and_putting_everything_back_takes_the_key_away()
+    {
+        var kept = JsonNode.Parse(KeptProfile())!.AsObject();
+        Pmc(kept)["Skills"]!["Common"]!.AsArray().Add((JsonNode)new JsonObject { ["Id"] = "Hacking", ["Progress"] = 3 });
+
+        var (root, result) = PutBack(kept.ToJsonString(), 0, 1, 2);
+
+        Assert.Equal(new PutBackResult(3, 1, 2, 7, 1), result);
+        Assert.Equal(250.5, (double)Pmc(root)["Skills"]!["Common"]!.AsArray().Single(s => (string)s!["Id"]! == "Hacking")!["Progress"]!);
+        Assert.Null(root[ProfileCleaner.KeptKey]);
+    }
+
     [Fact]
     public void A_profile_with_nothing_to_take_out_comes_back_as_it_was()
     {

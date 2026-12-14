@@ -41,6 +41,12 @@ public enum ProfileCleanFailure
     WriteFailed,
 }
 
+/// <summary>A leaving mod a keeping clean files what it takes out under: by its item and trader ids, and its skills.</summary>
+public sealed record KeptMod(string Name, IReadOnlyList<string> Guids, IReadOnlySet<string> Ids, IReadOnlySet<string> Skills);
+
+/// <summary>A clean that keeps what it takes out in the profile, one entry per leaving mod.</summary>
+public sealed record ProfileKeep(IReadOnlyList<KeptMod> Mods, DateTimeOffset When);
+
 /// <summary>A clean's outcome: the profiles changed, or why none were.</summary>
 public sealed record ProfileCleanResult(IReadOnlyList<ProfileCleanPlan> Cleaned, ProfileCleanFailure? Failure = null, string? FailedProfile = null);
 
@@ -48,11 +54,14 @@ public sealed record ProfileCleanResult(IReadOnlyList<ProfileCleanPlan> Cleaned,
 // OPEN-60: takes out of SPT profiles what mods that are leaving (or gone) put there - the skills and
 // cause-of-death bot roles their enum prepatches add (C1), and their items and traders (C5).
 // Profiles are only written after a backup of all of them, and all of them or none (C2).
+// OPEN-96: with a ProfileKeep, what goes is kept in the profile under KeptKey, for putting back.
 //
 public static class ProfileCleaner
 {
     public const string SkillTypes = "SkillTypes";
     public const string WildSpawnType = "WildSpawnType";
+
+    public const string KeptKey = "tcfmmKeptContent";
 
     private static readonly string[] Sides = ["pmc", "scav"];
 
@@ -88,7 +97,8 @@ public static class ProfileCleaner
     }
 
     // Backs up every profile, then cleans the chosen ones - all or none.
-    public static ProfileCleanResult Clean(string installPath, IReadOnlyList<ProfileCleanPlan> chosen, ProfileCleanTargets targets, ProfileBackups backups)
+    public static ProfileCleanResult Clean(string installPath, IReadOnlyList<ProfileCleanPlan> chosen, ProfileCleanTargets targets, ProfileBackups backups,
+        ProfileKeep? keep = null)
     {
         if (chosen.Count == 0) return new([]);
         if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforeClean)) return new([], ProfileCleanFailure.BackupFailed);
@@ -107,7 +117,7 @@ public static class ProfileCleaner
                 return new([], ProfileCleanFailure.Unreadable, plan.ProfileName);
             }
 
-            if (Cleaned(before, targets) is not { } cleaned)
+            if (Cleaned(before, targets, keep) is not { } cleaned)
                 return new([], ProfileCleanFailure.Unreadable, plan.ProfileName);
             if (cleaned.Removed.Count > 0) work.Add((plan, before, cleaned.Json, cleaned.Removed));
         }
@@ -137,18 +147,19 @@ public static class ProfileCleaner
         }
 
         foreach (var (plan, _, _, removed) in work)
-            AppLog.Info("Profiles", $"cleaned {plan.ProfileName} ({Path.GetFileName(plan.ProfilePath)}): "
+            AppLog.Info("Profiles", $"{(keep is null ? "cleaned" : "cleaned and kept")} {plan.ProfileName} ({Path.GetFileName(plan.ProfilePath)}): "
                 + string.Join(", ", removed.Select(r => $"{r.Kind} {r.Value}" + (r.Count > 1 ? $" x{r.Count}" : ""))));
 
         return new([.. work.Select(w => w.Plan with { Things = w.Removed })]);
     }
 
     // The profile with the targets taken out, its display name, and what went. Null when it isn't a profile that can be read.
-    public static (string Json, string Name, IReadOnlyList<ProfileCleanThing> Removed)? Cleaned(string json, ProfileCleanTargets targets)
+    public static (string Json, string Name, IReadOnlyList<ProfileCleanThing> Removed)? Cleaned(string json, ProfileCleanTargets targets,
+        ProfileKeep? keep = null)
     {
         try
         {
-            return JsonNode.Parse(json) is JsonObject { } root && root["info"] is JsonObject ? Take(json, root, targets) : null;
+            return JsonNode.Parse(json) is JsonObject { } root && root["info"] is JsonObject ? Take(json, root, targets, keep) : null;
         }
         catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException)
         {
@@ -157,8 +168,12 @@ public static class ProfileCleaner
         }
     }
 
-    private static (string Json, string Name, IReadOnlyList<ProfileCleanThing> Removed) Take(string json, JsonObject root, ProfileCleanTargets targets)
+    private static (string Json, string Name, IReadOnlyList<ProfileCleanThing> Removed) Take(string json, JsonObject root, ProfileCleanTargets targets,
+        ProfileKeep? keep)
     {
+        var kept = keep is null ? null : new Kept(keep);
+        var keptBefore = root[KeptKey];
+        if (keptBefore is not null) root.Remove(KeptKey);
 
         var removed = new Dictionary<(ProfileCleanKind, string), int>();
         void Count(ProfileCleanKind kind, string value, int by = 1) => removed[(kind, value)] = removed.GetValueOrDefault((kind, value)) + by;
@@ -174,6 +189,7 @@ public static class ProfileCleaner
                 {
                     if (Text(Get(skill, "Id")) is { } id && targets.Skill(id))
                     {
+                        kept?.Skill(side, id, skill!.DeepClone());
                         skills.Remove(skill);
                         Count(ProfileCleanKind.Skill, id);
                     }
@@ -190,6 +206,7 @@ public static class ProfileCleaner
             {
                 foreach (var trader in traders.Select(t => t.Key).Where(targets.Ids.Contains).ToList())
                 {
+                    kept?.Trader(side, trader, traders[trader]?.DeepClone());
                     traders.Remove(trader);
                     if (!removed.ContainsKey((ProfileCleanKind.Trader, trader))) Count(ProfileCleanKind.Trader, trader);
                 }
@@ -205,6 +222,7 @@ public static class ProfileCleaner
         {
             foreach (var trader in purchases.Select(p => p.Key).Where(targets.Ids.Contains).ToList())
             {
+                kept?.Purchase(trader, purchases[trader]?.DeepClone());
                 purchases.Remove(trader);
                 if (!removed.ContainsKey((ProfileCleanKind.Trader, trader))) Count(ProfileCleanKind.Trader, trader);
             }
@@ -212,11 +230,11 @@ public static class ProfileCleaner
 
         if (targets.Ids.Count > 0)
         {
-            RemoveBuilds(root["userbuilds"] as JsonObject, targets.Ids, Count);
+            RemoveBuilds(root["userbuilds"] as JsonObject, targets.Ids, Count, kept);
 
             var goneIds = new HashSet<string>(StringComparer.Ordinal);
             var emptied = new HashSet<JsonArray>(ReferenceEqualityComparer.Instance);
-            RemoveItems(root, targets.Ids, goneIds, emptied, Count);
+            RemoveItems(root, targets.Ids, goneIds, emptied, Count, kept);
 
             foreach (var side in Sides)
             {
@@ -228,8 +246,12 @@ public static class ProfileCleaner
             SettleInsurance(root["insurance"] as JsonArray, emptied);
         }
 
+        if (keptBefore is not null) root[KeptKey] = keptBefore;
+
         var name = DisplayName(root);
         if (removed.Count == 0) return (json, name, []);
+
+        kept?.AddTo(root);
 
         var options = new JsonSerializerOptions
         {
@@ -243,7 +265,7 @@ public static class ProfileCleaner
     }
 
     // A build holding a leaving item goes whole.
-    private static void RemoveBuilds(JsonObject? builds, IReadOnlySet<string> ids, Action<ProfileCleanKind, string, int> count)
+    private static void RemoveBuilds(JsonObject? builds, IReadOnlySet<string> ids, Action<ProfileCleanKind, string, int> count, Kept? kept)
     {
         if (builds is null) return;
 
@@ -259,6 +281,7 @@ public static class ProfileCleaner
                     .ToList();
                 if (hits.Count == 0) continue;
 
+                if (build is not null) kept?.Build(kind, hits[0], build.DeepClone());
                 list.Remove(build);
                 foreach (var tpl in hits) count(ProfileCleanKind.Item, tpl, 1);
             }
@@ -270,12 +293,12 @@ public static class ProfileCleaner
     // whose _tpl is leaving goes, with everything inside or attached to it.
     //
     private static void RemoveItems(JsonNode? node, IReadOnlySet<string> ids, HashSet<string> goneIds, HashSet<JsonArray> emptied,
-        Action<ProfileCleanKind, string, int> count)
+        Action<ProfileCleanKind, string, int> count, Kept? kept)
     {
         switch (node)
         {
             case JsonObject obj:
-                foreach (var (_, value) in obj.ToList()) RemoveItems(value, ids, goneIds, emptied, count);
+                foreach (var (_, value) in obj.ToList()) RemoveItems(value, ids, goneIds, emptied, count, kept);
                 break;
 
             case JsonArray array:
@@ -305,16 +328,123 @@ public static class ProfileCleaner
                         }
                         while (grew);
 
-                        foreach (var item in array.OfType<JsonObject>().Where(i => Text(i["_id"]) is { } id && gone.Contains(id)).ToList())
-                            array.Remove(item);
+                        var going = array.OfType<JsonObject>().Where(i => Text(i["_id"]) is { } id && gone.Contains(id)).ToList();
+                        if (kept is not null) KeepAssemblies(going, gone, kept);
+                        foreach (var item in going) array.Remove(item);
 
                         goneIds.UnionWith(gone);
                         if (array.Count == 0) emptied.Add(array);
                     }
                 }
 
-                foreach (var element in array.ToList()) RemoveItems(element, ids, goneIds, emptied, count);
+                foreach (var element in array.ToList()) RemoveItems(element, ids, goneIds, emptied, count, kept);
                 break;
+        }
+    }
+
+    // Each top item that goes, with everything inside or on it, root first.
+    private static void KeepAssemblies(IReadOnlyList<JsonObject> going, HashSet<string> gone, Kept kept)
+    {
+        foreach (var top in going.Where(i => !(Text(i["parentId"]) is { } parent && gone.Contains(parent))))
+        {
+            var members = new HashSet<string>(StringComparer.Ordinal) { Text(top["_id"])! };
+            var assembly = new JsonArray { top.DeepClone() };
+            bool grew;
+            do
+            {
+                grew = false;
+                foreach (var item in going)
+                {
+                    if (Text(item["parentId"]) is { } parent && members.Contains(parent) && Text(item["_id"]) is { } id && members.Add(id))
+                    {
+                        assembly.Add(item.DeepClone());
+                        grew = true;
+                    }
+                }
+            }
+            while (grew);
+
+            kept.Item(Text(top["_tpl"]), assembly);
+        }
+    }
+
+    // What a keeping clean took out, gathered per mod as it goes. What no mod claims goes to an entry with no mod.
+    private sealed class Kept(ProfileKeep keep)
+    {
+        private readonly Dictionary<int, JsonObject> _entries = [];
+
+        private JsonObject Entry(int mod)
+        {
+            if (_entries.TryGetValue(mod, out var entry)) return entry;
+
+            var named = mod >= 0 ? keep.Mods[mod] : null;
+            entry = new JsonObject
+            {
+                ["mod"] = named?.Name ?? "",
+                ["guids"] = Strings(named?.Guids ?? []),
+                ["ids"] = Strings(named is null ? [] : named.Ids.Order(StringComparer.Ordinal)),
+                ["kept"] = keep.When.UtcDateTime.ToString("o", System.Globalization.CultureInfo.InvariantCulture),
+            };
+            _entries[mod] = entry;
+            return entry;
+        }
+
+        private int ByIds(string? id)
+        {
+            if (id is null) return -1;
+            for (var i = 0; i < keep.Mods.Count; i++)
+                if (keep.Mods[i].Ids.Contains(id)) return i;
+            return -1;
+        }
+
+        private int BySkill(string name)
+        {
+            for (var i = 0; i < keep.Mods.Count; i++)
+                if (keep.Mods[i].Skills.Contains(name)) return i;
+            return -1;
+        }
+
+        private static JsonObject Child(JsonObject parent, string key)
+        {
+            if (parent[key] is JsonObject child) return child;
+            child = [];
+            parent[key] = child;
+            return child;
+        }
+
+        private static JsonArray List(JsonObject parent, string key)
+        {
+            if (parent[key] is JsonArray list) return list;
+            list = [];
+            parent[key] = list;
+            return list;
+        }
+
+        private static JsonArray Strings(IEnumerable<string> values) => new([.. values.Select(v => (JsonNode?)JsonValue.Create(v))]);
+
+        public void Skill(string side, string name, JsonNode skill) => List(Child(Entry(BySkill(name)), "skills"), side).Add(skill);
+
+        public void Trader(string side, string trader, JsonNode? info) => Child(Child(Entry(ByIds(trader)), "traders"), side)[trader] = info;
+
+        public void Purchase(string trader, JsonNode? purchases) => Child(Entry(ByIds(trader)), "traderPurchases")[trader] = purchases;
+
+        public void Build(string kind, string hit, JsonNode build) => List(Child(Entry(ByIds(hit)), "builds"), kind).Add(build);
+
+        public void Item(string? tpl, JsonArray assembly) => List(Entry(ByIds(tpl)), "items").Add((JsonNode)assembly);
+
+        public void AddTo(JsonObject root)
+        {
+            if (_entries.Count == 0) return;
+
+            if (root[KeptKey] is not JsonObject store)
+            {
+                store = new JsonObject { ["version"] = 1 };
+                root[KeptKey] = store;
+            }
+
+            var entries = List(store, "entries");
+            foreach (var (_, entry) in _entries.OrderBy(e => e.Key < 0 ? int.MaxValue : e.Key))
+                entries.Add((JsonNode)entry);
         }
     }
 
