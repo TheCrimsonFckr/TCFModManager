@@ -12628,6 +12628,14 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Take skills and bot roles from mods that are gone out of your profiles</value>
     <comment>Tooltip on the Clean profiles button</comment>
   </data>
+  <data name="Installed_LeftoversWarning" xml:space="preserve">
+    <value>Some of your profiles hold things from mods that are off or gone.</value>
+    <comment>Installed page warning (OPEN-97)</comment>
+  </data>
+  <data name="Installed_LeftoversClean" xml:space="preserve">
+    <value>Clean up</value>
+    <comment>Button beside the Installed page warning about profiles; opens the clean-up window</comment>
+  </data>
   <data name="Diagnose_PutBackKept" xml:space="preserve">
     <value>Put back kept content</value>
     <comment>Diagnose profile card button (OPEN-96)</comment>

@@ -3465,6 +3465,8 @@ internal static class Strings
     internal static string ModInstall_InUseCleanProfilesFormat => LocalizationService.Get("ModInstall_InUseCleanProfilesFormat");
     internal static string Diagnose_CleanProfiles => LocalizationService.Get("Diagnose_CleanProfiles");
     internal static string Diagnose_CleanProfilesToolTip => LocalizationService.Get("Diagnose_CleanProfilesToolTip");
+    internal static string Installed_LeftoversWarning => LocalizationService.Get("Installed_LeftoversWarning");
+    internal static string Installed_LeftoversClean => LocalizationService.Get("Installed_LeftoversClean");
     internal static string Diagnose_PutBackKept => LocalizationService.Get("Diagnose_PutBackKept");
     internal static string Diagnose_PutBackKeptToolTip => LocalizationService.Get("Diagnose_PutBackKeptToolTip");
     internal static string ProfileKept_NothingFound => LocalizationService.Get("ProfileKept_NothingFound");

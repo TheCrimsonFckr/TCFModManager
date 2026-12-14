@@ -394,6 +394,7 @@ public partial class InstalledViewModel
         // rescans (the Changed subscription above); the same answer does nothing.
         _ = RefreshHeldBackAsync();
         _ = RefreshListedDependenciesAsync();
+        _ = RefreshLeftoversAsync();
     }
 
     // OPEN-12 F11: which of the installed mods' updates sp-mod holds back - see HeldBackUpdates.

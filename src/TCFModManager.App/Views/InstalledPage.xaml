@@ -430,6 +430,28 @@
 
             <DockPanel Grid.Column="1" LastChildFill="True">
             <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <!-- OPEN-97: profiles holding what mods that are off or gone left in them. -->
+                <StackPanel
+                    Margin="0,0,8,4"
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasProfileLeftovers, Converter={StaticResource BoolToVis}}">
+                    <ui:SymbolIcon
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                        Symbol="Warning20" />
+                    <TextBlock
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                        Text="{loc:Str Installed_LeftoversWarning}"
+                        TextWrapping="Wrap" />
+                    <ui:Button
+                        Content="{loc:Str Installed_LeftoversClean}"
+                        Icon="{ui:SymbolIcon Broom24}"
+                        Command="{Binding CleanProfileLeftoversCommand}" />
+                </StackPanel>
+
                 <!-- "N conflicts - see Dependencies and Conflicts" (OPEN-11), shown only when there are any. -->
                 <ui:Button
                     Margin="0,0,8,4"
