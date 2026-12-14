@@ -7,6 +7,7 @@
     xmlns:converters="clr-namespace:TCFModManager.App.Converters">
     <UserControl.Resources>
         <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </UserControl.Resources>
     <StackPanel>
         <!-- OPEN-23 R4: SPT would load no server mods. Shown only then, and never a gate. -->
@@ -82,6 +83,34 @@
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     Text="{loc:Str Play_MissingNeedsHint}" />
             </StackPanel>
+        </ui:Card>
+
+        <!-- OPEN-97: profiles holding what mods that are off or gone left in them. Never a gate. -->
+        <ui:Card
+            Padding="16"
+            VerticalAlignment="Top"
+            Margin="0,0,0,16"
+            Visibility="{Binding HasProfileLeftovers, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <ui:Button
+                    DockPanel.Dock="Right"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="{loc:Str Installed_LeftoversClean}"
+                    Icon="{ui:SymbolIcon Broom24}"
+                    Command="{Binding CleanProfileLeftoversCommand}" />
+                <ui:SymbolIcon
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Symbol="Warning20" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontWeight="SemiBold"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Text="{loc:Str Installed_LeftoversWarning}" />
+            </DockPanel>
         </ui:Card>
 
         <!-- Conflicts in this install (OPEN-11 R4): shown only when there are any, and never a gate. -->
