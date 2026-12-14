@@ -260,6 +260,8 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     // Raised after an item finishes installing successfully. BrowseViewModel subscribes to refresh its cards' install/update status dots.
     public event EventHandler? ItemInstalled;
 
+    private readonly List<InstalledModRecord> _installedThisRun = [];
+
     public DownloadQueueViewModel()
     {
         _ = PrepareLoopAsync();
@@ -459,6 +461,8 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             _barBusy = false;
             System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
                 System.Windows.Threading.DispatcherPriority.Background, new Action(AppServices.ListFollower.QueueEmptied));
+            System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
+                System.Windows.Threading.DispatcherPriority.Background, new Action(OfferKeptContent));
             _spaceChecked = false;
             SpaceWarning = null;
             _finishedDetail = Items.Any(i => i.Status is DownloadQueueItemStatus.Failed)
@@ -1080,8 +1084,49 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         item.StatusDetail = named.Count > 0
             ? string.Join(Environment.NewLine, new[] { item.StatusMessage, "" }.Concat(named))
             : null;
+        if (SamePath(item.InstallPath, AppServices.SptEnvironment.InstallPath)) _installedThisRun.Add(result.Record);
         ItemInstalled?.Invoke(this, EventArgs.Empty);
     }
+
+    //
+    // OPEN-96: once the queue empties, one offer to put back what a profile clean kept for the mods it
+    // installed, found by the GUIDs of their server folders.
+    //
+    private async void OfferKeptContent()
+    {
+        if (_installedThisRun.Count == 0) return;
+
+        var records = _installedThisRun.ToList();
+        _installedThisRun.Clear();
+        try
+        {
+            var installPath = AppServices.SptEnvironment.InstallPath;
+            var guids = await Task.Run(() => ServerGuids(installPath, records));
+            await (await ProfileKeptOffer.ForModsAsync(guids)).OfferInWindowAsync();
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("Profiles", $"kept content offer after installs failed: {ex.Message}");
+        }
+    }
+
+    private static List<string> ServerGuids(string? installPath, IReadOnlyList<InstalledModRecord> records)
+    {
+        var folders = records.SelectMany(r => r.Folders).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var guids = records.Select(r => r.Guid).OfType<string>().Where(g => g.Length > 0).ToList();
+        if (folders.Count > 0)
+        {
+            guids.AddRange(InstalledScan.Run(installPath)
+                .Where(m => m.Target == InstalledModTarget.Server && folders.Contains(System.IO.Path.GetFileName(m.FolderPath)))
+                .SelectMany(m => m.AllGuids));
+        }
+
+        return guids;
+    }
+
+    private static bool SamePath(string? a, string? b) =>
+        !string.IsNullOrWhiteSpace(a) && !string.IsNullOrWhiteSpace(b)
+        && string.Equals(System.IO.Path.GetFullPath(a).TrimEnd('\\', '/'), System.IO.Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
 
     //
     // How any stage ends an item that didn't succeed - only for the attempt it belongs to, and only

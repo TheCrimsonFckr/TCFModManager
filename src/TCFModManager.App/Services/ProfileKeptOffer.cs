@@ -13,6 +13,7 @@ internal sealed class ProfileKeptOffer
     public static readonly ProfileKeptOffer None = new();
 
     private string? _installPath;
+    private bool _reported;
 
     public IReadOnlyList<KeptProfile> Profiles { get; private init; } = [];
 
@@ -78,7 +79,11 @@ internal sealed class ProfileKeptOffer
             return ModInstallProblems.InstallInUse(started, ModInstallAction.PutBackProfiles);
 
         var result = await Task.Run(() => ProfileKeptContent.PutBack(installPath, chosen, MailText, AppServices.ProfileBackups, DateTimeOffset.UtcNow));
-        if (result.Failure is null && result.Done.Count > 0) ShowReport(result.Done);
+        if (result.Failure is null && result.Done.Count > 0)
+        {
+            ShowReport(result.Done);
+            _reported = true;
+        }
 
         return result.Failure switch
         {
@@ -86,6 +91,14 @@ internal sealed class ProfileKeptOffer
             PutBackFailure.BackupFailed => Strings.ProfileKept_BackupFailed,
             _ => LocalizationService.Text(Strings.ProfileKept_FailedFormat, result.FailedProfile ?? string.Empty),
         };
+    }
+
+    // OfferAsync for when there is no status line to tell: a failure is said in a window.
+    public async Task OfferInWindowAsync()
+    {
+        if (await OfferAsync() is not { } said || _reported) return;
+
+        AskWindow.Show(new AskRequest { Title = Strings.ProfileKept_Title, Lead = said, First = Strings.Common_Close, Cancel = null });
     }
 
     private static string MailText(string mod) =>
