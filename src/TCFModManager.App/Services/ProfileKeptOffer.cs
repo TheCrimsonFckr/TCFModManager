@@ -1,5 +1,6 @@
 using TCFModManager.App.Localization;
 using TCFModManager.App.Views;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.Services;
@@ -23,6 +24,23 @@ internal sealed class ProfileKeptOffer
     {
         var wanted = guids.Where(g => !string.IsNullOrWhiteSpace(g)).ToList();
         return wanted.Count == 0 ? Task.FromResult(None) : FindAsync(entries => ProfileKeptContent.ForMods(entries, wanted));
+    }
+
+    // Mods known by GUID and by folder name: the GUIDs of the server mods in those folders count too.
+    public static async Task<ProfileKeptOffer> ForModsAsync(IEnumerable<string?> guids, IEnumerable<string> folders)
+    {
+        var installPath = AppServices.SptEnvironment.InstallPath;
+        var names = folders.Where(f => !string.IsNullOrWhiteSpace(f)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var all = guids.OfType<string>().ToList();
+        if (names.Count > 0)
+        {
+            all.AddRange(await Task.Run(() => InstalledScan.Run(installPath)
+                .Where(m => m.Target == InstalledModTarget.Server && names.Contains(System.IO.Path.GetFileName(m.FolderPath)))
+                .SelectMany(m => m.AllGuids)
+                .ToList()));
+        }
+
+        return await ForModsAsync(all);
     }
 
     public static Task<ProfileKeptOffer> AllAsync() => FindAsync(entries => entries);

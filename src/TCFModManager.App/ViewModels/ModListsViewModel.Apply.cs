@@ -102,6 +102,13 @@ public partial class ModListsViewModel
             {
                 StatusMessage = Completed(result, ModListDownloadMode.For(preview.List));
                 if (await offer.CleanAsync() is { } cleaned) StatusMessage = StatusMessage + " " + cleaned;
+                if (result.Enabled.Moved.Count > 0
+                    && await (await ProfileKeptOffer.ForModsAsync(
+                        preview.Plan.Enable.Select(a => a.Installed?.Guid),
+                        preview.Plan.Enable.SelectMany(a => a.Installed?.Folders ?? []))).OfferAsync() is { } keptBack)
+                {
+                    StatusMessage = StatusMessage + " " + keptBack;
+                }
                 if (!ModListDownloadMode.For(preview.List).DownloadOnly && await ApplyListConfigsCoreAsync(preview.List) is { } configs)
                     StatusMessage = StatusMessage + " " + configs;
                 ClearPlan();

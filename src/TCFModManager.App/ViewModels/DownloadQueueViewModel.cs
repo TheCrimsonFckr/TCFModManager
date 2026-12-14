@@ -1100,28 +1100,12 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         _installedThisRun.Clear();
         try
         {
-            var installPath = AppServices.SptEnvironment.InstallPath;
-            var guids = await Task.Run(() => ServerGuids(installPath, records));
-            await (await ProfileKeptOffer.ForModsAsync(guids)).OfferInWindowAsync();
+            await (await ProfileKeptOffer.ForModsAsync(records.Select(r => r.Guid), records.SelectMany(r => r.Folders))).OfferInWindowAsync();
         }
         catch (Exception ex)
         {
             AppLog.Warn("Profiles", $"kept content offer after installs failed: {ex.Message}");
         }
-    }
-
-    private static List<string> ServerGuids(string? installPath, IReadOnlyList<InstalledModRecord> records)
-    {
-        var folders = records.SelectMany(r => r.Folders).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var guids = records.Select(r => r.Guid).OfType<string>().Where(g => g.Length > 0).ToList();
-        if (folders.Count > 0)
-        {
-            guids.AddRange(InstalledScan.Run(installPath)
-                .Where(m => m.Target == InstalledModTarget.Server && folders.Contains(System.IO.Path.GetFileName(m.FolderPath)))
-                .SelectMany(m => m.AllGuids));
-        }
-
-        return guids;
     }
 
     private static bool SamePath(string? a, string? b) =>
