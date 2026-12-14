@@ -163,6 +163,7 @@ public partial class PlayViewModel
     {
         WipeNextStart = false;
         ConfirmingDeleteProfile = false;
+        _ = RefreshKeptAsync();
         if (_readingProfile) return;
 
         RefreshStats(AppServices.SptEnvironment.InstallPath);

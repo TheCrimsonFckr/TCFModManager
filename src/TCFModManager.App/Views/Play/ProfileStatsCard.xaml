@@ -130,6 +130,15 @@
                 Text="{Binding RemoteStatsNote}"
                 Visibility="{Binding RemoteStatsNote, Converter={StaticResource NullToCollapsed}}" />
 
+            <!-- OPEN-97: what a profile clean kept in this profile, put back. -->
+            <ui:Button
+                Margin="0,0,0,12"
+                Content="{loc:Str Diagnose_PutBackKept}"
+                Icon="{ui:SymbolIcon ArrowUndo24}"
+                ToolTip="{loc:Str Diagnose_PutBackKeptToolTip}"
+                Visibility="{Binding HasKeptContent, Converter={StaticResource BoolToVisibility}}"
+                Command="{Binding PutBackKeptCommand}" />
+
             <StackPanel Visibility="{Binding ProfileStats, Converter={StaticResource NullToCollapsed}}">
                 <Grid Margin="0,0,0,12">
                     <Grid.ColumnDefinitions>

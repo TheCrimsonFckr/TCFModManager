@@ -45,7 +45,13 @@ internal sealed class ProfileKeptOffer
 
     public static Task<ProfileKeptOffer> AllAsync() => FindAsync(entries => entries);
 
-    private static Task<ProfileKeptOffer> FindAsync(Func<IReadOnlyList<KeptEntry>, IReadOnlyList<KeptEntry>> which)
+    // OPEN-97: one profile, by its id (its file name).
+    public static Task<ProfileKeptOffer> ForProfileAsync(string profileId) =>
+        string.IsNullOrWhiteSpace(profileId)
+            ? Task.FromResult(None)
+            : FindAsync(entries => entries, p => string.Equals(System.IO.Path.GetFileNameWithoutExtension(p.ProfilePath), profileId, StringComparison.OrdinalIgnoreCase));
+
+    private static Task<ProfileKeptOffer> FindAsync(Func<IReadOnlyList<KeptEntry>, IReadOnlyList<KeptEntry>> which, Func<KeptProfile, bool>? profile = null)
     {
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath)) return Task.FromResult(None);
@@ -54,7 +60,7 @@ internal sealed class ProfileKeptOffer
         {
             try
             {
-                var found = ProfileKeptContent.Find(installPath, which);
+                var found = ProfileKeptContent.Find(installPath, which).Where(p => profile?.Invoke(p) ?? true).ToList();
                 return found.Count == 0 ? None : new ProfileKeptOffer { _installPath = installPath, Profiles = found };
             }
             catch (Exception ex)

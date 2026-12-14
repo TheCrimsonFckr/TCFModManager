@@ -36,5 +36,27 @@ public partial class PlayViewModel
             Message = said;
 
         await RefreshLeftoversAsync();
+        await RefreshKeptAsync();
+    }
+
+    [ObservableProperty]
+    private bool _hasKeptContent;
+
+    private ProfileKeptOffer _keptOffer = ProfileKeptOffer.None;
+
+    // What a clean kept in the selected profile. Not for a profile on a connected server.
+    public async Task RefreshKeptAsync()
+    {
+        _keptOffer = IsRemotePlay || SelectedProfile is not { } selected
+            ? ProfileKeptOffer.None
+            : await ProfileKeptOffer.ForProfileAsync(selected.Profile.ProfileId);
+        HasKeptContent = !_keptOffer.IsEmpty;
+    }
+
+    [RelayCommand]
+    private async Task PutBackKeptAsync()
+    {
+        if (await _keptOffer.OfferAsync() is { } said) Message = said;
+        await RefreshKeptAsync();
     }
 }

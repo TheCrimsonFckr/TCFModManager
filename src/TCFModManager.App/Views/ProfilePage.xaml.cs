@@ -27,6 +27,7 @@ public partial class ProfilePage : Page
             _ = AppServices.PreLaunchCheck.CheckAsync();
             _ = ViewModel.RefreshConflictsAsync();
             _ = ViewModel.RefreshLeftoversAsync();
+            _ = ViewModel.RefreshKeptAsync();
 
             if (AppNavigation.TakeShowServer()) ScrollToServer();
             if (AppNavigation.TakeShowPlayProblem()) ScrollToPlayProblem();
