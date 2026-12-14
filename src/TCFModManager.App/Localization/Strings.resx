@@ -11956,10 +11956,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>SPT's profile clean-up is on. Restart the server, then try the profile again.</value>
     <comment>After turning it on.</comment>
   </data>
-  <data name="ProfileFix_AlreadyOn" xml:space="preserve">
-    <value>SPT's profile clean-up is already on. If this keeps happening, restart the server so it can run.</value>
-    <comment>Note on a profile Diagnose card when both settings are already true.</comment>
-  </data>
   <data name="ProfileFix_NotChangeable" xml:space="preserve">
     <value>core.json doesn't hold both settings the way this expects, so nothing was changed. Set them to true by hand.</value>
     <comment>After a failed attempt.</comment>

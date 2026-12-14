@@ -517,13 +517,6 @@
                                             Command="{Binding DataContext.OpenProfileBackupsCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
                                         <ui:Button
                                             Margin="0,0,8,0"
-                                            Content="{loc:Str ProfileFix_TurnOn}"
-                                            Icon="{ui:SymbolIcon Broom24}"
-                                            ToolTip="{loc:Str ProfileFix_ButtonToolTip}"
-                                            Visibility="{Binding OfferProfileFix, Converter={StaticResource BoolToVisibility}}"
-                                            Command="{Binding DataContext.TurnOnProfileFixesCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
-                                        <ui:Button
-                                            Margin="0,0,8,0"
                                             Content="{loc:Str Diagnose_CleanProfiles}"
                                             Icon="{ui:SymbolIcon Eraser24}"
                                             ToolTip="{loc:Str Diagnose_CleanProfilesToolTip}"

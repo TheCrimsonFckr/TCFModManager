@@ -16,11 +16,11 @@ namespace TCFModManager.App.ViewModels;
 /// <summary>One finding on the Diagnose logs page, worded.</summary>
 public sealed class LogFindingRow
 {
-    public LogFindingRow(LogFinding finding, SptProfileFixState profileFix = SptProfileFixState.NotFound,
+    public LogFindingRow(LogFinding finding, bool sptStripsOnStart = false,
         SptProfileFixKind profileFixKind = SptProfileFixKind.None)
     {
         Finding = finding;
-        ProfileFix = profileFix;
+        SptStripsOnStart = sptStripsOnStart;
         ProfileFixKind = profileFixKind;
         (Title, Body) = Word(finding);
 
@@ -69,16 +69,13 @@ public sealed class LogFindingRow
     public bool IsAboutProfile => Finding.Kind is LogFindingKind.ProfileInvalid or LogFindingKind.ProfileClothingMissing
         or LogFindingKind.ProfileItemMissing or LogFindingKind.ProfileTraderMissing;
 
-    // OPEN-52 N29: where SPT's own profile clean-up stands in this install's core.json.
-    public SptProfileFixState ProfileFix { get; }
+    public bool SptStripsOnStart { get; }
 
     public SptProfileFixKind ProfileFixKind { get; }
 
     private bool ProfileFixApplies => IsAboutProfile && ProfileFixKind == SptProfileFixKind.RemoveModItemsAndTraders;
 
-    public bool OfferProfileFix => ProfileFixApplies && ProfileFix == SptProfileFixState.Off;
-
-    public string? ProfileFixNote => ProfileFixApplies && ProfileFix == SptProfileFixState.On ? Strings.ProfileFix_AlreadyOn : null;
+    public string? ProfileFixNote => ProfileFixApplies && SptStripsOnStart ? Strings.ProfileClean_SptStripsWarning : null;
 
     public bool OfferProfileClean => IsAboutProfile || Finding.Kind == LogFindingKind.GameUnknownValue;
 
@@ -231,9 +228,9 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
     {
         Findings.Clear();
         var installPath = AppServices.SptEnvironment.InstallPath;
-        var profileFix = ProfileFixActions.StateFor(installPath);
+        var stripsOnStart = ProfileFixActions.StripsOnStartFor(installPath);
         var profileFixKind = ProfileFixActions.KindFor(installPath);
-        foreach (var finding in diagnosis.Findings) Findings.Add(new LogFindingRow(finding, profileFix, profileFixKind));
+        foreach (var finding in diagnosis.Findings) Findings.Add(new LogFindingRow(finding, stripsOnStart, profileFixKind));
 
         StatusMessage = diagnosis.Findings.Count == 0
             ? Strings.Diagnose_NothingFound
@@ -286,19 +283,6 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
 
     [RelayCommand]
     private void OpenProfileBackups() => AppNavigation.Navigate(typeof(OptionsPage));
-
-    [RelayCommand]
-    private void TurnOnProfileFixes()
-    {
-        if (ProfileFixActions.AskAndTurnOn(AppServices.SptEnvironment.InstallPath) is not { } said) return;
-
-        StatusMessage = said;
-        if (_last is not null)
-        {
-            Show(_last);
-            StatusMessage = said;
-        }
-    }
 
     //
     // OPEN-60 C6: profiles holding skills or bot roles that neither SPT nor a mod still installed and

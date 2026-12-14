@@ -9825,9 +9825,6 @@ Die Details stehen im Log:
   <data name="ProfileFix_Done" xml:space="preserve">
     <value>Die Profilbereinigung von SPT ist an. Starte den Server neu und versuche das Profil dann noch einmal.</value>
   </data>
-  <data name="ProfileFix_AlreadyOn" xml:space="preserve">
-    <value>Die Profilbereinigung von SPT ist schon an. Passiert das weiter, starte den Server neu, damit sie laufen kann.</value>
-  </data>
   <data name="ProfileFix_NotChangeable" xml:space="preserve">
     <value>Die core.json enthält die beiden Einstellungen nicht so wie erwartet, daher wurde nichts geändert. Setze sie von Hand auf true.</value>
   </data>

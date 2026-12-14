@@ -10209,9 +10209,6 @@
   <data name="ProfileFix_Done" xml:space="preserve">
     <value>Очистка профилей SPT включена. Перезапустите сервер и попробуйте профиль снова.</value>
   </data>
-  <data name="ProfileFix_AlreadyOn" xml:space="preserve">
-    <value>Очистка профилей SPT уже включена. Если это повторяется, перезапустите сервер, чтобы она сработала.</value>
-  </data>
   <data name="ProfileFix_NotChangeable" xml:space="preserve">
     <value>В core.json нет обеих настроек в ожидаемом виде, поэтому ничего не изменено. Установите их в true вручную.</value>
   </data>

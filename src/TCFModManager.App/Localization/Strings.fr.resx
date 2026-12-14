@@ -9825,9 +9825,6 @@ Les détails sont dans le journal :
   <data name="ProfileFix_Done" xml:space="preserve">
     <value>Le nettoyage de profil de SPT est activé. Redémarrez le serveur, puis réessayez le profil.</value>
   </data>
-  <data name="ProfileFix_AlreadyOn" xml:space="preserve">
-    <value>Le nettoyage de profil de SPT est déjà activé. Si cela continue, redémarrez le serveur pour qu'il s'exécute.</value>
-  </data>
   <data name="ProfileFix_NotChangeable" xml:space="preserve">
     <value>core.json ne contient pas les deux réglages comme prévu, rien n'a donc été modifié. Mettez-les à true à la main.</value>
   </data>
