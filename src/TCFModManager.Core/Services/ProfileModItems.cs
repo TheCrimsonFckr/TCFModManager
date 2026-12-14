@@ -135,6 +135,55 @@ public static class ProfileModItems
         return Named(Losses(profiles, mods, staying), leaving, language);
     }
 
+    //
+    // OPEN-97: what profiles hold that no SPT item, trader or turned-on server mod carries - left by
+    // mods turned off or removed by hand. Filed under the turned-off mod (its folder name) whose files
+    // carry it, else under a mod named "".
+    //
+    public static IReadOnlyList<ProfileLoss> Orphans(string? installPath, string? language = null, IEnumerable<string>? shippedFiles = null)
+    {
+        if (string.IsNullOrWhiteSpace(installPath)) return [];
+
+        var profiles = Read(installPath);
+        if (profiles.Count == 0 || profiles.All(p => p.Items.Count == 0 && p.Traders.Count == 0)) return [];
+
+        var containers = DisabledModPaths.ServerContainers(installPath).Select(Full).ToList();
+        var shipped = Shipped(installPath, containers, shippedFiles);
+
+        var carried = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var entry in ServerModEntries(containers)) carried.UnionWith(IdsOf(entry, containers, shipped));
+
+        var held = profiles.SelectMany(p => p.Items.Keys.Concat(p.Traders)).Where(id => !carried.Contains(id)).ToHashSet(StringComparer.Ordinal);
+        if (held.Count == 0)
+        {
+            SaveCache();
+            return [];
+        }
+
+        var leaving = new List<(string Mod, IReadOnlySet<string> Ids)>();
+        var paths = new List<(string Mod, IReadOnlyList<string> Paths)>();
+        var claimed = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var entry in ServerModEntries(containers.Select(DisabledModPaths.Disabled)).Order(StringComparer.OrdinalIgnoreCase))
+        {
+            var ids = IdsIn(entry).Where(id => held.Contains(id) && claimed.Add(id)).ToHashSet(StringComparer.Ordinal);
+            if (ids.Count == 0) continue;
+
+            var mod = Directory.Exists(entry) ? Path.GetFileName(entry) : Path.GetFileNameWithoutExtension(entry);
+            leaving.Add((mod, ids));
+            paths.Add((mod, [entry]));
+        }
+
+        var unclaimed = held.Where(id => !claimed.Contains(id)).ToHashSet(StringComparer.Ordinal);
+        if (unclaimed.Count > 0)
+        {
+            leaving.Add(("", unclaimed));
+            paths.Add(("", []));
+        }
+
+        SaveCache();
+        return Named(Losses(profiles, leaving, carried), paths, language);
+    }
+
     // Each lost item and trader with the name its mod's own files give it.
     private static IReadOnlyList<ProfileLoss> Named(IReadOnlyList<ProfileLoss> losses, IReadOnlyList<(string Mod, IReadOnlyList<string> Paths)> leaving, string? language)
     {

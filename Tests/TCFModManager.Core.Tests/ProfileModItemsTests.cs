@@ -154,6 +154,35 @@ public class ProfileModItemsTests : IDisposable
     }
 
     [Fact]
+    public void Orphans_are_what_no_turned_on_mod_carries_filed_under_the_turned_off_mod_that_does()
+    {
+        const string LostId = "6a00000000000000000000ff";
+        var server = Path.Combine(_install, "SPT_Runtime");
+        Directory.CreateDirectory(Path.Combine(server, "SPT_Data", "database", "templates"));
+        Directory.CreateDirectory(Path.Combine(server, "SPT_Data", "database", "traders", BaseTrader));
+        Directory.CreateDirectory(Path.Combine(server, "user", "profiles"));
+        File.WriteAllText(Path.Combine(server, "SPT.Server.exe"), "");
+        File.WriteAllText(Path.Combine(server, "SPT_Data", "database", "templates", "items.json"), $$"""{ "{{BaseItem}}": {} }""");
+        File.WriteAllText(Path.Combine(server, "user", "profiles", "p1.json"), Profile("Trapp", BaseItem, GunId, ScopeId, LostId));
+
+        var scopes = Path.Combine(server, "user", "mods", "Scopes");
+        Directory.CreateDirectory(scopes);
+        File.WriteAllText(Path.Combine(scopes, "ids.json"), $$"""["{{ScopeId}}"]""");
+
+        var guns = Path.Combine(server, "user", "mods.disabled", "Guns");
+        Directory.CreateDirectory(guns);
+        File.WriteAllText(Path.Combine(guns, "ids.json"), $$"""["{{GunId}}", "{{ScopeId}}"]""");
+
+        var orphans = ProfileModItems.Orphans(_install);
+
+        Assert.Equal(
+            [("Trapp", "Guns", 2, 0), ("Trapp", "", 1, 1)],
+            orphans.Select(o => (o.ProfileName, o.ModName, o.Items, o.Traders)));
+        Assert.Equal([GunId], orphans[0].Things.Select(t => t.Id));
+        Assert.Equal([TraderId, LostId], orphans[1].Things.Select(t => t.Id));
+    }
+
+    [Fact]
     public void An_install_without_SPTs_item_list_says_nothing()
     {
         Directory.CreateDirectory(Path.Combine(_install, "SPT_Runtime", "user", "profiles"));
