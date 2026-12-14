@@ -10302,8 +10302,8 @@ Die Details stehen im Log:
   <data name="ProfileClean_CantCleanFormat" xml:space="preserve">
     <value>{0} fügt auch Werte hinzu, die die Bereinigung nicht aus einem Profil entfernen kann ({1}). Um ein Profil mit diesen Werten zu spielen, schalte die Mod wieder ein.</value>
   </data>
-  <data name="ProfileClean_SptFixNote" xml:space="preserve">
-    <value>Die eigene Bereinigung von Mod-Gegenständen in SPT wird ebenfalls eingeschaltet, damit sie beim nächsten Serverstart alles Übrige erfasst.</value>
+  <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
+    <value>SPTs eigene Bereinigung von Mod-Gegenständen ist in der core.json eingeschaltet. Bei jedem Serverstart löscht sie Gegenstände fehlender Mods aus jedem Profil und bewahrt nichts auf. Wir raten, sie auszuschalten.</value>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Die Profile konnten nicht gesichert werden, deshalb wurde keines bereinigt.</value>
@@ -10364,9 +10364,6 @@ Die Details stehen im Log:
   </data>
   <data name="ProfileClean_ReportBackupFormat" xml:space="preserve">
     <value>Eine Kopie jedes Profils von vor der Bereinigung liegt unter {0} &gt; {1}.</value>
-  </data>
-  <data name="ProfileClean_ReportSptFix" xml:space="preserve">
-    <value>Die eigene Bereinigung von Mod-Gegenständen in SPT ist jetzt eingeschaltet.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Von sp-mod zurückgehaltene Updates finden</value>

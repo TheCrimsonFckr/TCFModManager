@@ -31,7 +31,7 @@ internal sealed partial class ProfileCleanOffer
 
     public bool Removing { get; private init; }
 
-    public bool TurnsOnSptFix { get; private init; }
+    public bool SptStripsOnStart { get; private init; }
 
 
     public bool Keeps => _keep is not null;
@@ -98,7 +98,7 @@ internal sealed partial class ProfileCleanOffer
                         .Where(m => m.Item2.Count > 0)],
                     Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
                     Removing = removing,
-                    TurnsOnSptFix = plans.Count > 0 && KeepsContent() && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
+                    SptStripsOnStart = plans.Count > 0 && KeepsContent() && ProfileFixActions.StripsOnStartFor(installPath),
                 };
             }
             catch (Exception ex)
@@ -163,7 +163,7 @@ internal sealed partial class ProfileCleanOffer
                 _now = true,
                 Losses = losses,
                 Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
-                TurnsOnSptFix = plans.Count > 0 && keeps && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
+                SptStripsOnStart = plans.Count > 0 && keeps && ProfileFixActions.StripsOnStartFor(installPath),
             };
         }
         catch (Exception ex)
@@ -243,7 +243,7 @@ internal sealed partial class ProfileCleanOffer
             var notes = new List<string>();
             if (Losses.Count > 0 && AddingNote is { } adding) notes.Add(adding);
             notes.AddRange(CantClean.Select(c => LocalizationService.Text(Strings.ProfileClean_CantCleanFormat, c.Mod, TextLists.Join(c.Values))));
-            if (TurnsOnSptFix) notes.Add(Strings.ProfileClean_SptFixNote);
+            if (SptStripsOnStart) notes.Add(Strings.ProfileClean_SptStripsWarning);
             return notes;
         }
     }
@@ -261,15 +261,13 @@ internal sealed partial class ProfileCleanOffer
         var chosen = Picks.Where(p => p.IsChecked).Select(p => p.Tag).OfType<ProfileCleanPlan>().ToList();
         if (chosen.Count == 0 || _installPath is not { } installPath || _targets is not { } targets) return null;
 
-        var (result, turnedOn) = await Task.Run(() =>
+        var result = await Task.Run(() =>
         {
-            var turnedOn = TurnsOnSptFix && SptProfileFixes.ConfigPath(installPath) is { } config
-                && SptProfileFixes.TurnOn(config) == SptProfileFixOutcome.TurnedOn;
             var keep = _keep is { } mods ? new ProfileKeep(mods, DateTimeOffset.UtcNow) : null;
-            return (ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups, keep), turnedOn);
+            return ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups, keep);
         });
 
-        if (result.Failure is null && result.Cleaned.Count > 0) ShowReport(result.Cleaned, turnedOn);
+        if (result.Failure is null && result.Cleaned.Count > 0) ShowReport(result.Cleaned);
 
         return result.Failure switch
         {
@@ -298,7 +296,7 @@ internal sealed partial class ProfileCleanOffer
             .Where(m => m.Ids.Count > 0 || m.Skills.Count > 0)];
 
     // What went from each profile, a line per profile opening to every skill, bot role, trader and item.
-    private void ShowReport(IReadOnlyList<ProfileCleanPlan> cleaned, bool turnedOn)
+    private void ShowReport(IReadOnlyList<ProfileCleanPlan> cleaned)
     {
         var names = Losses
             .SelectMany(l => l.Things)
@@ -307,7 +305,6 @@ internal sealed partial class ProfileCleanOffer
             .ToDictionary(g => g.Key, g => g.First().Name!, StringComparer.Ordinal);
 
         var detail = new List<string> { LocalizationService.Text(Strings.ProfileClean_ReportBackupFormat, Strings.Nav_Options, Strings.Profiles_Header) };
-        if (turnedOn) detail.Add(Strings.ProfileClean_ReportSptFix);
 
         AskWindow.Show(new AskRequest
         {

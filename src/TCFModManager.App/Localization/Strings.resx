@@ -12600,9 +12600,9 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>{0} also adds values the clean can't take out of a profile ({1}). To play a profile that has them, turn the mod back on.</value>
     <comment>Note when a leaving mod adds values of a kind the clean can't take out. {0}: the mod's name. {1}: the values</comment>
   </data>
-  <data name="ProfileClean_SptFixNote" xml:space="preserve">
-    <value>SPT's own clean-up of mod items will be turned on too, so it catches anything left over the next time the server starts.</value>
-    <comment>Note when cleaning profiles also turns on SPT's own clean-up switches in core.json</comment>
+  <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
+    <value>SPT's own clean-up of mod items is turned on in core.json. Each time the server starts, it deletes missing mods' items from every profile and keeps nothing. We advise turning it off.</value>
+    <comment>Warning in the profile clean window when SPT's removeModItemsFromProfile or removeInvalidTradersFromProfile is on in core.json</comment>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>The profiles couldn't be backed up, so none were cleaned.</value>
@@ -12715,10 +12715,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="ProfileClean_ReportBackupFormat" xml:space="preserve">
     <value>A copy of every profile from before the clean is kept in {0} &gt; {1}.</value>
     <comment>Where the backup taken before a clean is. {0}: the Options page's name. {1}: the profile backups section's name</comment>
-  </data>
-  <data name="ProfileClean_ReportSptFix" xml:space="preserve">
-    <value>SPT's own clean-up of mod items is now turned on.</value>
-    <comment>After a clean, when SPT's own mod item clean-up was turned on in core.json</comment>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Find updates sp-mod holds back</value>

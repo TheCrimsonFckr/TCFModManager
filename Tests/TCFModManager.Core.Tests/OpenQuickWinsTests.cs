@@ -82,6 +82,15 @@ public class OpenQuickWinsTests
         Assert.Null(SptProfileFixes.TurnedOn(partial));
     }
 
+    [Fact]
+    public void ProfileFixes_SayWhenEitherStripIsOn()
+    {
+        Assert.False(SptProfileFixes.StripsOnStart(CoreJson));
+        Assert.True(SptProfileFixes.StripsOnStart(CoreJson.Replace("\"removeInvalidTradersFromProfile\": false", "\"removeInvalidTradersFromProfile\": true")));
+        Assert.True(SptProfileFixes.StripsOnStart("""{ "fixes": { "removeModItemsFromProfile": true } }"""));
+        Assert.False(SptProfileFixes.StripsOnStart(CoreJson50));
+    }
+
     private const string CoreJson50 = """
         {
           "fixes": {

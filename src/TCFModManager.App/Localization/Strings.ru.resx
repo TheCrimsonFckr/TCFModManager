@@ -10710,8 +10710,8 @@
   <data name="ProfileClean_CantCleanFormat" xml:space="preserve">
     <value>{0} также добавляет значения, которые очистка не может убрать из профиля ({1}). Чтобы играть профилем с ними, снова включите мод.</value>
   </data>
-  <data name="ProfileClean_SptFixNote" xml:space="preserve">
-    <value>Собственная очистка предметов модов в SPT тоже будет включена, чтобы при следующем запуске сервера она убрала всё оставшееся.</value>
+  <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
+    <value>Собственная очистка предметов модов в SPT включена в core.json. При каждом запуске сервера она удаляет предметы отсутствующих модов из всех профилей и ничего не сохраняет. Советуем её выключить.</value>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Не удалось создать резервную копию профилей, поэтому ни один не очищен.</value>
@@ -10778,9 +10778,6 @@
   </data>
   <data name="ProfileClean_ReportBackupFormat" xml:space="preserve">
     <value>Копия каждого профиля до очистки хранится в разделе {0} &gt; {1}.</value>
-  </data>
-  <data name="ProfileClean_ReportSptFix" xml:space="preserve">
-    <value>Собственная очистка предметов модов в SPT теперь включена.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Найти обновления, которые придерживает sp-mod</value>

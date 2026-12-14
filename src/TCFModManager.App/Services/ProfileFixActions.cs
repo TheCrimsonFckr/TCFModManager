@@ -10,6 +10,9 @@ public static class ProfileFixActions
     public static SptProfileFixState StateFor(string? installPath) =>
         SptProfileFixes.Read(SptProfileFixes.ConfigPath(installPath));
 
+    public static bool StripsOnStartFor(string? installPath) =>
+        SptProfileFixes.ReadStripsOnStart(SptProfileFixes.ConfigPath(installPath));
+
     public static SptProfileFixKind KindFor(string? installPath) =>
         SptProfileFixes.ReadKind(SptProfileFixes.ConfigPath(installPath));
 

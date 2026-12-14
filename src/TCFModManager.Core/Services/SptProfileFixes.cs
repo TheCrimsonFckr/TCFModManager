@@ -58,6 +58,15 @@ public static partial class SptProfileFixes
     public static SptProfileFixState Read(string? configPath) =>
         ReadText(configPath) is { } json ? StateOf(json) : SptProfileFixState.NotFound;
 
+    public static bool ReadStripsOnStart(string? configPath) =>
+        ReadText(configPath) is { } json && StripsOnStart(json);
+
+    public static bool StripsOnStart(string json)
+    {
+        var values = Values(json);
+        return Switches.Any(s => values.TryGetValue(s, out var on) && on);
+    }
+
     public static SptProfileFixKind ReadKind(string? configPath) =>
         ReadText(configPath) is { } json ? KindOf(json) : SptProfileFixKind.None;
 

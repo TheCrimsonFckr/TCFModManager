@@ -10302,8 +10302,8 @@ Les détails sont dans le journal :
   <data name="ProfileClean_CantCleanFormat" xml:space="preserve">
     <value>{0} ajoute aussi des valeurs que le nettoyage ne peut pas retirer d'un profil ({1}). Pour jouer un profil qui les contient, réactivez le mod.</value>
   </data>
-  <data name="ProfileClean_SptFixNote" xml:space="preserve">
-    <value>Le nettoyage des objets de mods propre à SPT sera aussi activé, pour retirer ce qui reste au prochain démarrage du serveur.</value>
+  <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
+    <value>Le nettoyage des objets de mods propre à SPT est activé dans core.json. À chaque démarrage du serveur, il supprime de tous les profils les objets des mods absents, sans rien conserver. Nous conseillons de le désactiver.</value>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Les profils n'ont pas pu être sauvegardés, donc aucun n'a été nettoyé.</value>
@@ -10364,9 +10364,6 @@ Les détails sont dans le journal :
   </data>
   <data name="ProfileClean_ReportBackupFormat" xml:space="preserve">
     <value>Une copie de chaque profil d'avant le nettoyage est conservée dans {0} &gt; {1}.</value>
-  </data>
-  <data name="ProfileClean_ReportSptFix" xml:space="preserve">
-    <value>Le nettoyage des objets de mods propre à SPT est maintenant activé.</value>
   </data>
   <data name="Help_Installed_HeldBack_Title" xml:space="preserve">
     <value>Trouver les mises à jour retenues par sp-mod</value>
