@@ -8007,7 +8007,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Il server ha rifiutato l'azzeramento - la sua configurazione non lo consente. Non è stato avviato nulla.</value>
   </data>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
-    <value>SPT non carica questo profilo: contiene oggetti, un mercante o abiti di un mod non più installato. Azzerarlo non aiuta - SPT non salva mai l'azzeramento di un profilo che non carica. Rimetti il mod, ripristina un backup del profilo (Opzioni) o crea un nuovo profilo. Oppure tieni il profilo: imposta removeModItemsFromProfile e removeInvalidTradersFromProfile a true in SPT_Data\configs\core.json e riavvia il server - SPT rimuoverà da solo ciò che manca. Non è stato avviato nulla.</value>
+    <value>SPT non carica questo profilo: contiene oggetti, un mercante o abiti di un mod non più installato. Azzerarlo non aiuta - SPT non salva mai l'azzeramento di un profilo che non carica. Rimetti il mod, ripristina un backup del profilo (Opzioni) o crea un nuovo profilo. Oppure tieni il profilo: Pulisci toglie oggetti e mercanti, e li conserva finché il mod non torna. Non è stato avviato nulla.</value>
   </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>Non è stato possibile applicare la patch di gioco di SPT ({0}): {1}. Non è stato avviato nulla; il launcher di SPT avrebbe lo stesso problema - di solito reinstallare SPT lo risolve.</value>
@@ -9809,9 +9809,6 @@ I dettagli sono nel log:
   </data>
   <data name="ProfileFix_TurnOn" xml:space="preserve">
     <value>Lascia che SPT pulisca il profilo</value>
-  </data>
-  <data name="ProfileFix_ButtonToolTip" xml:space="preserve">
-    <value>Attiva removeModItemsFromProfile e removeInvalidTradersFromProfile nel core.json del server, dopo averlo chiesto.</value>
   </data>
   <data name="ProfileFix_Title" xml:space="preserve">
     <value>Lasciare che SPT pulisca il profilo?</value>

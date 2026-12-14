@@ -10117,7 +10117,7 @@ See Dependencies and Conflicts.</value>
     <value>The server refused the wipe - its config doesn't allow wiping profiles. Nothing was started.</value>
   </data>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
-    <value>SPT won't load this profile: it holds items, a trader or clothing from a mod that is no longer installed. Wiping it doesn't help - SPT never saves a wipe of a profile it won't load. Put the mod back, restore a profile backup (Options), or make a new profile. Or keep the profile: set removeModItemsFromProfile and removeInvalidTradersFromProfile to true in SPT_Data\configs\core.json and restart the server - SPT then removes what's missing from the profile itself. Nothing was started.</value>
+    <value>SPT won't load this profile: it holds items, a trader or clothing from a mod that is no longer installed. Wiping it doesn't help - SPT never saves a wipe of a profile it won't load. Put the mod back, restore a profile backup (Options), or make a new profile. Or keep the profile: Clean up takes out the items and traders, and keeps them until the mod returns. Nothing was started.</value>
   </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>SPT's game patch couldn't be applied ({0}): {1}. Nothing was started; the SPT launcher would hit the same problem - reinstalling SPT usually fixes it.</value>
@@ -11935,10 +11935,6 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="ProfileFix_TurnOn" xml:space="preserve">
     <value>Let SPT clean the profile</value>
     <comment>Button on a profile Diagnose card and on Play when SPT won't load a profile. Turns on removeModItemsFromProfile and removeInvalidTradersFromProfile in core.json.</comment>
-  </data>
-  <data name="ProfileFix_ButtonToolTip" xml:space="preserve">
-    <value>Turns on removeModItemsFromProfile and removeInvalidTradersFromProfile in the server's core.json, after asking.</value>
-    <comment>Tooltip on the button. The two names are SPT setting names - keep them as they are.</comment>
   </data>
   <data name="ProfileFix_Title" xml:space="preserve">
     <value>Let SPT clean the profile?</value>

@@ -8343,7 +8343,7 @@
     <value>Сервер отказал в сбросе - его конфигурация не разрешает сбрасывать профили. Ничего не запущено.</value>
   </data>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
-    <value>SPT не загружает этот профиль: в нём есть предметы, торговец или одежда из мода, который больше не установлен. Сброс не поможет - SPT не сохраняет сброс профиля, который не может загрузить. Верните мод, восстановите резервную копию профиля (Параметры) или создайте новый профиль. Или сохраните профиль: задайте removeModItemsFromProfile и removeInvalidTradersFromProfile = true в SPT_Data\configs\core.json и перезапустите сервер - SPT сам уберёт недостающее. Ничего не запущено.</value>
+    <value>SPT не загружает этот профиль: в нём есть предметы, торговец или одежда из мода, который больше не установлен. Сброс не поможет - SPT не сохраняет сброс профиля, который не может загрузить. Верните мод, восстановите резервную копию профиля (Параметры) или создайте новый профиль. Или сохраните профиль: «Очистить» уберёт предметы и торговцев и сохранит их до возвращения мода. Ничего не запущено.</value>
   </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>Не удалось применить игровой патч SPT ({0}): {1}. Ничего не запущено; у лаунчера SPT была бы та же проблема - обычно помогает переустановка SPT.</value>
@@ -10193,9 +10193,6 @@
   </data>
   <data name="ProfileFix_TurnOn" xml:space="preserve">
     <value>Дать SPT очистить профиль</value>
-  </data>
-  <data name="ProfileFix_ButtonToolTip" xml:space="preserve">
-    <value>После подтверждения включает removeModItemsFromProfile и removeInvalidTradersFromProfile в core.json сервера.</value>
   </data>
   <data name="ProfileFix_Title" xml:space="preserve">
     <value>Дать SPT очистить профиль?</value>

@@ -3291,7 +3291,6 @@ internal static class Strings
         LocalizationService.Plural("Play_MissingNeeds", count, values);
     internal static string Play_MissingNeedsHint => LocalizationService.Get("Play_MissingNeedsHint");
     internal static string ProfileFix_TurnOn => LocalizationService.Get("ProfileFix_TurnOn");
-    internal static string ProfileFix_ButtonToolTip => LocalizationService.Get("ProfileFix_ButtonToolTip");
     internal static string ProfileFix_Title => LocalizationService.Get("ProfileFix_Title");
     internal static string ProfileFix_Lead => LocalizationService.Get("ProfileFix_Lead");
     internal static string ProfileFix_DetailFormat => LocalizationService.Get("ProfileFix_DetailFormat");

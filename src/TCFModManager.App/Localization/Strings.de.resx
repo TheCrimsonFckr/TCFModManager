@@ -8007,7 +8007,7 @@ Siehe Abhängigkeiten und Konflikte.</value>
     <value>Der Server hat das Zurücksetzen abgelehnt - seine Konfiguration erlaubt es nicht. Es wurde nichts gestartet.</value>
   </data>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
-    <value>SPT lädt dieses Profil nicht: Es enthält Gegenstände, einen Händler oder Kleidung aus einem Mod, der nicht mehr installiert ist. Zurücksetzen hilft nicht - SPT speichert nie ein Zurücksetzen eines Profils, das es nicht lädt. Installiere den Mod wieder, spiele eine Profilsicherung zurück (Optionen) oder lege ein neues Profil an. Oder behalte das Profil: Setze removeModItemsFromProfile und removeInvalidTradersFromProfile in SPT_Data\configs\core.json auf true und starte den Server neu - SPT entfernt dann selbst, was fehlt. Es wurde nichts gestartet.</value>
+    <value>SPT lädt dieses Profil nicht: Es enthält Gegenstände, einen Händler oder Kleidung aus einem Mod, der nicht mehr installiert ist. Zurücksetzen hilft nicht - SPT speichert nie ein Zurücksetzen eines Profils, das es nicht lädt. Installiere den Mod wieder, spiele eine Profilsicherung zurück (Optionen) oder lege ein neues Profil an. Oder behalte das Profil: Bereinigen entfernt die Gegenstände und Händler und bewahrt sie auf, bis der Mod zurückkommt. Es wurde nichts gestartet.</value>
   </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>Der Spielpatch von SPT ließ sich nicht anwenden ({0}): {1}. Es wurde nichts gestartet; der SPT-Launcher hätte dasselbe Problem - eine Neuinstallation von SPT behebt es meist.</value>
@@ -9809,9 +9809,6 @@ Die Details stehen im Log:
   </data>
   <data name="ProfileFix_TurnOn" xml:space="preserve">
     <value>SPT das Profil bereinigen lassen</value>
-  </data>
-  <data name="ProfileFix_ButtonToolTip" xml:space="preserve">
-    <value>Schaltet nach einer Rückfrage removeModItemsFromProfile und removeInvalidTradersFromProfile in der core.json des Servers ein.</value>
   </data>
   <data name="ProfileFix_Title" xml:space="preserve">
     <value>SPT das Profil bereinigen lassen?</value>

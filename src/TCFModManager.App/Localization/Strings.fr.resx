@@ -8007,7 +8007,7 @@ Voir Dépendances et conflits.</value>
     <value>Le serveur a refusé la réinitialisation - sa configuration ne l'autorise pas. Rien n'a été lancé.</value>
   </data>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
-    <value>SPT ne charge pas ce profil : il contient des objets, un marchand ou des vêtements d'un mod qui n'est plus installé. Le réinitialiser n'aide pas - SPT n'enregistre jamais la réinitialisation d'un profil qu'il ne charge pas. Remettez le mod, restaurez une sauvegarde de profil (Options) ou créez un nouveau profil. Ou gardez le profil : mettez removeModItemsFromProfile et removeInvalidTradersFromProfile à true dans SPT_Data\configs\core.json et redémarrez le serveur - SPT retire alors lui-même ce qui manque. Rien n'a été lancé.</value>
+    <value>SPT ne charge pas ce profil : il contient des objets, un marchand ou des vêtements d'un mod qui n'est plus installé. Le réinitialiser n'aide pas - SPT n'enregistre jamais la réinitialisation d'un profil qu'il ne charge pas. Remettez le mod, restaurez une sauvegarde de profil (Options) ou créez un nouveau profil. Ou gardez le profil : Nettoyer retire les objets et marchands, et les conserve jusqu'au retour du mod. Rien n'a été lancé.</value>
   </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>Le patch de jeu de SPT n'a pas pu être appliqué ({0}) : {1}. Rien n'a été lancé ; le lanceur SPT aurait le même problème - réinstaller SPT le règle généralement.</value>
@@ -9809,9 +9809,6 @@ Les détails sont dans le journal :
   </data>
   <data name="ProfileFix_TurnOn" xml:space="preserve">
     <value>Laisser SPT nettoyer le profil</value>
-  </data>
-  <data name="ProfileFix_ButtonToolTip" xml:space="preserve">
-    <value>Active removeModItemsFromProfile et removeInvalidTradersFromProfile dans le core.json du serveur, après confirmation.</value>
   </data>
   <data name="ProfileFix_Title" xml:space="preserve">
     <value>Laisser SPT nettoyer le profil ?</value>

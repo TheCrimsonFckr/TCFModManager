@@ -145,11 +145,11 @@
                         Visibility="{Binding OfferServerLog, Converter={StaticResource BoolToVisibility}}" />
                     <ui:Button
                         Margin="0,8,0,0"
-                        Content="{loc:Str ProfileFix_TurnOn}"
+                        Appearance="Primary"
+                        Content="{loc:Str Installed_LeftoversClean}"
                         Icon="{ui:SymbolIcon Broom24}"
-                        ToolTip="{loc:Str ProfileFix_ButtonToolTip}"
-                        Command="{Binding TurnOnProfileFixesCommand}"
-                        Visibility="{Binding OfferProfileFix, Converter={StaticResource BoolToVisibility}}" />
+                        Command="{Binding CleanProfileLeftoversCommand}"
+                        Visibility="{Binding OfferProfileClean, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
                 <TextBlock

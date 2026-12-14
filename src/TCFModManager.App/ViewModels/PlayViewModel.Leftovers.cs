@@ -32,6 +32,7 @@ public partial class PlayViewModel
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath)) return;
 
+        OfferProfileClean = false;
         if (await ProfileCleanOffer.AskAndCleanAsync(installPath, b => IsBusy = b, m => Message = m ?? "") is { } said)
             Message = said;
 
