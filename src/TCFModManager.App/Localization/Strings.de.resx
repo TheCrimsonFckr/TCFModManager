@@ -12898,4 +12898,118 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Help_Downloads_Editions_Keywords" xml:space="preserve">
     <value>Ausgabe, Edition, Variante, Single, Online, Solo, Koop, Fika, Offline, LiveRaid</value>
   </data>
+  <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
+    <value>Einige deiner Profile enthalten Dinge, die diese Mods hinzufügen. SPT bewahrt sie auf, solange die Mod aus ist, und gibt sie zurück, wenn sie wiederkommt.</value>
+  </data>
+  <data name="ProfileClean_ExplainKept" xml:space="preserve">
+    <value>Aus angehakten Profilen wird das entfernt, damit sie sich weiter öffnen lassen. Was entfernt wird, wird aufbewahrt und wieder angeboten, wenn die Mod zurückkommt.</value>
+  </data>
+  <data name="Installed_LeftoversWarning" xml:space="preserve">
+    <value>Einige deiner Profile enthalten Dinge von Mods, die aus oder weg sind.</value>
+  </data>
+  <data name="Installed_LeftoversClean" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Diagnose_PutBackKept" xml:space="preserve">
+    <value>Aufbewahrtes zurückholen</value>
+  </data>
+  <data name="Diagnose_PutBackKeptToolTip" xml:space="preserve">
+    <value>Zurückholen, was eine Profilbereinigung aufbewahrt hat</value>
+  </data>
+  <data name="ProfileKept_NothingFound" xml:space="preserve">
+    <value>Kein Profil enthält Aufbewahrtes.</value>
+  </data>
+  <data name="ProfileClean_FoundWarningItems" xml:space="preserve">
+    <value>Einige deiner Profile enthalten Dinge von Mods, die aus oder weg sind. Ein Profil, das sie enthält, lässt sich nicht öffnen.</value>
+  </data>
+  <data name="ProfileClean_NothingFoundItems" xml:space="preserve">
+    <value>Kein Profil enthält etwas von Mods, die aus oder weg sind.</value>
+  </data>
+  <data name="ProfileClean_ReportLeadKept" xml:space="preserve">
+    <value>Entfernt, damit sich deine Profile weiter öffnen lassen, und aufbewahrt, bis die Mod zurückkommt:</value>
+  </data>
+  <data name="Help_Installed_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Vorher wird jedes Profil gesichert, unter {0}, {1}. Auf SPT 4.0 und 4.1 wird aufbewahrt, was entfernt wird, und wieder angeboten, wenn die Mod zurückkommt.</value>
+  </data>
+  <data name="ProfileKept_Title" xml:space="preserve">
+    <value>Aufbewahrtes zurückholen</value>
+  </data>
+  <data name="ProfileKept_Warning" xml:space="preserve">
+    <value>Deine Profile haben Dinge aus diesen Mods aufbewahrt, solange sie aus waren.</value>
+  </data>
+  <data name="ProfileKept_Lead" xml:space="preserve">
+    <value>Möchtest du sie zurückholen?</value>
+  </data>
+  <data name="ProfileKept_Heading" xml:space="preserve">
+    <value>In diese Profile zurückholen</value>
+  </data>
+  <data name="ProfileKept_LineFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ProfileKept_NoMod" xml:space="preserve">
+    <value>Mods, die nicht mehr installiert sind</value>
+  </data>
+  <data name="ProfileKept_Note" xml:space="preserve">
+    <value>Gegenstände kommen per Nachricht zurück. Versicherungen, Schnellzugriff und Favoriten nicht.</value>
+  </data>
+  <data name="ProfileKept_PutBack" xml:space="preserve">
+    <value>Zurückholen</value>
+  </data>
+  <data name="ProfileKept_NotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+  <data name="ProfileKept_MailFormat" xml:space="preserve">
+    <value>Aufbewahrt, solange {0} aus war</value>
+  </data>
+  <data name="ProfileKept_MailNoMod" xml:space="preserve">
+    <value>Aufbewahrt, solange eine Mod aus war</value>
+  </data>
+  <data name="ProfileKept_BackupFailed" xml:space="preserve">
+    <value>Die Profile konnten nicht gesichert werden, deshalb wurde nichts zurückgeholt.</value>
+  </data>
+  <data name="ProfileKept_FailedFormat" xml:space="preserve">
+    <value>{0} konnte nicht geändert werden, deshalb wurde nichts zurückgeholt.</value>
+  </data>
+  <data name="ProfileKept_ReportTitle" xml:space="preserve">
+    <value>Zurückgeholt</value>
+  </data>
+  <data name="ProfileKept_ReportLead" xml:space="preserve">
+    <value>Das kam zurück in deine Profile:</value>
+  </data>
+  <data name="ProfileKept_ReportBackupFormat" xml:space="preserve">
+    <value>Eine Kopie jedes Profils von vorher liegt unter {0} &gt; {1}.</value>
+  </data>
+  <data name="Profiles_ReasonPutBack" xml:space="preserve">
+    <value>Vor dem Zurückholen von Aufbewahrtem</value>
+  </data>
+  <data name="ModInstall_InUsePutBackFormat" xml:space="preserve">
+    <value>Schließe {0}, bevor du Aufbewahrtes zurückholst - der SPT-Server speichert die Profile beim Beenden und würde sie überschreiben.</value>
+  </data>
+  <data name="ProfileKept_Skills_one" xml:space="preserve">
+    <value>{0} Fertigkeit</value>
+  </data>
+  <data name="ProfileKept_Skills_other" xml:space="preserve">
+    <value>{0} Fertigkeiten</value>
+  </data>
+  <data name="ProfileKept_Builds_one" xml:space="preserve">
+    <value>{0} Build</value>
+  </data>
+  <data name="ProfileKept_Builds_other" xml:space="preserve">
+    <value>{0} Builds</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_one" xml:space="preserve">
+    <value>{0} Gegenstand per Nachricht</value>
+  </data>
+  <data name="ProfileKept_ItemsByMail_other" xml:space="preserve">
+    <value>{0} Gegenstände per Nachricht</value>
+  </data>
+  <data name="ProfileKept_Done_one" xml:space="preserve">
+    <value>In {0} Profil zurückgeholt; eine Sicherung wurde behalten.</value>
+  </data>
+  <data name="ProfileKept_Done_other" xml:space="preserve">
+    <value>In {0} Profile zurückgeholt; eine Sicherung wurde behalten.</value>
+  </data>
+  <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>Auf SPT 4.0 und 4.1 findet sie auch Gegenstände und Händler von Mods, die aus oder weg sind, und was entfernt wird, wird aufbewahrt.</value>
+  </data>
 </root>
