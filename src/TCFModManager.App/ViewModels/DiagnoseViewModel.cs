@@ -314,62 +314,8 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
             return;
         }
 
-        if (!await SptInUsePrompt.ClearAsync(installPath, ModInstallAction.CleanProfiles)) return;
-
-        IsBusy = true;
-        StatusMessage = Strings.ProfileItems_Checking;
-        ProfileCleanOffer? offer;
-        try
-        {
-            offer = await ProfileCleanOffer.ForWhatIsGoneAsync(installPath);
-        }
-        finally
-        {
-            IsBusy = false;
-        }
-
-        if (offer is null)
-        {
-            StatusMessage = Strings.ProfileClean_CantCheck;
-            return;
-        }
-
-        if (offer.Picks.Count == 0)
-        {
-            StatusMessage = Strings.ProfileClean_NothingFound;
-            return;
-        }
-
-        StatusMessage = null;
-        if (AskWindow.Show(new AskRequest
-            {
-                Title = Strings.ProfileClean_Title,
-                Warning = Strings.ProfileClean_FoundWarning,
-                Lead = Strings.ProfileClean_Lead,
-                Picks = offer.PickList,
-                Detail = offer.Notes,
-                First = Strings.ProfileClean_Clean,
-                Default = AskChoice.Cancel,
-            }) != AskChoice.First)
-        {
-            return;
-        }
-
-        if (ModInstallService.RunningBlockers(installPath) is { Count: > 0 } started)
-        {
-            StatusMessage = ModInstallProblems.InstallInUse(started, ModInstallAction.CleanProfiles);
-            return;
-        }
-
-        IsBusy = true;
-        try
-        {
-            StatusMessage = await offer.CleanAsync() ?? Strings.ProfileClean_NoneTicked;
-        }
-        finally
-        {
-            IsBusy = false;
-        }
+        if (await ProfileCleanOffer.AskAndCleanAsync(installPath, b => IsBusy = b, m => StatusMessage = m) is { } said)
+            StatusMessage = said;
     }
 
     //

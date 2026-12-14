@@ -12648,6 +12648,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Some of your profiles hold skills or bot roles from mods that are no longer installed and turned on. A profile that has them won't open.</value>
     <comment>Warning on the Clean profiles question</comment>
   </data>
+  <data name="ProfileClean_FoundWarningItems" xml:space="preserve">
+    <value>Some of your profiles hold things from mods that are off or gone. A profile that has them won't open.</value>
+    <comment>Warning on the Clean profiles question, on SPT 4.0/4.1 where items and traders are found too</comment>
+  </data>
   <data name="ProfileClean_Lead" xml:space="preserve">
     <value>Do you want to clean them?</value>
     <comment>Question on the Clean profiles window</comment>
@@ -12659,6 +12663,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="ProfileClean_NothingFound" xml:space="preserve">
     <value>No profile holds skills or bot roles from mods that are gone.</value>
     <comment>Status line when no profile needs cleaning</comment>
+  </data>
+  <data name="ProfileClean_NothingFoundItems" xml:space="preserve">
+    <value>No profile holds anything from mods that are off or gone.</value>
+    <comment>Status line when no profile needs cleaning, on SPT 4.0/4.1</comment>
   </data>
   <data name="ProfileClean_CantCheck" xml:space="preserve">
     <value>SPT's own list of skills and bot roles couldn't be read, so the profiles weren't checked.</value>
@@ -12935,6 +12943,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
   <data name="Help_Diagnose_CleanProfiles_Note" xml:space="preserve">
     <value>Items and traders from mods that are gone are left to SPT's own clean-up - {0}.</value>
     <comment>Help note. {0} Let SPT clean the profile.</comment>
+  </data>
+  <data name="Help_Diagnose_CleanProfiles_NoteKept" xml:space="preserve">
+    <value>On SPT 4.0 and 4.1 it also finds items and traders from mods that are off or gone, and what comes out is kept.</value>
+    <comment>Help note on Clean profiles, on SPT 4.0/4.1</comment>
   </data>
   <data name="Help_Diagnose_CleanProfiles_Keywords" xml:space="preserve">
     <value>clean profile, profile won't open, unknown skill, mod removed by hand, broken profile</value>

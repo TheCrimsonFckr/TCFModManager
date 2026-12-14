@@ -3470,9 +3470,11 @@ internal static class Strings
     internal static string ProfileKept_NothingFound => LocalizationService.Get("ProfileKept_NothingFound");
     internal static string ProfileClean_Title => LocalizationService.Get("ProfileClean_Title");
     internal static string ProfileClean_FoundWarning => LocalizationService.Get("ProfileClean_FoundWarning");
+    internal static string ProfileClean_FoundWarningItems => LocalizationService.Get("ProfileClean_FoundWarningItems");
     internal static string ProfileClean_Lead => LocalizationService.Get("ProfileClean_Lead");
     internal static string ProfileClean_Clean => LocalizationService.Get("ProfileClean_Clean");
     internal static string ProfileClean_NothingFound => LocalizationService.Get("ProfileClean_NothingFound");
+    internal static string ProfileClean_NothingFoundItems => LocalizationService.Get("ProfileClean_NothingFoundItems");
     internal static string ProfileClean_CantCheck => LocalizationService.Get("ProfileClean_CantCheck");
     internal static string ProfileClean_NoneTicked => LocalizationService.Get("ProfileClean_NoneTicked");
     internal static string ProfileClean_Done(int count, params object?[] values) =>
@@ -3541,6 +3543,7 @@ internal static class Strings
     internal static string Help_Diagnose_CleanProfiles_Step1 => LocalizationService.Get("Help_Diagnose_CleanProfiles_Step1");
     internal static string Help_Diagnose_CleanProfiles_Step2 => LocalizationService.Get("Help_Diagnose_CleanProfiles_Step2");
     internal static string Help_Diagnose_CleanProfiles_Note => LocalizationService.Get("Help_Diagnose_CleanProfiles_Note");
+    internal static string Help_Diagnose_CleanProfiles_NoteKept => LocalizationService.Get("Help_Diagnose_CleanProfiles_NoteKept");
     internal static string Help_Diagnose_CleanProfiles_Keywords => LocalizationService.Get("Help_Diagnose_CleanProfiles_Keywords");
     internal static string Diagnose_Title_ServerStopped => LocalizationService.Get("Diagnose_Title_ServerStopped");
     internal static string Diagnose_Body_ServerStoppedFormat => LocalizationService.Get("Diagnose_Body_ServerStoppedFormat");

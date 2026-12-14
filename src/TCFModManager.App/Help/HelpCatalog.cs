@@ -651,7 +651,7 @@ internal static class HelpCatalog
             Topic("diagnose.cleanprofiles", () => Strings.Help_Diagnose_CleanProfiles_Title,
                 Step(() => Strings.Help_Diagnose_CleanProfiles_Step1, () => Strings.Nav_Diagnose, () => Strings.Diagnose_CleanProfiles),
                 Step(() => Strings.Help_Diagnose_CleanProfiles_Step2, () => Strings.ProfileClean_Clean))
-                .WithNote(() => Strings.Help_Diagnose_CleanProfiles_Note, () => Strings.ProfileFix_TurnOn)
+                .WithNote(() => ProfileCleanOffer.KeepsContent() ? Strings.Help_Diagnose_CleanProfiles_NoteKept : Strings.Help_Diagnose_CleanProfiles_Note, () => Strings.ProfileFix_TurnOn)
                 .WithKeywords(() => Strings.Help_Diagnose_CleanProfiles_Keywords),
         ]),
 

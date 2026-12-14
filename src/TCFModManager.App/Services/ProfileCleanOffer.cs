@@ -176,6 +176,59 @@ internal sealed partial class ProfileCleanOffer
         }
     });
 
+    //
+    // OPEN-97: the one clean-up window for what profiles hold from mods that are off or gone - from
+    // Diagnose and from the Installed and Profile warnings. The sentence for the status line, or null.
+    //
+    public static async Task<string?> AskAndCleanAsync(string installPath, Action<bool> busy, Action<string?> say)
+    {
+        if (!await SptInUsePrompt.ClearAsync(installPath, ModInstallAction.CleanProfiles)) return null;
+
+        busy(true);
+        say(Strings.ProfileItems_Checking);
+        ProfileCleanOffer? offer;
+        try
+        {
+            offer = await ForWhatIsGoneAsync(installPath);
+        }
+        finally
+        {
+            busy(false);
+        }
+
+        if (offer is null) return Strings.ProfileClean_CantCheck;
+        if (offer.Picks.Count == 0) return offer.Keeps ? Strings.ProfileClean_NothingFoundItems : Strings.ProfileClean_NothingFound;
+
+        say(null);
+        if (AskWindow.Show(new AskRequest
+            {
+                Title = Strings.ProfileClean_Title,
+                Warning = offer.Keeps ? Strings.ProfileClean_FoundWarningItems : Strings.ProfileClean_FoundWarning,
+                Lead = Strings.ProfileClean_Lead,
+                Sections = offer.Sections,
+                Picks = offer.PickList,
+                Detail = offer.Notes,
+                First = Strings.ProfileClean_Clean,
+                Default = AskChoice.Cancel,
+            }) != AskChoice.First)
+        {
+            return null;
+        }
+
+        if (ModInstallService.RunningBlockers(installPath) is { Count: > 0 } started)
+            return ModInstallProblems.InstallInUse(started, ModInstallAction.CleanProfiles);
+
+        busy(true);
+        try
+        {
+            return await offer.CleanAsync() ?? Strings.ProfileClean_NoneTicked;
+        }
+        finally
+        {
+            busy(false);
+        }
+    }
+
     public string? AddingNote => AddingValues.Count == 0
         ? null
         : LocalizationService.Text(Removing ? Strings.ServerValues_RemoveNoteFormat : Strings.ServerValues_NoteFormat, TextLists.Join(AddingValues));
