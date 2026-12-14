@@ -10477,10 +10477,10 @@
     <value>Ваши профили используют эти моды</value>
   </data>
   <data name="ProfileItems_Intro" xml:space="preserve">
-    <value>В некоторых ваших профилях есть то, что добавляют эти моды. Без мода SPT может не загрузить такой профиль.</value>
+    <value>В некоторых профилях есть содержимое этих модов, и без них они могут не загрузиться.</value>
   </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
-    <value>Профили с содержимым этих модов:</value>
+    <value>Затронутые профили:</value>
   </data>
   <data name="ProfileItems_LineFormat" xml:space="preserve">
     <value>{0} - {1}: {2}</value>
@@ -10663,7 +10663,7 @@
     <value>{0} добавляет на сервер собственные значения, например навыки. После удаления мода сервер не сможет загрузить профиль, в котором они есть.</value>
   </data>
   <data name="ProfileClean_Heading" xml:space="preserve">
-    <value>Очистить эти профили, когда моды будут убраны</value>
+    <value>Затем очистить эти профили</value>
   </data>
   <data name="ProfileClean_HeadingNow" xml:space="preserve">
     <value>Очистить эти профили</value>
@@ -13384,10 +13384,10 @@
     <value>редакция, версия, вариант, одиночная, онлайн, кооператив, fika, офлайн, liveraid</value>
   </data>
   <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
-    <value>В некоторых ваших профилях есть то, что добавляют эти моды. SPT хранит это, пока мод выключен, и возвращает, когда он снова появится.</value>
+    <value>В некоторых профилях есть содержимое этих модов. SPT хранит его до возвращения мода.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Из отмеченных профилей это будет убрано, чтобы они открывались. Убранное сохраняется, и его предложат вернуть, если мод вернётся.</value>
+    <value>Убирает это, чтобы профиль открывался. Убранное сохраняется, и его предложат вернуть, если мод вернётся.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>В некоторых ваших профилях есть содержимое модов, которые выключены или удалены.</value>

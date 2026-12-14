@@ -10093,10 +10093,10 @@ Les détails sont dans le journal :
     <value>Vos profils utilisent ces mods</value>
   </data>
   <data name="ProfileItems_Intro" xml:space="preserve">
-    <value>Certains de vos profils contiennent des éléments ajoutés par ces mods. Sans le mod, SPT risque de ne pas charger ce profil.</value>
+    <value>Certains profils contiennent des éléments de ces mods et risquent de ne pas se charger sans eux.</value>
   </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
-    <value>Profils contenant des éléments de ces mods :</value>
+    <value>Profils concernés :</value>
   </data>
   <data name="ProfileItems_LineFormat" xml:space="preserve">
     <value>{0} - {1} : {2}</value>
@@ -10123,7 +10123,7 @@ Les détails sont dans le journal :
     <value>Appliquer quand même</value>
   </data>
   <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Voulez-vous quand même continuer ?</value>
+    <value>Continuer quand même ?</value>
   </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Marchand : {0}</value>
@@ -10255,7 +10255,7 @@ Les détails sont dans le journal :
     <value>{0} ajoute ses propres valeurs au serveur, comme des compétences. Une fois le mod supprimé, le serveur ne peut plus charger un profil qui les contient.</value>
   </data>
   <data name="ProfileClean_Heading" xml:space="preserve">
-    <value>Nettoyer ces profils une fois les mods partis</value>
+    <value>Nettoyer ces profils ensuite</value>
   </data>
   <data name="ProfileClean_HeadingNow" xml:space="preserve">
     <value>Nettoyer ces profils</value>
@@ -12866,10 +12866,10 @@ Cliquez pour les afficher.</value>
     <value>édition, variante, single, online, solo, coop, fika, hors ligne, liveraid</value>
   </data>
   <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
-    <value>Certains de vos profils contiennent des éléments ajoutés par ces mods. SPT les conserve tant que le mod est désactivé et les rend à son retour.</value>
+    <value>Certains profils contiennent des éléments de ces mods. SPT les conserve jusqu'au retour du mod.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Ces éléments sont retirés des profils cochés pour qu'ils s'ouvrent encore. Ce qui est retiré est conservé, et proposé à nouveau si le mod revient.</value>
+    <value>Retire ces éléments pour que le profil s'ouvre encore. Ils sont conservés et proposés à nouveau si le mod revient.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>Certains de vos profils contiennent des éléments de mods désactivés ou supprimés.</value>

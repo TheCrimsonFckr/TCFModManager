@@ -10093,10 +10093,10 @@ Die Details stehen im Log:
     <value>Deine Profile nutzen diese Mods</value>
   </data>
   <data name="ProfileItems_Intro" xml:space="preserve">
-    <value>Einige deiner Profile enthalten Dinge, die diese Mods hinzufügen. Ohne die Mod lädt SPT das Profil vielleicht nicht.</value>
+    <value>Einige Profile enthalten Dinge aus diesen Mods und laden ohne sie vielleicht nicht.</value>
   </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
-    <value>Profile mit Dingen aus diesen Mods:</value>
+    <value>Betroffene Profile:</value>
   </data>
   <data name="ProfileItems_LineFormat" xml:space="preserve">
     <value>{0} - {1}: {2}</value>
@@ -10123,7 +10123,7 @@ Die Details stehen im Log:
     <value>Trotzdem anwenden</value>
   </data>
   <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Möchtest du trotzdem fortfahren?</value>
+    <value>Trotzdem fortfahren?</value>
   </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Händler: {0}</value>
@@ -10255,7 +10255,7 @@ Die Details stehen im Log:
     <value>{0} fügt dem Server eigene Werte hinzu, etwa Fertigkeiten. Nach dem Entfernen kann der Server ein Profil, das sie enthält, nicht mehr laden.</value>
   </data>
   <data name="ProfileClean_Heading" xml:space="preserve">
-    <value>Diese Profile bereinigen, sobald die Mods weg sind</value>
+    <value>Diese Profile danach bereinigen</value>
   </data>
   <data name="ProfileClean_HeadingNow" xml:space="preserve">
     <value>Diese Profile bereinigen</value>
@@ -12866,10 +12866,10 @@ Klicken, um sie anzuzeigen.</value>
     <value>Ausgabe, Edition, Variante, Single, Online, Solo, Koop, Fika, Offline, LiveRaid</value>
   </data>
   <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
-    <value>Einige deiner Profile enthalten Dinge, die diese Mods hinzufügen. SPT bewahrt sie auf, solange die Mod aus ist, und gibt sie zurück, wenn sie wiederkommt.</value>
+    <value>Einige Profile enthalten Dinge aus diesen Mods. SPT bewahrt sie auf, bis die Mod zurückkommt.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Aus angehakten Profilen wird das entfernt, damit sie sich weiter öffnen lassen. Was entfernt wird, wird aufbewahrt und wieder angeboten, wenn die Mod zurückkommt.</value>
+    <value>Entfernt diese Dinge, damit sich das Profil weiter öffnen lässt. Sie werden aufbewahrt und wieder angeboten, wenn die Mod zurückkommt.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>Einige deiner Profile enthalten Dinge von Mods, die aus oder weg sind.</value>

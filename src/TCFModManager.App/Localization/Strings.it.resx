@@ -10093,10 +10093,10 @@ I dettagli sono nel log:
     <value>I tuoi profili usano queste mod</value>
   </data>
   <data name="ProfileItems_Intro" xml:space="preserve">
-    <value>Alcuni dei tuoi profili contengono elementi aggiunti da queste mod. Senza la mod, SPT potrebbe non caricare quel profilo.</value>
+    <value>Alcuni profili contengono elementi di queste mod e potrebbero non caricarsi senza di esse.</value>
   </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
-    <value>Profili con elementi di queste mod:</value>
+    <value>Profili interessati:</value>
   </data>
   <data name="ProfileItems_LineFormat" xml:space="preserve">
     <value>{0} - {1}: {2}</value>
@@ -10123,7 +10123,7 @@ I dettagli sono nel log:
     <value>Applica comunque</value>
   </data>
   <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Vuoi procedere comunque?</value>
+    <value>Procedere comunque?</value>
   </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Commerciante: {0}</value>
@@ -10255,7 +10255,7 @@ I dettagli sono nel log:
     <value>{0} aggiunge al server valori propri, come abilità. Una volta rimossa, il server non può caricare un profilo che li contiene.</value>
   </data>
   <data name="ProfileClean_Heading" xml:space="preserve">
-    <value>Pulisci questi profili una volta tolte le mod</value>
+    <value>Pulisci questi profili dopo</value>
   </data>
   <data name="ProfileClean_HeadingNow" xml:space="preserve">
     <value>Pulisci questi profili</value>
@@ -12866,10 +12866,10 @@ Fai clic per mostrarle.</value>
     <value>edizione, variante, single, online, singolo, cooperativa, coop, fika, offline, liveraid</value>
   </data>
   <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
-    <value>Alcuni dei tuoi profili contengono elementi aggiunti da queste mod. SPT li conserva mentre la mod è disattivata e li restituisce quando torna.</value>
+    <value>Alcuni profili contengono elementi di queste mod. SPT li conserva finché la mod non torna.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Dai profili spuntati vengono tolti questi elementi, così si aprono ancora. Ciò che viene tolto è conservato, e riproposto se la mod torna.</value>
+    <value>Toglie questi elementi così il profilo si apre ancora. Vengono conservati e riproposti se la mod torna.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>Alcuni dei tuoi profili contengono elementi di mod disattivate o rimosse.</value>

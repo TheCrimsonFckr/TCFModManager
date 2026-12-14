@@ -5,8 +5,10 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:local="clr-namespace:TCFModManager.App.Views"
     Width="520"
+    MinWidth="420"
+    MinHeight="220"
     SizeToContent="Height"
-    ResizeMode="NoResize"
+    ResizeMode="CanResize"
     ShowInTaskbar="False"
     ExtendsContentIntoTitleBar="True"
     TextOptions.TextFormattingMode="Display"
@@ -129,12 +131,13 @@
             ShowMaximize="False" />
 
         <ScrollViewer
+            x:Name="Body"
             Grid.Row="1"
             MaxHeight="480"
-            Margin="24,12,24,0"
+            Margin="24,12,8,0"
             VerticalAlignment="Top"
             VerticalScrollBarVisibility="Auto">
-            <StackPanel>
+            <StackPanel Margin="0,0,16,0">
                 <Grid x:Name="WarningRow" Margin="0,0,0,12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />

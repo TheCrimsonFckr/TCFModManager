@@ -137,6 +137,12 @@ public partial class AskWindow : FluentWindow
         }
 
         Loaded += (_, _) => ButtonFor(request.Default)?.Focus();
+        ContentRendered += (_, _) =>
+        {
+            SizeToContent = SizeToContent.Manual;
+            Body.ClearValue(MaxHeightProperty);
+            Body.VerticalAlignment = VerticalAlignment.Stretch;
+        };
         PreviewKeyDown += OnPreviewKeyDown;
     }
 

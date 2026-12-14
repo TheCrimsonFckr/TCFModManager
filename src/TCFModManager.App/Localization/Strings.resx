@@ -12313,15 +12313,15 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Title of the warning when profiles hold items or traders from mods about to be removed or disabled</comment>
   </data>
   <data name="ProfileItems_Intro" xml:space="preserve">
-    <value>Some of your profiles hold things these mods add. Without the mod, SPT may not load that profile.</value>
+    <value>Some profiles hold things from these mods and may not load without them.</value>
     <comment>Warning band text above the list of profiles</comment>
   </data>
   <data name="ProfileItems_IntroSptKeeps" xml:space="preserve">
-    <value>Some of your profiles hold things these mods add. SPT keeps them while the mod is off and gives them back when it returns.</value>
+    <value>Some profiles hold things from these mods. SPT keeps them until the mod returns.</value>
     <comment>Warning before mods go, on SPT 5.0, which keeps a missing mod's content in the profile itself</comment>
   </data>
   <data name="ProfileItems_Heading" xml:space="preserve">
-    <value>Profiles holding things from these mods:</value>
+    <value>Profiles affected:</value>
     <comment>Section heading over lines like 'Main - Some Weapon Pack: 71 items'</comment>
   </data>
   <data name="ProfileItems_LineFormat" xml:space="preserve">
@@ -12357,7 +12357,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Button on the profile warning when applying a mod list</comment>
   </data>
   <data name="ProfileItems_Lead" xml:space="preserve">
-    <value>Do you still want to go ahead?</value>
+    <value>Go ahead anyway?</value>
     <comment>Question on the profile warning before disabling mods or applying a mod list</comment>
   </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
@@ -12533,7 +12533,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Note before removing a mod that adds its own values to the server (an SPT 4.1 enum prepatch). {0}: the mod's name, or several.</comment>
   </data>
   <data name="ProfileClean_Heading" xml:space="preserve">
-    <value>Clean these profiles once the mods have gone</value>
+    <value>Clean these profiles afterwards</value>
     <comment>Heading over the tick list of profiles to clean, in the question before mods are disabled, removed or a mod list is applied</comment>
   </data>
   <data name="ProfileClean_HeadingNow" xml:space="preserve">
@@ -12545,7 +12545,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Explains the tick list of profiles to clean</comment>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Ticked profiles have these taken out so they still open. What comes out is kept, and offered back if the mod returns.</value>
+    <value>Takes those things out so the profile still opens. They're kept and offered back if the mod returns.</value>
     <comment>Explains the tick list of profiles to clean, on SPT 4.0/4.1 where what comes out is kept in the profile</comment>
   </data>
   <data name="ProfileClean_SkillsFormat" xml:space="preserve">
