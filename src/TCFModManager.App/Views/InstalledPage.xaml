@@ -389,6 +389,25 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,4">
+        <!-- OPEN-97: profiles holding what mods that are off or gone left in them. -->
+        <Border
+            Margin="0,0,0,12"
+            Style="{StaticResource WarningBanner}"
+            Visibility="{Binding HasProfileLeftovers, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <ui:Button
+                    DockPanel.Dock="Right"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    Appearance="Transparent"
+                    Foreground="{StaticResource WarningBannerForeground}"
+                    FontWeight="SemiBold"
+                    Content="{loc:Str Installed_LeftoversClean}"
+                    Icon="{ui:SymbolIcon Broom24}"
+                    Command="{Binding CleanProfileLeftoversCommand}" />
+                <TextBlock Style="{StaticResource WarningBannerText}" Text="{loc:Str Installed_LeftoversWarning}" />
+            </DockPanel>
+        </Border>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -430,28 +449,6 @@
 
             <DockPanel Grid.Column="1" LastChildFill="True">
             <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
-                <!-- OPEN-97: profiles holding what mods that are off or gone left in them. -->
-                <StackPanel
-                    Margin="0,0,8,4"
-                    Orientation="Horizontal"
-                    Visibility="{Binding HasProfileLeftovers, Converter={StaticResource BoolToVis}}">
-                    <ui:SymbolIcon
-                        Margin="0,0,6,0"
-                        VerticalAlignment="Center"
-                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                        Symbol="Warning20" />
-                    <TextBlock
-                        Margin="0,0,8,0"
-                        VerticalAlignment="Center"
-                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                        Text="{loc:Str Installed_LeftoversWarning}"
-                        TextWrapping="Wrap" />
-                    <ui:Button
-                        Content="{loc:Str Installed_LeftoversClean}"
-                        Icon="{ui:SymbolIcon Broom24}"
-                        Command="{Binding CleanProfileLeftoversCommand}" />
-                </StackPanel>
-
                 <!-- "N conflicts - see Dependencies and Conflicts" (OPEN-11), shown only when there are any. -->
                 <ui:Button
                     Margin="0,0,8,4"

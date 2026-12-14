@@ -576,6 +576,22 @@
                 </Style.Triggers>
             </Style>
 
+            <!-- OPEN-97: a full-width amber banner with dark text, the same in every theme. -->
+            <SolidColorBrush x:Key="WarningBannerBackground" Color="#FFC72C" />
+            <SolidColorBrush x:Key="WarningBannerForeground" Color="#1B1B1B" />
+            <Style x:Key="WarningBanner" TargetType="Border">
+                <Setter Property="Padding" Value="16,10" />
+                <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+                <Setter Property="Background" Value="{StaticResource WarningBannerBackground}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource WarningBannerForeground}" />
+            </Style>
+            <Style x:Key="WarningBannerText" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource WarningBannerForeground}" />
+            </Style>
+
             <!-- One active filter above the results on Installed and Browse - see ActiveFilterPill. -->
             <Style x:Key="FilterPill" TargetType="Border">
                 <!-- The same height as the Clear filters button beside the pills (FilterPillButton). -->
