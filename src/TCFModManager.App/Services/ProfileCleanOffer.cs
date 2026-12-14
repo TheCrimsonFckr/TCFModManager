@@ -18,6 +18,7 @@ internal sealed partial class ProfileCleanOffer
 
     private string? _installPath;
     private ProfileCleanTargets? _targets;
+    private IReadOnlyList<KeptMod>? _keep;
     private bool _now;
 
     public IReadOnlyList<ProfileLoss> Losses { get; private init; } = [];
@@ -35,6 +36,11 @@ internal sealed partial class ProfileCleanOffer
     public SptProfileFixKind SptFixKind { get; private init; }
 
     private bool IsPurge => SptFixKind == SptProfileFixKind.PurgeDisabledModdedContent;
+
+    public bool Keeps => _keep is not null;
+
+    private static bool KeepsContent() =>
+        !(ModListService.InstalledSptLine() is { Major: >= 5 });
 
     public bool IsEmpty => Losses.Count == 0 && AddingValues.Count == 0 && Picks.Count == 0;
 
@@ -85,6 +91,7 @@ internal sealed partial class ProfileCleanOffer
                 {
                     _installPath = installPath,
                     _targets = targets,
+                    _keep = KeepsContent() ? KeptMods(mods, losses, cleanable) : null,
                     Losses = losses,
                     AddingValues = [.. byMod.Select(m => m.Mod).Distinct()],
                     CantClean = [.. byMod
@@ -133,6 +140,7 @@ internal sealed partial class ProfileCleanOffer
             {
                 _installPath = installPath,
                 _targets = targets,
+                _keep = KeepsContent() ? [] : null,
                 _now = true,
                 Picks = [.. plans.Select(p => new AskPick { Text = p.ProfileName, Detail = Describe(p.Things), Tag = p })],
                 TurnsOnSptFix = plans.Count > 0 && ProfileFixActions.StateFor(installPath) == SptProfileFixState.Off,
@@ -183,7 +191,8 @@ internal sealed partial class ProfileCleanOffer
         {
             var turnedOn = TurnsOnSptFix && SptProfileFixes.ConfigPath(installPath) is { } config
                 && SptProfileFixes.TurnOn(config) == SptProfileFixOutcome.TurnedOn;
-            return (ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups), turnedOn);
+            var keep = _keep is { } mods ? new ProfileKeep(mods, DateTimeOffset.UtcNow) : null;
+            return (ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups, keep), turnedOn);
         });
 
         if (result.Failure is null && result.Cleaned.Count > 0) ShowReport(result.Cleaned, turnedOn);
@@ -195,6 +204,24 @@ internal sealed partial class ProfileCleanOffer
             _ => LocalizationService.Text(Strings.ProfileClean_FailedFormat, result.FailedProfile ?? string.Empty),
         };
     }
+
+    private static IReadOnlyList<KeptMod> KeptMods(
+        IReadOnlyList<(string Mod, IReadOnlyList<string> Guids)> mods, IReadOnlyList<ProfileLoss> losses, IReadOnlyList<PrepatchValue> cleanable) =>
+        [.. mods
+            .GroupBy(m => m.Mod, StringComparer.Ordinal)
+            .Select(g =>
+            {
+                var guids = g.SelectMany(m => m.Guids).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                return new KeptMod(
+                    g.Key,
+                    guids,
+                    losses.Where(l => l.ModName == g.Key).SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal),
+                    cleanable
+                        .Where(v => v.EnumType == ProfileCleaner.SkillTypes && guids.Contains(v.Guid, StringComparer.OrdinalIgnoreCase))
+                        .Select(v => v.Name)
+                        .ToHashSet(StringComparer.Ordinal));
+            })
+            .Where(m => m.Ids.Count > 0 || m.Skills.Count > 0)];
 
     // What went from each profile, a line per profile opening to every skill, bot role, trader and item.
     private void ShowReport(IReadOnlyList<ProfileCleanPlan> cleaned, bool turnedOn)
