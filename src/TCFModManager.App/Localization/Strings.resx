@@ -12628,6 +12628,18 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Take skills and bot roles from mods that are gone out of your profiles</value>
     <comment>Tooltip on the Clean profiles button</comment>
   </data>
+  <data name="Diagnose_PutBackKept" xml:space="preserve">
+    <value>Put back kept content</value>
+    <comment>Diagnose profile card button (OPEN-96)</comment>
+  </data>
+  <data name="Diagnose_PutBackKeptToolTip" xml:space="preserve">
+    <value>Put back what a profile clean kept</value>
+    <comment>Tooltip of the Put back kept content button</comment>
+  </data>
+  <data name="ProfileKept_NothingFound" xml:space="preserve">
+    <value>No profile holds kept content.</value>
+    <comment>Status when no profile holds anything a clean kept</comment>
+  </data>
   <data name="ProfileClean_Title" xml:space="preserve">
     <value>Clean profiles</value>
     <comment>Title of the Clean profiles question</comment>

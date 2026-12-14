@@ -373,6 +373,51 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
     }
 
     //
+    // OPEN-96: what profile cleans kept, offered back whatever mod it came from.
+    //
+    [RelayCommand]
+    private async Task PutBackKeptContentAsync()
+    {
+        var installPath = AppServices.SptEnvironment.InstallPath;
+        if (string.IsNullOrWhiteSpace(installPath))
+        {
+            StatusMessage = AppMessages.NoSptInstallFolder;
+            return;
+        }
+
+        if (!await SptInUsePrompt.ClearAsync(installPath, ModInstallAction.PutBackProfiles)) return;
+
+        IsBusy = true;
+        StatusMessage = Strings.ProfileItems_Checking;
+        ProfileKeptOffer offer;
+        try
+        {
+            offer = await ProfileKeptOffer.AllAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        if (offer.IsEmpty)
+        {
+            StatusMessage = Strings.ProfileKept_NothingFound;
+            return;
+        }
+
+        StatusMessage = null;
+        IsBusy = true;
+        try
+        {
+            StatusMessage = await offer.OfferAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    //
     // OPEN-73: the server's, the game's and BepInEx's logs to the Recycle Bin, then read again.
     //
     [RelayCommand]

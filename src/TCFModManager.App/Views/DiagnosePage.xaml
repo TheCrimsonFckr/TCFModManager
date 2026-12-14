@@ -530,6 +530,13 @@
                                             Visibility="{Binding OfferProfileClean, Converter={StaticResource BoolToVisibility}}"
                                             Command="{Binding DataContext.CleanProfilesCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
                                         <ui:Button
+                                            Margin="0,0,8,0"
+                                            Content="{loc:Str Diagnose_PutBackKept}"
+                                            Icon="{ui:SymbolIcon ArrowUndo24}"
+                                            ToolTip="{loc:Str Diagnose_PutBackKeptToolTip}"
+                                            Visibility="{Binding OfferProfileClean, Converter={StaticResource BoolToVisibility}}"
+                                            Command="{Binding DataContext.PutBackKeptContentCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+                                        <ui:Button
                                             Appearance="Transparent"
                                             Content="{loc:Str Diagnose_OpenLog}"
                                             Icon="{ui:SymbolIcon DocumentText24}"
