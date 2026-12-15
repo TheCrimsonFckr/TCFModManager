@@ -12,17 +12,20 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
-// One copy of the SPT profiles on the Options page.
+// One act's copies of the SPT profiles on the Options page (OPEN-99 D5), or one older whole-folder copy.
 public sealed class ProfileBackupRow(ProfileBackup backup)
 {
     public ProfileBackup Backup { get; } = backup;
 
     public string When => ClockText.DateAndTime(Backup.TakenAt);
 
-    public string Why => ProfileBackupsViewModel.Reason(Backup.Reason);
+    public string Why => ProfileBackupsViewModel.Why(Backup.Reason, Backup.Detail);
 
-    public string Detail => LocalizationService.Text(Strings.Profiles_DetailFormat,
-        Backup.Files, DownloadQueueItemViewModel.SizeLabel(Backup.Bytes));
+    public string Names => string.Join(", ", Backup.Copies.Select(c => c.ProfileName ?? c.ProfileId));
+
+    public string Detail => Backup.IsWholeFolder
+        ? LocalizationService.Text(Strings.Profiles_WholeFolderDetailFormat, Backup.Files, DownloadQueueItemViewModel.SizeLabel(Backup.Bytes))
+        : LocalizationService.Text(Strings.Profiles_ActDetailFormat, Names, DownloadQueueItemViewModel.SizeLabel(Backup.Bytes));
 }
 
 //
@@ -157,8 +160,10 @@ public sealed partial class ProfileBackupsViewModel : LocalizedViewModel
         if (AskWindow.Show(new AskRequest
             {
                 Title = Strings.Profiles_RestoreQuestionTitle,
-                Lead = LocalizationService.Text(Strings.Profiles_RestoreLeadFormat, row.When, row.Why),
-                Detail = [Strings.Profiles_RestoreDetail],
+                Lead = row.Backup.IsWholeFolder
+                    ? LocalizationService.Text(Strings.Profiles_RestoreLeadFormat, row.When, row.Why)
+                    : LocalizationService.Text(Strings.Profiles_RestoreActLeadFormat, row.Names, row.When, row.Why),
+                Detail = [row.Backup.IsWholeFolder ? Strings.Profiles_RestoreDetail : Strings.Profiles_RestoreActDetail],
                 First = Strings.Profiles_Restore,
             }) != AskChoice.First) return;
 

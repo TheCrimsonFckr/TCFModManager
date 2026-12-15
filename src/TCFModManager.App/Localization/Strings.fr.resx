@@ -7172,9 +7172,6 @@ Voir Dépendances et conflits.</value>
   <data name="Profiles_Empty" xml:space="preserve">
     <value>Aucune copie pour l'instant.</value>
   </data>
-  <data name="Profiles_DetailFormat" xml:space="preserve">
-    <value>Fichiers : {0} - {1}</value>
-  </data>
   <data name="Profiles_Restore" xml:space="preserve">
     <value>Remettre</value>
   </data>

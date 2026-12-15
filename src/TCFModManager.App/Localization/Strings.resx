@@ -9017,20 +9017,16 @@ See Dependencies and Conflicts.</value>
     <comment>Options card heading: copies of the SPT profiles (OPEN-12 F4).</comment>
   </data>
   <data name="Profiles_SummaryFormat" xml:space="preserve">
-    <value>Your SPT profiles are copied before mods change, so one that stops loading can be put back. The last {0} are kept.</value>
+    <value>Your SPT profiles are copied before mods change, so one that stops loading can be put back. The last {0} of each profile are kept.</value>
     <comment>The line on show on the Options card. {0} is how many copies are kept. The full explanation (Profiles_DescriptionFormat) is the card's tooltip.</comment>
   </data>
   <data name="Profiles_DescriptionFormat" xml:space="preserve">
-    <value>A copy of your SPT profiles (user\profiles) is taken before the app installs, updates, removes, disables or enables mods, or applies a mod list - whenever the profiles have changed since the last copy. Removing a mod can leave a profile holding items SPT no longer knows, and then it won't load; putting back a copy from before brings your character back. The last {0} copies are kept.</value>
+    <value>Each SPT profile (user\profiles) is copied before the app installs, updates, removes, disables or enables mods, or applies a mod list - whenever it has changed since its last copy. Removing a mod can leave a profile holding items SPT no longer knows, and then it won't load; putting back a copy from before brings your character back. Here, each change is listed with every profile it copied; to put back one profile, use Backups on the Profile page. The last {0} copies of each profile are kept.</value>
     <comment>Tooltip on the Options card. {0} is how many copies are kept.</comment>
   </data>
   <data name="Profiles_Empty" xml:space="preserve">
     <value>No copies yet.</value>
     <comment>Profile backups card with nothing in it.</comment>
-  </data>
-  <data name="Profiles_DetailFormat" xml:space="preserve">
-    <value>Files: {0} - {1}</value>
-    <comment>Under a copy: {0} how many files, {1} its size.</comment>
   </data>
   <data name="Profiles_Restore" xml:space="preserve">
     <value>Restore</value>
@@ -16028,5 +16024,21 @@ Click to show them.</value>
   <data name="ProfileBackups_RestoredFormat" xml:space="preserve">
     <value>{0} is back to how it was on {1}.</value>
     <comment>{0} profile, {1} date and time.</comment>
+  </data>
+  <data name="Profiles_ActDetailFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+    <comment>Options backup row: {0} the profiles copied, comma separated, {1} the size.</comment>
+  </data>
+  <data name="Profiles_WholeFolderDetailFormat" xml:space="preserve">
+    <value>Every profile ({0}) - {1}</value>
+    <comment>Options backup row for an older copy of the whole folder: {0} how many files, {1} the size.</comment>
+  </data>
+  <data name="Profiles_RestoreActLeadFormat" xml:space="preserve">
+    <value>{0} go back to how they were on {1} ({2}).</value>
+    <comment>{0} the profiles, comma separated, {1} date and time, {2} why the copy was taken.</comment>
+  </data>
+  <data name="Profiles_RestoreActDetail" xml:space="preserve">
+    <value>Only these profiles change. They're backed up first, so you can undo this.</value>
+    <comment>Under the restore question in Options.</comment>
   </data>
 </root>

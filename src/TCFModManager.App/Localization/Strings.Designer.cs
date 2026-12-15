@@ -2496,7 +2496,6 @@ internal static class Strings
     internal static string Profiles_SummaryFormat => LocalizationService.Get("Profiles_SummaryFormat");
     internal static string Profiles_DescriptionFormat => LocalizationService.Get("Profiles_DescriptionFormat");
     internal static string Profiles_Empty => LocalizationService.Get("Profiles_Empty");
-    internal static string Profiles_DetailFormat => LocalizationService.Get("Profiles_DetailFormat");
     internal static string Profiles_Restore => LocalizationService.Get("Profiles_Restore");
     internal static string Profiles_BackUpNow => LocalizationService.Get("Profiles_BackUpNow");
     internal static string Profiles_OpenFolder => LocalizationService.Get("Profiles_OpenFolder");
@@ -2513,6 +2512,10 @@ internal static class Strings
     internal static string Profiles_RestoreLeadFormat => LocalizationService.Get("Profiles_RestoreLeadFormat");
     internal static string Profiles_RestoreDetail => LocalizationService.Get("Profiles_RestoreDetail");
     internal static string Profiles_RestoredFormat => LocalizationService.Get("Profiles_RestoredFormat");
+    internal static string Profiles_ActDetailFormat => LocalizationService.Get("Profiles_ActDetailFormat");
+    internal static string Profiles_WholeFolderDetailFormat => LocalizationService.Get("Profiles_WholeFolderDetailFormat");
+    internal static string Profiles_RestoreActLeadFormat => LocalizationService.Get("Profiles_RestoreActLeadFormat");
+    internal static string Profiles_RestoreActDetail => LocalizationService.Get("Profiles_RestoreActDetail");
     internal static string Profiles_ReasonInstallFormat => LocalizationService.Get("Profiles_ReasonInstallFormat");
     internal static string Profiles_ReasonRemoveFormat => LocalizationService.Get("Profiles_ReasonRemoveFormat");
     internal static string Profiles_ReasonListFormat => LocalizationService.Get("Profiles_ReasonListFormat");

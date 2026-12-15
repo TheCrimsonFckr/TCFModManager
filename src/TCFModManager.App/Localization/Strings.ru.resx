@@ -7502,9 +7502,6 @@
   <data name="Profiles_Empty" xml:space="preserve">
     <value>Копий пока нет.</value>
   </data>
-  <data name="Profiles_DetailFormat" xml:space="preserve">
-    <value>Файлов: {0} - {1}</value>
-  </data>
   <data name="Profiles_Restore" xml:space="preserve">
     <value>Вернуть</value>
   </data>

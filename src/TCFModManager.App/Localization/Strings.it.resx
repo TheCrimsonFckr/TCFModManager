@@ -7172,9 +7172,6 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Profiles_Empty" xml:space="preserve">
     <value>Ancora nessuna copia.</value>
   </data>
-  <data name="Profiles_DetailFormat" xml:space="preserve">
-    <value>File: {0} - {1}</value>
-  </data>
   <data name="Profiles_Restore" xml:space="preserve">
     <value>Ripristina</value>
   </data>
