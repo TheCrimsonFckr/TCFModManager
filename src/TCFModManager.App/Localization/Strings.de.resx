@@ -7164,10 +7164,10 @@ Siehe Abhängigkeiten und Konflikte.</value>
     <value>SPT-Profil-Sicherungen</value>
   </data>
   <data name="Profiles_SummaryFormat" xml:space="preserve">
-    <value>Deine SPT-Profile werden kopiert, bevor sich Mods ändern, damit ein Profil, das nicht mehr lädt, zurückgespielt werden kann. Die letzten {0} werden behalten.</value>
+    <value>Deine SPT-Profile werden kopiert, bevor sich Mods ändern, damit ein Profil, das nicht mehr lädt, zurückgespielt werden kann. Von jedem Profil werden die letzten {0} behalten.</value>
   </data>
   <data name="Profiles_DescriptionFormat" xml:space="preserve">
-    <value>Eine Kopie deiner SPT-Profile (user\profiles) wird angelegt, bevor die App Mods installiert, aktualisiert, entfernt, deaktiviert oder aktiviert oder eine Modliste anwendet - immer dann, wenn sich die Profile seit der letzten Kopie geändert haben. Das Entfernen eines Mods kann ein Profil mit Gegenständen zurücklassen, die SPT nicht mehr kennt, und dann lädt es nicht; eine Kopie von vorher zurückzuspielen bringt deinen Charakter zurück. Die letzten {0} Kopien werden behalten.</value>
+    <value>Jedes SPT-Profil (user\profiles) wird kopiert, bevor die App Mods installiert, aktualisiert, entfernt, deaktiviert oder aktiviert oder eine Modliste anwendet - immer dann, wenn es sich seit seiner letzten Kopie geändert hat. Das Entfernen eines Mods kann ein Profil mit Gegenständen zurücklassen, die SPT nicht mehr kennt, und dann lädt es nicht; eine Kopie von vorher zurückzuspielen bringt deinen Charakter zurück. Hier steht jede Änderung mit allen Profilen, die sie kopiert hat; um ein einzelnes Profil zurückzuspielen, nutze Sicherungen auf der Profilseite. Von jedem Profil werden die letzten {0} Kopien behalten.</value>
   </data>
   <data name="Profiles_Empty" xml:space="preserve">
     <value>Noch keine Kopien.</value>
@@ -13098,5 +13098,80 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="Configs_SectionToggleToolTip" xml:space="preserve">
     <value>Diesen Abschnitt ein- oder ausblenden</value>
+  </data>
+  <data name="Profiles_ReasonInstallFormat" xml:space="preserve">
+    <value>Vor dem Installieren von {0}</value>
+  </data>
+  <data name="Profiles_ReasonRemoveFormat" xml:space="preserve">
+    <value>Vor dem Entfernen von {0}</value>
+  </data>
+  <data name="Profiles_ReasonListFormat" xml:space="preserve">
+    <value>Vor dem Anwenden von {0}</value>
+  </data>
+  <data name="Profiles_ReasonDisableFormat" xml:space="preserve">
+    <value>Vor dem Deaktivieren oder Aktivieren von {0}</value>
+  </data>
+  <data name="Profiles_ReasonRestoreFormat" xml:space="preserve">
+    <value>Vor dem Zurückspielen von {0}</value>
+  </data>
+  <data name="Profiles_ReasonWipeFormat" xml:space="preserve">
+    <value>Vor dem Zurücksetzen von {0}</value>
+  </data>
+  <data name="Profiles_ReasonProfileDeleteFormat" xml:space="preserve">
+    <value>Vor dem Löschen von {0}</value>
+  </data>
+  <data name="Profiles_ReasonCleanFormat" xml:space="preserve">
+    <value>Vor dem Bereinigen von {0}</value>
+  </data>
+  <data name="Profiles_ReasonPutBackFormat" xml:space="preserve">
+    <value>Vor dem Zurückholen von Aufbewahrtem in {0}</value>
+  </data>
+  <data name="ProfileBackups_Header" xml:space="preserve">
+    <value>Sicherungen</value>
+  </data>
+  <data name="ProfileBackups_HintFormat" xml:space="preserve">
+    <value>Kopien dieses Profils, angelegt bevor sich Mods ändern. Die letzten {0} werden behalten.</value>
+  </data>
+  <data name="ProfileBackups_Empty" xml:space="preserve">
+    <value>Noch keine Sicherungen dieses Profils.</value>
+  </data>
+  <data name="ProfileBackups_ShowAllFormat" xml:space="preserve">
+    <value>Alle anzeigen ({0})</value>
+  </data>
+  <data name="ProfileBackups_ShowFewer" xml:space="preserve">
+    <value>Weniger anzeigen</value>
+  </data>
+  <data name="ProfileBackups_WholeFolderFormat" xml:space="preserve">
+    <value>{0} - aus einer Sicherung aller Profile</value>
+  </data>
+  <data name="ProfileBackups_BackedUp" xml:space="preserve">
+    <value>Dieses Profil wurde gesichert.</value>
+  </data>
+  <data name="ProfileBackups_NotOnDisk" xml:space="preserve">
+    <value>Dieses Profil ist noch nicht gespeichert - der Server speichert es, sobald es gespielt wurde.</value>
+  </data>
+  <data name="ProfileBackups_RestoreTitle" xml:space="preserve">
+    <value>Dieses Profil zurückspielen?</value>
+  </data>
+  <data name="ProfileBackups_RestoreLeadFormat" xml:space="preserve">
+    <value>{0} wird auf den Stand vom {1} ({2}) zurückgesetzt.</value>
+  </data>
+  <data name="ProfileBackups_RestoreDetail" xml:space="preserve">
+    <value>Nur dieses Profil ändert sich. Es wird vorher gesichert, du kannst das also rückgängig machen.</value>
+  </data>
+  <data name="ProfileBackups_RestoredFormat" xml:space="preserve">
+    <value>{0} ist wieder auf dem Stand vom {1}.</value>
+  </data>
+  <data name="Profiles_ActDetailFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Profiles_WholeFolderDetailFormat" xml:space="preserve">
+    <value>Alle Profile ({0}) - {1}</value>
+  </data>
+  <data name="Profiles_RestoreActLeadFormat" xml:space="preserve">
+    <value>{0} werden auf den Stand vom {1} ({2}) zurückgesetzt.</value>
+  </data>
+  <data name="Profiles_RestoreActDetail" xml:space="preserve">
+    <value>Nur diese Profile ändern sich. Sie werden vorher gesichert, du kannst das also rückgängig machen.</value>
   </data>
 </root>

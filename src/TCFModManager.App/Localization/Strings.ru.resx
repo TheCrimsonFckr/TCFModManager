@@ -7494,10 +7494,10 @@
     <value>Резервные копии профилей SPT</value>
   </data>
   <data name="Profiles_SummaryFormat" xml:space="preserve">
-    <value>Профили SPT копируются перед изменением модов, чтобы профиль, который перестал загружаться, можно было вернуть. Хранятся последние {0} копий.</value>
+    <value>Профили SPT копируются перед изменением модов, чтобы профиль, который перестал загружаться, можно было вернуть. Для каждого профиля хранятся последние {0} копий.</value>
   </data>
   <data name="Profiles_DescriptionFormat" xml:space="preserve">
-    <value>Копия профилей SPT (user\profiles) делается перед тем, как приложение устанавливает, обновляет, удаляет, отключает или включает моды или применяет список модов, - всякий раз, когда профили изменились с последней копии. Удаление мода может оставить в профиле предметы, которых SPT больше не знает, и тогда он не загрузится; возврат копии, сделанной до этого, возвращает вашего персонажа. Хранятся последние {0} копий.</value>
+    <value>Каждый профиль SPT (user\profiles) копируется перед тем, как приложение устанавливает, обновляет, удаляет, отключает или включает моды или применяет список модов, - всякий раз, когда он изменился с последней копии. Удаление мода может оставить в профиле предметы, которых SPT больше не знает, и тогда он не загрузится; возврат копии, сделанной до этого, возвращает вашего персонажа. Здесь каждое изменение показано со всеми профилями, которые оно скопировало; чтобы вернуть один профиль, используйте «Резервные копии» на странице «Профиль». Для каждого профиля хранятся последние {0} копий.</value>
   </data>
   <data name="Profiles_Empty" xml:space="preserve">
     <value>Копий пока нет.</value>
@@ -13646,5 +13646,80 @@
   </data>
   <data name="Configs_SectionToggleToolTip" xml:space="preserve">
     <value>Показать или скрыть этот раздел</value>
+  </data>
+  <data name="Profiles_ReasonInstallFormat" xml:space="preserve">
+    <value>Перед установкой: {0}</value>
+  </data>
+  <data name="Profiles_ReasonRemoveFormat" xml:space="preserve">
+    <value>Перед удалением: {0}</value>
+  </data>
+  <data name="Profiles_ReasonListFormat" xml:space="preserve">
+    <value>Перед применением списка: {0}</value>
+  </data>
+  <data name="Profiles_ReasonDisableFormat" xml:space="preserve">
+    <value>Перед отключением или включением: {0}</value>
+  </data>
+  <data name="Profiles_ReasonRestoreFormat" xml:space="preserve">
+    <value>Перед возвратом: {0}</value>
+  </data>
+  <data name="Profiles_ReasonWipeFormat" xml:space="preserve">
+    <value>Перед сбросом: {0}</value>
+  </data>
+  <data name="Profiles_ReasonProfileDeleteFormat" xml:space="preserve">
+    <value>Перед удалением: {0}</value>
+  </data>
+  <data name="Profiles_ReasonCleanFormat" xml:space="preserve">
+    <value>Перед очисткой: {0}</value>
+  </data>
+  <data name="Profiles_ReasonPutBackFormat" xml:space="preserve">
+    <value>Перед возвратом сохранённого: {0}</value>
+  </data>
+  <data name="ProfileBackups_Header" xml:space="preserve">
+    <value>Резервные копии</value>
+  </data>
+  <data name="ProfileBackups_HintFormat" xml:space="preserve">
+    <value>Копии этого профиля, сделанные перед изменением модов. Хранятся последние {0} копий.</value>
+  </data>
+  <data name="ProfileBackups_Empty" xml:space="preserve">
+    <value>Копий этого профиля пока нет.</value>
+  </data>
+  <data name="ProfileBackups_ShowAllFormat" xml:space="preserve">
+    <value>Показать все ({0})</value>
+  </data>
+  <data name="ProfileBackups_ShowFewer" xml:space="preserve">
+    <value>Показать меньше</value>
+  </data>
+  <data name="ProfileBackups_WholeFolderFormat" xml:space="preserve">
+    <value>{0} - из копии всех профилей</value>
+  </data>
+  <data name="ProfileBackups_BackedUp" xml:space="preserve">
+    <value>Копия этого профиля создана.</value>
+  </data>
+  <data name="ProfileBackups_NotOnDisk" xml:space="preserve">
+    <value>Этот профиль ещё не сохранён - сервер сохранит его после первой игры.</value>
+  </data>
+  <data name="ProfileBackups_RestoreTitle" xml:space="preserve">
+    <value>Вернуть этот профиль?</value>
+  </data>
+  <data name="ProfileBackups_RestoreLeadFormat" xml:space="preserve">
+    <value>Профиль {0} вернётся к состоянию на {1} ({2}).</value>
+  </data>
+  <data name="ProfileBackups_RestoreDetail" xml:space="preserve">
+    <value>Меняется только этот профиль. Сначала он сохраняется, так что это можно отменить.</value>
+  </data>
+  <data name="ProfileBackups_RestoredFormat" xml:space="preserve">
+    <value>Профиль {0} возвращён к состоянию на {1}.</value>
+  </data>
+  <data name="Profiles_ActDetailFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Profiles_WholeFolderDetailFormat" xml:space="preserve">
+    <value>Все профили ({0}) - {1}</value>
+  </data>
+  <data name="Profiles_RestoreActLeadFormat" xml:space="preserve">
+    <value>Профили {0} вернутся к состоянию на {1} ({2}).</value>
+  </data>
+  <data name="Profiles_RestoreActDetail" xml:space="preserve">
+    <value>Меняются только эти профили. Сначала они сохраняются, так что это можно отменить.</value>
   </data>
 </root>
