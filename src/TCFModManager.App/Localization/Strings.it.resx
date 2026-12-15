@@ -10114,7 +10114,7 @@ I dettagli sono nel log:
     <value>{0} commercianti</value>
   </data>
   <data name="ProfileItems_Outro" xml:space="preserve">
-    <value>Se succede, riattiva la mod. Una copia dei tuoi profili di poco prima è nelle Opzioni, in Backup dei profili SPT.</value>
+    <value>Se uno non si carica, riattiva la mod o ripristina un backup.</value>
   </data>
   <data name="ProfileItems_DisableAnyway" xml:space="preserve">
     <value>Disattiva comunque</value>
@@ -10270,7 +10270,7 @@ I dettagli sono nel log:
     <value>{0} aggiunge anche valori che la pulizia non può togliere da un profilo ({1}). Per giocare un profilo che li contiene, riattiva la mod.</value>
   </data>
   <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
-    <value>La pulizia degli oggetti delle mod di SPT è attiva in core.json. A ogni avvio del server elimina da ogni profilo gli oggetti delle mod mancanti, senza conservare nulla. Ti consigliamo di disattivarla.</value>
+    <value>La pulizia di SPT è attiva in core.json. Elimina gli oggetti delle mod mancanti a ogni avvio del server - ti consigliamo di disattivarla.</value>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Non è stato possibile fare il backup dei profili, quindi nessuno è stato pulito.</value>
@@ -12866,7 +12866,7 @@ Fai clic per mostrarle.</value>
     <value>Alcuni profili contengono elementi di queste mod. SPT li conserva finché la mod non torna.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Toglie questi elementi così il profilo si apre ancora. Vengono conservati e riproposti se la mod torna.</value>
+    <value>Si apriranno ancora, e ciò che viene tolto è conservato finché la mod non torna.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>Alcuni dei tuoi profili contengono elementi di mod disattivate o rimosse.</value>

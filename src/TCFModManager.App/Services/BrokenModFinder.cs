@@ -274,8 +274,8 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
         try
         {
             profiles = await Task.Run(() =>
-                AppServices.ProfileBackups.EnsureBackupBefore(install, ProfileBackups.BeforeSearch)
-                    ? AppServices.ProfileBackups.List(install).FirstOrDefault() ?? NoProfiles
+                AppServices.ProfileBackups.TrySnapshot(install, ProfileBackups.BeforeSearch, out var snapshot)
+                    ? snapshot ?? NoProfiles
                     : null);
 
             if (profiles is null)

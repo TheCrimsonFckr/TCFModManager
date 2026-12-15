@@ -12345,7 +12345,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Count of traders in a profile that a mod adds</comment>
   </data>
   <data name="ProfileItems_Outro" xml:space="preserve">
-    <value>If that happens, turn the mod back on. A copy of your profiles from just before is in Options, under SPT profile backups.</value>
+    <value>If one won't load, turn the mod back on or restore a backup.</value>
     <comment>Detail line under the profile warning</comment>
   </data>
   <data name="ProfileItems_DisableAnyway" xml:space="preserve">
@@ -12541,7 +12541,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Explains the tick list of profiles to clean</comment>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Takes those things out so the profile still opens. They're kept and offered back if the mod returns.</value>
+    <value>They'll still open, and what's taken out is kept until the mod returns.</value>
     <comment>Explains the tick list of profiles to clean, on SPT 4.0/4.1 where what comes out is kept in the profile</comment>
   </data>
   <data name="ProfileClean_SkillsFormat" xml:space="preserve">
@@ -12557,7 +12557,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Note when a leaving mod adds values of a kind the clean can't take out. {0}: the mod's name. {1}: the values</comment>
   </data>
   <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
-    <value>SPT's own clean-up of mod items is turned on in core.json. Each time the server starts, it deletes missing mods' items from every profile and keeps nothing. We advise turning it off.</value>
+    <value>SPT's own clean-up is on in core.json. It deletes missing mods' items at every server start - we advise turning it off.</value>
     <comment>Warning in the profile clean window when SPT's removeModItemsFromProfile or removeInvalidTradersFromProfile is on in core.json</comment>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">

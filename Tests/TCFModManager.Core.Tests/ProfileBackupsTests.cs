@@ -4,7 +4,7 @@ using Xunit;
 
 namespace TCFModManager.Core.Tests;
 
-// OPEN-12 F4: copies of the SPT profiles - ported with SSPTMM's ProfileBackups.
+// OPEN-12 F4 / OPEN-99: copies of the SPT profiles, one per profile, grouped by the act that took them.
 public class ProfileBackupsTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "TCFModManagerProfileTests_" + Guid.NewGuid());
@@ -28,9 +28,11 @@ public class ProfileBackupsTests : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    private void Profile(string name, string text) => File.WriteAllText(Path.Combine(_profiles, name), text);
+    private void Profile(string id, string text) => File.WriteAllText(Path.Combine(_profiles, id + ".json"), text);
 
-    private string ProfileText(string name) => File.ReadAllText(Path.Combine(_profiles, name));
+    private string ProfileText(string id) => File.ReadAllText(Path.Combine(_profiles, id + ".json"));
+
+    private static string Named(string name, string marker) => $$"""{"info":{"username":"{{name}}"},"m":"{{marker}}"}""";
 
     [Fact]
     public void TheProfilesFolder_IsUnderTheServersOwnFolder()
@@ -39,31 +41,40 @@ public class ProfileBackupsTests : IDisposable
     }
 
     [Fact]
-    public void ACopy_HoldsEveryProfile()
+    public void AnAct_CopiesEachProfile_OnItsOwn()
     {
-        Profile("a.json", "{\"a\":1}");
-        Profile("b.json", "{\"b\":2}");
+        Profile("a", Named("Trapp", "1"));
+        Profile("b", Named("Skip", "1"));
 
-        var backup = _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+        var act = _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall, "Definitive Weapon Variants");
 
-        Assert.NotNull(backup);
-        Assert.Equal(2, backup.Files);
-        Assert.Equal(ProfileBackups.BeforeInstall, backup.Reason);
-        using var zip = ZipFile.OpenRead(backup.Path);
-        Assert.Equal(["a.json", "b.json"], zip.Entries.Select(e => e.FullName).Order());
+        Assert.NotNull(act);
+        Assert.Equal(2, act.Files);
+        Assert.Equal(ProfileBackups.BeforeInstall, act.Reason);
+        Assert.Equal("Definitive Weapon Variants", act.Detail);
+        Assert.Equal(["a", "b"], act.Copies.Select(c => c.ProfileId).Order());
+        Assert.Equal(["Skip", "Trapp"], act.Copies.Select(c => c.ProfileName).Order());
+
+        var copy = Assert.Single(_backups.CopiesOf(_install, "a"));
+        Assert.Equal("Trapp", copy.ProfileName);
+        Assert.Equal("Definitive Weapon Variants", copy.Detail);
+        Assert.False(copy.InWholeFolder);
     }
 
     [Fact]
-    public void NoNewCopy_WhenNothingChangedSinceTheLast()
+    public void OnlyProfilesThatChanged_AreCopied()
     {
-        Profile("a.json", "1");
-
+        Profile("a", "1");
+        Profile("b", "1");
         Assert.NotNull(_backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall));
         Assert.Null(_backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove));
 
-        Profile("a.json", "2");
-        Assert.NotNull(_backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove));
+        Profile("a", "2");
+        var act = _backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove);
+
+        Assert.Equal("a", Assert.Single(act!.Copies).ProfileId);
         Assert.Equal(2, _backups.List(_install).Count);
+        Assert.Single(_backups.CopiesOf(_install, "b"));
     }
 
     [Fact]
@@ -74,48 +85,65 @@ public class ProfileBackupsTests : IDisposable
     }
 
     [Fact]
-    public void OnlyTheNewestFewAreKept()
+    public void TheNewestFew_AreKeptPerProfile()
     {
+        Profile("b", "kept");
         for (var i = 0; i < 5; i++)
         {
-            Profile("a.json", i.ToString());
+            Profile("a", i.ToString());
             Assert.NotNull(_backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall));
         }
 
-        var kept = _backups.List(_install);
+        var kept = _backups.CopiesOf(_install, "a");
         Assert.Equal(3, kept.Count);
+        Assert.Equal("4", ReadCopy(kept[0]));
 
-        // The newest first, and it holds the latest content.
-        using var zip = ZipFile.OpenRead(kept[0].Path);
-        using var reader = new StreamReader(zip.GetEntry("a.json")!.Open());
-        Assert.Equal("4", reader.ReadToEnd());
+        // A busy profile never pushes out another's copy.
+        Assert.Single(_backups.CopiesOf(_install, "b"));
     }
 
     [Fact]
-    public void PuttingBack_RestoresTheFiles_CopiesWhatWasThere_AndLeavesNewerProfiles()
+    public void PuttingAnActBack_RestoresItsProfiles_CopiesWhatWasThere_AndLeavesNewerProfiles()
     {
-        Profile("a.json", "old");
-        var backup = _backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove)!;
+        Profile("a", "old");
+        var act = _backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove)!;
 
-        Profile("a.json", "broken");
-        Profile("new.json", "made later");
+        Profile("a", "broken");
+        Profile("new", "made later");
 
-        var before = _backups.Restore(backup, _install);
+        var before = _backups.Restore(act, _install);
 
-        Assert.Equal("old", ProfileText("a.json"));
-        Assert.Equal("made later", ProfileText("new.json"));
+        Assert.Equal("old", ProfileText("a"));
+        Assert.Equal("made later", ProfileText("new"));
 
         // What was there is itself a copy, so the restore can be undone.
         Assert.NotNull(before);
         Assert.Equal(ProfileBackups.BeforeRestore, before.Reason);
         _backups.Restore(before, _install);
-        Assert.Equal("broken", ProfileText("a.json"));
+        Assert.Equal("broken", ProfileText("a"));
+    }
+
+    [Fact]
+    public void PuttingOneProfileBack_LeavesTheOthersAsTheyAre()
+    {
+        Profile("a", "a old");
+        Profile("b", "b old");
+        _backups.BackupIfChanged(_install, ProfileBackups.BeforeDisable);
+
+        Profile("a", "a now");
+        Profile("b", "b now");
+
+        var before = _backups.RestoreProfile(_backups.CopiesOf(_install, "a").Last(), _install);
+
+        Assert.Equal("a old", ProfileText("a"));
+        Assert.Equal("b now", ProfileText("b"));
+        Assert.Equal("a", Assert.Single(before!.Copies).ProfileId);
     }
 
     [Fact]
     public void EachInstallKeepsItsOwnCopies()
     {
-        Profile("a.json", "1");
+        Profile("a", "1");
         _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
 
         var other = Path.Combine(_root, "Other install");
@@ -128,16 +156,37 @@ public class ProfileBackupsTests : IDisposable
     }
 
     [Fact]
-    public void BackUpNow_TakesACopyEvenWhenNothingChanged()
+    public void BackUpNow_CopiesEvenWhenNothingChanged_EveryProfileOrTheOneNamed()
     {
-        Profile("a.json", "1");
+        Profile("a", "1");
+        Profile("b", "1");
         _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
 
-        var manual = _backups.BackupNow(_install);
+        var all = _backups.BackupNow(_install);
+        Assert.Equal(ProfileBackups.ByHand, all!.Reason);
+        Assert.Equal(2, all.Files);
 
-        Assert.NotNull(manual);
-        Assert.Equal(ProfileBackups.ByHand, manual.Reason);
-        Assert.Equal(2, _backups.List(_install).Count);
+        var one = _backups.BackupNow(_install, "b");
+        Assert.Equal("b", Assert.Single(one!.Copies).ProfileId);
+        Assert.Equal(3, _backups.CopiesOf(_install, "b").Count);
+    }
+
+    [Fact]
+    public void ASnapshot_HoldsEveryProfile_SoPuttingItBackUndoesEverything()
+    {
+        Profile("a", "1");
+        Profile("b", "1");
+        _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+
+        Assert.True(_backups.TrySnapshot(_install, ProfileBackups.BeforeSearch, out var snapshot));
+        Assert.Equal(2, snapshot!.Files);
+
+        Profile("a", "2");
+        Profile("b", "2");
+        _backups.Restore(snapshot, _install);
+
+        Assert.Equal("1", ProfileText("a"));
+        Assert.Equal("1", ProfileText("b"));
     }
 
     [Fact]
@@ -145,17 +194,17 @@ public class ProfileBackupsTests : IDisposable
     {
         for (var i = 0; i < 3; i++)
         {
-            Profile("a.json", "v" + i);
+            Profile("a", "v" + i);
             _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
         }
 
-        Profile("a.json", "now");
-        var oldest = _backups.List(_install).Last();
+        Profile("a", "now");
+        var oldest = _backups.CopiesOf(_install, "a").Last();
 
-        _backups.Restore(oldest, _install);
+        _backups.RestoreProfile(oldest, _install);
 
-        Assert.Equal("v0", ProfileText("a.json"));
-        Assert.Contains(_backups.List(_install), b => b.Path == oldest.Path);
+        Assert.Equal("v0", ProfileText("a"));
+        Assert.Contains(_backups.CopiesOf(_install, "a"), c => c.Path == oldest.Path);
     }
 
     // ---- SPT's own backups (user/profiles/backups, one per server start) ----
@@ -170,16 +219,12 @@ public class ProfileBackupsTests : IDisposable
     [Fact]
     public void SptsOwnBackups_AreLeftOut_AndANewOneIsNotAChange()
     {
-        Profile("a.json", "1");
+        Profile("a", "1");
         SptBackup("2026-09-25_23-23-04", "0");
 
-        var backup = _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+        var act = _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+        Assert.Equal("a", Assert.Single(act!.Copies).ProfileId);
 
-        Assert.NotNull(backup);
-        Assert.Equal(1, backup.Files);
-        using (var zip = ZipFile.OpenRead(backup.Path)) Assert.Equal(["a.json"], zip.Entries.Select(e => e.FullName));
-
-        // The server started again and made another of its own: the profiles are as they were.
         SptBackup("2026-09-26_16-33-36", "1");
         Assert.Null(_backups.BackupIfChanged(_install, ProfileBackups.BeforeRemove));
     }
@@ -193,14 +238,9 @@ public class ProfileBackupsTests : IDisposable
         File.WriteAllText(Path.Combine(configs, "backup.json"), """{ "enabled": true, "directory": "./user/profiles/old copies", }""");
         Assert.Equal("old copies", ProfileBackups.SptOwnBackupFolder(_install));
 
-        // Somewhere else entirely: nothing in the profiles folder is SPT's.
         File.WriteAllText(Path.Combine(configs, "backup.json"), """{ "directory": "./user/profile-backups" }""");
         Assert.Null(ProfileBackups.SptOwnBackupFolder(_install));
-        SptBackup("x", "kept");
-        Profile("a.json", "1");
-        Assert.Equal(2, _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall)?.Files);
 
-        // SPT 3 keeps its configs a folder deeper.
         File.Delete(Path.Combine(configs, "backup.json"));
         var spt3 = Path.Combine(_install, "SPT", "SPT_Data", "Server", "configs");
         Directory.CreateDirectory(spt3);
@@ -208,31 +248,83 @@ public class ProfileBackupsTests : IDisposable
         Assert.Equal("spt3-backups", ProfileBackups.SptOwnBackupFolder(_install));
         File.Delete(Path.Combine(spt3, "backup.json"));
 
-        // Unreadable: SPT's shipped default.
         File.WriteAllText(Path.Combine(configs, "backup.json"), "{ not json");
         Assert.Equal("backups", ProfileBackups.SptOwnBackupFolder(_install));
     }
 
-    [Fact]
-    public void RestoringAnOlderCopyThatHoldsSptsBackups_DoesNotWriteThemBack()
+    // ---- Copies made before OPEN-99: a zip of the whole folder ----
+
+    private string OldCopy(string stamp, params (string Name, string Text)[] entries)
     {
-        // A copy taken before they were left out.
         var folder = _backups.FolderFor(_install);
         Directory.CreateDirectory(folder);
-        var old = Path.Combine(folder, "20260101-000000-000_install_abcdef123456.zip");
-        using (var zip = ZipFile.Open(old, ZipArchiveMode.Create))
+        var path = Path.Combine(folder, $"{stamp}_install_abcdef123456.zip");
+        using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
+        foreach (var (name, text) in entries)
         {
-            using (var w = new StreamWriter(zip.CreateEntry("a.json").Open())) w.Write("old");
-            using (var w = new StreamWriter(zip.CreateEntry("backups/2025-01-01_00-00-00/a.json").Open())) w.Write("ancient");
+            using var w = new StreamWriter(zip.CreateEntry(name).Open());
+            w.Write(text);
         }
 
-        Profile("a.json", "new");
+        return path;
+    }
+
+    [Fact]
+    public void AnOldWholeFolderCopy_IsListed_AndPutsBackWithoutSptsOwnBackups()
+    {
+        OldCopy("20260101-000000-000", ("a.json", "old"), ("backups/2025-01-01_00-00-00/a.json", "ancient"));
+
+        Profile("a", "new");
         var listed = Assert.Single(_backups.List(_install));
+        Assert.True(listed.IsWholeFolder);
         Assert.Equal(1, listed.Files);
 
         _backups.Restore(listed, _install);
 
-        Assert.Equal("old", ProfileText("a.json"));
+        Assert.Equal("old", ProfileText("a"));
         Assert.False(Directory.Exists(Path.Combine(_profiles, "backups")));
+    }
+
+    [Fact]
+    public void OneProfile_PutsBackOutOfAnOldWholeFolderCopy()
+    {
+        OldCopy("20260101-000000-000", ("a.json", "a old"), ("b.json", "b old"));
+        Profile("a", "a now");
+        Profile("b", "b now");
+
+        var copy = Assert.Single(_backups.CopiesOf(_install, "a"));
+        Assert.True(copy.InWholeFolder);
+
+        _backups.RestoreProfile(copy, _install);
+
+        Assert.Equal("a old", ProfileText("a"));
+        Assert.Equal("b now", ProfileText("b"));
+    }
+
+    [Fact]
+    public void AnOldWholeFolderCopy_Goes_OnceEveryProfileInItHasEnoughNewerCopies()
+    {
+        var old = OldCopy("20260101-000000-000", ("a.json", "old"));
+
+        for (var i = 0; i < 2; i++)
+        {
+            Profile("a", "v" + i);
+            _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+        }
+
+        Assert.True(File.Exists(old));
+
+        Profile("a", "v2");
+        _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+
+        Assert.False(File.Exists(old));
+    }
+
+    private static string ReadCopy(ProfileCopy copy)
+    {
+        using var file = File.OpenRead(copy.Path);
+        using var gzip = new GZipStream(file, CompressionMode.Decompress);
+        using var reader = new StreamReader(gzip);
+        return reader.ReadToEnd();
     }
 }

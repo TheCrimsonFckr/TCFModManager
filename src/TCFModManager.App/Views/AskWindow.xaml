@@ -138,24 +138,13 @@
             VerticalAlignment="Top"
             VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,16,0">
-                <Grid x:Name="WarningRow" Margin="0,0,0,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon
-                        Grid.Column="0"
-                        Margin="0,0,10,0"
-                        VerticalAlignment="Top"
-                        FontSize="20"
-                        Symbol="Warning24"
-                        Foreground="{DynamicResource AppIconCautionBrush}" />
+                <Border x:Name="WarningRow" Margin="0,0,0,12" Style="{StaticResource WarningBanner}">
                     <TextBox
                         x:Name="WarningText"
-                        Grid.Column="1"
                         Style="{StaticResource SelectableDialogText}"
+                        Foreground="{StaticResource WarningBannerForeground}"
                         FontWeight="SemiBold" />
-                </Grid>
+                </Border>
 
                 <TextBox
                     x:Name="LeadText"

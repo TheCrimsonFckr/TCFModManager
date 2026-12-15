@@ -10114,7 +10114,7 @@ Die Details stehen im Log:
     <value>{0} Händler</value>
   </data>
   <data name="ProfileItems_Outro" xml:space="preserve">
-    <value>Falls das passiert, schalte den Mod wieder ein. Eine Kopie deiner Profile von kurz davor findest du in den Optionen unter SPT-Profil-Sicherungen.</value>
+    <value>Lädt eines nicht, schalte die Mod wieder ein oder spiele eine Sicherung zurück.</value>
   </data>
   <data name="ProfileItems_DisableAnyway" xml:space="preserve">
     <value>Trotzdem deaktivieren</value>
@@ -10270,7 +10270,7 @@ Die Details stehen im Log:
     <value>{0} fügt auch Werte hinzu, die die Bereinigung nicht aus einem Profil entfernen kann ({1}). Um ein Profil mit diesen Werten zu spielen, schalte die Mod wieder ein.</value>
   </data>
   <data name="ProfileClean_SptStripsWarning" xml:space="preserve">
-    <value>SPTs eigene Bereinigung von Mod-Gegenständen ist in der core.json eingeschaltet. Bei jedem Serverstart löscht sie Gegenstände fehlender Mods aus jedem Profil und bewahrt nichts auf. Wir raten, sie auszuschalten.</value>
+    <value>SPTs eigene Bereinigung ist in der core.json an. Sie löscht bei jedem Serverstart Gegenstände fehlender Mods - wir raten, sie auszuschalten.</value>
   </data>
   <data name="ProfileClean_BackupFailed" xml:space="preserve">
     <value>Die Profile konnten nicht gesichert werden, deshalb wurde keines bereinigt.</value>
@@ -12866,7 +12866,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Einige Profile enthalten Dinge aus diesen Mods. SPT bewahrt sie auf, bis die Mod zurückkommt.</value>
   </data>
   <data name="ProfileClean_ExplainKept" xml:space="preserve">
-    <value>Entfernt diese Dinge, damit sich das Profil weiter öffnen lässt. Sie werden aufbewahrt und wieder angeboten, wenn die Mod zurückkommt.</value>
+    <value>Sie lassen sich weiter öffnen, und was entfernt wird, bleibt aufbewahrt, bis die Mod zurückkommt.</value>
   </data>
   <data name="Installed_LeftoversWarning" xml:space="preserve">
     <value>Einige deiner Profile enthalten Dinge von Mods, die aus oder weg sind.</value>
