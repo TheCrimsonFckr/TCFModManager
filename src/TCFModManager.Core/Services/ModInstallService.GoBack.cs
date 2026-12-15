@@ -31,7 +31,7 @@ public sealed partial class ModInstallService
             return new UndoResult(false, 0, []);
         }
 
-        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeInstall);
+        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeInstall, current.Name);
 
         //
         // Settings changed since the update stay as they are; everything else about to come back is

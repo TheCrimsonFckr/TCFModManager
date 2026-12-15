@@ -255,7 +255,8 @@ public partial class InstalledViewModel
                 if (AppServices.SptEnvironment.InstallPath is { Length: > 0 } profilesOf
                     && ModInstallService.RunningBlockers(profilesOf).Count == 0)
                 {
-                    await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(profilesOf, ProfileBackups.BeforeDisable));
+                    await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(profilesOf, ProfileBackups.BeforeDisable,
+                        string.Join(", ", targets.Select(t => t.DisplayTitle))));
                 }
 
                 return ModDisableService.Apply(entries, disable, AppServices.SptEnvironment.InstallPath);

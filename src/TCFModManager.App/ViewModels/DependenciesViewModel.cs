@@ -656,7 +656,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
         {
             outcome = await InstallGate.RunAsync(InstallWork.Disable, card.DisplayTitle, async () =>
             {
-                await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeDisable));
+                await Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeDisable,
+                    string.Join(", ", targets.Select(t => t.DisplayTitle))));
                 return ModDisableService.Apply(entries, true, installPath);
             }, holder => StatusMessage = ModInstallWording.Waiting(holder));
         }

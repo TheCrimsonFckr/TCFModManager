@@ -545,22 +545,26 @@ public sealed class ProfileBackups(string? root = null, int keep = 10)
 
     private static string MetaOf(string copy) => copy[..^CopySuffix.Length] + MetaSuffix;
 
-    // The character's name, info.username.
+    // The character's nickname, or info.username before one is chosen - as the Play card shows it.
     private static string? NameOf(byte[] profile)
     {
         try
         {
             using var doc = JsonDocument.Parse(profile, new JsonDocumentOptions { AllowTrailingCommas = true });
-            return doc.RootElement.ValueKind == JsonValueKind.Object
-                && doc.RootElement.TryGetProperty("info", out var info) && info.ValueKind == JsonValueKind.Object
-                && info.TryGetProperty("username", out var name) && name.ValueKind == JsonValueKind.String
-                    ? name.GetString()
-                    : null;
+            var root = doc.RootElement;
+            var nickname = Text(Get(Get(Get(root, "characters"), "pmc"), "Info"), "Nickname");
+            return string.IsNullOrEmpty(nickname) ? Text(Get(root, "info"), "username") : nickname;
         }
         catch (JsonException)
         {
             return null;
         }
+
+        static JsonElement? Get(JsonElement? element, string name) =>
+            element is { ValueKind: JsonValueKind.Object } e && e.TryGetProperty(name, out var found) ? found : null;
+
+        static string? Text(JsonElement? element, string name) =>
+            Get(element, name) is { ValueKind: JsonValueKind.String } s ? s.GetString() : null;
     }
 
     private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes))[..12].ToLowerInvariant();

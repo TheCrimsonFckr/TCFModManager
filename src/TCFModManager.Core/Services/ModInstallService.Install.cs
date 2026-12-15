@@ -279,7 +279,7 @@ public sealed partial class ModInstallService
             // A copy of the SPT profiles from before the change, when they changed since the last one
             // (OPEN-12 F4). Past every refusal above, so an install that is refused takes none.
             //
-            profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeInstall);
+            profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeInstall, $"{target.Name} {version.Version}");
 
             var timestamp = DateTimeOffset.UtcNow;
 

@@ -445,10 +445,10 @@ public sealed class ModListService
     // one (OPEN-12 F4) - one copy for the whole apply. Not while SPT runs from the install: the apply
     // is refused then anyway.
     //
-    private static Task BackUpProfilesAsync(string installPath) =>
+    private static Task BackUpProfilesAsync(string installPath, string listName) =>
         ModInstallService.RunningBlockers(installPath).Count > 0
             ? Task.CompletedTask
-            : Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeList));
+            : Task.Run(() => AppServices.ProfileBackups.BackupIfChanged(installPath, ProfileBackups.BeforeList, listName));
 
     //
     // Applies a preview. Core decides the order and when to stop; everything here is the download
@@ -469,7 +469,7 @@ public sealed class ModListService
 
         var mode = ModListDownloadMode.For(preview.List);
 
-        await BackUpProfilesAsync(preview.Install.InstallPath);
+        await BackUpProfilesAsync(preview.Install.InstallPath, preview.List.Name);
 
         var result = await ModListApplier.ApplyAsync(
             preview.Plan,
@@ -560,7 +560,7 @@ public sealed class ModListService
         var preview = await PreviewAsync(snapshot);
         if (preview is null) return null;
 
-        await BackUpProfilesAsync(preview.Install.InstallPath);
+        await BackUpProfilesAsync(preview.Install.InstallPath, preview.List.Name);
 
         var result = await ModListApplier.ApplyAsync(
             preview.Plan,

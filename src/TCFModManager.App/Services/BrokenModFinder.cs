@@ -566,7 +566,7 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
         {
             outcome = await InstallGate.RunAsync(InstallWork.Disable, mod.Title, () => Task.Run(() =>
             {
-                AppServices.ProfileBackups.BackupIfChanged(install, ProfileBackups.BeforeDisable);
+                AppServices.ProfileBackups.BackupIfChanged(install, ProfileBackups.BeforeDisable, mod.Title);
                 return ModDisableService.Apply([target, .. cascade], true, install);
             }), holder => StatusMessage = ModInstallWording.Waiting(holder));
         }

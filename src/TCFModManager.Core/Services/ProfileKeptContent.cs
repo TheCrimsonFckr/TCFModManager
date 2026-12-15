@@ -96,7 +96,7 @@ public static class ProfileKeptContent
         DateTimeOffset now)
     {
         if (chosen.Count == 0) return new([]);
-        if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforePutBack)) return new([], PutBackFailure.BackupFailed);
+        if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforePutBack, string.Join(", ", chosen.Select(c => c.ProfileName)))) return new([], PutBackFailure.BackupFailed);
 
         var work = new List<(KeptProfile Profile, string Before, string After, PutBackResult Result)>();
         foreach (var profile in chosen)

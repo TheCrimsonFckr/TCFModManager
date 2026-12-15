@@ -62,6 +62,30 @@ public class ProfileBackupsTests : IDisposable
     }
 
     [Fact]
+    public void ACopyIsNamedAsThePlayCardNamesIt_TheNicknameOnceThereIsOne()
+    {
+        Profile("a", """{"info":{"username":"login"},"characters":{"pmc":{"Info":{"Nickname":"Trapp"}}}}""");
+        Profile("b", """{"info":{"username":"fresh"},"characters":{"pmc":{"Info":{"Nickname":""}}}}""");
+        Profile("c", "not json");
+
+        _backups.BackupIfChanged(_install, ProfileBackups.BeforeInstall);
+
+        Assert.Equal("Trapp", Assert.Single(_backups.CopiesOf(_install, "a")).ProfileName);
+        Assert.Equal("fresh", Assert.Single(_backups.CopiesOf(_install, "b")).ProfileName);
+        Assert.Null(Assert.Single(_backups.CopiesOf(_install, "c")).ProfileName);
+    }
+
+    [Fact]
+    public void WhatTheActWasAbout_IsKeptWithEveryCopy_AndTheAct()
+    {
+        Profile("a", "1");
+        _backups.BackupIfChanged(_install, ProfileBackups.BeforeList, "Hardcore list");
+
+        Assert.Equal("Hardcore list", Assert.Single(_backups.List(_install)).Detail);
+        Assert.Equal("Hardcore list", Assert.Single(_backups.CopiesOf(_install, "a")).Detail);
+    }
+
+    [Fact]
     public void OnlyProfilesThatChanged_AreCopied()
     {
         Profile("a", "1");

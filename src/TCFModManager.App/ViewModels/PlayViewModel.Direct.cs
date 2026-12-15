@@ -433,7 +433,7 @@ public partial class PlayViewModel
             if (!await EnsureServerAsync(api, installPath, cts.Token)) return;
 
             var wipe = WipeNextStart;
-            if (wipe && !IsRemotePlay && !AppServices.ProfileBackups.EnsureBackupBefore(installPath!, ProfileBackups.BeforeWipe))
+            if (wipe && !IsRemotePlay && !AppServices.ProfileBackups.EnsureBackupBefore(installPath!, ProfileBackups.BeforeWipe, item.Title))
             {
                 Fail(Strings.Play_DirectBackupFailed);
                 return;
@@ -764,7 +764,7 @@ public partial class PlayViewModel
 
         await WithServerAsync(async (api, ct) =>
         {
-            if (!IsRemotePlay && !AppServices.ProfileBackups.EnsureBackupBefore(AppServices.SptEnvironment.InstallPath!, ProfileBackups.BeforeProfileDelete))
+            if (!IsRemotePlay && !AppServices.ProfileBackups.EnsureBackupBefore(AppServices.SptEnvironment.InstallPath!, ProfileBackups.BeforeProfileDelete, item.Title))
             {
                 Fail(Strings.Play_DirectBackupFailed);
                 return;

@@ -101,7 +101,7 @@ public static class ProfileCleaner
         ProfileKeep? keep = null)
     {
         if (chosen.Count == 0) return new([]);
-        if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforeClean)) return new([], ProfileCleanFailure.BackupFailed);
+        if (!backups.EnsureBackupBefore(installPath, ProfileBackups.BeforeClean, string.Join(", ", chosen.Select(c => c.ProfileName)))) return new([], ProfileCleanFailure.BackupFailed);
 
         var work = new List<(ProfileCleanPlan Plan, string Before, string After, IReadOnlyList<ProfileCleanThing> Removed)>();
         foreach (var plan in chosen)

@@ -27,7 +27,7 @@ public sealed partial class ModInstallService
             RecoverInterruptedInstalls(installPath);
 
             // The SPT profiles as they were before the removal (OPEN-12 F4).
-            profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove);
+            profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, record.Name);
 
             var result = RemoveRecordedFiles(installPath, record, configs, null, null, RemovalKind.AppInstalled, ct, batch);
 
@@ -544,7 +544,7 @@ public sealed partial class ModInstallService
             }
         }
 
-        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove);
+        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, modName);
 
         var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch);
         session.Log.ConfigsKeptFolder = configsFolder;
@@ -639,7 +639,7 @@ public sealed partial class ModInstallService
             files.Add((full, relative));
         }
 
-        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove);
+        profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, modName);
 
         var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch);
         session.Log.ConfigsKeptFolder = configsFolder;
