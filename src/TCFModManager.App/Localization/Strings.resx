@@ -15945,4 +15945,88 @@ Click to show them.</value>
     <value>edition, variant, single, online, solo, coop, co-op, fika, offline, liveraid</value>
     <comment>Hidden search words for this how-to, comma separated. Use the words speakers of your language would actually type.</comment>
   </data>
+  <data name="Profiles_ReasonInstallFormat" xml:space="preserve">
+    <value>Before installing {0}</value>
+    <comment>An act's line: {0} is the mod and its version.</comment>
+  </data>
+  <data name="Profiles_ReasonRemoveFormat" xml:space="preserve">
+    <value>Before removing {0}</value>
+    <comment>An act's line: {0} is the mod.</comment>
+  </data>
+  <data name="Profiles_ReasonListFormat" xml:space="preserve">
+    <value>Before applying {0}</value>
+    <comment>An act's line: {0} is the mod list's name.</comment>
+  </data>
+  <data name="Profiles_ReasonDisableFormat" xml:space="preserve">
+    <value>Before disabling or enabling {0}</value>
+    <comment>An act's line: {0} is the mods, comma separated.</comment>
+  </data>
+  <data name="Profiles_ReasonRestoreFormat" xml:space="preserve">
+    <value>Before restoring {0}</value>
+    <comment>An act's line: {0} is the profile put back.</comment>
+  </data>
+  <data name="Profiles_ReasonWipeFormat" xml:space="preserve">
+    <value>Before wiping {0}</value>
+    <comment>An act's line: {0} is the profile.</comment>
+  </data>
+  <data name="Profiles_ReasonProfileDeleteFormat" xml:space="preserve">
+    <value>Before deleting {0}</value>
+    <comment>An act's line: {0} is the profile.</comment>
+  </data>
+  <data name="Profiles_ReasonCleanFormat" xml:space="preserve">
+    <value>Before cleaning {0}</value>
+    <comment>An act's line: {0} is the profiles, comma separated.</comment>
+  </data>
+  <data name="Profiles_ReasonPutBackFormat" xml:space="preserve">
+    <value>Before putting kept content back in {0}</value>
+    <comment>An act's line: {0} is the profiles, comma separated.</comment>
+  </data>
+  <data name="ProfileBackups_Header" xml:space="preserve">
+    <value>Backups</value>
+    <comment>Profile page card header (OPEN-99).</comment>
+  </data>
+  <data name="ProfileBackups_HintFormat" xml:space="preserve">
+    <value>Copies of this profile, taken before mods change. The last {0} are kept.</value>
+    <comment>Under the Backups header. {0} is how many are kept.</comment>
+  </data>
+  <data name="ProfileBackups_Empty" xml:space="preserve">
+    <value>No backups of this profile yet.</value>
+    <comment>Backups card with none.</comment>
+  </data>
+  <data name="ProfileBackups_ShowAllFormat" xml:space="preserve">
+    <value>Show all ({0})</value>
+    <comment>{0} is how many backups there are.</comment>
+  </data>
+  <data name="ProfileBackups_ShowFewer" xml:space="preserve">
+    <value>Show fewer</value>
+    <comment>Backups card, after Show all.</comment>
+  </data>
+  <data name="ProfileBackups_WholeFolderFormat" xml:space="preserve">
+    <value>{0} - from a backup of every profile</value>
+    <comment>A backup row's size line, for the older backups that copied every profile. {0} is the size.</comment>
+  </data>
+  <data name="ProfileBackups_BackedUp" xml:space="preserve">
+    <value>This profile has been backed up.</value>
+    <comment>After Back up now on the Backups card.</comment>
+  </data>
+  <data name="ProfileBackups_NotOnDisk" xml:space="preserve">
+    <value>This profile isn't saved yet - the server saves it once it has been played.</value>
+    <comment>Back up now, when the profile has no file yet.</comment>
+  </data>
+  <data name="ProfileBackups_RestoreTitle" xml:space="preserve">
+    <value>Restore this profile?</value>
+    <comment>Ask window title.</comment>
+  </data>
+  <data name="ProfileBackups_RestoreLeadFormat" xml:space="preserve">
+    <value>{0} goes back to how it was on {1} ({2}).</value>
+    <comment>{0} profile, {1} date and time, {2} why the backup was taken.</comment>
+  </data>
+  <data name="ProfileBackups_RestoreDetail" xml:space="preserve">
+    <value>Only this profile changes. It's backed up first, so you can undo this.</value>
+    <comment>Under the restore question.</comment>
+  </data>
+  <data name="ProfileBackups_RestoredFormat" xml:space="preserve">
+    <value>{0} is back to how it was on {1}.</value>
+    <comment>{0} profile, {1} date and time.</comment>
+  </data>
 </root>

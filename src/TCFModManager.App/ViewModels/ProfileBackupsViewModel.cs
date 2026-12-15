@@ -65,6 +65,26 @@ public sealed partial class ProfileBackupsViewModel : LocalizedViewModel
         _ => Strings.Profiles_ReasonManual,
     };
 
+    // With what the act was about, where the caller said (OPEN-99 D2).
+    public static string Why(string reason, string? detail)
+    {
+        var format = reason switch
+        {
+            ProfileBackups.BeforeInstall => Strings.Profiles_ReasonInstallFormat,
+            ProfileBackups.BeforeRemove => Strings.Profiles_ReasonRemoveFormat,
+            ProfileBackups.BeforeList => Strings.Profiles_ReasonListFormat,
+            ProfileBackups.BeforeDisable => Strings.Profiles_ReasonDisableFormat,
+            ProfileBackups.BeforeRestore => Strings.Profiles_ReasonRestoreFormat,
+            ProfileBackups.BeforeWipe => Strings.Profiles_ReasonWipeFormat,
+            ProfileBackups.BeforeProfileDelete => Strings.Profiles_ReasonProfileDeleteFormat,
+            ProfileBackups.BeforeClean => Strings.Profiles_ReasonCleanFormat,
+            ProfileBackups.BeforePutBack => Strings.Profiles_ReasonPutBackFormat,
+            _ => null,
+        };
+
+        return format is null || string.IsNullOrWhiteSpace(detail) ? Reason(reason) : LocalizationService.Text(format, detail);
+    }
+
     // Run each time the Options page opens: every install, removal and list apply can add a copy.
     public void Refresh()
     {

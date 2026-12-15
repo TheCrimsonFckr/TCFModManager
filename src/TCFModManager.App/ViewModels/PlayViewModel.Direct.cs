@@ -164,6 +164,7 @@ public partial class PlayViewModel
         WipeNextStart = false;
         ConfirmingDeleteProfile = false;
         _ = RefreshKeptAsync();
+        ResetCopies();
         if (_readingProfile) return;
 
         RefreshStats(AppServices.SptEnvironment.InstallPath);

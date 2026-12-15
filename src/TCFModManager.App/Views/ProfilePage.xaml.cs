@@ -28,6 +28,7 @@ public partial class ProfilePage : Page
             _ = ViewModel.RefreshConflictsAsync();
             _ = ViewModel.RefreshLeftoversAsync();
             _ = ViewModel.RefreshKeptAsync();
+            _ = ViewModel.RefreshCopiesAsync();
 
             if (AppNavigation.TakeShowServer()) ScrollToServer();
             if (AppNavigation.TakeShowPlayProblem()) ScrollToPlayProblem();
@@ -65,8 +66,8 @@ public partial class ProfilePage : Page
     private void Arrange()
     {
         UIElement[] cards = AppServices.ServerPageGate.IsServerOnProfile
-            ? [Warnings, BeforeYouJoin, Server, DirectPlay, Launcher, Headless, Stats, Tools, Message]
-            : [Warnings, BeforeYouJoin, DirectPlay, Stats, Launcher, Message];
+            ? [Warnings, BeforeYouJoin, Server, DirectPlay, Launcher, Headless, Stats, Backups, Tools, Message]
+            : [Warnings, BeforeYouJoin, DirectPlay, Stats, Backups, Launcher, Message];
 
         Root.Children.Clear();
         foreach (var card in cards) Root.Children.Add(card);
