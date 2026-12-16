@@ -13174,4 +13174,19 @@ Cliquez pour les afficher.</value>
   <data name="Profiles_RestoreActDetail" xml:space="preserve">
     <value>Seuls ces profils changent. Ils sont d'abord sauvegardés, vous pouvez donc annuler.</value>
   </data>
+  <data name="Installed_RefusedBySptCount_one" xml:space="preserve">
+    <value>{0} mod empêche SPT {1} de charger les mods serveur</value>
+  </data>
+  <data name="Installed_RefusedBySptCount_other" xml:space="preserve">
+    <value>{0} mods empêchent SPT {1} de charger les mods serveur</value>
+  </data>
+  <data name="Installed_RefusedBySptFormat" xml:space="preserve">
+    <value>SPT {0} ne charge pas ce mod, et ne charge alors aucun mod serveur. Mettez-le à jour, désactivez-le ou supprimez-le.</value>
+  </data>
+  <data name="Play_RefusedBySptHint" xml:space="preserve">
+    <value>Tant que l'un d'eux est activé, SPT démarre sans aucun mod serveur.</value>
+  </data>
+  <data name="ModStatus_RefusedBySpt" xml:space="preserve">
+    <value>SPT ne charge pas ce mod, ni alors aucun mod serveur</value>
+  </data>
 </root>

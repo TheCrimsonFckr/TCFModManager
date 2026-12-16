@@ -176,6 +176,10 @@ public partial class PlayViewModel : LocalizedViewModel
     [ObservableProperty]
     private string? _notForSptWarning;
 
+    // OPEN-95 item 6: enabled server mods SPT refuses, so it loads no server mod at all.
+    [ObservableProperty]
+    private string? _refusedBySptWarning;
+
     // OPEN-52 N28: enabled mods whose own files name a mod they need that isn't installed or is off.
     [ObservableProperty]
     private string? _missingNeedsWarning;
@@ -192,6 +196,7 @@ public partial class PlayViewModel : LocalizedViewModel
             ConflictWarning = null;
             InstallWideWarning = null;
             NotForSptWarning = null;
+            RefusedBySptWarning = null;
             MissingNeedsWarning = null;
             return;
         }
@@ -203,7 +208,11 @@ public partial class PlayViewModel : LocalizedViewModel
             InstallWideWarning = DependencyVersions.InstallWideText(
                 DependencyVersions.Solve(cards, AppServices.SptEnvironment.InstalledVersion), forPlayPage: true);
 
-            var notForSpt = cards.Count(c => !c.IsDisabled && c.IsNotForThisSpt);
+            var refused = cards.Count(c => c.RefusedBySpt);
+            RefusedBySptWarning = refused == 0 ? null
+                : Strings.Installed_RefusedBySptCount(refused, refused, AppServices.SptEnvironment.InstalledVersion);
+
+            var notForSpt = cards.Count(c => !c.IsDisabled && c.IsSptWarningShown);
             NotForSptWarning = notForSpt == 0 ? null
                 : Strings.Installed_NotForSptCount(notForSpt, notForSpt, AppServices.SptEnvironment.InstalledVersion);
 
@@ -223,6 +232,7 @@ public partial class PlayViewModel : LocalizedViewModel
             ConflictWarning = null;
             InstallWideWarning = null;
             NotForSptWarning = null;
+            RefusedBySptWarning = null;
             MissingNeedsWarning = null;
         }
     }

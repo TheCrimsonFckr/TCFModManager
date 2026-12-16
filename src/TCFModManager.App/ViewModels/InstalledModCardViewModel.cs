@@ -175,10 +175,21 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
         ? Text(Strings.Installed_SptDismissedFormat, InstalledVersion, InstalledSptVersion)
         : null;
 
-    // The Not for this SPT filter (D5) - either reason, unless dismissed.
-    public bool IsNotForThisSpt => HasSptWarning && !IsSptWarningDismissed;
+    // An sp-mod or Fika warning that is on show: what the status line counts and Dismiss all hides.
+    public bool IsSptWarningShown => HasSptWarning && !IsSptWarningDismissed;
 
-    public string? SptFitLine => SptNote ?? SptDismissedNote ?? (SptFit is { Fits: true } fit
+    //
+    // OPEN-95 item 6: an enabled server half declares an SPT range the installed SPT rejects, so SPT's
+    // mod loader loads no server mod at all. The mod's own files say so; never dismissed.
+    //
+    public bool RefusedBySpt { get; init; }
+
+    public string? RefusedBySptNote => RefusedBySpt ? Text(Strings.Installed_RefusedBySptFormat, InstalledSptVersion) : null;
+
+    // The Not for this SPT filter (D5) - any reason, unless dismissed.
+    public bool IsNotForThisSpt => IsSptWarningShown || RefusedBySpt;
+
+    public string? SptFitLine => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (SptFit is { Fits: true } fit
         ? Text(Strings.Card_SptFitsFormat, SptVersionRangeFormatter.Format(fit.ForConstraint) ?? InstalledSptVersion)
         : null);
 
@@ -727,6 +738,8 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     //
     public ModStatus Status => IsDisabled
         ? ModStatus.Disabled
+        : RefusedBySpt
+            ? ModStatus.RefusedBySpt
         : HasConflicts
             ? ModStatus.Conflict
             : IsInstalledAnyway && UpdateAvailable != true
@@ -752,6 +765,7 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     // A pending download next: the collapsed card's only sign of one is this tooltip.
     public string StatusTooltip =>
         IncompleteSummary
+        ?? RefusedBySptNote
         ?? JoinConflicts()
         ?? DownloadSummary
         ?? (IsInstalledAnyway && !IsDisabled

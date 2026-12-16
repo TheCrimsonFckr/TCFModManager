@@ -458,6 +458,16 @@
                     Command="{Binding ShowConflictsCommand}"
                     Visibility="{Binding ConflictCountLabel, Converter={StaticResource NullToCollapsed}}" />
 
+                <!-- OPEN-95 item 6: "N mods stop SPT x loading server mods", a link to the Not for this SPT filter. -->
+                <ui:Button
+                    Margin="0,0,8,4"
+                    Appearance="Transparent"
+                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                    Icon="{ui:SymbolIcon ErrorCircle20}"
+                    Content="{Binding RefusedBySptLabel}"
+                    Command="{Binding ShowNotForSptCommand}"
+                    Visibility="{Binding RefusedBySptLabel, Converter={StaticResource NullToCollapsed}}" />
+
                 <!-- OPEN-13: "N mods aren't for SPT x", a link to the Not for this SPT filter. -->
                 <ui:Button
                     Margin="0,0,8,4"

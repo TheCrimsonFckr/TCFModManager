@@ -1208,6 +1208,7 @@
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{Binding IsApplyBlocked, Mode=OneWay}"
+                    Visibility="{Binding IsApplyBlocked, Converter={StaticResource BoolToVis}}"
                     Message="{Binding ApplyBlockedWarning}" />
 
                 <!-- OPEN-87 A-Q6: blocked by the server alone. -->
@@ -1225,6 +1226,7 @@
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{Binding HasVersionWarning, Mode=OneWay}"
+                    Visibility="{Binding HasVersionWarning, Converter={StaticResource BoolToVis}}"
                     Message="{Binding VersionWarning}" />
 
                 <!-- OPEN-44 R11: the apply fetched nothing; each mod and why, on the plan it was pressed from. -->
@@ -1234,6 +1236,7 @@
                     IsClosable="False"
                     Title="{loc:Str ModLists_RefusedTitle}"
                     IsOpen="{Binding HasRefusedNotice, Mode=OneWay}"
+                    Visibility="{Binding HasRefusedNotice, Converter={StaticResource BoolToVis}}"
                     Message="{Binding RefusedNotice}" />
 
                 <!-- OPEN-44 R7: the published list has changed since the Map's copy was written. -->
@@ -1242,6 +1245,7 @@
                     Severity="Informational"
                     IsClosable="False"
                     IsOpen="{Binding HasUnpublishedChanges, Mode=OneWay}"
+                    Visibility="{Binding HasUnpublishedChanges, Converter={StaticResource BoolToVis}}"
                     Message="{Binding UnpublishedNotice}">
                     <ui:Button
                         Margin="0,0,0,4"
@@ -1257,6 +1261,7 @@
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{Binding HasBehindNotice, Mode=OneWay}"
+                    Visibility="{Binding HasBehindNotice, Converter={StaticResource BoolToVis}}"
                     Message="{Binding BehindNotice}">
                     <ui:Button
                         Margin="0,0,0,4"
@@ -1273,6 +1278,7 @@
                     Severity="Informational"
                     IsClosable="False"
                     IsOpen="{Binding HasDownloadOnlyNotice, Mode=OneWay}"
+                    Visibility="{Binding HasDownloadOnlyNotice, Converter={StaticResource BoolToVis}}"
                     Message="{Binding DownloadOnlyNotice}" />
 
                 <!-- OPEN-22: sp-mod couldn't be asked what the list's mods need. Apply still works. -->
@@ -1281,6 +1287,7 @@
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{Binding HasDependencyProblem, Mode=OneWay}"
+                    Visibility="{Binding HasDependencyProblem, Converter={StaticResource BoolToVis}}"
                     Message="{Binding DependencyProblem}" />
 
                 <!-- OPEN-22: mods the list's mods need that the list doesn't name, ticked to go with it. -->

@@ -13722,4 +13722,25 @@
   <data name="Profiles_RestoreActDetail" xml:space="preserve">
     <value>Меняются только эти профили. Сначала они сохраняются, так что это можно отменить.</value>
   </data>
+  <data name="Installed_RefusedBySptCount_one" xml:space="preserve">
+    <value>{0} мод не даёт SPT {1} загрузить серверные моды</value>
+  </data>
+  <data name="Installed_RefusedBySptCount_few" xml:space="preserve">
+    <value>{0} мода не дают SPT {1} загрузить серверные моды</value>
+  </data>
+  <data name="Installed_RefusedBySptCount_many" xml:space="preserve">
+    <value>{0} модов не дают SPT {1} загрузить серверные моды</value>
+  </data>
+  <data name="Installed_RefusedBySptCount_other" xml:space="preserve">
+    <value>{0} мода не дают SPT {1} загрузить серверные моды</value>
+  </data>
+  <data name="Installed_RefusedBySptFormat" xml:space="preserve">
+    <value>SPT {0} не загружает этот мод, и тогда не загружает ни одного серверного мода. Обновите, отключите или удалите его.</value>
+  </data>
+  <data name="Play_RefusedBySptHint" xml:space="preserve">
+    <value>Пока включён хотя бы один из них, SPT запускается без серверных модов.</value>
+  </data>
+  <data name="ModStatus_RefusedBySpt" xml:space="preserve">
+    <value>SPT не загружает этот мод, а значит и ни одного серверного</value>
+  </data>
 </root>

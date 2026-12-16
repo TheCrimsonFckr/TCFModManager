@@ -54,6 +54,31 @@
             </StackPanel>
         </ui:Card>
 
+        <!-- OPEN-95 item 6: enabled server mods SPT refuses - it then loads no server mod. A warning, never a gate. -->
+        <ui:Card
+            Padding="16"
+            VerticalAlignment="Top"
+            Margin="0,0,0,16"
+            Visibility="{Binding RefusedBySptWarning, Converter={StaticResource NullToCollapsed}}">
+            <StackPanel>
+                <ui:Button
+                    Padding="0"
+                    HorizontalContentAlignment="Left"
+                    Appearance="Transparent"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                    Icon="{ui:SymbolIcon ErrorCircle20}"
+                    Command="{Binding ShowNotForSptCommand}">
+                    <TextBlock TextWrapping="Wrap" Text="{Binding RefusedBySptWarning}" />
+                </ui:Button>
+                <TextBlock
+                    Margin="0,4,0,0"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{loc:Str Play_RefusedBySptHint}" />
+            </StackPanel>
+        </ui:Card>
+
         <!-- OPEN-13 R4: installed mods not for this SPT (or for Fika). A note, never a gate. -->
         <ui:Card
             Padding="16"

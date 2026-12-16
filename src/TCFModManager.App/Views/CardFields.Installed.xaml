@@ -168,6 +168,9 @@
                         <DataTrigger Binding="{Binding IsNotForThisSpt}" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding RefusedBySpt}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </TextBlock.Style>
@@ -698,6 +701,11 @@
                 Text="{Binding WaitingNote}"
                 Visibility="{Binding WaitingNote, Converter={StaticResource CardNullToCollapsed}}" />
 
+            <TextBlock
+                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                TextWrapping="Wrap"
+                Text="{Binding RefusedBySptNote}"
+                Visibility="{Binding RefusedBySptNote, Converter={StaticResource CardNullToCollapsed}}" />
             <TextBlock
                 Foreground="{DynamicResource SystemFillColorCautionBrush}"
                 TextWrapping="Wrap"

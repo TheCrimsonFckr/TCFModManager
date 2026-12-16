@@ -16041,4 +16041,24 @@ Click to show them.</value>
     <value>Only these profiles change. They're backed up first, so you can undo this.</value>
     <comment>Under the restore question in Options.</comment>
   </data>
+  <data name="Installed_RefusedBySptCount_one" xml:space="preserve">
+    <value>{0} mod stops SPT {1} loading server mods</value>
+    <comment>{0} a count, {1} the installed SPT version. A link on the Installed status line and Profile page (OPEN-95 item 6).</comment>
+  </data>
+  <data name="Installed_RefusedBySptCount_other" xml:space="preserve">
+    <value>{0} mods stop SPT {1} loading server mods</value>
+    <comment>{0} a count, {1} the installed SPT version.</comment>
+  </data>
+  <data name="Installed_RefusedBySptFormat" xml:space="preserve">
+    <value>SPT {0} won't load this mod, so it loads no server mods at all. Update, disable or remove it.</value>
+    <comment>On the card. {0} the installed SPT version.</comment>
+  </data>
+  <data name="Play_RefusedBySptHint" xml:space="preserve">
+    <value>While one of these is enabled, SPT starts without any server mods.</value>
+    <comment>Under the Profile page warning.</comment>
+  </data>
+  <data name="ModStatus_RefusedBySpt" xml:space="preserve">
+    <value>SPT won't load this, so it loads no server mods</value>
+    <comment>Status icon tooltip.</comment>
+  </data>
 </root>

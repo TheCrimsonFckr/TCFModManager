@@ -307,10 +307,13 @@ public partial class InstalledViewModel
             ModConflicts.Apply(cards, conflicts);
             DependencyVersions.Apply(DependencyVersions.Solve(cards, AppServices.SptEnvironment.InstalledVersion));
             ConflictCountLabel = conflicts.Count == 0 ? null : Strings.Installed_ConflictCount(conflicts.Count, conflicts.Count);
-            var notForSpt = cards.Count(c => !c.IsDisabled && c.IsNotForThisSpt);
+            var refused = cards.Count(c => c.RefusedBySpt);
+            RefusedBySptLabel = refused == 0 ? null
+                : Strings.Installed_RefusedBySptCount(refused, refused, AppServices.SptEnvironment.InstalledVersion);
+            var notForSpt = cards.Count(c => !c.IsDisabled && c.IsSptWarningShown);
             NotForSptLabel = notForSpt == 0 ? null
                 : Strings.Installed_NotForSptCount(notForSpt, notForSpt, AppServices.SptEnvironment.InstalledVersion);
-            _notForSptKeys = cards.Where(c => !c.IsDisabled && c.IsNotForThisSpt).Select(c => c.SptWarningKey).ToList();
+            _notForSptKeys = cards.Where(c => !c.IsDisabled && c.IsSptWarningShown).Select(c => c.SptWarningKey).ToList();
             _dismissedSptKeys = cards.Where(c => c.HasSptWarning && c.IsSptWarningDismissed).Select(c => c.SptWarningKey).ToList();
             HasDismissedSptWarnings = _dismissedSptKeys.Count > 0;
             if (conflicts.Count > 0)

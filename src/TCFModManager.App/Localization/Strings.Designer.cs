@@ -3014,6 +3014,11 @@ internal static class Strings
     internal static string Filter_NotForThisSptToolTip => LocalizationService.Get("Filter_NotForThisSptToolTip");
     internal static string Installed_NotForSptCount(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_NotForSptCount", count, values);
+    internal static string Installed_RefusedBySptCount(int count, params object?[] values) =>
+        LocalizationService.Plural("Installed_RefusedBySptCount", count, values);
+    internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
+    internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
+    internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
     internal static string Play_NotForSptHint => LocalizationService.Get("Play_NotForSptHint");
     internal static string Installed_SptDismiss => LocalizationService.Get("Installed_SptDismiss");
     internal static string Installed_SptDismissToolTip => LocalizationService.Get("Installed_SptDismissToolTip");

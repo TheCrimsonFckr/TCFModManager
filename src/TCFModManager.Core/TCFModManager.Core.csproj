@@ -9,6 +9,7 @@
     <PackageReference Include="AngleSharp" Version="1.8.3" />
     <PackageReference Include="SharpCompress" Version="0.50.4" />
     <PackageReference Include="SharpHDiffPatch.Core" Version="2.3.0" />
+    <PackageReference Include="SemanticVersioning" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup>

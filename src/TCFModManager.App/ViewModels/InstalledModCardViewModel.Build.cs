@@ -298,6 +298,7 @@ public sealed partial class InstalledModCardViewModel
             VersionDetail = detail,
             IsVersionManuallyConfirmed = !linked && !record.IsAppManaged,
             InstalledAt = InstallDate(record, client, server),
+            RefusedBySpt = IsRefusedBySpt(entries, installedSptVersion),
             HasClient = client is not null,
             HasPlugin = plugin is not null,
             HasPatcher = patcher is not null,
@@ -548,6 +549,7 @@ public sealed partial class InstalledModCardViewModel
             IsSptWarningDismissed = dismissedSpt?.Contains(sptWarningKey) == true,
             InstalledSptVersion = installedSptVersion,
             IsFikaIncompatible = fikaIncompatible,
+            RefusedBySpt = IsRefusedBySpt(entries, installedSptVersion),
             IsReleaseFikaIncompatible = FikaInstall.IsIncompatible(installedReleaseFika),
             IsReleaseFikaUnknown = match is not null && FikaInstall.IsUnknown(installedReleaseFika),
             // Client's folder/package name wins when client and server disagree.
@@ -635,4 +637,9 @@ public sealed partial class InstalledModCardViewModel
     // True when two loosely-formatted version strings mean the same release, so a trailing ".0" - or
     // a label the files can't carry - isn't reported as a discrepancy.
     private static bool VersionsAreEquivalent(string? a, string? b) => ModVersionComparer.SameNumbers(a, b);
+
+    // OPEN-95 item 6: an enabled server half whose declared SPT range the installed SPT rejects.
+    private static bool IsRefusedBySpt(IEnumerable<InstalledMod> entries, string? installedSptVersion) =>
+        entries.Any(e => e is { Target: InstalledModTarget.Server, IsDisabled: false, SptVersion: { } declared }
+            && DeclaredSptRange.Accepts(declared, installedSptVersion) == false);
 }

@@ -19,6 +19,10 @@ public partial class InstalledViewModel
     [ObservableProperty]
     private string? _notForSptLabel;
 
+    // OPEN-95 item 6: "1 mod stops SPT 4.1.6 loading server mods" on the status line, or null when none.
+    [ObservableProperty]
+    private string? _refusedBySptLabel;
+
     // The keys of the warnings Dismiss all would hide - the enabled mods the status line counts.
     private List<string> _notForSptKeys = [];
 

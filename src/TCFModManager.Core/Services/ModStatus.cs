@@ -37,6 +37,9 @@ public enum ModStatus
 
     // Not on disk because this install removed it on purpose.
     Removed,
+
+    // A server mod whose declared SPT range the running SPT rejects - SPT then loads no server mod (OPEN-95 item 6).
+    RefusedBySpt,
 }
 
 // The icon for a <see cref="ModStatus"/>, kept in one place so the pages can't drift apart.
@@ -55,6 +58,7 @@ public static class ModStatusDisplay
         ModStatus.TooNew => "Warning24",
         ModStatus.InstalledAnyway => "Warning24",
         ModStatus.Removed => "Delete24",
+        ModStatus.RefusedBySpt => "ErrorCircle24",
         _ => "ErrorCircle24",
     };
 }
