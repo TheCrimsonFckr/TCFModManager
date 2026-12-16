@@ -54,7 +54,8 @@
             Severity="Warning"
             DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
             Title="{Binding AsksNote}"
-            IsOpen="{Binding HasAsks, Mode=OneWay}">
+            IsOpen="{Binding HasAsks, Mode=OneWay}"
+            Visibility="{Binding HasAsks, Converter={StaticResource BoolToVisibility}}">
             <ItemsControl Margin="0,0,0,8" ItemsSource="{Binding Asks}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -153,7 +154,8 @@
             Severity="Informational"
             Title="{loc:Str ServerMap_KeepUpOfferTitle}"
             Message="{loc:Str ServerMap_KeepUpOfferMessage}"
-            IsOpen="{Binding OffersKeepUp, Mode=OneWay}">
+            IsOpen="{Binding OffersKeepUp, Mode=OneWay}"
+            Visibility="{Binding OffersKeepUp, Converter={StaticResource BoolToVisibility}}">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                 <ui:Button
                     Appearance="Primary"
@@ -177,7 +179,8 @@
             Severity="Informational"
             Title="{loc:Str ServerMap_ConsentTitle}"
             Message="{Binding ConsentMessage}"
-            IsOpen="{Binding AsksForConsent, Mode=OneWay}">
+            IsOpen="{Binding AsksForConsent, Mode=OneWay}"
+            Visibility="{Binding AsksForConsent, Converter={StaticResource BoolToVisibility}}">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                 <ui:Button
                     Appearance="Primary"
