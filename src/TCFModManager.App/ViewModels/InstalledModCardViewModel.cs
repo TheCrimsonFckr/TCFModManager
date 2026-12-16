@@ -169,14 +169,15 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
 
     public string SptWarningKey { get; init; } = "";
 
-    public bool CanDismissSptWarning => HasSptWarning && !IsSptWarningDismissed;
+    public bool CanDismissSptWarning => HasSptWarning && !IsSptWarningDismissed && !RefusedBySpt;
 
     public string? SptDismissedNote => HasSptWarning && IsSptWarningDismissed
         ? Text(Strings.Installed_SptDismissedFormat, InstalledVersion, InstalledSptVersion)
         : null;
 
     // An sp-mod or Fika warning that is on show: what the status line counts and Dismiss all hides.
-    public bool IsSptWarningShown => HasSptWarning && !IsSptWarningDismissed;
+    // A mod SPT refuses is counted once, as that.
+    public bool IsSptWarningShown => HasSptWarning && !IsSptWarningDismissed && !RefusedBySpt;
 
     //
     // OPEN-95 item 6: an enabled server half declares an SPT range the installed SPT rejects, so SPT's
@@ -204,7 +205,7 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
         {
             var parts = new List<string>();
 
-            if (SptFit is { Fits: false } fit && !IsSptWarningDismissed)
+            if (SptFit is { Fits: false } fit && !IsSptWarningDismissed && !(RefusedBySpt && fit.Source == SptFitSource.Files))
             {
                 parts.Add(fit.ForConstraint is { } range
                     ? Text(Strings.Installed_SptNotForFormat, SptVersionRangeFormatter.Format(range) ?? range, InstalledSptVersion)
