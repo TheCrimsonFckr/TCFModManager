@@ -43,7 +43,7 @@ For a problem in the game, **Find the mod** is on the Check client mods card, an
 - **Only the client half** of a mod is switched, and the server keeps running between starts. Patchers stay on. A mod is never on without what it needs.
 - **Before it starts**, your profiles are copied. **At the end**, the game is closed, the server stopped, every mod turned back on, and the profiles put back if the starts changed them - even if the app closes part way, at its next start.
 - **The result** names the mod with **Turn off** and **Show**. After Turn off, **It's fixed** closes it once the problem has gone; **✕** sets it aside.
-- **Guide me**, on either search card, shows a hint at each step of a search: when it starts, when it's waiting for your answer, when the game closes, after Not sure, on the result and after Turn off.
+- **Guide me**, at the top of the page, shows a hint at each step of a search: when it starts, when it's waiting for your answer, when the game closes, after Not sure, on the result and after Turn off.
 
 ## When something crashes
 When the server, the game or the Fika headless crashes, a red bar comes up at the top of the window - with a notification if the app isn't in front - and names the mod when it can. **Diagnose logs** on the bar opens this page; **Show in Installed** goes to the mod.

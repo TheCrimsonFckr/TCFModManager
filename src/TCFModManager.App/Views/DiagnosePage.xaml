@@ -24,6 +24,13 @@
 
         <DockPanel Grid.Row="0" Margin="0,0,0,8">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <ui:ToggleSwitch
+                    Margin="0,0,16,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    Content="{loc:Str Search_GuideMe}"
+                    ToolTip="{loc:Str Search_GuideMeToolTip}"
+                    IsChecked="{Binding Search.GuideMe}" />
                 <ui:Button
                     Margin="0,0,8,0"
                     behaviors:TourTarget.Key="diagnose.purge"
@@ -90,26 +97,6 @@
                     <StackPanel>
                         <DockPanel>
                             <ui:SymbolIcon Margin="0,0,10,0" VerticalAlignment="Center" FontSize="18" Symbol="Search24" />
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <ui:ToggleSwitch
-                                    Margin="0,0,12,0"
-                                    VerticalAlignment="Center"
-                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                    Content="{loc:Str Search_GuideMe}"
-                                    ToolTip="{loc:Str Search_GuideMeToolTip}"
-                                    IsChecked="{Binding GuideMe}" />
-                                <ui:Button
-                                    Appearance="Primary"
-                                    Content="{loc:Str Search_Start}"
-                                    Icon="{ui:SymbolIcon Play24, Filled=True}"
-                                    Command="{Binding StartCommand}"
-                                    Visibility="{Binding ShowsStart, Converter={StaticResource BoolToVisibility}}" />
-                                <ui:Button
-                                    Content="{loc:Str Search_Stop}"
-                                    Icon="{ui:SymbolIcon Dismiss24}"
-                                    Command="{Binding StopCommand}"
-                                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
-                            </StackPanel>
                             <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" Text="{loc:Str Search_Title}" />
                         </DockPanel>
 
@@ -119,7 +106,23 @@
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Text="{Binding Description}" />
 
-                                                <StackPanel Margin="28,10,0,0" behaviors:TourTarget.Key="diagnose.searchprogress" Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Margin="28,0,0,0" Orientation="Horizontal">
+                            <ui:Button
+                                Margin="0,12,0,0"
+                                Appearance="Primary"
+                                Content="{loc:Str Search_Start}"
+                                Icon="{ui:SymbolIcon Play24, Filled=True}"
+                                Command="{Binding StartCommand}"
+                                Visibility="{Binding ShowsStart, Converter={StaticResource BoolToVisibility}}" />
+                            <ui:Button
+                                Margin="0,12,0,0"
+                                Content="{loc:Str Search_Stop}"
+                                Icon="{ui:SymbolIcon Dismiss24}"
+                                Command="{Binding StopCommand}"
+                                Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="28,10,0,0" behaviors:TourTarget.Key="diagnose.searchprogress" Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
                             <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding Progress}" />
                             <DockPanel Margin="0,6,0,0">
                                 <TextBlock Margin="16,0,0,0" DockPanel.Dock="Right" Text="{Binding ElapsedText}" />
@@ -339,33 +342,6 @@
                     <StackPanel>
                         <DockPanel>
                             <ui:SymbolIcon Margin="0,0,10,0" VerticalAlignment="Center" FontSize="18" Symbol="PuzzlePiece24" />
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <ui:ProgressRing
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0,0,12,0"
-                                    IsIndeterminate="True"
-                                    Visibility="{Binding IsCheckingClients, Converter={StaticResource BoolToVisibility}}" />
-                                <ui:Button
-                                    Content="{loc:Str ClientCheck_Start}"
-                                    Icon="{ui:SymbolIcon DocumentSearch24}"
-                                    Command="{Binding CheckClientModsCommand}"
-                                    IsEnabled="{Binding IsNotCheckingClients}" />
-                                <ui:ToggleSwitch
-                                    Margin="12,0,0,0"
-                                    VerticalAlignment="Center"
-                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                    Content="{loc:Str Search_GuideMe}"
-                                    ToolTip="{loc:Str Search_GuideMeToolTip}"
-                                    IsChecked="{Binding Search.GuideMe}" />
-                                <ui:Button
-                                    Margin="8,0,0,0"
-                                    behaviors:TourTarget.Key="diagnose.clientsearch"
-                                    Content="{loc:Str Search_ClientStart}"
-                                    Icon="{ui:SymbolIcon Search24}"
-                                    Command="{Binding Search.StartClientCommand}"
-                                    IsEnabled="{Binding Search.CanStart}" />
-                            </StackPanel>
                             <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" Text="{loc:Str ClientCheck_Title}" />
                         </DockPanel>
                         <TextBlock
@@ -373,6 +349,26 @@
                             TextWrapping="Wrap"
                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                             Text="{loc:Str ClientCheck_Description}" />
+                        <StackPanel Margin="28,12,0,0" Orientation="Horizontal">
+                            <ui:Button
+                                Content="{loc:Str ClientCheck_Start}"
+                                Icon="{ui:SymbolIcon DocumentSearch24}"
+                                Command="{Binding CheckClientModsCommand}"
+                                IsEnabled="{Binding IsNotCheckingClients}" />
+                            <ui:Button
+                                Margin="8,0,0,0"
+                                behaviors:TourTarget.Key="diagnose.clientsearch"
+                                Content="{loc:Str Search_ClientStart}"
+                                Icon="{ui:SymbolIcon Search24}"
+                                Command="{Binding Search.StartClientCommand}"
+                                IsEnabled="{Binding Search.CanStart}" />
+                            <ui:ProgressRing
+                                Width="20"
+                                Height="20"
+                                Margin="12,0,0,0"
+                                IsIndeterminate="True"
+                                Visibility="{Binding IsCheckingClients, Converter={StaticResource BoolToVisibility}}" />
+                        </StackPanel>
                         <TextBlock
                             Margin="28,8,0,0"
                             TextWrapping="Wrap"
