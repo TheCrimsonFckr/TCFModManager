@@ -39,7 +39,7 @@ public partial class BrowseViewModel
 
     private int _addonMatchCount;
 
-    public bool HasAddonMatches => ShowAddonMatches && _addonMatchCount > 0;
+    public bool HasAddonMatches => ShowAddonMatches && _addonMatchCount > 0 && ListingsShown == Listings.ModsOnly;
 
     public string AddonMatchesHeading => Text(Strings.Browse_AddonMatchesHeadingFormat, _addonMatchCount);
 
@@ -47,9 +47,9 @@ public partial class BrowseViewModel
         ? Text(Strings.Browse_AddonMatchesMoreFormat, _addonMatchCount - AddonMatches.Count)
         : null;
 
-    private void RebuildAddonMatches(IReadOnlyList<Addon> matches)
+    private void RebuildAddonMatches(IReadOnlyList<Addon> matches, IReadOnlyList<Mod> mods)
     {
-        var shown = _filtered.ToDictionary(m => m.Id);
+        var shown = mods.ToDictionary(m => m.Id);
 
         var rows = new List<AddonSearchRowViewModel>();
         foreach (var addon in matches)
@@ -77,14 +77,6 @@ public partial class BrowseViewModel
     [RelayCommand]
     private void OpenAddonMatch(AddonSearchRowViewModel? row)
     {
-        if (row is null) return;
-
-        if (row.Parent is { } parent)
-        {
-            AppServices.ModDetailsOverlay.ShowAddon(row.Addon, parent, FindInstalledMatch(parent)?.InstalledVersion);
-            return;
-        }
-
-        if (!string.IsNullOrWhiteSpace(row.Addon.DetailUrl)) MarkupActions.OpenInBrowser(row.Addon.DetailUrl);
+        if (row is not null) OpenAddon(row.Addon, row.Parent);
     }
 }

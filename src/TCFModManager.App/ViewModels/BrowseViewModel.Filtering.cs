@@ -45,6 +45,19 @@ public partial class BrowseViewModel
         // OPEN-87 Part D: a followed mod, or a mod with a followed addon.
         var followedMods = IsOn(ModAttributeFilter.FollowedMods) ? FollowedModIds() : null;
 
+        var listings = ListingsShown;
+        var category = SelectedCategory.Title;
+        _modsById = ModsById();
+
+        bool ModLevelPasses(Mod m) =>
+            (selectedLines.Count == 0 || MatchesSptVersionFilter(m, selectedLines))
+            && (category is null || string.Equals(m.Category?.Title, category, StringComparison.OrdinalIgnoreCase))
+            && (!IsOn(ModAttributeFilter.FikaCompatible) || m.FikaCompatibility == true)
+            && (!IsOn(ModAttributeFilter.NotFikaCompatible)
+                || FikaInstall.IsIncompatible(ModCardViewModel.PickDisplayVersion(m, sptForDates)?.FikaCompatibility))
+            && (!IsOn(ModAttributeFilter.FikaUnknown)
+                || FikaInstall.IsUnknown(ModCardViewModel.PickDisplayVersion(m, sptForDates)?.FikaCompatibility));
+
         var matched = AppServices.ModCache.AllMods
             // This app's own sp-mod.com listing is hidden here rather than dropped from the cached
             // catalog, which the self-updater still needs to be able to read. It just has no
@@ -59,20 +72,13 @@ public partial class BrowseViewModel
             // a release, the same date the Last updated sort uses.
             .Where(m => DateRangeFilter.Contains(m.PublishedAt ?? m.CreatedAt, publishedFrom, publishedUntil))
             .Where(m => DateRangeFilter.Contains(UpdatedDate(m, sptForDates), updatedFrom, updatedUntil))
-            .Where(m => selectedLines.Count == 0 || MatchesSptVersionFilter(m, selectedLines))
             .Where(m => featured switch
             {
                 FeaturedFilter.Only => m.Featured == true,
                 FeaturedFilter.Exclude => m.Featured != true,
                 _ => true, // Include - no restriction
             })
-            .Where(m => SelectedCategory.Title is not { } category
-                || string.Equals(m.Category?.Title, category, StringComparison.OrdinalIgnoreCase))
-            .Where(m => !IsOn(ModAttributeFilter.FikaCompatible) || m.FikaCompatibility == true)
-            .Where(m => !IsOn(ModAttributeFilter.NotFikaCompatible)
-                || FikaInstall.IsIncompatible(ModCardViewModel.PickDisplayVersion(m, sptForDates)?.FikaCompatibility))
-            .Where(m => !IsOn(ModAttributeFilter.FikaUnknown)
-                || FikaInstall.IsUnknown(ModCardViewModel.PickDisplayVersion(m, sptForDates)?.FikaCompatibility))
+            .Where(ModLevelPasses)
             .Where(m => !IsOn(ModAttributeFilter.HideAds) || m.ContainsAds != true)
             .Where(m => !IsOn(ModAttributeFilter.HasAddons) || AppServices.Addons.CountFor(m.Id) > 0)
             .Where(m => !IsOn(ModAttributeFilter.HideInstalled) || FindInstalledMatch(m) is null)
@@ -86,39 +92,35 @@ public partial class BrowseViewModel
 
         var installedSptVersion = AppServices.SptEnvironment.InstalledVersion;
 
-        _filtered = SelectedSortOption.Value switch
-        {
-            ModSortOrder.LastUpdated => matched.OrderByDescending(m => LastUpdatedDate(m, installedSptVersion)).ToList(),
-            ModSortOrder.MostDownloaded => matched.OrderByDescending(m => m.Downloads ?? 0).ToList(),
-            ModSortOrder.MostFavourited => matched
-                .OrderByDescending(m => m.FavouritesCount ?? 0)
-                .ThenByDescending(m => m.Downloads ?? 0)
-                .ToList(),
-            // Endorsements are new enough that only a few dozen mods have any at all and the counts
-            // are in the low tens, so the overwhelming majority tie on 0. Downloads break the tie to
-            // keep that long tail in a sensible order instead of an arbitrary one.
-            ModSortOrder.MostEndorsed => matched
-                .OrderByDescending(m => m.EndorsementsCount ?? 0)
-                .ThenByDescending(m => m.Downloads ?? 0)
-                .ToList(),
-            // Newest - by the most recent release that runs on the installed SPT, so a mod that
-            // shipped an update today sorts above an older mod that happened to be created more
-            // recently, while an update for an SPT line this install isn't on doesn't count as new.
-            _ => matched.OrderByDescending(m => NewestReleaseDate(m, installedSptVersion)).ToList(),
-        };
-        RebuildAddonMatches(addonMatches);
+        List<Mod> filteredMods = listings == Listings.AddonsOnly ? [] : [.. matched];
+        var filteredAddons = listings == Listings.ModsOnly
+            ? []
+            : AddonListing.Filter(AppServices.Addons.AllAddons, _modsById,
+                AddonCriteria(query, titleOnly, publishedFrom, publishedUntil, updatedFrom, updatedUntil, ModLevelPasses));
 
-        AppLog.Debug("Browse", $"ApplyFilter: filter/sort took {sw.ElapsedMilliseconds}ms over {AppServices.ModCache.AllMods.Count} cached mods, {_filtered.Count} matched");
+        _filtered = Sort(
+            [.. filteredMods.Select(m => new BrowseListing(m, null)), .. filteredAddons.Select(a => new BrowseListing(null, a))],
+            installedSptVersion);
+        RebuildAddonMatches(addonMatches, filteredMods);
+
+        AppLog.Debug("Browse", $"ApplyFilter: filter/sort took {sw.ElapsedMilliseconds}ms over {AppServices.ModCache.AllMods.Count} cached mods, {filteredMods.Count} mod(s) and {filteredAddons.Count} addon(s) matched");
 
         // A fresh search always jumps back to page 1 of the new result set - for Endless, its first step.
         TotalPages = IsEndless ? 1 : Math.Max(1, (int)Math.Ceiling(_filtered.Count / (double)PageSize));
         _endlessShown = EndlessStep;
         GoToPage(1);
 
-        StatusMessage = _filtered.Count switch
+        StatusMessage = (filteredMods.Count, filteredAddons.Count) switch
         {
-            0 => Strings.Browse_NoMatches,
-            _ => Strings.Browse_CountFound(_filtered.Count),
+            (0, 0) => listings switch
+            {
+                Listings.ModsOnly => Strings.Browse_NoMatches,
+                Listings.AddonsOnly => Strings.Browse_NoAddonMatches,
+                _ => Strings.Browse_NoListingMatches,
+            },
+            (var mods, 0) => Strings.Browse_CountFound(mods),
+            (0, var addons) => Strings.Browse_AddonsFound(addons),
+            var (mods, addons) => Strings.Browse_ListingsFound(mods + addons),
         };
 
         // Said plainly rather than left for someone to work out from a short list.

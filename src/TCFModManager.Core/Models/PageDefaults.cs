@@ -93,5 +93,8 @@ public sealed class BrowsePageDefaults
     // SearchScope: TitleAndTeaser, TitleOnly.
     public string? SearchScope { get; set; }
 
+    // Listings: ModsAndAddons, ModsOnly, AddonsOnly (OPEN-89). Null reads as ModsAndAddons.
+    public string? Listings { get; set; }
+
     public string? CardLayout { get; set; }
 }

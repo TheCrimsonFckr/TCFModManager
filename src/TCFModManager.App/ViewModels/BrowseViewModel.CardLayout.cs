@@ -37,7 +37,7 @@ public partial class BrowseViewModel
     }
 
     public ModCardViewModel? SampleCardForLayouts() =>
-        Results.OrderByDescending(c => (c.Thumbnail is null ? 0 : 2) + (c.Endorsements is null ? 0 : 1)).FirstOrDefault();
+        Results.OfType<ModCardViewModel>().OrderByDescending(c => (c.Thumbnail is null ? 0 : 2) + (c.Endorsements is null ? 0 : 1)).FirstOrDefault();
 
     private bool CardLayoutIsNotDefault() =>
         AppServices.CardLayouts.Resolve(CardLayoutPage.Browse, _defaults?.CardLayout).Id != CardLayout.Id;

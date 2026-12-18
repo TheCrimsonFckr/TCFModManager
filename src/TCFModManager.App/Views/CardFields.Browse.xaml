@@ -38,12 +38,35 @@
         </TextBlock>
     </DataTemplate>
 
+    <DataTemplate x:Key="CardField.Browse.AddonFor">
+        <StackPanel>
+            <TextBlock
+                FontSize="{DynamicResource CardLineFontSize}"
+                TextTrimming="CharacterEllipsis"
+                Visibility="{Binding AddonForName, Converter={StaticResource BrowseCardNullToCollapsed}}">
+                <Hyperlink
+                    Style="{StaticResource AuthorLink}"
+                    Command="{Binding DataContext.OpenAddonParentCommand, RelativeSource={RelativeSource AncestorType={x:Type Page}}}"
+                    CommandParameter="{Binding}">
+                    <Run Text="{Binding AddonForName, StringFormat={loc:Str Browse_AddonForFormat}, Mode=OneWay}" />
+                </Hyperlink>
+            </TextBlock>
+            <TextBlock
+                Text="{loc:Str Browse_AddonDetached}"
+                FontSize="{DynamicResource CardLineFontSize}"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                TextTrimming="CharacterEllipsis"
+                Visibility="{Binding IsDetachedAddon, Converter={StaticResource BrowseCardBoolToVis}}" />
+        </StackPanel>
+    </DataTemplate>
+
     <DataTemplate x:Key="CardField.Browse.Guid" DataType="{x:Type viewmodels:ModCardViewModel}">
         <TextBlock
             Text="{Binding Guid}"
             FontSize="{DynamicResource CardLineFontSize}"
             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-            TextTrimming="CharacterEllipsis" />
+            TextTrimming="CharacterEllipsis"
+            Visibility="{Binding Guid, Converter={StaticResource BrowseCardNullToCollapsed}}" />
     </DataTemplate>
 
     <DataTemplate x:Key="CardField.Browse.Downloads" DataType="{x:Type viewmodels:ModCardViewModel}">
@@ -86,7 +109,8 @@
         <TextBlock
             FontSize="{DynamicResource CardLineFontSize}"
             TextTrimming="CharacterEllipsis"
-            ToolTip="{Binding SptVersionTooltip}">
+            ToolTip="{Binding SptVersionTooltip}"
+            Visibility="{Binding SptVersionDisplay, Converter={StaticResource BrowseCardNullToCollapsed}}">
             <Run
                 Text="{Binding SptVersionDisplay, Mode=OneWay}"
                 Style="{StaticResource CompatibilityText}" />

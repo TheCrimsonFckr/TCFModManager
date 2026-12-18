@@ -53,6 +53,11 @@ public partial class BrowseViewModel
             ? SearchScopeOptions.FirstOrDefault(o => o.Value == value) ?? SearchScopeOptions[0]
             : SearchScopeOptions[0];
 
+    private ListingsItem DefaultListings() =>
+        SavedFilterDefaults.Parse<Listings>(Defaults?.Listings) is { } value
+            ? ListingsOptions.FirstOrDefault(o => o.Value == value) ?? ListingsOptions[0]
+            : ListingsOptions[0];
+
     private int DefaultPageSize() =>
         SavedFilterDefaults.PageSize(Defaults?.PageSize, PageSizeOptions, DefaultPageSizeValue);
 
@@ -131,6 +136,7 @@ public partial class BrowseViewModel
             SelectedPublishedRange = DefaultDateRange(Defaults?.Published);
             SelectedUpdatedRange = DefaultDateRange(Defaults?.Updated);
             SelectedSearchScope = DefaultSearchScope();
+            SelectedListings = DefaultListings();
 
             // A preset's custom range comes back with its days (OPEN-25 R5); a default's never does.
             if (preset is not null) ApplyCustomRanges(preset);
@@ -184,6 +190,7 @@ public partial class BrowseViewModel
         Published = SavedRange(SelectedPublishedRange, keepCustomRanges),
         Updated = SavedRange(SelectedUpdatedRange, keepCustomRanges),
         SearchScope = SelectedSearchScope.Value.ToString(),
+        Listings = SelectedListings.Value.ToString(),
         CardLayout = CardLayout.Id?.ToString() ?? "default",
 
         // Only once the options exist. Saving an empty list from a page whose version filter has not

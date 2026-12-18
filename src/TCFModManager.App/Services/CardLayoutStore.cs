@@ -94,9 +94,13 @@ public sealed class CardLayoutStore
             layout.Fields = [.. layout.Fields ?? [], .. added];
             if (layout.ListFields is not null) layout.ListFields = [.. layout.ListFields, .. added];
         }
-        else if ((layout.FieldsRevision ?? 0) < 3)
+        else
         {
-            layout.Fields = [.. layout.Fields ?? [], .. CardLayoutFields.AddedInRevision3];
+            var revision = layout.FieldsRevision ?? 0;
+            var added = new List<string>();
+            if (revision < 3) added.AddRange(CardLayoutFields.AddedInRevision3);
+            if (revision < 4) added.AddRange(CardLayoutFields.AddedInRevision4);
+            layout.Fields = [.. layout.Fields ?? [], .. added];
         }
 
         layout.FieldsRevision = CardLayoutFields.Revision;

@@ -22,6 +22,7 @@
     xmlns:behaviors="clr-namespace:TCFModManager.App.Behaviors"
     xmlns:controls="clr-namespace:TCFModManager.App.Controls"
     xmlns:loc="clr-namespace:TCFModManager.App.Localization"
+    xmlns:viewmodels="clr-namespace:TCFModManager.App.ViewModels"
     ScrollViewer.CanContentScroll="False"
     Title="{loc:Str Nav_Browse}"
     Loaded="BrowsePage_Loaded">
@@ -64,19 +65,22 @@
         </DataTemplate>
 
         <DataTemplate x:Key="FilterBody.Show">
-            <ItemsControl ItemsSource="{Binding AttributeOptions}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <CheckBox
-                            Margin="0,2"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                            ToolTip="{Binding ToolTip}">
-                            <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
-                        </CheckBox>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel>
+                <ListBox Style="{StaticResource FilterOptionList}" Margin="0,0,0,6" ItemsSource="{Binding ListingsOptions}" SelectedItem="{Binding SelectedListings}" />
+                <ItemsControl ItemsSource="{Binding AttributeOptions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox
+                                Margin="0,2"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                ToolTip="{Binding ToolTip}">
+                                <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
         </DataTemplate>
 
         <DataTemplate x:Key="FilterBody.Category">
@@ -561,8 +565,8 @@
                     </Style.Triggers>
                 </Style>
             </ListBox.ItemContainerStyle>
-            <ListBox.ItemTemplate>
-                <DataTemplate>
+            <ListBox.Resources>
+                <DataTemplate DataType="{x:Type viewmodels:ModCardViewModel}">
                     <!-- Mod card, stretched to fill its grid cell and clipped to bounds. -->
                     <ui:Card
                         HorizontalAlignment="Stretch"
@@ -792,7 +796,127 @@
                         </Grid>
                     </ui:Card>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
+
+                <DataTemplate DataType="{x:Type viewmodels:AddonCardViewModel}">
+                    <ui:Card
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        ClipToBounds="True"
+                        ToolTip="{StaticResource ModHoverPreview}"
+                        ToolTipService.InitialShowDelay="3000"
+                        ToolTipService.BetweenShowDelay="0"
+                        ToolTipService.ShowDuration="60000"
+                        ToolTipService.Placement="Right">
+                        <ui:Card.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem
+                                    Header="{loc:Str Browse_MenuDetails}"
+                                    Icon="{ui:SymbolIcon Info24}"
+                                    Command="{Binding MenuAddonDetailsCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}" />
+                                <Separator Visibility="{Binding IsDetachedAddon, Converter={StaticResource FalseToVisible}}" />
+                                <MenuItem
+                                    Header="{loc:Str Browse_MenuInstall}"
+                                    Icon="{ui:SymbolIcon ArrowDownload24}"
+                                    Command="{Binding MenuAddonInstallCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsDetachedAddon, Converter={StaticResource FalseToVisible}}" />
+                                <Separator />
+                                <MenuItem
+                                    Header="{loc:Str Addons_OpenPage}"
+                                    Icon="{ui:SymbolIcon Open24}"
+                                    Command="{Binding MenuAddonOpenPageCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}" />
+                                <Separator />
+                                <MenuItem
+                                    Header="{loc:Str Copy_Name}"
+                                    Icon="{ui:SymbolIcon Copy24}"
+                                    Command="{Binding MenuAddonCopyNameCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}" />
+                                <MenuItem
+                                    Header="{loc:Str Browse_MenuCopyAddonLink}"
+                                    Icon="{ui:SymbolIcon Link24}"
+                                    Command="{Binding MenuAddonCopyLinkCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}" />
+                                <Separator />
+                                <MenuItem
+                                    Header="{loc:Str Follow_MenuAddon}"
+                                    Icon="{ui:SymbolIcon StarAdd24}"
+                                    Command="{Binding MenuAddonFollowCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsFollowed, Converter={StaticResource FalseToVisible}}" />
+                                <MenuItem
+                                    Header="{loc:Str Follow_MenuAddonStop}"
+                                    Icon="{ui:SymbolIcon StarDismiss24}"
+                                    Command="{Binding MenuAddonUnfollowCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsFollowed, Converter={StaticResource TrueToVisible}}" />
+                                <MenuItem
+                                    Header="{loc:Str Browse_MenuIgnore}"
+                                    Icon="{ui:SymbolIcon EyeOff24}"
+                                    Command="{Binding MenuAddonIgnoreCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsIgnored, Converter={StaticResource FalseToVisible}}" />
+                                <MenuItem
+                                    Header="{loc:Str Browse_MenuStopIgnoring}"
+                                    Icon="{ui:SymbolIcon Eye24}"
+                                    Command="{Binding MenuAddonStopIgnoringCommand, Source={x:Static app:AppServices.Browse}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding IsIgnored, Converter={StaticResource TrueToVisible}}" />
+                            </ContextMenu>
+                        </ui:Card.ContextMenu>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ContentPresenter Grid.Column="0" VerticalAlignment="Center" ContentTemplate="{StaticResource BrowseCardBody}" Content="{Binding}" />
+
+                            <ui:SymbolIcon
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                FontSize="20"
+                                Symbol="{Binding StatusGlyph}"
+                                Style="{StaticResource StatusIcon}"
+                                ToolTip="{Binding StatusTooltip}"
+                                Visibility="{Binding ShowsStatus, Converter={StaticResource BoolToVis}}" />
+
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsDetachedAddon, Converter={StaticResource FalseToVisible}}">
+                                <ui:Button
+                                    Margin="0,0,4,0"
+                                    Padding="6"
+                                    Appearance="Transparent"
+                                    Command="{Binding Row.InstallAlternateCommand}"
+                                    ToolTipService.ShowOnDisabled="True"
+                                    ToolTip="{Binding AlternateToolTip, Source={x:Static app:AppServices.ModPageGate}}">
+                                    <ui:Button.Icon>
+                                        <ui:SymbolIcon Symbol="{Binding AlternateSymbol, Source={x:Static app:AppServices.ModPageGate}}" />
+                                    </ui:Button.Icon>
+                                </ui:Button>
+                                <ui:Button
+                                    Padding="6"
+                                    Appearance="Transparent"
+                                    Command="{Binding Row.InstallCommand}"
+                                    ToolTipService.ShowOnDisabled="True"
+                                    ToolTip="{Binding InstallToolTip}">
+                                    <ui:Button.Icon>
+                                        <ui:SymbolIcon Symbol="{Binding MainSymbol, Source={x:Static app:AppServices.ModPageGate}}" />
+                                    </ui:Button.Icon>
+                                </ui:Button>
+                            </StackPanel>
+                        </Grid>
+                    </ui:Card>
+                </DataTemplate>
+            </ListBox.Resources>
         </ListBox>
 
         <StackPanel

@@ -27,6 +27,10 @@ public sealed class FollowedAuthors
 
     public bool IsByFollowed(Mod mod) => _all.Count > 0 && NewModAnnouncer.AuthorsOf(mod).Any(a => IsFollowing(a.Id));
 
+    public bool IsByFollowed(Addon addon) =>
+        _all.Count > 0
+        && ((addon.Owner is { } owner && IsFollowing(owner.Id)) || (addon.AdditionalAuthors?.Any(a => IsFollowing(a.Id)) ?? false));
+
     public void Set(int authorId, string? name, bool follow)
     {
         if (follow == IsFollowing(authorId)) return;

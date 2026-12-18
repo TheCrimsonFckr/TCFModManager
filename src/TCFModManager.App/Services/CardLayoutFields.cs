@@ -53,6 +53,7 @@ public static class CardLayoutFields
     public const string SptVersion = "SptVersion";
     public const string AlternateNote = "AlternateNote";
     public const string Badges = "Badges";
+    public const string AddonFor = "AddonFor";
 
     private static InstalledModCardViewModel? I(object o) => o as InstalledModCardViewModel;
 
@@ -97,7 +98,7 @@ public static class CardLayoutFields
     public static IReadOnlyList<string> InstalledDefault { get; } =
         [Note, Version, Author, Sides, AddonParent, ModLists, Group, Disabled, Pinned, InstalledAddons, NeededBy, DisableToggle, QuickUpdate, PinButton, RemoveButton, FolderButtons, SpModActions];
 
-    public const int Revision = 3;
+    public const int Revision = 4;
 
     public static IReadOnlyList<string> AddedInRevision1 { get; } = [PinButton, RemoveButton, FolderButtons];
 
@@ -105,8 +106,11 @@ public static class CardLayoutFields
 
     public static IReadOnlyList<string> AddedInRevision3 { get; } = [SpModActions];
 
+    public static IReadOnlyList<string> AddedInRevision4 { get; } = [AddonFor];
+
     public static IReadOnlyList<CardFieldSpec> Browse { get; } =
     [
+        new(AddonFor, CardFieldKind.Block, nameof(Strings.CardField_AddonFor)),
         new(Author, CardFieldKind.Block, nameof(Strings.CardField_Author), o => B(o)?.Author),
         new(Guid, CardFieldKind.Block, nameof(Strings.CardField_Guid), o => B(o)?.Guid),
         new(Downloads, CardFieldKind.Block, nameof(Strings.CardField_Downloads)),
@@ -120,7 +124,7 @@ public static class CardLayoutFields
     ];
 
     public static IReadOnlyList<string> BrowseDefault { get; } =
-        [Author, Guid, Downloads, Endorsements, Favourites, SpModActions, MatchedAddons, SptVersion, AlternateNote, Badges];
+        [AddonFor, Author, Guid, Downloads, Endorsements, Favourites, SpModActions, MatchedAddons, SptVersion, AlternateNote, Badges];
 
     public static IReadOnlyList<CardFieldSpec> For(CardLayoutPage page) => page == CardLayoutPage.Browse ? Browse : Installed;
 

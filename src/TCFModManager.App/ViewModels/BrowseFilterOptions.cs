@@ -1,4 +1,5 @@
 using TCFModManager.App.Localization;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -74,6 +75,16 @@ public enum SearchScope
 public sealed class SearchScopeItem(string key, SearchScope value) : LocalizedViewModel
 {
     public SearchScope Value { get; } = value;
+
+    public string Label => LocalizationService.Get(key);
+
+    public override string ToString() => Label;
+}
+
+// OPEN-89 D1: which listings Browse shows.
+public sealed class ListingsItem(string key, Listings value) : LocalizedViewModel
+{
+    public Listings Value { get; } = value;
 
     public string Label => LocalizationService.Get(key);
 

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Services;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -82,10 +83,10 @@ public partial class BrowseViewModel
 
     /// <summary>Replaces Results with exactly one page's worth of cards - never grows it, so only one page's thumbnails are ever in flight.</summary>
     // The cards on screen, with what their install looked like when each was built.
-    private Dictionary<int, (ModCardViewModel Card, string Install)> _shownCards = [];
+    private Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)> _shownCards = [];
 
     // Set only while ShowInstalledChange runs: cards that may be kept as they are.
-    private Dictionary<int, (ModCardViewModel Card, string Install)>? _reusePool;
+    private Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)>? _reusePool;
 
     private void GoToPage(int page)
     {
@@ -99,33 +100,65 @@ public partial class BrowseViewModel
         var first = _endlessAppending ? Results.Count : IsEndless ? 0 : (CurrentPage - 1) * PageSize;
         var take = IsEndless ? Math.Max(0, _endlessShown - first) : PageSize;
 
-        var cards = new List<ModCardViewModel>();
-        var shown = _endlessAppending ? new Dictionary<int, (ModCardViewModel, string)>(_shownCards) : [];
+        var listings = _filtered.Skip(first).Take(take).ToList();
+        var addonRecords = listings.Any(l => l.Addon is not null) ? AddonRecords() : [];
+
+        var cards = new List<BrowseCardViewModel>();
+        var shown = _endlessAppending ? new Dictionary<ListingKey, (BrowseCardViewModel, string)>(_shownCards) : [];
         var reused = 0;
-        foreach (var mod in _filtered.Skip(first).Take(take))
+        foreach (var listing in listings)
         {
-            var installed = FindInstalledMatch(mod);
-            var install = InstallSignature(installed);
+            BrowseCardViewModel card;
+            string install;
+            ListingKey key;
 
-            if (_reusePool is not null && _reusePool.TryGetValue(mod.Id, out var kept) && kept.Install == install && ReferenceEquals(kept.Card.Mod, mod))
+            if (listing.Addon is { } addon)
             {
-                kept.Card.RefreshPin(pins);
-                cards.Add(kept.Card);
-                shown[mod.Id] = kept;
-                reused++;
-                continue;
-            }
+                var parent = AddonListing.ModOf(addon, _modsById);
+                var parentInstalled = parent is null ? null : FindInstalledMatch(parent);
+                var record = addonRecords.GetValueOrDefault(addon.Id);
+                key = ListingKey.Addon(addon.Id);
+                install = string.Join('|', record?.Version ?? "-", InstallSignature(parentInstalled));
 
-            var card = ModCardViewModel.From(
-                mod, installedVersion, installed, _selectedLines, AppServices.SptCatalog.Releases,
-                AppServices.Addons.CountFor(mod.Id),
-                installed is null ? null : ModListPlanner.PinKeys(ModListCandidates.From(installed)),
-                _addonMatchesByMod.GetValueOrDefault(mod.Id));
+                if (_reusePool is not null && _reusePool.TryGetValue(key, out var keptAddon) && keptAddon.Install == install
+                    && keptAddon.Card is AddonCardViewModel same && ReferenceEquals(same.Addon, addon))
+                {
+                    cards.Add(keptAddon.Card);
+                    shown[key] = keptAddon;
+                    reused++;
+                    continue;
+                }
+
+                card = new AddonCardViewModel(addon, parent, parentInstalled?.InstalledVersion, record);
+            }
+            else
+            {
+                var mod = listing.Mod!;
+                var installed = FindInstalledMatch(mod);
+                key = ListingKey.Mod(mod.Id);
+                install = InstallSignature(installed);
+
+                if (_reusePool is not null && _reusePool.TryGetValue(key, out var kept) && kept.Install == install
+                    && kept.Card is ModCardViewModel same && ReferenceEquals(same.Mod, mod))
+                {
+                    kept.Card.RefreshPin(pins);
+                    cards.Add(kept.Card);
+                    shown[key] = kept;
+                    reused++;
+                    continue;
+                }
+
+                card = ModCardViewModel.From(
+                    mod, installedVersion, installed, _selectedLines, AppServices.SptCatalog.Releases,
+                    AppServices.Addons.CountFor(mod.Id),
+                    installed is null ? null : ModListPlanner.PinKeys(ModListCandidates.From(installed)),
+                    _addonMatchesByMod.GetValueOrDefault(mod.Id));
+            }
 
             card.RefreshPin(pins);
             cards.Add(card);
-            shown[mod.Id] = (card, install);
-            _reusePool?.TryAdd(mod.Id, (card, install));
+            shown[key] = (card, install);
+            _reusePool?.TryAdd(key, (card, install));
         }
 
         _shownCards = shown;

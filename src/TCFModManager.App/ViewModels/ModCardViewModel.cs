@@ -7,7 +7,7 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.App.ViewModels;
 
 // Display wrapper around a Mod for the Browse results grid. Precomputes the fields of the version this card represents.
-public sealed partial class ModCardViewModel : LocalizedViewModel
+public sealed partial class ModCardViewModel : BrowseCardViewModel
 {
     private static string Text(string format, params object?[] values) =>
         LocalizationService.Text(format, values);
@@ -23,7 +23,9 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
     [ObservableProperty]
     private bool _isPinned;
 
-    public void RefreshPin(IReadOnlySet<string> pins) =>
+    public override ListingKey Key => ListingKey.Mod(Mod.Id);
+
+    public override void RefreshPin(IReadOnlySet<string> pins) =>
         IsPinned = PinKeys.Count > 0 && PinKeys.Any(pins.Contains);
 
     public string? Name => Mod.Name;
@@ -50,6 +52,10 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
     public string? PreviewTeaser => string.IsNullOrWhiteSpace(Teaser) ? null : Teaser;
     public int? PreviewDownloads => Downloads;
     public string? PreviewSpt => SptVersionDisplay;
+
+    public string? AddonForName => null;
+
+    public bool IsDetachedAddon => false;
 
     // The mod's category title, shown as a tag chip.
     public string? CategoryTag => Mod.Category?.Title;
@@ -97,7 +103,7 @@ public sealed partial class ModCardViewModel : LocalizedViewModel
 
     public bool IsAuthorFollowed => AppServices.Followed.IsByFollowed(Mod);
 
-    public void RefreshFollowed()
+    public override void RefreshFollowed()
     {
         OnPropertyChanged(nameof(IsFollowed));
         OnPropertyChanged(nameof(IsAuthorFollowed));

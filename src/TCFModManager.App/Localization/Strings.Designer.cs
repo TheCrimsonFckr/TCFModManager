@@ -2512,31 +2512,6 @@ internal static class Strings
     internal static string Profiles_RestoreLeadFormat => LocalizationService.Get("Profiles_RestoreLeadFormat");
     internal static string Profiles_RestoreDetail => LocalizationService.Get("Profiles_RestoreDetail");
     internal static string Profiles_RestoredFormat => LocalizationService.Get("Profiles_RestoredFormat");
-    internal static string Profiles_ActDetailFormat => LocalizationService.Get("Profiles_ActDetailFormat");
-    internal static string Profiles_WholeFolderDetailFormat => LocalizationService.Get("Profiles_WholeFolderDetailFormat");
-    internal static string Profiles_RestoreActLeadFormat => LocalizationService.Get("Profiles_RestoreActLeadFormat");
-    internal static string Profiles_RestoreActDetail => LocalizationService.Get("Profiles_RestoreActDetail");
-    internal static string Profiles_ReasonInstallFormat => LocalizationService.Get("Profiles_ReasonInstallFormat");
-    internal static string Profiles_ReasonRemoveFormat => LocalizationService.Get("Profiles_ReasonRemoveFormat");
-    internal static string Profiles_ReasonListFormat => LocalizationService.Get("Profiles_ReasonListFormat");
-    internal static string Profiles_ReasonDisableFormat => LocalizationService.Get("Profiles_ReasonDisableFormat");
-    internal static string Profiles_ReasonRestoreFormat => LocalizationService.Get("Profiles_ReasonRestoreFormat");
-    internal static string Profiles_ReasonWipeFormat => LocalizationService.Get("Profiles_ReasonWipeFormat");
-    internal static string Profiles_ReasonProfileDeleteFormat => LocalizationService.Get("Profiles_ReasonProfileDeleteFormat");
-    internal static string Profiles_ReasonCleanFormat => LocalizationService.Get("Profiles_ReasonCleanFormat");
-    internal static string Profiles_ReasonPutBackFormat => LocalizationService.Get("Profiles_ReasonPutBackFormat");
-    internal static string ProfileBackups_Header => LocalizationService.Get("ProfileBackups_Header");
-    internal static string ProfileBackups_HintFormat => LocalizationService.Get("ProfileBackups_HintFormat");
-    internal static string ProfileBackups_Empty => LocalizationService.Get("ProfileBackups_Empty");
-    internal static string ProfileBackups_ShowAllFormat => LocalizationService.Get("ProfileBackups_ShowAllFormat");
-    internal static string ProfileBackups_ShowFewer => LocalizationService.Get("ProfileBackups_ShowFewer");
-    internal static string ProfileBackups_WholeFolderFormat => LocalizationService.Get("ProfileBackups_WholeFolderFormat");
-    internal static string ProfileBackups_BackedUp => LocalizationService.Get("ProfileBackups_BackedUp");
-    internal static string ProfileBackups_NotOnDisk => LocalizationService.Get("ProfileBackups_NotOnDisk");
-    internal static string ProfileBackups_RestoreTitle => LocalizationService.Get("ProfileBackups_RestoreTitle");
-    internal static string ProfileBackups_RestoreLeadFormat => LocalizationService.Get("ProfileBackups_RestoreLeadFormat");
-    internal static string ProfileBackups_RestoreDetail => LocalizationService.Get("ProfileBackups_RestoreDetail");
-    internal static string ProfileBackups_RestoredFormat => LocalizationService.Get("ProfileBackups_RestoredFormat");
     internal static string Installed_HeldBackFormat => LocalizationService.Get("Installed_HeldBackFormat");
     internal static string Installed_HeldBackNeedsUpToFormat => LocalizationService.Get("Installed_HeldBackNeedsUpToFormat");
     internal static string Installed_HeldBackNeedsFormat => LocalizationService.Get("Installed_HeldBackNeedsFormat");
@@ -3014,11 +2989,6 @@ internal static class Strings
     internal static string Filter_NotForThisSptToolTip => LocalizationService.Get("Filter_NotForThisSptToolTip");
     internal static string Installed_NotForSptCount(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_NotForSptCount", count, values);
-    internal static string Installed_RefusedBySptCount(int count, params object?[] values) =>
-        LocalizationService.Plural("Installed_RefusedBySptCount", count, values);
-    internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
-    internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
-    internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
     internal static string Play_NotForSptHint => LocalizationService.Get("Play_NotForSptHint");
     internal static string Installed_SptDismiss => LocalizationService.Get("Installed_SptDismiss");
     internal static string Installed_SptDismissToolTip => LocalizationService.Get("Installed_SptDismissToolTip");
@@ -3173,6 +3143,17 @@ internal static class Strings
     internal static string Browse_AddonsMatchFormat => LocalizationService.Get("Browse_AddonsMatchFormat");
     internal static string Browse_AddonMatchesHeadingFormat => LocalizationService.Get("Browse_AddonMatchesHeadingFormat");
     internal static string Browse_AddonForFormat => LocalizationService.Get("Browse_AddonForFormat");
+    internal static string Filter_ListingsModsAndAddons => LocalizationService.Get("Filter_ListingsModsAndAddons");
+    internal static string Filter_ListingsModsOnly => LocalizationService.Get("Filter_ListingsModsOnly");
+    internal static string Filter_ListingsAddonsOnly => LocalizationService.Get("Filter_ListingsAddonsOnly");
+    internal static string CardField_AddonFor => LocalizationService.Get("CardField_AddonFor");
+    internal static string Browse_MenuCopyAddonLink => LocalizationService.Get("Browse_MenuCopyAddonLink");
+    internal static string Browse_NoAddonMatches => LocalizationService.Get("Browse_NoAddonMatches");
+    internal static string Browse_NoListingMatches => LocalizationService.Get("Browse_NoListingMatches");
+    internal static string Browse_AddonsFound(int count, params object?[] values) =>
+        LocalizationService.Plural("Browse_AddonsFound", count, values);
+    internal static string Browse_ListingsFound(int count, params object?[] values) =>
+        LocalizationService.Plural("Browse_ListingsFound", count, values);
     internal static string Browse_AddonDetached => LocalizationService.Get("Browse_AddonDetached");
     internal static string Browse_AddonMatchesMoreFormat => LocalizationService.Get("Browse_AddonMatchesMoreFormat");
     internal static string AddonDetails_OpenModFormat => LocalizationService.Get("AddonDetails_OpenModFormat");
@@ -4372,4 +4353,34 @@ internal static class Strings
     internal static string Help_Downloads_Editions_Step2 => LocalizationService.Get("Help_Downloads_Editions_Step2");
     internal static string Help_Downloads_Editions_Note => LocalizationService.Get("Help_Downloads_Editions_Note");
     internal static string Help_Downloads_Editions_Keywords => LocalizationService.Get("Help_Downloads_Editions_Keywords");
+    internal static string Profiles_ReasonInstallFormat => LocalizationService.Get("Profiles_ReasonInstallFormat");
+    internal static string Profiles_ReasonRemoveFormat => LocalizationService.Get("Profiles_ReasonRemoveFormat");
+    internal static string Profiles_ReasonListFormat => LocalizationService.Get("Profiles_ReasonListFormat");
+    internal static string Profiles_ReasonDisableFormat => LocalizationService.Get("Profiles_ReasonDisableFormat");
+    internal static string Profiles_ReasonRestoreFormat => LocalizationService.Get("Profiles_ReasonRestoreFormat");
+    internal static string Profiles_ReasonWipeFormat => LocalizationService.Get("Profiles_ReasonWipeFormat");
+    internal static string Profiles_ReasonProfileDeleteFormat => LocalizationService.Get("Profiles_ReasonProfileDeleteFormat");
+    internal static string Profiles_ReasonCleanFormat => LocalizationService.Get("Profiles_ReasonCleanFormat");
+    internal static string Profiles_ReasonPutBackFormat => LocalizationService.Get("Profiles_ReasonPutBackFormat");
+    internal static string ProfileBackups_Header => LocalizationService.Get("ProfileBackups_Header");
+    internal static string ProfileBackups_HintFormat => LocalizationService.Get("ProfileBackups_HintFormat");
+    internal static string ProfileBackups_Empty => LocalizationService.Get("ProfileBackups_Empty");
+    internal static string ProfileBackups_ShowAllFormat => LocalizationService.Get("ProfileBackups_ShowAllFormat");
+    internal static string ProfileBackups_ShowFewer => LocalizationService.Get("ProfileBackups_ShowFewer");
+    internal static string ProfileBackups_WholeFolderFormat => LocalizationService.Get("ProfileBackups_WholeFolderFormat");
+    internal static string ProfileBackups_BackedUp => LocalizationService.Get("ProfileBackups_BackedUp");
+    internal static string ProfileBackups_NotOnDisk => LocalizationService.Get("ProfileBackups_NotOnDisk");
+    internal static string ProfileBackups_RestoreTitle => LocalizationService.Get("ProfileBackups_RestoreTitle");
+    internal static string ProfileBackups_RestoreLeadFormat => LocalizationService.Get("ProfileBackups_RestoreLeadFormat");
+    internal static string ProfileBackups_RestoreDetail => LocalizationService.Get("ProfileBackups_RestoreDetail");
+    internal static string ProfileBackups_RestoredFormat => LocalizationService.Get("ProfileBackups_RestoredFormat");
+    internal static string Profiles_ActDetailFormat => LocalizationService.Get("Profiles_ActDetailFormat");
+    internal static string Profiles_WholeFolderDetailFormat => LocalizationService.Get("Profiles_WholeFolderDetailFormat");
+    internal static string Profiles_RestoreActLeadFormat => LocalizationService.Get("Profiles_RestoreActLeadFormat");
+    internal static string Profiles_RestoreActDetail => LocalizationService.Get("Profiles_RestoreActDetail");
+    internal static string Installed_RefusedBySptCount(int count, params object?[] values) =>
+        LocalizationService.Plural("Installed_RefusedBySptCount", count, values);
+    internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
+    internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
+    internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
 }

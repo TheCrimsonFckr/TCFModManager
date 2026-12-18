@@ -124,7 +124,7 @@ public partial class BrowseViewModel
     //
     private void ShowInstalledChange()
     {
-        _reusePool = new Dictionary<int, (ModCardViewModel Card, string Install)>(_shownCards);
+        _reusePool = new Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)>(_shownCards);
         try
         {
             if (!IsOn(ModAttributeFilter.HideInstalled) || !HasLoadedResults)

@@ -11407,6 +11407,50 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Addon for: {0}</value>
     <comment>Under an addon's name in that strip. {0} is its mod's name.</comment>
   </data>
+  <data name="Filter_ListingsModsAndAddons" xml:space="preserve">
+    <value>Mods and addons</value>
+    <comment>OPEN-89: Browse's Show section, which listings the grid shows. The default.</comment>
+  </data>
+  <data name="Filter_ListingsModsOnly" xml:space="preserve">
+    <value>Mods only</value>
+    <comment>OPEN-89: Browse's Show section - mod cards only.</comment>
+  </data>
+  <data name="Filter_ListingsAddonsOnly" xml:space="preserve">
+    <value>Addons only</value>
+    <comment>OPEN-89: Browse's Show section - addon cards only.</comment>
+  </data>
+  <data name="CardField_AddonFor" xml:space="preserve">
+    <value>Addon for</value>
+    <comment>Card layout field on Browse: the mod an addon card belongs to (OPEN-89).</comment>
+  </data>
+  <data name="Browse_MenuCopyAddonLink" xml:space="preserve">
+    <value>Copy addon page link</value>
+    <comment>Right-click menu on a Browse addon card.</comment>
+  </data>
+  <data name="Browse_NoAddonMatches" xml:space="preserve">
+    <value>No addons matched.</value>
+    <comment>Browse status under Addons only.</comment>
+  </data>
+  <data name="Browse_NoListingMatches" xml:space="preserve">
+    <value>No mods or addons matched.</value>
+    <comment>Browse status under Mods and addons.</comment>
+  </data>
+  <data name="Browse_AddonsFound_one" xml:space="preserve">
+    <value>1 addon found.</value>
+    <comment>Browse status when only addons match.</comment>
+  </data>
+  <data name="Browse_AddonsFound_other" xml:space="preserve">
+    <value>{0} addons found.</value>
+    <comment>{0} is how many addons the filters match.</comment>
+  </data>
+  <data name="Browse_ListingsFound_one" xml:space="preserve">
+    <value>1 mod or addon found.</value>
+    <comment>Browse status when both mods and addons match.</comment>
+  </data>
+  <data name="Browse_ListingsFound_other" xml:space="preserve">
+    <value>{0} mods and addons found.</value>
+    <comment>{0} is how many mods and addons the filters match, together.</comment>
+  </data>
   <data name="Browse_AddonDetached" xml:space="preserve">
     <value>Detached addon - opens its sp-mod page</value>
     <comment>Under an addon's name in that strip when sp-mod no longer ties it to a mod.</comment>

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using TCFModManager.App.Localization;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -77,6 +78,13 @@ public partial class BrowseViewModel
         AutoApplyFilter();
     }
 
+    partial void OnSelectedListingsChanged(ListingsItem value)
+    {
+        OnPropertyChanged(nameof(MoreFiltersLabel));
+        OnPropertyChanged(nameof(HasAddonMatches));
+        AutoApplyFilter();
+    }
+
     private void DateChanged()
     {
         OnPropertyChanged(nameof(MoreFiltersLabel));
@@ -150,6 +158,18 @@ public partial class BrowseViewModel
     [ObservableProperty]
     private SearchScopeItem _selectedSearchScope;
 
+    public List<ListingsItem> ListingsOptions { get; } =
+    [
+        new(nameof(Strings.Filter_ListingsModsAndAddons), Listings.ModsAndAddons),
+        new(nameof(Strings.Filter_ListingsModsOnly), Listings.ModsOnly),
+        new(nameof(Strings.Filter_ListingsAddonsOnly), Listings.AddonsOnly),
+    ];
+
+    [ObservableProperty]
+    private ListingsItem _selectedListings;
+
+    private Listings ListingsShown => SelectedListings?.Value ?? Listings.ModsAndAddons;
+
     public List<FeaturedFilterItem> FeaturedFilterOptions { get; } =
     [
         // The worst case for dropping a label: "Include" / "Exclude" / "Only" say nothing at all
@@ -202,6 +222,7 @@ public partial class BrowseViewModel
         + (DateRangeFilter.IsActive(SelectedPublishedRange.Value, PublishedFrom, PublishedUntil) ? 1 : 0)
         + (DateRangeFilter.IsActive(SelectedUpdatedRange.Value, UpdatedFrom, UpdatedUntil) ? 1 : 0)
         + (SelectedSearchScope.Value == SearchScope.TitleAndTeaser ? 0 : 1)
+        + (ListingsShown == Listings.ModsAndAddons ? 0 : 1)
         + (SptVersionsChanged ? 1 : 0);
 
     // Whether the SPT version ticks differ from the app's own - just the line this install is on.
@@ -231,17 +252,18 @@ public partial class BrowseViewModel
     private string? PinnedLabel(BrowseFilterSection section)
     {
         if (SelectedCategory is null || SelectedFeaturedFilter is null || SelectedSortOption is null
-            || SelectedPublishedRange is null || SelectedUpdatedRange is null || SelectedSearchScope is null) return null;
+            || SelectedPublishedRange is null || SelectedUpdatedRange is null || SelectedSearchScope is null
+            || SelectedListings is null) return null;
 
         return section switch
         {
             BrowseFilterSection.Presets => Pill(Strings.Filter_SectionPresets, Presets?.ActiveName ?? Strings.Filter_PresetsNone),
             BrowseFilterSection.SptVersion => SptVersionFilterSummary,
             BrowseFilterSection.SearchIn => Pill(Strings.Filter_SectionSearchIn, SelectedSearchScope),
-            BrowseFilterSection.Show => Pill(Strings.Filter_ShowHeader, AttributeOptions.Where(o => o.IsSelected).ToList() switch
+            BrowseFilterSection.Show => Pill(Strings.Filter_ShowHeader, ShowLabels() switch
             {
                 [] => Strings.Filter_ShowNone,
-                [var one] => one.Label,
+                [var one] => one,
                 var many => Text(Strings.Filter_SelectedCountFormat, many.Count),
             }),
             BrowseFilterSection.Category => Pill(Strings.Filter_SectionCategory, SelectedCategory),
@@ -253,6 +275,13 @@ public partial class BrowseViewModel
             BrowseFilterSection.CardLayout => Pill(Strings.CardLayout_SectionHeader, CardLayout.Name),
             _ => null,
         };
+    }
+
+    private List<string> ShowLabels()
+    {
+        var labels = AttributeOptions.Where(o => o.IsSelected).Select(o => o.Label).ToList();
+        if (ListingsShown != Listings.ModsAndAddons) labels.Insert(0, SelectedListings.Label);
+        return labels;
     }
 
     private static string Pill(string section, object? value) =>
@@ -277,9 +306,14 @@ public partial class BrowseViewModel
     {
         // The generated properties raise during construction, before every option is in place.
         if (SelectedCategory is null || SelectedFeaturedFilter is null
-            || SelectedPublishedRange is null || SelectedUpdatedRange is null || SelectedSearchScope is null) return;
+            || SelectedPublishedRange is null || SelectedUpdatedRange is null || SelectedSearchScope is null
+            || SelectedListings is null) return;
 
         ActiveFilters.Clear();
+
+        if (ListingsShown != Listings.ModsAndAddons)
+            ActiveFilters.Add(new(Pill(Strings.Filter_ShowHeader, SelectedListings),
+                () => SelectedListings = ListingsOptions[0]));
 
         foreach (var option in AttributeOptions.Where(o => o.IsSelected))
             ActiveFilters.Add(new(Pill(Strings.Filter_ShowHeader, option.Label), () => option.IsSelected = false));

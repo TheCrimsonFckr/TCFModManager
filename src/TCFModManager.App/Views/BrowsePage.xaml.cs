@@ -59,14 +59,18 @@ public partial class BrowsePage : Page
     {
         if (sender is not ListBox listBox) return;
 
-        if (listBox.SelectedItem is not ModCardViewModel card)
+        switch (listBox.SelectedItem)
         {
-            // Ignores the re-entrant SelectionChanged caused by clearing SelectedItem below.
-            return;
+            case ModCardViewModel card:
+                await ViewModel.LoadDetailsAsync(card.Mod);
+                break;
+            case AddonCardViewModel addon:
+                ViewModel.OpenAddonCard(addon);
+                break;
+            default:
+                // Ignores the re-entrant SelectionChanged caused by clearing SelectedItem below.
+                return;
         }
-
-        // Loads and shows the selected mod's details overlay.
-        await ViewModel.LoadDetailsAsync(card.Mod);
 
         // Clears the selection so clicking the same card again reopens the overlay.
         listBox.SelectedItem = null;

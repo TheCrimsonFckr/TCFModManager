@@ -17,7 +17,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         LocalizationService.Text(format, values);
 
     private readonly SpModApiClient _spModApi;
-    private List<Mod> _filtered = [];
+    private List<BrowseListing> _filtered = [];
 
     // OPEN-36: the addons the current search matched, by the mod they belong to.
     private Dictionary<int, IReadOnlyList<Addon>> _addonMatchesByMod = [];
@@ -63,6 +63,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         _selectedPublishedRange = DefaultDateRange(_defaults?.Published);
         _selectedUpdatedRange = DefaultDateRange(_defaults?.Updated);
         _selectedSearchScope = DefaultSearchScope();
+        _selectedListings = DefaultListings();
         InitCardLayouts();
 
         // Category and SPT version are resolved later: both lists are built from the catalog, and
@@ -134,8 +135,9 @@ public partial class BrowseViewModel : LocalizedViewModel
         AppServices.Addons.AddonsChanged += (_, _) =>
         {
             if (!HasLoadedResults) return;
-            if (SearchText.Trim().Length > 0) ApplyFilter();
-            GoToPage(CurrentPage);
+            var page = CurrentPage;
+            ApplyFilter();
+            if (page > 1) GoToPage(page);
         };
 
         // Last, so every filter the dropdown labels read is in place.
@@ -167,11 +169,11 @@ public partial class BrowseViewModel : LocalizedViewModel
     [ObservableProperty]
     private string? _statusMessage;
 
-    public ObservableCollection<ModCardViewModel> Results { get; } = [];
+    public ObservableCollection<BrowseCardViewModel> Results { get; } = [];
 
     // The first page at startup only - see GoToPage. Two cards a frame keeps the startup screen's
     // spinner turning while they are built.
-    private readonly GradualFill<ModCardViewModel> _startupFill = new(batchSize: 2);
+    private readonly GradualFill<BrowseCardViewModel> _startupFill = new(batchSize: 2);
 
     /// <summary>True once a search has actually completed. Lets BrowsePage skip redundantly re-running the initial search on re-navigation.</summary>
     public bool HasLoadedResults { get; private set; }

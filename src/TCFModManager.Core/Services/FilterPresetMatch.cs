@@ -43,7 +43,8 @@ public static class FilterPresetMatch
         && SptLines(a.SptVersions, b.SptVersions)
         && Name(a.Published, b.Published)
         && Name(a.Updated, b.Updated)
-        && Name(a.SearchScope, b.SearchScope);
+        && Name(a.SearchScope, b.SearchScope)
+        && Listing(a.Listings, b.Listings);
 
     public static bool Same(InstalledPageDefaults a, InstalledPageDefaults b) =>
         Name(a.ViewMode, b.ViewMode)
@@ -82,6 +83,9 @@ public static class FilterPresetMatch
         string.Equals(a?.Trim() ?? "", b?.Trim() ?? "", StringComparison.OrdinalIgnoreCase);
 
     private static bool Category(string? a, string? b) => Name(a, b);
+
+    private static bool Listing(string? a, string? b) =>
+        Name(a ?? nameof(Models.Listings.ModsAndAddons), b ?? nameof(Models.Listings.ModsAndAddons));
 
     // Null is "follow the install", empty is "every SPT version" - different answers, kept apart.
     private static bool SptLines(List<string>? a, List<string>? b) =>
