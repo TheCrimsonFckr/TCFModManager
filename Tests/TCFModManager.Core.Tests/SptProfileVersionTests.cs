@@ -39,4 +39,11 @@ public class SptProfileVersionTests
         using var doc = JsonDocument.Parse(json);
         Assert.Equal(expected, SptLocalProfiles.FromJson(doc.RootElement)!.MadeOnVersion);
     }
+
+    [Theory]
+    [InlineData("""{ "username": "u", "profileId": "a", "sptData": { "version": "4.1.6 (40743)", "mods": [] } }""", "4.1.6")]
+    [InlineData("""{ "username": "u", "profileId": "a", "sptData": { "mods": [] } }""", null)]
+    [InlineData("""{ "username": "u", "profileId": "a" }""", null)]
+    public void A_launcher_route_profile_reports_the_version_it_was_made_on(string json, string? expected) =>
+        Assert.Equal(expected, JsonSerializer.Deserialize<SptMiniProfile>(json)!.SavedVersion);
 }

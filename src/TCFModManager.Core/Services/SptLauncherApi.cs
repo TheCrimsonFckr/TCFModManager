@@ -310,10 +310,20 @@ public sealed record SptMiniProfile
     [JsonPropertyName("invalidOrUnloadableProfile")]
     public bool Invalid { get; init; }
 
-    // The SPT version the profile file says it was made on (spt.version), as major.minor.patch.
-    // Only the profile files carry it; the launcher routes don't.
     [JsonIgnore]
     public string? MadeOnVersion { get; init; }
+
+    [JsonPropertyName("sptData")]
+    public SptProfileData? SptData { get; init; }
+
+    [JsonIgnore]
+    public string? SavedVersion => MadeOnVersion ?? SptProfileVersion.Read(SptData?.Version);
+}
+
+public sealed record SptProfileData
+{
+    [JsonPropertyName("version")]
+    public string? Version { get; init; }
 }
 
 /// <summary>One player in Fika's /fika/presence/get (EFikaPlayerPresences as a number).</summary>

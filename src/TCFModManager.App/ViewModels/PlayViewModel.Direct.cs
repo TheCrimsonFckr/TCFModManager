@@ -141,8 +141,9 @@ public partial class PlayViewModel
 
     private (string Key, string MadeOn, string Server)? OlderProfile()
     {
-        if (!IsDirectLaunchOn || IsRemotePlay || SelectedProfile?.Profile is not { MadeOnVersion: { Length: > 0 } madeOn } profile) return null;
-        if (AppServices.SptEnvironment.InstalledVersion is not { Length: > 0 } server || !SptProfileVersion.IsOlderThan(madeOn, server)) return null;
+        if (!IsDirectLaunchOn || SelectedProfile?.Profile is not { SavedVersion: { Length: > 0 } madeOn } profile) return null;
+        if ((IsRemotePlay ? _remoteServerVersion : AppServices.SptEnvironment.InstalledVersion) is not { Length: > 0 } server
+            || !SptProfileVersion.IsOlderThan(madeOn, server)) return null;
 
         return (DismissedSptWarningStore.Key($"profile:{profile.ProfileId}", madeOn, server), madeOn, server);
     }
@@ -304,6 +305,8 @@ public partial class PlayViewModel
         }
     }
 
+    private string? _remoteServerVersion;
+
     // The Server Map server's profiles, asked for at most every 60 seconds unless forced.
     private async Task ReadRemoteProfilesAsync(bool force)
     {
@@ -324,6 +327,16 @@ public partial class PlayViewModel
                 var profiles = await api.ProfilesAsync();
                 if (!IsRemotePlay) return;
 
+                try
+                {
+                    _remoteServerVersion = SptProfileVersion.Read(await api.VersionAsync());
+                }
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or InvalidDataException)
+                {
+                    _remoteServerVersion = null;
+                    AppLog.Debug("DirectLaunch", $"the Server Map server didn't give its SPT version: {ex.Message}");
+                }
+
                 await ReadRemoteRulesAsync();
                 if (!IsRemotePlay) return;
 
@@ -335,6 +348,7 @@ public partial class PlayViewModel
                     .OrderBy(p => p.Nickname.Length == 0 ? p.Username : p.Nickname, StringComparer.OrdinalIgnoreCase)
                     .ToList();
                 ApplyProfiles(listed, () => new SettingsService().Load().RemotePlayProfileId);
+                OnPropertyChanged(nameof(OlderProfileNotice));
                 RefreshStats(AppServices.SptEnvironment.InstallPath);
             }
         }
