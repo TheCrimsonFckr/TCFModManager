@@ -1434,7 +1434,7 @@ internal static class Strings
     internal static string Browse_TooltipRunsOnSingleFormat => LocalizationService.Get("Browse_TooltipRunsOnSingleFormat");
     internal static string Browse_TooltipRunsOnRangeFormat => LocalizationService.Get("Browse_TooltipRunsOnRangeFormat");
     internal static string Browse_SptMoreFormat => LocalizationService.Get("Browse_SptMoreFormat");
-    internal static string Browse_TooltipAllVersionsFormat => LocalizationService.Get("Browse_TooltipAllVersionsFormat");
+    internal static string Browse_TooltipAllVersions => LocalizationService.Get("Browse_TooltipAllVersions");
     internal static string Browse_TooltipNoRequirementFormat => LocalizationService.Get("Browse_TooltipNoRequirementFormat");
     internal static string Browse_TooltipNeedsFormat => LocalizationService.Get("Browse_TooltipNeedsFormat");
     internal static string Browse_TooltipNoInstall => LocalizationService.Get("Browse_TooltipNoInstall");

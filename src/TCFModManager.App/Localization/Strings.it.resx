@@ -451,8 +451,8 @@
   <data name="Browse_SptMoreFormat" xml:space="preserve">
     <value>+{0} altre</value>
   </data>
-  <data name="Browse_TooltipAllVersionsFormat" xml:space="preserve">
-    <value>Tutte le versioni SPT compatibili: {0}</value>
+  <data name="Browse_TooltipAllVersions" xml:space="preserve">
+    <value>Tutte le versioni SPT compatibili:</value>
   </data>
   <data name="Browse_TooltipRunsOnSingleFormat" xml:space="preserve">
     <value>La v{0} funziona su SPT {1}.</value>

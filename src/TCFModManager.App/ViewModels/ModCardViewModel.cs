@@ -72,6 +72,16 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
     // Tooltip spelling out the requirement, the installed version, and the raw constraint.
     public string SptVersionTooltip { get; private init; } = "";
 
+    public IReadOnlyList<string> SptLatestPills { get; private init; } = [];
+
+    public string? SptMorePill { get; private init; }
+
+    public IReadOnlyList<string> SptAllPills { get; private init; } = [];
+
+    public bool HasSptPills => SptLatestPills.Count > 0;
+
+    public bool HasSptAllPills => SptAllPills.Count > 1;
+
     // The release number of the version this card represents, e.g. "1.4.2".
     public string? DisplayReleaseVersion { get; private init; }
 
@@ -196,12 +206,17 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
             ? BuildAlternateCompatibleVersionNote(shown, newest)
             : null;
 
+        var pills = BuildSptPills(constraints, selectedLines, releases);
+
         return new ModCardViewModel
         {
             Mod = mod,
             SptVersionConstraint = shown?.SptVersionConstraint,
             SptVersionDisplay = BuildDisplay(constraints, shown?.SptVersionConstraint, selectedLines, releases, compatible),
             SptVersionTooltip = BuildTooltip(shown, newest, installedSptVersion, isOlder, releases, alternateNote),
+            SptLatestPills = pills.Latest,
+            SptMorePill = pills.More > 0 ? Text(Strings.Browse_SptMoreFormat, pills.More) : null,
+            SptAllPills = pills.All,
             DisplayReleaseVersion = shown?.Version,
             IsCompatibleWithInstalledSpt = compatible,
             IsOlderCompatibleVersion = isOlder,
@@ -257,6 +272,30 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
     // Returns the mod's newest version.
     public static ModVersionSummary? LatestVersion(Mod mod) =>
         NewestFittingVersion.Newest(mod.Versions ?? [], v => v.PublishedAt, v => v.Version).FirstOrDefault();
+
+    private static (List<string> Latest, int More, List<string> All) BuildSptPills(
+        List<string?> constraints,
+        IReadOnlyList<(int Major, int Minor)>? selectedLines,
+        IReadOnlyList<SptRelease>? releases)
+    {
+        if (releases is not { Count: > 0 }) return ([], 0, []);
+
+        var supported = SptReleases.Supported(constraints, releases);
+        var lines = selectedLines is { Count: > 0 } ? selectedLines : SptReleases.Lines(supported);
+
+        var latest = lines
+            .Select(line => SptReleases.NewestSupportedOnLine(constraints, releases, line.Major, line.Minor))
+            .Where(release => release is not null)
+            .Select(release => Text(Strings.Browse_SptPlainFormat, release!.Value.Label))
+            .ToList();
+
+        var all = supported
+            .Where(release => lines.Contains((release.Major, release.Minor)))
+            .Select(release => Text(Strings.Browse_SptPlainFormat, release.Label))
+            .ToList();
+
+        return (latest, Math.Max(0, all.Count - latest.Count), all);
+    }
 
     private static string BuildDisplay(
         List<string?> constraints,
@@ -347,9 +386,6 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
                 ? Text(Strings.Browse_TooltipNoRequirementFormat, shown.Version)
                 : Text(Strings.Browse_TooltipNeedsFormat, shown.Version, range));
         }
-
-        if (supported.Count > 1)
-            lines.Add(Text(Strings.Browse_TooltipAllVersionsFormat, string.Join(Strings.Common_ListSeparator, supported.Select(r => r.Label))));
 
         lines.Add(string.IsNullOrWhiteSpace(installedSptVersion)
             ? Strings.Browse_TooltipNoInstall
