@@ -14,7 +14,7 @@
         <play:ServerCard x:Name="Server" FillsWindow="False" behaviors:TourTarget.Key="profile.server" />
         <play:PlayCard x:Name="DirectPlay" />
         <play:ProfileStatsCard x:Name="Stats" behaviors:TourTarget.Key="profile.stats" />
-        <play:ProfileBackupsCard x:Name="Backups" />
+        <play:ProfileBackupsCard x:Name="Backups" behaviors:TourTarget.Key="profile.backups" />
         <play:GameLauncherCard x:Name="Launcher" behaviors:TourTarget.Key="profile.launcher" />
         <play:HeadlessCard x:Name="Headless" />
         <play:ModToolsCard x:Name="Tools" />

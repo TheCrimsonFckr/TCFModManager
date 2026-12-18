@@ -8258,6 +8258,12 @@
   <data name="Play_DirectUntestedFormat" xml:space="preserve">
     <value>SPT {0} новее версии {1}, на которой это проверялось. Если игра не запустится, используйте лаунчер SPT ниже.</value>
   </data>
+  <data name="Play_OlderProfileTitle" xml:space="preserve">
+    <value>Профиль создан в более старой версии SPT</value>
+  </data>
+  <data name="Play_OlderProfileFormat" xml:space="preserve">
+    <value>{0} создан в SPT {1}, а этот сервер работает на SPT {2}. Профиль может измениться, когда его загружает более новая версия SPT, поэтому сделайте резервную копию, если хотите сохранить его как есть.</value>
+  </data>
   <data name="Play_WipeArmedFormat" xml:space="preserve">
     <value>Следующее нажатие Играть начнёт {0} заново с новым персонажем - прогресс будет стёрт. Сначала сохраняется копия ваших профилей.</value>
   </data>
@@ -13808,5 +13814,17 @@
   </data>
   <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
     <value>{0}: ни одна версия не подходит к своему моду</value>
+  </data>
+  <data name="Tour_New200_Addons_Title" xml:space="preserve">
+    <value>Новое: у аддонов свои карточки</value>
+  </data>
+  <data name="Tour_New200_Addons_Body" xml:space="preserve">
+    <value>Аддоны теперь показываются в списке отдельными карточками. В разделе «Показывать только» в фильтрах выберите «Моды и аддоны», «Только моды» или «Только аддоны». На странице «Установленные» тот же выбор.</value>
+  </data>
+  <data name="Tour_New200_Backups_Title" xml:space="preserve">
+    <value>Новое: резервные копии для каждого профиля</value>
+  </data>
+  <data name="Tour_New200_Backups_Body" xml:space="preserve">
+    <value>Теперь каждый профиль сохраняется отдельно, прежде чем приложение его изменит. Здесь перечислены копии выбранного профиля, у каждой указано, перед чем она сделана, с кнопками «Вернуть» и «Создать копию сейчас».</value>
   </data>
 </root>

@@ -2758,6 +2758,8 @@ internal static class Strings
     internal static string Play_DirectNoProfiles => LocalizationService.Get("Play_DirectNoProfiles");
     internal static string Play_DirectUnavailableFormat => LocalizationService.Get("Play_DirectUnavailableFormat");
     internal static string Play_DirectUntestedFormat => LocalizationService.Get("Play_DirectUntestedFormat");
+    internal static string Play_OlderProfileTitle => LocalizationService.Get("Play_OlderProfileTitle");
+    internal static string Play_OlderProfileFormat => LocalizationService.Get("Play_OlderProfileFormat");
     internal static string Play_RemoteSwitchFormat => LocalizationService.Get("Play_RemoteSwitchFormat");
     internal static string Play_RemoteSwitchToolTip => LocalizationService.Get("Play_RemoteSwitchToolTip");
     internal static string Play_RemoteSummaryFormat => LocalizationService.Get("Play_RemoteSummaryFormat");
@@ -4091,6 +4093,10 @@ internal static class Strings
     internal static string Tour_New133_EndorseApp_Body => LocalizationService.Get("Tour_New133_EndorseApp_Body");
     internal static string Tour_New133_CardActions_Title => LocalizationService.Get("Tour_New133_CardActions_Title");
     internal static string Tour_New133_CardActions_Body => LocalizationService.Get("Tour_New133_CardActions_Body");
+    internal static string Tour_New200_Addons_Title => LocalizationService.Get("Tour_New200_Addons_Title");
+    internal static string Tour_New200_Addons_Body => LocalizationService.Get("Tour_New200_Addons_Body");
+    internal static string Tour_New200_Backups_Title => LocalizationService.Get("Tour_New200_Backups_Title");
+    internal static string Tour_New200_Backups_Body => LocalizationService.Get("Tour_New200_Backups_Body");
     internal static string Tour_New134_UiScale_Title => LocalizationService.Get("Tour_New134_UiScale_Title");
     internal static string Tour_New134_UiScale_Body => LocalizationService.Get("Tour_New134_UiScale_Body");
     internal static string Tour_New134_KeepUp_Title => LocalizationService.Get("Tour_New134_KeepUp_Title");

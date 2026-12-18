@@ -121,7 +121,8 @@ public class DirectLaunchTests : IDisposable
     [Theory]
     [InlineData("4.1.6", DirectLaunchSupport.Supported)]
     [InlineData("4.1.3", DirectLaunchSupport.Supported)]
-    [InlineData("4.1.7", DirectLaunchSupport.NewerUntested)]
+    [InlineData("4.1.7", DirectLaunchSupport.Supported)]
+    [InlineData("4.1.8", DirectLaunchSupport.NewerUntested)]
     [InlineData("4.1.2", DirectLaunchSupport.Unsupported)]   // no bundle step yet
     [InlineData("4.0.13", DirectLaunchSupport.Unsupported)]  // its launcher checks game ownership
     [InlineData("4.2.0", DirectLaunchSupport.Unsupported)]

@@ -56,6 +56,7 @@ public partial class PlayViewModel
     [NotifyPropertyChangedFor(nameof(WipeWarning))]
     [NotifyPropertyChangedFor(nameof(DeleteProfileWarning))]
     [NotifyPropertyChangedFor(nameof(PlaySummary))]
+    [NotifyPropertyChangedFor(nameof(OlderProfileNotice))]
     private bool _isRemotePlay;
 
     [ObservableProperty]
@@ -138,6 +139,25 @@ public partial class PlayViewModel
         ? LocalizationService.Text(IsRemotePlay ? Strings.Play_RemoteWipeArmedFormat : Strings.Play_WipeArmedFormat, p.Title)
         : null;
 
+    private (string Key, string MadeOn, string Server)? OlderProfile()
+    {
+        if (!IsDirectLaunchOn || IsRemotePlay || SelectedProfile?.Profile is not { MadeOnVersion: { Length: > 0 } madeOn } profile) return null;
+        if (AppServices.SptEnvironment.InstalledVersion is not { Length: > 0 } server || !SptProfileVersion.IsOlderThan(madeOn, server)) return null;
+
+        return (DismissedSptWarningStore.Key($"profile:{profile.ProfileId}", madeOn, server), madeOn, server);
+    }
+
+    public string? OlderProfileNotice => OlderProfile() is { } older && !AppServices.DismissedSptWarnings.Load().Contains(older.Key)
+        ? LocalizationService.Text(Strings.Play_OlderProfileFormat, SelectedProfile!.Title, older.MadeOn, older.Server)
+        : null;
+
+    [RelayCommand]
+    private void DismissOlderProfile()
+    {
+        if (OlderProfile() is { } older) AppServices.DismissedSptWarnings.Dismiss([older.Key]);
+        OnPropertyChanged(nameof(OlderProfileNotice));
+    }
+
     public bool CanPlay => IsDirectLaunchOn && !IsPlaying && SelectedProfile is not null && !IsGameRunning && Server?.Exists == true && !IsSearching;
 
     private CancellationTokenSource? _playCts;
@@ -161,6 +181,7 @@ public partial class PlayViewModel
 
     partial void OnSelectedProfileChanged(PlayProfileItem? value)
     {
+        OnPropertyChanged(nameof(OlderProfileNotice));
         WipeNextStart = false;
         ConfirmingDeleteProfile = false;
         _ = RefreshKeptAsync();
@@ -237,6 +258,7 @@ public partial class PlayViewModel
 
         IsDirectLaunchEnabled = settings.DirectLaunch;
         IsDirectLaunchOn = settings.DirectLaunch && support != DirectLaunchSupport.Unsupported && Server?.Exists == true;
+        OnPropertyChanged(nameof(OlderProfileNotice));
 
         // Said only for an install whose SPT version is known and is not one this can start: with no
         // install, or no server found, the page already says that.

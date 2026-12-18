@@ -7922,6 +7922,12 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Play_DirectUntestedFormat" xml:space="preserve">
     <value>SPT {0} è più recente della {1} con cui è stato verificato. Se il gioco non parte, usa il launcher di SPT qui sotto.</value>
   </data>
+  <data name="Play_OlderProfileTitle" xml:space="preserve">
+    <value>Profilo creato con un SPT più vecchio</value>
+  </data>
+  <data name="Play_OlderProfileFormat" xml:space="preserve">
+    <value>{0} è stato creato con SPT {1} e questo server usa SPT {2}. Un profilo può cambiare quando un SPT più recente lo carica, quindi fai prima una copia di sicurezza se vuoi tenerlo così com'è.</value>
+  </data>
   <data name="Play_WipeArmedFormat" xml:space="preserve">
     <value>Il prossimo Gioca fa ripartire {0} con un nuovo personaggio - i progressi vengono cancellati. Prima viene tenuta una copia dei tuoi profili.</value>
   </data>
@@ -13248,5 +13254,17 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
     <value>{0}: nessuna versione corrisponde alla sua mod</value>
+  </data>
+  <data name="Tour_New200_Addons_Title" xml:space="preserve">
+    <value>Novità: gli addon hanno schede proprie</value>
+  </data>
+  <data name="Tour_New200_Addons_Body" xml:space="preserve">
+    <value>Gli addon ora compaiono nell'elenco con schede tutte loro. In Mostra solo, nei filtri, scegli Mod e addon, Solo mod o Solo addon. Installati ha la stessa scelta.</value>
+  </data>
+  <data name="Tour_New200_Backups_Title" xml:space="preserve">
+    <value>Novità: backup per profilo</value>
+  </data>
+  <data name="Tour_New200_Backups_Body" xml:space="preserve">
+    <value>Ogni profilo ora viene salvato a parte prima che l'app lo modifichi. Qui sono elencati i backup del profilo scelto, ognuno con ciò che l'ha preceduto, con Ripristina ed Esegui backup ora.</value>
   </data>
 </root>

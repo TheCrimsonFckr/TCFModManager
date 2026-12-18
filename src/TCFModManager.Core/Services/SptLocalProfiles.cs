@@ -126,8 +126,13 @@ public static class SptLocalProfiles
             if (pmcInfo.TryGetProperty("Level", out var lvl) && lvl.TryGetInt32(out var n)) level = n;
         }
 
+        string? madeOn = null;
+        if (root.TryGetProperty("spt", out var spt) && spt.ValueKind == JsonValueKind.Object)
+            madeOn = SptProfileVersion.Read(Text(spt, "version"));
+
         return new SptMiniProfile
         {
+            MadeOnVersion = madeOn,
             ProfileId = id,
             Username = username,
             Edition = Text(info, "edition"),

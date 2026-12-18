@@ -9989,6 +9989,13 @@ See Dependencies and Conflicts.</value>
     <value>SPT {0} is newer than the {1} this was checked against. If the game doesn't start, use the SPT launcher below.</value>
     <comment>{0} and {1} are SPT versions.</comment>
   </data>
+  <data name="Play_OlderProfileTitle" xml:space="preserve">
+    <value>Profile made on an older SPT</value>
+  </data>
+  <data name="Play_OlderProfileFormat" xml:space="preserve">
+    <value>{0} was made on SPT {1} and this server runs SPT {2}. A profile can change when a newer SPT loads it, so back it up first if you want to keep it as it is.</value>
+    <comment>{0} is the profile's name, {1} the SPT version it was made on, {2} the SPT version of this server.</comment>
+  </data>
   <data name="Play_RemoteSwitchFormat" xml:space="preserve">
     <value>Play on the connected server ({0})</value>
     <comment>{0} is the server's address, host:port.</comment>
@@ -15080,6 +15087,18 @@ Click to show them.</value>
   </data>
   <data name="Tour_New133_CardActions_Body" xml:space="preserve">
     <value>Opens the mod's sp-mod endorse, reactions, subscribe and add to list, right here.</value>
+  </data>
+  <data name="Tour_New200_Addons_Title" xml:space="preserve">
+    <value>New: Addons have their own cards</value>
+  </data>
+  <data name="Tour_New200_Addons_Body" xml:space="preserve">
+    <value>Addons now sit in the list as cards of their own. Under Show only in the filters, pick Mods and addons, Mods only or Addons only. Installed has the same choice.</value>
+  </data>
+  <data name="Tour_New200_Backups_Title" xml:space="preserve">
+    <value>New: Backups per profile</value>
+  </data>
+  <data name="Tour_New200_Backups_Body" xml:space="preserve">
+    <value>Each profile is now backed up on its own before the app changes it. The picked profile's backups are listed here, each saying what it was taken before, with Restore and Back up now.</value>
   </data>
   <data name="Tour_New134_UiScale_Title" xml:space="preserve">
     <value>New: Size of text and icons</value>

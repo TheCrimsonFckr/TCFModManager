@@ -7922,6 +7922,12 @@ Voir Dépendances et conflits.</value>
   <data name="Play_DirectUntestedFormat" xml:space="preserve">
     <value>SPT {0} est plus récent que la version {1} avec laquelle cela a été vérifié. Si le jeu ne démarre pas, utilisez le lanceur SPT ci-dessous.</value>
   </data>
+  <data name="Play_OlderProfileTitle" xml:space="preserve">
+    <value>Profil créé avec un SPT plus ancien</value>
+  </data>
+  <data name="Play_OlderProfileFormat" xml:space="preserve">
+    <value>{0} a été créé avec SPT {1} et ce serveur tourne sous SPT {2}. Un profil peut changer quand un SPT plus récent le charge : sauvegardez-le d'abord si vous voulez le garder tel quel.</value>
+  </data>
   <data name="Play_WipeArmedFormat" xml:space="preserve">
     <value>Le prochain Jouer recommence {0} avec un nouveau personnage - sa progression est effacée. Une copie de vos profils est conservée d'abord.</value>
   </data>
@@ -13248,5 +13254,17 @@ Cliquez pour les afficher.</value>
   </data>
   <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
     <value>{0} : aucune version ne correspond à son mod</value>
+  </data>
+  <data name="Tour_New200_Addons_Title" xml:space="preserve">
+    <value>Nouveau : les addons ont leurs propres cartes</value>
+  </data>
+  <data name="Tour_New200_Addons_Body" xml:space="preserve">
+    <value>Les addons figurent maintenant dans la liste avec leurs propres cartes. Sous Afficher seulement dans les filtres, choisissez Mods et addons, Mods uniquement ou Addons uniquement. Installés propose le même choix.</value>
+  </data>
+  <data name="Tour_New200_Backups_Title" xml:space="preserve">
+    <value>Nouveau : sauvegardes par profil</value>
+  </data>
+  <data name="Tour_New200_Backups_Body" xml:space="preserve">
+    <value>Chaque profil est maintenant sauvegardé à part avant que l'application le modifie. Les sauvegardes du profil choisi sont listées ici, chacune avec ce qui l'a précédée, avec Remettre et Sauvegarder maintenant.</value>
   </data>
 </root>

@@ -165,6 +165,20 @@ internal static class TourCatalog
             new("servermap.machines", () => Strings.Tour_New134_MapCards_Title, () => Strings.Tour_New134_MapCards_Body),
         ],
         Since: "1.34.0"),
+
+        new("whatsnew-2.0.0-browse", typeof(BrowsePage),
+        [
+            new("browse.filters", () => Strings.Tour_New200_Addons_Title, () => Strings.Tour_New200_Addons_Body),
+        ],
+        () => AppServices.Browse.HasLoadedResults,
+        Since: "2.0.0"),
+
+        new("whatsnew-2.0.0-profile", typeof(ProfilePage),
+        [
+            new("profile.backups", () => Strings.Tour_New200_Backups_Title, () => Strings.Tour_New200_Backups_Body),
+        ],
+        () => AppServices.Play.HasBackupsCard,
+        Since: "2.0.0"),
     ];
 
     public static Tour? ForPage(Type? page) =>

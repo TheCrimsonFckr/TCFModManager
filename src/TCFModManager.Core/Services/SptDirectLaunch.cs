@@ -132,7 +132,7 @@ public sealed record DirectLaunchOptions
 //
 public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, SptLauncherApi api)
 {
-    public const string TestedUpTo = "4.1.6";
+    public const string TestedUpTo = "4.1.7";
 
     private const string GameExe = "EscapeFromTarkov.exe";
 
