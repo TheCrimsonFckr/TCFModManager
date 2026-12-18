@@ -23,7 +23,24 @@ public static class AddonSearch
                     || (a.AdditionalAuthors?.Any(o => Contains(o.Name, author)) ?? false))];
         }
 
-        return [.. addons.Where(a => Contains(a.Name, text) || Contains(a.Slug, text) || (!titleOnly && Contains(a.Teaser, text)))];
+        return [.. addons.Where(a => IsMatch(a, text, titleOnly))];
+    }
+
+    // One addon against search text, "@name" included. No text matches every addon.
+    public static bool IsMatch(Addon addon, string? query, bool titleOnly)
+    {
+        var text = query?.Trim() ?? string.Empty;
+        if (text.Length == 0) return true;
+
+        if (text.StartsWith('@'))
+        {
+            var author = text[1..].Trim();
+            return author.Length == 0
+                || Contains(addon.Owner?.Name, author)
+                || (addon.AdditionalAuthors?.Any(o => Contains(o.Name, author)) ?? false);
+        }
+
+        return Contains(addon.Name, text) || Contains(addon.Slug, text) || (!titleOnly && Contains(addon.Teaser, text));
     }
 
     // The mods the matched addons belong to (D1). A detached addon has none.

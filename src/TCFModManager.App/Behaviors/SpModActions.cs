@@ -31,10 +31,10 @@ public static class SpModActions
             if (_resting is { } id) SpModActionsFlyout.Preload(id);
         };
 
-        AppServices.EndorsedMods.Changed += id =>
+        AppServices.EndorsedMods.Changed += key =>
         {
             foreach (var button in Shown.ToList())
-                if (id is null || GetModId(button) == id) ShowEndorsed(button);
+                if (key is null || (!key.Value.IsAddon && GetModId(button) == key.Value.Id)) ShowEndorsed(button);
         };
     }
 

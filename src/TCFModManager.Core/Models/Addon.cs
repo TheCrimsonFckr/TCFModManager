@@ -15,6 +15,9 @@ public sealed class Addon
     public List<SourceCodeLink>? SourceCodeLinks { get; set; }
     public string? DetailUrl { get; set; }
     public bool? ContainsAds { get; set; }
+
+    // OPEN-89 D12: not sent by the API yet; picked up as soon as it is.
+    public int? EndorsementsCount { get; set; }
     public int? ModId { get; set; }
     public bool? IsDetached { get; set; }
 

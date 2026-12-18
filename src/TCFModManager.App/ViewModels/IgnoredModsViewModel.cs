@@ -5,10 +5,12 @@ using TCFModManager.App.Services;
 
 namespace TCFModManager.App.ViewModels;
 
-// One ignored mod in Options.
-public sealed class IgnoredModRow(int id, string name, string? author, string? url)
+// One ignored mod or addon in Options.
+public sealed class IgnoredModRow(int id, bool isAddon, string name, string? author, string? url)
 {
     public int Id { get; } = id;
+
+    public bool IsAddon { get; } = isAddon;
 
     public string Name { get; } = name;
 
@@ -44,9 +46,22 @@ public sealed partial class IgnoredModsViewModel : LocalizedViewModel
         Mods.Clear();
         foreach (var ignored in AppServices.Ignored.All.OrderBy(m => m.Name, StringComparer.CurrentCultureIgnoreCase))
         {
+            if (ignored.IsAddon)
+            {
+                var addon = AppServices.Addons.ById(ignored.Id);
+                Mods.Add(new IgnoredModRow(
+                    ignored.Id,
+                    true,
+                    addon?.Name ?? ignored.Name ?? ignored.Id.ToString(),
+                    addon?.Owner?.Name,
+                    addon?.DetailUrl));
+                continue;
+            }
+
             catalog.TryGetValue(ignored.Id, out var mod);
             Mods.Add(new IgnoredModRow(
                 ignored.Id,
+                false,
                 mod?.Name ?? ignored.Name ?? ignored.Id.ToString(),
                 mod?.Owner?.Name,
                 mod?.DetailUrl));
@@ -71,6 +86,6 @@ public sealed partial class IgnoredModsViewModel : LocalizedViewModel
     [RelayCommand]
     private void StopIgnoring(IgnoredModRow? row)
     {
-        if (row is not null) AppServices.Ignored.Set(row.Id, row.Name, ignore: false);
+        if (row is not null) AppServices.Ignored.Set(row.Id, row.Name, ignore: false, row.IsAddon);
     }
 }

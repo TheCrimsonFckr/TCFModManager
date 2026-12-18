@@ -62,8 +62,8 @@ public sealed class FollowedMods
         Save();
         AppLog.Info("Following", $"{(follow ? "following" : "stopped following")} {(isAddon ? "addon" : "mod")} {name} ({id}){(follow ? $", newest now {newestNow ?? "none for this SPT"}" : "")}");
 
-        var unignored = follow && !isAddon && AppServices.Ignored.IsIgnored(id);
-        if (unignored) AppServices.Ignored.Set(id, name, ignore: false);
+        var unignored = follow && AppServices.Ignored.IsIgnored(id, isAddon);
+        if (unignored) AppServices.Ignored.Set(id, name, ignore: false, isAddon);
 
         Changed?.Invoke(this, EventArgs.Empty);
         return unignored;
