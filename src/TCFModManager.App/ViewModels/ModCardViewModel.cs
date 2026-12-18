@@ -289,7 +289,13 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
                 .ToList();
 
             if (named.Count > 0)
-                return Text(format, string.Join(Strings.Common_ListSeparator, named));
+            {
+                var more = SptReleases.Supported(constraints, releases)
+                    .Count(release => lines.Contains((release.Major, release.Minor))) - named.Count;
+
+                var text = Text(format, string.Join(Strings.Common_ListSeparator, named));
+                return more > 0 ? $"{text} {Text(Strings.Browse_SptMoreFormat, more)}" : text;
+            }
         }
 
         // No release list yet (first run, offline) - fall back to describing the constraint itself.
@@ -341,6 +347,9 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
                 ? Text(Strings.Browse_TooltipNoRequirementFormat, shown.Version)
                 : Text(Strings.Browse_TooltipNeedsFormat, shown.Version, range));
         }
+
+        if (supported.Count > 1)
+            lines.Add(Text(Strings.Browse_TooltipAllVersionsFormat, string.Join(Strings.Common_ListSeparator, supported.Select(r => r.Label))));
 
         lines.Add(string.IsNullOrWhiteSpace(installedSptVersion)
             ? Strings.Browse_TooltipNoInstall

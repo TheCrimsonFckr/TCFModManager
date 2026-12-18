@@ -454,6 +454,12 @@
   <data name="Browse_TooltipRunsOnRangeFormat" xml:space="preserve">
     <value>v{0} работает на SPT с {1} по {2}.</value>
   </data>
+  <data name="Browse_SptMoreFormat" xml:space="preserve">
+    <value>ещё {0}</value>
+  </data>
+  <data name="Browse_TooltipAllVersionsFormat" xml:space="preserve">
+    <value>Все совместимые версии SPT: {0}</value>
+  </data>
   <data name="Browse_TooltipRunsOnSingleFormat" xml:space="preserve">
     <value>v{0} работает на SPT {1}.</value>
   </data>

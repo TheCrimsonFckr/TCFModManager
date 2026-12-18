@@ -448,6 +448,12 @@
   <data name="Browse_TooltipRunsOnRangeFormat" xml:space="preserve">
     <value>v{0} fonctionne sur SPT {1} à {2}.</value>
   </data>
+  <data name="Browse_SptMoreFormat" xml:space="preserve">
+    <value>+{0} de plus</value>
+  </data>
+  <data name="Browse_TooltipAllVersionsFormat" xml:space="preserve">
+    <value>Toutes les versions SPT compatibles : {0}</value>
+  </data>
   <data name="Browse_TooltipRunsOnSingleFormat" xml:space="preserve">
     <value>v{0} fonctionne sur SPT {1}.</value>
   </data>
