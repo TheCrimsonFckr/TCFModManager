@@ -106,8 +106,7 @@
     </DataTemplate>
 
     <SolidColorBrush x:Key="SptPillGreen" Color="#107C10" />
-    <SolidColorBrush x:Key="SptPillRed" Color="#C42B1C" />
-
+    
     <Style x:Key="SptPill" TargetType="Border">
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="Margin" Value="0,0,4,2" />
@@ -121,35 +120,13 @@
         <Setter Property="TextElement.Foreground" Value="White" />
     </Style>
 
-    <Style x:Key="SptPillLatest" TargetType="Border" BasedOn="{StaticResource SptPill}">
-        <Style.Triggers>
-            <DataTrigger Binding="{Binding DataContext.IsCompatibleWithInstalledSpt, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Value="True">
-                <Setter Property="Background" Value="{StaticResource SptPillGreen}" />
-                <Setter Property="TextElement.Foreground" Value="White" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding DataContext.IsCompatibleWithInstalledSpt, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Value="False">
-                <Setter Property="Background" Value="{StaticResource SptPillRed}" />
-                <Setter Property="TextElement.Foreground" Value="White" />
-            </DataTrigger>
-        </Style.Triggers>
-    </Style>
-
     <DataTemplate x:Key="CardField.Browse.SptVersion" DataType="{x:Type viewmodels:ModCardViewModel}">
         <Grid>
             <TextBlock
                 FontSize="{DynamicResource CardLineFontSize}"
                 TextTrimming="CharacterEllipsis"
                 ToolTip="{Binding SptVersionTooltip}"
-                Visibility="{Binding SptVersionDisplay, Converter={StaticResource BrowseCardNullToCollapsed}}">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasSptPills}" Value="True">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
+                Visibility="{Binding ShowsSptText, Converter={StaticResource BrowseCardBoolToVis}}">
                 <Run
                     Text="{Binding SptVersionDisplay, Mode=OneWay}"
                     Style="{StaticResource CompatibilityText}" />
@@ -197,7 +174,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource SptPillLatest}">
+                            <Border Style="{StaticResource SptPillCompatible}">
                                 <TextBlock FontSize="{DynamicResource CardLineFontSize}" FontWeight="SemiBold" Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}" Text="{Binding}" />
                             </Border>
                         </DataTemplate>

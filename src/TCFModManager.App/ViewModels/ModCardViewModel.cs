@@ -80,6 +80,8 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
 
     public bool HasSptPills => SptLatestPills.Count > 0;
 
+    public bool ShowsSptText => !HasSptPills;
+
     public bool HasSptAllPills => SptAllPills.Count > 1;
 
     // The release number of the version this card represents, e.g. "1.4.2".
