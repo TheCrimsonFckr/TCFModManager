@@ -146,14 +146,13 @@ public class SptVersionRangeTests
     }
 
     [Theory]
-    // A bare exact constraint is the release the author built against: it runs on that patch and
-    // later ones of its own line, never an earlier patch or another line.
     [InlineData("4.1.2", "4.1.1", false)]
     [InlineData("4.1.2", "4.1.2", true)]
-    [InlineData("4.1.2", "4.1.4", true)]
+    [InlineData("4.1.2", "4.1.4", false)]
+    [InlineData("4.1.6", "4.1.7", false)]
     [InlineData("4.1.2", "4.0.13", false)]
     [InlineData("4.1.2", "4.2.0", false)]
-    public void IsSatisfiedBy_BareExactMatchesThatPatchAndLaterOnItsOwnLine(string constraint, string version, bool expected) =>
+    public void IsSatisfiedBy_BareExactMatchesThatPatchOnly(string constraint, string version, bool expected) =>
         Assert.Equal(expected, SptVersionMatcher.IsSatisfiedBy(constraint, version));
 
     [Fact]

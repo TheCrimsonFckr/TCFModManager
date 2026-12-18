@@ -15,17 +15,8 @@ public readonly record struct SptVersionBounds(Version? Min, bool MinExclusive, 
     // logged "Could not load file or assembly 'SPTarkov.Server.Core, Version=4.1.6.0'" and wasn't
     // loaded. A newer patch than the floor is fine; an older one is not.
     //
-    // A bare exact constraint ("4.1.2", no operator) is the release the author tested with: it
-    // matches that patch and every later one on its own major.minor line, never an earlier one.
-    public bool Contains(Version version)
-    {
-        if (Exact is { } exact)
-        {
-            return version.Major == exact.Major && version.Minor == exact.Minor && version >= exact;
-        }
-
-        return Allows(version);
-    }
+    // A bare exact constraint ("4.1.2", no operator) is that patch only, as sp-mod and SPT read it.
+    public bool Contains(Version version) => Allows(version);
 
     //
     // The same window read literally, with none of the SPT release-line relaxation Contains applies.

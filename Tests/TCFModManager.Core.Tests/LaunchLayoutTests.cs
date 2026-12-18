@@ -54,7 +54,8 @@ public class LaunchLayoutTests : IDisposable
     [InlineData("4.1.2", DirectLaunchSupport.Unsupported)]
     [InlineData("4.1.3", DirectLaunchSupport.Supported)]
     [InlineData("4.1.6", DirectLaunchSupport.Supported)]
-    [InlineData("4.1.7", DirectLaunchSupport.NewerUntested)]
+    [InlineData("4.1.7", DirectLaunchSupport.Supported)]
+    [InlineData("4.1.8", DirectLaunchSupport.NewerUntested)]
     [InlineData("4.2.0", DirectLaunchSupport.Unsupported)]
     public void Direct_launch_is_offered_on_4_1_3_and_later_in_4_1(string version, DirectLaunchSupport expected) =>
         Assert.Equal(expected, SptDirectLaunch.Support(version));
