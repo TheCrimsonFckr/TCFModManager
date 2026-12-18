@@ -10,6 +10,10 @@
     xmlns:controls="clr-namespace:TCFModManager.App.Controls"
     xmlns:app="clr-namespace:TCFModManager.App">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Views/SptPills.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <converters:NullToVisibilityConverter x:Key="CardNullToCollapsed" />
     <converters:FalseToVisibilityConverter x:Key="CardFalseToVisible" />
     <converters:PictureWhenShownConverter x:Key="CardPictureWhenShown" />
@@ -156,25 +160,31 @@
 
 
     <DataTemplate x:Key="CardField.Installed.SptFit" DataType="{x:Type viewmodels:InstalledModCardViewModel}">
-        <TextBlock
-            FontSize="{DynamicResource CardLineFontSize}"
-            TextWrapping="Wrap"
-            Text="{Binding SptFitLine}"
-            Visibility="{Binding SptFitLine, Converter={StaticResource CardNullToCollapsed}}">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsNotForThisSpt}" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding RefusedBySpt}" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+        <StackPanel>
+            <ContentControl
+                ContentTemplate="{StaticResource SptPillRow}"
+                Content="{Binding}"
+                Visibility="{Binding HasSptPills, Converter={StaticResource CardBoolToVis}}" />
+            <TextBlock
+                FontSize="{DynamicResource CardLineFontSize}"
+                TextWrapping="Wrap"
+                Text="{Binding SptFitNote}"
+                Visibility="{Binding SptFitNote, Converter={StaticResource CardNullToCollapsed}}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsNotForThisSpt}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding RefusedBySpt}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
     </DataTemplate>
 
     <DataTemplate x:Key="CardField.Installed.Teaser" DataType="{x:Type viewmodels:InstalledModCardViewModel}">

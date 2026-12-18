@@ -190,6 +190,24 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     // The Not for this SPT filter (D5) - any reason, unless dismissed.
     public bool IsNotForThisSpt => IsSptWarningShown || RefusedBySpt;
 
+    private SptPillSet? _sptPills;
+
+    private SptPillSet SptPills => _sptPills ??= SptPillSet.Build([SptFit?.ForConstraint], null, AppServices.SptCatalog.Releases, InstalledSptVersion);
+
+    public IReadOnlyList<SptPill> SptLatestPills => SptPills.Latest;
+
+    public string? SptMorePill => SptPills.More;
+
+    public IReadOnlyList<SptPill> SptAllPills => SptPills.All;
+
+    public bool HasSptPills => SptLatestPills.Count > 0;
+
+    public bool HasSptAllPills => SptAllPills.Count > 1;
+
+    public string? SptVersionTooltip => SptFitLine;
+
+    public string? SptFitNote => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (HasSptPills ? null : SptFitLine);
+
     public string? SptFitLine => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (SptFit is { Fits: true } fit
         ? Text(Strings.Card_SptFitsFormat, SptVersionRangeFormatter.Format(fit.ForConstraint) ?? InstalledSptVersion)
         : null);

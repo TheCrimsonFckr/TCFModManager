@@ -9,6 +9,10 @@
     xmlns:behaviors="clr-namespace:TCFModManager.App.Behaviors"
     xmlns:controls="clr-namespace:TCFModManager.App.Controls">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Views/SptPills.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <converters:NullToVisibilityConverter x:Key="BrowseCardNullToCollapsed" />
     <converters:UpdateAvailableToVisibilityConverter x:Key="BrowseCardTrueToVisible" />
     <converters:PictureWhenShownConverter x:Key="BrowseCardPictureWhenShown" />
@@ -105,21 +109,6 @@
             Visibility="{Binding MatchedAddonsText, Converter={StaticResource BrowseCardNullToCollapsed}}" />
     </DataTemplate>
 
-    <SolidColorBrush x:Key="SptPillGreen" Color="#2E9E44" />
-    
-    <Style x:Key="SptPill" TargetType="Border">
-        <Setter Property="Padding" Value="6,1" />
-        <Setter Property="Margin" Value="0,0,4,2" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-    </Style>
-
-    <Style x:Key="SptPillCompatible" TargetType="Border" BasedOn="{StaticResource SptPill}">
-        <Setter Property="Background" Value="{StaticResource SptPillGreen}" />
-        <Setter Property="TextElement.Foreground" Value="White" />
-    </Style>
-
     <DataTemplate x:Key="CardField.Browse.SptVersion" DataType="{x:Type viewmodels:ModCardViewModel}">
         <Grid>
             <TextBlock
@@ -134,57 +123,8 @@
                 <Run Text="{Binding DisplayReleaseVersion, Mode=OneWay, StringFormat='v{0}'}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
             </TextBlock>
 
-            <WrapPanel
-                Visibility="{Binding HasSptPills, Converter={StaticResource BrowseCardBoolToVis}}">
-                <WrapPanel.ToolTip>
-                    <ToolTip MaxWidth="380">
-                        <StackPanel>
-                            <TextBlock
-                                Margin="0,0,0,4"
-                                FontWeight="SemiBold"
-                                Text="{loc:Str Browse_TooltipAllVersions}"
-                                Visibility="{Binding HasSptAllPills, Converter={StaticResource BrowseCardBoolToVis}}" />
-                            <ItemsControl
-                                Margin="0,0,0,6"
-                                ItemsSource="{Binding SptAllPills}"
-                                Visibility="{Binding HasSptAllPills, Converter={StaticResource BrowseCardBoolToVis}}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <WrapPanel />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Style="{StaticResource SptPillCompatible}">
-                                            <TextBlock FontSize="{DynamicResource CardChipFontSize}" Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}" Text="{Binding}" />
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                            <TextBlock TextWrapping="Wrap" Text="{Binding SptVersionTooltip}" />
-                        </StackPanel>
-                    </ToolTip>
-                </WrapPanel.ToolTip>
-
-                <ItemsControl ItemsSource="{Binding SptLatestPills}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Style="{StaticResource SptPillCompatible}">
-                                <TextBlock FontSize="{DynamicResource CardChipFontSize}" Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}" Text="{Binding}" />
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <Border
-                    Style="{StaticResource SptPill}"
-                    Visibility="{Binding SptMorePill, Converter={StaticResource BrowseCardNullToCollapsed}}">
-                    <TextBlock FontSize="{DynamicResource CardChipFontSize}" Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}" Text="{Binding SptMorePill}" />
-                </Border>
+            <WrapPanel Visibility="{Binding HasSptPills, Converter={StaticResource BrowseCardBoolToVis}}">
+                <ContentControl ContentTemplate="{StaticResource SptPillRow}" Content="{Binding}" />
                 <TextBlock
                     Margin="2,0,0,2"
                     VerticalAlignment="Center"
