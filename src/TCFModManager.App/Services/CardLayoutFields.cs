@@ -96,7 +96,7 @@ public static class CardLayoutFields
     ];
 
     public static IReadOnlyList<string> InstalledDefault { get; } =
-        [Note, Version, Author, Sides, AddonParent, ModLists, Group, Disabled, Pinned, InstalledAddons, NeededBy, DisableToggle, QuickUpdate, PinButton, RemoveButton, FolderButtons, SpModActions];
+        [Note, Version, SptFit, Author, Sides, AddonParent, ModLists, Group, Disabled, Pinned, InstalledAddons, NeededBy, DisableToggle, QuickUpdate, PinButton, RemoveButton, FolderButtons, SpModActions];
 
     public const int Revision = 4;
 
