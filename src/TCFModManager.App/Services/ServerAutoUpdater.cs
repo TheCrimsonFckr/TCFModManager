@@ -133,7 +133,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Add(details, Strings.KeepUp_Dropped, run.Dropped);
             Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
             Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
-            Add(details, Strings.KeepUp_Failed, [.. run.Failed.Select(f => LocalizationService.Text(Strings.ModLists_FetchFailureFormat, f.ModName, f.Reason))]);
+            if (run.Failed.Count > 0)
+                details.Add(LocalizationService.Text(Strings.KeepUp_Failed, string.Concat(run.Failed
+                    .OrderBy(f => f.ModName, StringComparer.OrdinalIgnoreCase)
+                    .Select(f => Environment.NewLine + "    " + LocalizationService.Text(Strings.ModLists_FetchFailureFormat, f.ModName, f.Reason)))));
             Add(details, Strings.KeepUp_ConfigsUpdated, run.ConfigsUpdated);
             if (run.ConfigsWaitForSpt) details.Add(Strings.ModLists_ConfigsWaitForSpt);
 

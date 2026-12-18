@@ -15,6 +15,19 @@
         <converters:FalseToVisibilityConverter x:Key="FalseToVisibility" />
         <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
 
+        <Style x:Key="ActionNotice" TargetType="Border">
+            <Setter Property="Padding" Value="16,12" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+        </Style>
+
+        <Style x:Key="ActionNoticeWarn" TargetType="Border" BasedOn="{StaticResource ActionNotice}">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCautionBrush}" />
+        </Style>
+
         <DataTemplate x:Key="MapModRowTemplate">
             <Grid Margin="0,2">
                 <Grid.ColumnDefinitions>
@@ -48,41 +61,44 @@
     </Page.Resources>
     <StackPanel Margin="16" DataContext="{x:Static app:AppServices.ServerMap}">
 
-        <ui:InfoBar
+        <Border
             Margin="0,0,0,16"
-            IsClosable="False"
-            Severity="Warning"
+            Style="{StaticResource ActionNoticeWarn}"
             DataContext="{x:Static app:AppServices.ServerAutoUpdate}"
-            Title="{Binding AsksNote}"
-            IsOpen="{Binding HasAsks, Mode=OneWay}"
             Visibility="{Binding HasAsks, Converter={StaticResource BoolToVisibility}}">
-            <ItemsControl Margin="0,0,0,8" ItemsSource="{Binding Asks}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <DockPanel Margin="0,6,0,0">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <ui:Button
-                                    Margin="12,0,0,0"
-                                    Appearance="Primary"
-                                    Content="{Binding YesLabel}"
-                                    Command="{Binding DataContext.AnswerYesCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                    CommandParameter="{Binding}" />
-                                <ui:Button
-                                    Margin="8,0,0,0"
-                                    Content="{Binding NoLabel}"
-                                    Command="{Binding DataContext.AnswerNoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                    CommandParameter="{Binding}" />
-                            </StackPanel>
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                TextWrapping="Wrap"
-                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                Text="{Binding Text}" />
-                        </DockPanel>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ui:InfoBar>
+            <StackPanel>
+                <TextBlock
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    Text="{Binding AsksNote}" />
+                <ItemsControl ItemsSource="{Binding Asks}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,8,0,0">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ui:Button
+                                        Margin="12,0,0,0"
+                                        Appearance="Primary"
+                                        Content="{Binding YesLabel}"
+                                        Command="{Binding DataContext.AnswerYesCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Content="{Binding NoLabel}"
+                                        Command="{Binding DataContext.AnswerNoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}" />
+                                </StackPanel>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    TextWrapping="Wrap"
+                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                    Text="{Binding Text}" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
 
         <ui:Card Padding="16" VerticalAlignment="Top">
             <StackPanel>
@@ -148,50 +164,76 @@
             Message="{Binding StatusMessage}"
             IsOpen="{Binding HasCertificateChanged, Mode=OneWay}" />
 
-        <ui:InfoBar
+        <Border
             Margin="0,16,0,0"
-            IsClosable="False"
-            Severity="Informational"
-            Title="{loc:Str ServerMap_KeepUpOfferTitle}"
-            Message="{loc:Str ServerMap_KeepUpOfferMessage}"
-            IsOpen="{Binding OffersKeepUp, Mode=OneWay}"
+            Style="{StaticResource ActionNotice}"
             Visibility="{Binding OffersKeepUp, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                <ui:Button
-                    Appearance="Primary"
-                    Content="{loc:Str ServerMap_KeepUpTurnOn}"
-                    Command="{Binding TurnOnKeepUpCommand}" />
-                <ui:Button
-                    Margin="8,0,0,0"
-                    Content="{loc:Str ServerMap_KeepUpNotNow}"
-                    Command="{Binding DismissKeepUpOfferCommand}" />
-            </StackPanel>
-        </ui:InfoBar>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="{loc:Str ServerMap_KeepUpOfferTitle}" />
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{loc:Str ServerMap_KeepUpOfferMessage}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button
+                        Appearance="Primary"
+                        Content="{loc:Str ServerMap_KeepUpTurnOn}"
+                        Command="{Binding TurnOnKeepUpCommand}" />
+                    <ui:Button
+                        Margin="8,0,0,0"
+                        Content="{loc:Str ServerMap_KeepUpNotNow}"
+                        Command="{Binding DismissKeepUpOfferCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
         <!--
             The question D9 asks once per server: whether this machine may report to it. Put on the
             page rather than in a dialog, because nothing waits on the answer - a machine that
             never answers simply never reports.
         -->
-        <ui:InfoBar
+        <Border
             Margin="0,16,0,0"
-            IsClosable="False"
-            Severity="Informational"
-            Title="{loc:Str ServerMap_ConsentTitle}"
-            Message="{Binding ConsentMessage}"
-            IsOpen="{Binding AsksForConsent, Mode=OneWay}"
+            Style="{StaticResource ActionNotice}"
             Visibility="{Binding AsksForConsent, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                <ui:Button
-                    Appearance="Primary"
-                    Content="{loc:Str ServerMap_ConsentAllow}"
-                    Command="{Binding AllowReportingCommand}" />
-                <ui:Button
-                    Margin="8,0,0,0"
-                    Content="{loc:Str ServerMap_ConsentDecline}"
-                    Command="{Binding DeclineReportingCommand}" />
-            </StackPanel>
-        </ui:InfoBar>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="{loc:Str ServerMap_ConsentTitle}" />
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding ConsentMessage}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button
+                        Appearance="Primary"
+                        Content="{loc:Str ServerMap_ConsentAllow}"
+                        Command="{Binding AllowReportingCommand}" />
+                    <ui:Button
+                        Margin="8,0,0,0"
+                        Content="{loc:Str ServerMap_ConsentDecline}"
+                        Command="{Binding DeclineReportingCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
         <!--
             The list this server publishes. Fetched automatically when its revision moves, and saved
