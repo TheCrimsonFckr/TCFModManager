@@ -13240,4 +13240,13 @@ Fai clic per mostrarle.</value>
   <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
     <value>addon, add-on, solo addon, solo mod, schede addon, mostrare addon</value>
   </data>
+  <data name="KeepUp_AskNoFitFormat" xml:space="preserve">
+    <value>{0}: nessuna versione è fatta per {1} {2}. Installare comunque {3}? Potrebbe non funzionare.</value>
+  </data>
+  <data name="ModLists_VersionChangeAnywayRowFormat" xml:space="preserve">
+    <value>{0} non è fatta per {1} {2}, e nessun'altra versione lo è. Potrebbe non funzionare.</value>
+  </data>
+  <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
+    <value>{0}: nessuna versione corrisponde alla sua mod</value>
+  </data>
 </root>

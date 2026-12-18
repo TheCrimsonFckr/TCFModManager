@@ -13800,4 +13800,13 @@
   <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
     <value>аддон, дополнение, только аддоны, только моды, карточки аддонов, показать аддоны</value>
   </data>
+  <data name="KeepUp_AskNoFitFormat" xml:space="preserve">
+    <value>{0}: нет версии для {1} {2}. Всё равно установить {3}? Она может не работать.</value>
+  </data>
+  <data name="ModLists_VersionChangeAnywayRowFormat" xml:space="preserve">
+    <value>{0} не предназначена для {1} {2}, и других подходящих версий нет. Она может не работать.</value>
+  </data>
+  <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
+    <value>{0}: ни одна версия не подходит к своему моду</value>
+  </data>
 </root>
