@@ -247,8 +247,18 @@ internal static class HelpCatalog
             Topic("browse.addonsearch", () => Strings.Help_Browse_AddonSearch_Title,
                 Step(() => Strings.Help_Browse_AddonSearch_Step1, () => Strings.Nav_Browse),
                 Step(() => Strings.Help_Browse_AddonSearch_Step2))
-                .WithNote(() => Strings.Help_Browse_AddonSearch_Note, () => Strings.Browse_AddonMatchesToggle)
+                .WithNote(() => Strings.Help_Browse_AddonSearch_Note, () => Strings.Filter_ListingsModsOnly, () => Strings.Browse_AddonMatchesToggle)
                 .WithKeywords(() => Strings.Help_Browse_AddonSearch_Keywords),
+
+            // OPEN-89: addons as their own cards, on Browse and Installed.
+            Topic("browse.listings", () => Strings.Help_Browse_Listings_Title,
+                Step(() => Strings.Help_Browse_Listings_Step1,
+                    () => Strings.Nav_Browse, () => Strings.Nav_Installed, () => Strings.Filter_More, () => Strings.Filter_ShowHeader),
+                Step(() => Strings.Help_Browse_Listings_Step2,
+                    () => Strings.Filter_ListingsModsAndAddons, () => Strings.Filter_ListingsModsOnly, () => Strings.Filter_ListingsAddonsOnly),
+                Step(() => Strings.Help_Browse_Listings_Step3, () => Strings.Nav_Browse))
+                .WithNote(() => Strings.Help_Browse_Listings_Note, () => Strings.Nav_Browse)
+                .WithKeywords(() => Strings.Help_Browse_Listings_Keywords),
         ]),
 
         new("installed", () => Strings.Nav_Installed, SymbolRegular.CheckmarkCircle24, typeof(InstalledPage),

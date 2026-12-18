@@ -8954,13 +8954,13 @@ Clic destro per salvarci i filtri attuali, rinominarla o eliminarla.</value>
     <value>Trovare un addon dal nome</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step1" xml:space="preserve">
-    <value>In {0}, scrivi il nome dell'addon nella ricerca. Il suo mod compare nei risultati, con l'addon indicato sulla scheda.</value>
+    <value>In {0}, scrivi il nome dell'addon nella ricerca. L'addon compare con una scheda tutta sua, e anche il suo mod è elencato, con l'addon indicato sulla scheda.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step2" xml:space="preserve">
-    <value>Apri la barra Addon sopra i risultati e clicca sull'addon per vederne le versioni e installarlo.</value>
+    <value>Clicca sulla scheda dell'addon per vederne le versioni e installarlo.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Note" xml:space="preserve">
-    <value>{0} accanto alla ricerca nasconde la barra Addon. I mod con addon corrispondenti restano elencati.</value>
+    <value>Con {0}, gli addon corrispondenti sono invece elencati in una barra Addon sopra i risultati; {1} accanto alla ricerca nasconde quella barra.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Keywords" xml:space="preserve">
     <value>addon, add-on, trovare addon, cercare addon, nome addon, pacchetto adesivi, preset</value>
@@ -12074,7 +12074,7 @@ Fai clic per mostrarle.</value>
     <value>Prima accedi a sp-mod: premi il pulsante persona in alto nella finestra.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step2" xml:space="preserve">
-    <value>In {0} o {1}, premi il pulsante pollice in su sulla scheda di una mod.</value>
+    <value>In {0} o {1}, premi il pulsante pollice in su sulla scheda di una mod o di un addon.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step3" xml:space="preserve">
     <value>Nel pop-up consiglia la mod, reagisci, iscriviti o aggiungila a una lista. Premi ✕ o fai clic fuori per chiuderlo.</value>
@@ -13188,5 +13188,56 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="ModStatus_RefusedBySpt" xml:space="preserve">
     <value>SPT non carica questa mod, e allora nessuna mod server</value>
+  </data>
+  <data name="Filter_ListingsModsAndAddons" xml:space="preserve">
+    <value>Mod e addon</value>
+  </data>
+  <data name="Filter_ListingsModsOnly" xml:space="preserve">
+    <value>Solo mod</value>
+  </data>
+  <data name="Filter_ListingsAddonsOnly" xml:space="preserve">
+    <value>Solo addon</value>
+  </data>
+  <data name="CardField_AddonFor" xml:space="preserve">
+    <value>Addon per</value>
+  </data>
+  <data name="Browse_MenuCopyAddonLink" xml:space="preserve">
+    <value>Copia il link della pagina dell'addon</value>
+  </data>
+  <data name="Browse_NoAddonMatches" xml:space="preserve">
+    <value>Nessun addon corrispondente.</value>
+  </data>
+  <data name="Browse_NoListingMatches" xml:space="preserve">
+    <value>Nessun mod o addon corrispondente.</value>
+  </data>
+  <data name="Browse_AddonsFound_one" xml:space="preserve">
+    <value>1 addon trovato.</value>
+  </data>
+  <data name="Browse_AddonsFound_other" xml:space="preserve">
+    <value>{0} addon trovati.</value>
+  </data>
+  <data name="Browse_ListingsFound_one" xml:space="preserve">
+    <value>1 mod o addon trovato.</value>
+  </data>
+  <data name="Browse_ListingsFound_other" xml:space="preserve">
+    <value>{0} mod e addon trovati.</value>
+  </data>
+  <data name="Help_Browse_Listings_Title" xml:space="preserve">
+    <value>Mostrare solo i mod o solo gli addon</value>
+  </data>
+  <data name="Help_Browse_Listings_Step1" xml:space="preserve">
+    <value>In {0} o {1}, apri {2} e guarda in cima a {3}.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step2" xml:space="preserve">
+    <value>{0} mostra insieme le schede di mod e addon, {1} solo i mod e {2} solo gli addon.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step3" xml:space="preserve">
+    <value>In {0}, clicca sulla scheda di un addon per vederne le versioni e installarlo. Prima va installato il suo mod; clicca sul nome del mod sulla scheda per aprirlo.</value>
+  </data>
+  <data name="Help_Browse_Listings_Note" xml:space="preserve">
+    <value>In {0} un addon segue i filtri di versione SPT, categoria e Fika del suo mod, quindi un filtro che nasconde un mod nasconde anche i suoi addon.</value>
+  </data>
+  <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
+    <value>addon, add-on, solo addon, solo mod, schede addon, mostrare addon</value>
   </data>
 </root>

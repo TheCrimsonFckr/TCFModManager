@@ -3164,6 +3164,12 @@ internal static class Strings
     internal static string Help_Browse_AddonSearch_Step2 => LocalizationService.Get("Help_Browse_AddonSearch_Step2");
     internal static string Help_Browse_AddonSearch_Note => LocalizationService.Get("Help_Browse_AddonSearch_Note");
     internal static string Help_Browse_AddonSearch_Keywords => LocalizationService.Get("Help_Browse_AddonSearch_Keywords");
+    internal static string Help_Browse_Listings_Title => LocalizationService.Get("Help_Browse_Listings_Title");
+    internal static string Help_Browse_Listings_Step1 => LocalizationService.Get("Help_Browse_Listings_Step1");
+    internal static string Help_Browse_Listings_Step2 => LocalizationService.Get("Help_Browse_Listings_Step2");
+    internal static string Help_Browse_Listings_Step3 => LocalizationService.Get("Help_Browse_Listings_Step3");
+    internal static string Help_Browse_Listings_Note => LocalizationService.Get("Help_Browse_Listings_Note");
+    internal static string Help_Browse_Listings_Keywords => LocalizationService.Get("Help_Browse_Listings_Keywords");
     internal static string ModStatus_InstalledAnyway => LocalizationService.Get("ModStatus_InstalledAnyway");
     internal static string Addon_ActionInstallAnyway => LocalizationService.Get("Addon_ActionInstallAnyway");
     internal static string Addon_InstallAnywayToolTip => LocalizationService.Get("Addon_InstallAnywayToolTip");

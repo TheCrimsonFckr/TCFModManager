@@ -9314,13 +9314,13 @@
     <value>Найти аддон по названию</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step1" xml:space="preserve">
-    <value>На странице {0} введите название аддона в поиск. Его мод появится в результатах, а на карточке будет указан аддон.</value>
+    <value>На странице {0} введите название аддона в поиск. Аддон появится отдельной карточкой, а его мод тоже будет в списке, с аддоном на карточке.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step2" xml:space="preserve">
-    <value>Откройте панель «Аддоны» над результатами и нажмите на аддон, чтобы увидеть его версии и установить его.</value>
+    <value>Нажмите на карточку аддона, чтобы увидеть его версии и установить его.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Note" xml:space="preserve">
-    <value>{0} рядом с поиском скрывает панель «Аддоны». Моды с подходящими аддонами по-прежнему показываются.</value>
+    <value>При варианте {0} подходящие аддоны вместо этого показываются на панели «Аддоны» над результатами; {1} рядом с поиском скрывает эту панель.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Keywords" xml:space="preserve">
     <value>аддон, addon, найти аддон, поиск аддона, название аддона, набор наклеек, пресет</value>
@@ -12532,7 +12532,7 @@
     <value>Сначала войдите в sp-mod: нажмите кнопку с человеком вверху окна.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step2" xml:space="preserve">
-    <value>На странице {0} или {1} нажмите кнопку с большим пальцем вверх на карточке мода.</value>
+    <value>На странице {0} или {1} нажмите кнопку с большим пальцем вверх на карточке мода или аддона.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step3" xml:space="preserve">
     <value>Во всплывающем окне одобрите мод, отреагируйте, подпишитесь или добавьте его в список. Чтобы закрыть окно, нажмите ✕ или щёлкните за его пределами.</value>
@@ -13742,5 +13742,62 @@
   </data>
   <data name="ModStatus_RefusedBySpt" xml:space="preserve">
     <value>SPT не загружает этот мод, а значит и ни одного серверного</value>
+  </data>
+  <data name="Filter_ListingsModsAndAddons" xml:space="preserve">
+    <value>Моды и аддоны</value>
+  </data>
+  <data name="Filter_ListingsModsOnly" xml:space="preserve">
+    <value>Только моды</value>
+  </data>
+  <data name="Filter_ListingsAddonsOnly" xml:space="preserve">
+    <value>Только аддоны</value>
+  </data>
+  <data name="CardField_AddonFor" xml:space="preserve">
+    <value>Аддон для</value>
+  </data>
+  <data name="Browse_MenuCopyAddonLink" xml:space="preserve">
+    <value>Копировать ссылку на страницу аддона</value>
+  </data>
+  <data name="Browse_NoAddonMatches" xml:space="preserve">
+    <value>Подходящих аддонов нет.</value>
+  </data>
+  <data name="Browse_NoListingMatches" xml:space="preserve">
+    <value>Подходящих модов и аддонов нет.</value>
+  </data>
+  <data name="Browse_AddonsFound_one" xml:space="preserve">
+    <value>Найден {0} аддон.</value>
+  </data>
+  <data name="Browse_AddonsFound_few" xml:space="preserve">
+    <value>Найдено {0} аддона.</value>
+  </data>
+  <data name="Browse_AddonsFound_many" xml:space="preserve">
+    <value>Найдено {0} аддонов.</value>
+  </data>
+  <data name="Browse_ListingsFound_one" xml:space="preserve">
+    <value>Найдено модов и аддонов: {0}.</value>
+  </data>
+  <data name="Browse_ListingsFound_few" xml:space="preserve">
+    <value>Найдено модов и аддонов: {0}.</value>
+  </data>
+  <data name="Browse_ListingsFound_many" xml:space="preserve">
+    <value>Найдено модов и аддонов: {0}.</value>
+  </data>
+  <data name="Help_Browse_Listings_Title" xml:space="preserve">
+    <value>Показывать только моды или только аддоны</value>
+  </data>
+  <data name="Help_Browse_Listings_Step1" xml:space="preserve">
+    <value>На странице {0} или {1} откройте {2} и посмотрите в начало раздела {3}.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step2" xml:space="preserve">
+    <value>{0} показывает карточки модов и аддонов вместе, {1} — только моды, {2} — только аддоны.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step3" xml:space="preserve">
+    <value>На странице {0} нажмите на карточку аддона, чтобы увидеть его версии и установить его. Сначала должен быть установлен его мод; нажмите на название мода на карточке, чтобы открыть мод.</value>
+  </data>
+  <data name="Help_Browse_Listings_Note" xml:space="preserve">
+    <value>На странице {0} аддон подчиняется фильтрам своего мода по версии SPT, категории и Fika, поэтому фильтр, скрывающий мод, скрывает и его аддоны.</value>
+  </data>
+  <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
+    <value>аддон, дополнение, только аддоны, только моды, карточки аддонов, показать аддоны</value>
   </data>
 </root>

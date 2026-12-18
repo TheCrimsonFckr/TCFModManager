@@ -11476,18 +11476,42 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>How-to title (OPEN-36). An addon is extra content published for one mod.</comment>
   </data>
   <data name="Help_Browse_AddonSearch_Step1" xml:space="preserve">
-    <value>On {0}, type the addon's name in the search box. Its mod shows in the results, with the addon named on its card.</value>
+    <value>On {0}, type the addon's name in the search box. The addon shows as its own card, and its mod is listed too, with the addon named on its card.</value>
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_Browse_AddonSearch_Step2" xml:space="preserve">
-    <value>Open the Addons bar above the results and click the addon to see its versions and install it.</value>
+    <value>Click the addon's card to see its versions and install it.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Note" xml:space="preserve">
-    <value>{0} beside the search box turns the Addons bar off. Mods whose addons match are still listed.</value>
+    <value>Under {0}, matching addons are listed in an Addons bar above the results instead; {1} beside the search box turns that bar off.</value>
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_Browse_AddonSearch_Keywords" xml:space="preserve">
     <value>addon, add-on, find addon, search addon, addon name, sticker pack, preset</value>
+    <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
+  </data>
+  <data name="Help_Browse_Listings_Title" xml:space="preserve">
+    <value>Show only mods or only addons</value>
+    <comment>How-to title (OPEN-89).</comment>
+  </data>
+  <data name="Help_Browse_Listings_Step1" xml:space="preserve">
+    <value>On {0} or {1}, open {2} and look at the top of {3}.</value>
+    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
+  <data name="Help_Browse_Listings_Step2" xml:space="preserve">
+    <value>{0} shows mod and addon cards together, {1} shows only mods, and {2} shows only addons.</value>
+    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
+  <data name="Help_Browse_Listings_Step3" xml:space="preserve">
+    <value>On {0}, click an addon's card to see its versions and install it. Its mod has to be installed first; click the mod's name on the card to open the mod.</value>
+    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
+  <data name="Help_Browse_Listings_Note" xml:space="preserve">
+    <value>On {0} an addon follows its mod's SPT version, category and Fika filters, so a filter that hides a mod hides its addons too.</value>
+    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
+  <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
+    <value>addon, add-on, addons only, mods only, addon cards, listings, show addons</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
   <data name="ModStatus_InstalledAnyway" xml:space="preserve">
@@ -15073,7 +15097,7 @@ Click to show them.</value>
     <value>Sign in to sp-mod first: press the person button at the top of the window.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step2" xml:space="preserve">
-    <value>On {0} or {1}, press the thumbs-up button on a mod's card.</value>
+    <value>On {0} or {1}, press the thumbs-up button on a mod's or an addon's card.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step3" xml:space="preserve">
     <value>Endorse, react, subscribe or add the mod to a list in the pop-up. Press ✕ or click outside it to close it.</value>

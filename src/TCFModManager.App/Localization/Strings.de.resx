@@ -8954,13 +8954,13 @@ Rechtsklick, um die aktuellen Filter darin zu speichern, sie umzubenennen oder z
     <value>Ein Addon über seinen Namen finden</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step1" xml:space="preserve">
-    <value>Gib unter {0} den Namen des Addons ins Suchfeld ein. Sein Mod erscheint in den Ergebnissen, und das Addon steht auf seiner Karte.</value>
+    <value>Gib unter {0} den Namen des Addons ins Suchfeld ein. Das Addon erscheint als eigene Karte, und sein Mod wird ebenfalls angezeigt, mit dem Addon auf seiner Karte.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Step2" xml:space="preserve">
-    <value>Öffne die Addons-Leiste über den Ergebnissen und klicke auf das Addon, um seine Versionen zu sehen und es zu installieren.</value>
+    <value>Klicke auf die Karte des Addons, um seine Versionen zu sehen und es zu installieren.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Note" xml:space="preserve">
-    <value>{0} neben dem Suchfeld schaltet die Addons-Leiste ab. Mods, deren Addons passen, werden weiterhin angezeigt.</value>
+    <value>Unter {0} stehen passende Addons stattdessen in einer Addons-Leiste über den Ergebnissen; {1} neben dem Suchfeld schaltet diese Leiste ab.</value>
   </data>
   <data name="Help_Browse_AddonSearch_Keywords" xml:space="preserve">
     <value>Addon, Add-on, Addon finden, Addon suchen, Addon-Name, Stickerpaket, Preset</value>
@@ -12074,7 +12074,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Melde dich zuerst bei sp-mod an: Klicke oben im Fenster auf die Personen-Schaltfläche.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step2" xml:space="preserve">
-    <value>Klicke unter {0} oder {1} auf der Karte einer Mod auf die Daumen-hoch-Schaltfläche.</value>
+    <value>Klicke unter {0} oder {1} auf der Karte einer Mod oder eines Addons auf die Daumen-hoch-Schaltfläche.</value>
   </data>
   <data name="Help_Browse_SpModActions_Step3" xml:space="preserve">
     <value>Empfiehl die Mod im Pop-up, reagiere darauf, abonniere sie oder füge sie einer Liste hinzu. Mit ✕ oder einem Klick daneben schließt du es.</value>
@@ -13188,5 +13188,56 @@ Klicken, um sie anzuzeigen.</value>
   </data>
   <data name="ModStatus_RefusedBySpt" xml:space="preserve">
     <value>SPT lädt diesen Mod nicht und dann keine Server-Mods</value>
+  </data>
+  <data name="Filter_ListingsModsAndAddons" xml:space="preserve">
+    <value>Mods und Addons</value>
+  </data>
+  <data name="Filter_ListingsModsOnly" xml:space="preserve">
+    <value>Nur Mods</value>
+  </data>
+  <data name="Filter_ListingsAddonsOnly" xml:space="preserve">
+    <value>Nur Addons</value>
+  </data>
+  <data name="CardField_AddonFor" xml:space="preserve">
+    <value>Addon für</value>
+  </data>
+  <data name="Browse_MenuCopyAddonLink" xml:space="preserve">
+    <value>Link zur Addon-Seite kopieren</value>
+  </data>
+  <data name="Browse_NoAddonMatches" xml:space="preserve">
+    <value>Keine passenden Addons.</value>
+  </data>
+  <data name="Browse_NoListingMatches" xml:space="preserve">
+    <value>Keine passenden Mods oder Addons.</value>
+  </data>
+  <data name="Browse_AddonsFound_one" xml:space="preserve">
+    <value>1 Addon gefunden.</value>
+  </data>
+  <data name="Browse_AddonsFound_other" xml:space="preserve">
+    <value>{0} Addons gefunden.</value>
+  </data>
+  <data name="Browse_ListingsFound_one" xml:space="preserve">
+    <value>1 Mod oder Addon gefunden.</value>
+  </data>
+  <data name="Browse_ListingsFound_other" xml:space="preserve">
+    <value>{0} Mods und Addons gefunden.</value>
+  </data>
+  <data name="Help_Browse_Listings_Title" xml:space="preserve">
+    <value>Nur Mods oder nur Addons anzeigen</value>
+  </data>
+  <data name="Help_Browse_Listings_Step1" xml:space="preserve">
+    <value>Öffne unter {0} oder {1} {2} und sieh dir den Anfang von {3} an.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step2" xml:space="preserve">
+    <value>{0} zeigt Mod- und Addon-Karten zusammen, {1} nur Mods und {2} nur Addons.</value>
+  </data>
+  <data name="Help_Browse_Listings_Step3" xml:space="preserve">
+    <value>Klicke unter {0} auf die Karte eines Addons, um seine Versionen zu sehen und es zu installieren. Sein Mod muss zuerst installiert sein; ein Klick auf den Namen des Mods auf der Karte öffnet den Mod.</value>
+  </data>
+  <data name="Help_Browse_Listings_Note" xml:space="preserve">
+    <value>Unter {0} richtet sich ein Addon nach den Filtern seines Mods für SPT-Version, Kategorie und Fika; ein Filter, der einen Mod ausblendet, blendet also auch seine Addons aus.</value>
+  </data>
+  <data name="Help_Browse_Listings_Keywords" xml:space="preserve">
+    <value>Addon, Add-on, nur Addons, nur Mods, Addon-Karten, Addons anzeigen</value>
   </data>
 </root>
