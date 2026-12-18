@@ -1602,6 +1602,18 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="KeepUp_AskInstall" xml:space="preserve">
     <value>Install</value>
   </data>
+  <data name="KeepUp_AskNoFitFormat" xml:space="preserve">
+    <value>{0}: no version is made for {1} {2}. Install {3} anyway? It may not work.</value>
+    <comment>Server map page, Needs you. {0} addon name, {1} the mod it's an addon for, {2} that mod's installed version, {3} the addon version the list names.</comment>
+  </data>
+  <data name="ModLists_VersionChangeAnywayRowFormat" xml:space="preserve">
+    <value>{0} isn't made for {1} {2}, and no other version is. It may not work.</value>
+    <comment>One addon in the version-change window, when nothing fits. {0} the addon version the list names, {1} its mod, {2} the mod's version.</comment>
+  </data>
+  <data name="ModLists_VersionChangeAnywayTitleFormat" xml:space="preserve">
+    <value>{0}: no version matches its mod</value>
+    <comment>Title of the version-change window for one addon when no version of it fits its mod. {0} the addon.</comment>
+  </data>
   <data name="KeepUp_AskInstallAnyway" xml:space="preserve">
     <value>Install anyway</value>
   </data>

@@ -20,6 +20,7 @@ public enum KeepUpAskKind
     Downgrade,
     Conflict,
     ConfigKept,
+    NoFitForParent,
 }
 
 public sealed record KeepUpAsk(KeepUpAskKind Kind, string Name, string Text, string YesLabel, string NoLabel)
@@ -328,7 +329,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         var droppedNames = dropped.Select(a => a.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var asks = new Dictionary<string, KeepUpAsk>(StringComparer.Ordinal);
-        foreach (var held in Asks.Where(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt or KeepUpAskKind.Conflict))
+        foreach (var held in Asks.Where(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt or KeepUpAskKind.Conflict or KeepUpAskKind.NoFitForParent))
             asks[held.Key] = held;
 
         var spt = AppServices.SptEnvironment.InstalledVersion ?? "?";
@@ -377,6 +378,24 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                 var approved = new List<ModListVersionChange>();
                 foreach (var change in changes)
                 {
+                    if (change.InstallAnyway)
+                    {
+                        switch (Answer(KeepUpAskKind.NoFitForParent, change.Action.Name))
+                        {
+                            case true:
+                                approved.Add(change);
+                                break;
+                            case null:
+                                askedNames.Add(change.Action.Name);
+                                Ask(asks, KeepUpAskKind.NoFitForParent, change.Action.Name,
+                                    LocalizationService.Text(Strings.KeepUp_AskNoFitFormat, change.Action.Name, change.ParentName, change.ParentVersion, change.Available.Version ?? "?"),
+                                    Strings.KeepUp_AskInstallAnyway);
+                                break;
+                        }
+
+                        continue;
+                    }
+
                     switch (Answer(KeepUpAskKind.NotPublished, change.Action.Name))
                     {
                         case true:
@@ -419,6 +438,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             .Where(f => !askedNames.Contains(f.ModName)
                         && Answer(KeepUpAskKind.NotPublished, f.ModName) != false
                         && Answer(KeepUpAskKind.NotForSpt, f.ModName) != false
+                        && Answer(KeepUpAskKind.NoFitForParent, f.ModName) != false
                         && !approvedIncompatible.Contains(f.ModName, StringComparer.OrdinalIgnoreCase))
             .ToList();
         var onlyHeld = result.Stopped == ModListStop.FetchFailed && failed.Count == 0;
@@ -532,7 +552,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             _undone.Contains(action.Name)
             || Answer(KeepUpAskKind.NotPublished, action.Name) == false
             || Answer(KeepUpAskKind.NotForSpt, action.Name) == false
-            || Asks.Any(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt
+            || Answer(KeepUpAskKind.NoFitForParent, action.Name) == false
+            || Asks.Any(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt or KeepUpAskKind.NoFitForParent
                              && string.Equals(a.Name, action.Name, StringComparison.OrdinalIgnoreCase)),
         _ => false,
     };

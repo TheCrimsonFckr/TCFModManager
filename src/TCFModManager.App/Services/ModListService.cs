@@ -615,11 +615,13 @@ public sealed class ModListService
         {
             failed.Add(new ModListFetchFailure(
                 change.Action.Name,
-                Text(Strings.ModList_ReasonVersionNotTakenFormat, change.Wanted)));
+                change.InstallAnyway
+                    ? Text(Strings.ModList_ReasonNoVersionForParentFormat, change.ParentVersion)
+                    : Text(Strings.ModList_ReasonVersionNotTakenFormat, change.Wanted)));
         }
 
         var downloads = new List<ModListDownload>(resolution.Ready);
-        downloads.AddRange(accepted.Select(c => new ModListDownload(c.Action, c.Target, c.Available, IsSubstitute: true)));
+        downloads.AddRange(accepted.Select(c => new ModListDownload(c.Action, c.Target, c.Available, IsSubstitute: !c.InstallAnyway)));
 
         if (downloads.Count == 0) return new ModListFetchOutcome([], failed, false);
 
@@ -748,7 +750,7 @@ public sealed class ModListService
         return new ModListResolution(
             [.. resolved.Ready.Select(r => new ModListDownload(r.Action, r.Target, r.Version, IsSubstitute: false))],
             [.. resolved.Offers.Select(o => o.DoesNotFitParent
-                ? new ModListVersionChange(o.Action, o.Target, o.Wanted, o.Available, o.ParentName ?? Strings.Addon_ParentFallback, o.ParentVersion)
+                ? new ModListVersionChange(o.Action, o.Target, o.Wanted, o.Available, o.ParentName ?? Strings.Addon_ParentFallback, o.ParentVersion, o.InstallAnyway)
                 : new ModListVersionChange(o.Action, o.Target, o.Wanted, o.Available))],
             [.. resolved.Unavailable.Select(u => new ModListFetchFailure(u.Action.Name, ModListProblems.Reason(u)))]);
     }

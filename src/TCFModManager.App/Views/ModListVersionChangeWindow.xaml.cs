@@ -13,7 +13,13 @@ public sealed class ModListVersionChangeRow(ModListVersionChange change)
 
     public string Name { get; } = change.Target.Name;
 
-    public string Detail { get; } = change.DoesNotFitParent
+    public string Detail { get; } = change.InstallAnyway
+        ? LocalizationService.Text(
+            Strings.ModLists_VersionChangeAnywayRowFormat,
+            change.Available.Version ?? Strings.Common_Unknown,
+            change.ParentName,
+            change.ParentVersion)
+        : change.DoesNotFitParent
         ? LocalizationService.Text(
             Strings.ModLists_VersionChangeNoFitRowFormat,
             change.Wanted,
@@ -28,7 +34,7 @@ public sealed class ModListVersionChangeRow(ModListVersionChange change)
     // Ticked by default: the substitution is the useful answer, and leaving every box empty would
     // turn "asking" into busywork. Unticking one skips that mod rather than installing something
     // the list didn't name.
-    public bool IsAccepted { get; set; } = true;
+    public bool IsAccepted { get; set; } = !change.InstallAnyway;
 }
 
 //
@@ -54,7 +60,8 @@ public partial class ModListVersionChangeWindow : FluentWindow
 
         WindowTitleBar.Title = Title = _rows.Count == 1
             ? Text(
-                changes[0].DoesNotFitParent ? Strings.ModLists_VersionChangeNoFitTitleFormat : Strings.ModLists_VersionChangeTitleNamedFormat,
+                changes[0].InstallAnyway ? Strings.ModLists_VersionChangeAnywayTitleFormat
+                : changes[0].DoesNotFitParent ? Strings.ModLists_VersionChangeNoFitTitleFormat : Strings.ModLists_VersionChangeTitleNamedFormat,
                 _rows[0].Name)
             : Text(Strings.ModLists_VersionChangeTitleCountFormat, _rows.Count);
 

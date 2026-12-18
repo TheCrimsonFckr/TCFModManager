@@ -459,6 +459,9 @@ internal static class Strings
     internal static string KeepUp_AskConflictFormat => LocalizationService.Get("KeepUp_AskConflictFormat");
     internal static string KeepUp_AskConflictNameFormat => LocalizationService.Get("KeepUp_AskConflictNameFormat");
     internal static string KeepUp_AskInstall => LocalizationService.Get("KeepUp_AskInstall");
+    internal static string KeepUp_AskNoFitFormat => LocalizationService.Get("KeepUp_AskNoFitFormat");
+    internal static string ModLists_VersionChangeAnywayRowFormat => LocalizationService.Get("ModLists_VersionChangeAnywayRowFormat");
+    internal static string ModLists_VersionChangeAnywayTitleFormat => LocalizationService.Get("ModLists_VersionChangeAnywayTitleFormat");
     internal static string KeepUp_AskInstallAnyway => LocalizationService.Get("KeepUp_AskInstallAnyway");
     internal static string KeepUp_AskTurnOff => LocalizationService.Get("KeepUp_AskTurnOff");
     internal static string KeepUp_AskMoveBack => LocalizationService.Get("KeepUp_AskMoveBack");

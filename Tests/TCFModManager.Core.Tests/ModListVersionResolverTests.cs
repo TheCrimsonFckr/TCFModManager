@@ -309,6 +309,50 @@ public class ModListVersionResolverTests
     }
 
     [Fact]
+    public async Task An_addon_pin_nothing_fits_is_offered_to_install_anyway()
+    {
+        var api = new FakeApi();
+        api.Addons[20] = [Av(201, "1.0.0", "^1.0.0")];
+        var installed = new ModListCandidate { Name = "Parent", ModId = 10, Version = "2.0.0" };
+
+        var result = await Resolve(api, Context([10], addons: [(20, 10)], installed: [installed]), Fetch(20, "1.0.0", isAddon: true));
+
+        Assert.Empty(result.Unavailable);
+        var offer = Assert.Single(result.Offers);
+        Assert.True(offer.InstallAnyway);
+        Assert.Equal("2.0.0", offer.ParentVersion);
+        Assert.Equal("2.0.0", offer.Target.FitOverride);
+        Assert.Equal(201, offer.Available.Id);
+    }
+
+    [Fact]
+    public async Task An_unpinned_addon_installed_anyway_takes_the_newest_version()
+    {
+        var api = new FakeApi();
+        api.Addons[20] = [Av(202, "1.1.0", "^1.0.0"), Av(201, "1.0.0", "^1.0.0")];
+        var installed = new ModListCandidate { Name = "Parent", ModId = 10, Version = "2.0.0" };
+
+        var result = await Resolve(
+            api, Context([10], addons: [(20, 10)], installed: [installed]), Fetch(20, null, isAddon: true, fitOverride: true));
+
+        var ready = Assert.Single(result.Ready);
+        Assert.Equal(202, ready.Version.Id);
+        Assert.Equal("2.0.0", ready.Target.FitOverride);
+    }
+
+    [Fact]
+    public async Task An_unpinned_addon_nothing_fits_stays_unavailable_without_the_flag()
+    {
+        var api = new FakeApi();
+        api.Addons[20] = [Av(201, "1.0.0", "^1.0.0")];
+        var installed = new ModListCandidate { Name = "Parent", ModId = 10, Version = "2.0.0" };
+
+        var result = await Resolve(api, Context([10], addons: [(20, 10)], installed: [installed]), Fetch(20, null, isAddon: true));
+
+        Assert.Equal(ModListUnavailableReason.NoVersionForParent, Assert.Single(result.Unavailable).Reason);
+    }
+
+    [Fact]
     public async Task An_addon_follows_the_version_this_apply_fetches_for_its_parent()
     {
         var api = new FakeApi();

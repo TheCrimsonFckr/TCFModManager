@@ -15,7 +15,8 @@ public sealed record ModListVersionChange(
     string Wanted,
     ModVersion Available,
     string? ParentName = null,
-    string? ParentVersion = null)
+    string? ParentVersion = null,
+    bool InstallAnyway = false)
 {
     // OPEN-31 F2: the wanted version is still published, but doesn't fit the version of its parent
     // mod the apply leaves.

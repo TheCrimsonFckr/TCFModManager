@@ -60,7 +60,8 @@ public sealed record ModListVersionOffer(
     string Wanted,
     ModVersion Available,
     string? ParentName = null,
-    string? ParentVersion = null)
+    string? ParentVersion = null,
+    bool InstallAnyway = false)
 {
     public bool DoesNotFitParent => ParentVersion is not null;
 }
@@ -338,6 +339,12 @@ public static class ModListVersionResolver
 
             if (newest is not null) return new ModListReady(l.Action, l.Target, AsModVersion(newest));
 
+            if (any && l.Action.Entry?.FitOverride == true && !string.IsNullOrWhiteSpace(parentVersion)
+                && NewestFittingVersion.Newest(known, v => v.PublishedAt, v => v.Version).FirstOrDefault() is { } anyway)
+            {
+                return new ModListReady(l.Action, l.Target with { FitOverride = parentVersion }, AsModVersion(anyway));
+            }
+
             return any
                 ? new ModListUnavailable(l.Action, ModListUnavailableReason.NoVersionForParent, Version: parentVersion)
                 : new ModListUnavailable(l.Action, ModListUnavailableReason.NoVersions);
@@ -361,7 +368,8 @@ public static class ModListVersionResolver
             var (fits, _) = await NewestAsync().ConfigureAwait(false);
 
             return fits is null
-                ? new ModListUnavailable(l.Action, ModListUnavailableReason.NoVersionForParent, Version: parentVersion)
+                ? new ModListVersionOffer(
+                    l.Action, l.Target with { FitOverride = parentVersion }, wanted, AsModVersion(exact), l.ParentName, parentVersion, InstallAnyway: true)
                 : new ModListVersionOffer(l.Action, l.Target, wanted, AsModVersion(fits), l.ParentName, parentVersion);
         }
 
