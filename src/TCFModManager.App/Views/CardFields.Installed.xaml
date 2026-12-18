@@ -306,7 +306,7 @@
 
                 <!-- OPEN-76 R11: sp-mod's Subscribe / Endorse / Add to list and reactions, signed in only. -->
                 <Border Visibility="{Binding (controls:CardLayoutScope.Layout).ShowSpModActions, RelativeSource={RelativeSource Self}, Converter={StaticResource CardBoolToVis}}">
-                    <Border Visibility="{Binding SpModActionsModId, Converter={StaticResource CardNullToCollapsed}}">
+                    <Border Visibility="{Binding SpModActionsId, Converter={StaticResource CardNullToCollapsed}}">
                         <ui:Button
                             Style="{StaticResource CardActionButton}"
                             Padding="0"
@@ -316,7 +316,8 @@
                             Height="30"
                             HorizontalAlignment="Center"
                             Appearance="Transparent"
-                            behaviors:SpModActions.ModId="{Binding SpModActionsModId}"
+                            behaviors:SpModActions.IsAddon="{Binding IsAddon}"
+                            behaviors:SpModActions.ModId="{Binding SpModActionsId}"
                             ToolTip="{loc:Str SpModActions_ToolTip}"
                             Visibility="{Binding IsSignedIn, Source={x:Static app:AppServices.SpModAccount}, Converter={StaticResource CardBoolToVis}}">
                             <ui:SymbolIcon Symbol="ThumbLike24" FontSize="16" />
@@ -560,13 +561,14 @@
             </ui:Button>
             </Border>
             <Border VerticalAlignment="Top" Visibility="{Binding (controls:CardLayoutScope.Layout).ListShowsSpModActions, RelativeSource={RelativeSource Self}, Converter={StaticResource CardBoolToVis}}">
-            <Border Visibility="{Binding SpModActionsModId, Converter={StaticResource CardNullToCollapsed}}">
+            <Border Visibility="{Binding SpModActionsId, Converter={StaticResource CardNullToCollapsed}}">
             <ui:Button
                 Padding="6"
                 Margin="0,0,4,0"
                 VerticalAlignment="Top"
                 Appearance="Transparent"
-                behaviors:SpModActions.ModId="{Binding SpModActionsModId}"
+                behaviors:SpModActions.IsAddon="{Binding IsAddon}"
+                            behaviors:SpModActions.ModId="{Binding SpModActionsId}"
                 ToolTip="{loc:Str SpModActions_ToolTip}"
                 Visibility="{Binding IsSignedIn, Source={x:Static app:AppServices.SpModAccount}, Converter={StaticResource CardBoolToVis}}">
                 <ui:SymbolIcon Symbol="ThumbLike24" FontSize="16" />

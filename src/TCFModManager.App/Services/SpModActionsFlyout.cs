@@ -8,6 +8,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Views;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 using Wpf.Ui.Controls;
 using TextBlock = System.Windows.Controls.TextBlock;
@@ -41,47 +42,58 @@ internal static class SpModActionsFlyout
     private static WebView2? _view;
     private static Task<bool>? _starting;
 
-    private static int? _shownId;
+    private static ListingKey? _shownId;
     private static Uri? _page;
     private static bool _loaded;
 
     public static bool HasWebView => _view?.CoreWebView2 is not null;
 
-    public static void Open(FrameworkElement anchor, int modId)
+    public static void Open(FrameworkElement anchor, ListingKey key)
     {
-        if (PageFor(modId) is not { } page) return;
+        if (PageFor(key) is not { } page) return;
 
         var window = EnsureWindow();
-        if (_shownId != modId) window.Width = StripWidth;
-        if (_title is not null) _title.Text = NameFor(modId) ?? Strings.CardField_SpModActions;
+        if (_shownId != key) window.Width = StripWidth;
+        if (_title is not null) _title.Text = NameFor(key) ?? Strings.CardField_SpModActions;
         Place(window, anchor);
         window.Show();
         window.Activate();
 
-        _ = ShowAsync(modId, page);
+        _ = ShowAsync(key, page);
     }
 
-    public static void Preload(int modId)
+    public static void Preload(ListingKey key)
     {
-        if (_view?.CoreWebView2 is null || PageFor(modId) is not { } page) return;
-        Navigate(modId, page);
+        if (_view?.CoreWebView2 is null || PageFor(key) is not { } page) return;
+        Navigate(key, page);
     }
 
-    private static Uri? PageFor(int modId)
+    private static Uri? PageFor(ListingKey key)
     {
-        var mod = AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == modId);
-        var url = mod?.DetailUrl
-            ?? (mod?.Slug is { Length: > 0 } slug ? $"https://sp-mod.com/mod/{modId}/{slug}" : null)
-            ?? (IsSelf(modId) ? SelfMod.ModPageUrl : null);
+        string? url;
+        if (key.IsAddon)
+        {
+            var addon = AppServices.Addons.ById(key.Id);
+            url = addon?.DetailUrl ?? (addon?.Slug is { Length: > 0 } addonSlug ? $"https://sp-mod.com/addon/{key.Id}/{addonSlug}" : null);
+        }
+        else
+        {
+            var mod = AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == key.Id);
+            url = mod?.DetailUrl
+                ?? (mod?.Slug is { Length: > 0 } slug ? $"https://sp-mod.com/mod/{key.Id}/{slug}" : null)
+                ?? (IsSelf(key.Id) ? SelfMod.ModPageUrl : null);
+        }
+
         return Uri.TryCreate(url, UriKind.Absolute, out var uri) && WebViews.IsSpModPage(uri) ? uri : null;
     }
 
-    private static string? NameFor(int modId) =>
-        AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == modId)?.Name ?? (IsSelf(modId) ? SelfMod.Name : null);
+    private static string? NameFor(ListingKey key) => key.IsAddon
+        ? AppServices.Addons.ById(key.Id)?.Name
+        : AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == key.Id)?.Name ?? (IsSelf(key.Id) ? SelfMod.Name : null);
 
     private static bool IsSelf(int modId) => modId.ToString(System.Globalization.CultureInfo.InvariantCulture) == SelfMod.ModId;
 
-    private static async Task ShowAsync(int modId, Uri page)
+    private static async Task ShowAsync(ListingKey key, Uri page)
     {
         if (_view is null || _host is null) return;
 
@@ -93,8 +105,8 @@ internal static class SpModActionsFlyout
             return;
         }
 
-        if (_shownId == modId && _loaded) return;
-        Navigate(modId, page);
+        if (_shownId == key && _loaded) return;
+        Navigate(key, page);
     }
 
     private static async Task<bool> StartAsync()
@@ -105,12 +117,12 @@ internal static class SpModActionsFlyout
         return true;
     }
 
-    private static void Navigate(int modId, Uri page)
+    private static void Navigate(ListingKey key, Uri page)
     {
         if (_view?.CoreWebView2 is not { } core) return;
-        if (_shownId == modId && _page == page) return;
+        if (_shownId == key && _page == page) return;
 
-        _shownId = modId;
+        _shownId = key;
         _page = page;
         _loaded = false;
         ShowLoading();
@@ -143,7 +155,9 @@ internal static class SpModActionsFlyout
 
             try
             {
-                var result = await core.ExecuteScriptAsync(StripScript.Replace("__ID__", id.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+                var result = await core.ExecuteScriptAsync(StripScript
+                    .Replace("__ID__", id.Id.ToString(System.Globalization.CultureInfo.InvariantCulture))
+                    .Replace("__KIND__", id.IsAddon ? "addon" : "mod"));
                 AppLog.Debug("SpModActions", $"{core.Source}: {result}");
 
                 if (result == "\"shown\"")
@@ -176,7 +190,7 @@ internal static class SpModActionsFlyout
                 if (_shownId is { } id && root.TryGetProperty("endorsed", out var endorsed)
                     && endorsed.ValueKind is JsonValueKind.True or JsonValueKind.False)
                 {
-                    AppServices.EndorsedMods.Set(id, endorsed.GetBoolean());
+                    AppServices.EndorsedMods.Set(id.Id, endorsed.GetBoolean(), id.IsAddon);
                 }
             }
             catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException)
@@ -444,9 +458,10 @@ internal static class SpModActionsFlyout
     private const string StripScript = """
         (() => {
           const id = '__ID__';
+          const kind = '__KIND__';
           const find = () => {
-            const anchor = document.querySelector(`[wire\\:key="mod-endorse-${id}"]`) || document.querySelector(`[wire\\:key="mod-subscribe-${id}"]`);
-            const reactions = document.querySelector(`[data-test="reaction-bar-mod-${id}"]`);
+            const anchor = document.querySelector(`[wire\\:key="${kind}-endorse-${id}"]`) || document.querySelector(`[wire\\:key="${kind}-subscribe-${id}"]`);
+            const reactions = document.querySelector(`[data-test="reaction-bar-${kind}-${id}"]`);
             const card = reactions ? (reactions.closest('div.rounded-xl') || reactions) : null;
             return { row: anchor ? anchor.parentElement : null, card };
           };
@@ -508,7 +523,7 @@ internal static class SpModActionsFlyout
             const open = document.querySelector('dialog[open]');
             if (open) bottom = Math.max(bottom, open.getBoundingClientRect().height + 32);
             const width = right > window.innerWidth ? Math.ceil(right + 16) : 0;
-            const icon = document.querySelector(`[wire\\:key="mod-endorse-${id}"] button [data-flux-icon]:not(.animate-spin)`);
+            const icon = document.querySelector(`[wire\\:key="${kind}-endorse-${id}"] button [data-flux-icon]:not(.animate-spin)`);
             const endorsed = icon ? icon.getAttribute('fill') === 'currentColor' : null;
             window.chrome.webview.postMessage(JSON.stringify({ height: Math.ceil(bottom + 8), width, endorsed }));
           };

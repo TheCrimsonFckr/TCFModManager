@@ -26,6 +26,9 @@ public partial class AddonDetailsContentDialog : Wpf.Ui.Controls.ContentDialog
         OpenModButton.Content = LocalizationService.Text(Strings.AddonDetails_OpenModFormat, parent.Name);
         Row.DataContext = new AddonRowViewModel(request.Addon, parent.Name, request.ParentInstalledVersion, record, parent.Versions);
         ShowFollow();
+
+        EndorseButton.Visibility = AppServices.SpModAccount.IsSignedIn ? Visibility.Visible : Visibility.Collapsed;
+        Behaviors.SpModActions.SetModId(EndorseButton, request.Addon.Id);
     }
 
     // OPEN-87 Part D.

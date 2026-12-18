@@ -3,12 +3,14 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 using TCFModManager.App.Services;
+using TCFModManager.Core.Models;
 
 namespace TCFModManager.App.Behaviors;
 
 //
 // OPEN-76 R11: the sp-mod actions button on a card. Set ModId on a button: a click opens
 // SpModActionsFlyout on that mod's sp-mod page, and resting the pointer on it starts the page loading.
+// With IsAddon set, ModId is an addon's id and the addon's page opens (OPEN-89 D10).
 //
 public static class SpModActions
 {
@@ -16,31 +18,46 @@ public static class SpModActions
 
     private static readonly DispatcherTimer Rest = new() { Interval = RestDelay };
 
-    private static int? _resting;
+    private static ListingKey? _resting;
 
     private static readonly HashSet<ButtonBase> Shown = [];
 
     public static readonly DependencyProperty ModIdProperty = DependencyProperty.RegisterAttached(
         "ModId", typeof(int?), typeof(SpModActions), new PropertyMetadata(null, OnModIdChanged));
 
+    public static readonly DependencyProperty IsAddonProperty = DependencyProperty.RegisterAttached(
+        "IsAddon", typeof(bool), typeof(SpModActions), new PropertyMetadata(false, OnIsAddonChanged));
+
     static SpModActions()
     {
         Rest.Tick += (_, _) =>
         {
             Rest.Stop();
-            if (_resting is { } id) SpModActionsFlyout.Preload(id);
+            if (_resting is { } key) SpModActionsFlyout.Preload(key);
         };
 
         AppServices.EndorsedMods.Changed += key =>
         {
             foreach (var button in Shown.ToList())
-                if (key is null || (!key.Value.IsAddon && GetModId(button) == key.Value.Id)) ShowEndorsed(button);
+                if (key is null || KeyOf(button) == key) ShowEndorsed(button);
         };
     }
 
     public static int? GetModId(DependencyObject element) => (int?)element.GetValue(ModIdProperty);
 
     public static void SetModId(DependencyObject element, int? value) => element.SetValue(ModIdProperty, value);
+
+    public static bool GetIsAddon(DependencyObject element) => (bool)element.GetValue(IsAddonProperty);
+
+    public static void SetIsAddon(DependencyObject element, bool value) => element.SetValue(IsAddonProperty, value);
+
+    private static ListingKey? KeyOf(DependencyObject element) =>
+        GetModId(element) is { } id ? new ListingKey(id, GetIsAddon(element)) : null;
+
+    private static void OnIsAddonChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ButtonBase button) ShowEndorsed(button);
+    }
 
     private static void OnModIdChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -87,23 +104,23 @@ public static class SpModActions
             ?? (button as Wpf.Ui.Controls.Button)?.Icon as Wpf.Ui.Controls.SymbolIcon;
         if (icon is null) return;
 
-        icon.Filled = GetModId(button) is { } id && AppServices.EndorsedMods.Contains(id);
+        icon.Filled = KeyOf(button) is { } key && AppServices.EndorsedMods.Contains(key.Id, key.IsAddon);
     }
 
     private static void Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not ButtonBase button || GetModId(button) is not { } id) return;
+        if (sender is not ButtonBase button || KeyOf(button) is not { } key) return;
 
         e.Handled = true;
         Rest.Stop();
-        SpModActionsFlyout.Open(button, id);
+        SpModActionsFlyout.Open(button, key);
     }
 
     private static void Enter(object sender, MouseEventArgs e)
     {
-        if (sender is not ButtonBase button || GetModId(button) is not { } id) return;
+        if (sender is not ButtonBase button || KeyOf(button) is not { } key) return;
 
-        _resting = id;
+        _resting = key;
         Rest.Stop();
         Rest.Start();
     }
