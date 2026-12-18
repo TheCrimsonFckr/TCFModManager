@@ -114,9 +114,9 @@ public partial class BrowseViewModel
     }
 
     [RelayCommand]
-    private async Task OpenAddonParentAsync(AddonCardViewModel? card)
+    private async Task OpenAddonParentAsync(BrowseCardViewModel? card)
     {
-        if (card?.Parent is { } parent) await LoadDetailsAsync(parent);
+        if (card is AddonCardViewModel { Parent: { } parent }) await LoadDetailsAsync(parent);
     }
 
     [RelayCommand]

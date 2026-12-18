@@ -13,9 +13,15 @@ public partial class BrowseViewModel
 {
     // An author's page, from the "by" line on a card (OPEN-12 A4).
     [RelayCommand]
-    private void OpenAuthor(ModCardViewModel? card)
+    private void OpenAuthor(BrowseCardViewModel? card)
     {
-        if (card?.Mod.Owner is { } owner) AppNavigation.ShowAuthor(owner.Id, owner.Name);
+        var owner = card switch
+        {
+            ModCardViewModel mod => mod.Mod.Owner,
+            AddonCardViewModel addon => addon.Addon.Owner,
+            _ => null,
+        };
+        if (owner is not null) AppNavigation.ShowAuthor(owner.Id, owner.Name);
     }
 
     /// <summary>Queues <paramref name="card"/>'s mod for download and install. Picks the newest version
