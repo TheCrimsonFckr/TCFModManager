@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using TCFModManager.App.Localization;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -31,6 +32,18 @@ public partial class InstalledViewModel
 
     [ObservableProperty]
     private EnabledFilterItem _selectedEnabledFilter;
+
+    public List<ListingsItem> ListingsOptions { get; } =
+    [
+        new(nameof(Strings.Filter_ListingsModsAndAddons), Listings.ModsAndAddons),
+        new(nameof(Strings.Filter_ListingsModsOnly), Listings.ModsOnly),
+        new(nameof(Strings.Filter_ListingsAddonsOnly), Listings.AddonsOnly),
+    ];
+
+    [ObservableProperty]
+    private ListingsItem _selectedListings;
+
+    private Listings ListingsShown => SelectedListings?.Value ?? Listings.ModsAndAddons;
 
     // Rebuilt from the group store by RefreshGroups whenever groups change, so the dropdown always
     // lists exactly the groups that exist.
@@ -121,6 +134,7 @@ public partial class InstalledViewModel
         AttributeOptions.Count(o => o.IsSelected)
         + (SelectedUpdateFilter.Value != UpdateFilter.All ? 1 : 0)
         + (SelectedEnabledFilter.Value != EnabledFilter.All ? 1 : 0)
+        + (ListingsShown == Listings.ModsAndAddons ? 0 : 1)
         + (SelectedCategory.Title is not null ? 1 : 0)
         + (SelectedGroupFilter.AllGroups ? 0 : 1)
         + (_family is null ? 0 : 1)
@@ -150,17 +164,18 @@ public partial class InstalledViewModel
     private string? PinnedLabel(InstalledFilterSection section)
     {
         if (SelectedUpdateFilter is null || SelectedEnabledFilter is null || SelectedCategory is null
-            || SelectedGroupFilter is null || SelectedSortOption is null || SelectedGroupSortOption is null) return null;
+            || SelectedGroupFilter is null || SelectedSortOption is null || SelectedGroupSortOption is null
+            || SelectedListings is null) return null;
 
         return section switch
         {
             InstalledFilterSection.Presets => Pill(Strings.Filter_SectionPresets, Presets?.ActiveName ?? Strings.Filter_PresetsNone),
             InstalledFilterSection.UpdateStatus => Pill(Strings.Filter_SectionUpdateStatus, SelectedUpdateFilter),
             InstalledFilterSection.Enabled => Pill(Strings.Filter_SectionEnabled, SelectedEnabledFilter),
-            InstalledFilterSection.Show => Pill(Strings.Filter_ShowHeader, AttributeOptions.Where(o => o.IsSelected).ToList() switch
+            InstalledFilterSection.Show => Pill(Strings.Filter_ShowHeader, ShowLabels() switch
             {
                 [] => Strings.Filter_ShowNone,
-                [var one] => one.Label,
+                [var one] => one,
                 var many => LocalizationService.Text(Strings.Filter_SelectedCountFormat, many.Count),
             }),
             InstalledFilterSection.Category => Pill(Strings.Filter_SectionCategory, SelectedCategory),
@@ -181,13 +196,21 @@ public partial class InstalledViewModel
         _ => true,
     };
 
+    private List<string> ShowLabels()
+    {
+        var labels = AttributeOptions.Where(o => o.IsSelected).Select(o => o.Label).ToList();
+        if (ListingsShown != Listings.ModsAndAddons) labels.Insert(0, SelectedListings.Label);
+        return labels;
+    }
+
     private static string Pill(string section, object? value) =>
         LocalizationService.Text(Strings.Filter_PillFormat, section, value?.ToString() ?? string.Empty);
 
     private void RebuildActiveFilters()
     {
         // The generated properties raise during construction, before every option is in place.
-        if (SelectedUpdateFilter is null || SelectedEnabledFilter is null || SelectedCategory is null || SelectedGroupFilter is null)
+        if (SelectedUpdateFilter is null || SelectedEnabledFilter is null || SelectedCategory is null || SelectedGroupFilter is null
+            || SelectedListings is null)
             return;
 
         ActiveFilters.Clear();
@@ -199,6 +222,10 @@ public partial class InstalledViewModel
         if (SelectedEnabledFilter.Value != EnabledFilter.All)
             ActiveFilters.Add(new(Pill(Strings.Filter_SectionEnabled, SelectedEnabledFilter),
                 () => SelectedEnabledFilter = EnabledFilterOptions.First(o => o.Value == EnabledFilter.All)));
+
+        if (ListingsShown != Listings.ModsAndAddons)
+            ActiveFilters.Add(new(Pill(Strings.Filter_ShowHeader, SelectedListings),
+                () => SelectedListings = ListingsOptions[0]));
 
         foreach (var option in AttributeOptions.Where(o => o.IsSelected))
             ActiveFilters.Add(new(Pill(Strings.Filter_ShowHeader, option.Label), () => option.IsSelected = false));
@@ -276,6 +303,12 @@ public partial class InstalledViewModel
     }
 
     partial void OnSelectedEnabledFilterChanged(EnabledFilterItem value)
+    {
+        OnPropertyChanged(nameof(MoreFiltersLabel));
+        AutoApplyFilter();
+    }
+
+    partial void OnSelectedListingsChanged(ListingsItem value)
     {
         OnPropertyChanged(nameof(MoreFiltersLabel));
         AutoApplyFilter();

@@ -111,6 +111,7 @@ public partial class InstalledViewModel : LocalizedViewModel
         //
         _selectedUpdateFilter = DefaultUpdateFilter();
         _selectedEnabledFilter = DefaultEnabledFilter();
+        _selectedListings = DefaultListings();
         _selectedSortOption = DefaultSortOption();
         _selectedGroupSortOption = DefaultGroupSortOption();
         _viewMode = DefaultViewMode();

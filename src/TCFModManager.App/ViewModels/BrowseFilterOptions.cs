@@ -81,7 +81,7 @@ public sealed class SearchScopeItem(string key, SearchScope value) : LocalizedVi
     public override string ToString() => Label;
 }
 
-// OPEN-89 D1: which listings Browse shows.
+// OPEN-89 D1/D8: which listings Browse or Installed shows.
 public sealed class ListingsItem(string key, Listings value) : LocalizedViewModel
 {
     public Listings Value { get; } = value;

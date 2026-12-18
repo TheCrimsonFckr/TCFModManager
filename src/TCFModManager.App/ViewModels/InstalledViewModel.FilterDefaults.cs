@@ -54,6 +54,11 @@ public partial class InstalledViewModel
             ? EnabledFilterOptions.FirstOrDefault(o => o.Value == value) ?? EnabledFilterOptions[0]
             : EnabledFilterOptions[0];
 
+    private ListingsItem DefaultListings() =>
+        SavedFilterDefaults.Parse<Listings>(Defaults?.Listings) is { } value
+            ? ListingsOptions.FirstOrDefault(o => o.Value == value) ?? ListingsOptions[0]
+            : ListingsOptions[0];
+
     private ModSortItem DefaultSortOption() =>
         SavedFilterDefaults.Parse<ModSortOption>(Defaults?.Sort) is { } value
             ? SortOptions.FirstOrDefault(o => o.Value == value) ?? SortOptions[0]
@@ -140,6 +145,7 @@ public partial class InstalledViewModel
             else if (preset.Search is { } search) SearchText = search;
             SelectedUpdateFilter = DefaultUpdateFilter();
             SelectedEnabledFilter = DefaultEnabledFilter();
+            SelectedListings = DefaultListings();
             SelectedGroupFilter = GroupFilterOptions.FirstOrDefault(o => o.SameAs(DefaultGroupFilter()))
                 ?? GroupFilterOptions[0];
             SelectedSortOption = DefaultSortOption();
@@ -200,6 +206,7 @@ public partial class InstalledViewModel
         GroupSort = SelectedGroupSortOption.Value.ToString(),
         PageSize = PageSize,
         Attributes = SavedFilterDefaults.CapturedAttributes(AttributeOptions),
+        Listings = SelectedListings.Value.ToString(),
         CardLayout = CardLayout.Id?.ToString() ?? "default",
     };
 

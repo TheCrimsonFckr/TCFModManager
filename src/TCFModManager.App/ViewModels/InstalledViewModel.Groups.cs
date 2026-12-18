@@ -150,6 +150,8 @@ public partial class InstalledViewModel
             section.RefreshState();
         }
 
+        if (ListingsShown == Listings.AddonsOnly) sections = [.. sections.Where(s => items[s].Count > 0)];
+
         _sectionsFill.Apply(Sections, sections);
 
         _sectionsDirty = false;

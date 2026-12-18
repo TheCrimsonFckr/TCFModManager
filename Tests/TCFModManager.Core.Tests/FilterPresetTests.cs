@@ -163,6 +163,19 @@ public class FilterPresetTests
     }
 
     [Fact]
+    public void An_installed_preset_saved_before_listings_means_mods_and_addons()
+    {
+        var preset = Installed();
+        var page = Installed();
+        page.Filters.Listings = "ModsAndAddons";
+
+        Assert.True(FilterPresetMatch.Matches(preset, page));
+
+        page.Filters.Listings = "ModsOnly";
+        Assert.False(FilterPresetMatch.Matches(preset, page));
+    }
+
+    [Fact]
     public void A_custom_range_compares_by_day_and_other_ranges_ignore_days()
     {
         var preset = Browse();

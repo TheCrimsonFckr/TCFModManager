@@ -57,19 +57,22 @@
         </DataTemplate>
 
         <DataTemplate x:Key="FilterBody.Show">
-            <ItemsControl ItemsSource="{Binding AttributeOptions}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <CheckBox
-                            Margin="0,2"
-                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                            ToolTip="{Binding ToolTip}">
-                            <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
-                        </CheckBox>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel>
+                <ListBox Style="{StaticResource FilterOptionList}" Margin="0,0,0,6" ItemsSource="{Binding ListingsOptions}" SelectedItem="{Binding SelectedListings}" />
+                <ItemsControl ItemsSource="{Binding AttributeOptions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox
+                                Margin="0,2"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                ToolTip="{Binding ToolTip}">
+                                <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
         </DataTemplate>
 
         <DataTemplate x:Key="FilterBody.Category">

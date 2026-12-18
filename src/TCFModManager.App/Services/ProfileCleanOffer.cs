@@ -37,7 +37,7 @@ internal sealed partial class ProfileCleanOffer
     public bool Keeps => _keep is not null;
 
     public static bool KeepsContent() =>
-        !(ModListService.InstalledSptLine() is { Major: >= 5 });
+        !SptServerKeeping.KeepsModdedContent(AppServices.SptEnvironment.InstalledVersion);
 
     public bool IsEmpty => Losses.Count == 0 && AddingValues.Count == 0 && Picks.Count == 0;
 

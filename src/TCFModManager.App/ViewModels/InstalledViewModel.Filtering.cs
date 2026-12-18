@@ -1,4 +1,5 @@
 using TCFModManager.App.Localization;
+using TCFModManager.Core.Models;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -25,7 +26,15 @@ public partial class InstalledViewModel
         var byFollowedAuthors = IsOn(ModAttributeFilter.ByFollowedAuthors) ? ModsByFollowedAuthors() : null;
         var followsOn = IsOn(ModAttributeFilter.FollowedMods);
 
+        var listings = ListingsShown;
+
         var matched = _all
+            .Where(m => listings switch
+            {
+                Listings.ModsOnly => !m.IsAddon,
+                Listings.AddonsOnly => m.IsAddon,
+                _ => true,
+            })
             .Where(m => SelectedUpdateFilter.Value switch
             {
                 UpdateFilter.NeedsUpdate => m.UpdateAvailable == true,

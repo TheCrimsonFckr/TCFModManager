@@ -52,6 +52,9 @@ public sealed class InstalledPageDefaults
     // the default is no attribute filtering, which is not the same as never having saved one.
     public List<string> Attributes { get; set; } = [];
 
+    // Listings: ModsAndAddons, ModsOnly, AddonsOnly (OPEN-89). Null reads as ModsAndAddons.
+    public string? Listings { get; set; }
+
     public string? CardLayout { get; set; }
 }
 

@@ -55,7 +55,8 @@ public static class FilterPresetMatch
         && Name(a.Sort, b.Sort)
         && Name(a.GroupSort, b.GroupSort)
         && a.PageSize == b.PageSize
-        && Set(a.Attributes, b.Attributes);
+        && Set(a.Attributes, b.Attributes)
+        && Listing(a.Listings, b.Listings);
 
     // The days only count when the range is Custom; a preset range like the last 30 days has none.
     private static bool SameDays(BrowseFilterPreset a, BrowseFilterPreset b) =>
