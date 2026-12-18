@@ -13,13 +13,6 @@
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
         <converters:InverseBooleanConverter x:Key="Inverse" />
-        <Style x:Key="ActionNoticeWarn" TargetType="Border">
-            <Setter Property="Padding" Value="16,12" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCautionBrush}" />
-        </Style>
     </UserControl.Resources>
     <!-- OPEN-12 F20, experimental and off by default: Play starts the server and the game itself
          (SptDirectLaunch). On an SPT version it was not made for, the card says so and the
@@ -173,31 +166,28 @@
                     Visibility="{Binding DirectLaunchUntested, Converter={StaticResource NullToCollapsed}}" />
                 <Border
                     Margin="0,0,0,8"
-                    Style="{StaticResource ActionNoticeWarn}"
+                    Style="{StaticResource WarningBanner}"
                     Visibility="{Binding OlderProfileNotice, Converter={StaticResource NullToCollapsed}}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                    <DockPanel>
+                        <ui:Button
+                            DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Appearance="Transparent"
+                            Foreground="{StaticResource WarningBannerForeground}"
+                            Icon="{ui:SymbolIcon EyeOff24}"
+                            Content="{loc:Str Installed_SptDismiss}"
+                            ToolTip="{loc:Str Installed_SptDismissToolTip}"
+                            Command="{Binding DismissOlderProfileCommand}" />
                         <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource WarningBannerText}" Text="{loc:Str Play_OlderProfileTitle}" />
                             <TextBlock
-                                FontWeight="SemiBold"
-                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                Text="{loc:Str Play_OlderProfileTitle}" />
-                            <TextBlock
+                                Style="{StaticResource WarningBannerText}"
                                 Margin="0,2,0,0"
-                                TextWrapping="Wrap"
-                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                FontWeight="Normal"
                                 Text="{Binding OlderProfileNotice}" />
                         </StackPanel>
-                        <ui:Button
-                            Grid.Column="1"
-                            Margin="16,0,0,0"
-                            VerticalAlignment="Center"
-                            Content="{loc:Str Installed_SptDismiss}"
-                            Command="{Binding DismissOlderProfileCommand}" />
-                    </Grid>
+                    </DockPanel>
                 </Border>
                 <TextBlock
                     Margin="0,0,0,8"
