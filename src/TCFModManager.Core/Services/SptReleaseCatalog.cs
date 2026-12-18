@@ -8,13 +8,15 @@ namespace TCFModManager.Core.Services;
 // resolved against this so the UI names releases that actually exist rather than the boundary
 // versions the constraints are written in terms of.
 // 
-public sealed class SptReleaseCatalog(SpModApiClient api)
+public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? installedVersion = null)
 {
     private const int SchemaVersion = 1;
     private const int PageSize = 50;
 
     // Refetched when the cached copy is older than this; the list changes only when SPT ships.
     private static readonly TimeSpan MaxAge = TimeSpan.FromDays(1);
+
+    private static readonly TimeSpan MinRetry = TimeSpan.FromHours(1);
 
     private readonly JsonFile<CachedReleases> _file =
         new(Path.Combine(AppPaths.DataDirectory, "sptVersions.json"), preserveDamaged: false);
@@ -57,7 +59,9 @@ public sealed class SptReleaseCatalog(SpModApiClient api)
         if (cached is not null)
         {
             Apply(cached.Versions);
-            if (DateTimeOffset.UtcNow - cached.FetchedAt < MaxAge) return;
+            var age = DateTimeOffset.UtcNow - cached.FetchedAt;
+            var behindInstall = age >= MinRetry && SptReleases.IsBeyond(_releases, installedVersion?.Invoke());
+            if (age < MaxAge && !behindInstall) return;
         }
 
         try

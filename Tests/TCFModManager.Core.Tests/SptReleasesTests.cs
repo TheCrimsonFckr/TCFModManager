@@ -22,6 +22,19 @@ public class SptReleasesTests
         new SptVersion { Version = "3.8.0" },
     ]);
 
+    [Theory]
+    [InlineData("4.1.3", true)]
+    [InlineData("4.1.7 - (bleeding edge)", true)]
+    [InlineData("4.1.2", false)]
+    [InlineData("4.0.13", false)]
+    [InlineData(null, false)]
+    [InlineData("junk", false)]
+    public void IsBeyond_SaysWhenTheInstalledSptIsNewerThanTheListedReleases(string? installed, bool expected) =>
+        Assert.Equal(expected, SptReleases.IsBeyond(Releases, installed));
+
+    [Fact]
+    public void IsBeyond_IsFalseForAnEmptyList() => Assert.False(SptReleases.IsBeyond([], "4.1.7"));
+
     [Fact]
     public void FromApi_DropsReleasesBelowTheFloorAndSortsNewestFirst()
     {

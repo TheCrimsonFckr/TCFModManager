@@ -42,6 +42,12 @@ public static class SptReleases
             ? [.. releases.Where(r => r.Value > current).OrderByDescending(r => r.Value)]
             : [.. releases.OrderByDescending(r => r.Value)];
 
+    public static bool IsBeyond(IReadOnlyCollection<SptRelease> releases, string? installed) =>
+        releases.Count > 0
+        && SptProfileVersion.Read(installed) is { } text
+        && ParseVersion(text) is { } current
+        && current > releases.Max(r => r.Value);
+
     // The distinct major.minor lines present in <paramref name="releases"/>, newest first.
     public static List<(int Major, int Minor)> Lines(IEnumerable<SptRelease> releases) =>
         releases

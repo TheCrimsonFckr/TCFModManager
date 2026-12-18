@@ -14,7 +14,7 @@ internal static class AppServices
 
     // The SPT release list sp-mod.com publishes, used to resolve mod version constraints
     // to releases that actually shipped rather than the boundaries constraints are written with.
-    public static SptReleaseCatalog SptCatalog { get; } = new(SpModApi);
+    public static SptReleaseCatalog SptCatalog { get; } = new(SpModApi, () => SptEnvironment.InstalledVersion);
 
     public static HeadlessAdviceService HeadlessAdvice { get; } = new(SpModApi);
 
