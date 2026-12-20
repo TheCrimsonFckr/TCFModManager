@@ -53,7 +53,9 @@ public sealed class SpModApiClient : IDisposable
 
     public async Task<ModVersion?> FindModVersionAsync(string modId, string version, CancellationToken ct = default)
     {
-        var page = await GetModVersionsAsync(modId, new ModVersionsQuery { FilterVersion = version, PerPage = 5 }, ct).ConfigureAwait(false);
+        var page = await SpModRateLimit.RetryingAsync(
+            () => GetModVersionsAsync(modId, new ModVersionsQuery { FilterVersion = version, PerPage = 5 }, ct),
+            "FindModVersion", ct).ConfigureAwait(false);
 
         return page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.Ordinal))
                ?? page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.OrdinalIgnoreCase))
