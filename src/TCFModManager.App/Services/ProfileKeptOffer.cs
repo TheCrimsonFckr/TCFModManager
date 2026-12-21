@@ -55,12 +55,13 @@ internal sealed class ProfileKeptOffer
     {
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath)) return Task.FromResult(None);
+        var skip = LinkedProfiles.OnOtherLists();
 
         return Task.Run(() =>
         {
             try
             {
-                var found = ProfileKeptContent.Find(installPath, which).Where(p => profile?.Invoke(p) ?? true).ToList();
+                var found = ProfileKeptContent.Find(installPath, which, skip).Where(p => profile?.Invoke(p) ?? true).ToList();
                 return found.Count == 0 ? None : new ProfileKeptOffer { _installPath = installPath, Profiles = found };
             }
             catch (Exception ex)

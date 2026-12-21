@@ -75,7 +75,7 @@ public partial class ModListsViewModel
             var shown = StatusMessage;
             StatusMessage = Strings.ProfileItems_Checking;
             IsCheckingProfiles = true;
-            offer = await ProfileCleanOffer.ForListAsync(preview.Install.InstallPath, [.. preview.Plan.Disable]);
+            offer = await ProfileCleanOffer.ForListAsync(preview.Install.InstallPath, [.. preview.Plan.Disable], LinkedProfiles.OnOtherLists(preview.List));
             IsCheckingProfiles = false;
             StatusMessage = shown;
             if (!offer.IsEmpty && !ProfileItemsWarning.Confirm(offer, Strings.ProfileItems_ApplyAnyway)) return;

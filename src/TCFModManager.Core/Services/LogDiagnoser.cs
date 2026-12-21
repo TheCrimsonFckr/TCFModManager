@@ -87,6 +87,7 @@ public enum LogSeverity
 /// the first entry that showed it.</summary>
 /// <param name="Quote">The one line it was read from, when that is a line under the entry (a plugin in
 /// SPT's "N plugins failed to load" list) rather than the entry itself.</param>
+/// <param name="Profiles">The profile ids a profile finding was read against, when the log names them.</param>
 public sealed record LogFinding(
     LogFindingKind Kind,
     LogSeverity Severity,
@@ -95,7 +96,8 @@ public sealed record LogFinding(
     int Count,
     LogEntry Sample,
     IReadOnlyList<DiagnosedMod> Others,
-    string? Quote = null);
+    string? Quote = null,
+    IReadOnlyList<string>? Profiles = null);
 
 /// <summary>What Diagnose logs read and found.</summary>
 /// <param name="ServerRunStartedAt">When the server's last run in its newest log began (only that run is read).</param>
@@ -226,10 +228,13 @@ public static partial class LogDiagnoser
     private static void CheckServer(IReadOnlyList<LogEntry> entries, LogModLocator mods, Findings found, HashSet<LogEntry> explained)
     {
         var loaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        string? failing = null;
 
         for (var i = 0; i < entries.Count; i++)
         {
             var entry = entries[i];
+            var profile = failing;
+            failing = null;
             Match m;
 
             if ((m = LoadedMod().Match(entry.Message)).Success)
@@ -251,22 +256,26 @@ public static partial class LogDiagnoser
             }
             else if ((m = ProfileInvalid().Match(entry.Message)).Success)
             {
-                found.Add(LogFindingKind.ProfileInvalid, LogSeverity.Critical, null, [m.Groups["id"].Value], entry);
+                failing = m.Groups["id"].Value;
+                found.Add(LogFindingKind.ProfileInvalid, LogSeverity.Critical, null, [failing], entry, profile: failing);
                 explained.Add(entry);
             }
             else if ((m = ClothingMissing().Match(entry.Message)).Success)
             {
-                found.Add(LogFindingKind.ProfileClothingMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry);
+                failing = profile;
+                found.Add(LogFindingKind.ProfileClothingMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry, profile: profile);
                 explained.Add(entry);
             }
             else if ((m = ItemMissing().Match(entry.Message)).Success)
             {
-                found.Add(LogFindingKind.ProfileItemMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry);
+                failing = profile;
+                found.Add(LogFindingKind.ProfileItemMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry, profile: profile);
                 explained.Add(entry);
             }
             else if ((m = TraderMissing().Match(entry.Message)).Success)
             {
-                found.Add(LogFindingKind.ProfileTraderMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry);
+                failing = profile;
+                found.Add(LogFindingKind.ProfileTraderMissing, LogSeverity.Warning, null, [m.Groups["id"].Value], entry, profile: profile);
                 explained.Add(entry);
             }
             else if ((m = PortInUse().Match(entry.Message)).Success)
@@ -543,7 +552,7 @@ public static partial class LogDiagnoser
         private readonly List<string> _order = [];
 
         public void Add(LogFindingKind kind, LogSeverity severity, DiagnosedMod? mod, IReadOnlyList<string> args, LogEntry sample,
-            IReadOnlyList<DiagnosedMod>? others = null, string? quote = null)
+            IReadOnlyList<DiagnosedMod>? others = null, string? quote = null, string? profile = null)
         {
             // Errors a mod reports differ by wording each time (ids, counts); one card per mod says it.
             var subject = kind is LogFindingKind.ModReportedError or LogFindingKind.PluginLoggedErrors or LogFindingKind.RequestFailed
@@ -554,11 +563,17 @@ public static partial class LogDiagnoser
 
             if (_byKey.TryGetValue(key, out var seen))
             {
-                _byKey[key] = seen with { Count = seen.Count + 1 };
+                _byKey[key] = seen with
+                {
+                    Count = seen.Count + 1,
+                    Profiles = profile is null || seen.Profiles?.Contains(profile, StringComparer.OrdinalIgnoreCase) == true
+                        ? seen.Profiles
+                        : [.. seen.Profiles ?? [], profile],
+                };
                 return;
             }
 
-            _byKey[key] = new LogFinding(kind, severity, mod, args, 1, sample, others ?? [], quote);
+            _byKey[key] = new LogFinding(kind, severity, mod, args, 1, sample, others ?? [], quote, profile is null ? null : [profile]);
             _order.Add(key);
         }
 

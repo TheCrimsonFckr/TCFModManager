@@ -61,7 +61,8 @@ public static class ProfileKeptContent
     }
 
     // Every profile of the install holding kept entries that <paramref name="which"/> picks.
-    public static IReadOnlyList<KeptProfile> Find(string? installPath, Func<IReadOnlyList<KeptEntry>, IReadOnlyList<KeptEntry>> which)
+    public static IReadOnlyList<KeptProfile> Find(string? installPath, Func<IReadOnlyList<KeptEntry>, IReadOnlyList<KeptEntry>> which,
+        IReadOnlySet<string>? skip = null)
     {
         if (ProfileBackups.ProfilesFolder(installPath) is not { } folder) return [];
 
@@ -70,6 +71,7 @@ public static class ProfileKeptContent
         {
             foreach (var file in Directory.EnumerateFiles(folder, "*.json", SearchOption.TopDirectoryOnly).Order(StringComparer.OrdinalIgnoreCase))
             {
+                if (skip.Skips(file)) continue;
                 try
                 {
                     var json = File.ReadAllText(file);

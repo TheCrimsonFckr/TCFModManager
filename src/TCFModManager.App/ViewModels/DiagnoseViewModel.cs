@@ -205,6 +205,7 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
                 var mods = LogModLocator.Build(InstalledScan.Run(installPath), installPath);
                 return LogDiagnoser.Diagnose(LogFiles.Find(installPath), mods, FikaMessages.Read(installPath));
             });
+            _last = LinkedProfiles.WithoutOtherLists(_last);
 
             AppLog.Info("Diagnose", $"{_last.Findings.Count} finding(s), {_last.OtherErrors} other error(s), in {clock.ElapsedMilliseconds}ms: "
                 + string.Join("; ", _last.Findings.Select(f => $"{f.Kind} {f.Mod?.Name ?? "-"} x{f.Count}")));

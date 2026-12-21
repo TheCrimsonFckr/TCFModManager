@@ -108,11 +108,11 @@ public static class ProfileModItems
     // a mod folder they cover to the files it shipped with.
     //
     public static IReadOnlyList<ProfileLoss> Check(string? installPath, IReadOnlyList<(string Mod, IReadOnlyList<string> Paths)> leaving, string? language = null,
-        IEnumerable<string>? shippedFiles = null)
+        IEnumerable<string>? shippedFiles = null, IReadOnlySet<string>? skip = null)
     {
         if (leaving.Count == 0 || string.IsNullOrWhiteSpace(installPath)) return [];
 
-        var profiles = Read(installPath);
+        var profiles = Read(installPath, skip);
         if (profiles.Count == 0 || profiles.All(p => p.Items.Count == 0 && p.Traders.Count == 0)) return [];
 
         var containers = DisabledModPaths.ServerContainers(installPath).Select(Full).ToList();
@@ -140,11 +140,12 @@ public static class ProfileModItems
     // mods turned off or removed by hand. Filed under the turned-off mod (its folder name) whose files
     // carry it, else under a mod named "".
     //
-    public static IReadOnlyList<ProfileLoss> Orphans(string? installPath, string? language = null, IEnumerable<string>? shippedFiles = null)
+    public static IReadOnlyList<ProfileLoss> Orphans(string? installPath, string? language = null, IEnumerable<string>? shippedFiles = null,
+        IReadOnlySet<string>? skip = null)
     {
         if (string.IsNullOrWhiteSpace(installPath)) return [];
 
-        var profiles = Read(installPath);
+        var profiles = Read(installPath, skip);
         if (profiles.Count == 0 || profiles.All(p => p.Items.Count == 0 && p.Traders.Count == 0)) return [];
 
         var containers = DisabledModPaths.ServerContainers(installPath).Select(Full).ToList();
@@ -230,7 +231,7 @@ public static class ProfileModItems
 
     // Each profile's modded items and traders. Empty when there are no profiles, or SPT's item list
     // isn't where SPT 4 or SPT 3 keep it - without it nothing can be told apart.
-    public static IReadOnlyList<ProfileModContent> Read(string installPath)
+    public static IReadOnlyList<ProfileModContent> Read(string installPath, IReadOnlySet<string>? skip = null)
     {
         if (ProfileBackups.ProfilesFolder(installPath) is not { } folder) return [];
         if (!SptInstallationService.TryGetServerRoot(installPath, out var serverRoot)) return [];
@@ -249,6 +250,7 @@ public static class ProfileModItems
         {
             foreach (var file in Directory.EnumerateFiles(folder, "*.json", SearchOption.TopDirectoryOnly))
             {
+                if (skip.Skips(file)) continue;
                 if (ReadProfile(file, baseItems, baseTraders) is { } content) found.Add(content);
             }
         }

@@ -14,17 +14,18 @@ internal static class ProfileItemsWarning
             .Where(c => c.SharedFolderName is null)
             .Select(c => (c.DisplayTitle, (IReadOnlyList<string>)c.Entries.Where(e => !e.IsDisabled).Select(e => e.FolderPath).ToList())));
 
-    public static Task<IReadOnlyList<ProfileLoss>> ForListAsync(string installPath, IEnumerable<ModListAction> disabling) =>
+    public static Task<IReadOnlyList<ProfileLoss>> ForListAsync(string installPath, IEnumerable<ModListAction> disabling, IReadOnlySet<string>? skip = null) =>
         ForAsync(disabling
             .Where(a => a.Installed is { CanBeDisabled: true, IsDisabled: false })
             .Select(a => (a.Name, (IReadOnlyList<string>)a.Installed!.Folders
                 .Where(f => !string.IsNullOrWhiteSpace(f))
                 .SelectMany(f => DisabledModPaths.ServerContainers(installPath).Select(c => Path.Combine(c, f)))
                 .Where(Directory.Exists)
-                .ToList())));
+                .ToList())), skip);
 
-    public static Task<IReadOnlyList<ProfileLoss>> ForAsync(IEnumerable<(string Mod, IReadOnlyList<string> Paths)> leaving)
+    public static Task<IReadOnlyList<ProfileLoss>> ForAsync(IEnumerable<(string Mod, IReadOnlyList<string> Paths)> leaving, IReadOnlySet<string>? skip = null)
     {
+        var skipped = skip ?? LinkedProfiles.OnOtherLists();
         var installPath = AppServices.SptEnvironment.InstallPath;
         var language = AppLanguage.Current.TwoLetterISOLanguageName;
         var list = leaving.Where(l => l.Paths.Count > 0).ToList();
@@ -35,7 +36,7 @@ internal static class ProfileItemsWarning
             try
             {
                 var shipped = AppServices.InstallManifest.Load().Mods.SelectMany(r => r.Files).ToList();
-                var losses = ProfileModItems.Check(installPath, list, language, shipped);
+                var losses = ProfileModItems.Check(installPath, list, language, shipped, skipped);
                 if (losses.Count > 0)
                     AppLog.Info("Profiles", "profiles holding items from mods about to go: " + string.Join("; ", losses.Select(l => $"{l.ProfileName} / {l.ModName}: {l.Items} items, {l.Traders} traders")));
                 return losses;

@@ -174,6 +174,18 @@ public sealed class LogDiagnosisTests : IDisposable
         Assert.All(found, f => Assert.Null(f.Mod));
         Assert.Equal(["6ac08b5ba2a7936f34652936"], found.Single(f => f.Kind == LogFindingKind.ProfileItemMissing).Args);
         Assert.Equal(["699f89c757994beece5cf7e1"], found.Single(f => f.Kind == LogFindingKind.ProfileTraderMissing).Args);
+        Assert.All(found, f => Assert.Equal(["6ac065b3a2a7936f346528aa"], f.Profiles));
+    }
+
+    [Fact]
+    public void A_missing_item_with_no_failed_profile_before_it_names_no_profile()
+    {
+        var found = Find(ServerLog(
+            "[2026-10-07 20:00:00.000][Critical][SPTarkov.Server.Core.Services.Profile.ProfileMigrationService] Failed to load profile with ID '6ac065b3a2a7936f346528aa'. The profile will be marked as invalid.",
+            "[2026-10-07 20:00:00.001][Info][SPTarkov.Server.Core.Services.SomethingElse] Something in between.",
+            "[2026-10-07 20:00:00.002][Critical][SPTarkov.Server.Core.Services.Profile.ProfileMigrationService] SPTarkov.Server.Core.Exceptions.Items.InvalidModdedItemException: Item: 6ac08b5ba2a7936f34652936 found in profile that does not exist in items db. You WILL experience errors..."));
+
+        Assert.Null(found.Single(f => f.Kind == LogFindingKind.ProfileItemMissing).Profiles);
     }
 
     [Fact]

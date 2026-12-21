@@ -260,6 +260,8 @@ public sealed class ModListStore
         Save(data);
     }
 
+    public Guid? GetActiveListId() => JsonFileCache.Shared(_file.FilePath, Load).ActiveListId;
+
     public IReadOnlyList<ProfileLink> GetProfileLinks() => JsonFileCache.Shared(_file.FilePath, Load).ProfileLinks;
 
     public ProfileLink? GetProfileLink(string profileId) =>

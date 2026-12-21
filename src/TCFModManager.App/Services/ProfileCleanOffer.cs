@@ -43,6 +43,7 @@ internal sealed partial class ProfileCleanOffer
 
     public static async Task<ProfileCleanOffer> ForCardsAsync(IReadOnlyList<InstalledModCardViewModel> cards, bool removing)
     {
+        var skip = LinkedProfiles.OnOtherLists();
         var losses = await ProfileItemsWarning.ForCardsAsync(cards);
         var mods = cards
             .Select(c => (c.DisplayTitle, (IReadOnlyList<string>)c.Entries
@@ -50,21 +51,22 @@ internal sealed partial class ProfileCleanOffer
                 .SelectMany(e => e.AllGuids)
                 .ToList()))
             .ToList();
-        return await BuildAsync(losses, mods, removing);
+        return await BuildAsync(losses, mods, removing, skip);
     }
 
-    public static async Task<ProfileCleanOffer> ForListAsync(string installPath, IReadOnlyList<ModListAction> disabling)
+    public static async Task<ProfileCleanOffer> ForListAsync(string installPath, IReadOnlyList<ModListAction> disabling, IReadOnlySet<string>? skip = null)
     {
-        var losses = await ProfileItemsWarning.ForListAsync(installPath, disabling);
+        skip ??= LinkedProfiles.OnOtherLists();
+        var losses = await ProfileItemsWarning.ForListAsync(installPath, disabling, skip);
         var mods = disabling
             .Where(a => a.Installed is { CanBeDisabled: true, IsDisabled: false, Guid.Length: > 0 })
             .Select(a => (a.Name, (IReadOnlyList<string>)[a.Installed!.Guid!]))
             .ToList();
-        return await BuildAsync(losses, mods, removing: false);
+        return await BuildAsync(losses, mods, removing: false, skip);
     }
 
     private static Task<ProfileCleanOffer> BuildAsync(
-        IReadOnlyList<ProfileLoss> losses, IReadOnlyList<(string Mod, IReadOnlyList<string> Guids)> mods, bool removing)
+        IReadOnlyList<ProfileLoss> losses, IReadOnlyList<(string Mod, IReadOnlyList<string> Guids)> mods, bool removing, IReadOnlySet<string> skip)
     {
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath)) return Task.FromResult(new ProfileCleanOffer { Losses = losses, Removing = removing });
@@ -84,7 +86,7 @@ internal sealed partial class ProfileCleanOffer
                     ? losses.SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal)
                     : new HashSet<string>(StringComparer.Ordinal);
                 var targets = ProfileCleanTargets.For(cleanable, ids);
-                var plans = cleanable.Count > 0 || ids.Count > 0 ? ProfileCleaner.Plan(installPath, targets) : [];
+                var plans = cleanable.Count > 0 || ids.Count > 0 ? ProfileCleaner.Plan(installPath, targets, skip) : [];
 
                 return new ProfileCleanOffer
                 {
@@ -117,6 +119,7 @@ internal sealed partial class ProfileCleanOffer
     {
         try
         {
+            var skip = LinkedProfiles.OnOtherLists();
             if (ServerEnums.Names(installPath, ServerEnums.SkillTypes) is not { } skills
                 || ServerEnums.Names(installPath, ServerEnums.WildSpawnType) is not { } roles)
             {
@@ -144,7 +147,7 @@ internal sealed partial class ProfileCleanOffer
                     [.. off.Where(m => string.Equals(System.IO.Path.GetFileName(m.FolderPath), folder, StringComparison.OrdinalIgnoreCase)).SelectMany(m => m.AllGuids)];
 
                 var shipped = AppServices.InstallManifest.Load().Mods.SelectMany(r => r.Files).ToList();
-                var orphans = ProfileModItems.Orphans(installPath, AppLanguage.Current.TwoLetterISOLanguageName, shipped);
+                var orphans = ProfileModItems.Orphans(installPath, AppLanguage.Current.TwoLetterISOLanguageName, shipped, skip);
                 losses = [.. orphans.Select(l => l with { ModName = Display(l.ModName) })];
                 keep = KeptMods(
                     [.. orphans.Where(l => l.ModName.Length > 0).Select(l => l.ModName).Distinct(StringComparer.OrdinalIgnoreCase).Select(f => (Display(f), Guids(f)))],
@@ -153,7 +156,7 @@ internal sealed partial class ProfileCleanOffer
                 targets = targets with { Ids = orphans.SelectMany(l => l.Things).Select(t => t.Id).ToHashSet(StringComparer.Ordinal) };
             }
 
-            var plans = ProfileCleaner.Plan(installPath, targets);
+            var plans = ProfileCleaner.Plan(installPath, targets, skip);
 
             return new ProfileCleanOffer
             {

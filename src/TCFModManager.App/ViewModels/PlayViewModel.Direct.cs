@@ -491,7 +491,8 @@ public partial class PlayViewModel
             if (!result.Started)
             {
                 Fail(DescribeProblem(result));
-                OfferProfileClean = result.Problem == DirectLaunchProblem.ProfileInvalid && !PlayOnRemote;
+                OfferProfileClean = result.Problem == DirectLaunchProblem.ProfileInvalid && !PlayOnRemote
+                    && !LinkedProfiles.PlaysWithAnotherList(item.Profile.ProfileId);
                 return;
             }
 

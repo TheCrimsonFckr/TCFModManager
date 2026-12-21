@@ -68,7 +68,7 @@ public static class ProfileCleaner
     public static bool CanClean(string enumType) => enumType is SkillTypes or WildSpawnType;
 
     // Every profile in the install with something to take out.
-    public static IReadOnlyList<ProfileCleanPlan> Plan(string? installPath, ProfileCleanTargets targets)
+    public static IReadOnlyList<ProfileCleanPlan> Plan(string? installPath, ProfileCleanTargets targets, IReadOnlySet<string>? skip = null)
     {
         if (ProfileBackups.ProfilesFolder(installPath) is not { } folder) return [];
 
@@ -77,6 +77,7 @@ public static class ProfileCleaner
         {
             foreach (var file in Directory.EnumerateFiles(folder, "*.json", SearchOption.TopDirectoryOnly).Order(StringComparer.OrdinalIgnoreCase))
             {
+                if (skip.Skips(file)) continue;
                 try
                 {
                     if (Cleaned(File.ReadAllText(file), targets) is { Removed.Count: > 0 } cleaned)

@@ -427,6 +427,17 @@ public class ProfileCleanerTests : IDisposable
     }
 
     [Fact]
+    public void Plan_and_Find_leave_out_skipped_profiles()
+    {
+        MakeInstall(("a.json", Profile), ("b.json", KeptProfile()));
+        var skip = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "A", "b" };
+
+        Assert.Empty(ProfileCleaner.Plan(_install, Leaving(), skip));
+        Assert.Empty(ProfileKeptContent.Find(_install, entries => entries, skip));
+        Assert.NotEmpty(ProfileCleaner.Plan(_install, Leaving()));
+    }
+
+    [Fact]
     public void Kept_profiles_are_found_by_mod_and_put_back_after_a_backup()
     {
         var folder = MakeInstall(("a.json", KeptProfile()), ("b.json", Profile.Replace("Trapp", "Other")));
