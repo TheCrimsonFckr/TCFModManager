@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
 using TCFModManager.App.Views;
+using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
@@ -60,6 +61,7 @@ public partial class ModListsViewModel
         if (_preview is not { } preview) return;
 
         RefusedNotice = null;
+        var activeBefore = AppServices.ModLists.GetActiveListId();
 
         if (await ListApplyRun.AskAboutProfilesAsync(preview, CheckingProfiles) is not { } offer) return;
 
@@ -80,6 +82,7 @@ public partial class ModListsViewModel
                     StatusMessage = outcome.Message;
                     ClearPlan();
                     Refresh(preview.List.Id);
+                    AfterListApplied(preview.List, activeBefore);
                     return;
 
                 case ListApplyEnd.NothingFetched:
@@ -96,6 +99,20 @@ public partial class ModListsViewModel
                     return;
             }
         });
+    }
+
+    // OPEN-92 D3/D4.
+    private static void AfterListApplied(ModList list, Guid? activeBefore)
+    {
+        if (list.Origin == ModListOrigin.Server) return;
+
+        if (AppNavigation.TakePlayAfterApply(list.Id) is { } profileId)
+        {
+            AppServices.Play.PlayAfterApply(profileId);
+            return;
+        }
+
+        if (activeBefore != list.Id) AppServices.Play.PickLinkedProfile(list.Id);
     }
 
     private string _shownBeforeCheck = string.Empty;

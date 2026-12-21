@@ -16210,4 +16210,32 @@ A linked profile is played with its own list: Play offers to apply that list fir
     <value>Don't offer this for any other profile</value>
     <comment>Checkbox in the link offer.</comment>
   </data>
+  <data name="Play_SwitchTitleFormat" xml:space="preserve">
+    <value>Apply {0} first?</value>
+    <comment>Window title when Play starts a profile linked to a list that is not applied. {0} list name.</comment>
+  </data>
+  <data name="Play_SwitchLeadFormat" xml:space="preserve">
+    <value>{0} plays with {1}, and this install isn't set up for it. Applying it only turns mods on and off - nothing is downloaded.
+
+{2}</value>
+    <comment>{0} profile name, {1} list name, {2} the counts line below.</comment>
+  </data>
+  <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
+    <value>{0} plays with {1}, and this install isn't set up for it. Applying it needs downloads, so Mod lists opens on its preview - Play carries on once you've applied it.
+
+{2}</value>
+    <comment>As above, when the list needs downloads. Mod lists and Play are page and button names.</comment>
+  </data>
+  <data name="Play_SwitchCountsFormat" xml:space="preserve">
+    <value>Turn on: {0}   Turn off: {1}   Download: {2}</value>
+    <comment>Counts of mods the apply would change.</comment>
+  </data>
+  <data name="Play_SwitchApply" xml:space="preserve">
+    <value>Apply and play</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Play_SwitchPlayAnyway" xml:space="preserve">
+    <value>Play anyway</value>
+    <comment>Button: play without applying the list.</comment>
+  </data>
 </root>

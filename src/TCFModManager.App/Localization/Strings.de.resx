@@ -13305,4 +13305,26 @@ Ein verknüpftes Profil wird mit seiner eigenen Liste gespielt: Spielen bietet a
   <data name="Play_LinkOfferDontAsk" xml:space="preserve">
     <value>Das für kein anderes Profil mehr anbieten</value>
   </data>
+  <data name="Play_SwitchTitleFormat" xml:space="preserve">
+    <value>Zuerst {0} anwenden?</value>
+  </data>
+  <data name="Play_SwitchLeadFormat" xml:space="preserve">
+    <value>{0} wird mit {1} gespielt, und diese Installation ist nicht darauf eingestellt. Das Anwenden schaltet nur Mods ein und aus - es wird nichts heruntergeladen.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
+    <value>{0} wird mit {1} gespielt, und diese Installation ist nicht darauf eingestellt. Das Anwenden braucht Downloads, daher öffnet sich Modlisten mit der Vorschau - Spielen geht weiter, sobald du sie angewendet hast.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchCountsFormat" xml:space="preserve">
+    <value>Einschalten: {0}   Ausschalten: {1}   Herunterladen: {2}</value>
+  </data>
+  <data name="Play_SwitchApply" xml:space="preserve">
+    <value>Anwenden und spielen</value>
+  </data>
+  <data name="Play_SwitchPlayAnyway" xml:space="preserve">
+    <value>Trotzdem spielen</value>
+  </data>
 </root>

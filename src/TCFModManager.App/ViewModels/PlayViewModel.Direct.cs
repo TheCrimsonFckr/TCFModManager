@@ -442,8 +442,10 @@ public partial class PlayViewModel
     [RelayCommand(CanExecute = nameof(CanPlay))]
     private async Task PlayAsync()
     {
-        if (SelectedProfile is not { } item) return;
+        if (SelectedProfile is not { } item || _switchingList) return;
+        AppNavigation.ForgetPlayAfterApply();
         if (!OfferListLink(item)) return;
+        if (!await SwitchToLinkedListAsync(item)) return;
 
         var installPath = AppServices.SptEnvironment.InstallPath;
         var gameRoot = SptInstallationService.ToGameRoot(installPath);
@@ -502,6 +504,7 @@ public partial class PlayViewModel
             WipeNextStart = false;
             gameStarted = true;
             PlayProgress = null;
+            if (!IsRemotePlay) AppServices.ModLists.MarkProfilePlayed(item.Profile.ProfileId, DateTimeOffset.UtcNow);
             PlayStatus = Text(Strings.Play_DirectStartingGameFormat, item.Title);
 
             // The game takes a few seconds to show up; watched for a minute and a half.

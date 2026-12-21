@@ -4410,4 +4410,10 @@ internal static class Strings
     internal static string Play_LinkOfferNoLink => LocalizationService.Get("Play_LinkOfferNoLink");
     internal static string Play_LinkOfferPickHeading => LocalizationService.Get("Play_LinkOfferPickHeading");
     internal static string Play_LinkOfferDontAsk => LocalizationService.Get("Play_LinkOfferDontAsk");
+    internal static string Play_SwitchTitleFormat => LocalizationService.Get("Play_SwitchTitleFormat");
+    internal static string Play_SwitchLeadFormat => LocalizationService.Get("Play_SwitchLeadFormat");
+    internal static string Play_SwitchLeadReviewFormat => LocalizationService.Get("Play_SwitchLeadReviewFormat");
+    internal static string Play_SwitchCountsFormat => LocalizationService.Get("Play_SwitchCountsFormat");
+    internal static string Play_SwitchApply => LocalizationService.Get("Play_SwitchApply");
+    internal static string Play_SwitchPlayAnyway => LocalizationService.Get("Play_SwitchPlayAnyway");
 }

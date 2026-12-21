@@ -13865,4 +13865,26 @@
   <data name="Play_LinkOfferDontAsk" xml:space="preserve">
     <value>Больше не предлагать для других профилей</value>
   </data>
+  <data name="Play_SwitchTitleFormat" xml:space="preserve">
+    <value>Сначала применить {0}?</value>
+  </data>
+  <data name="Play_SwitchLeadFormat" xml:space="preserve">
+    <value>{0} играет со списком {1}, а эта установка под него не настроена. Применение только включает и выключает моды — ничего не скачивается.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
+    <value>{0} играет со списком {1}, а эта установка под него не настроена. Для применения нужны загрузки, поэтому «Списки модов» откроются на предпросмотре — «Играть» продолжит, когда вы его примените.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchCountsFormat" xml:space="preserve">
+    <value>Включить: {0}   Выключить: {1}   Скачать: {2}</value>
+  </data>
+  <data name="Play_SwitchApply" xml:space="preserve">
+    <value>Применить и играть</value>
+  </data>
+  <data name="Play_SwitchPlayAnyway" xml:space="preserve">
+    <value>Всё равно играть</value>
+  </data>
 </root>

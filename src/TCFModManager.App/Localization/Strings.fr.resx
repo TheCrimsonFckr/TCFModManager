@@ -13305,4 +13305,26 @@ Un profil lié est joué avec sa propre liste : Jouer propose d'appliquer cette 
   <data name="Play_LinkOfferDontAsk" xml:space="preserve">
     <value>Ne plus le proposer pour aucun autre profil</value>
   </data>
+  <data name="Play_SwitchTitleFormat" xml:space="preserve">
+    <value>Appliquer {0} d'abord ?</value>
+  </data>
+  <data name="Play_SwitchLeadFormat" xml:space="preserve">
+    <value>{0} se joue avec {1}, et cette installation n'est pas configurée pour. L'appliquer ne fait qu'activer et désactiver des mods - rien n'est téléchargé.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
+    <value>{0} se joue avec {1}, et cette installation n'est pas configurée pour. L'appliquer demande des téléchargements, donc Listes de mods s'ouvre sur son aperçu - Jouer reprend une fois la liste appliquée.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchCountsFormat" xml:space="preserve">
+    <value>Activer : {0}   Désactiver : {1}   Télécharger : {2}</value>
+  </data>
+  <data name="Play_SwitchApply" xml:space="preserve">
+    <value>Appliquer et jouer</value>
+  </data>
+  <data name="Play_SwitchPlayAnyway" xml:space="preserve">
+    <value>Jouer quand même</value>
+  </data>
 </root>

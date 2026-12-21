@@ -277,6 +277,25 @@ internal static class AppNavigation
         return pending;
     }
 
+    // OPEN-92 D3: the profile Play starts once this list has been applied from its preview.
+    private static (Guid ListId, string ProfileId)? _playAfterApply;
+
+    public static void ReviewListThenPlay(Guid listId, string profileId)
+    {
+        _playAfterApply = (listId, profileId);
+        ReviewList(listId);
+    }
+
+    public static string? TakePlayAfterApply(Guid listId)
+    {
+        if (_playAfterApply is not { } pending || pending.ListId != listId) return null;
+
+        _playAfterApply = null;
+        return pending.ProfileId;
+    }
+
+    public static void ForgetPlayAfterApply() => _playAfterApply = null;
+
     // Consumed by the Mod lists page when it loads: the list to review, once per request.
     public static Guid? TakeReviewList()
     {

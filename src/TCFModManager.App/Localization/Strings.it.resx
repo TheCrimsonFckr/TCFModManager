@@ -13305,4 +13305,26 @@ Un profilo collegato si gioca con la sua lista: Gioca propone di applicare prima
   <data name="Play_LinkOfferDontAsk" xml:space="preserve">
     <value>Non proporlo più per nessun altro profilo</value>
   </data>
+  <data name="Play_SwitchTitleFormat" xml:space="preserve">
+    <value>Applicare prima {0}?</value>
+  </data>
+  <data name="Play_SwitchLeadFormat" xml:space="preserve">
+    <value>{0} si gioca con {1}, e questa installazione non è impostata per questo. Applicarla attiva e disattiva solo delle mod - non si scarica nulla.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
+    <value>{0} si gioca con {1}, e questa installazione non è impostata per questo. Applicarla richiede download, quindi Liste mod si apre sull'anteprima - Gioca riprende appena l'hai applicata.
+
+{2}</value>
+  </data>
+  <data name="Play_SwitchCountsFormat" xml:space="preserve">
+    <value>Attivare: {0}   Disattivare: {1}   Scaricare: {2}</value>
+  </data>
+  <data name="Play_SwitchApply" xml:space="preserve">
+    <value>Applica e gioca</value>
+  </data>
+  <data name="Play_SwitchPlayAnyway" xml:space="preserve">
+    <value>Gioca comunque</value>
+  </data>
 </root>

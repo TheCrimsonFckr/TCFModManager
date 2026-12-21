@@ -120,4 +120,140 @@ public partial class PlayViewModel
 
         return true;
     }
+
+    private bool _switchingList;
+
+    // OPEN-92 D3/D6/Q5/Q13/Q14: a linked profile's list, made right before it plays. False when Play stops here.
+    private async Task<bool> SwitchToLinkedListAsync(PlayProfileItem item)
+    {
+        if (IsRemotePlay) return true;
+        if (AppServices.ModLists.GetProfileLink(item.Profile.ProfileId) is not { } link) return true;
+        if (AppServices.ModLists.Find(link.ListId) is not { } list) return true;
+
+        _switchingList = true;
+        try
+        {
+            PlayStatusIsError = false;
+            OfferProfileClean = false;
+            if (await AppServices.ModListWorkflow.PreviewAsync(list) is not { } preview) return true;
+
+            var plan = preview.Plan;
+            if (plan.IsNoOp)
+            {
+                if (AppServices.ModLists.GetActiveListId() != list.Id) AppServices.ModLists.SetActive(list.Id);
+                return true;
+            }
+
+            var counts = Text(Strings.Play_SwitchCountsFormat, plan.Enable.Count(), plan.Disable.Count(), plan.Install.Count() + plan.Update.Count());
+            var choice = AskWindow.Show(new AskRequest
+            {
+                Title = Text(Strings.Play_SwitchTitleFormat, list.Name),
+                Lead = Text(plan.RequiresDownloads ? Strings.Play_SwitchLeadReviewFormat : Strings.Play_SwitchLeadFormat, item.Title, list.Name, counts),
+                First = Strings.Play_SwitchApply,
+                Second = Strings.Play_SwitchPlayAnyway,
+                Default = AskChoice.First,
+            });
+
+            if (choice == AskChoice.Cancel) return false;
+
+            if (choice == AskChoice.Second)
+            {
+                AppLog.Info("ListProfiles", $"profile {item.Profile.Username} played without applying \"{list.Name}\"");
+                return true;
+            }
+
+            if (plan.RequiresDownloads)
+            {
+                AppLog.Info("ListProfiles", $"profile {item.Profile.Username}: reviewing \"{list.Name}\" before playing");
+                AppNavigation.ReviewListThenPlay(list.Id, item.Profile.ProfileId);
+                return false;
+            }
+
+            return await QuietSwitchAsync(preview, item);
+        }
+        finally
+        {
+            _switchingList = false;
+        }
+    }
+
+    private async Task<bool> QuietSwitchAsync(ModListPreview preview, PlayProfileItem item)
+    {
+        var installPath = preview.Install.InstallPath;
+        if (await ListApplyRun.AskAboutProfilesAsync(preview, checking => PlayStatus = checking ? Strings.ProfileItems_Checking : null) is not { } offer)
+            return false;
+
+        var held = false;
+        if (ModInstallService.RunningBlockers(installPath).Count > 0)
+        {
+            if (!ServerUpdateRun.AskForList()) return false;
+            if (!await AppServices.ServerRun.HoldForListAsync(installPath))
+            {
+                if (AppServices.ServerRun.Note is { } note) Fail(note);
+                return false;
+            }
+
+            held = true;
+        }
+
+        ListApplyOutcome outcome;
+        try
+        {
+            outcome = await ListApplyRun.ApplyAsync(preview, offer, PlayStatus ?? string.Empty, m => PlayStatus = m, h => PlayStatus = ModInstallWording.Waiting(h));
+        }
+        finally
+        {
+            if (held) AppServices.ServerRun.ReleaseList();
+        }
+
+        if (outcome.End != ListApplyEnd.Completed)
+        {
+            Fail(outcome.Message);
+            return false;
+        }
+
+        AppLog.Info("ListProfiles", $"applied \"{preview.List.Name}\" for profile {item.Profile.Username}");
+        PlayStatus = outcome.Message;
+
+        if (held)
+        {
+            while (AppServices.ServerRun.IsActive)
+            {
+                PlayStatus = Strings.Play_DirectStartingServer;
+                await Task.Delay(500);
+            }
+        }
+
+        return true;
+    }
+
+    // OPEN-92 D4: a list applied from Mod lists picks one of its profiles - the last played, else the first.
+    public void PickLinkedProfile(Guid listId)
+    {
+        if (IsRemotePlay || IsPlaying || _switchingList) return;
+
+        var links = AppServices.ModLists.GetLinkedProfiles(listId);
+        if (links.Count == 0) return;
+
+        ProfileLink? LinkOf(PlayProfileItem p) => links.FirstOrDefault(l => string.Equals(l.ProfileId, p.Profile.ProfileId, StringComparison.OrdinalIgnoreCase));
+
+        if (SelectedProfile is { } current && LinkOf(current) is not null) return;
+
+        var linked = Profiles.Where(p => LinkOf(p) is not null).ToList();
+        if (linked.Count == 0) return;
+
+        var pick = linked.OrderByDescending(p => LinkOf(p)!.LastPlayedAt ?? DateTimeOffset.MinValue).First();
+        AppLog.Info("ListProfiles", $"list applied: Play now starts {pick.Profile.Username}");
+        SelectedProfile = pick;
+    }
+
+    // OPEN-92 D3: back from Mod lists once the linked list is applied.
+    public void PlayAfterApply(string profileId)
+    {
+        AppNavigation.Navigate(typeof(ProfilePage));
+        if (Profiles.FirstOrDefault(p => string.Equals(p.Profile.ProfileId, profileId, StringComparison.OrdinalIgnoreCase)) is { } item) SelectedProfile = item;
+
+        if (SelectedProfile is { } picked && string.Equals(picked.Profile.ProfileId, profileId, StringComparison.OrdinalIgnoreCase) && PlayCommand.CanExecute(null))
+            _ = PlayCommand.ExecuteAsync(null);
+    }
 }
