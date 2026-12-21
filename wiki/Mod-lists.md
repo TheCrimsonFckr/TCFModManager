@@ -10,14 +10,16 @@ Every list's contents show the same badge on each row against this install - *Mi
 
 **Pin** the mods you want kept whatever list you apply - a HUD, a sound pack, the quality-of-life mods that don't belong on any one list. A pinned mod is never set aside: Preview lists it as **Pinned** instead, with a button to unpin it. Pin from that Preview row, or with **Pin** on the mod's opened card on the Installed page. A pinned mod shows a pin under its disable button on Installed, beside its name in any list's contents, and on its Browse card. Pins belong to your install and never travel with a list you share.
 
-**Your own list behind your install.** Update a mod from the Installed page and your list still names the old version. On the list you follow or the one you publish, Preview doesn't roll it back: the row reads *Newer here*, Apply leaves it alone, and a bar offers **Refresh versions**, which takes only those newer versions onto the list. Then **Save** (and **Serve** it again, for the list you serve). Any other list downgrades it, and the Apply button says so.
+**Lists that follow updates.** When the downloads finish, each of your own lists that names a mod you just updated moves to the version now installed and goes up one revision, and the download card says which lists moved (*Also updated in 2 lists: Fika night (rev 5, served)*). The list you serve goes out to the Server map again straight away. Entries with no version stay that way; a dependency the update brought in joins the list with its parent's *who it's for*. Going back to an older version, Undo or downloading the same version again changes no list. If the list is open on Mod lists with unsaved edits, they are kept and the same versions move in them too. Turn it off with **Mod lists follow updates** in Options, under Updates.
+
+**Your own list behind your install.** With **Mod lists follow updates** off, or for a mod updated outside the app, your list still names the old version. On the list you follow or the one you publish, Preview doesn't roll it back: the row reads *Newer here*, Apply leaves it alone, and a bar offers **Refresh versions**, which takes only those newer versions onto the list. Then **Save** (and **Serve** it again, for the list you serve). Any other list downgrades it, and the Apply button says so.
 
 **Also needed.** Preview asks sp-mod what the mods on the list need, and lists any the list doesn't name under **Also needed**, with what needs each one - to install, to enable, or to keep on when the list would otherwise set it aside. Ticked ones go with the apply; untick any you don't want. They are not added to the list itself unless you tick **Also add the ticked ones to this list** (your own lists only). One already installed at another version is left as it is - the Dependencies and Conflicts page judges versions. An addon's own mod is offered here too when the list doesn't name it, at the newest version every listed addon accepts. On a served list, a mod the list puts on another machine reads *Needed here by …*, and one the server already runs as a server-only mod (APBS for PBT, say) is met there and not offered. If sp-mod can't be reached, Preview says so and you can still apply.
 
 **Undo last apply** (bottom left) puts the install back the way it was before the last apply. There is one undo point, kept up to date for you: applying a list replaces it, and using it clears it.
 
 > [!WARNING]
-> The disable half needs the game and the server closed - BepInEx holds the files it has loaded open. Preview says so before you apply.
+> The disable half needs the game and the server closed - BepInEx holds the files it has loaded open. Preview says so before you apply. With only the server running, **Stop the server, apply and start it again** under that warning asks first, stops the server, applies the list, and starts the server again once the list's downloads have installed.
 
 ## Editing a list
 The pencil next to a list's name renames it (Enter saves, Esc cancels). Everything else you do to the list as a whole - export, copy, publish, refresh, stop following, delete - is in its **⋯** menu.
@@ -41,7 +43,7 @@ Preview and Apply are switched off while there are unsaved changes, and the page
 
 What travels is a manifest - "install mod 2426 at version 5" - and never mod files. The receiving app downloads from sp-mod.com exactly as it would for any other install, which is faster than anything a person could serve you, costs the sender no bandwidth, raises no redistribution question, and keeps the mod author's download count honest.
 
-- **A list you imported is read-only**, and so is one a server served you - a blue bar above its mods says so. **Make a copy** on that bar (or in **⋯**) turns it into one of your own, pointing back at where it came from.
+- **A list you imported is read-only**, and so is one a server served you - a short *Read only* notice above its mods says so (hover it for more). **Make a copy** on that notice (or in **⋯**) turns it into one of your own, pointing back at where it came from.
 - **Mods the catalog cannot resolve** - GitHub-only mods, hand-built things - are listed by name rather than quietly dropped, so you know what to go and fetch yourself.
 - **A locked version that has since been withdrawn** asks rather than failing: it offers the nearest version and lets you untick anything you would rather skip.
 
@@ -55,7 +57,7 @@ A list can carry mod configs as well as mods. On your own list, the settings but
 
 Configs go to players only, never to a headless. A server mod's configs go too. On a player that doesn't run that mod's server half, they're kept with the list for playing offline later, not applied.
 
-On a list someone else made, imported or served to you, **Configs from this list** shows above its mods:
+On a list someone else made, imported or served to you, **Configs from this list** shows above its mods, folded away with **Take configs from this list** on its header; open it for the rest:
 
 - **Take configs from this list** turns them on or off. Turning it off asks whether to keep the settings or put your originals back.
 - By default each mod's configs are merged into yours: only the settings the list changed from the mod's defaults are set. Your keybinds, colours and other settings stay, and so does any setting you've changed yourself since the list set it (**Use the list's** takes the list's value). Each mod has two ticks, under **Merge changes** and **Replace file**. Untick one to free the other; replacing makes that mod's files match the list's.
@@ -139,3 +141,17 @@ Want a list of the whole server box as well? Keep it as a second list of your ow
 Both can be active, and both sit under **Following**. Following a server does not cost you the personal list you were already following, and applying a list of your own will not sweep away what the server requires - the mods it asks for are spared.
 
 A list a server hands you **never disables a mod it doesn't name**, whatever its author chose. An operator writing a list is describing their install; applying that verbatim on your machine would set aside mods the server has never heard of and has no opinion about. A mod the list names and keeps off this machine is set aside, though - except a server-only mod on a player, which may be their own solo server.
+
+## Profiles and lists
+Give a profile a **playlist** - the mod list it is played with - and the app keeps the two together: handy when one install holds a heavily modded profile and a lighter one, or a profile for each server you play.
+
+- **Set it** on the Play card: **Playlist**, under the profile picker, lists your own lists (not one a server sends you), and **No playlist** clears it. Or pick **New profile with this playlist** in a list's **⋯** menu here: the list is applied first, then New profile opens on the Play card, and the profile it makes gets the list as its playlist. Under a list's name, *Playlist of …* names the profiles it belongs to.
+- **Play** a profile whose playlist isn't what's installed and the app asks *Apply {list} first?*, with how many mods it would turn on, turn off and download. **Apply and play** turns them on and off right there - stopping the server first and starting it again if it's running - and then plays. A list that needs downloads opens here on its preview instead, and Play carries on once you apply it. **Play anyway** plays as things are. Quick play and the desktop shortcut ask the same.
+- **Apply a list** here and the Play card switches to the profile you last played with it, else its first.
+- **Left alone while another list is in use.** A profile whose playlist is another list is never warned about, cleaned or offered put-back, and Diagnose doesn't flag it: its items belong to mods on its own playlist.
+- **The first time** you play a profile with no playlist while one of your lists is in use, and you have at least two, the app offers to make that list its playlist. **Play without a playlist** doesn't ask about that profile again; tick *Don't offer this for any other profile* to stop the offer altogether.
+
+Playlists are for profiles on this PC, played from the Play card. Profiles on the Server Map server, the headless's profile and games started from SPT's launcher aren't covered.
+
+> [!WARNING]
+> On SPT 4.0 and 4.1 up to 4.1.6, SPT's own clean-up in core.json (`removeModItemsFromProfile`, `removeInvalidTradersFromProfile`) runs over every profile each time the server starts, so starting the server with another list deletes a profile's items from mods that list doesn't have. Leave it off - the Play card warns while it's on. With it off, SPT only skips loading such a profile for that run and leaves the file as it was.
