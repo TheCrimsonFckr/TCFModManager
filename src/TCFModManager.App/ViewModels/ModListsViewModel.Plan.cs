@@ -301,11 +301,6 @@ public partial class ModListsViewModel
         return moves ? ModInstallService.RunningBlockers(preview.Install.InstallPath) : [];
     }
 
-    private static bool InstallsWaitForSpt(ModListPreview preview) =>
-        !ModListDownloadMode.For(preview.List).DownloadOnly
-        && (preview.Plan.Install.Any() || preview.Plan.Update.Any())
-        && ModInstallService.RunningBlockers(preview.Install.InstallPath).Count > 0;
-
     private static string PlanStatus(ModListPreview preview) => Text(Strings.ModLists_PreviewedFormat, preview.List.Name);
 
     //

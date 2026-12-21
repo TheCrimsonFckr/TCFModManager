@@ -245,7 +245,7 @@ public partial class ModListsViewModel
     {
         if (Selected is not { } row) return;
 
-        StatusMessage = await ApplyListConfigsCoreAsync(row.List) ?? Strings.ModLists_ConfigsUpToDate;
+        StatusMessage = await ListApplyRun.ApplyConfigsAsync(row.List) ?? Strings.ModLists_ConfigsUpToDate;
         await RefreshListConfigsAsync();
     }
 
@@ -289,36 +289,6 @@ public partial class ModListsViewModel
             : Text(Strings.ModLists_ConfigsRestoredFormat, result.Restored.Count);
 
         _ = RefreshListConfigsAsync();
-    }
-
-    private async Task<string?> ApplyListConfigsCoreAsync(ModList list)
-    {
-        if (list.IsEditable || !list.HasConfigs) return null;
-
-        var installPath = AppServices.SptEnvironment.InstallPath;
-        if (string.IsNullOrWhiteSpace(installPath)) return null;
-
-        if (ModInstallService.RunningBlockers(installPath).Count > 0) return Strings.ModLists_ConfigsWaitForSpt;
-
-        var data = AppServices.ListConfigs.Load();
-        var state = AppServices.ListConfigs.For(data, list.Id);
-        if (!state.Taking) return null;
-
-        var result = await Task.Run(() =>
-        {
-            var plan = ListConfigApplier.Plan(
-                installPath, list, state, ModListService.MachineScope, InstalledScan.Run(installPath), ConfigBaselines);
-            return ListConfigApplier.Apply(
-                installPath, plan, state, AppServices.ListConfigs.OriginalsDirectory(list.Id), DateTimeOffset.Now);
-        });
-
-        AppServices.ListConfigs.Save(data);
-
-        AppLog.Info("ListConfigs", $"\"{list.Name}\": wrote {result.Written.Count} config file(s), {result.Failed.Count} failed");
-        foreach (var (action, failure) in result.Failed) AppLog.Warn("ListConfigs", $"{action.FullPath}: {failure}");
-
-        if (result.Failed.Count > 0) return Text(Strings.ModLists_ConfigsFailedFormat, result.Written.Count, result.Failed.Count);
-        return result.Written.Count > 0 ? Text(Strings.ModLists_ConfigsAppliedFormat, result.Written.Count) : null;
     }
 
     private void SaveConfigState()

@@ -1,4 +1,3 @@
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Localization;
@@ -51,13 +50,6 @@ public partial class ModListsViewModel
 
     private void WaitingForInstall(InstallGateHolder holder) => StatusMessage = ModInstallWording.Waiting(holder);
 
-    private Task<ModDisableOutcome> RevertMovesAsync(IReadOnlyList<ModMove> moves) =>
-        InstallGate.RunAsync(
-            InstallWork.Undo,
-            null,
-            () => Task.FromResult(ModDisableService.Revert(moves, AppServices.SptEnvironment.InstallPath)),
-            WaitingForInstall);
-
     //
     // Applies the previewed plan. The preview is reused rather than rebuilt, so what runs is what
     // was shown - a rescan in between would silently change it.
@@ -69,88 +61,57 @@ public partial class ModListsViewModel
 
         RefusedNotice = null;
 
-        var offer = ProfileCleanOffer.None;
-        if (preview.Plan.Disable.Any())
-        {
-            var shown = StatusMessage;
-            StatusMessage = Strings.ProfileItems_Checking;
-            IsCheckingProfiles = true;
-            offer = await ProfileCleanOffer.ForListAsync(preview.Install.InstallPath, [.. preview.Plan.Disable], LinkedProfiles.OnOtherLists(preview.List));
-            IsCheckingProfiles = false;
-            StatusMessage = shown;
-            if (!offer.IsEmpty && !ProfileItemsWarning.Confirm(offer, Strings.ProfileItems_ApplyAnyway)) return;
-        }
+        if (await ListApplyRun.AskAboutProfilesAsync(preview, CheckingProfiles) is not { } offer) return;
 
-        if (await Task.Run(() => InstallsWaitForSpt(preview))) StatusMessage = Strings.ModLists_InstallsWaitForSpt;
+        if (await Task.Run(() => ListApplyRun.InstallsWaitForSpt(preview))) StatusMessage = Strings.ModLists_InstallsWaitForSpt;
 
         await RunAsync(async () =>
         {
-            var shown = StatusMessage;
-            var checking = new Progress<ModListCheckProgress>(p => StatusMessage = CheckStatus(p, shown));
-            var result = await _service.ApplyAsync(preview, ModListPrompts.Default, checking: checking, waiting: WaitingForInstall);
+            var outcome = await ListApplyRun.ApplyAsync(preview, offer, StatusMessage, m => StatusMessage = m, WaitingForInstall);
 
-            // SPT started between the last check and the click: nothing was changed, so the plan
-            // stays up with Apply greyed out until it is closed again.
-            if (result.Stopped == ModListStop.InstallInUse && result.Moves.Count == 0)
+            switch (outcome.End)
             {
-                SetApplyBlockers(result.Running);
-                StatusMessage = PlanStatus(preview);
-                return;
+                case ListApplyEnd.InstallInUse:
+                    SetApplyBlockers(outcome.Result.Running);
+                    StatusMessage = PlanStatus(preview);
+                    return;
+
+                case ListApplyEnd.Completed:
+                    StatusMessage = outcome.Message;
+                    ClearPlan();
+                    Refresh(preview.List.Id);
+                    return;
+
+                case ListApplyEnd.NothingFetched:
+                    StatusMessage = outcome.Message;
+                    RefusedNotice = outcome.Refused;
+                    SetStoppedApply(outcome.Result);
+                    return;
+
+                default:
+                    StatusMessage = outcome.Message;
+                    ClearPlan();
+                    Refresh(preview.List.Id);
+                    if (outcome.Result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused) SetStoppedApply(outcome.Result);
+                    return;
             }
-
-            if (result.Completed)
-            {
-                StatusMessage = Completed(result, ModListDownloadMode.For(preview.List));
-                if (await offer.CleanAsync() is { } cleaned) StatusMessage = StatusMessage + " " + cleaned;
-                if (result.Enabled.Moved.Count > 0
-                    && await (await ProfileKeptOffer.ForModsAsync(
-                        preview.Plan.Enable.Select(a => a.Installed?.Guid),
-                        preview.Plan.Enable.SelectMany(a => a.Installed?.Folders ?? []))).OfferAsync() is { } keptBack)
-                {
-                    StatusMessage = StatusMessage + " " + keptBack;
-                }
-                if (!ModListDownloadMode.For(preview.List).DownloadOnly && await ApplyListConfigsCoreAsync(preview.List) is { } configs)
-                    StatusMessage = StatusMessage + " " + configs;
-                ClearPlan();
-                Refresh(preview.List.Id);
-                return;
-            }
-
-            //
-            // An apply that stopped part way has, at most, enabled some mods - nothing is ever
-            // disabled unless every download worked. Putting those back leaves the install exactly
-            // as it was found rather than in a state nobody asked for.
-            //
-            var undone = 0;
-
-            if (result.Moves.Count > 0)
-            {
-                undone = (await RevertMovesAsync(result.Moves)).Moved.Count;
-            }
-
-            var putBack = undone switch
-            {
-                0 => string.Empty,
-                _ => " " + Strings.ModLists_PutBack(undone),
-            };
-
-            // OPEN-44 R11: nothing fetched - the plan stays up with each reason on it.
-            if (result is { Stopped: ModListStop.FetchFailed, Fetched: { Fetched.Count: 0, Cancelled: false } })
-            {
-                StatusMessage = ModListProblems.Describe(result) + putBack;
-                RefusedNotice = string.Join(Environment.NewLine, result.Fetched.Failed.Select(f =>
-                    Text(Strings.ModLists_FetchFailureFormat, f.ModName, f.Reason)));
-                SetStoppedApply(result);
-                return;
-            }
-
-            StatusMessage = ModListProblems.Describe(result) + putBack + FailureDetail(result);
-
-            ClearPlan();
-            Refresh(preview.List.Id);
-
-            if (result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused) SetStoppedApply(result);
         });
+    }
+
+    private string _shownBeforeCheck = string.Empty;
+
+    private void CheckingProfiles(bool checking)
+    {
+        if (checking)
+        {
+            _shownBeforeCheck = StatusMessage;
+            StatusMessage = Strings.ProfileItems_Checking;
+            IsCheckingProfiles = true;
+            return;
+        }
+
+        IsCheckingProfiles = false;
+        StatusMessage = _shownBeforeCheck;
     }
 
     // OPEN-87 A-Q6: the server stopped for the apply, and started again once the list's downloads have installed.
@@ -209,57 +170,6 @@ public partial class ModListsViewModel
         ReportProblemWindow.Open(ProblemFacts.Context(ProblemSource.ModList, shown: StatusMessage, listResult: result));
     }
 
-    private static string CheckStatus(ModListCheckProgress progress, string shown) =>
-        progress.Wait is { } wait
-            ? Text(Strings.ModLists_SpModWaitFormat, Text(Strings.Downloads_TimeSecondsFormat, Math.Ceiling(wait.TotalSeconds)))
-            : progress.Done < progress.Total
-                ? Text(Strings.ModLists_CheckingVersionsFormat, progress.Done, progress.Total)
-                : shown;
-
-    private static string Completed(ModListApplyResult result, ModListDownloadMode mode)
-    {
-        var parts = new List<string>();
-        void Count(int n, string format) { if (n > 0) parts.Add(Text(format, n)); }
-
-        Count(result.Fetched.Fetched.Count, Strings.ModLists_CountDownloadedFormat);
-        Count(result.Enabled.Moved.Count, Strings.ModLists_CountEnabledFormat);
-        Count(result.Disabled.Moved.Count, Strings.ModLists_CountDisabledFormat);
-
-        var message = parts.Count == 0
-            ? Strings.ModLists_AppliedNothing
-            : Text(Strings.ModLists_AppliedFormat, string.Join(Strings.Common_ListSeparator, parts));
-
-        // Whole sentences appended to a whole sentence, rather than clauses glued to one.
-        if (mode.DownloadOnly && result.Fetched.Fetched.Count > 0)
-        {
-            var folder = DownloadFolders.Resolve(new SettingsService().Load().Monitor.DownloadFolder);
-            if (mode.Subfolder is { } subfolder) folder = Path.Combine(folder, DownloadFolders.SafeName(subfolder));
-
-            message += " " + Text(Strings.ModLists_AppliedDownloadOnlyFormat, folder);
-        }
-
-        var manual = result.Manual.Count;
-        if (manual > 0)
-        {
-            message += " " + Strings.ModLists_AppliedManual(manual);
-        }
-
-        var failedMoves = result.Enabled.Failed.Count + result.Disabled.Failed.Count;
-        if (failedMoves > 0)
-        {
-            message += " " + Strings.ModLists_AppliedMovesFailed(failedMoves);
-        }
-
-        return message;
-    }
-
-    private static string FailureDetail(ModListApplyResult result) =>
-        result.Fetched.Failed.Count == 0
-            ? string.Empty
-            : " " + string.Join(
-                Strings.Common_ClauseSeparator,
-                result.Fetched.Failed.Take(3).Select(f => Text(Strings.ModLists_FetchFailureFormat, f.ModName, f.Reason)));
-
     //
     // Puts the install back the way it was before the last list was applied, then clears the undo
     // point. Normally moves mods without downloading anything, since the snapshot only names mods
@@ -288,7 +198,7 @@ public partial class ModListsViewModel
             }
             else
             {
-                if (result.Moves.Count > 0) await RevertMovesAsync(result.Moves);
+                if (result.Moves.Count > 0) await ListApplyRun.RevertMovesAsync(result.Moves, WaitingForInstall);
                 StatusMessage = Text(Strings.ModLists_UndoFailedFormat, ModListProblems.Describe(result));
             }
 
