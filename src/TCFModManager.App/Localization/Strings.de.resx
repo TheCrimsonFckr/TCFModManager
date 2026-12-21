@@ -13274,30 +13274,30 @@ Klicken, um sie anzuzeigen.</value>
     <value>Jedes Profil wird jetzt einzeln gesichert, bevor die App es ändert. Hier stehen die Backups des gewählten Profils, jeweils mit dem Anlass, mit Zurückspielen und Jetzt sichern.</value>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
-    <value>Spielt mit</value>
+    <value>Playlist</value>
   </data>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
-    <value>Die Modliste, mit der dieses Profil gespielt wird. Spielen bietet an, sie zuerst anzuwenden, wenn eine andere Liste aktiv ist, und die App lässt dieses Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
+    <value>Die Playlist dieses Profils: die Modliste, mit der es gespielt wird. Spielen bietet an, sie zuerst anzuwenden, wenn eine andere Liste aktiv ist, und die App lässt dieses Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
   </data>
   <data name="Play_PlaysWithNoList" xml:space="preserve">
-    <value>Keine Liste</value>
+    <value>Keine Playlist</value>
   </data>
   <data name="Play_PlaysWithStripWarning" xml:space="preserve">
     <value>SPTs eigene Bereinigung ist in der core.json an. Ein Serverstart mit einer anderen Liste löscht Gegenstände dieses Profils aus Mods, die diese Liste nicht hat - wir raten, sie auszuschalten.</value>
   </data>
   <data name="Play_LinkOfferTitle" xml:space="preserve">
-    <value>Dieses Profil mit einer Modliste verknüpfen?</value>
+    <value>Diesem Profil eine Playlist geben?</value>
   </data>
   <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
-    <value>{0} ist mit keiner Modliste verknüpft. Mit {1} verknüpfen, der Liste, die gerade aktiv ist?
+    <value>{0} hat keine Playlist. {1}, die gerade aktive Liste, zu seiner Playlist machen?
 
-Ein verknüpftes Profil wird mit seiner eigenen Liste gespielt: Spielen bietet an, diese Liste zuerst anzuwenden, und die App lässt das Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
+Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzuwenden, und die App lässt das Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
   </data>
   <data name="Play_LinkOfferLink" xml:space="preserve">
-    <value>Verknüpfen und spielen</value>
+    <value>Playlist festlegen und spielen</value>
   </data>
   <data name="Play_LinkOfferNoLink" xml:space="preserve">
-    <value>Ohne Verknüpfung spielen</value>
+    <value>Ohne Playlist spielen</value>
   </data>
   <data name="Play_LinkOfferPickHeading" xml:space="preserve">
     <value>Andere Profile</value>
@@ -13309,12 +13309,12 @@ Ein verknüpftes Profil wird mit seiner eigenen Liste gespielt: Spielen bietet a
     <value>Zuerst {0} anwenden?</value>
   </data>
   <data name="Play_SwitchLeadFormat" xml:space="preserve">
-    <value>{0} wird mit {1} gespielt, und diese Installation ist nicht darauf eingestellt. Das Anwenden schaltet nur Mods ein und aus - es wird nichts heruntergeladen.
+    <value>{1} ist die Playlist von {0}, und diese Installation ist nicht darauf eingestellt. Das Anwenden schaltet nur Mods ein und aus - es wird nichts heruntergeladen.
 
 {2}</value>
   </data>
   <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
-    <value>{0} wird mit {1} gespielt, und diese Installation ist nicht darauf eingestellt. Das Anwenden braucht Downloads, daher öffnet sich Modlisten mit der Vorschau - Spielen geht weiter, sobald du sie angewendet hast.
+    <value>{1} ist die Playlist von {0}, und diese Installation ist nicht darauf eingestellt. Das Anwenden braucht Downloads, daher öffnet sich Modlisten mit der Vorschau - Spielen geht weiter, sobald du sie angewendet hast.
 
 {2}</value>
   </data>

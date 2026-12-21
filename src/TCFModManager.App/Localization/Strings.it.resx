@@ -13274,30 +13274,30 @@ Fai clic per mostrarle.</value>
     <value>Ogni profilo ora viene salvato a parte prima che l'app lo modifichi. Qui sono elencati i backup del profilo scelto, ognuno con ciò che l'ha preceduto, con Ripristina ed Esegui backup ora.</value>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
-    <value>Gioca con</value>
+    <value>Playlist</value>
   </data>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
-    <value>La lista di mod con cui si gioca questo profilo. Gioca propone di applicarla prima quando è in uso un'altra lista, e l'app lascia stare questo profilo finché è in uso un'altra lista.</value>
+    <value>La playlist di questo profilo: la lista di mod con cui si gioca. Gioca propone di applicarla prima quando è in uso un'altra lista, e l'app lascia stare questo profilo finché è in uso un'altra lista.</value>
   </data>
   <data name="Play_PlaysWithNoList" xml:space="preserve">
-    <value>Nessuna lista</value>
+    <value>Nessuna playlist</value>
   </data>
   <data name="Play_PlaysWithStripWarning" xml:space="preserve">
     <value>La pulizia di SPT è attiva in core.json. Avviare il server con un'altra lista elimina gli oggetti di questo profilo che vengono da mod assenti in quella lista - ti consigliamo di disattivarla.</value>
   </data>
   <data name="Play_LinkOfferTitle" xml:space="preserve">
-    <value>Collegare questo profilo a una lista di mod?</value>
+    <value>Dare una playlist a questo profilo?</value>
   </data>
   <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
-    <value>{0} non è collegato a nessuna lista di mod. Collegarlo a {1}, la lista in uso adesso?
+    <value>{0} non ha una playlist. Rendere {1}, la lista in uso adesso, la sua playlist?
 
-Un profilo collegato si gioca con la sua lista: Gioca propone di applicare prima quella lista, e l'app lascia stare il profilo finché è in uso un'altra lista.</value>
+Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'app lascia stare il profilo finché è in uso un'altra lista.</value>
   </data>
   <data name="Play_LinkOfferLink" xml:space="preserve">
-    <value>Collega e gioca</value>
+    <value>Imposta la playlist e gioca</value>
   </data>
   <data name="Play_LinkOfferNoLink" xml:space="preserve">
-    <value>Gioca senza collegare</value>
+    <value>Gioca senza playlist</value>
   </data>
   <data name="Play_LinkOfferPickHeading" xml:space="preserve">
     <value>Altri profili</value>
@@ -13309,12 +13309,12 @@ Un profilo collegato si gioca con la sua lista: Gioca propone di applicare prima
     <value>Applicare prima {0}?</value>
   </data>
   <data name="Play_SwitchLeadFormat" xml:space="preserve">
-    <value>{0} si gioca con {1}, e questa installazione non è impostata per questo. Applicarla attiva e disattiva solo delle mod - non si scarica nulla.
+    <value>{1} è la playlist di {0}, e questa installazione non è impostata per questo. Applicarla attiva e disattiva solo delle mod - non si scarica nulla.
 
 {2}</value>
   </data>
   <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
-    <value>{0} si gioca con {1}, e questa installazione non è impostata per questo. Applicarla richiede download, quindi Liste mod si apre sull'anteprima - Gioca riprende appena l'hai applicata.
+    <value>{1} è la playlist di {0}, e questa installazione non è impostata per questo. Applicarla richiede download, quindi Liste mod si apre sull'anteprima - Gioca riprende appena l'hai applicata.
 
 {2}</value>
   </data>

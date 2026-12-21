@@ -16169,37 +16169,37 @@ Click to show them.</value>
     <comment>Status icon tooltip.</comment>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
-    <value>Plays with</value>
+    <value>Playlist</value>
     <comment>Label before the list picker under the Play card profile picker.</comment>
   </data>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
-    <value>The mod list this profile is played with. Play offers to apply it first when another list is in use, and the app leaves this profile alone while another list is in use.</value>
-    <comment>Tooltip on the Plays with picker.</comment>
+    <value>This profile's playlist: the mod list it's played with. Play offers to apply it first when another list is in use, and the app leaves this profile alone while another list is in use.</value>
+    <comment>Tooltip on the Playlist picker.</comment>
   </data>
   <data name="Play_PlaysWithNoList" xml:space="preserve">
-    <value>No list</value>
-    <comment>First choice in the Plays with picker.</comment>
+    <value>No playlist</value>
+    <comment>First choice in the Playlist picker.</comment>
   </data>
   <data name="Play_PlaysWithStripWarning" xml:space="preserve">
     <value>SPT's own clean-up is on in core.json. Starting the server with another list deletes this profile's items from mods that list doesn't have - we advise turning it off.</value>
-    <comment>Under the Plays with picker when the profile is linked and SPT strips modded items at server start.</comment>
+    <comment>Under the Playlist picker when the profile is linked and SPT strips modded items at server start.</comment>
   </data>
   <data name="Play_LinkOfferTitle" xml:space="preserve">
-    <value>Link this profile to a mod list?</value>
+    <value>Give this profile a playlist?</value>
     <comment>Window title, offered once when an unlinked profile is played.</comment>
   </data>
   <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
-    <value>{0} isn't linked to a mod list. Link it to {1}, the list in use now?
+    <value>{0} has no playlist. Make {1}, the list in use now, its playlist?
 
-A linked profile is played with its own list: Play offers to apply that list first, and the app leaves the profile alone while another list is in use.</value>
+A profile is played with its playlist: Play offers to apply it first, and the app leaves the profile alone while another list is in use.</value>
     <comment>{0} profile name, {1} mod list name.</comment>
   </data>
   <data name="Play_LinkOfferLink" xml:space="preserve">
-    <value>Link and play</value>
+    <value>Set playlist and play</value>
     <comment>Button.</comment>
   </data>
   <data name="Play_LinkOfferNoLink" xml:space="preserve">
-    <value>Play without linking</value>
+    <value>Play without a playlist</value>
     <comment>Button; the profile is not offered again.</comment>
   </data>
   <data name="Play_LinkOfferPickHeading" xml:space="preserve">
@@ -16215,13 +16215,13 @@ A linked profile is played with its own list: Play offers to apply that list fir
     <comment>Window title when Play starts a profile linked to a list that is not applied. {0} list name.</comment>
   </data>
   <data name="Play_SwitchLeadFormat" xml:space="preserve">
-    <value>{0} plays with {1}, and this install isn't set up for it. Applying it only turns mods on and off - nothing is downloaded.
+    <value>{1} is {0}'s playlist, and this install isn't set up for it. Applying it only turns mods on and off - nothing is downloaded.
 
 {2}</value>
     <comment>{0} profile name, {1} list name, {2} the counts line below.</comment>
   </data>
   <data name="Play_SwitchLeadReviewFormat" xml:space="preserve">
-    <value>{0} plays with {1}, and this install isn't set up for it. Applying it needs downloads, so Mod lists opens on its preview - Play carries on once you've applied it.
+    <value>{1} is {0}'s playlist, and this install isn't set up for it. Applying it needs downloads, so Mod lists opens on its preview - Play carries on once you've applied it.
 
 {2}</value>
     <comment>As above, when the list needs downloads. Mod lists and Play are page and button names.</comment>
