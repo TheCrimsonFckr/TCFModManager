@@ -13273,4 +13273,36 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Jedes Profil wird jetzt einzeln gesichert, bevor die App es ändert. Hier stehen die Backups des gewählten Profils, jeweils mit dem Anlass, mit Zurückspielen und Jetzt sichern.</value>
   </data>
+  <data name="Play_PlaysWith" xml:space="preserve">
+    <value>Spielt mit</value>
+  </data>
+  <data name="Play_PlaysWithToolTip" xml:space="preserve">
+    <value>Die Modliste, mit der dieses Profil gespielt wird. Spielen bietet an, sie zuerst anzuwenden, wenn eine andere Liste aktiv ist, und die App lässt dieses Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
+  </data>
+  <data name="Play_PlaysWithNoList" xml:space="preserve">
+    <value>Keine Liste</value>
+  </data>
+  <data name="Play_PlaysWithStripWarning" xml:space="preserve">
+    <value>SPTs eigene Bereinigung ist in der core.json an. Ein Serverstart mit einer anderen Liste löscht Gegenstände dieses Profils aus Mods, die diese Liste nicht hat - wir raten, sie auszuschalten.</value>
+  </data>
+  <data name="Play_LinkOfferTitle" xml:space="preserve">
+    <value>Dieses Profil mit einer Modliste verknüpfen?</value>
+  </data>
+  <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
+    <value>{0} ist mit keiner Modliste verknüpft. Mit {1} verknüpfen, der Liste, die gerade aktiv ist?
+
+Ein verknüpftes Profil wird mit seiner eigenen Liste gespielt: Spielen bietet an, diese Liste zuerst anzuwenden, und die App lässt das Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
+  </data>
+  <data name="Play_LinkOfferLink" xml:space="preserve">
+    <value>Verknüpfen und spielen</value>
+  </data>
+  <data name="Play_LinkOfferNoLink" xml:space="preserve">
+    <value>Ohne Verknüpfung spielen</value>
+  </data>
+  <data name="Play_LinkOfferPickHeading" xml:space="preserve">
+    <value>Andere Profile</value>
+  </data>
+  <data name="Play_LinkOfferDontAsk" xml:space="preserve">
+    <value>Das für kein anderes Profil mehr anbieten</value>
+  </data>
 </root>

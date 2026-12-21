@@ -123,6 +123,11 @@ public sealed class AppSettings
     // The profile Play starts on the Server Map server (its profile id).
     public string? RemotePlayProfileId { get; set; }
 
+    // OPEN-92 Q1/Q15: profiles (ids) Play no longer offers to link to a mod list, and whether it offers at all.
+    public List<string> ProfileLinkDeclined { get; set; } = [];
+
+    public bool ProfileLinkOfferOff { get; set; }
+
     // Minimise this app once the game has started from it, as SPT's launcher does by default.
     public bool MinimizeWhilePlaying { get; set; } = true;
 

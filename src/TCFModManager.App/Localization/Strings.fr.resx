@@ -13273,4 +13273,36 @@ Cliquez pour les afficher.</value>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Chaque profil est maintenant sauvegardé à part avant que l'application le modifie. Les sauvegardes du profil choisi sont listées ici, chacune avec ce qui l'a précédée, avec Remettre et Sauvegarder maintenant.</value>
   </data>
+  <data name="Play_PlaysWith" xml:space="preserve">
+    <value>Joue avec</value>
+  </data>
+  <data name="Play_PlaysWithToolTip" xml:space="preserve">
+    <value>La liste de mods avec laquelle ce profil est joué. Jouer propose de l'appliquer d'abord quand une autre liste est utilisée, et l'application laisse ce profil tranquille tant qu'une autre liste est utilisée.</value>
+  </data>
+  <data name="Play_PlaysWithNoList" xml:space="preserve">
+    <value>Aucune liste</value>
+  </data>
+  <data name="Play_PlaysWithStripWarning" xml:space="preserve">
+    <value>Le nettoyage propre à SPT est activé dans core.json. Démarrer le serveur avec une autre liste supprime les objets de ce profil issus de mods que cette liste n'a pas - nous conseillons de le désactiver.</value>
+  </data>
+  <data name="Play_LinkOfferTitle" xml:space="preserve">
+    <value>Lier ce profil à une liste de mods ?</value>
+  </data>
+  <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
+    <value>{0} n'est lié à aucune liste de mods. Le lier à {1}, la liste utilisée en ce moment ?
+
+Un profil lié est joué avec sa propre liste : Jouer propose d'appliquer cette liste d'abord, et l'application laisse le profil tranquille tant qu'une autre liste est utilisée.</value>
+  </data>
+  <data name="Play_LinkOfferLink" xml:space="preserve">
+    <value>Lier et jouer</value>
+  </data>
+  <data name="Play_LinkOfferNoLink" xml:space="preserve">
+    <value>Jouer sans lier</value>
+  </data>
+  <data name="Play_LinkOfferPickHeading" xml:space="preserve">
+    <value>Autres profils</value>
+  </data>
+  <data name="Play_LinkOfferDontAsk" xml:space="preserve">
+    <value>Ne plus le proposer pour aucun autre profil</value>
+  </data>
 </root>

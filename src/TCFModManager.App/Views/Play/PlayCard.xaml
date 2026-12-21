@@ -103,6 +103,29 @@
                         Visibility="{Binding IsPlaying, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
+                <StackPanel Margin="0,0,0,8" Visibility="{Binding ShowsListLink, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                            Text="{loc:Str Play_PlaysWith}" />
+                        <ComboBox
+                            MinWidth="240"
+                            ItemsSource="{Binding ListChoices}"
+                            SelectedItem="{Binding SelectedListChoice}"
+                            DisplayMemberPath="Name"
+                            IsEnabled="{Binding IsPlaying, Converter={StaticResource Inverse}}"
+                            ToolTip="{loc:Str Play_PlaysWithToolTip}" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                        Text="{Binding ListLinkWarning}"
+                        Visibility="{Binding ListLinkWarning, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+
                 <!-- What Play is doing, or why it stopped. -->
                 <StackPanel Margin="0,0,0,8" Visibility="{Binding PlayStatus, Converter={StaticResource NullToCollapsed}}">
                     <TextBlock TextWrapping="Wrap" Text="{Binding PlayStatus}">

@@ -182,6 +182,7 @@ public partial class PlayViewModel
 
     partial void OnSelectedProfileChanged(PlayProfileItem? value)
     {
+        RefreshListLink();
         OnPropertyChanged(nameof(OlderProfileNotice));
         WipeNextStart = false;
         ConfirmingDeleteProfile = false;
@@ -272,6 +273,7 @@ public partial class PlayViewModel
         DirectLaunchUntested = IsDirectLaunchOn && support == DirectLaunchSupport.NewerUntested
             ? Text(Strings.Play_DirectUntestedFormat, AppServices.SptEnvironment.InstalledVersion, SptDirectLaunch.TestedUpTo)
             : null;
+        RefreshListLink();
 
         if (!readProfiles) return;
 
@@ -441,6 +443,7 @@ public partial class PlayViewModel
     private async Task PlayAsync()
     {
         if (SelectedProfile is not { } item) return;
+        if (!OfferListLink(item)) return;
 
         var installPath = AppServices.SptEnvironment.InstallPath;
         var gameRoot = SptInstallationService.ToGameRoot(installPath);

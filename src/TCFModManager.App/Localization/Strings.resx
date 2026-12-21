@@ -16168,4 +16168,46 @@ Click to show them.</value>
     <value>SPT won't load this, so it loads no server mods</value>
     <comment>Status icon tooltip.</comment>
   </data>
+  <data name="Play_PlaysWith" xml:space="preserve">
+    <value>Plays with</value>
+    <comment>Label before the list picker under the Play card profile picker.</comment>
+  </data>
+  <data name="Play_PlaysWithToolTip" xml:space="preserve">
+    <value>The mod list this profile is played with. Play offers to apply it first when another list is in use, and the app leaves this profile alone while another list is in use.</value>
+    <comment>Tooltip on the Plays with picker.</comment>
+  </data>
+  <data name="Play_PlaysWithNoList" xml:space="preserve">
+    <value>No list</value>
+    <comment>First choice in the Plays with picker.</comment>
+  </data>
+  <data name="Play_PlaysWithStripWarning" xml:space="preserve">
+    <value>SPT's own clean-up is on in core.json. Starting the server with another list deletes this profile's items from mods that list doesn't have - we advise turning it off.</value>
+    <comment>Under the Plays with picker when the profile is linked and SPT strips modded items at server start.</comment>
+  </data>
+  <data name="Play_LinkOfferTitle" xml:space="preserve">
+    <value>Link this profile to a mod list?</value>
+    <comment>Window title, offered once when an unlinked profile is played.</comment>
+  </data>
+  <data name="Play_LinkOfferLeadFormat" xml:space="preserve">
+    <value>{0} isn't linked to a mod list. Link it to {1}, the list in use now?
+
+A linked profile is played with its own list: Play offers to apply that list first, and the app leaves the profile alone while another list is in use.</value>
+    <comment>{0} profile name, {1} mod list name.</comment>
+  </data>
+  <data name="Play_LinkOfferLink" xml:space="preserve">
+    <value>Link and play</value>
+    <comment>Button.</comment>
+  </data>
+  <data name="Play_LinkOfferNoLink" xml:space="preserve">
+    <value>Play without linking</value>
+    <comment>Button; the profile is not offered again.</comment>
+  </data>
+  <data name="Play_LinkOfferPickHeading" xml:space="preserve">
+    <value>Other profiles</value>
+    <comment>Heading over the one checkbox below.</comment>
+  </data>
+  <data name="Play_LinkOfferDontAsk" xml:space="preserve">
+    <value>Don't offer this for any other profile</value>
+    <comment>Checkbox in the link offer.</comment>
+  </data>
 </root>

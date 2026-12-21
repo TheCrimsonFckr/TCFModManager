@@ -4400,4 +4400,14 @@ internal static class Strings
     internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
     internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
     internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
+    internal static string Play_PlaysWith => LocalizationService.Get("Play_PlaysWith");
+    internal static string Play_PlaysWithToolTip => LocalizationService.Get("Play_PlaysWithToolTip");
+    internal static string Play_PlaysWithNoList => LocalizationService.Get("Play_PlaysWithNoList");
+    internal static string Play_PlaysWithStripWarning => LocalizationService.Get("Play_PlaysWithStripWarning");
+    internal static string Play_LinkOfferTitle => LocalizationService.Get("Play_LinkOfferTitle");
+    internal static string Play_LinkOfferLeadFormat => LocalizationService.Get("Play_LinkOfferLeadFormat");
+    internal static string Play_LinkOfferLink => LocalizationService.Get("Play_LinkOfferLink");
+    internal static string Play_LinkOfferNoLink => LocalizationService.Get("Play_LinkOfferNoLink");
+    internal static string Play_LinkOfferPickHeading => LocalizationService.Get("Play_LinkOfferPickHeading");
+    internal static string Play_LinkOfferDontAsk => LocalizationService.Get("Play_LinkOfferDontAsk");
 }
