@@ -92,11 +92,6 @@ public partial class App : Application
         StartupWindows.ShowSplash();
         StartupTimeline.Mark(StartupPoint.SplashShown);
 
-        // TEMPORARY, ADDED IN v1.5.0 - DELETE WHEN THE APP LEAVES BETA, along with the method
-        // itself. Carries a pre-v1.5.0 LegacyConfigs folder from beside the exe into Data\. A no-op
-        // on every launch after the first, and on any install that never had one.
-        AppPaths.MigrateLegacyConfigsFolder();
-
         // TEMPORARY, ADDED IN v1.12.0 - DELETE WHEN THE APP LEAVES BETA, along with the method
         // itself. Carries a Server Map key and published list out of TCFModManager\ServerMap\config\
         // and into Data\ServerMap\, so a hand-deploy that replaces TCFModManager\ stops taking the
