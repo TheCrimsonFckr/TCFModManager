@@ -13887,4 +13887,25 @@
   <data name="Play_SwitchPlayAnyway" xml:space="preserve">
     <value>Всё равно играть</value>
   </data>
+  <data name="ModLists_PlaylistProfilesFormat" xml:space="preserve">
+    <value>Плейлист профилей: {0}</value>
+  </data>
+  <data name="ModLists_NoPlaylistProfiles" xml:space="preserve">
+    <value>Пока ни у одного профиля это не плейлист.</value>
+  </data>
+  <data name="ModLists_NewProfileForList" xml:space="preserve">
+    <value>Новый профиль с этим плейлистом</value>
+  </data>
+  <data name="ModLists_NewProfileForListToolTip" xml:space="preserve">
+    <value>Создаёт новый профиль SPT на карточке «Играть» с этим списком в качестве плейлиста. Сначала список применяется, чтобы профиль создавался с его модами.</value>
+  </data>
+  <data name="ModLists_NewProfileApplyFirst" xml:space="preserve">
+    <value>Сначала этому списку нужны загрузки. Примените его, и откроется карточка «Играть», чтобы создать профиль.</value>
+  </data>
+  <data name="Play_NewProfileForListFormat" xml:space="preserve">
+    <value>Его плейлистом будет {0}.</value>
+  </data>
+  <data name="Play_NewProfileForListRemote" xml:space="preserve">
+    <value>У профиля на сервере Server Map здесь не может быть плейлиста. Сначала выключите игру на сервере Server Map.</value>
+  </data>
 </root>

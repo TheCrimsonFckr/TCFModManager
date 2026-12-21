@@ -4416,4 +4416,11 @@ internal static class Strings
     internal static string Play_SwitchCountsFormat => LocalizationService.Get("Play_SwitchCountsFormat");
     internal static string Play_SwitchApply => LocalizationService.Get("Play_SwitchApply");
     internal static string Play_SwitchPlayAnyway => LocalizationService.Get("Play_SwitchPlayAnyway");
+    internal static string ModLists_PlaylistProfilesFormat => LocalizationService.Get("ModLists_PlaylistProfilesFormat");
+    internal static string ModLists_NoPlaylistProfiles => LocalizationService.Get("ModLists_NoPlaylistProfiles");
+    internal static string ModLists_NewProfileForList => LocalizationService.Get("ModLists_NewProfileForList");
+    internal static string ModLists_NewProfileForListToolTip => LocalizationService.Get("ModLists_NewProfileForListToolTip");
+    internal static string ModLists_NewProfileApplyFirst => LocalizationService.Get("ModLists_NewProfileApplyFirst");
+    internal static string Play_NewProfileForListFormat => LocalizationService.Get("Play_NewProfileForListFormat");
+    internal static string Play_NewProfileForListRemote => LocalizationService.Get("Play_NewProfileForListRemote");
 }

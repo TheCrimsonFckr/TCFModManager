@@ -661,6 +661,8 @@ public partial class ModListsViewModel : LocalizedViewModel
     partial void OnSelectedChanged(ModListRowViewModel? value)
     {
         var dropped = UnsavedCount;
+        if (value?.Id != _newProfileAfterApply) _newProfileAfterApply = null;
+        RefreshListProfiles();
 
         EditName = value?.Name ?? string.Empty;
         IsRenaming = false;
@@ -785,6 +787,7 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         var active = Lists.FirstOrDefault(l => l.IsActive);
         if (active is not null && Selected?.Id == active.Id) StatusMessage = Text(Strings.ModLists_FollowingFormat, active.Name);
+        RefreshListProfiles();
     }
 
     [RelayCommand]

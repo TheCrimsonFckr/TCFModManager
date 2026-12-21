@@ -13327,4 +13327,25 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Play_SwitchPlayAnyway" xml:space="preserve">
     <value>Gioca comunque</value>
   </data>
+  <data name="ModLists_PlaylistProfilesFormat" xml:space="preserve">
+    <value>Playlist di {0}</value>
+  </data>
+  <data name="ModLists_NoPlaylistProfiles" xml:space="preserve">
+    <value>Nessun profilo ha ancora questa lista come playlist.</value>
+  </data>
+  <data name="ModLists_NewProfileForList" xml:space="preserve">
+    <value>Nuovo profilo con questa playlist</value>
+  </data>
+  <data name="ModLists_NewProfileForListToolTip" xml:space="preserve">
+    <value>Crea un nuovo profilo SPT nella scheda Gioca con questa lista come playlist. La lista viene applicata prima, così il profilo nasce con le sue mod.</value>
+  </data>
+  <data name="ModLists_NewProfileApplyFirst" xml:space="preserve">
+    <value>Questa lista richiede prima dei download. Applicala, e la scheda Gioca si apre per creare il profilo.</value>
+  </data>
+  <data name="Play_NewProfileForListFormat" xml:space="preserve">
+    <value>La sua playlist sarà {0}.</value>
+  </data>
+  <data name="Play_NewProfileForListRemote" xml:space="preserve">
+    <value>Un profilo sul server della Server Map non può avere una playlist qui. Disattiva prima il gioco sul server della Server Map.</value>
+  </data>
 </root>

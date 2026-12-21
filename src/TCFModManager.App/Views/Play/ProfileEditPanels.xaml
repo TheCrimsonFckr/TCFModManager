@@ -4,9 +4,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:loc="clr-namespace:TCFModManager.App.Localization"
-    xmlns:controls="clr-namespace:System.Windows.Controls;assembly=PresentationFramework">
+    xmlns:controls="clr-namespace:System.Windows.Controls;assembly=PresentationFramework"
+    xmlns:converters="clr-namespace:TCFModManager.App.Converters">
     <UserControl.Resources>
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
     </UserControl.Resources>
     <!-- New profile and Delete profile, asked on whichever card offers them. -->
     <StackPanel>
@@ -19,6 +21,12 @@
             Visibility="{Binding ShowNewProfile, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
                 <TextBlock FontWeight="SemiBold" Margin="0,0,0,8" Text="{loc:Str Play_DirectNewProfileHeader}" />
+                <TextBlock
+                    Margin="0,-4,0,8"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding NewProfileForNote}"
+                    Visibility="{Binding NewProfileForNote, Converter={StaticResource NullToCollapsed}}" />
                 <StackPanel Orientation="Horizontal">
                     <ui:TextBox
                         MinWidth="220"

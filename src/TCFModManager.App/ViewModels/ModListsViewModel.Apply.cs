@@ -101,10 +101,16 @@ public partial class ModListsViewModel
         });
     }
 
-    // OPEN-92 D3/D4.
-    private static void AfterListApplied(ModList list, Guid? activeBefore)
+    // OPEN-92 D3/D4/Q12.
+    private void AfterListApplied(ModList list, Guid? activeBefore)
     {
         if (list.Origin == ModListOrigin.Server) return;
+
+        if (TakeNewProfileAfterApply(list.Id))
+        {
+            _ = AppServices.Play.NewProfileForListAsync(list.Id);
+            return;
+        }
 
         if (AppNavigation.TakePlayAfterApply(list.Id) is { } profileId)
         {

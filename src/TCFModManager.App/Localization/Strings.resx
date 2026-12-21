@@ -16238,4 +16238,32 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>Play anyway</value>
     <comment>Button: play without applying the list.</comment>
   </data>
+  <data name="ModLists_PlaylistProfilesFormat" xml:space="preserve">
+    <value>Playlist of {0}</value>
+    <comment>Under the selected list on Mod lists. {0} profile names joined.</comment>
+  </data>
+  <data name="ModLists_NoPlaylistProfiles" xml:space="preserve">
+    <value>No profile has this as its playlist yet.</value>
+    <comment>Under the selected list on Mod lists.</comment>
+  </data>
+  <data name="ModLists_NewProfileForList" xml:space="preserve">
+    <value>New profile with this playlist</value>
+    <comment>Menu item in the list More menu.</comment>
+  </data>
+  <data name="ModLists_NewProfileForListToolTip" xml:space="preserve">
+    <value>Makes a new SPT profile on the Play card with this list as its playlist. The list is applied first, so the profile is made with its mods.</value>
+    <comment>Tooltip on that menu item. Play is the card name.</comment>
+  </data>
+  <data name="ModLists_NewProfileApplyFirst" xml:space="preserve">
+    <value>This list needs downloads first. Apply it, and the Play card opens to make the profile.</value>
+    <comment>Status line when the list needs downloads before the profile can be made.</comment>
+  </data>
+  <data name="Play_NewProfileForListFormat" xml:space="preserve">
+    <value>Its playlist will be {0}.</value>
+    <comment>Under the New profile header on the Play card. {0} list name.</comment>
+  </data>
+  <data name="Play_NewProfileForListRemote" xml:space="preserve">
+    <value>A profile on the Server Map server can't have a playlist here. Switch off playing on the Server Map server first.</value>
+    <comment>Play card error when playing on the Server Map server.</comment>
+  </data>
 </root>

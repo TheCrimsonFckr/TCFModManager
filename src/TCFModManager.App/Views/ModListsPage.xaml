@@ -1035,6 +1035,14 @@
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Visibility="{Binding StandingLine, Converter={StaticResource NullToCollapsed}}"
                         Text="{Binding StandingLine}" />
+
+                    <TextBlock
+                        Margin="2,4,0,0"
+                        FontSize="12"
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Visibility="{Binding ListProfilesLine, Converter={StaticResource NullToCollapsed}}"
+                        Text="{Binding ListProfilesLine}" />
                 </StackPanel>
 
                 <StackPanel
@@ -1148,6 +1156,12 @@
                                     ToolTip="{loc:Str ModLists_OpenOnSpModToolTip}"
                                     Visibility="{Binding SelectionIsFromSpMod, Converter={StaticResource BoolToVis}}"
                                     Command="{Binding OpenOnSpModCommand}" />
+                                <MenuItem
+                                    Header="{loc:Str ModLists_NewProfileForList}"
+                                    Icon="{ui:SymbolIcon PersonAdd24}"
+                                    ToolTip="{loc:Str ModLists_NewProfileForListToolTip}"
+                                    Visibility="{Binding CanMakeProfileForList, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding NewProfileForListCommand}" />
                                 <MenuItem
                                     Header="{loc:Str ModLists_StopFollowing}"
                                     Icon="{ui:SymbolIcon ArrowUndo24}"

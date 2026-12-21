@@ -738,6 +738,7 @@ public partial class PlayViewModel
     {
         if (SelectedEdition is not { } edition) return;
         var name = NewProfileName.Trim();
+        var forList = _newProfileList;
 
         await WithServerAsync(async (api, ct) =>
         {
@@ -753,6 +754,7 @@ public partial class PlayViewModel
             Refresh();
             if (IsRemotePlay) await ReadRemoteProfilesAsync(force: true);
             SelectedProfile = Profiles.FirstOrDefault(p => p.Profile.Username == name) ?? SelectedProfile;
+            LinkNewProfile(forList, name);
             PlayStatusIsError = !claimed;
             PlayStatus = Text(claimed ? Strings.Play_DirectProfileCreatedFormat : Strings.Play_RemoteNotClaimedFormat, name);
         });

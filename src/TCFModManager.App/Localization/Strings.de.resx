@@ -13327,4 +13327,25 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Play_SwitchPlayAnyway" xml:space="preserve">
     <value>Trotzdem spielen</value>
   </data>
+  <data name="ModLists_PlaylistProfilesFormat" xml:space="preserve">
+    <value>Playlist von {0}</value>
+  </data>
+  <data name="ModLists_NoPlaylistProfiles" xml:space="preserve">
+    <value>Noch kein Profil hat diese Liste als Playlist.</value>
+  </data>
+  <data name="ModLists_NewProfileForList" xml:space="preserve">
+    <value>Neues Profil mit dieser Playlist</value>
+  </data>
+  <data name="ModLists_NewProfileForListToolTip" xml:space="preserve">
+    <value>Erstellt auf der Spielen-Karte ein neues SPT-Profil mit dieser Liste als Playlist. Die Liste wird zuerst angewendet, damit das Profil mit ihren Mods erstellt wird.</value>
+  </data>
+  <data name="ModLists_NewProfileApplyFirst" xml:space="preserve">
+    <value>Diese Liste braucht zuerst Downloads. Wende sie an, dann öffnet sich die Spielen-Karte, um das Profil zu erstellen.</value>
+  </data>
+  <data name="Play_NewProfileForListFormat" xml:space="preserve">
+    <value>Seine Playlist wird {0}.</value>
+  </data>
+  <data name="Play_NewProfileForListRemote" xml:space="preserve">
+    <value>Ein Profil auf dem Server-Map-Server kann hier keine Playlist haben. Schalte zuerst das Spielen auf dem Server-Map-Server aus.</value>
+  </data>
 </root>

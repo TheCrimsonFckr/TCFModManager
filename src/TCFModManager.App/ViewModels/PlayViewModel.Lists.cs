@@ -169,7 +169,7 @@ public partial class PlayViewModel
                 return false;
             }
 
-            return await QuietSwitchAsync(preview, item);
+            return await QuietSwitchAsync(preview, $"profile {item.Profile.Username}");
         }
         finally
         {
@@ -177,7 +177,7 @@ public partial class PlayViewModel
         }
     }
 
-    private async Task<bool> QuietSwitchAsync(ModListPreview preview, PlayProfileItem item)
+    private async Task<bool> QuietSwitchAsync(ModListPreview preview, string forWhom)
     {
         var installPath = preview.Install.InstallPath;
         if (await ListApplyRun.AskAboutProfilesAsync(preview, checking => PlayStatus = checking ? Strings.ProfileItems_Checking : null) is not { } offer)
@@ -212,7 +212,7 @@ public partial class PlayViewModel
             return false;
         }
 
-        AppLog.Info("ListProfiles", $"applied \"{preview.List.Name}\" for profile {item.Profile.Username}");
+        AppLog.Info("ListProfiles", $"applied \"{preview.List.Name}\" for {forWhom}");
         PlayStatus = outcome.Message;
 
         if (held)
@@ -255,5 +255,77 @@ public partial class PlayViewModel
 
         if (SelectedProfile is { } picked && string.Equals(picked.Profile.ProfileId, profileId, StringComparison.OrdinalIgnoreCase) && PlayCommand.CanExecute(null))
             _ = PlayCommand.ExecuteAsync(null);
+    }
+
+    // OPEN-92 Q12: a new profile with this list as its playlist - the list applied first, so the profile is made with its mods.
+    private Guid? _newProfileList;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NewProfileForNote))]
+    private string? _newProfileForName;
+
+    public string? NewProfileForNote => NewProfileForName is { } name ? Text(Strings.Play_NewProfileForListFormat, name) : null;
+
+    public async Task NewProfileForListAsync(Guid listId)
+    {
+        AppNavigation.Navigate(typeof(ProfilePage));
+        if (IsPlaying || _switchingList) return;
+
+        if (IsRemotePlay)
+        {
+            Fail(Strings.Play_NewProfileForListRemote);
+            return;
+        }
+
+        if (AppServices.ModLists.Find(listId) is not { } list) return;
+
+        _switchingList = true;
+        try
+        {
+            PlayStatusIsError = false;
+            if (await AppServices.ModListWorkflow.PreviewAsync(list) is not { } preview) return;
+
+            if (preview.Plan.RequiresDownloads)
+            {
+                AppNavigation.ReviewList(list.Id);
+                return;
+            }
+
+            if (!preview.Plan.IsNoOp)
+            {
+                if (!await QuietSwitchAsync(preview, "a new profile")) return;
+            }
+            else if (AppServices.ModLists.GetActiveListId() != list.Id)
+            {
+                AppServices.ModLists.SetActive(list.Id);
+            }
+        }
+        finally
+        {
+            _switchingList = false;
+        }
+
+        await NewProfileAsync();
+        if (!ShowNewProfile) return;
+
+        _newProfileList = list.Id;
+        NewProfileForName = list.Name;
+    }
+
+    partial void OnShowNewProfileChanged(bool value)
+    {
+        if (value) return;
+
+        _newProfileList = null;
+        NewProfileForName = null;
+    }
+
+    private void LinkNewProfile(Guid? listId, string username)
+    {
+        if (listId is not { } id || IsRemotePlay || SelectedProfile is not { } made || made.Profile.Username != username) return;
+
+        AppServices.ModLists.LinkProfile(made.Profile.ProfileId, id);
+        AppLog.Info("ListProfiles", $"new profile {username} made for its playlist");
+        RefreshListLink();
     }
 }
