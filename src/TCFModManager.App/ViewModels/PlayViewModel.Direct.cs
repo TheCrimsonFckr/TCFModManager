@@ -816,6 +816,7 @@ public partial class PlayViewModel
             AppLog.Info("DirectLaunch", IsRemotePlay
                 ? $"profile {item.Profile.Username} deleted on {api.Address}"
                 : $"profile {item.Profile.Username} deleted (a copy was kept)");
+            if (!IsRemotePlay) AppServices.ModLists.ForgetProfile(item.Profile.ProfileId);
             Refresh();
             if (IsRemotePlay) await ReadRemoteProfilesAsync(force: true);
             PlayStatusIsError = false;

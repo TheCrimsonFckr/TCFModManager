@@ -361,6 +361,9 @@ public sealed class ModListData
     //
     public List<string> NeverAutoDisable { get; init; } = [];
 
+    // OPEN-92 D1: install-local, never in a share file.
+    public List<ProfileLink> ProfileLinks { get; init; } = [];
+
     //
     // How the install stood before the last list was applied, and the only one kept - each apply
     // overwrites it, and reverting consumes it. Deliberately outside Lists: it is an undo point,

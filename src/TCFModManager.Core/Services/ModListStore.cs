@@ -79,6 +79,7 @@ public sealed class ModListStore
     private static ModListData Normalise(ModListData data)
     {
         WidenForHeadless(data);
+        TidyProfileLinks(data);
 
         var snapshots = data.Lists.Where(l => l.IsSnapshot).OrderByDescending(l => l.UpdatedAt).ToList();
         if (snapshots.Count == 0) return data;
@@ -133,6 +134,17 @@ public sealed class ModListStore
         }
 
         data.SchemaVersion = SchemaVersion;
+    }
+
+    private static void TidyProfileLinks(ModListData data)
+    {
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (var i = data.ProfileLinks.Count - 1; i >= 0; i--)
+        {
+            var link = data.ProfileLinks[i];
+            if (string.IsNullOrWhiteSpace(link?.ProfileId) || data.Lists.All(l => l.Id != link.ListId) || !seen.Add(link.ProfileId))
+                data.ProfileLinks.RemoveAt(i);
+        }
     }
 
     public void Save(ModListData data)
@@ -247,6 +259,54 @@ public sealed class ModListStore
 
         Save(data);
     }
+
+    public IReadOnlyList<ProfileLink> GetProfileLinks() => JsonFileCache.Shared(_file.FilePath, Load).ProfileLinks;
+
+    public ProfileLink? GetProfileLink(string profileId) =>
+        GetProfileLinks().FirstOrDefault(l => SameProfile(l.ProfileId, profileId));
+
+    public IReadOnlyList<ProfileLink> GetLinkedProfiles(Guid listId) =>
+        [.. GetProfileLinks().Where(l => l.ListId == listId)];
+
+    // OPEN-92 D2: null unlinks.
+    public void LinkProfile(string profileId, Guid? listId)
+    {
+        if (string.IsNullOrWhiteSpace(profileId)) return;
+
+        var data = Load();
+        if (listId is { } wanted && data.Lists.All(l => l.Id != wanted)) return;
+
+        var index = data.ProfileLinks.FindIndex(l => SameProfile(l.ProfileId, profileId));
+        if ((index >= 0 ? data.ProfileLinks[index].ListId : (Guid?)null) == listId) return;
+
+        if (index >= 0) data.ProfileLinks.RemoveAt(index);
+        if (listId is { } id) data.ProfileLinks.Add(new ProfileLink(profileId, id));
+
+        Save(data);
+    }
+
+    // OPEN-92 D4.
+    public void MarkProfilePlayed(string profileId, DateTimeOffset when)
+    {
+        var data = Load();
+        var index = data.ProfileLinks.FindIndex(l => SameProfile(l.ProfileId, profileId));
+        if (index < 0) return;
+
+        data.ProfileLinks[index] = data.ProfileLinks[index] with { LastPlayedAt = when };
+        Save(data);
+    }
+
+    public void ForgetProfile(string profileId)
+    {
+        if (string.IsNullOrWhiteSpace(profileId)) return;
+
+        var data = Load();
+        if (data.ProfileLinks.RemoveAll(l => SameProfile(l.ProfileId, profileId)) == 0) return;
+
+        Save(data);
+    }
+
+    private static bool SameProfile(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     public void Rename(Guid id, string name)
     {
@@ -384,6 +444,7 @@ public sealed class ModListStore
 
         if (data.ActiveListId == id) data.ActiveListId = null;
         if (data.ActiveServerListId == id) data.ActiveServerListId = null;
+        data.ProfileLinks.RemoveAll(l => l.ListId == id);
 
         // The file in the server's config folder is left exactly where it is. Deleting the list here
         // is not a decision to stop serving, and a server quietly unpublishing because somebody

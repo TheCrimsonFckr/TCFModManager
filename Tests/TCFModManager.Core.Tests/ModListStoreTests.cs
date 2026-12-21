@@ -470,4 +470,76 @@ public class ModListStoreTests : IDisposable
         Assert.Null(_store.BumpRevision(list.Id));
         Assert.Equal(1, _store.Find(list.Id)!.Revision);
     }
+
+    [Fact]
+    public void LinkProfile_StoresOneLinkPerProfile()
+    {
+        var a = _store.Add(NewList("A"));
+        var b = _store.Add(NewList("B"));
+
+        _store.LinkProfile("p1", a.Id);
+        _store.LinkProfile("P1", b.Id);
+        _store.LinkProfile("p2", b.Id);
+
+        Assert.Equal(b.Id, _store.GetProfileLink("p1")!.ListId);
+        Assert.Equal(2, _store.GetLinkedProfiles(b.Id).Count);
+        Assert.Empty(_store.GetLinkedProfiles(a.Id));
+    }
+
+    [Fact]
+    public void LinkProfile_NullUnlinksAndAMissingListIsIgnored()
+    {
+        var a = _store.Add(NewList("A"));
+        _store.LinkProfile("p1", a.Id);
+
+        _store.LinkProfile("p1", Guid.NewGuid());
+        Assert.Equal(a.Id, _store.GetProfileLink("p1")!.ListId);
+
+        _store.LinkProfile("p1", null);
+        Assert.Null(_store.GetProfileLink("p1"));
+    }
+
+    [Fact]
+    public void Delete_DropsTheListsProfileLinks()
+    {
+        var a = _store.Add(NewList("A"));
+        var b = _store.Add(NewList("B"));
+        _store.LinkProfile("p1", a.Id);
+        _store.LinkProfile("p2", b.Id);
+
+        _store.Delete(a.Id);
+
+        Assert.Null(_store.GetProfileLink("p1"));
+        Assert.NotNull(_store.GetProfileLink("p2"));
+    }
+
+    [Fact]
+    public void ForgetProfile_AndMarkProfilePlayed()
+    {
+        var a = _store.Add(NewList("A"));
+        _store.LinkProfile("p1", a.Id);
+
+        _store.MarkProfilePlayed("p1", Timestamp);
+        Assert.Equal(Timestamp, _store.GetProfileLink("p1")!.LastPlayedAt);
+
+        _store.MarkProfilePlayed("nobody", Timestamp);
+        _store.ForgetProfile("p1");
+        Assert.Empty(_store.GetProfileLinks());
+    }
+
+    [Fact]
+    public void Load_DropsLinksToListsThatAreGone()
+    {
+        var a = _store.Add(NewList("A"));
+        var data = _store.Load();
+        data.ProfileLinks.Add(new ProfileLink("p1", a.Id));
+        data.ProfileLinks.Add(new ProfileLink("p2", Guid.NewGuid()));
+        data.ProfileLinks.Add(new ProfileLink("p1", a.Id));
+        _store.Save(data);
+
+        var links = _store.Load().ProfileLinks;
+
+        Assert.Single(links);
+        Assert.Equal("p1", links[0].ProfileId);
+    }
 }
