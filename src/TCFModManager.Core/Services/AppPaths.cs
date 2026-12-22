@@ -6,12 +6,8 @@ namespace TCFModManager.Core.Services;
 // 
 public static class AppPaths
 {
-    private static readonly string DataDir = ResolveDirectory("data", "Data");
+    private static readonly string DataDir = ResolveDirectory("data");
     private static readonly string StagingDir = Path.Combine(AppContext.BaseDirectory, "staging");
-
-    // TEMPORARY, ADDED IN v1.32.0 - DELETE WHEN THE APP LEAVES BETA, with DataFolderMigration.
-    // What became of an older build's Data\ folder, for DataFolderMigration.Run to log.
-    internal static DataFolderMigration.Outcome DataRename { get; private set; }
 
     public static string DataDirectory => DataDir;
 
@@ -31,10 +27,9 @@ public static class AppPaths
     //
     public static string LegacyConfigsDirectory => Path.Combine(DataDir, "legacyConfigs");
 
-    private static string ResolveDirectory(string name, string oldName)
+    private static string ResolveDirectory(string name)
     {
         var dir = Path.Combine(AppContext.BaseDirectory, name);
-        DataRename = DataFolderMigration.Rename(AppContext.BaseDirectory, oldName, name);
         Directory.CreateDirectory(dir);
         return dir;
     }

@@ -83,7 +83,7 @@ public sealed class AppUpdateException(AppUpdateFailure reason, Exception? inner
 // A running exe can't overwrite itself, so the replacement is done from outside the process:
 //
 //   1. PrepareAsync downloads the release zip - the very same file the mod page's Download button
-//      serves - and extracts it into ".tcfmm-update\payload" next to the exe, checking that what
+//      serves - and extracts it into ".tcfmmUpdate\payload" next to the exe, checking that what
 //      came out actually looks like a TCF Mod Manager build before going any further.
 //   2. LaunchApplyScript writes a small PowerShell script into that folder and starts it, then the
 //      app shuts itself down normally.
@@ -107,10 +107,6 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     // cross a volume boundary and the whole app folder stays self-contained.
     public static string UpdateDirectory { get; } = Path.Combine(AppContext.BaseDirectory, ".tcfmmUpdate");
 
-    // TEMPORARY, ADDED IN v1.32.0 - DELETE WHEN THE APP LEAVES BETA. OPEN-74: where a build before
-    // v1.32.0 updates from, so the update that brings this build in still leaves its log there.
-    private static string PreV132UpdateDirectory => Path.Combine(AppContext.BaseDirectory, ".tcfmm-update");
-
     private static string AppDirectory => AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
 
     private static string PayloadDirectory => Path.Combine(UpdateDirectory, PayloadFolderName);
@@ -125,7 +121,6 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     public static void SweepAfterStartup()
     {
         Sweep(UpdateDirectory);
-        Sweep(PreV132UpdateDirectory);
     }
 
     private static void Sweep(string updateDirectory)
@@ -517,7 +512,7 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
 
     //
     // Runs after this process has exited, so it can't use anything in the app. Every path it needs
-    // is derived from its own location ($PSScriptRoot is the .tcfmm-update folder, whose parent is
+    // is derived from its own location ($PSScriptRoot is the .tcfmmUpdate folder, whose parent is
     // the app folder), which means the only thing passed in is a process id - nothing that could be
     // mangled by quoting on the way across.
     //

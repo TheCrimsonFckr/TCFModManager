@@ -47,12 +47,6 @@ public partial class App : Application
         }
         StartupTimeline.Mark(StartupPoint.SingleInstanceClaimed);
 
-        // TEMPORARY, ADDED IN v1.32.0 - DELETE WHEN THE APP LEAVES BETA, along with DataFolderMigration.
-        // Gives an older build's folders and files their camelCase names (OPEN-74) before anything
-        // reads them.
-        DataFolderMigration.Run();
-        StartupTimeline.Mark(StartupPoint.DataFolderMigration);
-
         AppLog.Start($"{AppVersion.Current}, SPT install: {AppServices.SptEnvironment.InstallPath ?? "(not set)"}");
         StartupTimeline.LogStarted();
         StartupTimeline.Mark(StartupPoint.LogStarted);

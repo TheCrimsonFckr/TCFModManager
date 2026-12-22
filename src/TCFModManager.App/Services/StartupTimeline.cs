@@ -8,7 +8,6 @@ public enum StartupPoint
     OnStartup,
     WaitedForPreviousCopy,
     SingleInstanceClaimed,
-    DataFolderMigration,
     LogStarted,
     Language,
     ThemeAndBehaviours,
