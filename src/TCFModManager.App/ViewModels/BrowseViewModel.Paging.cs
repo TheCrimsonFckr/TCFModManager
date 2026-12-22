@@ -82,11 +82,11 @@ public partial class BrowseViewModel
     private void NextPage() => GoToPage(CurrentPage + 1);
 
     /// <summary>Replaces Results with exactly one page's worth of cards - never grows it, so only one page's thumbnails are ever in flight.</summary>
-    // The cards on screen, with what their install looked like when each was built.
-    private Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)> _shownCards = [];
+    // The cards on screen, with the state each was built from (ModCardState, AddonCardState).
+    private Dictionary<ListingKey, (BrowseCardViewModel Card, string State)> _shownCards = [];
 
-    // Set only while ShowInstalledChange runs: cards that may be kept as they are.
-    private Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)>? _reusePool;
+    // Set only inside KeepingCards: cards that may be kept as they are.
+    private Dictionary<ListingKey, (BrowseCardViewModel Card, string State)>? _reusePool;
 
     private void GoToPage(int page)
     {
@@ -109,7 +109,7 @@ public partial class BrowseViewModel
         foreach (var listing in listings)
         {
             BrowseCardViewModel card;
-            string install;
+            string state;
             ListingKey key;
 
             if (listing.Addon is { } addon)
@@ -118,10 +118,10 @@ public partial class BrowseViewModel
                 var parentInstalled = parent is null ? null : FindInstalledMatch(parent);
                 var record = addonRecords.GetValueOrDefault(addon.Id);
                 key = ListingKey.Addon(addon.Id);
-                install = string.Join('|', record?.Version ?? "-", InstallSignature(parentInstalled));
+                state = AddonCardState(record, parentInstalled);
 
-                if (_reusePool is not null && _reusePool.TryGetValue(key, out var keptAddon) && keptAddon.Install == install
-                    && keptAddon.Card is AddonCardViewModel same && ReferenceEquals(same.Addon, addon))
+                if (_reusePool is not null && _reusePool.TryGetValue(key, out var keptAddon) && keptAddon.State == state
+                    && keptAddon.Card is AddonCardViewModel same && ReferenceEquals(same.Addon, addon) && ReferenceEquals(same.Parent, parent))
                 {
                     cards.Add(keptAddon.Card);
                     shown[key] = keptAddon;
@@ -136,9 +136,9 @@ public partial class BrowseViewModel
                 var mod = listing.Mod!;
                 var installed = FindInstalledMatch(mod);
                 key = ListingKey.Mod(mod.Id);
-                install = InstallSignature(installed);
+                state = ModCardState(mod, installed, installedVersion);
 
-                if (_reusePool is not null && _reusePool.TryGetValue(key, out var kept) && kept.Install == install
+                if (_reusePool is not null && _reusePool.TryGetValue(key, out var kept) && kept.State == state
                     && kept.Card is ModCardViewModel same && ReferenceEquals(same.Mod, mod))
                 {
                     kept.Card.RefreshPin(pins);
@@ -157,8 +157,7 @@ public partial class BrowseViewModel
 
             card.RefreshPin(pins);
             cards.Add(card);
-            shown[key] = (card, install);
-            _reusePool?.TryAdd(key, (card, install));
+            shown[key] = (card, state);
         }
 
         _shownCards = shown;

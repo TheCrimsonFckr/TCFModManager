@@ -1,6 +1,7 @@
 using TCFModManager.App.Localization;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Services;
 
@@ -100,24 +101,28 @@ public sealed class HeldBackUpdates
         return true;
     }
 
-    // Asks sp-mod about these installed mods (id and installed version) on this SPT.
-    public async Task RefreshAsync(IReadOnlyList<(int ModId, string Version)> installed, string? sptVersion)
+    // Asks sp-mod about these installed mods (id and installed version) on this SPT. Returns how long
+    // to wait before asking again when it was rate limiting, else null.
+    public async Task<TimeSpan?> RefreshAsync(IReadOnlyList<(int ModId, string Version)> installed, string? sptVersion)
     {
-        if (string.IsNullOrWhiteSpace(sptVersion)) return;
+        if (string.IsNullOrWhiteSpace(sptVersion)) return null;
 
         var request = ++_request;
 
         try
         {
             var answer = installed.Count == 0 ? null : await _checker.FindUpdatedModsAsync(installed, sptVersion);
-            if (request != _request) return;
+            if (request != _request) return null;
 
             Set(answer?.HeldBack ?? [], sptVersion, answer?.NotForSpt, answer?.UpToDate);
         }
         catch (Exception ex)
         {
             AppLog.Warn("Updates", $"couldn't ask sp-mod which updates it holds back: {ex.Message}");
+            if (ex is SpModApiRateLimitedException limited && request == _request) return SpModRateLimit.WaitFor(limited);
         }
+
+        return null;
     }
 
     //

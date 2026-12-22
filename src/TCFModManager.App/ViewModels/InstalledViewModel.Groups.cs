@@ -102,8 +102,7 @@ public partial class InstalledViewModel
     private void GroupsChanged()
     {
         RefreshGroups();
-        ApplyFilter();
-        RefreshActiveView(CurrentPage);
+        RefreshResults();
     }
 
     // Rebuilds Sections from the current group store contents and _filtered (so group view honors

@@ -9,7 +9,7 @@ namespace TCFModManager.App.ViewModels;
 
 public partial class BrowseViewModel
 {
-    private void ApplyFilter()
+    private void ApplyFilter(bool keepPlace = false)
     {
         var sw = Stopwatch.StartNew();
         var query = SearchText.Trim();
@@ -105,10 +105,11 @@ public partial class BrowseViewModel
 
         AppLog.Debug("Browse", $"ApplyFilter: filter/sort took {sw.ElapsedMilliseconds}ms over {AppServices.ModCache.AllMods.Count} cached mods, {filteredMods.Count} mod(s) and {filteredAddons.Count} addon(s) matched");
 
-        // A fresh search always jumps back to page 1 of the new result set - for Endless, its first step.
+        // A fresh search always jumps back to page 1 of the new result set - for Endless, its first
+        // step. A refresh (RefreshResults) stays on the page, or the number of cards, it was showing.
         TotalPages = IsEndless ? 1 : Math.Max(1, (int)Math.Ceiling(_filtered.Count / (double)PageSize));
-        _endlessShown = EndlessStep;
-        GoToPage(1);
+        if (!keepPlace) _endlessShown = EndlessStep;
+        GoToPage(keepPlace ? CurrentPage : 1);
 
         StatusMessage = (filteredMods.Count, filteredAddons.Count) switch
         {

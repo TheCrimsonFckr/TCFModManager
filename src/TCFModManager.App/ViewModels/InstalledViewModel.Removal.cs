@@ -70,13 +70,19 @@ public partial class InstalledViewModel
             //
             var options = new ModConfigOptionsStore().Effective();
 
-            var configs = ModConfigFiles.InRecord(record, options)
-                .Concat(ModConfigFiles.UserDataOnDisk(installPath, record, options, manifest.Mods))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToList();
+            var cards = _all;
+            var going = GoingWith(mod);
 
-            var leftovers = LeftoversOf(mod, record, addons, installPath);
-            var leftoverConfigs = ModInstallService.FindLegacyConfigs(installPath, leftovers.Select(l => l.FullPath));
+            var (configs, leftovers, leftoverConfigs) = await Task.Run(() =>
+            {
+                var own = ModConfigFiles.InRecord(record, options)
+                    .Concat(ModConfigFiles.UserDataOnDisk(installPath, record, options, manifest.Mods))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+
+                var left = LeftoversOf(cards, going, record, addons, installPath);
+                return (own, left, ModInstallService.FindLegacyConfigs(installPath, left.Select(l => l.FullPath)));
+            });
 
             //
             // A record made before v1.19.0 doesn't say which install it came from (D17). When the app
@@ -108,7 +114,7 @@ public partial class InstalledViewModel
                 {
                     var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
                     var result = await AppServices.ModInstall.UninstallAsync(installPath, record, configAction, batch: batch);
-                    var (leftoverKept, taken) = RemoveLeftovers(record.Name, leftovers, installPath, configAction, batch);
+                    var (leftoverKept, taken) = await ForegroundTask.Run(() => RemoveLeftovers(record.Name, leftovers, installPath, configAction, batch));
                     var shown = taken.Count == 0
                         ? result
                         : result with { FoldersLeft = [.. result.FoldersLeft.Where(f => !taken.Contains(f.Folder, StringComparer.OrdinalIgnoreCase))] };
@@ -153,7 +159,7 @@ public partial class InstalledViewModel
                 }
             }
 
-            var configs = ModInstallService.FindLegacyConfigs(installPath, paths);
+            var configs = await Task.Run(() => ModInstallService.FindLegacyConfigs(installPath, paths));
             if (ConfirmRemoval(
                     mod,
                     Text(Strings.Installed_RemoveHandLeadFormat, mod.DisplayTitle),
@@ -177,16 +183,21 @@ public partial class InstalledViewModel
 
                     var removedAddons = await RemoveAddonsAsync(addons, installPath, batch);
 
-                    var kept = configAction == ConfigAction.Keep && configs.Count > 0
-                        ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
-                        : new KeptConfigs(0, null);
+                    var (kept, held) = await ForegroundTask.Run(() =>
+                    {
+                        var configsKept = configAction == ConfigAction.Keep && configs.Count > 0
+                            ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
+                            : new KeptConfigs(0, null);
 
-                    var held = RemoveByHand(mod, paths, installPath, kept.Folder, batch);
+                        var folder = RemoveByHand(mod, paths, installPath, configsKept.Folder, batch);
 
-                    // A manually-confirmed version record would otherwise dangle, pointing at a mod
-                    // that's no longer on disk.
-                    if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
-                        AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
+                        // A manually-confirmed version record would otherwise dangle, pointing at a mod
+                        // that's no longer on disk.
+                        if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
+                            AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
+
+                        return (configsKept, folder);
+                    });
 
                     StatusMessage = WithRemovedAddons(
                         DescribeRemoval(mod.DisplayTitle, failedFiles: 0, kept.Count, kept.Folder, held: held is not null), removedAddons);
@@ -318,7 +329,7 @@ public partial class InstalledViewModel
             else cardless.Clear();
         }
 
-        var leftovers = SelectedLeftovers(targets, cardless, records, installPath);
+        var leftovers = await SelectedLeftoversAsync(targets, cardless, records, installPath);
         var batched = cardless.Keys.Concat(leftovers.Keys).ToHashSet();
 
         StatusMessage = Strings.ProfileItems_Checking;
@@ -397,7 +408,7 @@ public partial class InstalledViewModel
                         {
                             removed++;
                             if (leftovers.TryGetValue(mod, out var left))
-                                RemoveLeftovers(left.RecordName, left.Folders, installPath, ConfigAction.Keep, batch);
+                                await ForegroundTask.Run(() => RemoveLeftovers(left.RecordName, left.Folders, installPath, ConfigAction.Keep, batch));
                         }
                         else
                         {
@@ -475,19 +486,22 @@ public partial class InstalledViewModel
             }
         }
 
-        ModInstallService.EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
+        return await ForegroundTask.Run(() =>
+        {
+            ModInstallService.EnsureInstallNotInUse(ModInstallAction.Remove, installPath);
 
-        var configs = ModInstallService.FindLegacyConfigs(installPath, paths);
-        var kept = configs.Count > 0
-            ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
-            : new KeptConfigs(0, null);
+            var configs = ModInstallService.FindLegacyConfigs(installPath, paths);
+            var kept = configs.Count > 0
+                ? ModInstallService.KeepLegacyConfigs(installPath, configs, mod.Name)
+                : new KeptConfigs(0, null);
 
-        RemoveByHand(mod, paths, installPath, kept.Folder, batch);
+            RemoveByHand(mod, paths, installPath, kept.Folder, batch);
 
-        if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
-            AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
+            if (mod.IsManualOverride && mod.ModId is { } overriddenModId)
+                AppServices.InstallManifest.ClearManualVersion(overriddenModId, mod.IsAddon);
 
-        return true;
+            return true;
+        });
     }
 
     //
@@ -675,19 +689,17 @@ public partial class InstalledViewModel
             ? record.Name
             : mod.Name;
 
-    private List<LeftoverFolder> LeftoversOf(
-        InstalledModCardViewModel mod, InstalledModRecord record, IReadOnlyList<InstalledModRecord> addons, string installPath)
-    {
-        var going = AddonCardsOf(mod).Append(mod).ToHashSet();
+    private HashSet<InstalledModCardViewModel> GoingWith(InstalledModCardViewModel mod) => [.. AddonCardsOf(mod), mod];
 
-        return
-        [
-            .. AppServices.ModInstall.LeftoversOf(installPath, record, addons)
-                .Where(l => !_all.Any(c => !going.Contains(c) && c.Entries.Any(e => IsSamePath(e.FolderPath, l.FullPath)))),
-        ];
-    }
+    private static List<LeftoverFolder> LeftoversOf(
+        IReadOnlyList<InstalledModCardViewModel> cards, IReadOnlySet<InstalledModCardViewModel> going,
+        InstalledModRecord record, IReadOnlyList<InstalledModRecord> addons, string installPath) =>
+    [
+        .. AppServices.ModInstall.LeftoversOf(installPath, record, addons)
+            .Where(l => !cards.Any(c => !going.Contains(c) && c.Entries.Any(e => IsSamePath(e.FolderPath, l.FullPath)))),
+    ];
 
-    private Dictionary<InstalledModCardViewModel, (string RecordName, List<LeftoverFolder> Folders)> SelectedLeftovers(
+    private async Task<Dictionary<InstalledModCardViewModel, (string RecordName, List<LeftoverFolder> Folders)>> SelectedLeftoversAsync(
         IReadOnlyList<InstalledModCardViewModel> targets,
         Dictionary<InstalledModCardViewModel, List<InstalledModRecord>> cardless,
         ModInstallManifest manifest,
@@ -700,17 +712,26 @@ public partial class InstalledViewModel
             .Concat(cardless.Values.SelectMany(r => r))
             .ToList();
 
-        var found = new Dictionary<InstalledModCardViewModel, (string, List<LeftoverFolder>)>();
+        var cards = _all;
+        var managed = targets
+            .Where(t => t is { IsAppManaged: true, ModId: not null })
+            .Select(t => (Card: t, Going: GoingWith(t)))
+            .ToList();
 
-        foreach (var target in targets.Where(t => t is { IsAppManaged: true, ModId: not null }))
+        return await Task.Run(() =>
         {
-            if (manifest.Find(target.ModId!.Value, target.IsAddon) is not { } record) continue;
+            var found = new Dictionary<InstalledModCardViewModel, (string, List<LeftoverFolder>)>();
 
-            var folders = LeftoversOf(target, record, addonsGoing, installPath);
-            if (folders.Count > 0) found[target] = (record.Name, folders);
-        }
+            foreach (var (card, going) in managed)
+            {
+                if (manifest.Find(card.ModId!.Value, card.IsAddon) is not { } record) continue;
 
-        return found;
+                var folders = LeftoversOf(cards, going, record, addonsGoing, installPath);
+                if (folders.Count > 0) found[card] = (record.Name, folders);
+            }
+
+            return found;
+        });
     }
 
     private static IReadOnlyList<AskSection> LeftoverSections(InstalledModCardViewModel mod, IReadOnlyList<LeftoverFolder> leftovers) =>

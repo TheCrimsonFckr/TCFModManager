@@ -12,15 +12,11 @@ public partial class BrowseViewModel
     /// <summary>Scans the configured SPT install folder and matches it against the cached catalog to drive the
     /// install/update status dot on Browse's cards. Best-effort: no install path or nothing found just means
     /// no dot shows, not an error.</summary>
-    // The filter runs again over the refreshed index, on the same page.
+    // The filter runs again over the refreshed index, in the same place.
     private async Task RefreshAfterUpdateCheckAsync()
     {
         await RefreshInstalledIndexAsync();
-        if (!HasLoadedResults) return;
-
-        var page = CurrentPage;
-        ApplyFilter();
-        if (page > 1) GoToPage(page);
+        RefreshResults();
     }
 
     private async Task RefreshInstalledIndexAsync()
@@ -120,22 +116,28 @@ public partial class BrowseViewModel
     // After the installed index changes. Only the cards whose install changed are built again; every
     // other card on the page keeps its object and its container (OPEN-88 O2). With Hide installed
     // ticked the result set itself has changed - a mod just installed has to leave it - so the
-    // filter runs again, on the same page where there still is one, and the cards after it move up.
+    // filter runs again and the cards after it move up.
     //
     private void ShowInstalledChange()
     {
-        _reusePool = new Dictionary<ListingKey, (BrowseCardViewModel Card, string Install)>(_shownCards);
+        if (IsOn(ModAttributeFilter.HideInstalled) && HasLoadedResults) RefreshResults();
+        else KeepingCards(() => GoToPage(CurrentPage));
+    }
+
+    // The filter again over data that changed under the page: the same page, or for Endless the same
+    // number of cards.
+    private void RefreshResults()
+    {
+        if (HasLoadedResults) KeepingCards(() => ApplyFilter(keepPlace: true));
+    }
+
+    // Runs a page build that keeps each card on screen whose state is the same as when it was built.
+    private void KeepingCards(Action build)
+    {
+        _reusePool = new Dictionary<ListingKey, (BrowseCardViewModel Card, string State)>(_shownCards);
         try
         {
-            if (!IsOn(ModAttributeFilter.HideInstalled) || !HasLoadedResults)
-            {
-                GoToPage(CurrentPage);
-                return;
-            }
-
-            var page = CurrentPage;
-            ApplyFilter();
-            if (page > 1) GoToPage(page);
+            build();
         }
         finally
         {
@@ -143,17 +145,20 @@ public partial class BrowseViewModel
         }
     }
 
-    private static string InstallSignature(InstalledModCardViewModel? installed) =>
-        installed is null ? "-" : $"{installed.ModId}|{installed.InstalledVersion}|{installed.IsDisabled}|{installed.IsAppManaged}";
+    // What an addon's card, or a mod's, is built from besides the listing itself.
+    private static string AddonCardState(InstalledModRecord? record, InstalledModCardViewModel? parentInstalled) =>
+        string.Join('|', record?.Version ?? "-", InstallState(parentInstalled));
 
-    private void ShowIgnoredChange()
-    {
-        if (!HasLoadedResults) return;
+    private string ModCardState(Mod mod, InstalledModCardViewModel? installed, string? sptVersion) => string.Join('|',
+        InstallState(installed),
+        sptVersion,
+        AppServices.SptCatalog.Releases.Count,
+        AppServices.OlderVersions.VersionsOf(mod).Count,
+        AppServices.Addons.CountFor(mod.Id),
+        string.Join(',', _addonMatchesByMod.GetValueOrDefault(mod.Id, []).Select(a => a.Id)));
 
-        var page = CurrentPage;
-        ApplyFilter();
-        if (page > 1) GoToPage(page);
-    }
+    private static string InstallState(InstalledModCardViewModel? installed) =>
+        installed is null ? "-" : $"{installed.ModId}|{installed.InstalledVersion}|{installed.IsDisabled}|{installed.IsAppManaged}|{installed.UpdateAvailable}";
 
     // Re-reads the pins for the cards on screen, for a pin made on another page since.
     public void RefreshPins()

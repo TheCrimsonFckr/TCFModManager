@@ -21,7 +21,7 @@ public partial class InstalledViewModel
 
         AppServices.ModNotes.Set(mod.Name, text);
         RefreshNotes();
-        ApplyFilter();
+        ApplyFilter(keepPlace: true);
         StatusMessage = Text(text.Length == 0 ? Strings.Installed_NoteClearedFormat : Strings.Installed_NoteSavedFormat, mod.DisplayTitle);
     }
 }

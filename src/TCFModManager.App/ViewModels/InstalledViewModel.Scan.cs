@@ -4,6 +4,7 @@ using TCFModManager.App.Services;
 using TCFModManager.App.Views;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -171,14 +172,14 @@ public partial class InstalledViewModel
     {
         var firstScan = !_hasScanned;
         _hasScanned = true;
+        _scanNumber++;
 
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath))
         {
             _all = [];
             _fingerprint = null;
-            ApplyFilter();
-            RefreshActiveView(CurrentPage);
+            RefreshResults();
             StatusMessage = AppMessages.NoSptInstallFolder;
             if (firstScan)
             {
@@ -367,8 +368,7 @@ public partial class InstalledViewModel
             if (mixed.Count > 0)
                 AppLog.Warn("Installed", $"present in both an enabled and a disabled folder: {string.Join(", ", mixed)}");
 
-            ApplyFilter();
-            RefreshActiveView(CurrentPage);
+            RefreshResults();
             timer.Lap("view");
             AppLog.Debug("Installed", $"rescan: {timer}");
             if (firstScan)
@@ -395,13 +395,27 @@ public partial class InstalledViewModel
 
         // Asked after the cards are on screen, so the page never waits on sp-mod. A changed answer
         // rescans (the Changed subscription above); the same answer does nothing.
-        _ = RefreshHeldBackAsync();
-        _ = RefreshListedDependenciesAsync();
+        _ = UntilAnsweredAsync(RefreshHeldBackAsync);
+        _ = UntilAnsweredAsync(RefreshListedDependenciesAsync);
         _ = RefreshLeftoversAsync();
     }
 
+    private int _scanNumber;
+
+    // Asks sp-mod again after each wait it asked for, until it answers or a newer scan asks instead.
+    private async Task UntilAnsweredAsync(Func<Task<TimeSpan?>> ask)
+    {
+        var scan = _scanNumber;
+
+        for (var asked = 1; await ask() is { } wait && asked <= SpModRateLimit.MaxRetries; asked++)
+        {
+            await Task.Delay(wait);
+            if (scan != _scanNumber) return;
+        }
+    }
+
     // OPEN-12 F11: which of the installed mods' updates sp-mod holds back - see HeldBackUpdates.
-    private Task RefreshHeldBackAsync()
+    private Task<TimeSpan?> RefreshHeldBackAsync()
     {
         var installed = _all
             .Where(c => c is { IsAddon: false, ModId: > 0 } && !string.IsNullOrWhiteSpace(c.InstalledVersion))

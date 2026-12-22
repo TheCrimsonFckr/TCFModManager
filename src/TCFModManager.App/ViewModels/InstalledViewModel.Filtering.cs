@@ -5,7 +5,14 @@ namespace TCFModManager.App.ViewModels;
 
 public partial class InstalledViewModel
 {
-    private void ApplyFilter()
+    // The filter again over mods that changed: the page, or for Endless the number of cards, stays.
+    private void RefreshResults()
+    {
+        ApplyFilter(keepPlace: true);
+        RefreshActiveView(CurrentPage);
+    }
+
+    private void ApplyFilter(bool keepPlace = false)
     {
         var query = SearchText.Trim();
 
@@ -83,7 +90,7 @@ public partial class InstalledViewModel
         _cardsDirty = _listDirty = _sectionsDirty = true;
 
         TotalPages = IsEndless ? 1 : Math.Max(1, (int)Math.Ceiling(_filtered.Count / (double)PageSize));
-        _endlessShown = EndlessStep;
+        if (!keepPlace) _endlessShown = EndlessStep;
 
         // The button names the number it would select, so narrowing the filter has to re-label it -
         // and re-decide whether everything it now matches is already ticked.

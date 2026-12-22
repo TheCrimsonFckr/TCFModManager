@@ -8,11 +8,16 @@ namespace TCFModManager.Core.SpModApi;
 //
 public static class SpModRateLimit
 {
-    private const int MaxRetries = 3;
+    public const int MaxRetries = 3;
 
     // sp-mod's Retry-After is honoured up to this; the window's Cancel is the way out of a long one.
     private static readonly TimeSpan MaxWait = TimeSpan.FromSeconds(90);
     private static readonly TimeSpan DefaultWait = TimeSpan.FromSeconds(20);
+
+    public static TimeSpan WaitFor(SpModApiRateLimitedException ex) =>
+        ex.RetryAfter is { } after && after > TimeSpan.Zero
+            ? (after < MaxWait ? after : MaxWait)
+            : DefaultWait;
 
     public static async Task<T> RetryingAsync<T>(
         Func<Task<T>> call, string source, CancellationToken ct, IProgress<TimeSpan>? waiting = null)
@@ -25,9 +30,7 @@ public static class SpModRateLimit
             }
             catch (SpModApiRateLimitedException ex) when (attempt < MaxRetries)
             {
-                var wait = ex.RetryAfter is { } after && after > TimeSpan.Zero
-                    ? (after < MaxWait ? after : MaxWait)
-                    : DefaultWait;
+                var wait = WaitFor(ex);
                 AppLog.Warn(source, $"rate limited by sp-mod, waiting {wait.TotalSeconds:0}s");
                 waiting?.Report(wait);
                 await Task.Delay(wait, ct).ConfigureAwait(false);

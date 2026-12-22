@@ -36,12 +36,13 @@ public sealed class ListedDependencies
 
     //
     // Asks sp-mod about the installed mod versions with no list yet, or whose listing changed since
-    // theirs was read. True when something new was stored.
+    // theirs was read. Learned when something new was stored; Limited is how long to wait before
+    // asking about the rest when sp-mod was rate limiting.
     //
-    public async Task<bool> RefreshAsync(IReadOnlyCollection<InstalledMod> scanned)
+    public async Task<(bool Learned, TimeSpan? Limited)> RefreshAsync(IReadOnlyCollection<InstalledMod> scanned)
     {
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
-        if (string.IsNullOrWhiteSpace(sptVersion)) return false;
+        if (string.IsNullOrWhiteSpace(sptVersion)) return (false, null);
 
         await _refreshing.WaitAsync();
         try
@@ -68,9 +69,10 @@ public sealed class ListedDependencies
                 due.Add((key, $"{Identifier(mod)}:{version}"));
             }
 
-            if (due.Count == 0) return false;
+            if (due.Count == 0) return (false, null);
 
             var learned = new Dictionary<string, ListedDependencyStore.Entry>(StringComparer.OrdinalIgnoreCase);
+            TimeSpan? limited = null;
 
             foreach (var batch in due.Chunk(BatchSize))
             {
@@ -84,6 +86,7 @@ public sealed class ListedDependencies
                 catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
                 {
                     AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists for {batch.Length} mod(s): {ex.Message}");
+                    if (ex is SpModApiRateLimitedException rate) limited = SpModRateLimit.WaitFor(rate);
                     break;
                 }
 
@@ -102,7 +105,7 @@ public sealed class ListedDependencies
                 }
             }
 
-            if (learned.Count == 0) return false;
+            if (learned.Count == 0) return (false, limited);
 
             Dictionary<string, ListedDependencyStore.Entry> snapshot;
             lock (_lock)
@@ -116,12 +119,12 @@ public sealed class ListedDependencies
             AppLog.Info("Dependencies",
                 $"read sp-mod's dependency lists for {learned.Count} mod version(s), {learned.Values.Count(e => e.Dependencies.Count > 0)} list some");
 
-            return true;
+            return (true, limited);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
         {
             AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists: {ex.Message}");
-            return false;
+            return (false, null);
         }
         finally
         {

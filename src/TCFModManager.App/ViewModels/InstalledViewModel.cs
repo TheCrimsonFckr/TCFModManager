@@ -177,12 +177,12 @@ public partial class InstalledViewModel : LocalizedViewModel
         AppServices.Followed.Changed += (_, _) =>
         {
             foreach (var card in _all) card.RefreshFollowed();
-            if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
+            if (IsOn(ModAttributeFilter.ByFollowedAuthors)) RefreshResults();
         };
         AppServices.FollowedMods.Changed += (_, _) =>
         {
             foreach (var card in _all) card.RefreshFollowed();
-            if (IsOn(ModAttributeFilter.FollowedMods)) AutoApplyFilter();
+            if (IsOn(ModAttributeFilter.FollowedMods)) RefreshResults();
         };
 
         AppServices.ModCache.CatalogChanged += async (_, _) =>

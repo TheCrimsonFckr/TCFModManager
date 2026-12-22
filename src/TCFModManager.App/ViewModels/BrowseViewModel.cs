@@ -114,7 +114,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         AppServices.Followed.Changed += (_, _) =>
         {
             foreach (var card in Results) card.RefreshFollowed();
-            if (IsOn(ModAttributeFilter.ByFollowedAuthors)) AutoApplyFilter();
+            if (IsOn(ModAttributeFilter.ByFollowedAuthors)) RefreshResults();
         };
 
         // OPEN-87 Part D: the same for followed mods, and the Follow item on every card's menu.
@@ -126,19 +126,13 @@ public partial class BrowseViewModel : LocalizedViewModel
         AppServices.FollowedMods.Changed += (_, _) =>
         {
             foreach (var card in Results) card.RefreshFollowed();
-            if (IsOn(ModAttributeFilter.FollowedMods)) AutoApplyFilter();
+            if (IsOn(ModAttributeFilter.FollowedMods)) RefreshResults();
         };
-        AppServices.Ignored.Changed += (_, _) => ShowIgnoredChange();
+        AppServices.Ignored.Changed += (_, _) => RefreshResults();
 
         // The addon catalog usually settles after the first page has already rendered, so the
         // "N addons" badges are redrawn once it does rather than waiting for a page change.
-        AppServices.Addons.AddonsChanged += (_, _) =>
-        {
-            if (!HasLoadedResults) return;
-            var page = CurrentPage;
-            ApplyFilter();
-            if (page > 1) GoToPage(page);
-        };
+        AppServices.Addons.AddonsChanged += (_, _) => RefreshResults();
 
         // Last, so every filter the dropdown labels read is in place.
         FilterPins = new PinnedFilterSections<BrowseFilterSection>(
