@@ -288,10 +288,10 @@ public static class ModAssemblyMetadata
 
     //
     // Decodes a [BepInDependency] into its GUID and hardness. BepInEx has two constructors:
-    // (string guid, DependencyFlags flags) and (string guid, string minimumVersion) - the second is
-    // always a hard dependency, and its minimum version becomes a ">=" range. Which one was used is
-    // read from the constructor's own signature, since the value blob alone can't tell an enum from
-    // a string.
+    // (string guid, DependencyFlags flags) and (string guid, string version) - the second is always
+    // a hard dependency. Its version is a minimum on BepInEx 5, which becomes a ">=" range, and
+    // already a range on BepInEx 6 (assembly BepInEx.Core). Which one was used is read from the
+    // constructor's own signature, since the value blob alone can't tell an enum from a string.
     //
     private static ModDependencyRef? TryDecodeDependency(MetadataReader reader, CustomAttribute attribute)
     {
@@ -306,17 +306,26 @@ public static class ModAssemblyMetadata
         return SecondParameter(reader, memberRef) switch
         {
             SecondParameterKind.Enum => new ModDependencyRef(guid, (blobReader.ReadInt32() & SoftDependencyFlag) != 0),
-            SecondParameterKind.String => new ModDependencyRef(guid, false, MinimumVersionRange(ref blobReader)),
+            SecondParameterKind.String => new ModDependencyRef(guid, false, VersionRange(ref blobReader, IsFromBepInEx6(reader, memberRef))),
             _ => new ModDependencyRef(guid, false),
         };
     }
 
-    private static string? MinimumVersionRange(ref BlobReader blobReader)
+    private static bool IsFromBepInEx6(MetadataReader reader, MemberReference memberRef)
+    {
+        if (memberRef.Parent.Kind != HandleKind.TypeReference) return false;
+
+        var scope = reader.GetTypeReference((TypeReferenceHandle)memberRef.Parent).ResolutionScope;
+        return scope.Kind == HandleKind.AssemblyReference
+            && reader.GetString(reader.GetAssemblyReference((AssemblyReferenceHandle)scope).Name) == "BepInEx.Core";
+    }
+
+    private static string? VersionRange(ref BlobReader blobReader, bool isRange)
     {
         try
         {
-            var minimum = NullIfBlank(blobReader.ReadSerializedString());
-            return minimum is null ? null : ">=" + minimum;
+            var version = NullIfBlank(blobReader.ReadSerializedString());
+            return version is null || isRange ? version : ">=" + version;
         }
         catch (BadImageFormatException)
         {

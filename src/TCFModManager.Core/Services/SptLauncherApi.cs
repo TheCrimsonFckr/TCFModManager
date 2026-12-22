@@ -22,6 +22,8 @@ namespace TCFModManager.Core.Services;
 //   - Answers are { "Response": ... } (plus "Profiles" after register, remove and wipe), the
 //     profile objects in them lower-case ("username", "profileId"...).
 //   - Requests that carry a body are PUTs.
+//   - SPT 5.0 shuffles its other routes' answers for the game, Fika's among them, unless the request
+//     carries "responsecompressed: 0" - then they come as plain JSON, on 4.0 and 4.1 too.
 //
 public sealed class SptLauncherApi : IDisposable
 {
@@ -167,13 +169,13 @@ public sealed class SptLauncherApi : IDisposable
 
     // OPEN-81 S1: each connected Fika headless by its profile id, with its EHeadlessStatus number.
     public async Task<IReadOnlyDictionary<string, int>> FikaHeadlessesAsync(CancellationToken ct = default) =>
-        (await GetAsync<FikaHeadlessesAnswer>(FikaHeadlessesPath, ct).ConfigureAwait(false))?.Headlesses?
+        (await GetPlainAsync<FikaHeadlessesAnswer>(FikaHeadlessesPath, ct).ConfigureAwait(false))?.Headlesses?
             .ToDictionary(h => h.Key, h => h.Value?.State ?? 0, StringComparer.OrdinalIgnoreCase)
         ?? new Dictionary<string, int>();
 
     // OPEN-87 S1: everyone connected to a Fika server and what they are doing. A bare list, not wrapped.
     public async Task<IReadOnlyList<FikaPresence>> FikaPresenceAsync(CancellationToken ct = default) =>
-        (await GetAsync<List<FikaPresence>>(FikaPresencePath, ct).ConfigureAwait(false)) is { } players
+        (await GetPlainAsync<List<FikaPresence>>(FikaPresencePath, ct).ConfigureAwait(false)) is { } players
             ? [.. players.Where(p => p is not null)]
             : throw new JsonException("no presence list");
 
@@ -216,6 +218,14 @@ public sealed class SptLauncherApi : IDisposable
     private async Task<T?> GetAsync<T>(string path, CancellationToken ct)
     {
         using var response = await _http.GetAsync(path, ct).ConfigureAwait(false);
+        return Read<T>(await response.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false));
+    }
+
+    private async Task<T?> GetPlainAsync<T>(string path, CancellationToken ct)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        request.Headers.Add("responsecompressed", "0");
+        using var response = await _http.SendAsync(request, ct).ConfigureAwait(false);
         return Read<T>(await response.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false));
     }
 

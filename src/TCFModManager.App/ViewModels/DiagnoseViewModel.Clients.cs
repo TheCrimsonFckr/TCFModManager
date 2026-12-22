@@ -64,8 +64,14 @@ public sealed partial class DiagnoseViewModel
             var checks = await Task.Run(() =>
             {
                 var gameRoot = SptInstallationService.ToGameRoot(installPath) ?? installPath;
-                return ClientLoadCheck.Run(gameRoot, installPath, InstalledScan.Run(installPath));
+                return ClientLoadCheck.CanRun(gameRoot) ? ClientLoadCheck.Run(gameRoot, installPath, InstalledScan.Run(installPath)) : null;
             });
+
+            if (checks is null)
+            {
+                ClientCheckStatus = Strings.ClientCheck_NeedsGameStart;
+                return;
+            }
 
             AppLog.Info("ClientCheck", $"{checks.Count} client mod(s) with findings in {clock.ElapsedMilliseconds}ms: "
                 + string.Join("; ", checks.Select(c => $"{c.Mod?.Name ?? Path.GetFileName(c.File)} x{c.Findings.Count}")));
@@ -118,6 +124,8 @@ public sealed partial class DiagnoseViewModel
             ClientLoadProblem.MissingMember => T(Strings.ClientCheck_MissingMemberFormat, f.Type + "." + f.Member, f.Assembly),
             ClientLoadProblem.PatchTargetMissing => T(Strings.ClientCheck_PatchTargetFormat, f.Member is { } m ? f.Type + "." + m : f.Type),
             ClientLoadProblem.DependencyOff => T(Strings.ClientCheck_DependencyOffFormat, f.Member, f.Type),
+            ClientLoadProblem.ForBepInEx5 => Strings.ClientCheck_ForBepInEx5,
+            ClientLoadProblem.ForBepInEx6 => Strings.ClientCheck_ForBepInEx6,
             _ => T(Strings.ClientCheck_DependencyMissingFormat, f.Type),
         };
     }

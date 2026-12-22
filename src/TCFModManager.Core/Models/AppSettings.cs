@@ -112,7 +112,7 @@ public sealed class AppSettings
     //
     // OPEN-12 F20, experimental: the Play page's Play card starts the game itself - server, profile,
     // the launcher's checks, patches and bundles - instead of opening SPT's launcher
-    // (SptDirectLaunch). Off by default (R2); only used on SPT 4.1.3 and later in 4.1.
+    // (SptDirectLaunch). Off by default (R2); only used on SPT 4.1.3 and later in 4.1, and on 5.0.
     //
     public bool DirectLaunch { get; set; }
 

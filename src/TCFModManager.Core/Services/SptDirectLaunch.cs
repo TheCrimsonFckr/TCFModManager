@@ -9,8 +9,8 @@ public enum DirectLaunchSupport
     // An SPT version whose launcher steps were read and are what this does.
     Supported,
 
-    // A later 4.1 release than the ones read. Allowed, and said so: within 4.1 the steps were the
-    // same from 4.1.3 to 4.1.6, but a patch release has added one before (bundles, in 4.1.3).
+    // A later release than the ones read, on a line that was (4.1, 5.0). Allowed, and said so: the
+    // steps rarely change within a line, but a patch release has added one before (bundles, in 4.1.3).
     NewerUntested,
 
     // Anything else - 4.0 runs an ownership check this will not stand in for, 4.1.0-4.1.2 have no
@@ -41,10 +41,11 @@ public enum DirectLaunchProblem
     // The server did not answer one of the launcher routes. Carries Error.
     ServerUnreachable,
 
-    // BepInEx\plugins\spt\spt-core.dll is not there.
+    // SPT's core plugin is not there. Carries Detail (its path in the game folder).
     CoreDllMissing,
 
-    // The server and spt-core.dll are different SPT versions. Carries ServerVersion, DllVersion.
+    // The server and SPT's core plugin are different SPT versions. Carries Detail (the plugin's file
+    // name), ServerVersion, DllVersion.
     VersionMismatch,
 
     // The server has no profile by that name (it was removed meanwhile).
@@ -58,8 +59,15 @@ public enum DirectLaunchProblem
     // profile, so ticking "wipe" can't help either.
     ProfileInvalid,
 
+    // The same mark from SPT 5.0, which sets a missing mod's content aside itself: there it means
+    // the server could not read the profile at all.
+    ProfileUnreadable,
+
     // SPT's patch folder is missing, or a patch would not apply. Carries Detail, Error.
     PatchFailed,
+
+    // A game file is from another game version than SPT's patch was made for. Carries Detail (the file).
+    WrongGameVersion,
 
     // Some bundles would not download. Carries Detail (how many, and one name).
     BundlesFailed,
@@ -104,17 +112,20 @@ public sealed record DirectLaunchOptions
 //
 // Starting the game the way SPT's launcher does, without opening it.
 //
-// Each step is the 4.1 launcher's (SP-Tushonka/launcher 4.1.6, SPTushonka.Core GameHelper,
-// FilePatcher, BundleHelper and Pages/Profile.razor StartGame), in its order:
+// Each step is the SPT launcher's (SP-Tushonka/launcher 4.1.7 and 5.0.0, SPTushonka.Core GameHelper,
+// FilePatcher, BundleHelper and ProfileView StartGameAsync), in its order. The two differ only in
+// where SPT's core plugin is and in the patches themselves:
 //
-//   1. spt-core.dll's version against the server's (/launcher/v2/version).
+//   1. The core plugin's version against the server's (/launcher/v2/version): plugins\spt\spt-core.dll,
+//      or plugins\sptushonka\SPTushonka.Core.dll on 5.0.
 //   2. The clean-up: BattlEye, Logs, ConsistencyInfo, EscapeFromTarkov_BE.exe, Uninstall.exe,
 //      UnityCrashHandler64.exe and WinPixEventRuntime.dll in the game folder unless the launcher's
 //      ExcludeFromCleanup names them, and EscapeFromTarkov_Data\Plugins\x86_64\hwecho.dll always.
 //   3. The wipe, when asked (/launcher/v2/wipe), and clearing user\sptappdata, when asked.
-//   4. The patches: every *.spt-bak under the game folder put back over the file beside it, then
-//      each SPT_Data\Launcher\Patches\<patch>\**\*.delta applied (HDiffPatch) to that backup,
-//      making it first if there is none.
+//   4. The patches: every *.spt-bak under the game folder put back over the file beside it, except
+//      the files a patch is about to rebuild, then each SPT_Data\Launcher\Patches\<patch>\**\*.delta
+//      applied (HDiffPatch) to that file's backup, making it first if there is none. A backup of
+//      another size than the patch was made from is replaced by the game's file when that one fits.
 //   5. The bundles (/singleplayer/bundles): each one not already in the cache or the mod's own
 //      bundles folder (same size, and same write time or CRC32) is downloaded into
 //      user\cache\bundles\<CRC>\.
@@ -122,9 +133,9 @@ public sealed record DirectLaunchOptions
 //      -config={'BackendUrl':'https://<ip:port>','Version':'live','MatchingVersion':'live'}
 //
 // Where this differs from the launcher, on purpose:
-//   - A version mismatch STOPS here. The 4.1.6 launcher logs it and starts anyway (its check
-//     returns "no mismatch" on that path), and a game whose core plugin is another SPT version
-//     than its server does not work.
+//   - A version mismatch STOPS here. The launcher logs it and starts anyway (its check returns
+//     "no mismatch" on that path), and a game whose core plugin is another SPT version than its
+//     server does not work.
 //   - The last game session's Logs folder is copied aside before it is deleted (KeepGameLogsIn).
 //   - A patch is written to a new file and moved over the target, so a failure leaves the file as
 //     it was rather than half written.
@@ -132,7 +143,10 @@ public sealed record DirectLaunchOptions
 //
 public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, SptLauncherApi api)
 {
-    public const string TestedUpTo = "4.1.7";
+    // The newest release read on each line.
+    private static readonly SemanticVersion[] Tested = [new(4, 1, 7, null), new(5, 0, 0, null)];
+
+    private static readonly SemanticVersion FirstWithBundles = new(4, 1, 3, null);
 
     private const string GameExe = "EscapeFromTarkov.exe";
 
@@ -150,13 +164,18 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
     // Never excluded, as in the launcher.
     private static readonly string HwechoDll = Path.Combine("EscapeFromTarkov_Data", "Plugins", "x86_64", "hwecho.dll");
 
-    private static readonly string CoreDll = Path.Combine("BepInEx", "plugins", "spt", "spt-core.dll");
+    private static readonly string CoreDll4 = Path.Combine("BepInEx", "plugins", "spt", "spt-core.dll");
+
+    private static readonly string CoreDll5 = Path.Combine("BepInEx", "plugins", "sptushonka", "SPTushonka.Core.dll");
 
     private const int BundleDownloads = 8;
     private const int BundleAttempts = 3;
 
     /// <summary>Applies one HDiffPatch delta: (delta, source, target). Replaceable for tests.</summary>
     public Func<string, string, string, CancellationToken, Task> ApplyPatch { get; init; } = HDiffApply;
+
+    /// <summary>The size of the file a delta was made from. Replaceable for tests.</summary>
+    public Func<string, long> PatchSourceSize { get; init; } = SharpHDiffPatch.Core.HDiffPatch.GetHDiffOldSize;
 
     /// <summary>Starts the game process. Replaceable for tests.</summary>
     public Action<ProcessStartInfo> StartProcess { get; init; } = info => Process.Start(info)?.Dispose();
@@ -167,14 +186,20 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
 
     public static DirectLaunchSupport Support(string? sptVersion)
     {
-        if (!SemanticVersion.TryParse(sptVersion, out var v)) return DirectLaunchSupport.Unsupported;
-        var version = v.Value;
+        if (!SemanticVersion.TryParse(sptVersion, out var version) || version.Value.CompareTo(FirstWithBundles) < 0
+            || TestedOnLineOf(version.Value) is not { } tested) return DirectLaunchSupport.Unsupported;
 
-        if (version.Major != 4 || version.Minor != 1 || version.Patch < 3) return DirectLaunchSupport.Unsupported;
-
-        SemanticVersion.TryParse(TestedUpTo, out var tested);
-        return version.CompareTo(tested!.Value) <= 0 ? DirectLaunchSupport.Supported : DirectLaunchSupport.NewerUntested;
+        return version.Value.CompareTo(tested) <= 0 ? DirectLaunchSupport.Supported : DirectLaunchSupport.NewerUntested;
     }
+
+    /// <summary>The newest release checked on this version's line, or null for a line that wasn't.</summary>
+    public static string? TestedUpTo(string? sptVersion) =>
+        SemanticVersion.TryParse(sptVersion, out var version) && TestedOnLineOf(version.Value) is { } tested
+            ? $"{tested.Major}.{tested.Minor}.{tested.Patch}"
+            : null;
+
+    private static SemanticVersion? TestedOnLineOf(SemanticVersion version) =>
+        Tested.Where(t => t.Major == version.Major && t.Minor == version.Minor).Select(t => (SemanticVersion?)t).FirstOrDefault();
 
     //
     // ip:port from the server's http.json: its "ip" when that is a real address (a Fika host often
@@ -242,7 +267,8 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
         try
         {
             progress?.Report(new DirectLaunchProgress(DirectLaunchStage.CheckingVersion));
-            if (await CheckVersionAsync(ct).ConfigureAwait(false) is { } versionProblem) return versionProblem;
+            var (server, versionProblem) = await CheckVersionAsync(ct).ConfigureAwait(false);
+            if (versionProblem is not null) return versionProblem;
 
             if (!await api.LoginAsync(profile.Username, ct).ConfigureAwait(false))
                 return new DirectLaunchResult { Problem = DirectLaunchProblem.NoSuchProfile };
@@ -254,7 +280,7 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
             if ((current ?? profile).Invalid)
             {
                 AppLog.Warn("DirectLaunch", $"{profile.Username} is marked invalid by the server - not started");
-                return new DirectLaunchResult { Problem = DirectLaunchProblem.ProfileInvalid };
+                return new DirectLaunchResult { Problem = server?.Major >= 5 ? DirectLaunchProblem.ProfileUnreadable : DirectLaunchProblem.ProfileInvalid };
             }
 
             progress?.Report(new DirectLaunchProgress(DirectLaunchStage.CleaningUp));
@@ -296,28 +322,31 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
 
     // ---- 1. versions -------------------------------------------------------------------------
 
-    private async Task<DirectLaunchResult?> CheckVersionAsync(CancellationToken ct)
+    private async Task<(SemanticVersion? Server, DirectLaunchResult? Problem)> CheckVersionAsync(CancellationToken ct)
     {
-        var dllPath = Path.Combine(GameRoot, CoreDll);
-        if (!File.Exists(dllPath)) return new DirectLaunchResult { Problem = DirectLaunchProblem.CoreDllMissing };
-
         var tag = await api.VersionAsync(ct).ConfigureAwait(false) ?? "";
         var serverText = tag.Split('-')[0].Trim();
+        SemanticVersion.TryParse(serverText, out var server);
+
+        var coreDll = server?.Major >= 5 ? CoreDll5 : CoreDll4;
+        var dllPath = Path.Combine(GameRoot, coreDll);
+        if (!File.Exists(dllPath)) return (server, new DirectLaunchResult { Problem = DirectLaunchProblem.CoreDllMissing, Detail = coreDll });
 
         var info = FileVersionInfo.GetVersionInfo(dllPath);
+        var dllName = Path.GetFileName(coreDll);
         var dllText = $"{info.FileMajorPart}.{info.FileMinorPart}.{info.FileBuildPart}";
-        AppLog.Info("DirectLaunch", $"server {tag}, spt-core.dll {dllText}");
+        AppLog.Info("DirectLaunch", $"server {tag}, {dllName} {dllText}");
 
-        // A locally built spt-core.dll is versioned 1.x - the launcher lets that through, and so does this.
-        if (info.FileMajorPart == 1) return null;
+        // A locally built core plugin is versioned 1.x - the launcher lets that through, and so does this.
+        if (info.FileMajorPart == 1) return (server, null);
 
-        if (!SemanticVersion.TryParse(serverText, out var server) || !SemanticVersion.TryParse(dllText, out var dll)
-            || server.Value.Major != dll.Value.Major || server.Value.Minor != dll.Value.Minor || server.Value.Patch != dll.Value.Patch)
+        if (server is not { } s || !SemanticVersion.TryParse(dllText, out var dll)
+            || s.Major != dll.Value.Major || s.Minor != dll.Value.Minor || s.Patch != dll.Value.Patch)
         {
-            return new DirectLaunchResult { Problem = DirectLaunchProblem.VersionMismatch, ServerVersion = serverText, DllVersion = dllText };
+            return (server, new DirectLaunchResult { Problem = DirectLaunchProblem.VersionMismatch, Detail = dllName, ServerVersion = serverText, DllVersion = dllText });
         }
 
-        return null;
+        return (server, null);
     }
 
     // ---- 2. clean-up ---------------------------------------------------------------------------
@@ -444,7 +473,14 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
         if (!Directory.Exists(patches))
             return new DirectLaunchResult { Problem = DirectLaunchProblem.PatchFailed, Detail = patches };
 
-        // Everything back to the game's own files first, as the launcher does on every start.
+        var deltas = Directory.EnumerateDirectories(patches).Order(StringComparer.OrdinalIgnoreCase)
+            .SelectMany(patch => Directory.EnumerateFiles(patch, "*.delta", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase)
+                .Select(delta => (Delta: delta, Relative: Path.GetRelativePath(patch, delta)[..^".delta".Length])))
+            .Select(d => (d.Delta, d.Relative, Target: Path.GetFullPath(Path.Combine(GameRoot, d.Relative))))
+            .ToList();
+        var rebuilt = deltas.Select(d => d.Target).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        // Everything else back to the game's own files first, as the launcher does on every start.
         foreach (var backup in Directory.EnumerateFiles(GameRoot, "*.spt-bak", new EnumerationOptions
                  {
                      RecurseSubdirectories = true,
@@ -453,6 +489,8 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
                  }))
         {
             var target = backup[..^".spt-bak".Length];
+            if (rebuilt.Contains(Path.GetFullPath(target))) continue;
+
             try
             {
                 if (File.Exists(target)) File.SetAttributes(target, FileAttributes.Normal);
@@ -464,38 +502,54 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
             }
         }
 
-        foreach (var patch in Directory.EnumerateDirectories(patches).Order(StringComparer.OrdinalIgnoreCase))
+        foreach (var (delta, relative, target) in deltas)
         {
-            foreach (var delta in Directory.EnumerateFiles(patch, "*.delta", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
+            if (!IsSafelyInside(target, GameRoot))
+                return new DirectLaunchResult { Problem = DirectLaunchProblem.PatchFailed, Detail = relative };
+
+            var backup = target + ".spt-bak";
+            var written = target + ".spt-new";
+            try
             {
-                var relative = Path.GetRelativePath(patch, delta)[..^".delta".Length];
-                var target = Path.GetFullPath(Path.Combine(GameRoot, relative));
-                if (!IsSafelyInside(target, GameRoot))
-                    return new DirectLaunchResult { Problem = DirectLaunchProblem.PatchFailed, Detail = relative };
+                if (File.Exists(target)) File.SetAttributes(target, FileAttributes.Normal);
 
-                var backup = target + ".spt-bak";
-                var written = target + ".spt-new";
-                try
+                var expected = PatchSourceSize(delta);
+                if (!File.Exists(backup))
                 {
-                    if (!File.Exists(backup)) File.Copy(target, backup);
-                    if (File.Exists(written)) File.Delete(written);
-
-                    await ApplyPatch(delta, backup, written, ct).ConfigureAwait(false);
-
-                    File.Move(written, target, overwrite: true);
-                    AppLog.Info("DirectLaunch", $"patched {relative}");
+                    File.Copy(target, backup);
                 }
-                catch (Exception ex) when (ex is not OperationCanceledException)
+                else if (SizeOf(backup) != expected && SizeOf(target) == expected)
                 {
-                    try { if (File.Exists(written)) File.Delete(written); } catch (IOException) { } catch (UnauthorizedAccessException) { }
-                    AppLog.Error("DirectLaunch", $"couldn't patch {relative}", ex);
-                    return new DirectLaunchResult { Problem = DirectLaunchProblem.PatchFailed, Detail = relative, Error = ex };
+                    AppLog.Warn("DirectLaunch", $"{relative}.spt-bak is from another game version - replacing it with the game's file");
+                    File.SetAttributes(backup, FileAttributes.Normal);
+                    File.Copy(target, backup, overwrite: true);
                 }
+
+                if (SizeOf(backup) is var size && size != expected)
+                {
+                    AppLog.Warn("DirectLaunch", $"{relative} is {size} bytes, but SPT's patch is for one of {expected}");
+                    return new DirectLaunchResult { Problem = DirectLaunchProblem.WrongGameVersion, Detail = relative };
+                }
+
+                if (File.Exists(written)) File.Delete(written);
+
+                await ApplyPatch(delta, backup, written, ct).ConfigureAwait(false);
+
+                File.Move(written, target, overwrite: true);
+                AppLog.Info("DirectLaunch", $"patched {relative}");
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                try { if (File.Exists(written)) File.Delete(written); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                AppLog.Error("DirectLaunch", $"couldn't patch {relative}", ex);
+                return new DirectLaunchResult { Problem = DirectLaunchProblem.PatchFailed, Detail = relative, Error = ex };
             }
         }
 
         return null;
     }
+
+    private static long SizeOf(string path) => new FileInfo(path).Length;
 
     private static Task HDiffApply(string delta, string source, string target, CancellationToken ct)
     {

@@ -244,6 +244,24 @@ public sealed class ModAssemblyMetadataTests : IDisposable
         Assert.Null(metadata.HomePageDescription);
     }
 
+    // BepInEx 6 takes a version range where BepInEx 5 takes a minimum version.
+    [Theory]
+    [InlineData("BepInEx", "2.1.0", ">=2.1.0")]
+    [InlineData("BepInEx.Core", "~2.1.0", "~2.1.0")]
+    [InlineData("BepInEx.Core", ">=2.1.0 <3.0.0", ">=2.1.0 <3.0.0")]
+    public void ReadPlugin_ADependencysVersion_IsAMinimumOnBepInEx5AndARangeOn6(string bepInEx, string written, string expected)
+    {
+        var dll = new ModMetadataFixture(Kind.Plain, bepInEx)
+            .Plugin("com.example.mod", "Example", "1.0.0")
+            .Dependency("com.example.library", written)
+            .Write(_dir);
+
+        var plugin = ModAssemblyMetadata.ReadPlugin(dll);
+
+        Assert.Equal("com.example.mod", plugin.Guid);
+        Assert.Equal(new ModDependencyRef("com.example.library", false, expected), Assert.Single(plugin.Dependencies));
+    }
+
     [Fact]
     public void ReadServer_NoMetadataType_IsNull()
     {

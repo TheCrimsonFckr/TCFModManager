@@ -44,7 +44,8 @@ internal sealed class ModMetadataFixture
     private FieldDefinitionHandle? _firstField;
     private MethodDefinitionHandle? _firstMethod;
 
-    public ModMetadataFixture(Kind kind)
+    // bepInEx: the assembly the attributes come from - BepInEx on 5, BepInEx.Core on 6.
+    public ModMetadataFixture(Kind kind, string bepInEx = "BepInEx")
     {
         _kind = kind;
         _bodies = new MethodBodyStreamEncoder(_ilStream);
@@ -57,7 +58,7 @@ internal sealed class ModMetadataFixture
         var collections = AssemblyReference("System.Collections");
         var spt = AssemblyReference("SPTarkov.Server.Core");
         var semver = AssemblyReference("SemanticVersioning");
-        _bepInEx = AssemblyReference("BepInEx");
+        _bepInEx = AssemblyReference(bepInEx);
 
         _object = TypeReference(runtime, "System", "Object");
         _version = TypeReference(semver, "SemanticVersioning", "Version");
@@ -165,7 +166,7 @@ internal sealed class ModMetadataFixture
         return this;
     }
 
-    // [BepInDependency(guid, minimumVersion)]
+    // [BepInDependency(guid, minimumVersion)], a version range on BepInEx 6.
     public ModMetadataFixture Dependency(string guid, string minimumVersion)
     {
         var dependency = TypeReference(_bepInEx, "BepInEx", "BepInDependency");

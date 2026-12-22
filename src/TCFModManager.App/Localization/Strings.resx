@@ -9984,7 +9984,7 @@ See Dependencies and Conflicts.</value>
     <value>No profiles yet - make one with New profile under ...</value>
   </data>
   <data name="Play_DirectUnavailableFormat" xml:space="preserve">
-    <value>This install is SPT {0}. The game can be started from here only on SPT 4.1.3 and later in 4.1 - SPT 4.0's launcher runs a game ownership check this app does not stand in for - so use the launcher below.</value>
+    <value>This install is SPT {0}. The game can be started from here only on SPT 4.1.3 and later in 4.1, and on SPT 5.0 - SPT 4.0's launcher runs a game ownership check this app does not stand in for - so use the launcher below.</value>
     <comment>{0} is an SPT version.</comment>
   </data>
   <data name="Play_DirectUntestedFormat" xml:space="preserve">
@@ -10071,7 +10071,7 @@ See Dependencies and Conflicts.</value>
     <comment>{0} is the system's reason.</comment>
   </data>
   <data name="Play_DirectStageChecking" xml:space="preserve">
-    <value>Checking the server and spt-core.dll are the same SPT version...</value>
+    <value>Checking the server and SPT's client files are the same version...</value>
   </data>
   <data name="Play_DirectStageCleaning" xml:space="preserve">
     <value>Cleaning up the game folder...</value>
@@ -10116,12 +10116,13 @@ See Dependencies and Conflicts.</value>
   <data name="Play_DirectNoGame" xml:space="preserve">
     <value>EscapeFromTarkov.exe isn't in your SPT folder.</value>
   </data>
-  <data name="Play_DirectNoCoreDll" xml:space="preserve">
-    <value>BepInEx\plugins\spt\spt-core.dll is missing - SPT's client files aren't all there. Reinstall SPT.</value>
+  <data name="Play_DirectNoCoreDllFormat" xml:space="preserve">
+    <value>{0} is missing - SPT's client files aren't all there. Reinstall SPT.</value>
+    <comment>{0} is a file's path in the game folder.</comment>
   </data>
   <data name="Play_DirectVersionMismatchFormat" xml:space="preserve">
-    <value>The server is SPT {0} but spt-core.dll is {1}, so the game wouldn't work with it. Reinstall SPT so the two match.</value>
-    <comment>{0} and {1} are versions.</comment>
+    <value>The server is SPT {0} but {2} is {1}, so the game wouldn't work with it. Reinstall SPT so the two match.</value>
+    <comment>{0} and {1} are versions, {2} is a file name.</comment>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>The server doesn't have this profile any more. Pick another.</value>
@@ -10132,9 +10133,16 @@ See Dependencies and Conflicts.</value>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
     <value>SPT won't load this profile: it holds items, a trader or clothing from a mod that is no longer installed. Wiping it doesn't help - SPT never saves a wipe of a profile it won't load. Put the mod back, restore a profile backup (Options), or make a new profile. Or keep the profile: Clean up takes out the items and traders, and keeps them until the mod returns. Nothing was started.</value>
   </data>
+  <data name="Play_DirectProfileUnreadable" xml:space="preserve">
+    <value>SPT couldn't load this profile - the server log says why. Wiping it doesn't help: SPT never saves a wipe of a profile it won't load. Restore a profile backup, or make a new profile. Nothing was started.</value>
+  </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>SPT's game patch couldn't be applied ({0}): {1}. Nothing was started; the SPT launcher would hit the same problem - reinstalling SPT usually fixes it.</value>
     <comment>{0} is a file, {1} the reason.</comment>
+  </data>
+  <data name="Play_DirectWrongGameVersionFormat" xml:space="preserve">
+    <value>{0} is from a different game version than this SPT needs, so SPT's patch doesn't fit it. Nothing was started. Reinstall SPT on the game version it was made for.</value>
+    <comment>{0} is a file in the game folder, e.g. GameAssembly.dll.</comment>
   </data>
   <data name="Play_DirectBundlesFailedFormat" xml:space="preserve">
     <value>Mod bundles wouldn't download from the server ({0} of them, for example {1}). Nothing was started.</value>
@@ -10231,13 +10239,13 @@ See Dependencies and Conflicts.</value>
     <value>Adds a Play card to the Profile page that starts the server and the game itself - no SPT launcher window. Off by default.</value>
   </data>
   <data name="Options_DirectLaunchDescription" xml:space="preserve">
-    <value>Play does what the SPT launcher does when you press its Start: starts the server if it isn't running and waits for it, checks the server and spt-core.dll are the same SPT version, cleans up the same files, applies SPT's game patch, fetches any missing mod bundles, and starts the game with the profile you picked. Profiles can be made, wiped and deleted from the Play card's ... menu. The SPT launcher's own settings (files it leaves alone, Clear cache on launch) are followed. The last game sessions' logs are kept for Diagnose logs.</value>
+    <value>Play does what the SPT launcher does when you press its Start: starts the server if it isn't running and waits for it, checks the server and SPT's client files are the same version, cleans up the same files, applies SPT's game patch, fetches any missing mod bundles, and starts the game with the profile you picked. Profiles can be made, wiped and deleted from the Play card's ... menu. The SPT launcher's own settings (files it leaves alone, Clear cache on launch) are followed. The last game sessions' logs are kept for Diagnose logs.</value>
   </data>
   <data name="Options_DirectLaunchWarningTitle" xml:space="preserve">
     <value>Not made by the SPT team</value>
   </data>
   <data name="Options_DirectLaunchWarning" xml:space="preserve">
-    <value>This copies what SPT 4.1's launcher does, read from its source code - it is not made or supported by the SPT team. A future SPT update can change how the game has to be started; the Play card then goes back to the SPT launcher for versions it doesn't know. If the game won't start or acts strangely, switch this off and use the SPT launcher, and say it was started from this app when asking for help. SPT 4.0 is not covered: its launcher runs a game ownership check this app does not stand in for.</value>
+    <value>This copies what the launchers of SPT 4.1 and 5.0 do, read from their source code - it is not made or supported by the SPT team. A future SPT update can change how the game has to be started; the Play card then goes back to the SPT launcher for versions it doesn't know. If the game won't start or acts strangely, switch this off and use the SPT launcher, and say it was started from this app when asking for help. SPT 4.0 is not covered: its launcher runs a game ownership check this app does not stand in for.</value>
   </data>
   <data name="Options_DirectLaunchSupportedFormat" xml:space="preserve">
     <value>This install is SPT {0}: the Play card starts the game from here.</value>
@@ -10248,7 +10256,7 @@ See Dependencies and Conflicts.</value>
     <comment>{0} and {1} are SPT versions.</comment>
   </data>
   <data name="Options_DirectLaunchUnsupportedFormat" xml:space="preserve">
-    <value>This install is SPT {0}: only SPT 4.1.3 and later in 4.1 can be started from here, so the Play card points you at the SPT launcher.</value>
+    <value>This install is SPT {0}: only SPT 4.1.3 and later in 4.1, and SPT 5.0, can be started from here, so the Play card points you at the SPT launcher.</value>
     <comment>{0} is an SPT version.</comment>
   </data>
   <data name="Options_DirectLaunchNoInstall" xml:space="preserve">
@@ -14609,6 +14617,18 @@ The profiles are copied first, and every mod is turned back on at the end. Don't
   <data name="ClientCheck_More_other" xml:space="preserve">
     <value>...and {0} more.</value>
     <comment>After a mod's first lines. {0} = how many more.</comment>
+  </data>
+  <data name="ClientCheck_NeedsGameStart" xml:space="preserve">
+    <value>Start the game once first. On SPT 5.0, the files this check reads are made the first time the game starts.</value>
+    <comment>Status.</comment>
+  </data>
+  <data name="ClientCheck_ForBepInEx5" xml:space="preserve">
+    <value>Built for SPT 4.1 or earlier, so it won't load on this SPT version.</value>
+    <comment>Said of a client mod, on an SPT 5.0 install.</comment>
+  </data>
+  <data name="ClientCheck_ForBepInEx6" xml:space="preserve">
+    <value>Built for SPT 5.0, so it won't load on this SPT version.</value>
+    <comment>Said of a client mod, on an SPT 4.1 or earlier install.</comment>
   </data>
   <data name="ClientCheck_MissingAssemblyFormat" xml:space="preserve">
     <value>Needs {0}, which isn't installed or is turned off.</value>

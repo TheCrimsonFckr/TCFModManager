@@ -2795,12 +2795,14 @@ internal static class Strings
     internal static string Play_DirectErrorFormat => LocalizationService.Get("Play_DirectErrorFormat");
     internal static string Play_DirectFailed => LocalizationService.Get("Play_DirectFailed");
     internal static string Play_DirectNoGame => LocalizationService.Get("Play_DirectNoGame");
-    internal static string Play_DirectNoCoreDll => LocalizationService.Get("Play_DirectNoCoreDll");
+    internal static string Play_DirectNoCoreDllFormat => LocalizationService.Get("Play_DirectNoCoreDllFormat");
     internal static string Play_DirectVersionMismatchFormat => LocalizationService.Get("Play_DirectVersionMismatchFormat");
     internal static string Play_DirectNoSuchProfile => LocalizationService.Get("Play_DirectNoSuchProfile");
     internal static string Play_DirectWipeRefused => LocalizationService.Get("Play_DirectWipeRefused");
     internal static string Play_DirectProfileInvalid => LocalizationService.Get("Play_DirectProfileInvalid");
+    internal static string Play_DirectProfileUnreadable => LocalizationService.Get("Play_DirectProfileUnreadable");
     internal static string Play_DirectPatchFailedFormat => LocalizationService.Get("Play_DirectPatchFailedFormat");
+    internal static string Play_DirectWrongGameVersionFormat => LocalizationService.Get("Play_DirectWrongGameVersionFormat");
     internal static string Play_DirectBundlesFailedFormat => LocalizationService.Get("Play_DirectBundlesFailedFormat");
     internal static string Play_DirectStartFailedFormat => LocalizationService.Get("Play_DirectStartFailedFormat");
     internal static string Play_DirectBackupFailed => LocalizationService.Get("Play_DirectBackupFailed");
@@ -3974,6 +3976,9 @@ internal static class Strings
         LocalizationService.Plural("ClientCheck_Found", count, values);
     internal static string ClientCheck_More(int count, params object?[] values) =>
         LocalizationService.Plural("ClientCheck_More", count, values);
+    internal static string ClientCheck_NeedsGameStart => LocalizationService.Get("ClientCheck_NeedsGameStart");
+    internal static string ClientCheck_ForBepInEx5 => LocalizationService.Get("ClientCheck_ForBepInEx5");
+    internal static string ClientCheck_ForBepInEx6 => LocalizationService.Get("ClientCheck_ForBepInEx6");
     internal static string ClientCheck_MissingAssemblyFormat => LocalizationService.Get("ClientCheck_MissingAssemblyFormat");
     internal static string ClientCheck_MissingTypeFormat => LocalizationService.Get("ClientCheck_MissingTypeFormat");
     internal static string ClientCheck_MissingMemberFormat => LocalizationService.Get("ClientCheck_MissingMemberFormat");

@@ -7920,7 +7920,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Ancora nessun profilo - creane uno con Nuovo profilo sotto ...</value>
   </data>
   <data name="Play_DirectUnavailableFormat" xml:space="preserve">
-    <value>Questa installazione è SPT {0}. Il gioco si può avviare da qui solo da SPT 4.1.3 in poi nella 4.1 - il launcher di SPT 4.0 esegue un controllo di possesso del gioco che questa app non sostituisce - quindi usa il launcher qui sotto.</value>
+    <value>Questa installazione è SPT {0}. Il gioco si può avviare da qui solo da SPT 4.1.3 in poi nella 4.1, e con SPT 5.0 - il launcher di SPT 4.0 esegue un controllo di possesso del gioco che questa app non sostituisce - quindi usa il launcher qui sotto.</value>
   </data>
   <data name="Play_DirectUntestedFormat" xml:space="preserve">
     <value>SPT {0} è più recente della {1} con cui è stato verificato. Se il gioco non parte, usa il launcher di SPT qui sotto.</value>
@@ -7959,7 +7959,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Il server non ha risposto: {0}</value>
   </data>
   <data name="Play_DirectStageChecking" xml:space="preserve">
-    <value>Verifico che il server e spt-core.dll siano della stessa versione di SPT...</value>
+    <value>Verifico che il server e i file client di SPT siano della stessa versione...</value>
   </data>
   <data name="Play_DirectStageCleaning" xml:space="preserve">
     <value>Pulizia della cartella del gioco...</value>
@@ -8000,11 +8000,11 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Play_DirectNoGame" xml:space="preserve">
     <value>EscapeFromTarkov.exe non è nella tua cartella SPT.</value>
   </data>
-  <data name="Play_DirectNoCoreDll" xml:space="preserve">
-    <value>Manca BepInEx\plugins\spt\spt-core.dll - i file client di SPT non sono tutti presenti. Reinstalla SPT.</value>
+  <data name="Play_DirectNoCoreDllFormat" xml:space="preserve">
+    <value>Manca {0} - i file client di SPT non sono tutti presenti. Reinstalla SPT.</value>
   </data>
   <data name="Play_DirectVersionMismatchFormat" xml:space="preserve">
-    <value>Il server è SPT {0} ma spt-core.dll è {1}, quindi il gioco non funzionerebbe. Reinstalla SPT perché coincidano.</value>
+    <value>Il server è SPT {0} ma {2} è {1}, quindi il gioco non funzionerebbe. Reinstalla SPT perché coincidano.</value>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>Il server non ha più questo profilo. Scegline un altro.</value>
@@ -8015,8 +8015,14 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Play_DirectProfileInvalid" xml:space="preserve">
     <value>SPT non carica questo profilo: contiene oggetti, un mercante o abiti di un mod non più installato. Azzerarlo non aiuta - SPT non salva mai l'azzeramento di un profilo che non carica. Rimetti il mod, ripristina un backup del profilo (Opzioni) o crea un nuovo profilo. Oppure tieni il profilo: Pulisci toglie oggetti e mercanti, e li conserva finché il mod non torna. Non è stato avviato nulla.</value>
   </data>
+  <data name="Play_DirectProfileUnreadable" xml:space="preserve">
+    <value>SPT non è riuscito a caricare questo profilo - il log del server dice perché. Azzerarlo non aiuta: SPT non salva mai l'azzeramento di un profilo che non carica. Ripristina un backup del profilo o crea un nuovo profilo. Non è stato avviato nulla.</value>
+  </data>
   <data name="Play_DirectPatchFailedFormat" xml:space="preserve">
     <value>Non è stato possibile applicare la patch di gioco di SPT ({0}): {1}. Non è stato avviato nulla; il launcher di SPT avrebbe lo stesso problema - di solito reinstallare SPT lo risolve.</value>
+  </data>
+  <data name="Play_DirectWrongGameVersionFormat" xml:space="preserve">
+    <value>{0} è di una versione del gioco diversa da quella che serve a questo SPT, quindi la patch di SPT non è adatta. Non è stato avviato nulla. Reinstalla SPT sulla versione del gioco per cui è fatto.</value>
   </data>
   <data name="Play_DirectBundlesFailedFormat" xml:space="preserve">
     <value>Alcuni bundle dei mod non si sono scaricati dal server ({0}, per esempio {1}). Non è stato avviato nulla.</value>
@@ -8106,13 +8112,13 @@ Vedi Dipendenze e conflitti.</value>
     <value>Aggiunge alla pagina Profilo una scheda che avvia da sé il server e il gioco - senza finestra del launcher di SPT. Disattivato di default.</value>
   </data>
   <data name="Options_DirectLaunchDescription" xml:space="preserve">
-    <value>Gioca fa ciò che fa il launcher di SPT quando premi Avvia: avvia il server se non è in esecuzione e lo aspetta, verifica che il server e spt-core.dll siano della stessa versione di SPT, pulisce gli stessi file, applica la patch di gioco di SPT, scarica i bundle dei mod mancanti e avvia il gioco con il profilo scelto. I profili si creano, azzerano ed eliminano dal menu ... della scheda. Le impostazioni del launcher di SPT (file esclusi, Svuota cache all'avvio) vengono rispettate. I log delle ultime sessioni di gioco vengono conservati per Diagnostica log.</value>
+    <value>Gioca fa ciò che fa il launcher di SPT quando premi Avvia: avvia il server se non è in esecuzione e lo aspetta, verifica che il server e i file client di SPT siano della stessa versione, pulisce gli stessi file, applica la patch di gioco di SPT, scarica i bundle dei mod mancanti e avvia il gioco con il profilo scelto. I profili si creano, azzerano ed eliminano dal menu ... della scheda. Le impostazioni del launcher di SPT (file esclusi, Svuota cache all'avvio) vengono rispettate. I log delle ultime sessioni di gioco vengono conservati per Diagnostica log.</value>
   </data>
   <data name="Options_DirectLaunchWarningTitle" xml:space="preserve">
     <value>Non fatto dal team di SPT</value>
   </data>
   <data name="Options_DirectLaunchWarning" xml:space="preserve">
-    <value>Questo riproduce ciò che fa il launcher di SPT 4.1, letto dal suo codice sorgente - non è fatto né supportato dal team di SPT. Un futuro aggiornamento di SPT può cambiare il modo in cui il gioco va avviato; per le versioni che non conosce, la scheda torna al launcher di SPT. Se il gioco non parte o si comporta in modo strano, disattiva questa opzione, usa il launcher di SPT e, quando chiedi aiuto, di' che è stato avviato da questa app. SPT 4.0 non è coperto: il suo launcher esegue un controllo di possesso del gioco che questa app non sostituisce.</value>
+    <value>Questo riproduce ciò che fanno i launcher di SPT 4.1 e 5.0, letto dal loro codice sorgente - non è fatto né supportato dal team di SPT. Un futuro aggiornamento di SPT può cambiare il modo in cui il gioco va avviato; per le versioni che non conosce, la scheda torna al launcher di SPT. Se il gioco non parte o si comporta in modo strano, disattiva questa opzione, usa il launcher di SPT e, quando chiedi aiuto, di' che è stato avviato da questa app. SPT 4.0 non è coperto: il suo launcher esegue un controllo di possesso del gioco che questa app non sostituisce.</value>
   </data>
   <data name="Options_DirectLaunchSupportedFormat" xml:space="preserve">
     <value>Questa installazione è SPT {0}: la scheda avvia il gioco da qui.</value>
@@ -8121,7 +8127,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Questa installazione è SPT {0}, più recente della {1} con cui è stato verificato. La scheda avvia comunque il gioco da qui, ma se fallisce usa il launcher di SPT.</value>
   </data>
   <data name="Options_DirectLaunchUnsupportedFormat" xml:space="preserve">
-    <value>Questa installazione è SPT {0}: solo SPT 4.1.3 e successivi nella 4.1 si possono avviare da qui, quindi la scheda ti rimanda al launcher di SPT.</value>
+    <value>Questa installazione è SPT {0}: solo SPT 4.1.3 e successivi nella 4.1, e SPT 5.0, si possono avviare da qui, quindi la scheda ti rimanda al launcher di SPT.</value>
   </data>
   <data name="Options_DirectLaunchNoInstall" xml:space="preserve">
     <value>Imposta prima la tua cartella SPT.</value>
@@ -11689,6 +11695,15 @@ Prima vengono copiati i profili, e alla fine tutti i mod vengono riattivati. Non
   </data>
   <data name="ClientCheck_More_other" xml:space="preserve">
     <value>...e altri {0}.</value>
+  </data>
+  <data name="ClientCheck_NeedsGameStart" xml:space="preserve">
+    <value>Avvia prima il gioco una volta. Con SPT 5.0 i file che questo controllo legge vengono creati al primo avvio del gioco.</value>
+  </data>
+  <data name="ClientCheck_ForBepInEx5" xml:space="preserve">
+    <value>Fatto per SPT 4.1 o precedente, quindi non si carica con questa versione di SPT.</value>
+  </data>
+  <data name="ClientCheck_ForBepInEx6" xml:space="preserve">
+    <value>Fatto per SPT 5.0, quindi non si carica con questa versione di SPT.</value>
   </data>
   <data name="ClientCheck_MissingAssemblyFormat" xml:space="preserve">
     <value>Richiede {0}, che non è installato o è disattivato.</value>

@@ -32,7 +32,7 @@ When the server's last run logged a problem - it wouldn't start, or it filled it
 > When a problem appears here, it does not mean that this mod is at fault. Check its sp-mod mod page and the Discord before or after removing it.
 
 ## Check client mods
-**Check client mods** reads every client plugin without starting the game. It lists the mods that use a type, method or field the game, BepInEx or your other plugins don't have, or that patch one - usually a mod built for another game or SPT version. It also lists mods that need a mod that's missing or turned off. Each mod gets a card naming what's missing, with **Show in Installed**. Things a patcher adds while the game loads aren't counted as missing.
+**Check client mods** reads every client plugin without starting the game. It lists the mods that use a type, method or field the game, BepInEx or your other plugins don't have, or that patch one - usually a mod built for another game or SPT version. It also lists mods that need a mod that's missing or turned off. Each mod gets a card naming what's missing, with **Show in Installed**. Things a patcher adds while the game loads aren't counted as missing. On SPT 5.0, start the game once before the first check, and again after a game update: the files it reads are made when the game starts.
 
 It reads the plugins, it doesn't run them: a mod that only finds what it changes once the game is running can't be seen this way, so a mod that isn't listed can still be the problem.
 

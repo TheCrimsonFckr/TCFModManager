@@ -25,6 +25,12 @@ public enum ClientLoadProblem
 
     // A [BepInDependency] the plugin can't load without is installed but turned off.
     DependencyOff,
+
+    // The plugin is for BepInEx 5 (SPT 4.1 and earlier) and the install has BepInEx 6.
+    ForBepInEx5,
+
+    // The plugin is for BepInEx 6 (SPT 5.0) and the install has BepInEx 5.
+    ForBepInEx6,
 }
 
 /// <summary>One thing a client plugin uses that the install doesn't have.</summary>
@@ -40,14 +46,32 @@ public sealed record ClientModCheck(InstalledMod? Mod, string File, IReadOnlyLis
 
 //
 // OPEN-54 N27b: a dry load check of the client plugins, with no game start. Each plugin's type and
-// member references are looked up in the game's Managed assemblies, BepInEx's core and the other
-// turned-on plugins and patchers; so are the targets its [HarmonyPatch] attributes name. A plugin
+// member references are looked up in the game's assemblies, BepInEx's core and the other
+// turned-on plugins and patchers; so are the targets its [HarmonyPatch] attributes name. The game's
+// assemblies are EscapeFromTarkov_Data\Managed, or on SPT 5.0 (IL2CPP) BepInEx\interop and dotnet\,
+// never both: a 5.0 folder can still hold an older game's Managed. A plugin
 // built for another game or SPT version shows up here. Patches that find their target by name at
 // runtime don't, and members a patcher adds while the game loads look missing - it narrows, it
 // never clears.
 //
 public static class ClientLoadCheck
 {
+    private const string BepInEx5 = "BepInEx";
+    private const string BepInEx6 = "BepInEx.Core";
+
+    /// <summary>False on SPT 5.0 until the game has been started once: BepInEx makes the interop
+    /// assemblies this reads on that start.</summary>
+    public static bool CanRun(string gameRoot) =>
+        !IsIl2Cpp(gameRoot) || File.Exists(Path.Combine(InteropFolder(gameRoot), "Assembly-CSharp.dll"));
+
+    private static bool IsIl2Cpp(string gameRoot) => File.Exists(Path.Combine(gameRoot, "GameAssembly.dll"));
+
+    private static string InteropFolder(string gameRoot) => Path.Combine(gameRoot, "BepInEx", "interop");
+
+    private static IEnumerable<string> GameAssemblies(string gameRoot) => IsIl2Cpp(gameRoot)
+        ? Dlls(InteropFolder(gameRoot), recurse: false).Concat(Dlls(Path.Combine(gameRoot, "dotnet"), recurse: false))
+        : Dlls(Path.Combine(gameRoot, "EscapeFromTarkov_Data", "Managed"), recurse: false);
+
     // The client mods of an install with anything found, each with its plugins' findings and the
     // dependencies it can't load without that are missing or turned off.
     public static IReadOnlyList<ClientModCheck> Run(string gameRoot, string installPath, IReadOnlyList<InstalledMod> scanned)
@@ -111,7 +135,7 @@ public static class ClientLoadCheck
         var patchers = Dlls(Path.Combine(bepInEx, "patchers"), recurse: true);
 
         var index = new AssemblyIndex();
-        foreach (var dll in Dlls(Path.Combine(gameRoot, "EscapeFromTarkov_Data", "Managed"), recurse: false)
+        foreach (var dll in GameAssemblies(gameRoot)
             .Concat(Dlls(Path.Combine(bepInEx, "core"), recurse: false))
             .Concat(patchers)
             .Concat(plugins))
@@ -166,6 +190,9 @@ public static class ClientLoadCheck
             if (!pe.HasMetadata) return findings;
             var md = pe.GetMetadataReader();
 
+            if (OtherLoader(md, index) is { } loader)
+                return [new ClientLoadFinding(plugin, loader, loader == ClientLoadProblem.ForBepInEx5 ? BepInEx5 : BepInEx6, null, null)];
+
             var missingAssemblies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var handle in md.TypeReferences)
@@ -215,6 +242,15 @@ public static class ClientLoadCheck
         }
 
         return findings.DistinctBy(f => (f.Problem, f.Assembly, f.Type, f.Member)).ToList();
+    }
+
+    private static ClientLoadProblem? OtherLoader(MetadataReader md, AssemblyIndex index)
+    {
+        var references = md.AssemblyReferences.Select(h => md.GetString(md.GetAssemblyReference(h).Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        if (references.Contains(BepInEx5) && !index.HasAssembly(BepInEx5) && index.HasAssembly(BepInEx6)) return ClientLoadProblem.ForBepInEx5;
+        if (references.Contains(BepInEx6) && !index.HasAssembly(BepInEx6) && index.HasAssembly(BepInEx5)) return ClientLoadProblem.ForBepInEx6;
+        return null;
     }
 
     private static IEnumerable<string> Dlls(string folder, bool recurse)

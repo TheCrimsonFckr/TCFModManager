@@ -40,7 +40,7 @@ public sealed partial class PlayProfileItem(SptMiniProfile profile) : Observable
 //
 // OPEN-12 F20, experimental: Play on its own card - the server, the profile, SPT's launcher steps
 // and the game, with SPT's launcher never opened (SptDirectLaunch). Off unless switched on in
-// Options; on an SPT version it was not made for (4.0, 4.1.0-4.1.2, a later line) the card says so
+// Options; on an SPT version it was not made for (4.0, 4.1.0-4.1.2, an unread line) the card says so
 // and the launcher card below works as before.
 //
 public partial class PlayViewModel
@@ -110,7 +110,7 @@ public partial class PlayViewModel
     [ObservableProperty]
     private string? _directLaunchUnavailable;
 
-    // A later 4.1 than the ones read: allowed, and said.
+    // A later release than the ones read on this line: allowed, and said.
     [ObservableProperty]
     private string? _directLaunchUntested;
 
@@ -274,7 +274,7 @@ public partial class PlayViewModel
                 ? Text(Strings.Play_DirectUnavailableFormat, installedVersion)
                 : null;
         DirectLaunchUntested = IsDirectLaunchOn && support == DirectLaunchSupport.NewerUntested
-            ? Text(Strings.Play_DirectUntestedFormat, AppServices.SptEnvironment.InstalledVersion, SptDirectLaunch.TestedUpTo)
+            ? Text(Strings.Play_DirectUntestedFormat, AppServices.SptEnvironment.InstalledVersion, SptDirectLaunch.TestedUpTo(AppServices.SptEnvironment.InstalledVersion))
             : null;
         RefreshListLink();
 
@@ -594,12 +594,14 @@ public partial class PlayViewModel
     {
         DirectLaunchProblem.NoGameExe => Strings.Play_DirectNoGame,
         DirectLaunchProblem.ServerUnreachable => Text(Strings.Play_DirectServerUnreachableFormat, result.Error?.Message),
-        DirectLaunchProblem.CoreDllMissing => Strings.Play_DirectNoCoreDll,
-        DirectLaunchProblem.VersionMismatch => Text(Strings.Play_DirectVersionMismatchFormat, result.ServerVersion, result.DllVersion),
+        DirectLaunchProblem.CoreDllMissing => Text(Strings.Play_DirectNoCoreDllFormat, result.Detail),
+        DirectLaunchProblem.VersionMismatch => Text(Strings.Play_DirectVersionMismatchFormat, result.ServerVersion, result.DllVersion, result.Detail),
         DirectLaunchProblem.NoSuchProfile => Strings.Play_DirectNoSuchProfile,
         DirectLaunchProblem.WipeRefused => Strings.Play_DirectWipeRefused,
         DirectLaunchProblem.ProfileInvalid => Strings.Play_DirectProfileInvalid,
+        DirectLaunchProblem.ProfileUnreadable => Strings.Play_DirectProfileUnreadable,
         DirectLaunchProblem.PatchFailed => Text(Strings.Play_DirectPatchFailedFormat, result.Detail, result.Error?.Message),
+        DirectLaunchProblem.WrongGameVersion => Text(Strings.Play_DirectWrongGameVersionFormat, result.Detail),
         DirectLaunchProblem.BundlesFailed when result.Detail?.Split('|', 2) is [var count, var name] =>
             Text(Strings.Play_DirectBundlesFailedFormat, count, name),
         DirectLaunchProblem.StartFailed => Text(Strings.Play_DirectStartFailedFormat, result.Error?.Message),

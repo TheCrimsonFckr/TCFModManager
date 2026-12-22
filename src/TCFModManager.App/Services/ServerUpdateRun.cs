@@ -192,14 +192,14 @@ public sealed partial class ServerUpdateRun : ObservableObject
                     return;
                 }
 
-                var raid = await RaidStateAsync(installPath);
+                var (raid, unanswered) = await RaidStateAsync(installPath);
                 if (raid == RaidState.None) break;
 
                 if (raid != lastRaid)
                 {
                     AppLog.Info("Install", raid == RaidState.Running
                         ? "stop, install and start again: a raid is running; checking again every minute"
-                        : "stop, install and start again: the server can't say whether a raid is running; waiting, and asking again every minute");
+                        : $"stop, install and start again: the server can't say whether a raid is running ({unanswered}); waiting, and asking again every minute");
                     lastRaid = raid;
                 }
 
@@ -364,7 +364,7 @@ public sealed partial class ServerUpdateRun : ObservableObject
         return Task.Run(() => SptLaunchService.IsGameRunning(installPath, GameCloser.SparesWindowless(settings, installPath)));
     }
 
-    private static async Task<RaidState> RaidStateAsync(string installPath)
+    private static async Task<RaidAnswer> RaidStateAsync(string installPath)
     {
         var exe = await Task.Run(() => SptLaunchService.Describe(installPath, SptLaunchTarget.Server).ExePath);
         using var api = new SptLauncherApi(SptDirectLaunch.ServerAddress(exe));
