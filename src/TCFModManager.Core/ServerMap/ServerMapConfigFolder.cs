@@ -31,18 +31,10 @@ public static class ServerMapConfigFolder
     //
     private static readonly string[] Segments = ["TCFModManager", "data", "ServerMap"];
 
-    // Where it lived before. Still read, so an install that has not been migrated yet keeps working
-    // and the server does not mint a second key beside the one already handed out.
-    private static readonly string[] LegacySegments = ["TCFModManager", "ServerMap", "config"];
-
     //
     // Both starting points are tried because either can be the odd one out: the app usually lives in
     // <SPT root>\TCFModManager\, so its own folder finds it immediately, but an install managed from
     // an app copied elsewhere only resolves from the configured SPT path.
-    //
-    // The current location wins over the legacy one at every level, rather than the nearest of
-    // either winning: a half-migrated install has both, and the answer has to be the same one the
-    // app writes to.
     //
     public static bool TryFind(string? sptInstallPath, out string directory, string? appDirectory = null)
     {
@@ -53,25 +45,19 @@ public static class ServerMapConfigFolder
             if (TryFindFrom(start, Segments, out directory)) return true;
         }
 
-        foreach (var start in starts)
-        {
-            if (TryFindFrom(start, LegacySegments, out directory)) return true;
-        }
-
         directory = "";
         return false;
     }
 
     // The config folder at or above startDirectory, if there is one.
     public static bool TryFindFrom(string? startDirectory, out string directory) =>
-        TryFindFrom(startDirectory, Segments, out directory)
-        || TryFindFrom(startDirectory, LegacySegments, out directory);
+        TryFindFrom(startDirectory, Segments, out directory);
 
     //
     // The folder as it should be from here on, whether or not it exists yet.
     //
-    // Used by the migration below and by anything that has to WRITE: probing answers "where are the
-    // files", which is not the same question once the answer is "nowhere yet".
+    // For anything that has to WRITE: probing answers "where are the files", which is not the same
+    // question once the answer is "nowhere yet".
     //
     public static string Preferred(string parentOfTcfModManager) => Resolve(parentOfTcfModManager, Segments);
 
@@ -101,68 +87,6 @@ public static class ServerMapConfigFolder
         }
 
         return Path.Combine(parent, name);
-    }
-
-    //
-    // TEMPORARY, ADDED IN v1.12.0 - DELETE WHEN THE APP LEAVES BETA, along with LegacySegments and
-    // the fallbacks above.
-    //
-    // Moves an existing install's key and published list out of TCFModManager\ServerMap\config\ and
-    // into TCFModManager\Data\ServerMap\. Both halves read either location, so nothing breaks
-    // without this - but leaving the files behind means the next hand-deploy that replaces
-    // TCFModManager\ takes the key with it, which is exactly the thing the move is for.
-    //
-    // Runs at startup on the machine that owns the files. A no-op on every launch after the first,
-    // and on any install that never ran the server mod.
-    //
-    public static void MigrateLegacyFolder(string? sptInstallPath, string? appDirectory = null)
-    {
-        foreach (var start in new[] { appDirectory ?? AppContext.BaseDirectory, sptInstallPath })
-        {
-            if (!TryFindFrom(start, LegacySegments, out var legacy)) continue;
-
-            // Its own parent is <...>\ServerMap; one more up is the TCFModManager folder's parent.
-            var root = Directory.GetParent(legacy)?.Parent?.Parent?.FullName;
-            if (root is null) continue;
-
-            Move(legacy, Preferred(root));
-            return;
-        }
-    }
-
-    //
-    // Files, not the folder. The legacy folder sits beside the payload and may hold things this app
-    // has never heard of; moving the tree wholesale would take those with it, and deleting it would
-    // be worse. Only the two files the app knows the meaning of are carried across.
-    //
-    private static void Move(string legacy, string destination)
-    {
-        try
-        {
-            var files = Directory.EnumerateFiles(legacy, "*.tcfmodlist")
-                .Concat(Directory.EnumerateFiles(legacy, "servermap-key.txt"))
-                .ToList();
-
-            if (files.Count == 0) return;
-
-            Directory.CreateDirectory(destination);
-
-            foreach (var file in files)
-            {
-                var target = Path.Combine(destination, Path.GetFileName(file));
-
-                // Never over the top of one already there. Two of these means somebody has been
-                // moving files by hand, and the one in the new place is the one both halves read.
-                if (File.Exists(target)) continue;
-
-                File.Move(file, target);
-                AppLog.Info("ServerMap", $"moved {Path.GetFileName(file)} into {destination}");
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            AppLog.Warn("ServerMap", $"could not move the Server Map config out of {legacy}: {ex.Message}");
-        }
     }
 
     private static bool TryFindFrom(string? startDirectory, string[] segments, out string directory)

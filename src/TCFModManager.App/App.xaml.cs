@@ -92,13 +92,6 @@ public partial class App : Application
         StartupWindows.ShowSplash();
         StartupTimeline.Mark(StartupPoint.SplashShown);
 
-        // TEMPORARY, ADDED IN v1.12.0 - DELETE WHEN THE APP LEAVES BETA, along with the method
-        // itself. Carries a Server Map key and published list out of TCFModManager\ServerMap\config\
-        // and into Data\ServerMap\, so a hand-deploy that replaces TCFModManager\ stops taking the
-        // operator's key with it. A no-op unless this machine runs the server mod.
-        ServerMapConfigFolder.MigrateLegacyFolder(new SettingsService().Load().SptInstallPath);
-        StartupTimeline.Mark(StartupPoint.OlderFolderMigrations);
-
         // So the install buttons know from the first frame whether they are skipping mod pages.
         AppServices.ModPageGate.Refresh();
 

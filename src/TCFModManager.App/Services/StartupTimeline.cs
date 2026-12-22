@@ -13,7 +13,6 @@ public enum StartupPoint
     Language,
     ThemeAndBehaviours,
     SplashShown,
-    OlderFolderMigrations,
     PageGates,
     AppUpdateSweep,
     InstallRecovery,
