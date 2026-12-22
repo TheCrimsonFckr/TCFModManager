@@ -55,7 +55,7 @@ public partial class InstalledViewModel
 
         if (mod.IsAppManaged && mod.ModId is { } modId)
         {
-            var manifest = AppServices.InstallManifest.Load();
+            var manifest = AppServices.InstallManifest.Snapshot();
             var record = manifest.Find(modId, mod.IsAddon);
             if (record is null)
             {
@@ -302,7 +302,7 @@ public partial class InstalledViewModel
             .Distinct()
             .ToList();
 
-        var records = AppServices.InstallManifest.Load();
+        var records = AppServices.InstallManifest.Snapshot();
         var cardless = targets
             .Select(t => (Parent: t, Records: CardlessAddonRecordsOf(t, records)))
             .Where(p => p.Records.Count > 0)
@@ -391,7 +391,7 @@ public partial class InstalledViewModel
         {
             await Gated(InstallWork.Remove, null, async () =>
             {
-                var manifest = AppServices.InstallManifest.Load();
+                var manifest = AppServices.InstallManifest.Snapshot();
 
                 foreach (var (mod, batch) in RemovalOrder(targets, batched))
                 {
@@ -601,7 +601,7 @@ public partial class InstalledViewModel
     {
         var cards = AddonCardsOf(mod);
         var live = cards.Where(c => !c.HasDuplicateFolders).ToList();
-        var manifest = AppServices.InstallManifest.Load();
+        var manifest = AppServices.InstallManifest.Snapshot();
         var uncarded = CardlessAddonRecordsOf(mod, manifest);
         if (live.Count == 0 && uncarded.Count == 0) return [];
 
@@ -685,7 +685,7 @@ public partial class InstalledViewModel
     }
 
     private static string BatchLeadOf(InstalledModCardViewModel mod) =>
-        mod is { IsAppManaged: true, ModId: { } id } && AppServices.InstallManifest.Load().Find(id, mod.IsAddon) is { } record
+        mod is { IsAppManaged: true, ModId: { } id } && AppServices.InstallManifest.Snapshot().Find(id, mod.IsAddon) is { } record
             ? record.Name
             : mod.Name;
 
@@ -758,7 +758,7 @@ public partial class InstalledViewModel
         var none = (new KeptConfigs(0, null), new List<string>());
         if (leftovers.Count == 0) return none;
 
-        var owned = AppServices.InstallManifest.Load().Mods.SelectMany(m => m.Files).ToList();
+        var owned = AppServices.InstallManifest.Snapshot().Mods.SelectMany(m => m.Files).ToList();
         var still = leftovers
             .Where(l => Directory.Exists(l.FullPath)
                 && InstallPathGuard.CheckModFolder(installPath, l.FullPath) is null
