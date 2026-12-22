@@ -48,6 +48,9 @@ public sealed class ServerHello
 
     public List<string> Capabilities { get; set; } = [];
 
+    // The host's TCF Mod Manager answered, not the Server Map addon (OPEN-101).
+    public bool IsApp => Supports("app");
+
     public bool Supports(string capability) =>
         Capabilities.Contains(capability, StringComparer.OrdinalIgnoreCase);
 }

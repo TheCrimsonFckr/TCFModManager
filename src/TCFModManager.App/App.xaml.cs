@@ -141,6 +141,8 @@ public partial class App : Application
             });
         }
 
+        _ = Task.Run(() => AppServices.PublishProfilePlaylists(AppServices.ModLists.Load()));
+
         // Shows unhandled dispatcher exceptions instead of crashing/hanging silently.
         DispatcherUnhandledException += OnDispatcherUnhandledException;
 
@@ -183,6 +185,7 @@ public partial class App : Application
 
         // A no-op unless the page is on and the user agreed to report to this server (D9).
         AppServices.ServerMapReporter.Start();
+        AppServices.Sharing.Start();
         StartupTimeline.Mark(StartupPoint.OnStartupDone);
     }
 
@@ -245,6 +248,7 @@ public partial class App : Application
         AppServices.DownloadQueue.Remember();
         AppServices.UpdateWatcher.Stop();
         AppServices.ServerMapReporter.Stop();
+        AppServices.Sharing.Stop();
         AppTray.Dispose();
         UpdateToasts.RemoveMessages();
         DependencyBadgeLoader.Flush();

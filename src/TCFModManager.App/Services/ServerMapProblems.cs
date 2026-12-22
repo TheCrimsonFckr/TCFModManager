@@ -44,14 +44,11 @@ public static class ServerMapProblems
             Short(probe.ExpectedThumbprint),
             Short(probe.ActualThumbprint)),
 
-        //
-        // A plain SPT server 404s the route and a stub whose payload is missing 503s it - the same
-        // answer either way, so the wording covers both without guessing which.
-        //
         ServerMapProblem.LanOnly => Strings.ServerMap_LanOnly,
 
         ServerMapProblem.NotServerMap => Format(
-            Strings.ServerMap_NoServerMapModFormat, probe.Endpoint.Host, probe.Endpoint.Port),
+            Strings.ServerMap_NotSharedFormat, probe.Endpoint.Host, probe.Endpoint.Port, probe.Endpoint.SharingPort,
+            Strings.Sharing_Title),
 
         ServerMapProblem.ProtocolMismatch when probe.ServerProtocol > ServerMapClient.SupportedProtocol =>
             Format(Strings.ServerMap_ProtocolNewerFormat, probe.ServerProtocol, ServerMapClient.SupportedProtocol),

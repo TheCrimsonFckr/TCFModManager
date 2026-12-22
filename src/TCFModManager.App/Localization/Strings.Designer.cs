@@ -412,7 +412,6 @@ internal static class Strings
     internal static string ServerMap_CertificateNotRecordedFormat => LocalizationService.Get("ServerMap_CertificateNotRecordedFormat");
     internal static string ServerMap_ConsentAskFormat => LocalizationService.Get("ServerMap_ConsentAskFormat");
     internal static string ServerMap_NoAnswerFormat => LocalizationService.Get("ServerMap_NoAnswerFormat");
-    internal static string ServerMap_NoServerMapModFormat => LocalizationService.Get("ServerMap_NoServerMapModFormat");
     internal static string ServerMap_NoListKeptFormat => LocalizationService.Get("ServerMap_NoListKeptFormat");
     internal static string ServerMap_NoListPublished => LocalizationService.Get("ServerMap_NoListPublished");
     internal static string ServerMap_KeyNeededForList => LocalizationService.Get("ServerMap_KeyNeededForList");
@@ -4400,6 +4399,7 @@ internal static class Strings
     internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
     internal static string Play_PlaysWith => LocalizationService.Get("Play_PlaysWith");
     internal static string Play_PlaysWithToolTip => LocalizationService.Get("Play_PlaysWithToolTip");
+    internal static string Play_RemotePlaylistToolTip => LocalizationService.Get("Play_RemotePlaylistToolTip");
     internal static string Play_PlaysWithNoList => LocalizationService.Get("Play_PlaysWithNoList");
     internal static string Play_PlaysWithStripWarning => LocalizationService.Get("Play_PlaysWithStripWarning");
     internal static string Play_LinkOfferTitle => LocalizationService.Get("Play_LinkOfferTitle");
@@ -4421,4 +4421,27 @@ internal static class Strings
     internal static string ModLists_NewProfileApplyFirst => LocalizationService.Get("ModLists_NewProfileApplyFirst");
     internal static string Play_NewProfileForListFormat => LocalizationService.Get("Play_NewProfileForListFormat");
     internal static string Play_NewProfileForListRemote => LocalizationService.Get("Play_NewProfileForListRemote");
+    internal static string Sharing_Title => LocalizationService.Get("Sharing_Title");
+    internal static string Sharing_Hint => LocalizationService.Get("Sharing_Hint");
+    internal static string Sharing_Waiting => LocalizationService.Get("Sharing_Waiting");
+    internal static string Sharing_OnFormat => LocalizationService.Get("Sharing_OnFormat");
+    internal static string Sharing_AddonShares => LocalizationService.Get("Sharing_AddonShares");
+    internal static string Sharing_PortInUseFormat => LocalizationService.Get("Sharing_PortInUseFormat");
+    internal static string Sharing_NoCertificate => LocalizationService.Get("Sharing_NoCertificate");
+    internal static string Sharing_FailedFormat => LocalizationService.Get("Sharing_FailedFormat");
+    internal static string Sharing_FirewallNote => LocalizationService.Get("Sharing_FirewallNote");
+    internal static string Sharing_PortTitle => LocalizationService.Get("Sharing_PortTitle");
+    internal static string Sharing_PortHintFormat => LocalizationService.Get("Sharing_PortHintFormat");
+    internal static string Sharing_OfferTitle => LocalizationService.Get("Sharing_OfferTitle");
+    internal static string Sharing_OfferLead => LocalizationService.Get("Sharing_OfferLead");
+    internal static string Sharing_OfferYes => LocalizationService.Get("Sharing_OfferYes");
+    internal static string Sharing_OfferPublishOnly => LocalizationService.Get("Sharing_OfferPublishOnly");
+    internal static string Options_AppPortPlaceholder => LocalizationService.Get("Options_AppPortPlaceholder");
+    internal static string Options_AppPortToolTip => LocalizationService.Get("Options_AppPortToolTip");
+    internal static string ServerMap_NotSharedFormat => LocalizationService.Get("ServerMap_NotSharedFormat");
+    internal static string Help_ServerMap_Share_Step1 => LocalizationService.Get("Help_ServerMap_Share_Step1");
+    internal static string Help_ServerMap_Share_Step2 => LocalizationService.Get("Help_ServerMap_Share_Step2");
+    internal static string Help_ServerMap_Share_Step3 => LocalizationService.Get("Help_ServerMap_Share_Step3");
+    internal static string Help_ServerMap_Share_Note => LocalizationService.Get("Help_ServerMap_Share_Note");
+    internal static string Help_ServerMap_Share_Keywords => LocalizationService.Get("Help_ServerMap_Share_Keywords");
 }

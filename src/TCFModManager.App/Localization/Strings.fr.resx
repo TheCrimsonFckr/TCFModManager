@@ -2919,7 +2919,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Cette installation n'a aucune adresse de serveur définie, il n'y a donc personne à interroger. Cela se règle sur la page Carte du serveur.</value>
   </data>
   <data name="ModLists_NoServerHere" xml:space="preserve">
-    <value>Cette machine ne fait pas tourner de serveur avec le mod Server Map - il n'y a nulle part où publier. Le mod s'installe sur le serveur, pas ici.</value>
+    <value>Cette installation n'a pas de serveur SPT, il n'y a donc nulle part où publier. Publiez sur le PC où tourne le serveur.</value>
   </data>
   <data name="ModLists_NothingAdded" xml:space="preserve">
     <value>Rien d'ajouté - la liste nomme déjà ces mods.</value>
@@ -2970,7 +2970,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Impossible d'écrire la liste dans le dossier de configuration du serveur : {0}</value>
   </data>
   <data name="ModLists_PublishToolTip" xml:space="preserve">
-    <value>Écrit cette liste dans le dossier de configuration du mod Server Map sur cette machine, pour que le serveur la diffuse aux clients connectés. Rien n'est installé ni modifié sur le disque.</value>
+    <value>Partage cette liste avec les joueurs qui se connectent au serveur de cette machine. Rien n'est installé ni modifié sur le disque.</value>
   </data>
   <data name="ModLists_PublishAgain" xml:space="preserve">
     <value>Publier à nouveau</value>
@@ -3755,16 +3755,16 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Adresse du serveur (ex. 127.0.0.1)</value>
   </data>
   <data name="Options_ServerMapDescription" xml:space="preserve">
-    <value>Ajoute une page qui se connecte à un serveur SPT faisant tourner le mod Server Map, pour que vous puissiez voir ce qu'il fait tourner et le comparer à ce que vous avez installé. Le mod s'installe sur le serveur, pas ici - sans lui cette page n'a rien à montrer, c'est pourquoi elle est désactivée par défaut. Utilisez la même adresse et le même port que dans le launcher SPT ; la connexion n'envoie rien sur votre installation, elle demande seulement au serveur qui il est.</value>
+    <value>Ajoute une page qui se connecte à un serveur SPT partagé, pour que vous puissiez voir ce qu'il fait tourner et le comparer à ce que vous avez installé. L'hôte le partage depuis son TCF Mod Manager. Utilisez la même adresse et le même port que dans le launcher SPT ; la connexion n'envoie rien sur votre installation, elle demande seulement au serveur qui il est.</value>
   </data>
   <data name="Options_ServerMapHeader" xml:space="preserve">
     <value>Carte du serveur</value>
   </data>
   <data name="Options_ServerMapModNotice" xml:space="preserve">
-    <value>Vous gérez un serveur ? Le mod Server Map est un téléchargement à part - récupérez-le sur la page du mod et installez-le sur la machine qui fait tourner SPT. Les joueurs qui rejoignent ce serveur n'ont besoin de rien d'autre que ce bouton.</value>
+    <value>L'addon Server Map n'est pas nécessaire pour cela. Prenez-le seulement pour un serveur qui tourne sans TCF Mod Manager ouvert, ou si vous ne pouvez pas rediriger un second port.</value>
   </data>
   <data name="Options_ServerMapToolTip" xml:space="preserve">
-    <value>Ajoute une page qui se connecte à un serveur SPT faisant tourner le mod Server Map et montre ce qu'il exécute, pour que vous puissiez le comparer à votre propre installation. Nécessite le mod sur le serveur - installer cette app ne suffit pas à elle seule.</value>
+    <value>Ajoute une page qui se connecte à un serveur SPT partagé et montre ce qu'il exécute, pour que vous puissiez le comparer à votre propre installation.</value>
   </data>
   <data name="Options_SharedKeyPlaceholder" xml:space="preserve">
     <value>Clé partagée (si le serveur en demande une)</value>
@@ -4457,7 +4457,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Envoyée à chaque requête sauf la première poignée de main. Elle n'identifie personne et ne protège rien à elle seule, ce n'est donc pas un mot de passe - n'en réutilisez pas une ailleurs.</value>
   </data>
   <data name="ServerMap_KeyNeeded" xml:space="preserve">
-    <value>Ce serveur exige une clé. La personne qui le gère la trouvera dans le dossier de configuration du mod Server Map, dans servermap-key.txt.</value>
+    <value>Ce serveur exige une clé. La personne qui le gère la trouvera dans ses propres Options, là où elle partage le serveur.</value>
   </data>
   <data name="ServerMap_KeyOptional" xml:space="preserve">
     <value>Nécessaire seulement si le serveur en demande une. Elle est générée par le serveur, pas choisie - elle dit qu'on vous a parlé de ce serveur, rien de plus.</value>
@@ -4484,7 +4484,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Le serveur a envoyé une liste que cette app n'a pas pu lire - {0}.</value>
   </data>
   <data name="ServerMap_LocalKeyDescriptionFormat" xml:space="preserve">
-    <value>Cette machine fait tourner un serveur Server Map. Sa clé est {0} - envoyez-la, avec l'adresse et le port, à ceux qui doivent pouvoir voir ce que ce serveur publie.</value>
+    <value>La clé de ce serveur est {0} - envoyez-la, avec l'adresse et le port, à ceux qui doivent pouvoir voir ce que ce serveur partage.</value>
   </data>
   <data name="ServerMap_NoAddress" xml:space="preserve">
     <value>Aucune adresse de serveur définie - saisissez la même adresse que dans le launcher SPT.</value>
@@ -4548,9 +4548,6 @@ C'est normal si le serveur a été reconstruit, ou si vous l'atteignez via un tu
   <data name="ServerMap_NoAnswerFormat" xml:space="preserve">
     <value>Rien n'a répondu à {0}:{1}. Le serveur est peut-être arrêté, ou l'adresse ou le port sont faux. Utilisez les mêmes que dans le launcher SPT.</value>
   </data>
-  <data name="ServerMap_NoServerMapModFormat" xml:space="preserve">
-    <value>Quelque chose tourne à {0}:{1}, mais sans le mod Server Map. Demandez à la personne qui le gère d'installer le mod sur le serveur.</value>
-  </data>
   <data name="ServerMap_NoListKeptFormat" xml:space="preserve">
     <value>Ce serveur n'envoie pas de liste de mods en ce moment. Vous avez toujours « {0} » telle que récupérée la dernière fois.
 Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée dans le dossier de configuration du serveur.</value>
@@ -4559,7 +4556,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Ce serveur ne publie pas de liste de mods. La personne qui le gère peut en publier une avec « Publier sur ce serveur » sur la page Listes de mods.</value>
   </data>
   <data name="ServerMap_KeyNeededForList" xml:space="preserve">
-    <value>Ce serveur demande une clé avant d'envoyer sa liste. Demandez-la à la personne qui le gère, puis saisissez-la dans les Options, sous Connexion à la carte du serveur. Elle la trouvera dans servermap-key.txt, dans le dossier de configuration du mod.</value>
+    <value>Ce serveur demande une clé avant d'envoyer sa liste. Demandez-la à la personne qui le gère, puis saisissez-la dans les Options, sous Connexion à la carte du serveur. Elle la trouvera dans ses propres Options, là où elle partage le serveur.</value>
   </data>
   <data name="ServerMap_KeyNotAccepted" xml:space="preserve">
     <value>Le serveur n'a pas accepté la clé. Demandez la clé actuelle à la personne qui le gère, elle a peut-être changé. Les tirets et les majuscules n'ont pas d'importance.</value>
@@ -5048,7 +5045,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Jusqu'où chaque mod s'étend dans le jeu. Des fichiers sont lus - rien n'est mesuré.</value>
   </data>
   <data name="Options_ServerMapPageHint" xml:space="preserve">
-    <value>Comparez ce qu'un serveur fait tourner avec votre installation. Nécessite le mod Server Map sur le serveur.</value>
+    <value>Comparez ce qu'un serveur fait tourner avec votre installation. L'hôte doit partager le serveur.</value>
   </data>
   <data name="Options_ServerMapConnectionHeader" xml:space="preserve">
     <value>Connexion à la carte du serveur</value>
@@ -5363,7 +5360,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Ne répondre qu'à ce réseau</value>
   </data>
   <data name="Options_ServerMapLanOnlyHint" xml:space="preserve">
-    <value>Refuse toute requête Server Map venant de l'extérieur du réseau de cette machine - les joueurs qui se connectent par Internet ne voient plus votre liste ni la carte. Les appareils Tailscale comptent toujours comme locaux. Prend effet immédiatement ; nécessite le mod Server Map 0.2.0 ou plus récent, stub compris.</value>
+    <value>Refuse toute requête venant de l'extérieur du réseau de cette machine - les joueurs qui se connectent par Internet ne reçoivent plus votre liste ni la carte. Les appareils Tailscale comptent toujours comme locaux. Prend effet immédiatement.</value>
   </data>
   <data name="Options_ServerMapLanOnlyFailed" xml:space="preserve">
     <value>Impossible d'enregistrer ce réglage - voir le journal.</value>
@@ -5669,7 +5666,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Vérifiez l'aperçu et cliquez sur {0}.</value>
   </data>
   <data name="Help_ModLists_Server_Note" xml:space="preserve">
-    <value>Le serveur a besoin du mod Server Map. La liste d'un serveur ne désactive jamais vos propres mods.</value>
+    <value>L'hôte doit partager le serveur. La liste d'un serveur ne désactive jamais vos propres mods.</value>
   </data>
   <data name="Help_ModLists_Undo_Title" xml:space="preserve">
     <value>Tout remettre après avoir appliqué une liste</value>
@@ -5831,7 +5828,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>{0} apparaît dans la barre latérale.</value>
   </data>
   <data name="Help_ServerMap_Enable_Note" xml:space="preserve">
-    <value>Elle a besoin d'un serveur qui fait tourner le mod Server Map. {0}, au même endroit, ouvre sa page.</value>
+    <value>L'hôte doit partager le serveur : {0}, dans ses Options.</value>
   </data>
   <data name="Help_ServerMap_Connect_Title" xml:space="preserve">
     <value>Se connecter à un serveur</value>
@@ -6461,7 +6458,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Ce qu'elle ne peut pas décider seule attend sous « À vous de voir » en haut de {0}. Répondez à chaque point, le reste se fait quand même.</value>
   </data>
   <data name="Help_ServerMap_KeepUp_Note" xml:space="preserve">
-    <value>Elle ne réactive jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne sans demander, et attend pendant une recherche « {0} ». Le serveur a besoin du mod Server Map.</value>
+    <value>Elle ne réactive jamais un mod que vous avez désactivé, ne revient jamais à une version plus ancienne sans demander, et attend pendant une recherche « {0} ». L'hôte doit partager le serveur.</value>
   </data>
   <data name="Help_ServerMap_KeepUp_Keywords" xml:space="preserve">
     <value>suivre, automatique, mise à jour auto, synchroniser, liste du serveur, headless, Fika, à vous de voir, désactivé</value>
@@ -13273,6 +13270,9 @@ Cliquez pour les afficher.</value>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
     <value>La playlist de ce profil : la liste de mods avec laquelle il est joué. Jouer propose de l'appliquer d'abord quand une autre liste est utilisée, et l'application laisse ce profil tranquille tant qu'une autre liste est utilisée.</value>
   </data>
+  <data name="Play_RemotePlaylistToolTip" xml:space="preserve">
+    <value>La playlist de ce profil, choisie par l'hôte : la liste de mods avec laquelle il est joué.</value>
+  </data>
   <data name="Play_PlaysWithNoList" xml:space="preserve">
     <value>Aucune playlist</value>
   </data>
@@ -13341,5 +13341,74 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   </data>
   <data name="Play_NewProfileForListRemote" xml:space="preserve">
     <value>Un profil sur le serveur de la Server Map ne peut pas avoir de playlist ici. Désactivez d'abord le jeu sur le serveur de la Server Map.</value>
+  </data>
+  <data name="Sharing_Title" xml:space="preserve">
+    <value>Partager ce serveur avec d'autres PC</value>
+  </data>
+  <data name="Sharing_Hint" xml:space="preserve">
+    <value>Les joueurs qui se connectent reçoivent votre liste de mods, la carte et leurs playlists tant que cette app est ouverte.</value>
+  </data>
+  <data name="Sharing_Waiting" xml:space="preserve">
+    <value>Le partage commence dès que le serveur de cette installation tourne.</value>
+  </data>
+  <data name="Sharing_OnFormat" xml:space="preserve">
+    <value>Partagé sur le port {0} tant que cette app est ouverte, y compris dans la zone de notification. Les joueurs saisissent la même adresse et le même port que dans le launcher SPT.</value>
+  </data>
+  <data name="Sharing_AddonShares" xml:space="preserve">
+    <value>L'addon Server Map de ce serveur partage déjà, donc l'app ne le fait pas. Une fois que vos joueurs ont mis à jour TCF Mod Manager, vous pouvez retirer l'addon : l'app prend le relais avec la même clé et la même liste.</value>
+  </data>
+  <data name="Sharing_PortInUseFormat" xml:space="preserve">
+    <value>Le port {0} est déjà utilisé sur ce PC. Choisissez-en un autre dans les Options.</value>
+  </data>
+  <data name="Sharing_NoCertificate" xml:space="preserve">
+    <value>Impossible de lire le certificat du serveur, donc rien n'est partagé. Il se trouve dans user\certs, dans le dossier du serveur, et SPT le crée à son premier démarrage.</value>
+  </data>
+  <data name="Sharing_FailedFormat" xml:space="preserve">
+    <value>Impossible de démarrer le partage : {0}</value>
+  </data>
+  <data name="Sharing_FirewallNote" xml:space="preserve">
+    <value>La première fois, Windows demande s'il faut autoriser TCF Mod Manager sur votre réseau. Autorisez-le, sinon les autres PC ne peuvent pas l'atteindre.</value>
+  </data>
+  <data name="Sharing_PortTitle" xml:space="preserve">
+    <value>Port de partage</value>
+  </data>
+  <data name="Sharing_PortHintFormat" xml:space="preserve">
+    <value>Vide, c'est le port de SPT plus un, {0}. Pour des amis via Internet, redirigez ce port en plus de celui de SPT. Si vous en choisissez un autre, dites-le à vos joueurs.</value>
+  </data>
+  <data name="Sharing_OfferTitle" xml:space="preserve">
+    <value>Partager ce serveur avec d'autres PC ?</value>
+  </data>
+  <data name="Sharing_OfferLead" xml:space="preserve">
+    <value>Rien sur ce PC ne partage encore son serveur, donc les joueurs ne recevraient pas cette liste. L'app peut la partager tant qu'elle est ouverte.</value>
+  </data>
+  <data name="Sharing_OfferYes" xml:space="preserve">
+    <value>Partager et publier</value>
+  </data>
+  <data name="Sharing_OfferPublishOnly" xml:space="preserve">
+    <value>Publier seulement</value>
+  </data>
+  <data name="Options_AppPortPlaceholder" xml:space="preserve">
+    <value>Port de partage</value>
+  </data>
+  <data name="Options_AppPortToolTip" xml:space="preserve">
+    <value>Seulement si l'hôte a choisi un autre port de partage. Sinon, laissez vide.</value>
+  </data>
+  <data name="ServerMap_NotSharedFormat" xml:space="preserve">
+    <value>Le serveur à {0}:{1} tourne, mais il n'est pas partagé avec d'autres PC. L'hôte doit avoir TCF Mod Manager ouvert avec « {3} » activé, et le port {2} ouvert dans son pare-feu.</value>
+  </data>
+  <data name="Help_ServerMap_Share_Step1" xml:space="preserve">
+    <value>Sur le PC où tourne le serveur, ouvrez {0}, puis {1}, et activez {2}.</value>
+  </data>
+  <data name="Help_ServerMap_Share_Step2" xml:space="preserve">
+    <value>Acceptez quand Windows demande s'il faut autoriser TCF Mod Manager sur votre réseau.</value>
+  </data>
+  <data name="Help_ServerMap_Share_Step3" xml:space="preserve">
+    <value>Envoyez à vos joueurs l'adresse du serveur, son port et la clé affichée au même endroit.</value>
+  </data>
+  <data name="Help_ServerMap_Share_Note" xml:space="preserve">
+    <value>Cela fonctionne tant que l'app est ouverte, y compris dans la zone de notification. Pour des amis via Internet, désactivez-y {0} et redirigez le port de partage en plus de celui de SPT.</value>
+  </data>
+  <data name="Help_ServerMap_Share_Keywords" xml:space="preserve">
+    <value>partager, héberger, serveur, autre PC, pare-feu, port, clé</value>
   </data>
 </root>

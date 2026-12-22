@@ -1,5 +1,7 @@
 using TCFModManager.App.Services;
 using TCFModManager.App.ViewModels;
+using TCFModManager.Core.Models;
+using TCFModManager.Core.ServerMap;
 using TCFModManager.Core.SpModApi;
 using TCFModManager.Core.Services;
 
@@ -163,6 +165,10 @@ internal static class AppServices
     //
     public static ServerMapGateViewModel ServerMap { get; } = new();
 
+    private static ServerSharingViewModel? _sharing;
+
+    public static ServerSharingViewModel Sharing => _sharing ??= new();
+
     //
     // Whether this install matches the server it is about to join. Shared rather than owned by the
     // Play page, because the answer is about the install and other places will want to ask it.
@@ -174,7 +180,20 @@ internal static class AppServices
     public static PlayViewModel Play => _play ??= new();
 
     // Every mod list this install holds, and which one it is currently following.
-    public static ModListStore ModLists { get; } = new();
+    public static ModListStore ModLists { get; } = PublishingPlaylists(new());
+
+    private static ModListStore PublishingPlaylists(ModListStore store)
+    {
+        store.Saved += PublishProfilePlaylists;
+        return store;
+    }
+
+    // For the players who connect: the Server Map mod reads which list each profile plays with.
+    public static void PublishProfilePlaylists(ModListData data)
+    {
+        if (ServerMapProfileOwners.DirectoryFor(new SettingsService().Load().SptInstallPath) is { } directory)
+            ServerMapProfilePlaylists.TryPublish(directory, ServerMapProfilePlaylists.From(data));
+    }
 
     // Turns a mod list into an installed set and back - the scan and the downloads Core can't do
     // for itself. Declared after DownloadQueue, which it enqueues onto.

@@ -26,6 +26,10 @@ public partial class PlayViewModel
 
     public bool ShowsListLink => IsDirectLaunchOn && !IsRemotePlay && SelectedProfile is not null && ListChoices.Count > 1;
 
+    // The host's playlist for the picked profile, when playing on the Server Map server.
+    public string? RemotePlaylist =>
+        IsDirectLaunchOn && IsRemotePlay && SelectedProfile is { } item ? _remoteRules?.PlaylistOf(item.Profile.ProfileId) : null;
+
     private static IReadOnlyList<ModList> PersonalLists() =>
         [.. AppServices.ModLists.GetLists()
             .Where(l => l.Origin != ModListOrigin.Server && !l.IsSnapshot)
@@ -55,6 +59,7 @@ public partial class PlayViewModel
 
         RefreshListLinkWarning(SelectedProfile?.Profile.ProfileId, link?.ListId);
         OnPropertyChanged(nameof(ShowsListLink));
+        OnPropertyChanged(nameof(RemotePlaylist));
     }
 
     private void RefreshListLinkWarning(string? profileId, Guid? listId)

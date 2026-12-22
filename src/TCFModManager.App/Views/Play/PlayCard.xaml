@@ -126,6 +126,21 @@
                         Visibility="{Binding ListLinkWarning, Converter={StaticResource NullToCollapsed}}" />
                 </StackPanel>
 
+                <DockPanel
+                    Margin="0,0,0,8"
+                    ToolTip="{loc:Str Play_RemotePlaylistToolTip}"
+                    Visibility="{Binding RemotePlaylist, Converter={StaticResource NullToCollapsed}}">
+                    <TextBlock
+                        Margin="0,0,10,0"
+                        DockPanel.Dock="Left"
+                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                        Text="{loc:Str Play_PlaysWith}" />
+                    <TextBlock
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        TextWrapping="Wrap"
+                        Text="{Binding RemotePlaylist}" />
+                </DockPanel>
+
                 <!-- What Play is doing, or why it stopped. -->
                 <StackPanel Margin="0,0,0,8" Visibility="{Binding PlayStatus, Converter={StaticResource NullToCollapsed}}">
                     <TextBlock TextWrapping="Wrap" Text="{Binding PlayStatus}">

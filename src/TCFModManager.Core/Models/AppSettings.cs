@@ -372,6 +372,14 @@ public sealed class ServerMapSettings
 
     public int Port { get; set; } = ServerMapEndpoint.DefaultPort;
 
+    // The port that server's TCF Mod Manager shares on, when its host picked one (OPEN-101 Q3).
+    public int? AppPort { get; set; }
+
+    // OPEN-101: this machine's app shares its server with other PCs, on SharePort or SPT's port plus one.
+    public bool ShareFromApp { get; set; }
+
+    public int? SharePort { get; set; }
+
     //
     // SHA-256 thumbprint of the certificate this host presented the first time it was reached.
     //
@@ -428,7 +436,7 @@ public sealed class ServerMapSettings
     [JsonIgnore]
     public bool HasKey => !string.IsNullOrWhiteSpace(SharedKey);
 
-    public ServerMapEndpoint ToEndpoint() => new(Host ?? string.Empty, Port, PinnedThumbprint, SharedKey);
+    public ServerMapEndpoint ToEndpoint() => new(Host ?? string.Empty, Port, PinnedThumbprint, SharedKey, AppPort);
 }
 
 public sealed class ServerMapConsent

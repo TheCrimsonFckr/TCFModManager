@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
@@ -5,7 +6,9 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.Core.ServerMap;
 
 //
-// Talks to a TCFMM Server Map server mod over the SPT server's own port.
+// Talks to the machine that shares its server: the Server Map addon on the SPT server's own port, or
+// the host's TCF Mod Manager on its sharing port (OPEN-101). SPT's port is asked first; what answered
+// is remembered for the life of the app, and looked for again once it stops answering.
 //
 // This works at all because of one thing, found by decompiling SPT 4.1 and then proven against a
 // live server: HttpServer picks a listener with CanHandle(context) BEFORE it reads the PHPSESSID
@@ -46,16 +49,23 @@ public sealed class ServerMapClient : IDisposable
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
+    // Endpoints whose host answers on its app's port rather than SPT's.
+    private static readonly ConcurrentDictionary<(string Host, int Port, int SharingPort), bool> OnAppPort = new();
+
     private readonly ServerMapEndpoint _endpoint;
     private readonly HttpClient _http;
     private readonly PinRecorder _pin;
+    private readonly Uri _sptUri;
+    private readonly Uri? _appUri;
 
     private ServerMapClient(ServerMapEndpoint endpoint, HttpMessageHandler handler, Uri baseUri, TimeSpan timeout,
-        PinRecorder pin)
+        PinRecorder pin, bool findsApp)
     {
         _endpoint = endpoint;
         _pin = pin;
-        _http = new HttpClient(handler) { BaseAddress = baseUri, Timeout = timeout };
+        _sptUri = baseUri;
+        _appUri = findsApp && endpoint.TryGetSharingUri(out var appUri) ? appUri : null;
+        _http = new HttpClient(handler) { Timeout = timeout };
 
         //
         // Set once, as a default header, rather than per request: every route except the handshake
@@ -99,7 +109,7 @@ public sealed class ServerMapClient : IDisposable
             },
         };
 
-        return new ServerMapClient(endpoint, handler, baseUri, timeout ?? DefaultTimeout, pin);
+        return new ServerMapClient(endpoint, handler, baseUri, timeout ?? DefaultTimeout, pin, findsApp: true);
     }
 
     //
@@ -108,10 +118,29 @@ public sealed class ServerMapClient : IDisposable
     // listening socket. No pinning happens on this path, which is why it is not public.
     //
     internal static ServerMapClient? TryCreate(ServerMapEndpoint endpoint, HttpMessageHandler handler,
-        TimeSpan? timeout = null) =>
+        TimeSpan? timeout = null, bool findsApp = false) =>
         endpoint.TryGetBaseUri(out var baseUri)
-            ? new ServerMapClient(endpoint, handler, baseUri, timeout ?? DefaultTimeout, new PinRecorder())
+            ? new ServerMapClient(endpoint, handler, baseUri, timeout ?? DefaultTimeout, new PinRecorder(), findsApp)
             : null;
+
+    private (string, int, int) RouteKey => (_endpoint.Host.Trim().ToLowerInvariant(), _endpoint.Port, _endpoint.SharingPort);
+
+    private bool KnowsRoute => _appUri is null || OnAppPort.ContainsKey(RouteKey);
+
+    private Uri Url(string path) =>
+        new(_appUri is not null && OnAppPort.TryGetValue(RouteKey, out var app) && app ? _appUri : _sptUri, path);
+
+    // Anything but a clear answer from the host may mean it moved to the other port.
+    private void Remember(ServerMapProblem problem)
+    {
+        if (problem is ServerMapProblem.Unreachable or ServerMapProblem.NotServerMap or ServerMapProblem.Failed or ServerMapProblem.MapUnsupported)
+            OnAppPort.TryRemove(RouteKey, out _);
+    }
+
+    private async Task FindRouteAsync(CancellationToken cancellationToken)
+    {
+        if (!KnowsRoute) await HelloAsync(cancellationToken).ConfigureAwait(false);
+    }
 
     //
     // The handshake. Cheap and safe to call on a timer: it is what gates the nav item, and the list
@@ -119,12 +148,47 @@ public sealed class ServerMapClient : IDisposable
     //
     public async Task<ServerHelloProbe> HelloAsync(CancellationToken cancellationToken = default)
     {
+        if (_appUri is null) return await HelloAtAsync(_sptUri, cancellationToken).ConfigureAwait(false);
+
+        if (OnAppPort.TryGetValue(RouteKey, out var app) && app)
+        {
+            var known = await HelloAtAsync(_appUri, cancellationToken).ConfigureAwait(false);
+            if (Answered(known)) return known;
+        }
+
+        var spt = await HelloAtAsync(_sptUri, cancellationToken).ConfigureAwait(false);
+        if (Answered(spt))
+        {
+            OnAppPort[RouteKey] = false;
+            return spt;
+        }
+
+        // SPT itself answered, so its server is up: the host's app may be the one sharing.
+        if (spt.Problem == ServerMapProblem.NotServerMap)
+        {
+            var shared = await HelloAtAsync(_appUri, cancellationToken).ConfigureAwait(false);
+            if (Answered(shared))
+            {
+                OnAppPort[RouteKey] = true;
+                return shared;
+            }
+        }
+
+        OnAppPort.TryRemove(RouteKey, out _);
+        return spt;
+    }
+
+    private static bool Answered(ServerHelloProbe probe) => probe.Problem
+        is ServerMapProblem.None or ServerMapProblem.LanOnly or ServerMapProblem.ProtocolMismatch or ServerMapProblem.CertificateRejected;
+
+    private async Task<ServerHelloProbe> HelloAtAsync(Uri baseUri, CancellationToken cancellationToken)
+    {
         _pin.Reset();
 
         try
         {
             using var response = await _http
-                .GetAsync(HelloPath, HttpCompletionOption.ResponseContentRead, cancellationToken)
+                .GetAsync(new Uri(baseUri, HelloPath), HttpCompletionOption.ResponseContentRead, cancellationToken)
                 .ConfigureAwait(false);
 
             if (!response.IsSuccessStatusCode)
@@ -197,12 +261,13 @@ public sealed class ServerMapClient : IDisposable
     //
     public async Task<ServerMapListResult> ListAsync(CancellationToken cancellationToken = default)
     {
+        await FindRouteAsync(cancellationToken).ConfigureAwait(false);
         _pin.Reset();
 
         try
         {
             using var response = await _http
-                .GetAsync(ListPath, HttpCompletionOption.ResponseContentRead, cancellationToken)
+                .GetAsync(Url(ListPath), HttpCompletionOption.ResponseContentRead, cancellationToken)
                 .ConfigureAwait(false);
 
             if (!response.IsSuccessStatusCode)
@@ -442,6 +507,13 @@ public sealed class ServerMapClient : IDisposable
                     if (id.ValueKind == JsonValueKind.String && id.GetString() is { Length: > 0 } text) owned.Add(text);
             }
 
+            var playlists = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (root.TryGetProperty("playlists", out var names) && names.ValueKind == JsonValueKind.Object)
+            {
+                foreach (var name in names.EnumerateObject())
+                    if (name.Value.ValueKind == JsonValueKind.String && name.Value.GetString() is { Length: > 0 } text) playlists[name.Name] = text;
+            }
+
             return new ServerMapProfileRulesResult
             {
                 Endpoint = _endpoint,
@@ -451,6 +523,7 @@ public sealed class ServerMapClient : IDisposable
                     HideOtherProfiles = root.TryGetProperty("hideOtherProfiles", out var hide) && hide.ValueKind == JsonValueKind.True,
                     ProtectOtherProfiles = root.TryGetProperty("protectOtherProfiles", out var protect) && protect.ValueKind == JsonValueKind.True,
                     Owned = owned,
+                    Playlists = playlists,
                 },
             };
         }
@@ -511,11 +584,20 @@ public sealed class ServerMapClient : IDisposable
     private async Task<(ServerMapProblem Problem, int? Status, string? Body, Exception? Error)> SendAsync(
         HttpMethod method, string path, string? json, string? clientId, CancellationToken cancellationToken)
     {
+        await FindRouteAsync(cancellationToken).ConfigureAwait(false);
+        var sent = await SendOnceAsync(method, path, json, clientId, cancellationToken).ConfigureAwait(false);
+        Remember(sent.Problem);
+        return sent;
+    }
+
+    private async Task<(ServerMapProblem Problem, int? Status, string? Body, Exception? Error)> SendOnceAsync(
+        HttpMethod method, string path, string? json, string? clientId, CancellationToken cancellationToken)
+    {
         _pin.Reset();
 
         try
         {
-            using var request = new HttpRequestMessage(method, path);
+            using var request = new HttpRequestMessage(method, Url(path));
 
             if (json is not null) request.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
             if (!string.IsNullOrWhiteSpace(clientId)) request.Headers.TryAddWithoutValidation(ClientHeaderName, clientId);

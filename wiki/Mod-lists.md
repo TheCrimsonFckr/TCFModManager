@@ -123,7 +123,7 @@ Nothing changes until you press the button and save. The **Needs attention** tog
 > Scope narrows a list a server served you, and on a dedicated headless your own lists too. Anywhere else **your own lists describe your own install and apply whole** - which matters if you host and play on the same machine, see below.
 
 ## If you run the server
-Publishing needs the Server Map mod on the server - see [Server map](Server-map). The steps here are the mod list half.
+Publish on the PC the server runs on, with its server shared - see [Share my server with other PCs?](Server-Map-hosting#share-my-server-with-other-pcs). The steps here are the mod list half.
 
 1. **Capture the list on the machine the server runs on**, so the server's own mods are in it and scoped `Server only` for you.
 2. **Prune it for the people receiving it.** Take the headless off anything it does not need; leave the players everything they do.
@@ -151,7 +151,9 @@ Give a profile a **playlist** - the mod list it is played with - and the app kee
 - **Left alone while another list is in use.** A profile whose playlist is another list is never warned about, cleaned or offered put-back, and Diagnose doesn't flag it: its items belong to mods on its own playlist.
 - **The first time** you play a profile with no playlist while one of your lists is in use, and you have at least two, the app offers to make that list its playlist. **Play without a playlist** doesn't ask about that profile again; tick *Don't offer this for any other profile* to stop the offer altogether.
 
-Playlists are for profiles on this PC, played from the Play card. Profiles on the Server Map server, the headless's profile and games started from SPT's launcher aren't covered.
+Playlists are for profiles on this PC, played from the Play card. The headless's profile and games started from SPT's launcher aren't covered.
+
+**Players who connect** to your Server Map server see each profile's playlist on their Play card, when your server is shared from the app. Only you, on the server's PC, can change it. With **Hide other machines' profiles** on, they see it only for their own.
 
 > [!WARNING]
 > On SPT 4.0 and 4.1 up to 4.1.6, SPT's own clean-up in core.json (`removeModItemsFromProfile`, `removeInvalidTradersFromProfile`) runs over every profile each time the server starts, so starting the server with another list deletes a profile's items from mods that list doesn't have. Leave it off - the Play card warns while it's on. With it off, SPT only skips loading such a profile for that run and leaves the file as it was.

@@ -1,13 +1,15 @@
 Server Map lets an SPT server publish the mod list it expects players to be running, so TCF Mod
 Manager can tell someone what they are missing **before** they launch instead of after a raid fails
-to load. With the Server Map mod 0.2.0, it also shows **who is on the server**: every machine that
+to load. It also shows **who is on the server**: every machine that
 agrees to report, whether it is in game, and whether it has what the list asks for.
 
-Two halves, and they are separate installs:
+Both halves are in TCF Mod Manager:
 
-**The Server Map mod** > goes on the machine running the SPT server. Installed by the server operator.
+**Share this server with other PCs** > a switch in Options, for whoever runs the SPT server.
 
-**The Server Map page** > lives in TCF Mod Manager. Installed by anyone joining that server.
+**The Server Map page** > for anyone joining that server.
+
+The **Server Map addon** does the host's half for a server that runs without TCF Mod Manager open. Most hosts don't need it.
 
 ## Three things it does not do
 - It never sends mod files. The server publishes a *list*; mods still only ever download from

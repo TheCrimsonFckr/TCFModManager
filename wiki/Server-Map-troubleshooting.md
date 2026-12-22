@@ -7,11 +7,12 @@
 - [The map says the server mod needs updating](#the-map-says-the-server-mod-needs-updating)
 - [My machine is not on the map](#my-machine-is-not-on-the-map)
 - [It says the server only answers its own network](#it-says-the-server-only-answers-its-own-network)
+- [It says the server is up but isn't shared](#it-says-the-server-is-up-but-isnt-shared)
 - [Nothing answers at all](#nothing-answers-at-all)
 
 ## The server does not have a published playlist
 
-The server is running the mod but is not publishing anything. Either the operator has not published
+The server is shared but is not publishing anything. Either the operator has not published
 one yet, or the file did not land in `TCFModManager\data\ServerMap\`. Operators: check the file is
 there, and that there is either exactly one `.tcfmodlist` in the folder or one named
 `published.tcfmodlist` - several files with no preferred name is ambiguous, so the server serves
@@ -69,9 +70,19 @@ Work through these:
 The operator has turned on **Only answer this network**, and your machine is outside it. Either
 ask them to turn it off, or join their network - Tailscale is the usual way.
 
-If you **are** on the same network and still see it, the server's stub is older than its payload:
+If you **are** on the same network and still see it, and the server uses the addon, its stub is older than its payload:
 replace `user\mods\TCFMM.ServerMap\` with the stub from the same zip. Without it the server cannot
 see who is asking, so it refuses everyone.
+
+## It says the server is up but isn't shared
+
+SPT's server answered, and nothing is sharing it. On the host's PC:
+
+1. Is **TCF Mod Manager open**, in the tray at least?
+2. Is **Options** → **Share this server with other PCs** on, and does the line under it say *Sharing on port …*? If it names a problem, fix that first.
+3. Did Windows Firewall get a no? Allow TCF Mod Manager in Windows Security → **Firewall & network protection** → **Allow an app through firewall**.
+4. Joining over the internet? The sharing port has to be forwarded as well as SPT's, and **Only answer this network** has to be off.
+5. Did the host pick another sharing port? Type it in the third box of **Server map connection**.
 
 ## Nothing answers at all
 
@@ -80,4 +91,4 @@ Work outwards:
 1. Can you join the server in SPT at all? If not, this was never going to work - it uses the same
    port.
 2. Is the address the one you use in the SPT launcher, and not `0.0.0.0`?
-3. Did the server log the `Ready - serving /tcfservermap` line on startup?
+3. With the addon: did the server log the `Ready - serving /tcfservermap` line on startup?

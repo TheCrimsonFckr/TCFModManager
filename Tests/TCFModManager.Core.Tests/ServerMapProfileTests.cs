@@ -107,6 +107,29 @@ public class ServerMapProfileTests
     }
 
     [Fact]
+    public async Task TheHostsPlaylistsAreRead()
+    {
+        using var client = Client(HttpStatusCode.OK,
+            """{"protocol":1,"owned":[],"playlists":{"6ac8acae28793133fcefe63e":"Fika night","6abee519842869498c34024b":null}}""");
+
+        var rules = (await client.ProfileRulesAsync("11111111-1111-1111-1111-111111111111")).Rules!;
+
+        Assert.Equal("Fika night", rules.PlaylistOf("6AC8ACAE28793133FCEFE63E"));
+        Assert.Null(rules.PlaylistOf("6abee519842869498c34024b"));
+    }
+
+    [Fact]
+    public async Task AServerMapWithoutPlaylistsHasNone()
+    {
+        using var client = Client(HttpStatusCode.OK, """{"protocol":1,"owned":["6ac8acae28793133fcefe63e"]}""");
+
+        var result = await client.ProfileRulesAsync("11111111-1111-1111-1111-111111111111");
+
+        Assert.True(result.Succeeded);
+        Assert.Null(result.Rules!.PlaylistOf("6ac8acae28793133fcefe63e"));
+    }
+
+    [Fact]
     public async Task AServerMapWithoutRulesIsAnOlderMod()
     {
         using var client = Client(HttpStatusCode.NotFound, """{"protocol":1,"error":"No route '/profiles'."}""");

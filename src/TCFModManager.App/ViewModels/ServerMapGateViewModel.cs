@@ -43,6 +43,10 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     [ObservableProperty]
     private string _portInput = ServerMapEndpoint.DefaultPort.ToString();
 
+    // The port that server's app shares on, when its host picked one.
+    [ObservableProperty]
+    private string _appPortInput = "";
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]
     [NotifyCanExecuteChangedFor(nameof(ReconnectCommand))]
@@ -138,6 +142,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         _isPageEnabled = stored.ShowPage;
         _hostInput = stored.Host;
         _portInput = stored.Port.ToString();
+        _appPortInput = stored.AppPort?.ToString() ?? "";
         _pinnedThumbprint = stored.PinnedThumbprint;
         _keyInput = stored.SharedKey;
         _keepUpWithServer = stored.KeepUpWithServer;
@@ -667,12 +672,13 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
         var settings = _settings.Load();
         settings.ServerMap.Host = string.IsNullOrWhiteSpace(host) ? null : host;
         settings.ServerMap.Port = port;
+        settings.ServerMap.AppPort = int.TryParse(AppPortInput.Trim(), out var appPort) && appPort is > 0 and <= 65535 ? appPort : null;
         settings.ServerMap.SharedKey = string.IsNullOrWhiteSpace(key) ? null : key;
         _settings.Save(settings);
 
         OnPropertyChanged(nameof(IsConfigured));
 
-        return new ServerMapEndpoint(host ?? string.Empty, port, PinnedThumbprint, key);
+        return new ServerMapEndpoint(host ?? string.Empty, port, PinnedThumbprint, key, settings.ServerMap.AppPort);
     }
 
     private void SavePin(string? thumbprint)

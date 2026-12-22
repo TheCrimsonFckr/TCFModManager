@@ -1414,6 +1414,176 @@
             </StackPanel>
         </ui:CardExpander>
 
+        <!-- OPEN-101: this machine's app sharing its own server, and everything else only the host decides. -->
+        <ui:CardExpander
+            Style="{StaticResource SettingExpander}"
+            Icon="{ui:SymbolIcon Server24}"
+            DataContext="{x:Static app:AppServices.Sharing}"
+            Visibility="{Binding HasServer, Converter={StaticResource BoolToVisibility}}">
+            <ui:CardExpander.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Sharing_Title}" />
+                        <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Sharing_Hint}" />
+                    </StackPanel>
+                    <tcf:SettingSwitch
+                        Grid.Column="1"
+                        Margin="14,0,12,0"
+                        VerticalAlignment="Center"
+                        IsChecked="{Binding IsOn, Mode=TwoWay}" />
+                </Grid>
+            </ui:CardExpander.Header>
+
+            <StackPanel>
+                <Border Style="{StaticResource FirstSubSetting}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,8"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource ErrorText}"
+                            Text="{Binding Line}"
+                            Visibility="{Binding HasLine, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Style="{StaticResource SettingHint}" Margin="0" Text="{loc:Str Sharing_FirewallNote}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SubSetting}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Sharing_PortTitle}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{Binding PortHint}" />
+                        </StackPanel>
+                        <ui:TextBox
+                            Grid.Column="1"
+                            MinWidth="110"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            PlaceholderText="{loc:Str Options_PortPlaceholder}"
+                            Text="{Binding PortInput, UpdateSourceTrigger=LostFocus}" />
+                    </Grid>
+                </Border>
+
+                <StackPanel DataContext="{x:Static app:AppServices.ServerMap}">
+                    <!-- Only on the machine running a server. Shown in full: it is there to be copied out. -->
+                    <Border
+                        Style="{StaticResource SubSetting}"
+                        Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource SettingHint}"
+                                Margin="0"
+                                Text="{Binding LocalKeyDescription}" />
+                            <WrapPanel Margin="0,8,0,0">
+                                <ui:Button
+                                    Margin="0,0,8,0"
+                                    Content="{loc:Str Options_UseMachineKey}"
+                                    Icon="{ui:SymbolIcon Key24}"
+                                    Command="{Binding UseLocalKeyCommand}" />
+                                <!-- Deliberate and destructive, so a button and never automatic. -->
+                                <ui:Button
+                                    Content="{loc:Str Options_GenerateKey}"
+                                    Icon="{ui:SymbolIcon ArrowSync24}"
+                                    ToolTip="{loc:Str Options_GenerateKeyToolTip}"
+                                    Command="{Binding NewLocalKeyCommand}" />
+                            </WrapPanel>
+                            <TextBlock
+                                Style="{StaticResource SettingHint}"
+                                Margin="0,8,0,0"
+                                Visibility="{Binding HasKeyNotice, Converter={StaticResource BoolToVisibility}}"
+                                Text="{Binding KeyNotice}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- LAN-only, for this machine's own server. Beside the key because it is the other thing
+                         only the operator decides, and only here is there a server. -->
+                    <Border
+                        Style="{StaticResource SubSetting}"
+                        Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapLanOnly}" />
+                                <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapLanOnlyHint}" />
+                            </StackPanel>
+                            <tcf:SettingSwitch
+                                Grid.Column="1"
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding ServerLanOnly, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Profile rules for other machines, read by TCF Mod Manager on those machines. -->
+                    <Border
+                        Style="{StaticResource SubSetting}"
+                        Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapHideOtherProfiles}" />
+                                <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapHideOtherProfilesHint}" />
+                            </StackPanel>
+                            <tcf:SettingSwitch
+                                Grid.Column="1"
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding ServerHideOtherProfiles, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Style="{StaticResource SubSetting}"
+                        Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapProtectOtherProfiles}" />
+                                <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapProtectOtherProfilesHint}" />
+                            </StackPanel>
+                            <tcf:SettingSwitch
+                                Grid.Column="1"
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding ServerProtectOtherProfiles, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        Style="{StaticResource SubSetting}"
+                        Visibility="{Binding HasAddonPage, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource SettingHint}"
+                                Margin="0,0,0,8"
+                                Text="{loc:Str Options_ServerMapModNotice}" />
+                            <ui:Button
+                                HorizontalAlignment="Left"
+                                Content="{loc:Str Options_GetServerMapMod}"
+                                Icon="{ui:SymbolIcon Open24}"
+                                ToolTip="{loc:Str Options_GetServerMapModToolTip}"
+                                Command="{Binding OpenAddonPageCommand}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ui:CardExpander>
+
         <!--
             The Server map page's connection, only while that page is switched on. Set up here
             because it is a one-off and the page itself is for reading.
@@ -1434,36 +1604,7 @@
             </ui:CardExpander.Header>
 
             <StackPanel DataContext="{Binding ServerMap}">
-                <!-- Hidden until the addon page URL is set, so a build without one never shows a dead link. -->
-                <Border
-                    Style="{StaticResource FirstSubSetting}"
-                    Visibility="{Binding HasAddonPage, Converter={StaticResource BoolToVisibility}}">
-                    <StackPanel>
-                        <TextBlock
-                            Style="{StaticResource SettingHint}"
-                            Margin="0,0,0,8"
-                            Text="{loc:Str Options_ServerMapModNotice}" />
-                        <ui:Button
-                            HorizontalAlignment="Left"
-                            Content="{loc:Str Options_GetServerMapMod}"
-                            Icon="{ui:SymbolIcon Open24}"
-                            ToolTip="{loc:Str Options_GetServerMapModToolTip}"
-                            Command="{Binding OpenAddonPageCommand}" />
-                    </StackPanel>
-                </Border>
-
-                <!-- The first block when there is no addon page to point at. -->
-                <Border>
-                    <Border.Style>
-                        <Style TargetType="Border" BasedOn="{StaticResource SubSetting}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasAddonPage}" Value="False">
-                                    <Setter Property="BorderThickness" Value="0" />
-                                    <Setter Property="Padding" Value="0,0,0,12" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Border.Style>
+                <Border Style="{StaticResource FirstSubSetting}">
                     <StackPanel>
                         <!-- The placeholder is a hint, not a default: Fika's own 127.0.0.1 is quietly wrong
                              for anyone connecting to someone else's server. -->
@@ -1478,6 +1619,12 @@
                                 Margin="0,0,8,4"
                                 PlaceholderText="{loc:Str Options_PortPlaceholder}"
                                 Text="{Binding PortInput, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:TextBox
+                                MinWidth="110"
+                                Margin="0,0,8,4"
+                                ToolTip="{loc:Str Options_AppPortToolTip}"
+                                PlaceholderText="{loc:Str Options_AppPortPlaceholder}"
+                                Text="{Binding AppPortInput, UpdateSourceTrigger=PropertyChanged}" />
                             <ui:Button
                                 Margin="0,0,0,4"
                                 Content="{loc:Str Options_Connect}"
@@ -1561,98 +1708,6 @@
                             Margin="14,0,0,0"
                             VerticalAlignment="Center"
                             IsChecked="{Binding RestartHeadlessToFinish}" />
-                    </Grid>
-                </Border>
-
-                <!-- Only on the machine running a server. Shown in full: it is there to be copied out. -->
-                <Border
-                    Style="{StaticResource SubSetting}"
-                    Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
-                    <StackPanel>
-                        <TextBlock
-                            Style="{StaticResource SettingHint}"
-                            Margin="0"
-                            Text="{Binding LocalKeyDescription}" />
-                        <WrapPanel Margin="0,8,0,0">
-                            <ui:Button
-                                Margin="0,0,8,0"
-                                Content="{loc:Str Options_UseMachineKey}"
-                                Icon="{ui:SymbolIcon Key24}"
-                                Command="{Binding UseLocalKeyCommand}" />
-                            <!-- Deliberate and destructive, so a button and never automatic. -->
-                            <ui:Button
-                                Content="{loc:Str Options_GenerateKey}"
-                                Icon="{ui:SymbolIcon ArrowSync24}"
-                                ToolTip="{loc:Str Options_GenerateKeyToolTip}"
-                                Command="{Binding NewLocalKeyCommand}" />
-                        </WrapPanel>
-                        <TextBlock
-                            Style="{StaticResource SettingHint}"
-                            Margin="0,8,0,0"
-                            Visibility="{Binding HasKeyNotice, Converter={StaticResource BoolToVisibility}}"
-                            Text="{Binding KeyNotice}" />
-                    </StackPanel>
-                </Border>
-
-                <!-- LAN-only, for this machine's own server. Beside the key because it is the other thing
-                     only the operator decides, and only here is there a server. -->
-                <Border
-                    Style="{StaticResource SubSetting}"
-                    Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapLanOnly}" />
-                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapLanOnlyHint}" />
-                        </StackPanel>
-                        <tcf:SettingSwitch
-                            Grid.Column="1"
-                            Margin="14,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding ServerLanOnly, Mode=TwoWay}" />
-                    </Grid>
-                </Border>
-
-                <!-- Profile rules for other machines, read by TCF Mod Manager on those machines. -->
-                <Border
-                    Style="{StaticResource SubSetting}"
-                    Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapHideOtherProfiles}" />
-                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapHideOtherProfilesHint}" />
-                        </StackPanel>
-                        <tcf:SettingSwitch
-                            Grid.Column="1"
-                            Margin="14,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding ServerHideOtherProfiles, Mode=TwoWay}" />
-                    </Grid>
-                </Border>
-                <Border
-                    Style="{StaticResource SubSetting}"
-                    Visibility="{Binding IsServerOwner, Converter={StaticResource BoolToVisibility}}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_ServerMapProtectOtherProfiles}" />
-                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_ServerMapProtectOtherProfilesHint}" />
-                        </StackPanel>
-                        <tcf:SettingSwitch
-                            Grid.Column="1"
-                            Margin="14,0,0,0"
-                            VerticalAlignment="Center"
-                            IsChecked="{Binding ServerProtectOtherProfiles, Mode=TwoWay}" />
                     </Grid>
                 </Border>
 

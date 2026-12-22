@@ -30,7 +30,12 @@ public sealed record ServerMapProfileRules
 
     public IReadOnlySet<string> Owned { get; init; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+    // Profile id to the name of its playlist on the host. Empty when the server sends none.
+    public IReadOnlyDictionary<string, string> Playlists { get; init; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
     public bool Owns(string profileId) => Owned.Contains(profileId);
+
+    public string? PlaylistOf(string profileId) => Playlists.GetValueOrDefault(profileId);
 }
 
 public sealed record ServerMapProfileRulesResult

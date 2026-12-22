@@ -45,9 +45,26 @@ public static class ServerMapConfigFolder
             if (TryFindFrom(start, Segments, out directory)) return true;
         }
 
+        // Made by this app beside its own data, whatever the folder it sits in is called.
+        directory = Own(appDirectory);
+        if (Directory.Exists(directory)) return true;
+
         directory = "";
         return false;
     }
+
+    // Where the folder is, making one beside this app's data when there is none yet (OPEN-101).
+    public static string FindOrCreate(string? sptInstallPath, string? appDirectory = null)
+    {
+        if (TryFind(sptInstallPath, out var directory, appDirectory)) return directory;
+
+        directory = Own(appDirectory);
+        Directory.CreateDirectory(directory);
+        return directory;
+    }
+
+    private static string Own(string? appDirectory) =>
+        Path.Combine(appDirectory is null ? AppPaths.DataDirectory : Path.Combine(appDirectory, "data"), "ServerMap");
 
     // The config folder at or above startDirectory, if there is one.
     public static bool TryFindFrom(string? startDirectory, out string directory) =>

@@ -136,6 +136,14 @@
                     Text="{Binding StatusMessage}"
                     Visibility="{Binding ShowsStatusMessage, Converter={StaticResource BoolToVisibility}}" />
 
+                <TextBlock
+                    Margin="0,4,0,0"
+                    TextWrapping="Wrap"
+                    DataContext="{x:Static app:AppServices.Sharing}"
+                    Style="{StaticResource ErrorText}"
+                    Text="{Binding Line}"
+                    Visibility="{Binding HasLine, Converter={StaticResource BoolToVisibility}}" />
+
                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <ui:Button
                         behaviors:TourTarget.Key="servermap.connection"

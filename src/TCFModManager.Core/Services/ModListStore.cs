@@ -35,6 +35,8 @@ public sealed class ModListStore
 
     public string FilePath => _file.FilePath;
 
+    public event Action<ModListData>? Saved;
+
     public ModListData Load()
     {
         if (_file.Read() is not { } data) return new ModListData { SchemaVersion = SchemaVersion };
@@ -152,6 +154,7 @@ public sealed class ModListStore
         data.SchemaVersion = SchemaVersion;
 
         _file.Write(data);
+        Saved?.Invoke(data);
     }
 
     public ModList? Find(Guid id) => Load().Lists.FirstOrDefault(l => l.Id == id);

@@ -381,6 +381,7 @@ public partial class PlayViewModel
         }
 
         OnPropertyChanged(nameof(SelectedProfileIsProtected));
+        OnPropertyChanged(nameof(RemotePlaylist));
     }
 
     // True when the new profile is this machine's, or the server has no profile rules to need it.

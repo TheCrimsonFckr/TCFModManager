@@ -30,6 +30,8 @@ public partial class ModListsViewModel
 
         var installPath = new SettingsService().Load().SptInstallPath;
 
+        if (!OffersSharing(installPath)) return;
+
         if (!ServerMapConfigFolder.TryFind(installPath, out var directory))
         {
             StatusMessage = Strings.ModLists_NoServerHere;
@@ -78,6 +80,25 @@ public partial class ModListsViewModel
         {
             StatusMessage = Text(Strings.ModLists_PublishFailedFormat, ex.Message);
         }
+    }
+
+    // OPEN-101 Q5: nothing on this machine shares its server yet. False when the user cancelled Publish.
+    private static bool OffersSharing(string? installPath)
+    {
+        var sharing = AppServices.Sharing;
+        if (sharing.IsOn || AppServices.Play.Server?.Exists != true || ServerMapModVersions.FindInstalled(installPath) is not null) return true;
+
+        var choice = AskWindow.Show(new AskRequest
+        {
+            Title = Strings.Sharing_OfferTitle,
+            Lead = Strings.Sharing_OfferLead,
+            Detail = [Strings.Sharing_FirewallNote],
+            First = Strings.Sharing_OfferYes,
+            Second = ServerMapConfigFolder.TryFind(installPath, out _) ? Strings.Sharing_OfferPublishOnly : null,
+        });
+
+        if (choice == AskChoice.First) sharing.IsOn = true;
+        return choice != AskChoice.Cancel;
     }
 
     //

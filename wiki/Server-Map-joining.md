@@ -19,7 +19,7 @@ How do I?...
 
 ## Turn the Server map page on?
 
-It is off by default, because without a server running the mod there is nothing for it to show.
+It is off by default, because without a shared server to connect to there is nothing for it to show.
 
 **Options** → **Pages** → switch **Server map** on. The **Server map connection** settings, under
 **Fika and servers**, only appear while it is on.
@@ -30,7 +30,8 @@ It is off by default, because without a server running the mod there is nothing 
 
 1. **Server address** the same address you put in the SPT launcher. Not `0.0.0.0`: that is a bind
    address, not one you can dial.
-2. **Port** 6969 unless the operator says otherwise.
+2. **Port** 6969 unless the operator says otherwise. Leave the box after it, **Sharing port**, empty
+   unless they gave you one.
 3. **Shared key** paste what the operator sent you.
 4. Press **Connect**.
 
@@ -39,10 +40,9 @@ publishes a list.
 
 ## Fill in my own server's details?
 
-When the app is on the server machine? You do not. If a Server Map server is installed on this machine,
-the app finds its key file andfills the box in for you every time you open Options or the Server map page,
-so it appears the first time you start the server without restarting the app, and it follows the
-key if you rotate it.
+When the app is on the server machine? You do not. If this machine shares its server,
+the app finds its key file and fills the box in for you every time you open Options or the Server map page,
+and it follows the key if you rotate it.
 
 **Use this machine's key** is still there for the one case that needs it: if you have typed a
 different server's key into the box, the app leaves it alone rather than overwriting it, and that
@@ -188,8 +188,7 @@ mistaken for a short list.
 
 ## Show up on the server's map?
 
-The first time you connect to a server with the Server Map mod 0.2.0 or later, the Server map page
-asks **Share this machine with the server?**
+The first time you connect to a server, the Server map page asks **Share this machine with the server?**
 
 - **Share** - from then on this machine reports once a minute while TCF Mod Manager is running,
   including when it is only in the tray.

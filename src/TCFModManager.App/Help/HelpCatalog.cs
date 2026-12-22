@@ -690,8 +690,17 @@ internal static class HelpCatalog
                     () => Strings.Nav_Options, () => Strings.Options_SectionPages,
                     () => Strings.Options_ServerMapHeader),
                 Step(() => Strings.Help_ServerMap_Enable_Step2, () => Strings.Nav_ServerMap))
-                .WithNote(() => Strings.Help_ServerMap_Enable_Note, () => Strings.Options_GetServerMapMod)
+                .WithNote(() => Strings.Help_ServerMap_Enable_Note, () => Strings.Sharing_Title)
                 .WithKeywords(() => Strings.Help_ServerMap_Enable_Keywords)
+                .WithPage(typeof(OptionsPage)),
+
+            Topic("servermap.share", () => Strings.Sharing_Title,
+                Step(() => Strings.Help_ServerMap_Share_Step1,
+                    () => Strings.Nav_Options, () => Strings.Options_SectionMultiplayer, () => Strings.Sharing_Title),
+                Step(() => Strings.Help_ServerMap_Share_Step2),
+                Step(() => Strings.Help_ServerMap_Share_Step3))
+                .WithNote(() => Strings.Help_ServerMap_Share_Note, () => Strings.Options_ServerMapLanOnly)
+                .WithKeywords(() => Strings.Help_ServerMap_Share_Keywords)
                 .WithPage(typeof(OptionsPage)),
 
             Topic("servermap.connect", () => Strings.Help_ServerMap_Connect_Title,
