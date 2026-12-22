@@ -816,7 +816,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             if (item.CheckDependencies && !item.Asked)
             {
                 item.StatusMessage = Strings.Downloads_CheckingDependencies;
-                await CheckDependenciesAsync(item, version);
+                await CheckDependenciesAsync(item, version, token);
             }
 
             token.ThrowIfCancellationRequested();
@@ -1333,50 +1333,25 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     // ReadModPageConfirmationWindow listing every missing mod. Anything queued is registered as a
     // dependency of <paramref name="item"/>, so cancelling it cancels them too. Best-effort: a
     // failed lookup silently skips the check rather than failing the queued item.
-    private async Task CheckDependenciesAsync(DownloadQueueItemViewModel item, ModVersion version)
+    private async Task CheckDependenciesAsync(DownloadQueueItemViewModel item, ModVersion version, CancellationToken token)
     {
         var target = item.Target;
         var installPath = item.InstallPath;
 
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
-        if (string.IsNullOrWhiteSpace(sptVersion) || string.IsNullOrWhiteSpace(version.Version)) return;
+        if (string.IsNullOrWhiteSpace(sptVersion) || DependencyQuestion.For(target, version.Version) is not { } wanted) return;
 
-        List<DependencyNode>? nodes = null;
-        for (var failures = 0; nodes is null; failures++)
-        {
-            try
-            {
-                // Both endpoints resolve to ordinary mods, so everything below this point is identical
-                // for an addon - what an addon requires is mods, not other addons. An addon's parent is
-                // deliberately not part of this: it isn't returned here, and it's handled where the
-                // addon is offered instead.
-                var identifier = string.IsNullOrWhiteSpace(target.Guid) ? target.Id.ToString() : target.Guid;
-                var result = target.IsAddon
-                    ? await AppServices.SpModApi.GetAddonDependenciesAsync($"{identifier}:{version.Version}", sptVersion)
-                    : await AppServices.SpModApi.GetModDependenciesAsync($"{identifier}:{version.Version}", sptVersion);
-                nodes = result.Values.FirstOrDefault() ?? [];
-            }
-            catch (Exception ex) when (!item.Token.IsCancellationRequested)
-            {
-                if (failures == 0 && DownloadRetryPolicy.Default.PageDelay(ex, failures, item.Token) is { } wait)
-                {
-                    AppLog.Info("Dependencies", $"{target.Name} {version.Version}: dependency check failed ({ex.Message}); asking again in {wait.TotalSeconds:0}s");
-                    await Task.Delay(wait, item.Token);
-                    continue;
-                }
+        // Both endpoints resolve to ordinary mods, so everything below this point is identical for an
+        // addon - what an addon requires is mods, not other addons. An addon's parent is deliberately
+        // not part of this: it isn't returned here, and it's handled where the addon is offered instead.
+        var needed = await AskSpModAsync(item, wanted, token, api =>
+            _dependencies.NeededByAsync(api, wanted, WaitingBehind(item), sptVersion, token));
+        if (needed is null || needed.Count == 0) return;
 
-                AppLog.Warn("Dependencies", $"{target.Name} {version.Version}: dependencies not checked: {ex.GetType().Name}: {ex.Message}");
-                item.DependenciesNotChecked = ApiProblems.Describe(ex);
-                return;
-            }
-        }
-
-        if (nodes.Count == 0) return;
-
-        item.Token.ThrowIfCancellationRequested();
+        token.ThrowIfCancellationRequested();
 
         // Fresh disk scan each time so it reflects whatever was just installed in this same batch.
-        await AppServices.ModCache.EnsureLoadedAsync();
+        await AppServices.ModCache.EnsureLoadedAsync(token);
         var scanned = await Task.Run(() => InstalledScan.Run(installPath));
         var installedMatches = InstalledModCardViewModel.BuildFrom(
             scanned, AppServices.ModCache.AllMods, sptVersion, AppServices.InstallManifest.Snapshot().Mods,
@@ -1398,17 +1373,22 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             .Select(i => i.Target.Id)
             .ToHashSet();
 
-        var missing = Flatten(nodes)
-            .Where(n => n.LatestCompatibleVersion is not null)
-            .Where(n => !installedIds.Contains(n.Id) && !queuedIds.Contains(n.Id))
-            .Where(n => n.Guid is null || !installedGuids.Contains(n.Guid))
+        bool IsMissing(int id, string? guid) =>
+            !installedIds.Contains(id) && !queuedIds.Contains(id) && (guid is null || !installedGuids.Contains(guid));
+
+        if (!needed.Any(n => IsMissing(n.ModId, n.Guid))) return;
+
+        if (await AskSpModAsync(item, wanted, token, api => _dependencies.TreeAsync(api, wanted, sptVersion, token)) is not { } nodes) return;
+
+        var missing = QueuedDependencies.Flatten(nodes)
+            .Where(n => n.LatestCompatibleVersion is not null && IsMissing(n.Id, n.Guid))
             .GroupBy(n => n.Id)
             .Select(g => g.First())
             .ToList();
 
         if (missing.Count == 0) return;
 
-        item.Token.ThrowIfCancellationRequested();
+        token.ThrowIfCancellationRequested();
 
         // Prefer each cached catalog Mod when available; fall back to a minimal Mod built from
         // the dependency node's own fields.
@@ -1429,7 +1409,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             .ToList();
         if (!ReadModPageConfirmationWindow.ConfirmAll(links)) return;
 
-        item.Token.ThrowIfCancellationRequested();
+        token.ThrowIfCancellationRequested();
 
         foreach (var (dep, depMod) in depDetails)
         {
@@ -1455,13 +1435,46 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         }
     }
 
-    // Walks a resolved dependency tree depth-first, flattening every nested level into one sequence.
-    private static IEnumerable<DependencyNode> Flatten(IEnumerable<DependencyNode> nodes)
+    private readonly QueuedDependencies _dependencies = new();
+
+    // The versions still to be checked after this one, by the label on their cards.
+    private IEnumerable<DependencyQuestion> WaitingBehind(DownloadQueueItemViewModel item) =>
+        Items
+            .Where(i => i != item && i is { Status: DownloadQueueItemStatus.Pending, CheckDependencies: true, Asked: false })
+            .Select(i => DependencyQuestion.For(i.Target, i.VersionLabel))
+            .OfType<DependencyQuestion>()
+            .ToList();
+
+    // Null when sp-mod couldn't be asked; the finished card then says so.
+    private static async Task<T?> AskSpModAsync<T>(
+        DownloadQueueItemViewModel item, DependencyQuestion wanted, CancellationToken token, Func<ISpModListApi, Task<T>> ask)
+        where T : class
     {
-        foreach (var node in nodes)
+        var waiting = new Progress<TimeSpan>(wait =>
         {
-            yield return node;
-            foreach (var child in Flatten(node.Dependencies)) yield return child;
+            if (token == item.Token && !item.IsFinished)
+                item.StatusMessage = Text(Strings.ModLists_SpModWaitFormat, Text(Strings.Downloads_TimeSecondsFormat, Math.Ceiling(wait.TotalSeconds)));
+        });
+
+        for (var failures = 0; ; failures++)
+        {
+            try
+            {
+                return await ask(new SpModListApi(AppServices.SpModApi, waiting));
+            }
+            catch (Exception ex) when (!token.IsCancellationRequested)
+            {
+                if (failures == 0 && ex is not SpModApiRateLimitedException && DownloadRetryPolicy.Default.PageDelay(ex, failures, token) is { } wait)
+                {
+                    AppLog.Info("Dependencies", $"{item.Target.Name} {wanted.Version}: dependency check failed ({ex.Message}); asking again in {wait.TotalSeconds:0}s");
+                    await Task.Delay(wait, token);
+                    continue;
+                }
+
+                AppLog.Warn("Dependencies", $"{item.Target.Name} {wanted.Version}: dependencies not checked: {ex.GetType().Name}: {ex.Message}");
+                item.DependenciesNotChecked = ApiProblems.Describe(ex);
+                return null;
+            }
         }
     }
 }
