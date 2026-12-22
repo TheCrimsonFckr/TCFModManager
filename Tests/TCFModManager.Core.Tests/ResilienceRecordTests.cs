@@ -261,6 +261,44 @@ public class ResilienceRecordTests : IDisposable
         Assert.Single(updated.Overwrote);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SetManualVersion_KeepsAnAddonsMarks_AndAConfirmedDownloadClearsThem(bool appManaged)
+    {
+        var service = new ModInstallManifestService(P("installedMods.json"));
+        service.Save(new ModInstallManifest
+        {
+            Mods =
+            [
+                new InstalledModRecord
+                {
+                    ModId = 7, IsAddon = true, Name = "Seven", Version = "1.0.0", InstalledAt = DateTimeOffset.UtcNow,
+                    IsAppManaged = appManaged, DisabledWithParent = true, DisabledForFit = true, FitOverride = "3.0.0",
+                },
+            ],
+        });
+
+        service.SetManualVersion(7, null, "Seven", "1.0.1", null, [], isAddon: true);
+
+        var corrected = service.Load().Find(7, isAddon: true)!;
+        Assert.Equal("1.0.1", corrected.Version);
+        Assert.True(corrected.DisabledWithParent);
+        Assert.True(corrected.DisabledForFit);
+        Assert.Equal("3.0.0", corrected.FitOverride);
+
+        service.ConfirmDownload(new DownloadedModRecord
+        {
+            ModId = 7, IsAddon = true, Name = "Seven", Version = "2.0.0", DownloadedAt = DateTimeOffset.UtcNow, ArchivePath = "x.zip",
+        });
+
+        var replaced = service.Load().Find(7, isAddon: true)!;
+        Assert.Equal("2.0.0", replaced.Version);
+        Assert.False(replaced.DisabledWithParent);
+        Assert.False(replaced.DisabledForFit);
+        Assert.Null(replaced.FitOverride);
+    }
+
     // --- FileFingerprint --------------------------------------------------------------------------
 
     [Fact]

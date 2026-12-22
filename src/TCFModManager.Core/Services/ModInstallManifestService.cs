@@ -212,7 +212,13 @@ public sealed class ModInstallManifestService
     //
     public InstalledModRecord SetManualVersion(
         int modId, string? guid, string name, string version, int? versionId, IReadOnlyList<string> folders,
-        bool isAddon = false)
+        bool isAddon = false) =>
+        SetVersion(modId, guid, name, version, versionId, folders, isAddon, sameFiles: true);
+
+    // sameFiles keeps an addon's disabled and installed-anyway marks.
+    private InstalledModRecord SetVersion(
+        int modId, string? guid, string name, string version, int? versionId, IReadOnlyList<string> folders,
+        bool isAddon, bool sameFiles)
     {
         InstalledModRecord? made = null;
 
@@ -240,6 +246,9 @@ public sealed class ModInstallManifestService
                 CreatedFolders = existing?.CreatedFolders ?? [],
                 Edition = existing?.Edition,
                 Slug = existing?.Slug,
+                DisabledWithParent = sameFiles && existing is { DisabledWithParent: true },
+                DisabledForFit = sameFiles && existing is { DisabledForFit: true },
+                FitOverride = sameFiles ? existing?.FitOverride : null,
             };
 
             manifest.Mods.RemoveAll(m => m.ModId == modId && m.IsAddon == isAddon);
@@ -269,9 +278,9 @@ public sealed class ModInstallManifestService
 
         if (existing is not { IsAppManaged: true })
         {
-            return SetManualVersion(
+            return SetVersion(
                 download.ModId, download.Guid, download.Name, download.Version, download.VersionId,
-                download.ExpectedFolders, download.IsAddon);
+                download.ExpectedFolders, download.IsAddon, sameFiles: false);
         }
 
         var files = download.ExpectedFiles
