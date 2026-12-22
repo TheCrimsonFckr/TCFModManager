@@ -8,10 +8,15 @@ namespace TCFModManager.App.Services;
 //
 // OPEN-86 M13: a mod's releases that run on the installed SPT from further back than the ten the
 // catalog embeds, asked of sp-mod one mod at a time in the background and kept for three days.
+// OPEN-100 P6: only while nothing else in the app is asking sp-mod.
 //
 public sealed class OlderModVersions
 {
-    private static readonly TimeSpan Gap = TimeSpan.FromMilliseconds(250);
+    private static readonly TimeSpan Gap = TimeSpan.FromSeconds(1);
+
+    private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(3);
+
+    private const int SaveEvery = 25;
 
     private const int PerPage = 50;
 
@@ -79,7 +84,12 @@ public sealed class OlderModVersions
             try
             {
                 var page = await SpModRateLimit.RetryingAsync(
-                    () => AppServices.SpModApi.GetModVersionsAsync(mod.Id.ToString(), new ModVersionsQuery { Sort = "-version", PerPage = PerPage }),
+                    async () =>
+                    {
+                        await AppServices.SpModApi.Traffic.WhenQuietAsync(Quiet);
+                        return await SpModTraffic.BackgroundAsync(() =>
+                            AppServices.SpModApi.GetModVersionsAsync(mod.Id.ToString(), new ModVersionsQuery { Sort = "-version", PerPage = PerPage }));
+                    },
                     "OlderModVersions",
                     CancellationToken.None);
 
@@ -90,6 +100,7 @@ public sealed class OlderModVersions
                 };
                 asked++;
                 if (fitting.Count > 0) found++;
+                if (asked % SaveEvery == 0) await SaveAsync(spt);
             }
             catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)
             {
@@ -99,10 +110,17 @@ public sealed class OlderModVersions
             await Task.Delay(Gap);
         }
 
-        var snapshot = _known;
-        await Task.Run(() => _store.Save(spt, snapshot));
+        await SaveAsync(spt);
 
         AppLog.Info("Catalog", $"older releases: asked {asked} mod(s), {found} have one for SPT {spt}");
         if (found > 0) Found?.Invoke(this, EventArgs.Empty);
+    }
+
+    private Task SaveAsync(string spt)
+    {
+        if (!string.Equals(spt, _spt, StringComparison.OrdinalIgnoreCase)) return Task.CompletedTask;
+
+        var snapshot = _known;
+        return Task.Run(() => _store.Save(spt, snapshot));
     }
 }

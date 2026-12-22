@@ -13,8 +13,11 @@ public sealed class SpModApiClient : IDisposable
     private readonly HttpClient _http;
     private readonly bool _ownsHttpClient;
 
-    public SpModApiClient(HttpClient? httpClient = null, SpModApiOptions? options = null)
+    public SpModTraffic Traffic { get; }
+
+    public SpModApiClient(HttpClient? httpClient = null, SpModApiOptions? options = null, SpModTraffic? traffic = null)
     {
+        Traffic = traffic ?? new SpModTraffic();
         options ??= new SpModApiOptions();
         _ownsHttpClient = httpClient is null;
         _http = httpClient ?? new HttpClient();
@@ -164,7 +167,10 @@ public sealed class SpModApiClient : IDisposable
         return data ?? throw new SpModApiException(HttpStatusCode.OK, null, $"Response for {path} had no data.");
     }
 
-    private async Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
+    private Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
+        Traffic.TrackAsync(() => SendNowAsync(path, query, ct));
+
+    private async Task<string> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
         var url = BuildUrl(path, query);
         using var response = await _http.GetAsync(url, ct).ConfigureAwait(false);
