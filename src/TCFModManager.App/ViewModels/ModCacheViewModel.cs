@@ -255,15 +255,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
             AppLog.Info("Catalog", $"background refresh: {fresh.Count} mods, {(changed ? "changed since the disk cache" : "unchanged")}");
             if (changed) RaiseCatalogChanged();
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            // Cancelled or shutting down.
         }
-        catch (SpModApiException ex)
-        {
-            AppLog.Warn("Catalog", $"background refresh failed, keeping the disk cache: {ex.Message}");
-        }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is SpModApiException or HttpRequestException or OperationCanceledException)
         {
             AppLog.Warn("Catalog", $"background refresh failed, keeping the disk cache: {ex.Message}");
         }

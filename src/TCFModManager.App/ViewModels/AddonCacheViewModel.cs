@@ -126,15 +126,10 @@ public partial class AddonCacheViewModel : LocalizedViewModel
 
             AppLog.Info("Addons", $"background refresh: {fresh.Count} addons");
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            // Cancelled or shutting down.
         }
-        catch (SpModApiException ex)
-        {
-            AppLog.Warn("Addons", $"background refresh failed, keeping the disk cache: {ex.Message}");
-        }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is SpModApiException or HttpRequestException or OperationCanceledException)
         {
             AppLog.Warn("Addons", $"background refresh failed, keeping the disk cache: {ex.Message}");
         }
