@@ -18,6 +18,8 @@ public static class SptVersionRangeFormatter
     // Formats an already-parsed window, for callers that combined several constraints.
     public static string Format(SptVersionBounds bounds)
     {
+        if (bounds.Alternatives is { } alternatives) return string.Join(", ", alternatives.Select(Format).Distinct());
+
         var (min, minExclusive, maxExclusive, exact) = bounds;
 
         if (exact is not null && min == exact && maxExclusive == SptVersionRange.NextPatch(exact))

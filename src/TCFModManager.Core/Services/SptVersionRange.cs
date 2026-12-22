@@ -26,9 +26,38 @@ public readonly record struct SptVersionBounds(Version? Min, bool MinExclusive, 
     //
     public bool Allows(Version version)
     {
+        if (Alternatives is { } alternatives)
+        {
+            foreach (var window in alternatives)
+                if (window.Allows(version)) return true;
+
+            return false;
+        }
+
         if (Min is { } min && (MinExclusive ? version <= min : version < min)) return false;
         if (MaxExclusive is { } max && version >= max) return false;
         return true;
+    }
+
+    public IReadOnlyList<SptVersionBounds>? Alternatives { get; private init; }
+
+    internal IReadOnlyList<SptVersionBounds> Windows => Alternatives ?? [this];
+
+    internal static SptVersionBounds AnyOf(IReadOnlyList<SptVersionBounds> windows)
+    {
+        if (windows.Count == 1) return windows[0];
+
+        var ordered = windows.OrderBy(w => w.Min).ThenBy(w => w.MinExclusive).ToList();
+        var first = ordered[0];
+
+        return new SptVersionBounds(
+            first.Min,
+            first.MinExclusive,
+            ordered.Any(w => w.MaxExclusive is null) ? null : ordered.Max(w => w.MaxExclusive),
+            null)
+        {
+            Alternatives = ordered,
+        };
     }
 }
 
@@ -83,6 +112,23 @@ public static partial class SptVersionRange
     private static readonly ConcurrentDictionary<(string Constraint, bool BareMajorIsExact), (bool Ok, SptVersionBounds Bounds)> Parsed = new();
 
     private static bool ParseUncached(string constraint, bool bareMajorIsExact, out SptVersionBounds bounds)
+    {
+        bounds = default;
+
+        var windows = new List<SptVersionBounds>();
+        foreach (var alternative in constraint.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (!ParseWindow(alternative, bareMajorIsExact, out var window)) return false;
+            windows.Add(window);
+        }
+
+        if (windows.Count == 0) return false;
+
+        bounds = SptVersionBounds.AnyOf(windows);
+        return true;
+    }
+
+    private static bool ParseWindow(string constraint, bool bareMajorIsExact, out SptVersionBounds bounds)
     {
         bounds = default;
 
@@ -190,9 +236,9 @@ public static partial class SptVersionRange
         Version? maxExclusive = null;
         var found = false;
 
-        foreach (var constraint in constraints)
+        foreach (var bounds in constraints.SelectMany(c => TryParse(c, out var parsed) ? parsed.Windows : []))
         {
-            if (!TryParse(constraint, out var bounds) || !Intersects(bounds, major, minor)) continue;
+            if (!Intersects(bounds, major, minor)) continue;
 
             found = true;
 
@@ -208,6 +254,8 @@ public static partial class SptVersionRange
 
     private static bool Intersects(SptVersionBounds bounds, int major, int minor)
     {
+        if (bounds.Alternatives is { } alternatives) return alternatives.Any(w => Intersects(w, major, minor));
+
         var lineStart = new Version(major, minor, 0, 0);
         var lineEnd = new Version(major, minor + 1, 0, 0);
 

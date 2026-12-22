@@ -130,6 +130,28 @@ public class SptReleasesTests
         Assert.Equal(["4.1.2", "4.1.1", "4.1.0", "4.0.13", "4.0.12", "4.0.4"], supported);
     }
 
+    [Theory]
+    [InlineData("4.1.* || 5.0.*", new[] { "5.0.0", "4.1.7", "4.1.6" })]
+    [InlineData("~5.0.0", new[] { "5.0.0" })]
+    [InlineData("5.0", new[] { "5.0.0" })]
+    [InlineData(" ~5.0.0", new[] { "5.0.0" })]
+    [InlineData("~5.0.0 || ~4.1.7", new[] { "5.0.0", "4.1.7" })]
+    [InlineData("~4.1", new[] { "4.1.7", "4.1.6" })]
+    [InlineData(">=3.11.0 <5.0.0", new[] { "4.1.7", "4.1.6", "4.0.14" })]
+    public void Supported_ReadsTheTagsOf50Mods(string constraint, string[] expected)
+    {
+        var releases = SptReleases.FromApi(
+        [
+            new SptVersion { Version = "5.0.0" },
+            new SptVersion { Version = "4.1.7" },
+            new SptVersion { Version = "4.1.6" },
+            new SptVersion { Version = "4.0.14" },
+        ]);
+
+        Assert.Equal(expected, SptReleases.Supported([constraint], releases).Select(r => r.Label));
+        Assert.Equal((5, 0), SptReleases.Lines(releases)[0]);
+    }
+
     [Fact]
     public void NewerThan_lists_the_releases_above_the_installed_one_newest_first()
     {

@@ -10,7 +10,7 @@ namespace TCFModManager.Core.Services;
 // 
 public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? installedVersion = null)
 {
-    private const int SchemaVersion = 1;
+    private const int SchemaVersion = 2;
     private const int PageSize = 50;
 
     // Refetched when the cached copy is older than this; the list changes only when SPT ships.
@@ -90,7 +90,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
             ct.ThrowIfCancellationRequested();
 
             var result = await api
-                .GetSptVersionsAsync(new SptVersionsQuery { Page = page, PerPage = PageSize }, ct)
+                .GetSptVersionsAsync(new SptVersionsQuery { Sort = "-version", Page = page, PerPage = PageSize }, ct)
                 .ConfigureAwait(false);
 
             all.AddRange(result.Data);

@@ -25,6 +25,9 @@ public class SptVersionRangeFormatterTests
     // Bare version is an exact match.
     [InlineData("3.9.0", "3.9.0")]
     [InlineData("4.0.13", "4.0.13")]
+    [InlineData("4.1.* || 5.0.*", "4.1.x, 5.0.x")]
+    [InlineData("~5.0.0 || ~4.1.6", "4.1.6 - 4.1.x, 5.0.x")]
+    [InlineData("5.0.* || ~5.0.0", "5.0.x")]
     public void Format_RendersConstraintAsPlainRange(string constraint, string expected) =>
         Assert.Equal(expected, SptVersionRangeFormatter.Format(constraint));
 

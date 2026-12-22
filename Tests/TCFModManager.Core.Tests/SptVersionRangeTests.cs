@@ -138,6 +138,65 @@ public class SptVersionRangeTests
         string constraint, string version, bool expected) =>
         Assert.Equal(expected, SptVersionMatcher.IsSatisfiedBy(constraint, version));
 
+    [Theory]
+    [InlineData("4.1.* || 5.0.*", "5.0.0", true)]
+    [InlineData("4.1.* || 5.0.*", "4.1.7", true)]
+    [InlineData("4.1.* || 5.0.*", "4.0.13", false)]
+    [InlineData("4.1.* || 5.0.*", "5.1.0", false)]
+    [InlineData("~5.0.0 || ~4.1.6", "4.1.7", true)]
+    [InlineData("~5.0.0 || ~4.1.6", "4.1.5", false)]
+    [InlineData("~5.0.0 || ~4.1.6", "5.0.0", true)]
+    [InlineData("4.0.13 || 5.0.0", "4.1.7", false)]
+    [InlineData("~4.1||~5.0.0", "5.0.0", true)]
+    [InlineData("~4.0.0 | 3.*", "3.11.4", true)]
+    [InlineData("~4.0.0 | 3.*", "4.1.0", false)]
+    [InlineData(">=4.0.0 <4.0.13 || >=5.0.0", "4.0.13", false)]
+    [InlineData(">=4.0.0 <4.0.13 || >=5.0.0", "5.0.0", true)]
+    public void IsSatisfiedBy_EitherSideOfAnOrCounts(string constraint, string version, bool expected) =>
+        Assert.Equal(expected, SptVersionMatcher.IsSatisfiedBy(constraint, version));
+
+    [Theory]
+    [InlineData("~4.0.13 || ~5.0.0", 4, 0, true)]
+    [InlineData("~4.0.13 || ~5.0.0", 4, 1, false)]
+    [InlineData("~4.0.13 || ~5.0.0", 5, 0, true)]
+    [InlineData("4.1.* || 5.0.*", 4, 1, true)]
+    [InlineData("4.1.* || 5.0.*", 4, 0, false)]
+    public void IntersectsReleaseLine_SkipsTheGapBetweenTheSidesOfAnOr(
+        string constraint, int major, int minor, bool expected) =>
+        Assert.Equal(expected, SptVersionRange.IntersectsReleaseLine(constraint, major, minor));
+
+    [Fact]
+    public void UnionForLine_TakesOnlyTheSideOfAnOrOnThatLine()
+    {
+        string[] constraints = ["~4.0.13 || ~5.0.0"];
+
+        Assert.Equal("4.0.13 - 4.0.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 4, 0)!.Value));
+        Assert.Null(SptVersionRange.UnionForLine(constraints, 4, 1));
+        Assert.Equal("5.0.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 5, 0)!.Value));
+    }
+
+    [Fact]
+    public void TryParse_AnOrKeepsItsOuterEdges()
+    {
+        Assert.True(SptVersionRange.TryParse("~5.0.0 || ~4.1.6", out var bounds));
+
+        Assert.Equal(new Version(4, 1, 6, 0), bounds.Min);
+        Assert.Equal(new Version(5, 1, 0, 0), bounds.MaxExclusive);
+        Assert.Null(bounds.Exact);
+
+        Assert.True(SptVersionRange.TryParse("~4.1.0 || >=5.0.0", out var open));
+        Assert.Null(open.MaxExclusive);
+
+        Assert.True(SptVersionRange.TryParse("<4.0.0 || ~5.0.0", out var noFloor));
+        Assert.Null(noFloor.Min);
+    }
+
+    [Theory]
+    [InlineData("||")]
+    [InlineData("~4.1.0 || nonsense")]
+    public void TryParse_ReturnsFalseWhenASideOfAnOrIsUnreadable(string constraint) =>
+        Assert.False(SptVersionRange.TryParse(constraint, out _));
+
     [Fact]
     public void TryParse_ReturnsFalseForUnparsableInput()
     {
