@@ -115,7 +115,7 @@ public sealed partial class ServerMapGateViewModel
 
         if (directory is not null)
         {
-            AppServices.PublishProfilePlaylists(AppServices.ModLists.Load());
+            if (_loaded) AppServices.PublishProfilePlaylists(AppServices.ModLists.Load());
 
             var owners = ServerMapProfileOwners.Read(directory);
             var machines = ServerMapProfileOwners.Machines(directory)
