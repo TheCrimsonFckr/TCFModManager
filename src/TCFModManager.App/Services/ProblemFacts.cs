@@ -93,7 +93,7 @@ public static class ProblemFacts
         var install = AppServices.SptEnvironment.InstallPath;
         var stamp = string.IsNullOrWhiteSpace(install) ? null : InstallStamp.Of(install);
 
-        return AppServices.InstallManifest.Load().Mods
+        return AppServices.InstallManifest.Snapshot().Mods
             .Where(r => r.InstallPath is not { } stamped || stamp is null
                 || string.Equals(stamped, stamp, StringComparison.OrdinalIgnoreCase))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)

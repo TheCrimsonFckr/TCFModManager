@@ -591,7 +591,7 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
     }
 
     private static IReadOnlyList<AddonParent> AddonsOf(IReadOnlyList<InstalledMod> scanned, string install) =>
-        AddonParents.Find(scanned, install, AppServices.InstallManifest.Load().Mods, id => AppServices.Addons.ById(id)?.ModId);
+        AddonParents.Find(scanned, install, AppServices.InstallManifest.Snapshot().Mods, id => AppServices.Addons.ById(id)?.ModId);
 
     // OPEN-31 R5, as on Installed: addons turned off with their parent are marked so turning it back
     // on brings them too; an addon turned off by itself is not.

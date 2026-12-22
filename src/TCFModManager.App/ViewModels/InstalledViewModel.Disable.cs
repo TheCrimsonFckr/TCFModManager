@@ -364,7 +364,7 @@ public partial class InstalledViewModel
 
         HashSet<int> flagged = disable
             ? []
-            : AppServices.InstallManifest.Load().Mods
+            : AppServices.InstallManifest.Snapshot().Mods
                 .Where(r => r is { IsAddon: true, DisabledWithParent: true })
                 .Select(r => r.ModId)
                 .ToHashSet();

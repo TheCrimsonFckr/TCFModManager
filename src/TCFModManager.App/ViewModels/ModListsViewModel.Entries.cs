@@ -404,7 +404,7 @@ public partial class ModListsViewModel
 
         _recordFolders = _pins.Count == 0
             ? []
-            : AppServices.InstallManifest.Load().Mods
+            : AppServices.InstallManifest.Snapshot().Mods
                 .GroupBy(r => (r.ModId, r.IsAddon))
                 .ToDictionary(g => g.Key, g => g.SelectMany(r => r.Folders).ToList());
     }

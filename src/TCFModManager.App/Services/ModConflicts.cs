@@ -29,7 +29,7 @@ public static class ModConflicts
         var catalog = AppServices.ModCache.AllMods;
         var addons = AppServices.Addons.AllAddons;
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
-        var records = AppServices.InstallManifest.Load().Mods;
+        var records = AppServices.InstallManifest.Snapshot().Mods;
 
         return Task.Run(() =>
         {

@@ -19,7 +19,7 @@ public partial class AddonDetailsContentDialog : Wpf.Ui.Controls.ContentDialog
         InitializeComponent();
 
         var parent = request.Parent;
-        var record = AppServices.InstallManifest.Load().Find(request.Addon.Id, isAddon: true);
+        var record = AppServices.InstallManifest.Snapshot().Find(request.Addon.Id, isAddon: true);
 
         Title = request.Addon.Name ?? LocalizationService.Text(Strings.Addon_NameFormat, request.Addon.Id);
         AddonForText.Text = LocalizationService.Text(Strings.Browse_AddonForFormat, parent.Name);

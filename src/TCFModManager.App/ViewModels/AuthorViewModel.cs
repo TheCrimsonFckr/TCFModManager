@@ -154,7 +154,7 @@ public sealed partial class AuthorViewModel : LocalizedViewModel
             .Select(u => Uri.TryCreate(u, UriKind.Absolute, out var uri) ? uri.GetLeftPart(UriPartial.Authority) : null)
             .FirstOrDefault(u => u is not null);
 
-        var installedIds = AppServices.InstallManifest.Load().Mods.Where(r => !r.IsAddon).Select(r => r.ModId).ToHashSet();
+        var installedIds = AppServices.InstallManifest.Snapshot().Mods.Where(r => !r.IsAddon).Select(r => r.ModId).ToHashSet();
         foreach (var mod in mods) Mods.Add(new AuthorModRow(mod, installedIds.Contains(mod.Id) || AppServices.Browse.IsInstalled(mod)));
 
         var parents = AppServices.ModCache.AllMods.ToDictionary(m => m.Id, m => m.Name);

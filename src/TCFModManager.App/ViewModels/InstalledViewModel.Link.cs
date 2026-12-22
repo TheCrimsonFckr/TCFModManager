@@ -112,7 +112,7 @@ public partial class InstalledViewModel
     private static List<(string Path, string Shown, bool Chosen)> CandidateFiles(
         string installPath, InstalledModCardViewModel mod, IReadOnlyList<string> linked)
     {
-        var placed = AppServices.InstallManifest.Load().Mods
+        var placed = AppServices.InstallManifest.Snapshot().Mods
             .Where(r => r.IsAppManaged)
             .SelectMany(r => r.Files)
             .Select(DisabledModPaths.ToEnabledRelativePath)

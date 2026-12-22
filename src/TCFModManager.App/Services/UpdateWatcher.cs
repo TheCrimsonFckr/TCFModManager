@@ -187,7 +187,7 @@ internal sealed class UpdateWatcher
         await AppServices.ModCache.EnsureLoadedAsync(ct);
         await AppServices.Addons.EnsureLoadedAsync(ct);
 
-        var records = AppServices.InstallManifest.Load().Mods;
+        var records = AppServices.InstallManifest.Snapshot().Mods;
 
         var scanned = await Task.Run(() => InstalledScan.Run(installPath, AppServices.ModCache.AllMods, records), ct);
         var cards = await BuildCardsAsync(scanned, sptVersion, records, ct);

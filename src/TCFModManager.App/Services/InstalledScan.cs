@@ -10,7 +10,7 @@ namespace TCFModManager.App.Services;
 public static class InstalledScan
 {
     public static List<InstalledMod> Run(string? installPath) =>
-        Run(installPath, AppServices.ModCache.AllMods, AppServices.InstallManifest.Load().Mods);
+        Run(installPath, AppServices.ModCache.AllMods, AppServices.InstallManifest.Snapshot().Mods);
 
     public static List<InstalledMod> Run(
         string? installPath, IReadOnlyList<Mod> catalog, IReadOnlyList<InstalledModRecord>? records) =>

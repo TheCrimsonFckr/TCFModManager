@@ -38,7 +38,7 @@ public sealed partial class AddonsSectionViewModel : LocalizedViewModel
     {
         await AppServices.Addons.EnsureLoadedAsync();
 
-        var records = AppServices.InstallManifest.Load().Mods;
+        var records = AppServices.InstallManifest.Snapshot().Mods;
         var parentVersions = AppServices.ModCache.AllMods.FirstOrDefault(m => m.Id == parentModId)?.Versions;
 
         Addons.Clear();

@@ -327,7 +327,7 @@ public partial class InstalledViewModel
             StatusMessage = Text(Strings.AddonFit_DisabledFormat, TextLists.Join([.. toDisable.Select(c => c.DisplayTitle)]));
         }
 
-        var flagged = AppServices.InstallManifest.Load().Mods
+        var flagged = AppServices.InstallManifest.Snapshot().Mods
             .Where(r => r is { IsAddon: true, DisabledForFit: true })
             .Select(r => r.ModId)
             .ToHashSet();

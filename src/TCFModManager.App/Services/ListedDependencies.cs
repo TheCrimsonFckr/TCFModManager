@@ -32,7 +32,7 @@ public sealed class ListedDependencies
     }
 
     public IReadOnlyList<ListedDependency> For(IReadOnlyCollection<InstalledMod> scanned) =>
-        For(scanned, AppServices.InstallManifest.Load().Mods);
+        For(scanned, AppServices.InstallManifest.Snapshot().Mods);
 
     //
     // Asks sp-mod about the installed mod versions with no list yet, or whose listing changed since
@@ -57,7 +57,7 @@ public sealed class ListedDependencies
             var due = new List<(string Key, string Pair)>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var dependent in Dependents(scanned, AppServices.InstallManifest.Load().Mods, catalog))
+            foreach (var dependent in Dependents(scanned, AppServices.InstallManifest.Snapshot().Mods, catalog))
             {
                 if (dependent.Version is not { } installed || !catalog.TryGetValue(dependent.ModId, out var mod)) continue;
 

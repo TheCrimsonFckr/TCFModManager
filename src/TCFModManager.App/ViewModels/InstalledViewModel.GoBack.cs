@@ -48,7 +48,7 @@ public partial class InstalledViewModel
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (mod is null || string.IsNullOrWhiteSpace(installPath) || mod.ModId is not { } id || mod.InstalledVersion is not { } current) return;
 
-        var record = AppServices.InstallManifest.Load().Find(id, mod.IsAddon);
+        var record = AppServices.InstallManifest.Snapshot().Find(id, mod.IsAddon);
         if (Held(mod) is not { } held || held.Log.Record is not { } old || record is null)
         {
             StatusMessage = Strings.Installed_UndoNothing;

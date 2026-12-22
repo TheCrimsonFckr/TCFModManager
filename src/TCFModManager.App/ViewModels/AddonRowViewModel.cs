@@ -311,7 +311,7 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
     {
         if (InstalledViewModel.Current is { } installed && await installed.RemoveAddonAsync(AddonId))
         {
-            if (AppServices.InstallManifest.Load().Find(AddonId, true) is null)
+            if (AppServices.InstallManifest.Snapshot().Find(AddonId, true) is null)
             {
                 InstalledVersion = null;
                 StatusMessage = Text(Strings.Installed_RemovedFormat, Name);

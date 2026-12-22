@@ -146,7 +146,7 @@ internal sealed partial class ProfileCleanOffer
                 IReadOnlyList<string> Guids(string folder) =>
                     [.. off.Where(m => string.Equals(System.IO.Path.GetFileName(m.FolderPath), folder, StringComparison.OrdinalIgnoreCase)).SelectMany(m => m.AllGuids)];
 
-                var shipped = AppServices.InstallManifest.Load().Mods.SelectMany(r => r.Files).ToList();
+                var shipped = AppServices.InstallManifest.Snapshot().Mods.SelectMany(r => r.Files).ToList();
                 var orphans = ProfileModItems.Orphans(installPath, AppLanguage.Current.TwoLetterISOLanguageName, shipped, skip);
                 losses = [.. orphans.Select(l => l with { ModName = Display(l.ModName) })];
                 keep = KeptMods(

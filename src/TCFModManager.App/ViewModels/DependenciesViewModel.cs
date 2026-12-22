@@ -164,7 +164,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
                 .Select(c => ConflictItemViewModel.From(c, cards, installPath))
                 .OrderBy(c => c.Title, StringComparer.CurrentCulture)
                 .ToList();
-            ConflictItemViewModel.PlanKeeps(items, AppServices.InstallManifest.Load());
+            ConflictItemViewModel.PlanKeeps(items, AppServices.InstallManifest.Snapshot());
 
             Conflicts.Clear();
             foreach (var item in items) Conflicts.Add(item);
@@ -223,7 +223,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
                 {
                     await InstallGate.RunAsync(InstallWork.Remove, card.DisplayTitle, async () =>
                     {
-                        if (card is { IsAppManaged: true, ModId: { } id } && AppServices.InstallManifest.Load().Find(id, card.IsAddon) is { } record)
+                        if (card is { IsAppManaged: true, ModId: { } id } && AppServices.InstallManifest.Snapshot().Find(id, card.IsAddon) is { } record)
                         {
                             await AppServices.ModInstall.UninstallAsync(installPath, record, ConfigAction.Keep);
                         }

@@ -475,7 +475,7 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
         {
             var catalog = AppServices.ModCache.AllMods;
             var addons = AppServices.Addons.AllAddons;
-            var records = AppServices.InstallManifest.Load().Mods;
+            var records = AppServices.InstallManifest.Snapshot().Mods;
             var effective = _options.Effective();
             var history = _updates.Load().Reports;
 
