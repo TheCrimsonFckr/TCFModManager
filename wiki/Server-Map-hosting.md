@@ -151,7 +151,7 @@ box as well? Keep it as a second list of your own - a list is a manifest, so it 
 Mark it **Server only**.
 
 The problem: your server needs `fika-server`, the Server Map mod itself, and anything else living
-in `user\mods`. None of those are on The Forge, and none of them belong on a player's machine. But
+in `user\mods`. None of those are on sp-mod, and none of them belong on a player's machine. But
 if you leave them off your list entirely, applying your own list on the server switches them off.
 
 So every entry on a list has a **scope**, named after the machines that get the mod. What is in the

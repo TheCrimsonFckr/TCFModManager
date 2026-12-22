@@ -86,7 +86,7 @@
     <value>Language</value>
   </data>
   <data name="Options_Language_Description" xml:space="preserve">
-    <value>The language this app's own text is read in. System default follows the display language Windows is set to. Mod names, descriptions and changelogs come from the Forge and stay in whatever language their author wrote them in.</value>
+    <value>The language this app's own text is read in. System default follows the display language Windows is set to. Mod names, descriptions and changelogs come from sp-mod and stay in whatever language their author wrote them in.</value>
   </data>
   <data name="Options_Language_SystemDefaultFormat" xml:space="preserve">
     <value>System default ({0})</value>
@@ -161,7 +161,7 @@
   </data>
   <data name="ModDetails_CategoryFormat" xml:space="preserve">
     <value>Category: {0}</value>
-    <comment>{0} is a category name from the Forge, which arrives in its author's language and is not translated here.</comment>
+    <comment>{0} is a category name from sp-mod, which arrives in its author's language and is not translated here.</comment>
   </data>
   <data name="ModDetails_LicenseFormat" xml:space="preserve">
     <value>License: {0}</value>
@@ -2432,7 +2432,7 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>installed as {0}</value>
     <comment>{0} is one or more folder names, which are not translated.</comment>
   </data>
-  <data name="ModLists_EntryNotOnForge" xml:space="preserve">
+  <data name="ModLists_EntryNotOnSpMod" xml:space="preserve">
     <value>not on sp-mod.com - installed by hand</value>
   </data>
   <data name="ModLists_EntryVersionFormat" xml:space="preserve">
@@ -2847,7 +2847,7 @@ Expected it here? Check the address, and that the list reached the server's conf
   </data>
   <data name="Filter_AllCategories" xml:space="preserve">
     <value>All categories</value>
-    <comment>Neutral entry in the category filter. The other entries are category names from the Forge, which arrive in their own language.</comment>
+    <comment>Neutral entry in the category filter. The other entries are category names from sp-mod, which arrive in their own language.</comment>
   </data>
   <data name="Filter_FeaturedIncluded" xml:space="preserve">
     <value>Featured included</value>

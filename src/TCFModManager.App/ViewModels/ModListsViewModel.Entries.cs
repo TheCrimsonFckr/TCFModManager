@@ -456,7 +456,7 @@ public partial class ModListsViewModel
         //
         if (InstalledAs(entry, name) is { } folders) parts.Add(Text(Strings.ModLists_EntryInstalledAsFormat, folders));
 
-        if (!entry.IsResolved) parts.Add(Strings.ModLists_EntryNotOnForge);
+        if (!entry.IsResolved) parts.Add(Strings.ModLists_EntryNotOnSpMod);
         else if (entry.Version is { } version)
         {
             parts.Add(entry.IsPinned

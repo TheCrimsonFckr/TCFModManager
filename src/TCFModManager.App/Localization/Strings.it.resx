@@ -2771,7 +2771,7 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ModLists_EntryNewestPublished" xml:space="preserve">
     <value>versione pubblicata più recente</value>
   </data>
-  <data name="ModLists_EntryNotOnForge" xml:space="preserve">
+  <data name="ModLists_EntryNotOnSpMod" xml:space="preserve">
     <value>non su sp-mod.com - installato a mano</value>
   </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
@@ -3698,7 +3698,7 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
     <value>Seleziona la cartella di installazione di SPT (quella con EscapeFromTarkov.exe)</value>
   </data>
   <data name="Options_Language_Description" xml:space="preserve">
-    <value>La lingua in cui leggi i testi di questa app. Predefinita di sistema segue la lingua di visualizzazione impostata in Windows. Nomi, descrizioni e changelog dei mod arrivano dal Forge e restano nella lingua in cui li ha scritti il loro autore.</value>
+    <value>La lingua in cui leggi i testi di questa app. Predefinita di sistema segue la lingua di visualizzazione impostata in Windows. Nomi, descrizioni e changelog dei mod arrivano da sp-mod e restano nella lingua in cui li ha scritti il loro autore.</value>
   </data>
   <data name="Options_Language_Header" xml:space="preserve">
     <value>Lingua</value>

@@ -2921,7 +2921,7 @@
   <data name="ModLists_EntryNewestPublished" xml:space="preserve">
     <value>новейшая опубликованная версия</value>
   </data>
-  <data name="ModLists_EntryNotOnForge" xml:space="preserve">
+  <data name="ModLists_EntryNotOnSpMod" xml:space="preserve">
     <value>нет на sp-mod.com - установлен вручную</value>
   </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
@@ -3872,7 +3872,7 @@
     <value>Выберите папку установки SPT (ту, где лежит EscapeFromTarkov.exe)</value>
   </data>
   <data name="Options_Language_Description" xml:space="preserve">
-    <value>Язык, на котором отображается текст самого приложения. «Системный по умолчанию» следует за языком интерфейса, заданным в Windows. Названия модов, описания и списки изменений приходят с Forge и остаются на том языке, на котором их написал автор.</value>
+    <value>Язык, на котором отображается текст самого приложения. «Системный по умолчанию» следует за языком интерфейса, заданным в Windows. Названия модов, описания и списки изменений приходят с sp-mod и остаются на том языке, на котором их написал автор.</value>
   </data>
   <data name="Options_Language_Header" xml:space="preserve">
     <value>Язык</value>

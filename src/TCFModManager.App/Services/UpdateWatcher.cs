@@ -7,7 +7,7 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.Services;
 
 //
-// Update notifications' timer (D4, §5): every so often, ask The Forge about what is installed,
+// Update notifications' timer (D4, §5): every so often, ask sp-mod about what is installed,
 // patch what it says moved into the catalog and addon caches, and announce any update that is news.
 //
 // The check never decides what counts as an update. It rebuilds the Installed page's own cards
@@ -145,13 +145,13 @@ internal sealed class UpdateWatcher
         catch (SpModApiRateLimitedException ex)
         {
             // Nothing is retried within the tick; the next one tries again (§5).
-            AppLog.Warn("Updates", $"check skipped: The Forge is rate limiting ({ex.Message}), trying again next time");
+            AppLog.Warn("Updates", $"check skipped: sp-mod is rate limiting ({ex.Message}), trying again next time");
             return new UpdateCheckOutcome(UpdateCheckResult.RateLimited);
         }
         catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)
         {
-            // Offline, or The Forge is down. Skipped, not caught up later.
-            AppLog.Warn("Updates", $"check skipped: couldn't reach The Forge ({ex.Message})");
+            // Offline, or sp-mod is down. Skipped, not caught up later.
+            AppLog.Warn("Updates", $"check skipped: couldn't reach sp-mod ({ex.Message})");
             return new UpdateCheckOutcome(UpdateCheckResult.Offline);
         }
         catch (Exception ex)
@@ -206,7 +206,7 @@ internal sealed class UpdateWatcher
             .Distinct()
             .ToList();
 
-        // The mods with an update, and the ones The Forge couldn't place - a hand install whose
+        // The mods with an update, and the ones sp-mod couldn't place - a hand install whose
         // version came from its files and matches no release (R7). Both are re-read in one go.
         var answer = mods.Count == 0 ? null : await _checker.FindUpdatedModsAsync(mods, sptVersion, ct);
         var refetch = answer?.ToRefetch ?? [];
@@ -251,7 +251,7 @@ internal sealed class UpdateWatcher
         await AnnounceFollowedModsAsync(cards, sptVersion, ct);
 
         AppLog.Info("Updates",
-            $"checked {mods.Count} mods and {addonIds.Count} addons: {answer?.Updated.Count ?? 0} moved on The Forge, "
+            $"checked {mods.Count} mods and {addonIds.Count} addons: {answer?.Updated.Count ?? 0} moved on sp-mod, "
             + $"{answer?.NotRecognised.Count ?? 0} read directly, "
             + $"{available.Count} with an update, {result.New.Count} announced"
             + (previous.BaselineTaken ? string.Empty : " (baseline - nothing is announced on the first check)"));

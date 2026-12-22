@@ -697,7 +697,7 @@ internal static class Strings
     internal static string ModLists_SortAttention => LocalizationService.Get("ModLists_SortAttention");
     internal static string ModLists_EntryAddon => LocalizationService.Get("ModLists_EntryAddon");
     internal static string ModLists_EntryInstalledAsFormat => LocalizationService.Get("ModLists_EntryInstalledAsFormat");
-    internal static string ModLists_EntryNotOnForge => LocalizationService.Get("ModLists_EntryNotOnForge");
+    internal static string ModLists_EntryNotOnSpMod => LocalizationService.Get("ModLists_EntryNotOnSpMod");
     internal static string ModLists_EntryVersionFormat => LocalizationService.Get("ModLists_EntryVersionFormat");
     internal static string ModLists_EntryVersionUnlockedFormat => LocalizationService.Get("ModLists_EntryVersionUnlockedFormat");
     internal static string ModLists_EntryNewestPublished => LocalizationService.Get("ModLists_EntryNewestPublished");

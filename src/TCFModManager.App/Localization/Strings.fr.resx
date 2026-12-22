@@ -2771,7 +2771,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ModLists_EntryNewestPublished" xml:space="preserve">
     <value>dernière version publiée</value>
   </data>
-  <data name="ModLists_EntryNotOnForge" xml:space="preserve">
+  <data name="ModLists_EntryNotOnSpMod" xml:space="preserve">
     <value>absent de sp-mod.com - installé à la main</value>
   </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
@@ -3698,7 +3698,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Sélectionnez votre dossier d'installation SPT (celui qui contient EscapeFromTarkov.exe)</value>
   </data>
   <data name="Options_Language_Description" xml:space="preserve">
-    <value>La langue dans laquelle s'affiche le texte de l'application elle-même. Par défaut du système suit la langue d'affichage réglée dans Windows. Les noms, descriptions et changelogs des mods viennent du Forge et restent dans la langue dans laquelle leur auteur les a écrits.</value>
+    <value>La langue dans laquelle s'affiche le texte de l'application elle-même. Par défaut du système suit la langue d'affichage réglée dans Windows. Les noms, descriptions et changelogs des mods viennent de sp-mod et restent dans la langue dans laquelle leur auteur les a écrits.</value>
   </data>
   <data name="Options_Language_Header" xml:space="preserve">
     <value>Langue</value>

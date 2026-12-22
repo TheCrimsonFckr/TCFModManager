@@ -2771,7 +2771,7 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ModLists_EntryNewestPublished" xml:space="preserve">
     <value>neueste veröffentlichte Version</value>
   </data>
-  <data name="ModLists_EntryNotOnForge" xml:space="preserve">
+  <data name="ModLists_EntryNotOnSpMod" xml:space="preserve">
     <value>nicht auf sp-mod.com - von Hand installiert</value>
   </data>
   <data name="ModLists_EntrySearchPlaceholder" xml:space="preserve">
@@ -3698,7 +3698,7 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
     <value>Wähl deinen SPT-Installationsordner (den mit EscapeFromTarkov.exe)</value>
   </data>
   <data name="Options_Language_Description" xml:space="preserve">
-    <value>Die Sprache, in der der Text dieser App selbst angezeigt wird. Systemstandard folgt der Anzeigesprache, die in Windows eingestellt ist. Mod-Namen, Beschreibungen und Changelogs kommen von der Forge und bleiben in der Sprache, in der ihr Autor sie geschrieben hat.</value>
+    <value>Die Sprache, in der der Text dieser App selbst angezeigt wird. Systemstandard folgt der Anzeigesprache, die in Windows eingestellt ist. Mod-Namen, Beschreibungen und Changelogs kommen von sp-mod und bleiben in der Sprache, in der ihr Autor sie geschrieben hat.</value>
   </data>
   <data name="Options_Language_Header" xml:space="preserve">
     <value>Sprache</value>
