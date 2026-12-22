@@ -1039,6 +1039,7 @@ public partial class OptionsViewModel : LocalizedViewModel
         var choice = InstallRoleWindow.Ask(launcher);
         if (choice == InstallRoleChoice.AskLater) return;
 
+        settings = _settings.Load();
         settings.PlaysHere = choice == InstallRoleChoice.PlaysHereToo;
 
         // Yes either way: the launcher on disk is what asked the question, and it is the half of it

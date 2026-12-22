@@ -110,13 +110,14 @@ public partial class PlayViewModel
             AppLog.Info("ListProfiles", $"profile {item.Profile.Username} plays with \"{active.Name}\" (offered at Play)");
             RefreshListLink();
         }
-        else
-        {
-            settings.ProfileLinkDeclined.Add(id);
-        }
 
+        if (choice == AskChoice.First && !stop.IsChecked) return true;
+
+        var store = new SettingsService();
+        settings = store.Load();
+        if (choice != AskChoice.First) settings.ProfileLinkDeclined.Add(id);
         if (stop.IsChecked) settings.ProfileLinkOfferOff = true;
-        if (choice != AskChoice.First || stop.IsChecked) new SettingsService().Save(settings);
+        store.Save(settings);
 
         return true;
     }

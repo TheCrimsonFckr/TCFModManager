@@ -13,8 +13,11 @@ public partial class PlayViewModel
     [ObservableProperty]
     private bool _hasProfileLeftovers;
 
+    private int _leftoversRead;
+
     public async Task RefreshLeftoversAsync()
     {
+        var read = ++_leftoversRead;
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath))
         {
@@ -23,6 +26,8 @@ public partial class PlayViewModel
         }
 
         var offer = await ProfileCleanOffer.ForWhatIsGoneAsync(installPath);
+        if (read != _leftoversRead) return;
+
         HasProfileLeftovers = offer is { Picks.Count: > 0 };
     }
 
@@ -45,12 +50,18 @@ public partial class PlayViewModel
 
     private ProfileKeptOffer _keptOffer = ProfileKeptOffer.None;
 
+    private int _keptRead;
+
     // What a clean kept in the selected profile. Not for a profile on a connected server.
     public async Task RefreshKeptAsync()
     {
-        _keptOffer = IsRemotePlay || SelectedProfile is not { } selected
+        var read = ++_keptRead;
+        var offer = IsRemotePlay || SelectedProfile is not { } selected
             ? ProfileKeptOffer.None
             : await ProfileKeptOffer.ForProfileAsync(selected.Profile.ProfileId);
+        if (read != _keptRead) return;
+
+        _keptOffer = offer;
         HasKeptContent = !_keptOffer.IsEmpty;
     }
 

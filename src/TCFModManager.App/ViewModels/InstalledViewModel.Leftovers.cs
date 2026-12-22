@@ -13,8 +13,11 @@ public partial class InstalledViewModel
     [ObservableProperty]
     private bool _hasProfileLeftovers;
 
+    private int _leftoversRead;
+
     private async Task RefreshLeftoversAsync()
     {
+        var read = ++_leftoversRead;
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath))
         {
@@ -23,6 +26,8 @@ public partial class InstalledViewModel
         }
 
         var offer = await ProfileCleanOffer.ForWhatIsGoneAsync(installPath);
+        if (read != _leftoversRead) return;
+
         HasProfileLeftovers = offer is { Picks.Count: > 0 };
     }
 
