@@ -3,7 +3,7 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.ViewModels;
 
-public sealed record SptPill(string Text, bool OnOtherLine);
+public sealed record SptPill(string Text, SptReleaseColour Colour);
 
 public sealed record SptPillSet(IReadOnlyList<SptPill> Latest, string? More, IReadOnlyList<SptPill> All)
 {
@@ -27,7 +27,7 @@ public sealed record SptPillSet(IReadOnlyList<SptPill> Latest, string? More, IRe
 
         SptPill Pill(SptRelease release) => new(
             LocalizationService.Text(Strings.Browse_SptPlainFormat, release.Label),
-            installed is not null && (release.Major != installed.Major || release.Minor != installed.Minor));
+            SptReleases.ColourOf(release, installed));
 
         var latest = lines
             .Select(line => SptReleases.NewestSupportedOnLine(constraintList, releases, line.Major, line.Minor))

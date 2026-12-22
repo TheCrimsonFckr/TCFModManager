@@ -3,10 +3,17 @@ using TCFModManager.Core.Models;
 namespace TCFModManager.Core.Services;
 
 // One published SPT release. Label is the API's own string, used verbatim for display.
-public readonly record struct SptRelease(Version Value, string Label)
+public readonly record struct SptRelease(Version Value, string Label, string? ColorClass = null)
 {
     public int Major => Value.Major;
     public int Minor => Value.Minor;
+}
+
+public enum SptReleaseColour
+{
+    Green,
+    Blue,
+    Red,
 }
 
 // 
@@ -25,9 +32,9 @@ public static class SptReleases
     // 2026-10-06), which showed up twice in the SPT upgrade check's release dropdown.
     public static List<SptRelease> FromApi(IEnumerable<SptVersion> versions) =>
         versions
-            .Select(v => (Parsed: ParseVersion(v.Version), v.Version))
+            .Select(v => (Parsed: ParseVersion(v.Version), v.Version, v.ColorClass))
             .Where(v => v.Parsed is not null && !string.IsNullOrWhiteSpace(v.Version))
-            .Select(v => new SptRelease(v.Parsed!, v.Version!.Trim()))
+            .Select(v => new SptRelease(v.Parsed!, v.Version!.Trim(), v.ColorClass))
             .Where(r => r.Value >= Floor)
             .DistinctBy(r => r.Value)
             .OrderByDescending(r => r.Value)
@@ -47,6 +54,19 @@ public static class SptReleases
         && SptProfileVersion.Read(installed) is { } text
         && ParseVersion(text) is { } current
         && current > releases.Max(r => r.Value);
+
+    public static SptReleaseColour ColourOf(SptRelease release, Version? installed)
+    {
+        var colour = release.ColorClass?.Trim().ToLowerInvariant();
+        if (colour == "blue") return SptReleaseColour.Blue;
+        if (colour == "green") return SptReleaseColour.Green;
+
+        var fits = installed is null
+            ? colour != "red"
+            : release.Major == installed.Major && release.Minor == installed.Minor;
+
+        return fits ? SptReleaseColour.Green : SptReleaseColour.Red;
+    }
 
     // The distinct major.minor lines present in <paramref name="releases"/>, newest first.
     public static List<(int Major, int Minor)> Lines(IEnumerable<SptRelease> releases) =>

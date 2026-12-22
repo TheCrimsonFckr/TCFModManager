@@ -7,7 +7,8 @@
     <converters:NullToVisibilityConverter x:Key="SptPillNullToCollapsed" />
     <BooleanToVisibilityConverter x:Key="SptPillBoolToVis" />
 
-    <SolidColorBrush x:Key="SptPillGreen" Color="#2E9E44" />
+    <SolidColorBrush x:Key="SptPillGreen" Color="#008236" />
+    <SolidColorBrush x:Key="SptPillBlue" Color="#1447E6" />
     <SolidColorBrush x:Key="SptPillRed" Color="#C42B1C" />
 
     <Style x:Key="SptPill" TargetType="Border">
@@ -22,7 +23,10 @@
         <Setter Property="Background" Value="{StaticResource SptPillGreen}" />
         <Setter Property="TextElement.Foreground" Value="White" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding OnOtherLine}" Value="True">
+            <DataTrigger Binding="{Binding Colour}" Value="Blue">
+                <Setter Property="Background" Value="{StaticResource SptPillBlue}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Colour}" Value="Red">
                 <Setter Property="Background" Value="{StaticResource SptPillRed}" />
             </DataTrigger>
         </Style.Triggers>

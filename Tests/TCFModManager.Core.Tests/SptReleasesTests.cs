@@ -152,6 +152,27 @@ public class SptReleasesTests
         Assert.Equal((5, 0), SptReleases.Lines(releases)[0]);
     }
 
+    [Theory]
+    [InlineData("5.0.0", "blue", "4.1.7", SptReleaseColour.Blue)]
+    [InlineData("5.0.0", "blue", "5.0.0", SptReleaseColour.Blue)]
+    [InlineData("5.0.0", "blue", null, SptReleaseColour.Blue)]
+    [InlineData("4.1.7", "green", "4.1.7", SptReleaseColour.Green)]
+    [InlineData("4.1.6", "green", "5.0.0", SptReleaseColour.Green)]
+    [InlineData("4.1.6", "green", "4.0.13", SptReleaseColour.Green)]
+    [InlineData("4.0.14", "red", "4.1.7", SptReleaseColour.Red)]
+    [InlineData("4.0.14", "red", "4.0.13", SptReleaseColour.Green)]
+    [InlineData("4.0.14", "red", null, SptReleaseColour.Red)]
+    [InlineData("3.11.5", "violet", "4.1.7", SptReleaseColour.Red)]
+    [InlineData("4.1.7", null, "4.1.7", SptReleaseColour.Green)]
+    [InlineData("4.0.14", null, null, SptReleaseColour.Green)]
+    public void ColourOf_FollowsSpModAndKeepsTheInstalledLineGreen(
+        string version, string? colorClass, string? installed, SptReleaseColour expected)
+    {
+        var release = Assert.Single(SptReleases.FromApi([new SptVersion { Version = version, ColorClass = colorClass }]));
+
+        Assert.Equal(expected, SptReleases.ColourOf(release, installed is null ? null : Version.Parse(installed)));
+    }
+
     [Fact]
     public void NewerThan_lists_the_releases_above_the_installed_one_newest_first()
     {

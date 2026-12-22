@@ -124,7 +124,7 @@ public static class CardLayoutFields
     ];
 
     public static IReadOnlyList<string> BrowseDefault { get; } =
-        [AddonFor, Author, Guid, Downloads, Endorsements, Favourites, SpModActions, MatchedAddons, SptVersion, AlternateNote, Badges];
+        [AddonFor, Author, Downloads, Endorsements, Favourites, SpModActions, MatchedAddons, SptVersion, AlternateNote, Badges];
 
     public static IReadOnlyList<CardFieldSpec> For(CardLayoutPage page) => page == CardLayoutPage.Browse ? Browse : Installed;
 

@@ -10,7 +10,7 @@ namespace TCFModManager.Core.Services;
 // 
 public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? installedVersion = null)
 {
-    private const int SchemaVersion = 2;
+    private const int SchemaVersion = 3;
     private const int PageSize = 50;
 
     // Refetched when the cached copy is older than this; the list changes only when SPT ships.
@@ -36,7 +36,13 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
     {
         public int SchemaVersion { get; set; }
         public DateTimeOffset FetchedAt { get; set; }
-        public List<string> Versions { get; set; } = [];
+        public List<CachedRelease> Releases { get; set; } = [];
+    }
+
+    private sealed class CachedRelease
+    {
+        public string? Version { get; set; }
+        public string? ColorClass { get; set; }
     }
 
     // 
@@ -58,7 +64,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
         var cached = LoadFromDisk();
         if (cached is not null)
         {
-            Apply(cached.Versions);
+            Apply(SptReleases.FromApi(cached.Releases.Select(r => new SptVersion { Version = r.Version, ColorClass = r.ColorClass })));
             var age = DateTimeOffset.UtcNow - cached.FetchedAt;
             var behindInstall = age >= MinRetry && SptReleases.IsBeyond(_releases, installedVersion?.Invoke());
             if (age < MaxAge && !behindInstall) return;
@@ -69,7 +75,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
             var fetched = await FetchAllAsync(ct).ConfigureAwait(false);
             if (fetched.Count == 0) return;
 
-            Apply(fetched.Select(r => r.Label).ToList());
+            Apply(fetched);
             SaveToDisk(fetched);
             AppLog.Info("SptReleases", $"fetched {_releases.Count} release(s); lines {string.Join(", ", Lines.Select(l => $"{l.Major}.{l.Minor}"))}");
         }
@@ -105,9 +111,9 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
         return SptReleases.FromApi(all);
     }
 
-    private void Apply(List<string> labels)
+    private void Apply(List<SptRelease> releases)
     {
-        _releases = SptReleases.FromApi(labels.Select(v => new SptVersion { Version = v }));
+        _releases = releases;
         Lines = SptReleases.Lines(_releases);
     }
 
@@ -116,7 +122,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
         try
         {
             var data = _file.Read();
-            if (data is null || data.SchemaVersion != SchemaVersion || data.Versions.Count == 0) return null;
+            if (data is null || data.SchemaVersion != SchemaVersion || data.Releases.Count == 0) return null;
             return data;
         }
         catch (IOException)
@@ -133,7 +139,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
             {
                 SchemaVersion = SchemaVersion,
                 FetchedAt = DateTimeOffset.UtcNow,
-                Versions = releases.Select(r => r.Label).ToList(),
+                Releases = releases.Select(r => new CachedRelease { Version = r.Label, ColorClass = r.ColorClass }).ToList(),
             };
             _file.Write(data);
         }
