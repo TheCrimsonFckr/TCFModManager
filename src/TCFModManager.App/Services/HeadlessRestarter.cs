@@ -23,6 +23,9 @@ public sealed class HeadlessRestarter
 
     private bool _busy;
 
+    // The log has said the server can't answer; said again only after it has, or for the next install.
+    private bool _saidNoAnswer;
+
     public HeadlessRestarter()
     {
         if (Application.Current?.Dispatcher is { } dispatcher)
@@ -48,7 +51,7 @@ public sealed class HeadlessRestarter
         }
     }
 
-    private static async Task CheckAsync()
+    private async Task CheckAsync()
     {
         var updater = AppServices.ServerAutoUpdate;
         var settings = new SettingsService().Load();
@@ -58,6 +61,7 @@ public sealed class HeadlessRestarter
             || !(updater.IsOnlyWaitingForSpt || (!updater.IsRunning && updater.LastRun is { WaitingForSpt.Count: > 0 })))
         {
             updater.IsWaitingForHeadlessRaid = false;
+            _saidNoAnswer = false;
             return;
         }
 
@@ -74,8 +78,17 @@ public sealed class HeadlessRestarter
         var manager = SptLaunchService.Describe(installPath, SptLaunchTarget.Headless, settings.HeadlessLauncherPath);
         if (manager.Problem != SptLaunchProblem.None || manager.ExePath is null) return;
 
-        var inRaid = await InRaidAsync(map, Path.GetDirectoryName(manager.ExePath));
-        if (inRaid is null) return;
+        var (inRaid, error) = await InRaidAsync(map, Path.GetDirectoryName(manager.ExePath));
+        if (inRaid is null)
+        {
+            if (!_saidNoAnswer)
+                AppLog.Info("ServerMap", "keep up: can't tell whether the headless is in a raid "
+                    + $"({(error is null ? "no pinned server" : $"{error.GetType().Name}, {error.Message}")}); not restarting it, and asking again every minute");
+            _saidNoAnswer = true;
+            return;
+        }
+
+        _saidNoAnswer = false;
 
         if (updater.IsWaitingForHeadlessRaid != inRaid.Value)
             AppLog.Info("ServerMap", inRaid.Value
@@ -88,24 +101,24 @@ public sealed class HeadlessRestarter
         await RestartAsync(installPath, settings.HeadlessLauncherPath, manager.IsRunning);
     }
 
-    private static async Task<bool?> InRaidAsync(ServerMapSettings map, string? headlessRoot)
+    private static async Task<(bool? InRaid, Exception? Error)> InRaidAsync(ServerMapSettings map, string? headlessRoot)
     {
         if (!map.IsConfigured || string.IsNullOrWhiteSpace(map.PinnedThumbprint))
         {
             AppLog.Debug("ServerMap", "keep up: can't ask whether the headless is in a raid - no pinned server");
-            return null;
+            return (null, null);
         }
 
         try
         {
             using var api = SptLauncherApi.Pinned(SptLauncherApi.AddressOf(map.Host!, map.Port), map.PinnedThumbprint);
             var headlesses = await api.FikaHeadlessesAsync();
-            return FikaHeadless.IsInRaid(headlesses, FikaHeadless.ReadProfileId(headlessRoot));
+            return (FikaHeadless.IsInRaid(headlesses, FikaHeadless.ReadProfileId(headlessRoot)), null);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
         {
             AppLog.Debug("ServerMap", $"keep up: couldn't ask the server whether the headless is in a raid: {ex.Message}");
-            return null;
+            return (null, ex);
         }
     }
 
