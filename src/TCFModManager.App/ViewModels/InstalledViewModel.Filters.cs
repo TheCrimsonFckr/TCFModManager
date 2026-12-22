@@ -279,9 +279,6 @@ public partial class InstalledViewModel
         var previous = _categoryDefaultApplied ? SelectedCategory : DefaultCategory();
         _categoryDefaultApplied = true;
 
-        CategoryOptions.Clear();
-        CategoryOptions.Add(CategoryFilterItem.All);
-
         var categories = _all
             .Select(c => c.CategoryTag)
             .Where(t => !string.IsNullOrWhiteSpace(t))
@@ -289,11 +286,21 @@ public partial class InstalledViewModel
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderBy(t => t, StringComparer.OrdinalIgnoreCase);
 
-        foreach (var category in categories) CategoryOptions.Add(new CategoryFilterItem(category, category));
+        _suppressAutoApplyFilter = true;
+        try
+        {
+            CategoryOptions.Clear();
+            CategoryOptions.Add(CategoryFilterItem.All);
+            foreach (var category in categories) CategoryOptions.Add(new CategoryFilterItem(category, category));
 
-        // Keep the current choice if that category is still installed, rather than silently
-        // resetting the page's filter under someone every time they come back to it.
-        SelectedCategory = CategoryOptions.FirstOrDefault(c => c.SameAs(previous)) ?? CategoryOptions[0];
+            // Keep the current choice if that category is still installed, rather than silently
+            // resetting the page's filter under someone every time they come back to it.
+            SelectedCategory = CategoryOptions.FirstOrDefault(c => c.SameAs(previous)) ?? CategoryOptions[0];
+        }
+        finally
+        {
+            _suppressAutoApplyFilter = false;
+        }
     }
 
     partial void OnSelectedUpdateFilterChanged(UpdateFilterItem value)

@@ -16,7 +16,7 @@ public sealed partial class ModInstallService
         ConfigAction configs = ConfigAction.Keep,
         CancellationToken ct = default,
         RemovalBatch? batch = null) =>
-        Task.FromResult(InstallGate.Run(InstallWork.Remove, record.Name, () =>
+        ForegroundTask.Run(() => InstallGate.Run(InstallWork.Remove, record.Name, () =>
         {
             EnsureRecordBelongsHere(record, installPath);
             if (manifestService.Load().Find(record.ModId, record.IsAddon) is { } fresh) record = fresh;
@@ -36,7 +36,7 @@ public sealed partial class ModInstallService
             if (result.FailedRecorded.Count == 0) _configs.Baselines.Remove(record.ModId, record.IsAddon);
 
             return result;
-        }));
+        }), ct);
 
     //
     // Installs this app was stopped in the middle of, settled so every file they placed is owned by a
@@ -453,7 +453,7 @@ public sealed partial class ModInstallService
         var going = alsoGoing.Append(record).ToList();
         var goingKeys = going.Select(r => (r.ModId, r.IsAddon)).ToHashSet();
         var goingFiles = going.SelectMany(r => r.Files).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var otherFiles = manifestService.Load().Mods
+        var otherFiles = manifestService.Snapshot().Mods
             .Where(m => !goingKeys.Contains((m.ModId, m.IsAddon)))
             .SelectMany(m => m.Files)
             .ToList();

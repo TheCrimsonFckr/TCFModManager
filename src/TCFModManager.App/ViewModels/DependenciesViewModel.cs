@@ -230,7 +230,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
                         else
                         {
                             var paths = entries.Select(e => e.FolderPath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-                            await Task.Run(() => AppServices.ModInstall.RemoveHandInstalled(paths, installPath, card.DisplayTitle));
+                            await ForegroundTask.Run(() => AppServices.ModInstall.RemoveHandInstalled(paths, installPath, card.DisplayTitle));
                         }
                     }, holder => StatusMessage = ModInstallWording.Waiting(holder));
 

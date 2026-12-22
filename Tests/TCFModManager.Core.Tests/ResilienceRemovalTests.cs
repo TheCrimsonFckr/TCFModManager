@@ -82,6 +82,34 @@ public class ResilienceRemovalTests : IDisposable
     private static string Held(string folder, string relative) =>
         Path.Combine(folder, RemovedMods.FilesFolder, relative.Replace('/', Path.DirectorySeparatorChar));
 
+    [Fact]
+    public async Task Remove_NeverHoldsTheCallersThread()
+    {
+        var target = NewTarget();
+        await Install(target, "1.0.0", ("BepInEx/plugins/Mod/mod.dll", "the mod"));
+        var record = RecordOf(target);
+
+        var held = new TaskCompletionSource();
+        var release = new TaskCompletionSource();
+        var other = InstallGate.RunAsync(InstallWork.Install, "Other", async () =>
+        {
+            held.SetResult();
+            await release.Task;
+        });
+        await held.Task;
+
+        var call = Task.Factory.StartNew(
+            () => Service().UninstallAsync(_install, record), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        var returned = await Task.WhenAny(call, Task.Delay(TimeSpan.FromSeconds(10)));
+
+        release.SetResult();
+        await other;
+
+        Assert.Same(call, returned);
+        Assert.Equal(1, (await await call).FilesDeleted);
+        Assert.False(File.Exists(Full("BepInEx/plugins/Mod/mod.dll")));
+    }
+
     // --- Remove: nothing is deleted (D23) --------------------------------------------------------
 
     [Fact]
