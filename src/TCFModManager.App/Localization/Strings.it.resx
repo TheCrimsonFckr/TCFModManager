@@ -2990,8 +2990,17 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ModLists_PreviewAsPlayerToolTip" xml:space="preserve">
     <value>Pianifica qui questa lista come la riceve un giocatore - solo le sue mod da giocatore. Non mette mai da parte una mod che la lista non nomina e non tocca mai le mod del server.</value>
   </data>
+  <data name="ModLists_ApplyOnHeadless" xml:space="preserve">
+    <value>Applica su questo headless</value>
+  </data>
+  <data name="ModLists_ApplyOnHeadlessToolTip" xml:space="preserve">
+    <value>Pianifica qui questa lista per questo headless: le mod che servono solo ai giocatori vengono disattivate, quelle del server e dell'headless installate o attivate. Le mod che la lista non nomina, o che qui sono più recenti, restano come sono.</value>
+  </data>
   <data name="ModLists_ServedHereHint" xml:space="preserve">
     <value>Servita da questa installazione: Anteprima, poi Servi. Non modifica mai questa installazione.</value>
+  </data>
+  <data name="ModLists_ServedHereHeadlessHintFormat" xml:space="preserve">
+    <value>Servita da questa installazione: Anteprima, poi Servi. Per disattivare qui le mod che servono solo ai giocatori, usa {0}.</value>
   </data>
   <data name="ModLists_ServeNotServedYet" xml:space="preserve">
     <value>Non ancora servita - Servi invia tutto.</value>
@@ -5861,7 +5870,7 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>Premi {0}, poi {1} dal menu ⋯.</value>
   </data>
   <data name="Help_ServerMap_Publish_Note" xml:space="preserve">
-    <value>Non applicare quella lista ridotta sulla macchina del server - disattiverebbe i mod del server stesso. Tieni una lista completa per il server e pubblica quella ridotta.</value>
+    <value>La macchina del server serve questa lista e non la applica mai per intero. Se un headless gira dalla stessa installazione, {0} disattiva le mod che servono solo ai giocatori.</value>
   </data>
   <data name="Help_Downloads_Watch_Title" xml:space="preserve">
     <value>Seguire o annullare un download</value>

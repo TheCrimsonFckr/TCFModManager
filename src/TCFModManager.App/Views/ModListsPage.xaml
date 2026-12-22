@@ -1107,7 +1107,16 @@
                         Content="{loc:Str ModLists_PreviewAsPlayer}"
                         ToolTip="{loc:Str ModLists_PreviewAsPlayerToolTip}"
                         Visibility="{Binding ShowPreviewAsPlayer, Converter={StaticResource BoolToVis}}"
-                        Command="{Binding PreviewAsPlayerCommand}" />
+                        Command="{Binding PreviewServedHereCommand}" />
+
+                    <ui:Button
+                        Margin="8,0,0,0"
+                        Appearance="Secondary"
+                        Icon="{ui:SymbolIcon Bot24}"
+                        Content="{loc:Str ModLists_ApplyOnHeadless}"
+                        ToolTip="{loc:Str ModLists_ApplyOnHeadlessToolTip}"
+                        Visibility="{Binding ShowApplyOnHeadless, Converter={StaticResource BoolToVis}}"
+                        Command="{Binding PreviewServedHereCommand}" />
 
                     <ui:Button
                         MinWidth="140"

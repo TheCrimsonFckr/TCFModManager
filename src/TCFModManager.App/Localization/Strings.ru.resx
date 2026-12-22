@@ -3140,8 +3140,17 @@
   <data name="ModLists_PreviewAsPlayerToolTip" xml:space="preserve">
     <value>Планирует здесь этот список так, как его получает игрок, - только моды для игрока. Никогда не откладывает мод, которого нет в списке, и никогда не трогает собственные моды сервера.</value>
   </data>
+  <data name="ModLists_ApplyOnHeadless" xml:space="preserve">
+    <value>Применить на этом headless</value>
+  </data>
+  <data name="ModLists_ApplyOnHeadlessToolTip" xml:space="preserve">
+    <value>Планирует здесь этот список для этого headless: моды, нужные только игрокам, отключаются, а моды сервера и headless устанавливаются или включаются. Моды, которых нет в списке или которые здесь новее, остаются как есть.</value>
+  </data>
   <data name="ModLists_ServedHereHint" xml:space="preserve">
     <value>Раздаётся с этой установки: Предпросмотр, затем Раздать. Эту установку он никогда не меняет.</value>
+  </data>
+  <data name="ModLists_ServedHereHeadlessHintFormat" xml:space="preserve">
+    <value>Раздаётся с этой установки: Предпросмотр, затем Раздать. Чтобы отключить здесь моды, нужные только игрокам, нажмите {0}.</value>
   </data>
   <data name="ModLists_ServeNotServedYet" xml:space="preserve">
     <value>Ещё не раздан - Раздать отправит всё.</value>
@@ -6128,7 +6137,7 @@
     <value>Нажмите {0}, затем {1} в меню ⋯.</value>
   </data>
   <data name="Help_ServerMap_Publish_Note" xml:space="preserve">
-    <value>Не применяйте этот урезанный список на машине сервера - он отключит собственные моды сервера. Держите полный список для сервера, а публикуйте урезанный.</value>
+    <value>Машина сервера раздаёт этот список и никогда не применяет его целиком. Если headless работает из той же установки, {0} отключает моды, нужные только игрокам.</value>
   </data>
   <data name="Help_Downloads_Watch_Title" xml:space="preserve">
     <value>Следить за загрузкой или отменить её</value>

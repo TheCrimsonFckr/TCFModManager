@@ -17,10 +17,15 @@ public partial class ModListsViewModel
 {
     public bool SelectionIsServedHere => Selected?.IsServedHere == true;
 
-    public string? ServedHereHint => SelectionIsServedHere ? Strings.ModLists_ServedHereHint : null;
+    public string? ServedHereHint => !SelectionIsServedHere ? null
+        : CanApplyOnHeadlessHere ? Text(Strings.ModLists_ServedHereHeadlessHintFormat, Strings.ModLists_ApplyOnHeadless)
+        : Strings.ModLists_ServedHereHint;
 
     public bool CanPreviewAsPlayerHere =>
         SelectionIsServedHere && new SettingsService().Load().Roles.HasFlag(InstallRoles.Player);
+
+    public bool CanApplyOnHeadlessHere =>
+        SelectionIsServedHere && InstallRole.IsDedicatedHeadless(new SettingsService().Load().Roles);
 
     public ObservableCollection<ServeChangeRow> ServeRows { get; } = [];
 
@@ -41,6 +46,8 @@ public partial class ModListsViewModel
 
     public bool ShowPreviewAsPlayer => CanPreviewAsPlayerHere && !StepIsApply;
 
+    public bool ShowApplyOnHeadless => CanApplyOnHeadlessHere && !StepIsApply;
+
     partial void OnUnsavedCountChanged(int value)
     {
         if (value > 0) ClearServe();
@@ -52,6 +59,8 @@ public partial class ModListsViewModel
         OnPropertyChanged(nameof(ServedHereHint));
         OnPropertyChanged(nameof(CanPreviewAsPlayerHere));
         OnPropertyChanged(nameof(ShowPreviewAsPlayer));
+        OnPropertyChanged(nameof(CanApplyOnHeadlessHere));
+        OnPropertyChanged(nameof(ShowApplyOnHeadless));
         OnPropertyChanged(nameof(HasUnpublishedChanges));
     }
 
@@ -117,9 +126,9 @@ public partial class ModListsViewModel
     [RelayCommand(CanExecute = nameof(CanServe))]
     private void Serve() => Publish();
 
-    // (e): the served list planned here as a player receives it - never the whole-list sweep.
+    // (e), (f): the served list planned here as a player or this headless receives it - never the whole-list sweep.
     [RelayCommand(CanExecute = nameof(CanUseStoredList))]
-    private async Task PreviewAsPlayerAsync()
+    private async Task PreviewServedHereAsync()
     {
         if (Selected is not { IsServedHere: true } row) return;
 

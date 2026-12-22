@@ -225,6 +225,47 @@ public class ModListStoreTests : IDisposable
         Assert.Null(_store.GetPublished());
     }
 
+    // OPEN-44 Q18 (f): the served list is never the active one, so a capture has to be told about it.
+    [Fact]
+    public void GetFollowedEntries_TakesWhatThePublishedListKeepsOffThisMachine()
+    {
+        const ModListEntryScope hostingHeadless = ModListEntryScope.Headless | ModListEntryScope.Server;
+
+        var published = _store.Add(NewList("Served", ModListOrigin.Local,
+            new ModListEntry { Name = "Key Tips", ModId = 1, Scope = ModListEntryScope.Client, Folders = ["keytips"] },
+            new ModListEntry { Name = "SAIN", ModId = 2, Scope = ModListEntryScope.Client | ModListEntryScope.Headless, Folders = ["sain"] },
+            new ModListEntry { Name = "Everywhere", ModId = 3, Folders = ["everywhere"] }));
+        _store.SetPublished(published.Id);
+
+        var followed = _store.GetFollowedEntries(hostingHeadless);
+
+        Assert.Equal(["Key Tips"], followed.Select(e => e.Name));
+
+        var captured = ModListCapture.Build(
+            "Again",
+            [
+                new ModListCandidate { Name = "Key Tips", ModId = 1, IsDisabled = true, Folders = ["keytips"] },
+                new ModListCandidate { Name = "SAIN", ModId = 2, IsDisabled = true, Folders = ["sain"] },
+                new ModListCandidate { Name = "Everywhere", ModId = 3, Folders = ["everywhere"] },
+            ],
+            Timestamp,
+            followed: followed);
+
+        Assert.Equal(["Everywhere", "Key Tips"], captured.Entries.Select(e => e.Name));
+        Assert.Equal(ModListEntryScope.Client, captured.Entries.Single(e => e.Name == "Key Tips").Scope);
+    }
+
+    [Fact]
+    public void GetFollowedEntries_StillTakesTheActiveListsWhole()
+    {
+        var own = _store.Add(NewList("Mine", ModListOrigin.Local, Entry("Own", 1)));
+        var served = _store.Add(NewList("Theirs", ModListOrigin.Server, Entry("Served", 2)));
+        _store.SetActive(own.Id);
+        _store.SetActiveServer(served.Id);
+
+        Assert.Equal(["Own", "Served"], _store.GetFollowedEntries(ModListEntryScope.Headless).Select(e => e.Name));
+    }
+
     [Fact]
     public void ReplaceEntries_SwapsTheContentsAndLeavesTheRevisionAlone()
     {

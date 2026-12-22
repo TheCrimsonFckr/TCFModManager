@@ -497,7 +497,7 @@ public partial class ModListsViewModel : LocalizedViewModel
     [NotifyCanExecuteChangedFor(nameof(TakePlacementAlternativeCommand))]
     [NotifyCanExecuteChangedFor(nameof(KeepPlacementCommand))]
     [NotifyCanExecuteChangedFor(nameof(ServeCommand))]
-    [NotifyCanExecuteChangedFor(nameof(PreviewAsPlayerCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PreviewServedHereCommand))]
     private ModListRowViewModel? _selected;
 
     [ObservableProperty]

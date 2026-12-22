@@ -133,7 +133,7 @@ Publish on the PC the server runs on, with its server shared - see [Share my ser
 On the joining side, a served list is stored read-only and marked as coming from that server. **Refresh from server** (in **⋯**) asks for it again whether or not the revision has moved - for a copy you doubt - and names what came back. It installs nothing; applying is still a separate step.
 
 > [!NOTE]
-> The list you serve never touches the server's own mods. If you also play from the server's folder (the plays-here switch under **What this machine is** in Options), **Apply as a player** takes the list's player mods the way someone joining would - it sets aside nothing the list doesn't name.
+> The list you serve never touches the server's own mods. If you also play from the server's folder (the plays-here switch under **What this machine is** in Options), **Apply as a player** takes the list's player mods the way someone joining would - it sets aside nothing the list doesn't name. If the server shares its install with a headless and nobody plays there, the button is **Apply on this headless**: it switches off the mods only players need, installs or switches on what the server and the headless need, and leaves the rest alone.
 
 Want a list of the whole server box as well? Keep it as a second list of your own and apply it as usual - lists are cheap, a manifest rather than a copy of anything.
 

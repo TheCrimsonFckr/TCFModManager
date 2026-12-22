@@ -48,6 +48,10 @@ launcher** at the one you have.
 Operators: check the list too. A row still scoped **Client + Headless** goes to the headless by
 design - that is the capture default, and pruning it is the operator's job.
 
+If the headless runs from the server's own install, select the list you serve on **Mod lists** there
+and press **Apply on this headless**. A HUD mod left on can stop every raid from starting, with a
+`NullReferenceException` naming it in `BepInEx\LogOutput.log`.
+
 ## The map says the server mod needs updating
 
 The server is running Server Map 0.1.0, which publishes a list but has no map. Everything else -

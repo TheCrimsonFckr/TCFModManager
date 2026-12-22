@@ -2990,8 +2990,17 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ModLists_PreviewAsPlayerToolTip" xml:space="preserve">
     <value>Plant diese Liste hier so, wie ein Spieler sie bekommt - nur ihre Spieler-Mods. Sie legt nie einen Mod beiseite, den die Liste nicht nennt, und rührt die eigenen Mods des Servers nie an.</value>
   </data>
+  <data name="ModLists_ApplyOnHeadless" xml:space="preserve">
+    <value>Auf diesem Headless anwenden</value>
+  </data>
+  <data name="ModLists_ApplyOnHeadlessToolTip" xml:space="preserve">
+    <value>Plant diese Liste hier für diesen Headless: Mods, die nur Spieler brauchen, werden deaktiviert, die für den Server und den Headless installiert oder aktiviert. Mods, die die Liste nicht nennt oder die hier neuer sind, bleiben, wie sie sind.</value>
+  </data>
   <data name="ModLists_ServedHereHint" xml:space="preserve">
     <value>Wird von dieser Installation bereitgestellt: Vorschau, dann Bereitstellen. An dieser Installation ändert sich nie etwas.</value>
+  </data>
+  <data name="ModLists_ServedHereHeadlessHintFormat" xml:space="preserve">
+    <value>Wird von dieser Installation bereitgestellt: Vorschau, dann Bereitstellen. Um hier die Mods auszuschalten, die nur Spieler brauchen, nimm {0}.</value>
   </data>
   <data name="ModLists_ServeNotServedYet" xml:space="preserve">
     <value>Noch nicht bereitgestellt - Bereitstellen schickt alles.</value>
@@ -5861,7 +5870,7 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Klicke auf {0} und dann im ⋯-Menü auf {1}.</value>
   </data>
   <data name="Help_ServerMap_Publish_Note" xml:space="preserve">
-    <value>Wende diese gekürzte Liste nicht auf dem Serverrechner an - sie würde die eigenen Mods des Servers ausschalten. Behalte eine volle Liste für den Server und veröffentliche die gekürzte.</value>
+    <value>Der Serverrechner stellt diese Liste bereit und wendet sie nie als Ganzes an. Läuft ein Headless aus derselben Installation, schaltet {0} die Mods aus, die nur Spieler brauchen.</value>
   </data>
   <data name="Help_Downloads_Watch_Title" xml:space="preserve">
     <value>Einen Download verfolgen oder abbrechen</value>

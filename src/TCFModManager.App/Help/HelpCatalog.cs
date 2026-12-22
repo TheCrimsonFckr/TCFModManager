@@ -721,7 +721,7 @@ internal static class HelpCatalog
                 Step(() => Strings.Help_ServerMap_Publish_Step2),
                 Step(() => Strings.Help_ServerMap_Publish_Step3,
                     () => Strings.Common_Save, () => Strings.ModLists_Publish))
-                .WithNote(() => Strings.Help_ServerMap_Publish_Note)
+                .WithNote(() => Strings.Help_ServerMap_Publish_Note, () => Strings.ModLists_ApplyOnHeadless)
                 .WithKeywords(() => Strings.Help_ServerMap_Publish_Keywords)
                 .WithPage(typeof(ModListsPage)),
 

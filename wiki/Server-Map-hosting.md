@@ -159,7 +159,9 @@ version and scope changes - and **Serve** sends it. Nothing on this install chan
 never touches the server's own mods.
 
 If you also play from the server's folder, **Apply as a player** takes the list's player mods the way
-someone joining would, setting aside nothing the list doesn't name. Want a list of the whole server
+someone joining would, setting aside nothing the list doesn't name. If a headless runs from the
+server's folder and nobody plays there, the button is **Apply on this headless** instead - see
+[Serve a Fika headless only what it needs?](#serve-a-fika-headless-only-what-it-needs). Want a list of the whole server
 box as well? Keep it as a second list of your own - a list is a manifest, so it costs nothing.
 
 ## Stop a server mod being sent to my players?
@@ -212,6 +214,9 @@ One list still covers everybody. The machine reading it takes the entries scoped
   headless, plus a server mod when something it runs needs it or its sp-mod page says the headless
   does. **Server + Client** is how you say the server and the players need this and the headless
   does not.
+- **Sharing the server's install?** Select the list you serve on **Mod lists** and press **Apply on
+  this headless**. It switches off the mods only players need and leaves alone anything the list
+  doesn't name. It shows once **What this machine is** says a headless runs there and nobody plays.
 - **Mods go whole.** A machine gets both halves of a mod or neither, and a mod the list keeps off a
   machine is set aside there.
 - **The headless machine has to know what it is.** On that machine: **Options** → **What this

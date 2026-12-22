@@ -1,4 +1,5 @@
 using TCFModManager.Core.Models;
+using TCFModManager.Core.ServerMap;
 using TCFModManager.Core.Services;
 using Xunit;
 
@@ -167,6 +168,28 @@ public class ModListSharedHeadlessTests : IDisposable
         Assert.NotNull(hud.Entry);
 
         Assert.DoesNotContain(plan.Actions, a => a.Name == "Missing HUD");
+    }
+
+    // OPEN-44 Q18 (f): Apply on this headless, for the list the headless's own install serves.
+    [Fact]
+    public void TheListServedFromTheHeadlessOnlySetsAsideWhatItNames()
+    {
+        var served = ServerMapMachines.AsServed(List(ModListOrigin.Local,
+            Entry("KeyTips", ModListEntryScope.Client),
+            Entry("Bots", ModListEntryScope.Client | ModListEntryScope.Headless),
+            Entry("Maps", ModListEntryScope.Server | ModListEntryScope.Client, version: "1.0.0")));
+
+        var plan = ModListPlanner.Build(
+            served,
+            [ClientOnly("KeyTips"), ClientOnly("Bots", disabled: true), TwoHalves("Maps", version: "2.0.0"), ClientOnly("Unlisted")],
+            machine: Dedicated,
+            keepNewer: true);
+
+        Assert.Equal(ModListActionKind.Disable, Only(plan, "KeyTips").Kind);
+        Assert.Equal(ModListActionKind.Enable, Only(plan, "Bots").Kind);
+        Assert.DoesNotContain(plan.Update, a => a.Name == "Maps");
+        Assert.DoesNotContain(plan.Actions, a => a.Name == "Unlisted");
+        Assert.Single(plan.Disable);
     }
 
     [Fact]

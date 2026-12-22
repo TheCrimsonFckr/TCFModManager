@@ -191,7 +191,10 @@ internal static class Strings
     internal static string ModLists_ServePreviewToolTip => LocalizationService.Get("ModLists_ServePreviewToolTip");
     internal static string ModLists_PreviewAsPlayer => LocalizationService.Get("ModLists_PreviewAsPlayer");
     internal static string ModLists_PreviewAsPlayerToolTip => LocalizationService.Get("ModLists_PreviewAsPlayerToolTip");
+    internal static string ModLists_ApplyOnHeadless => LocalizationService.Get("ModLists_ApplyOnHeadless");
+    internal static string ModLists_ApplyOnHeadlessToolTip => LocalizationService.Get("ModLists_ApplyOnHeadlessToolTip");
     internal static string ModLists_ServedHereHint => LocalizationService.Get("ModLists_ServedHereHint");
+    internal static string ModLists_ServedHereHeadlessHintFormat => LocalizationService.Get("ModLists_ServedHereHeadlessHintFormat");
     internal static string ModLists_ServeNotServedYet => LocalizationService.Get("ModLists_ServeNotServedYet");
     internal static string ModLists_ServeChangesFormat => LocalizationService.Get("ModLists_ServeChangesFormat");
     internal static string ModLists_ServeUpToDate => LocalizationService.Get("ModLists_ServeUpToDate");

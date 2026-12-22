@@ -78,6 +78,7 @@ public partial class ModListsViewModel
         OnPropertyChanged(nameof(ShowPreviewStep));
         OnPropertyChanged(nameof(ShowServeStep));
         OnPropertyChanged(nameof(ShowPreviewAsPlayer));
+        OnPropertyChanged(nameof(ShowApplyOnHeadless));
         OnPropertyChanged(nameof(ApplyLabel));
         OnPropertyChanged(nameof(StepHint));
         OnPropertyChanged(nameof(StepIsApply));
@@ -359,6 +360,7 @@ public partial class ModListsViewModel
     public void PageShown()
     {
         _pageShown = true;
+        NotifyServedHere();
         if (_preview is not null) _ = CheckBlockersAsync();
         UpdateBlockerWatch();
     }

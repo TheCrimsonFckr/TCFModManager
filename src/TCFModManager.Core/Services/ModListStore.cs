@@ -226,6 +226,22 @@ public sealed class ModListStore
             : data.Lists.FirstOrDefault(l => l.Id == data.PublishedListId);
     }
 
+    // OPEN-44 Q10 (b), Q18 (f): the entries of the lists this install follows, after the ones the list it publishes keeps off this machine.
+    public IReadOnlyList<ModListEntry> GetFollowedEntries(ModListEntryScope machine)
+    {
+        var data = Load();
+
+        List<ModListEntry> EntriesOf(Guid? id) =>
+            id is null ? [] : data.Lists.FirstOrDefault(l => l.Id == id)?.Entries ?? [];
+
+        return
+        [
+            .. EntriesOf(data.PublishedListId).Where(e => !ModList.ScopeApplies(e.EffectiveScope, machine)),
+            .. EntriesOf(data.ActiveListId),
+            .. EntriesOf(data.ActiveServerListId),
+        ];
+    }
+
     // Replaces the one undo point. Null clears it - what reverting does, since you cannot revert
     // a revert.
     public ModList? SetSnapshot(ModList? snapshot)

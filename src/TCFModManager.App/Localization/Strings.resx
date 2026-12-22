@@ -682,8 +682,17 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="ModLists_PreviewAsPlayerToolTip" xml:space="preserve">
     <value>Plans this list here the way a player receives it - its player mods only. It never sets aside a mod the list doesn't name, and never touches the server's own mods.</value>
   </data>
+  <data name="ModLists_ApplyOnHeadless" xml:space="preserve">
+    <value>Apply on this headless</value>
+  </data>
+  <data name="ModLists_ApplyOnHeadlessToolTip" xml:space="preserve">
+    <value>Plans this list here for this headless: mods only players need are disabled, and the server's and the headless's are installed or enabled. Mods the list doesn't name, or that are newer here, stay as they are.</value>
+  </data>
   <data name="ModLists_ServedHereHint" xml:space="preserve">
     <value>Served from this install: Preview, then Serve. It never changes this install.</value>
+  </data>
+  <data name="ModLists_ServedHereHeadlessHintFormat" xml:space="preserve">
+    <value>Served from this install: Preview, then Serve. To turn off the mods only players need here, use {0}.</value>
   </data>
   <data name="ModLists_ServeNotServedYet" xml:space="preserve">
     <value>Not served yet - Serve sends all of it.</value>
@@ -7329,7 +7338,7 @@ The details are in the log:
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_ServerMap_Publish_Note" xml:space="preserve">
-    <value>Don't apply that trimmed list on the server machine - it would turn off the server's own mods. Keep a full list for the server and publish the trimmed one.</value>
+    <value>The server machine serves this list and never applies it whole. If a headless runs from the same install, {0} turns off the mods only players need.</value>
   </data>
   <data name="Help_Downloads_Watch_Title" xml:space="preserve">
     <value>Watch or cancel a download</value>

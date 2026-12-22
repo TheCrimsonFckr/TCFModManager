@@ -239,12 +239,12 @@ public sealed class ModListService
         }
     }
 
-    // OPEN-44 Q10 (b): on a dedicated headless, the entries of the lists it follows (its own active list, the served one).
+    // OPEN-44 Q10 (b): on a dedicated headless, the entries of the lists it follows (its own active list, the served
+    // one) and those the list it publishes keeps off it (Q18 f).
     private static IReadOnlyList<ModListEntry>? FollowedOnDedicatedHeadless()
     {
-        if (!InstallRole.IsDedicatedHeadless(MachineScope)) return null;
-
-        return [.. (AppServices.ModLists.GetActive()?.Entries ?? []).Concat(AppServices.ModLists.GetActiveServer()?.Entries ?? [])];
+        var machine = MachineScope;
+        return InstallRole.IsDedicatedHeadless(machine) ? AppServices.ModLists.GetFollowedEntries(machine) : null;
     }
 
     // OPEN-44 P8: an own list this install follows - its active list, or the one it publishes.
