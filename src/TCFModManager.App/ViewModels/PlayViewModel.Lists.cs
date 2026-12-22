@@ -24,11 +24,11 @@ public partial class PlayViewModel
     private bool _settingListChoice;
     private (string? Profile, Guid? List) _warnedFor = (null, null);
 
-    public bool ShowsListLink => IsDirectLaunchOn && !IsRemotePlay && SelectedProfile is not null && ListChoices.Count > 1;
+    public bool ShowsListLink => !IsRemotePlay && SelectedProfile is not null && ListChoices.Count > 1;
 
     // The host's playlist for the picked profile, when playing on the Server Map server. Null when the server doesn't send them.
     public string? RemotePlaylist =>
-        IsDirectLaunchOn && IsRemotePlay && SelectedProfile is { } item && _remoteRules is { SendsPlaylists: true } rules
+        IsRemotePlay && SelectedProfile is { } item && _remoteRules is { SendsPlaylists: true } rules
             ? rules.PlaylistOf(item.Profile.ProfileId) ?? Strings.Play_PlaysWithNoList
             : null;
 

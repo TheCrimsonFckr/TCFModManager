@@ -4403,6 +4403,7 @@ internal static class Strings
     internal static string Play_ProfilePlaylistFormat => LocalizationService.Get("Play_ProfilePlaylistFormat");
     internal static string Play_PlaysWith => LocalizationService.Get("Play_PlaysWith");
     internal static string Play_PlaysWithToolTip => LocalizationService.Get("Play_PlaysWithToolTip");
+    internal static string Profile_StatsPlaylistToolTip => LocalizationService.Get("Profile_StatsPlaylistToolTip");
     internal static string Play_RemotePlaylistToolTip => LocalizationService.Get("Play_RemotePlaylistToolTip");
     internal static string Play_PlaysWithNoList => LocalizationService.Get("Play_PlaysWithNoList");
     internal static string Play_PlaysWithStripWarning => LocalizationService.Get("Play_PlaysWithStripWarning");

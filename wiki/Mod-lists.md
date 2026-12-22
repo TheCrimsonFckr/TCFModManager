@@ -145,13 +145,13 @@ A list a server hands you **never disables a mod it doesn't name**, whatever its
 ## Profiles and lists
 Give a profile a **playlist** - the mod list it is played with - and the app keeps the two together: handy when one install holds a heavily modded profile and a lighter one, or a profile for each server you play.
 
-- **Set it** on the Play card: **Playlist**, under the profile picker, lists your own lists (not one a server sends you), and **No playlist** clears it. Or pick **New profile with this playlist** in a list's **⋯** menu here: the list is applied first, then New profile opens on the Play card, and the profile it makes gets the list as its playlist. Under a list's name, *Playlist of …* names the profiles it belongs to.
+- **Set it** on the Profile page: **Playlist**, under the profile picker - on the Play card, or on Profile stats when the Play card is off - lists your own lists (not one a server sends you), and **No playlist** clears it. Or pick **New profile with this playlist** in a list's **⋯** menu here: the list is applied first, then New profile opens on the Play card, and the profile it makes gets the list as its playlist. Under a list's name, *Playlist of …* names the profiles it belongs to.
 - **Play** a profile whose playlist isn't what's installed and the app asks *Apply {list} first?*, with how many mods it would turn on, turn off and download. **Apply and play** turns them on and off right there - stopping the server first and starting it again if it's running - and then plays. A list that needs downloads opens here on its preview instead, and Play carries on once you apply it. **Play anyway** plays as things are. Quick play and the desktop shortcut ask the same.
 - **Apply a list** here and the Play card switches to the profile you last played with it, else its first.
 - **Left alone while another list is in use.** A profile whose playlist is another list is never warned about, cleaned or offered put-back, and Diagnose doesn't flag it: its items belong to mods on its own playlist.
 - **The first time** you play a profile with no playlist while one of your lists is in use, and you have at least two, the app offers to make that list its playlist. **Play without a playlist** doesn't ask about that profile again; tick *Don't offer this for any other profile* to stop the offer altogether.
 
-Playlists are for profiles on this PC, played from the Play card. The headless's profile and games started from SPT's launcher aren't covered.
+Playlists are for profiles on this PC. The app offers to apply one first only when you play from the Play card: the headless's profile and games started from SPT's launcher aren't covered.
 
 **Players who connect** to your Server Map server see each profile's playlist, when your server is shared from the app: with **Play on the connected server** on, open the profile picker on the Profile page and it's under each profile that has one. Only you, on the server's PC, can change it. With **Hide other machines' profiles** on, they see it only for their own.
 

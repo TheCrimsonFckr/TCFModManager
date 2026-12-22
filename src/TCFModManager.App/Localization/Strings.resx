@@ -16178,6 +16178,10 @@ Click to show them.</value>
     <value>This profile's playlist: the mod list it's played with. Play offers to apply it first when another list is in use, and the app leaves this profile alone while another list is in use.</value>
     <comment>Tooltip on the Playlist picker.</comment>
   </data>
+  <data name="Profile_StatsPlaylistToolTip" xml:space="preserve">
+    <value>This profile's playlist: the mod list it's played with. Players who connect to this server can see it, and the app leaves this profile alone while another list is in use.</value>
+    <comment>Tooltip on the Playlist picker on Profile stats, shown when the Play card is off.</comment>
+  </data>
   <data name="Play_RemotePlaylistToolTip" xml:space="preserve">
     <value>This profile's playlist, set by the host: the mod list it's played with.</value>
     <comment>Tooltip on the Play card's Playlist line when playing on the Server Map server.</comment>

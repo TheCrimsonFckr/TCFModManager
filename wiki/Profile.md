@@ -18,7 +18,7 @@ What SPT's launcher shows on its profile page, read straight from the profile fi
 
 The figures are counted the way SPT's server counts them for its launcher, with two differences: times don't wrap at 24 hours or 60 minutes, and Overall's best streak is the better of the PMC's and the Scav's rather than the two added together. A profile that hasn't made its character yet says so. The figures update when the profile file does - SPT saves it at the end of a raid and when the server stops.
 
-Pick the profile in the card's own picker, or in the Play card's when that's switched on - they're the same choice.
+Pick the profile in the card's own picker, or in the Play card's when that's switched on - they're the same choice. **Playlist**, under either picker, sets the mod list the profile is played with - see [Mod lists](Mod-lists#profiles-and-lists).
 
 ## Game launcher
 - **Open launcher** opens `SPT.Launcher.exe`, where you pick a profile and start the game. Start the server first; the launcher has nothing to log in to without one.

@@ -13282,6 +13282,9 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
     <value>Die Playlist dieses Profils: die Modliste, mit der es gespielt wird. Spielen bietet an, sie zuerst anzuwenden, wenn eine andere Liste aktiv ist, und die App lässt dieses Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
   </data>
+  <data name="Profile_StatsPlaylistToolTip" xml:space="preserve">
+    <value>Die Playlist dieses Profils: die Modliste, mit der es gespielt wird. Spieler, die sich mit diesem Server verbinden, können sie sehen, und die App lässt dieses Profil in Ruhe, solange eine andere Liste aktiv ist.</value>
+  </data>
   <data name="Play_RemotePlaylistToolTip" xml:space="preserve">
     <value>Die Playlist dieses Profils, vom Host festgelegt: die Modliste, mit der es gespielt wird.</value>
   </data>

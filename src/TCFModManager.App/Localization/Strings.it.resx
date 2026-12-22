@@ -13282,6 +13282,9 @@ Fai clic per mostrarle.</value>
   <data name="Play_PlaysWithToolTip" xml:space="preserve">
     <value>La playlist di questo profilo: la lista di mod con cui si gioca. Gioca propone di applicarla prima quando è in uso un'altra lista, e l'app lascia stare questo profilo finché è in uso un'altra lista.</value>
   </data>
+  <data name="Profile_StatsPlaylistToolTip" xml:space="preserve">
+    <value>La playlist di questo profilo: la lista di mod con cui si gioca. Chi si connette a questo server può vederla, e l'app lascia stare questo profilo finché è in uso un'altra lista.</value>
+  </data>
   <data name="Play_RemotePlaylistToolTip" xml:space="preserve">
     <value>La playlist di questo profilo, scelta dall'host: la lista di mod con cui si gioca.</value>
   </data>

@@ -44,15 +44,6 @@
                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                 Margin="0,0,0,8" />
 
-            <ui:ToggleSwitch
-                Margin="0,0,0,10"
-                HorizontalAlignment="Left"
-                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                ToolTip="{loc:Str Play_RemoteSwitchToolTip}"
-                IsChecked="{Binding PlayOnRemote}"
-                OnContent="{Binding RemoteSwitchText}"
-                OffContent="{Binding RemoteSwitchText}"
-                Visibility="{Binding ShowsRemoteSwitchOnStats, Converter={StaticResource BoolToVisibility}}" />
             <TextBlock
                 Margin="0,0,0,10"
                 TextWrapping="Wrap"
@@ -60,28 +51,123 @@
                 Text="{Binding StatsRemoteProblem}"
                 Visibility="{Binding StatsRemoteProblem, Converter={StaticResource NullToCollapsed}}" />
 
-            <ComboBox
-                MinWidth="320"
-                Margin="0,0,0,12"
-                HorizontalAlignment="Left"
-                ItemsSource="{Binding Profiles}"
-                SelectedItem="{Binding SelectedProfile}"
-                ToolTip="{loc:Str Profile_StatsPickerToolTip}"
-                Visibility="{Binding IsDirectLaunchOn, Converter={StaticResource FalseToVisible}}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel>
-                            <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
-                            <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Detail}" />
-                            <TextBlock
-                                FontSize="12"
-                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Text="{Binding PlaylistLine}"
-                                Visibility="{Binding PlaylistLine, Converter={StaticResource NullToCollapsed}}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
+            <!-- Without the Play card, which has the same three rows. -->
+            <Grid Margin="0,0,0,12" Visibility="{Binding IsDirectLaunchOn, Converter={StaticResource FalseToVisible}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" MinWidth="320" MaxWidth="480" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Margin="0,0,16,10"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{loc:Str Play_ServerLabel}"
+                    Visibility="{Binding ShowsRemoteSwitchOnStats, Converter={StaticResource BoolToVisibility}}" />
+                <ui:ToggleSwitch
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Left"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    ToolTip="{loc:Str Play_RemoteSwitchToolTip}"
+                    IsChecked="{Binding PlayOnRemote}"
+                    OnContent="{Binding RemoteSwitchText}"
+                    OffContent="{Binding RemoteSwitchText}"
+                    Visibility="{Binding ShowsRemoteSwitchOnStats, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Margin="0,0,16,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{loc:Str Play_ProfileLabel}" />
+                <ComboBox
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding Profiles}"
+                    SelectedItem="{Binding SelectedProfile}"
+                    ToolTip="{loc:Str Profile_StatsPickerToolTip}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Title}" />
+                                <TextBlock FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Detail}" />
+                                <!-- In the open list only: the Playlist row says it for the picked profile. -->
+                                <TextBlock
+                                    x:Name="PlaylistLine"
+                                    FontSize="12"
+                                    TextTrimming="CharacterEllipsis"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{Binding PlaylistLine}"
+                                    Visibility="{Binding PlaylistLine, Converter={StaticResource NullToCollapsed}}" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type ComboBoxItem}}}" Value="{x:Null}">
+                                    <Setter TargetName="PlaylistLine" Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock
+                    Grid.Row="2"
+                    Margin="0,8,16,0"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{loc:Str Play_PlaysWith}"
+                    Visibility="{Binding ShowsListLink, Converter={StaticResource BoolToVisibility}}" />
+                <ComboBox
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding ListChoices}"
+                    SelectedItem="{Binding SelectedListChoice}"
+                    DisplayMemberPath="Name"
+                    ToolTip="{loc:Str Profile_StatsPlaylistToolTip}"
+                    Visibility="{Binding ShowsListLink, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock
+                    Grid.Row="2"
+                    Margin="0,8,16,0"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{loc:Str Play_PlaysWith}"
+                    Visibility="{Binding RemotePlaylist, Converter={StaticResource NullToCollapsed}}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Left"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    Text="{Binding RemotePlaylist}"
+                    ToolTip="{loc:Str Play_RemotePlaylistToolTip}"
+                    Visibility="{Binding RemotePlaylist, Converter={StaticResource NullToCollapsed}}" />
+
+                <StackPanel
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="2"
+                    Visibility="{Binding ShowsListLink, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        TextWrapping="Wrap"
+                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                        Text="{Binding ListLinkWarning}"
+                        Visibility="{Binding ListLinkWarning, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </Grid>
 
             <!-- On the connected server without the Play card: its profiles are made and deleted here. -->
             <StackPanel Margin="0,0,0,12" Visibility="{Binding ShowsRemoteProfileTools, Converter={StaticResource BoolToVisibility}}">
