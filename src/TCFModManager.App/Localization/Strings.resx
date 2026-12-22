@@ -5525,14 +5525,6 @@ See Dependencies and Conflicts.</value>
     <value>not valid JSON - {0}</value>
     <comment>Follows DataFiles_NotSavedFormat, so it is lower case in English. {0} is the parser's own message, which arrives in English.</comment>
   </data>
-  <data name="Configs_FormatBepInEx" xml:space="preserve">
-    <value>BepInEx config</value>
-    <comment>Which kind of file a config entry is. BepInEx is the mod loader's name and stays as it is.</comment>
-  </data>
-  <data name="Configs_FormatJson" xml:space="preserve">
-    <value>JSON</value>
-    <comment>Which kind of file a config entry is. JSON is a format name and stays as it is.</comment>
-  </data>
   <data name="Configs_TagShippedDefault" xml:space="preserve">
     <value>Shipped default</value>
     <comment>On a config file that is the mod's pristine copy rather than the one it reads.</comment>

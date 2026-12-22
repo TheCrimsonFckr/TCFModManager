@@ -317,7 +317,7 @@ public class BepInExConfigValuesTests
     {
         foreach (var wpf in WpfKeyNames)
         {
-            if (UnityKeyCodes.TryFromWpfKey(wpf, out var unity)) Assert.True(UnityKeyCodes.IsKnown(unity), $"{wpf} -> {unity}");
+            if (UnityKeyCodes.TryFromWpfKey(wpf, out var unity)) Assert.True(UnityKeyCodes.TryGetValue(unity, out _) && !int.TryParse(unity, out _), $"{wpf} -> {unity}");
         }
     }
 
@@ -339,7 +339,7 @@ public class BepInExConfigValuesTests
         var one = BepInExConfigFile.Parse(Cfg(("KeyboardShortcut", "H", "H + LeftControl"), ("KeyboardShortcut", "R", "R")));
         var two = BepInExConfigFile.Parse(Cfg(("KeyboardShortcut", "H", "LeftControl + H"), ("KeyboardShortcut", "None", ""), ("KeyboardShortcut", "H", "H")));
 
-        var groups = BepInExKeybinds.Group(BepInExKeybinds.Collect("one", one).Concat(BepInExKeybinds.Collect("two", two)));
+        var groups = BepInExKeybinds.Group(Keybinds("one", one).Concat(Keybinds("two", two)));
 
         var clash = Assert.Single(groups, g => g.IsClash);
         Assert.Equal(["one", "two"], clash.Keybinds.Select(k => k.Owner));
@@ -347,6 +347,11 @@ public class BepInExConfigValuesTests
         Assert.Equal(3, groups.Count);
         Assert.DoesNotContain(groups, g => g.Shortcut.IsEmpty);
     }
+
+    private static IEnumerable<BepInExKeybind<string>> Keybinds(string owner, BepInExConfigFile file) =>
+        file.Settings
+            .Where(s => BepInExConfigValues.KindOf(s) == BepInExValueKind.Shortcut)
+            .Select(s => new BepInExKeybind<string>(owner, s, BepInExShortcut.Read(s.Value)));
 
     private static BepInExConfigFile Live(string name) =>
         BepInExConfigFile.Parse(ModConfigStore.Load(Path.Combine(LiveFolder, name)).Text);

@@ -56,8 +56,6 @@ public static class UnityKeyCodes
     public static string NameOf(int value) =>
         NameByValue.TryGetValue(value, out var name) ? name : value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
-    public static bool IsKnown(string name) => ValueByName.ContainsKey(name);
-
     public static bool TryFromWpfKey(string wpfKeyName, out string unityKeyName) =>
         FromWpf.TryGetValue(wpfKeyName, out unityKeyName!);
 

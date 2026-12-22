@@ -345,8 +345,8 @@
                 <ColumnDefinition Width="*" MinWidth="320" />
             </Grid.ColumnDefinitions>
 
-            <!-- The list. Grouped by where each file lives, so the client/server split is the shape
-                 of the list rather than a chip on each row. One ListBox rather than nested
+            <!-- The list: one row per mod, grouped by where its config files live, so the client/server
+                 split is the shape of the list rather than a chip on each row. One ListBox rather than nested
                  ItemsControls, so it has a single selection and the arrow keys walk the whole
                  thing - the grouping is added to the collection's default view in code-behind. -->
             <Grid x:Name="RailPanel" Grid.Column="0">
@@ -449,7 +449,7 @@
                                 <GroupStyle.HeaderTemplate>
                                     <DataTemplate>
                                         <!-- DataContext is the CollectionViewGroup: Name is the
-                                             ConfigSectionHeader, ItemCount the number of files. -->
+                                             ConfigSectionHeader, ItemCount the number of mods. -->
                                         <StackPanel Margin="0,12,0,6">
                                             <StackPanel Orientation="Horizontal">
                                                 <ui:SymbolIcon

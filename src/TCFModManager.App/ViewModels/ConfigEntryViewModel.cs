@@ -39,10 +39,6 @@ public sealed class ConfigEntryViewModel
 
     public string Glyph => Entry.Format == ModConfigFormat.BepInExCfg ? "TextboxSettings24" : "Braces24";
 
-    public string FormatLabel => Entry.Format == ModConfigFormat.BepInExCfg
-        ? Strings.Configs_FormatBepInEx
-        : Strings.Configs_FormatJson;
-
     //
     // A pristine copy of the defaults shipped alongside the real config - "config.default.json",
     // "defaultConfig.jsonc". Editing one changes nothing the mod reads, so the row says so and is

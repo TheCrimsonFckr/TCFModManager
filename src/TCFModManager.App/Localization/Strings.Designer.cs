@@ -1542,8 +1542,6 @@ internal static class Strings
     internal static string DataFiles_SavedFormat => LocalizationService.Get("DataFiles_SavedFormat");
     internal static string DataFiles_ErrorNotManifest => LocalizationService.Get("DataFiles_ErrorNotManifest");
     internal static string DataFiles_ErrorInvalidJsonFormat => LocalizationService.Get("DataFiles_ErrorInvalidJsonFormat");
-    internal static string Configs_FormatBepInEx => LocalizationService.Get("Configs_FormatBepInEx");
-    internal static string Configs_FormatJson => LocalizationService.Get("Configs_FormatJson");
     internal static string Configs_TagShippedDefault => LocalizationService.Get("Configs_TagShippedDefault");
     internal static string Configs_TagModDisabled => LocalizationService.Get("Configs_TagModDisabled");
     internal static string Configs_WhereClient => LocalizationService.Get("Configs_WhereClient");

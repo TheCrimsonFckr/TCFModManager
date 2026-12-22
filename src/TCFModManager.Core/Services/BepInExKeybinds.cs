@@ -9,12 +9,6 @@ public sealed record BepInExKeybindGroup<TOwner>(BepInExShortcut Shortcut, IRead
 
 public static class BepInExKeybinds
 {
-    public static IReadOnlyList<BepInExKeybind<TOwner>> Collect<TOwner>(TOwner owner, BepInExConfigFile file) =>
-        file.Settings
-            .Where(s => BepInExConfigValues.KindOf(s) == BepInExValueKind.Shortcut)
-            .Select(s => new BepInExKeybind<TOwner>(owner, s, BepInExShortcut.Read(s.Value)))
-            .ToList();
-
     public static IReadOnlyList<BepInExKeybindGroup<TOwner>> Group<TOwner>(IEnumerable<BepInExKeybind<TOwner>> keybinds)
     {
         var groups = new List<(BepInExShortcut Shortcut, List<BepInExKeybind<TOwner>> Members)>();

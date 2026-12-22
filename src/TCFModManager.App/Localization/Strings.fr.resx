@@ -661,12 +661,6 @@
   <data name="Configs_FolderNotInsideMod" xml:space="preserve">
     <value>Ce dossier n'est pas dans le mod, il ne peut donc pas lui appartenir.</value>
   </data>
-  <data name="Configs_FormatBepInEx" xml:space="preserve">
-    <value>Configuration BepInEx</value>
-  </data>
-  <data name="Configs_FormatJson" xml:space="preserve">
-    <value>JSON</value>
-  </data>
   <data name="Configs_LocationClient" xml:space="preserve">
     <value>BepInEx\config</value>
   </data>
