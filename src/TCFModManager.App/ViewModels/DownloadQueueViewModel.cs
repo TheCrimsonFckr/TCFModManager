@@ -1352,10 +1352,10 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
 
         // Fresh disk scan each time so it reflects whatever was just installed in this same batch.
         await AppServices.ModCache.EnsureLoadedAsync(token);
-        var scanned = await Task.Run(() => InstalledScan.Run(installPath));
-        var installedMatches = InstalledModCardViewModel.BuildFrom(
-            scanned, AppServices.ModCache.AllMods, sptVersion, AppServices.InstallManifest.Snapshot().Mods,
-            AppServices.Addons.AllAddons);
+        var catalog = AppServices.ModCache.AllMods;
+        var addons = AppServices.Addons.AllAddons;
+        var installedMatches = await Task.Run(() => InstalledModCardViewModel.BuildFrom(
+            InstalledScan.Run(installPath), catalog, sptVersion, AppServices.InstallManifest.Snapshot().Mods, addons));
 
         // Every dependency node is a mod, so addon cards - whose ModId is an addon id - are left
         // out of both sets rather than being compared against mod ids.

@@ -71,7 +71,7 @@ public partial class BrowseViewModel
             // OPEN-12 F19. Published is when the listing first went up; Updated is when it last had
             // a release, the same date the Last updated sort uses.
             .Where(m => DateRangeFilter.Contains(m.PublishedAt ?? m.CreatedAt, publishedFrom, publishedUntil))
-            .Where(m => DateRangeFilter.Contains(UpdatedDate(m, sptForDates), updatedFrom, updatedUntil))
+            .Where(m => (updatedFrom is null && updatedUntil is null) || DateRangeFilter.Contains(UpdatedDate(m, sptForDates), updatedFrom, updatedUntil))
             .Where(m => featured switch
             {
                 FeaturedFilter.Only => m.Featured == true,

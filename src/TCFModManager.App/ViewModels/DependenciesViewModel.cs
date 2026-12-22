@@ -314,10 +314,13 @@ public partial class DependenciesViewModel : LocalizedViewModel
             // Before anything that needs the network, so conflicts show even when the lookup fails.
             await RefreshConflictsAsync();
 
-            var scanned = await Task.Run(() => InstalledScan.Run(installPath));
-            var installed = InstalledModCardViewModel.BuildFrom(
-                scanned, AppServices.ModCache.AllMods, sptVersion, AppServices.InstallManifest.Load().Mods,
-                AppServices.Addons.AllAddons);
+            var catalog = AppServices.ModCache.AllMods;
+            var addons = AppServices.Addons.AllAddons;
+            var (scanned, installed) = await Task.Run(() =>
+            {
+                var found = InstalledScan.Run(installPath);
+                return (found, InstalledModCardViewModel.BuildFrom(found, catalog, sptVersion, AppServices.InstallManifest.Snapshot().Mods, addons));
+            });
 
             await PrepareUpgradeCheckAsync(installed);
 
