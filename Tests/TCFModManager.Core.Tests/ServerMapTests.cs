@@ -747,7 +747,7 @@ public class ServerMapKeyFileTests : IDisposable
 
     private string WriteKey(string contents, params string[] under)
     {
-        var directory = Path.Combine([_root, .. under, "TCFModManager", "ServerMap", "config"]);
+        var directory = Path.Combine([_root, .. under, "TCFModManager", "data", "ServerMap"]);
         Directory.CreateDirectory(directory);
 
         var path = Path.Combine(directory, ServerMapKeyFile.FileName);

@@ -311,7 +311,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
                     .Count(release => lines.Contains((release.Major, release.Minor))) - named.Count;
 
                 var text = Text(format, string.Join(Strings.Common_ListSeparator, named));
-                return more > 0 ? $"{text} {Text(Strings.Browse_SptMoreFormat, more)}" : text;
+                return more > 0 ? string.Join(' ', text, Text(Strings.Browse_SptMoreFormat, more)) : text;
             }
         }
 

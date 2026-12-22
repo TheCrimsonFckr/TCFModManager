@@ -180,13 +180,14 @@ public class SptVersionRangeTests
     [InlineData("4", "5.0.0", false)]
     // A tilde on major.minor reaches the next major, as sp-mod reads it: its SPT filter lists a
     // "~4.0"-only release for 4.1.6 and leaves a "~3.11"-only one out. A patch written out keeps
-    // the tilde on its line, and a bare major.minor stays on its line.
+    // the tilde on its line, and a bare major.minor is that one release, as sp-mod lists it.
     [InlineData("~4.0", "4.0.13", true)]
     [InlineData("~4.0", "4.1.3", true)]
     [InlineData("~4.0", "5.0.0", false)]
     [InlineData("~3.11", "4.0.13", false)]
     [InlineData("~4.0.0", "4.1.3", false)]
-    [InlineData("4.0", "4.0.13", true)]
+    [InlineData("4.0", "4.0.0", true)]
+    [InlineData("4.0", "4.0.13", false)]
     [InlineData("4.0", "4.1.3", false)]
     // An explicit upper bound still wins over the wider tilde - this is the constraint on
     // HollywoodFX and 200-odd other version records, and it really is 4.0-only.

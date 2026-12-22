@@ -169,7 +169,7 @@ public partial class PlayViewModel
                 return false;
             }
 
-            return await QuietSwitchAsync(preview, $"profile {item.Profile.Username}");
+            return await QuietSwitchAsync(preview, item);
         }
         finally
         {
@@ -177,7 +177,7 @@ public partial class PlayViewModel
         }
     }
 
-    private async Task<bool> QuietSwitchAsync(ModListPreview preview, string forWhom)
+    private async Task<bool> QuietSwitchAsync(ModListPreview preview, PlayProfileItem? playing)
     {
         var installPath = preview.Install.InstallPath;
         if (await ListApplyRun.AskAboutProfilesAsync(preview, checking => PlayStatus = checking ? Strings.ProfileItems_Checking : null) is not { } offer)
@@ -212,7 +212,7 @@ public partial class PlayViewModel
             return false;
         }
 
-        AppLog.Info("ListProfiles", $"applied \"{preview.List.Name}\" for {forWhom}");
+        AppLog.Info("ListProfiles", $"applied \"{preview.List.Name}\" for {(playing is null ? "a new profile" : $"profile {playing.Profile.Username}")}");
         PlayStatus = outcome.Message;
 
         if (held)
@@ -293,7 +293,7 @@ public partial class PlayViewModel
 
             if (!preview.Plan.IsNoOp)
             {
-                if (!await QuietSwitchAsync(preview, "a new profile")) return;
+                if (!await QuietSwitchAsync(preview, null)) return;
             }
             else if (AppServices.ModLists.GetActiveListId() != list.Id)
             {

@@ -16,7 +16,7 @@ namespace TCFModManager.Core.ServerMap;
 // local one to send to a remote server would just be a 401 with extra steps.
 //
 // Layouts are probed rather than mapped, the same way the server's own PayloadLoader finds its
-// payload: from a starting folder, look for TCFModManager\ServerMap\config\ at that folder and each
+// payload: from a starting folder, look for TCFModManager\data\ServerMap\ at that folder and each
 // one above it. That covers the app sitting beside the install, inside it, and the 4.0 vs 4.1
 // difference in where the server half lives, without this class knowing which is which.
 //
