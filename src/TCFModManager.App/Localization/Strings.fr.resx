@@ -7901,9 +7901,6 @@ Voir Dépendances et conflits.</value>
   <data name="Play_DirectHeader" xml:space="preserve">
     <value>Jouer (expérimental)</value>
   </data>
-  <data name="Play_DirectSummary" xml:space="preserve">
-    <value>Choisissez un profil et appuyez sur Jouer - le serveur démarre tout seul s'il ne tourne pas, et le lanceur SPT ne s'ouvre jamais.</value>
-  </data>
   <data name="Play_DirectDescription" xml:space="preserve">
     <value>Jouer démarre le serveur si besoin, l'attend, effectue les vérifications, le patch et les bundles du lanceur SPT, puis lance le jeu avec ce profil. Réinitialiser, Nouveau profil, Supprimer et Vider le cache sont sous ... à côté de Jouer. Désactivez-le dans les Options pour n'utiliser que le lanceur SPT.</value>
   </data>
@@ -13057,9 +13054,6 @@ Cliquez pour les afficher.</value>
   <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
     <value>Activé : les profils et Jouer utilisent le serveur défini sur la page Carte du serveur. Désactivé : le serveur de ce PC.</value>
   </data>
-  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
-    <value>Choisissez un profil et appuyez sur Jouer - le jeu rejoint {0}, et le launcher SPT ne s'ouvre jamais.</value>
-  </data>
   <data name="Play_RemoteNotPinned" xml:space="preserve">
     <value>Cette application n'a pas encore vérifié le certificat du serveur connecté. Ouvrez une fois la page Carte du serveur, puis réessayez.</value>
   </data>
@@ -13272,6 +13266,15 @@ Cliquez pour les afficher.</value>
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Chaque profil est maintenant sauvegardé à part avant que l'application le modifie. Les sauvegardes du profil choisi sont listées ici, chacune avec ce qui l'a précédée, avec Remettre et Sauvegarder maintenant.</value>
+  </data>
+  <data name="Play_ProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Play_ServerLabel" xml:space="preserve">
+    <value>Serveur</value>
+  </data>
+  <data name="Play_ProfilePlaylistFormat" xml:space="preserve">
+    <value>Playlist : {0}</value>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
     <value>Playlist</value>

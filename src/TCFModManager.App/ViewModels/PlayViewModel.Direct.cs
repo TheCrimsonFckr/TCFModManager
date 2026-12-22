@@ -13,9 +13,16 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.App.ViewModels;
 
 /// <summary>One profile in the Play card's picker.</summary>
-public sealed class PlayProfileItem(SptMiniProfile profile)
+public sealed partial class PlayProfileItem(SptMiniProfile profile) : ObservableObject
 {
     public SptMiniProfile Profile { get; } = profile;
+
+    // "Playlist: ..." under the profile in the picker. Null without one.
+    [ObservableProperty]
+    private string? _playlistLine;
+
+    public void SetPlaylist(string? name) =>
+        PlaylistLine = name is null ? null : LocalizationService.Text(Strings.Play_ProfilePlaylistFormat, name);
 
     public string Title => Profile.Nickname.Length > 0 ? Profile.Nickname : Profile.Username;
 
@@ -55,13 +62,11 @@ public partial class PlayViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(WipeWarning))]
     [NotifyPropertyChangedFor(nameof(DeleteProfileWarning))]
-    [NotifyPropertyChangedFor(nameof(PlaySummary))]
     [NotifyPropertyChangedFor(nameof(OlderProfileNotice))]
     private bool _isRemotePlay;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(RemoteSwitchText))]
-    [NotifyPropertyChangedFor(nameof(PlaySummary))]
     private string? _remoteAddress;
 
     // Why the Server Map server's profiles couldn't be listed.
@@ -71,8 +76,6 @@ public partial class PlayViewModel
     private string? _remoteProblem;
 
     public string RemoteSwitchText => Text(Strings.Play_RemoteSwitchFormat, RemoteAddress);
-
-    public string PlaySummary => IsRemotePlay ? Text(Strings.Play_RemoteSummaryFormat, RemoteAddress) : Strings.Play_DirectSummary;
 
     private bool _settingRemote;
     private DateTime _remoteProfilesAt;
@@ -303,6 +306,7 @@ public partial class PlayViewModel
         finally
         {
             _readingProfile = false;
+            RefreshPlaylistLines();
             OnPropertyChanged(nameof(HasNoProfiles));
         }
     }
@@ -382,6 +386,7 @@ public partial class PlayViewModel
 
         OnPropertyChanged(nameof(SelectedProfileIsProtected));
         OnPropertyChanged(nameof(RemotePlaylist));
+        RefreshPlaylistLines();
     }
 
     // True when the new profile is this machine's, or the server has no profile rules to need it.

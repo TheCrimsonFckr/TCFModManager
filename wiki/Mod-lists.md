@@ -153,7 +153,7 @@ Give a profile a **playlist** - the mod list it is played with - and the app kee
 
 Playlists are for profiles on this PC, played from the Play card. The headless's profile and games started from SPT's launcher aren't covered.
 
-**Players who connect** to your Server Map server see each profile's playlist on their Play card, when your server is shared from the app. Only you, on the server's PC, can change it. With **Hide other machines' profiles** on, they see it only for their own.
+**Players who connect** to your Server Map server see each profile's playlist, when your server is shared from the app: with **Play on the connected server** on, open the profile picker on the Profile page and it's under each profile that has one. Only you, on the server's PC, can change it. With **Hide other machines' profiles** on, they see it only for their own.
 
 > [!WARNING]
 > On SPT 4.0 and 4.1 up to 4.1.6, SPT's own clean-up in core.json (`removeModItemsFromProfile`, `removeInvalidTradersFromProfile`) runs over every profile each time the server starts, so starting the server with another list deletes a profile's items from mods that list doesn't have. Leave it off - the Play card warns while it's on. With it off, SPT only skips loading such a profile for that run and leaves the file as it was.

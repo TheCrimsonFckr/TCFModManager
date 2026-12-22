@@ -9965,9 +9965,6 @@ See Dependencies and Conflicts.</value>
   <data name="Play_DirectHeader" xml:space="preserve">
     <value>Play (experimental)</value>
   </data>
-  <data name="Play_DirectSummary" xml:space="preserve">
-    <value>Pick a profile and press Play - the server starts by itself if it isn't running, and the SPT launcher never opens.</value>
-  </data>
   <data name="Play_DirectDescription" xml:space="preserve">
     <value>Play starts the server if needed, waits for it, does the SPT launcher's checks, patch and bundles, then starts the game with this profile. Wipe, New profile, Delete and Clear cache are under ... beside Play. Switch it off in Options to use the SPT launcher only.</value>
   </data>
@@ -10007,10 +10004,6 @@ See Dependencies and Conflicts.</value>
   </data>
   <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
     <value>On: the profiles and Play use the server set on the Server map page. Off: this PC's own server.</value>
-  </data>
-  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
-    <value>Pick a profile and press Play - the game joins {0}, and the SPT launcher never opens.</value>
-    <comment>{0} is the server's address, host:port.</comment>
   </data>
   <data name="Play_RemoteNotPinned" xml:space="preserve">
     <value>This app hasn't checked the connected server's certificate yet. Open the Server map page once, then try again.</value>
@@ -16164,6 +16157,18 @@ Click to show them.</value>
   <data name="ModStatus_RefusedBySpt" xml:space="preserve">
     <value>SPT won't load this, so it loads no server mods</value>
     <comment>Status icon tooltip.</comment>
+  </data>
+  <data name="Play_ProfileLabel" xml:space="preserve">
+    <value>Profile</value>
+    <comment>Label before the profile picker on the Play card.</comment>
+  </data>
+  <data name="Play_ServerLabel" xml:space="preserve">
+    <value>Server</value>
+    <comment>Label before the connected-server switch on the Play card.</comment>
+  </data>
+  <data name="Play_ProfilePlaylistFormat" xml:space="preserve">
+    <value>Playlist: {0}</value>
+    <comment>Under a profile in the profile picker. {0} is the name of a mod list.</comment>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
     <value>Playlist</value>

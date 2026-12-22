@@ -8237,9 +8237,6 @@
   <data name="Play_DirectHeader" xml:space="preserve">
     <value>Играть (экспериментально)</value>
   </data>
-  <data name="Play_DirectSummary" xml:space="preserve">
-    <value>Выберите профиль и нажмите Играть - сервер запустится сам, если не запущен, а лаунчер SPT не открывается.</value>
-  </data>
   <data name="Play_DirectDescription" xml:space="preserve">
     <value>Играть при необходимости запускает сервер, ждёт его, выполняет проверки, патч и бандлы лаунчера SPT, затем запускает игру с этим профилем. Сброс, Новый профиль, Удаление и Очистка кэша - в меню ... рядом с Играть. Выключите это в параметрах, чтобы пользоваться только лаунчером SPT.</value>
   </data>
@@ -13605,9 +13602,6 @@
   <data name="Play_RemoteSwitchToolTip" xml:space="preserve">
     <value>Вкл.: профили и «Играть» используют сервер, заданный на странице «Карта сервера». Выкл.: собственный сервер этого ПК.</value>
   </data>
-  <data name="Play_RemoteSummaryFormat" xml:space="preserve">
-    <value>Выберите профиль и нажмите «Играть» - игра подключится к {0}, а лаунчер SPT не откроется.</value>
-  </data>
   <data name="Play_RemoteNotPinned" xml:space="preserve">
     <value>Приложение ещё не проверило сертификат подключённого сервера. Откройте один раз страницу «Карта сервера» и попробуйте снова.</value>
   </data>
@@ -13832,6 +13826,15 @@
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Теперь каждый профиль сохраняется отдельно, прежде чем приложение его изменит. Здесь перечислены копии выбранного профиля, у каждой указано, перед чем она сделана, с кнопками «Вернуть» и «Создать копию сейчас».</value>
+  </data>
+  <data name="Play_ProfileLabel" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Play_ServerLabel" xml:space="preserve">
+    <value>Сервер</value>
+  </data>
+  <data name="Play_ProfilePlaylistFormat" xml:space="preserve">
+    <value>Плейлист: {0}</value>
   </data>
   <data name="Play_PlaysWith" xml:space="preserve">
     <value>Плейлист</value>

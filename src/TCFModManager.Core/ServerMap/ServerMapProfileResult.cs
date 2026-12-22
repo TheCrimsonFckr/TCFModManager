@@ -33,6 +33,9 @@ public sealed record ServerMapProfileRules
     // Profile id to the name of its playlist on the host. Empty when the server sends none.
     public IReadOnlyDictionary<string, string> Playlists { get; init; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+    // False for a Server Map too old to send playlists.
+    public bool SendsPlaylists { get; init; }
+
     public bool Owns(string profileId) => Owned.Contains(profileId);
 
     public string? PlaylistOf(string profileId) => Playlists.GetValueOrDefault(profileId);

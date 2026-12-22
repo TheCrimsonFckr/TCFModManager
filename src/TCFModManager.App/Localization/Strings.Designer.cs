@@ -2751,7 +2751,6 @@ internal static class Strings
     internal static string Profiles_ReasonWipe => LocalizationService.Get("Profiles_ReasonWipe");
     internal static string Profiles_ReasonProfileDelete => LocalizationService.Get("Profiles_ReasonProfileDelete");
     internal static string Play_DirectHeader => LocalizationService.Get("Play_DirectHeader");
-    internal static string Play_DirectSummary => LocalizationService.Get("Play_DirectSummary");
     internal static string Play_DirectDescription => LocalizationService.Get("Play_DirectDescription");
     internal static string Play_DirectPlay => LocalizationService.Get("Play_DirectPlay");
     internal static string Play_DirectPlayToolTip => LocalizationService.Get("Play_DirectPlayToolTip");
@@ -2764,7 +2763,6 @@ internal static class Strings
     internal static string Play_OlderProfileFormat => LocalizationService.Get("Play_OlderProfileFormat");
     internal static string Play_RemoteSwitchFormat => LocalizationService.Get("Play_RemoteSwitchFormat");
     internal static string Play_RemoteSwitchToolTip => LocalizationService.Get("Play_RemoteSwitchToolTip");
-    internal static string Play_RemoteSummaryFormat => LocalizationService.Get("Play_RemoteSummaryFormat");
     internal static string Play_RemoteNotPinned => LocalizationService.Get("Play_RemoteNotPinned");
     internal static string Play_RemoteUnreachableFormat => LocalizationService.Get("Play_RemoteUnreachableFormat");
     internal static string Play_RemoteWipeArmedFormat => LocalizationService.Get("Play_RemoteWipeArmedFormat");
@@ -4400,6 +4398,9 @@ internal static class Strings
     internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
     internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
     internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
+    internal static string Play_ProfileLabel => LocalizationService.Get("Play_ProfileLabel");
+    internal static string Play_ServerLabel => LocalizationService.Get("Play_ServerLabel");
+    internal static string Play_ProfilePlaylistFormat => LocalizationService.Get("Play_ProfilePlaylistFormat");
     internal static string Play_PlaysWith => LocalizationService.Get("Play_PlaysWith");
     internal static string Play_PlaysWithToolTip => LocalizationService.Get("Play_PlaysWithToolTip");
     internal static string Play_RemotePlaylistToolTip => LocalizationService.Get("Play_RemotePlaylistToolTip");

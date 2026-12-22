@@ -73,6 +73,11 @@
                         <StackPanel>
                             <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
                             <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Detail}" />
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Text="{Binding PlaylistLine}"
+                                Visibility="{Binding PlaylistLine, Converter={StaticResource NullToCollapsed}}" />
                         </StackPanel>
                     </DataTemplate>
                 </ComboBox.ItemTemplate>

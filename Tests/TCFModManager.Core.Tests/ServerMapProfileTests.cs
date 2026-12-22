@@ -116,6 +116,18 @@ public class ServerMapProfileTests
 
         Assert.Equal("Fika night", rules.PlaylistOf("6AC8ACAE28793133FCEFE63E"));
         Assert.Null(rules.PlaylistOf("6abee519842869498c34024b"));
+        Assert.True(rules.SendsPlaylists);
+    }
+
+    [Fact]
+    public async Task AHostWithNoPlaylistsSetStillSendsThem()
+    {
+        using var client = Client(HttpStatusCode.OK, """{"protocol":1,"owned":[],"playlists":{}}""");
+
+        var rules = (await client.ProfileRulesAsync("11111111-1111-1111-1111-111111111111")).Rules!;
+
+        Assert.True(rules.SendsPlaylists);
+        Assert.Empty(rules.Playlists);
     }
 
     [Fact]
@@ -127,6 +139,7 @@ public class ServerMapProfileTests
 
         Assert.True(result.Succeeded);
         Assert.Null(result.Rules!.PlaylistOf("6ac8acae28793133fcefe63e"));
+        Assert.False(result.Rules.SendsPlaylists);
     }
 
     [Fact]

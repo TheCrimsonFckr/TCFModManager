@@ -26,9 +26,28 @@ public partial class PlayViewModel
 
     public bool ShowsListLink => IsDirectLaunchOn && !IsRemotePlay && SelectedProfile is not null && ListChoices.Count > 1;
 
-    // The host's playlist for the picked profile, when playing on the Server Map server.
+    // The host's playlist for the picked profile, when playing on the Server Map server. Null when the server doesn't send them.
     public string? RemotePlaylist =>
-        IsDirectLaunchOn && IsRemotePlay && SelectedProfile is { } item ? _remoteRules?.PlaylistOf(item.Profile.ProfileId) : null;
+        IsDirectLaunchOn && IsRemotePlay && SelectedProfile is { } item && _remoteRules is { SendsPlaylists: true } rules
+            ? rules.PlaylistOf(item.Profile.ProfileId) ?? Strings.Play_PlaysWithNoList
+            : null;
+
+    private void RefreshPlaylistLines()
+    {
+        if (IsRemotePlay)
+        {
+            foreach (var item in Profiles) item.SetPlaylist(_remoteRules?.PlaylistOf(item.Profile.ProfileId));
+            return;
+        }
+
+        var links = AppServices.ModLists.GetProfileLinks();
+        var lists = PersonalLists();
+        foreach (var item in Profiles)
+        {
+            var link = links.FirstOrDefault(l => string.Equals(l.ProfileId, item.Profile.ProfileId, StringComparison.OrdinalIgnoreCase));
+            item.SetPlaylist(link is null ? null : lists.FirstOrDefault(l => l.Id == link.ListId)?.Name);
+        }
+    }
 
     private static IReadOnlyList<ModList> PersonalLists() =>
         [.. AppServices.ModLists.GetLists()
@@ -57,6 +76,7 @@ public partial class PlayViewModel
             _settingListChoice = false;
         }
 
+        RefreshPlaylistLines();
         RefreshListLinkWarning(SelectedProfile?.Profile.ProfileId, link?.ListId);
         OnPropertyChanged(nameof(ShowsListLink));
         OnPropertyChanged(nameof(RemotePlaylist));
@@ -80,6 +100,7 @@ public partial class PlayViewModel
         AppLog.Info("ListProfiles", value.Id is null
             ? $"profile {item.Profile.Username} unlinked"
             : $"profile {item.Profile.Username} plays with \"{value.Name}\"");
+        RefreshPlaylistLines();
         RefreshListLinkWarning(item.Profile.ProfileId, value.Id);
     }
 

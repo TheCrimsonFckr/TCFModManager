@@ -508,7 +508,8 @@ public sealed class ServerMapClient : IDisposable
             }
 
             var playlists = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            if (root.TryGetProperty("playlists", out var names) && names.ValueKind == JsonValueKind.Object)
+            var sendsPlaylists = root.TryGetProperty("playlists", out var names) && names.ValueKind == JsonValueKind.Object;
+            if (sendsPlaylists)
             {
                 foreach (var name in names.EnumerateObject())
                     if (name.Value.ValueKind == JsonValueKind.String && name.Value.GetString() is { Length: > 0 } text) playlists[name.Name] = text;
@@ -524,6 +525,7 @@ public sealed class ServerMapClient : IDisposable
                     ProtectOtherProfiles = root.TryGetProperty("protectOtherProfiles", out var protect) && protect.ValueKind == JsonValueKind.True,
                     Owned = owned,
                     Playlists = playlists,
+                    SendsPlaylists = sendsPlaylists,
                 },
             };
         }
