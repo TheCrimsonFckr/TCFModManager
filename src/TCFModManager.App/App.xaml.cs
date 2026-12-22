@@ -86,6 +86,14 @@ public partial class App : Application
         StartupWindows.ShowSplash();
         StartupTimeline.Mark(StartupPoint.SplashShown);
 
+        var tidy = new SettingsService().Load();
+        if (!tidy.BetaLeftoversTidied)
+        {
+            BetaLeftovers.Tidy(AppPaths.StagingDirectory, AppPaths.DataDirectory);
+            tidy.BetaLeftoversTidied = true;
+            new SettingsService().Save(tidy);
+        }
+
         // So the install buttons know from the first frame whether they are skipping mod pages.
         AppServices.ModPageGate.Refresh();
 

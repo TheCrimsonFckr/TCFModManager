@@ -918,7 +918,7 @@ public class SerializedShapeTests
 // the folder every deploy already knows to keep.
 //
 // The server mod derives the same path independently (PublishedModList.ConfigDirectory, two levels
-// up from its payload folder) because it cannot reference this project. PreferredIsUnderData below
+// up from its payload folder) because it cannot reference this project. FindsTheDataFolder below
 // pins the shape both sides have to agree on - if one moves, that test is the tripwire.
 //
 public class ServerMapConfigFolderTests : IDisposable
@@ -951,14 +951,6 @@ public class ServerMapConfigFolderTests : IDisposable
     private string Elsewhere() => Make("not-a-server");
 
     [Fact]
-    public void PreferredIsUnderData()
-    {
-        Assert.Equal(
-            Path.Combine(_root, "TCFModManager", "data", "ServerMap"),
-            ServerMapConfigFolder.Preferred(_root));
-    }
-
-    [Fact]
     public void FindsTheDataFolder()
     {
         var expected = Current();
@@ -975,6 +967,5 @@ public class ServerMapConfigFolderTests : IDisposable
 
         Assert.True(ServerMapConfigFolder.TryFind(_root, out var found, appDirectory: Elsewhere()));
         Assert.Equal(expected, found);
-        Assert.Equal(expected, ServerMapConfigFolder.Preferred(_root));
     }
 }

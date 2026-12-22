@@ -106,6 +106,9 @@ public sealed class AppSettings
 
     public string? LastRunVersion { get; set; }
 
+    // v2.0.0: BetaLeftovers.Tidy has run on this install.
+    public bool BetaLeftoversTidied { get; set; }
+
     //
     // OPEN-12 F20, experimental: the Play page's Play card starts the game itself - server, profile,
     // the launcher's checks, patches and bundles - instead of opening SPT's launcher

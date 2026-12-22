@@ -53,14 +53,6 @@ public static class ServerMapConfigFolder
     public static bool TryFindFrom(string? startDirectory, out string directory) =>
         TryFindFrom(startDirectory, Segments, out directory);
 
-    //
-    // The folder as it should be from here on, whether or not it exists yet.
-    //
-    // For anything that has to WRITE: probing answers "where are the files", which is not the same
-    // question once the answer is "nowhere yet".
-    //
-    public static string Preferred(string parentOfTcfModManager) => Resolve(parentOfTcfModManager, Segments);
-
     // start\segments..., each folder as it is on disk: the exact name first, then one differing only
     // in case, then the name itself when there is neither.
     private static string Resolve(string start, string[] segments)
