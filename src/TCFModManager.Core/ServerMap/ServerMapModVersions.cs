@@ -110,6 +110,13 @@ public static class ServerMapModVersions
         return ServerMapSptLine.Spt41;
     }
 
+    public static string? PublishedAs(string? version) => version?.Split('+')[0].Trim() switch
+    {
+        "1.3.0" => "0.3.0",
+        "1.3.1" => "0.3.1",
+        var other => other,
+    };
+
     // True when candidate is a newer release than installed. Unparsable either side is not behind:
     // the check never claims an update it cannot show.
     public static bool IsBehind(string? installed, string? candidate) =>
@@ -136,9 +143,9 @@ public static class ServerMapModVersions
             return new InstalledServerMapMod
             {
                 PayloadPath = payload,
-                PayloadVersion = VersionOf(payload),
+                PayloadVersion = PublishedAs(VersionOf(payload)),
                 StubPath = stub,
-                StubVersion = stub is null ? null : VersionOf(stub),
+                StubVersion = stub is null ? null : PublishedAs(VersionOf(stub)),
                 StubLine = stub is null ? null : LineOfStub(stub),
             };
         }

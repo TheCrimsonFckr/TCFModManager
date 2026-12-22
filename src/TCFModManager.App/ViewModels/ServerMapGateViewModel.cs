@@ -405,7 +405,7 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
                 parts.Add(Text(Strings.ServerMap_DetailSptFormat, hello.SptVersion));
 
             if (!string.IsNullOrWhiteSpace(hello.ModVersion))
-                parts.Add(Text(Strings.ServerMap_DetailModFormat, hello.ModVersion.Split('+')[0]));
+                parts.Add(Text(Strings.ServerMap_DetailModFormat, ServerMapModVersions.PublishedAs(hello.ModVersion)));
 
             return string.Join(Strings.ServerMap_FactsSeparator, parts);
         }

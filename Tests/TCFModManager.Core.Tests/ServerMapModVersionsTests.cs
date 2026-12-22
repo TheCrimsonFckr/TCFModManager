@@ -53,6 +53,25 @@ public class ServerMapModVersionsTests : IDisposable
     public void IsBehind_only_claims_a_newer_release_it_can_read(string? installed, string? latest, bool behind) =>
         Assert.Equal(behind, ServerMapModVersions.IsBehind(installed, latest));
 
+    [Theory]
+    [InlineData("1.3.0", "0.3.0")]
+    [InlineData("1.3.1", "0.3.1")]
+    [InlineData("1.3.1+887c513", "0.3.1")]
+    [InlineData("0.2.1", "0.2.1")]
+    [InlineData("0.4.0+887c513", "0.4.0")]
+    [InlineData("1.3.2", "1.3.2")]
+    [InlineData("2.0.0", "2.0.0")]
+    [InlineData(null, null)]
+    public void PublishedAs_gives_the_number_the_release_went_out_under(string? stamped, string? published) =>
+        Assert.Equal(published, ServerMapModVersions.PublishedAs(stamped));
+
+    [Theory]
+    [InlineData("1.3.0")]
+    [InlineData("1.3.1")]
+    [InlineData("0.2.1")]
+    public void Every_published_release_is_behind_040(string stamped) =>
+        Assert.True(ServerMapModVersions.IsBehind(ServerMapModVersions.PublishedAs(stamped), "0.4.0"));
+
     [Fact]
     public void VersionOf_reads_the_informational_version_without_the_commit()
     {

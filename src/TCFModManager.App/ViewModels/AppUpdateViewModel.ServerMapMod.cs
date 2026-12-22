@@ -47,7 +47,7 @@ public partial class AppUpdateViewModel
     private string? ConnectedServerMapVersion =>
         ServerMapInstalled is null && AppServices.ServerMap.IsConnected
         && AppServices.ServerMap.Probe?.Hello?.ModVersion is { Length: > 0 } reported
-            ? reported.Split('+')[0].Trim()
+            ? ServerMapModVersions.PublishedAs(reported)
             : null;
 
     public bool ShowServerMapMod => ServerMapInstalled is not null || ConnectedServerMapVersion is not null;
