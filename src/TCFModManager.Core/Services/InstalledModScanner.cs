@@ -43,6 +43,7 @@ public static partial class InstalledModScanner
     private static readonly HashSet<string> CoreSptEntries = new(StringComparer.OrdinalIgnoreCase)
     {
         "spt",
+        "sptushonka",
     };
 
     //
@@ -61,6 +62,7 @@ public static partial class InstalledModScanner
     private static readonly HashSet<string> NonModPatcherEntries = new(StringComparer.OrdinalIgnoreCase)
     {
         "spt-prepatch",
+        "sptushonka-prepatch",
         "aki-prepatch",
         "FixPluginTypesSerialization",
     };

@@ -20,7 +20,13 @@ public static class ProtectedInstallPaths
     // player's (profiles, certs, credentials, settings, registry, app data).
     private static readonly string[] UserModFolders = ["mods", "mods" + DisabledModPaths.DisabledSuffix, "patchers", "patchers" + DisabledModPaths.DisabledSuffix];
 
-    private static readonly string[] SptPatchers = ["spt-prepatch.dll", "aki-prepatch.dll"];
+    private static readonly string[] SptPatchers = ["spt-prepatch.dll", "sptushonka-prepatch.dll", "aki-prepatch.dll"];
+
+    private static readonly string[] SptPlugins = ["spt", "sptushonka"];
+
+    private static readonly string[] LoaderFolders = ["core", "interop", "unity-libs"];
+
+    private static readonly string[] RuntimeFolders = ["MonoBleedingEdge", "NLog", "dotnet"];
 
     public static bool IsProtected(string? installRelative)
     {
@@ -30,7 +36,7 @@ public static class ProtectedInstallPaths
         // on a standalone server the server's own files (R3).
         if (s.Length == 1) return true;
 
-        if (Is(s[0], "MonoBleedingEdge") || Is(s[0], "NLog")) return true;
+        if (RuntimeFolders.Any(name => Is(s[0], name))) return true;
         if (Is(s[0], "EscapeFromTarkov_Data") && Is(s[1], "Managed")) return true;
 
         if (Is(s[0], "BepInEx")) return IsProtectedInBepInEx(s);
@@ -70,9 +76,9 @@ public static class ProtectedInstallPaths
 
     private static bool IsProtectedInBepInEx(string[] s)
     {
-        if (Is(s[1], "core")) return true;
+        if (LoaderFolders.Any(name => Is(s[1], name))) return true;
 
-        if (s.Length >= 3 && Is(s[1], "plugins") && Is(s[2], "spt")) return true;
+        if (s.Length >= 3 && Is(s[1], "plugins") && SptPlugins.Any(p => Is(s[2], p))) return true;
 
         if (s.Length == 3 && Is(s[1], "patchers") && SptPatchers.Any(p => Is(s[2], p))) return true;
 

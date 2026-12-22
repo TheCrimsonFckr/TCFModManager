@@ -36,6 +36,27 @@ public class InstalledModScannerTests : IDisposable
     }
 
     [Fact]
+    public void Scan_LeavesOutSpt50sOwnClientFiles()
+    {
+        foreach (var file in new[]
+        {
+            "BepInEx/plugins/sptushonka/SPTushonka.Core.dll",
+            "BepInEx/plugins/sptushonka/ConfigurationManager/ConfigurationManager.dll",
+            "BepInEx/patchers/sptushonka-prepatch.dll",
+            "BepInEx/plugins/SomeMod/SomeMod.dll",
+        })
+        {
+            var full = Path.Combine(_installRoot, file.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(full)!);
+            File.WriteAllText(full, "not a real PE file");
+        }
+
+        Assert.Equal("SomeMod", Assert.Single(InstalledModScanner.Scan(_installRoot)).Name);
+        Assert.True(InstalledModScanner.IsNeverReported("sptushonka"));
+        Assert.True(InstalledModScanner.IsNeverReported("sptushonka-prepatch"));
+    }
+
+    [Fact]
     public void Scan_NoModFoldersPresent_ReturnsEmpty()
     {
         // A real install always has BepInEx and user/mods, but nothing should throw if this

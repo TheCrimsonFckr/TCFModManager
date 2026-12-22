@@ -71,6 +71,16 @@ public class ResilienceGuardTests : IDisposable
     [InlineData("BepInEx/patchers/aki-prepatch.dll")]
     [InlineData("BepInEx/core/BepInEx.dll")]
     [InlineData("BepInEx/config/BepInEx.cfg")]
+    // SPT 5.0's client side and the BepInEx 6 it ships with
+    [InlineData("BepInEx/plugins/sptushonka/SPTushonka.Core.dll")]
+    [InlineData("BepInEx/plugins/sptushonka/ConfigurationManager/ConfigurationManager.dll")]
+    [InlineData("BepInEx/plugins/sptushonka")]
+    [InlineData("bepinex/PLUGINS/SPTushonka/SPTushonka.Common.dll")]
+    [InlineData("BepInEx/patchers/sptushonka-prepatch.dll")]
+    [InlineData("BepInEx/interop/Assembly-CSharp.dll")]
+    [InlineData("BepInEx/unity-libs/6000.5.7.zip")]
+    [InlineData("dotnet/coreclr.dll")]
+    [InlineData("version.dll")]
     // Server data and the player's own files (R5)
     [InlineData("SPT/SPT_Data/database/globals.json")]
     [InlineData("SPT_Runtime/SPT_Data/x")]
@@ -100,6 +110,9 @@ public class ResilienceGuardTests : IDisposable
     [InlineData("BepInEx/plugins/SAIN/SAIN.dll")]
     [InlineData("BepInEx/plugins/SomeMod.dll")]
     [InlineData("BepInEx/plugins/sptarkov-helper/x.dll")]
+    [InlineData("BepInEx/plugins/sptushonka-helper/x.dll")]
+    [InlineData("BepInEx/plugins/SomeMod/dotnet/x.dll")]
+    [InlineData("BepInEx/patchers/sptushonka-prepatch-extras.dll")]
     [InlineData("BepInEx/plugins/SomeMod/spt/x.dll")]
     [InlineData("BepInEx/plugins.disabled/SomeMod/x.dll")]
     [InlineData("BepInEx/patchers/BlackDiv.dll")]
@@ -192,6 +205,8 @@ public class ResilienceGuardTests : IDisposable
     [InlineData("BepInEx/config/SomeMod", PathRefusal.NotAModFolder)]
     [InlineData("BepInEx/plugins/spt", PathRefusal.Protected)]
     [InlineData("BepInEx/patchers/spt-prepatch.dll", PathRefusal.Protected)]
+    [InlineData("BepInEx/plugins/sptushonka", PathRefusal.Protected)]
+    [InlineData("BepInEx/patchers/sptushonka-prepatch.dll", PathRefusal.Protected)]
     public void CheckModFolder_RefusesEverythingElse(string relative, PathRefusal expected)
     {
         var path = Path.Combine(_install, relative.Replace('/', Path.DirectorySeparatorChar));
