@@ -6,7 +6,7 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.App.Behaviors;
 
 //
-// OPEN-88 O7: the pictures fetched from sp-mod, kept in data\imageCache as the files that came down,
+// OPEN-88 O7: the pictures the app fetched, kept in data\pictureCache as the files that came down,
 // one per URL, so a picture seen before comes from disk rather than the network - after a restart, or
 // after the in-memory caches let go. Up to 200 MB; the oldest-used go first, trimmed at start.
 //
@@ -14,7 +14,9 @@ internal static class PictureDiskCache
 {
     private const long Budget = 200L * 1024 * 1024;
 
-    private static string Folder => Path.Combine(AppPaths.DataDirectory, "imageCache");
+    private static string Folder => Path.Combine(AppPaths.DataDirectory, "pictureCache");
+
+    private static string OldFolder => Path.Combine(AppPaths.DataDirectory, "imageCache");
 
     public static async Task<byte[]> GetAsync(string url, Func<Task<byte[]>> fetch)
     {
@@ -51,7 +53,26 @@ internal static class PictureDiskCache
         }
     }
 
-    public static void TrimAtStart() => _ = Task.Run(Trim);
+    public static void TrimAtStart() => _ = Task.Run(() =>
+    {
+        ClearOld();
+        Trim();
+    });
+
+    private static void ClearOld()
+    {
+        try
+        {
+            if (!Directory.Exists(OldFolder)) return;
+
+            Directory.Delete(OldFolder, recursive: true);
+            AppLog.Info("Pictures", "cleared the old image cache");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Debug("Pictures", $"couldn't clear the old image cache: {ex.Message}");
+        }
+    }
 
     private static void Store(string file, byte[] bytes)
     {

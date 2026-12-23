@@ -76,6 +76,8 @@ public sealed partial class CardLayoutEditorViewModel : LocalizedViewModel
 
     public bool IsInstalled => Page == CardLayoutPage.Installed;
 
+    public bool ShowsPictureChoice => Core.SpModApi.SpModPictures.Available;
+
     public string WindowTitle => IsInstalled ? Strings.CardLayout_EditorTitleInstalled : Strings.CardLayout_EditorTitleBrowse;
 
     public object? Sample { get; }

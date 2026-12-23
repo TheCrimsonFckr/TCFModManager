@@ -15,6 +15,7 @@
         <controls:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <converters:FalseToVisibilityConverter x:Key="FalseToVisible" />
         <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
+        <converters:PictureToVisibilityConverter x:Key="PictureToVisible" />
 
         <!-- One figure in its own fixed-width slot. Run together on a single line, a transfer
              readout shuffles sideways every time a number changes width; a slot per figure keeps
@@ -232,7 +233,8 @@
                                     Margin="0,0,12,0"
                                     VerticalAlignment="Center"
                                     Stretch="UniformToFill"
-                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}" />
+                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}"
+                                    Visibility="{Binding Thumbnail, Converter={StaticResource PictureToVisible}}" />
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis">

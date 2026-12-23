@@ -521,6 +521,7 @@
                 properties both card view models carry.
             -->
             <converters:NullToVisibilityConverter x:Key="PreviewNullToCollapsed" />
+            <converters:PictureToVisibilityConverter x:Key="PreviewPictureToVisible" />
             <ToolTip x:Key="ModHoverPreview" x:Shared="False" Placement="Right" MaxWidth="380" Padding="0">
                 <StackPanel Width="360">
                     <!-- The whole picture, never cropped: wide ones fill the width, tall or square
@@ -528,7 +529,7 @@
                     <Border
                         Height="{x:Static app:WineLayout.HoverPreviewPictureHeight}"
                         Background="#FF141414"
-                        Visibility="{Binding PreviewThumbnail, Converter={StaticResource PreviewNullToCollapsed}}">
+                        Visibility="{Binding PreviewThumbnail, Converter={StaticResource PreviewPictureToVisible}}">
                         <Image
                             MaxHeight="240"
                             HorizontalAlignment="Center"

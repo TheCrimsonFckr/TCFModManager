@@ -21,6 +21,7 @@
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <converters:NullToVisibilityConverter x:Key="NullToCollapsed" />
+        <converters:PictureToVisibilityConverter x:Key="PictureToVisible" />
     </Page.Resources>
 
     <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto">
@@ -31,7 +32,7 @@
                 CornerRadius="{DynamicResource OverlayCornerRadius}"
                 ClipToBounds="True"
                 Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
-                Visibility="{Binding CoverUrl, Converter={StaticResource NullToCollapsed}}">
+                Visibility="{Binding CoverUrl, Converter={StaticResource PictureToVisible}}">
                 <markup:RemotePicture
                     LimitToNaturalSize="False"
                     Stretch="UniformToFill"
@@ -47,7 +48,8 @@
                     Margin="0,0,16,0"
                     CornerRadius="36"
                     ClipToBounds="True"
-                    Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
+                    Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                    Visibility="{Binding AvatarUrl, Converter={StaticResource PictureToVisible}}">
                     <Border.Clip>
                         <EllipseGeometry Center="36,36" RadiusX="36" RadiusY="36" />
                     </Border.Clip>
@@ -129,7 +131,8 @@
                                     Height="48"
                                     Margin="0,0,12,0"
                                     Stretch="UniformToFill"
-                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}" />
+                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}"
+                                    Visibility="{Binding Thumbnail, Converter={StaticResource PictureToVisible}}" />
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock
                                         FontWeight="SemiBold"
@@ -196,7 +199,8 @@
                                     Height="40"
                                     Margin="0,0,12,0"
                                     Stretch="UniformToFill"
-                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}" />
+                                    behaviors:ThumbnailLoader.Source="{Binding Thumbnail}"
+                                    Visibility="{Binding Thumbnail, Converter={StaticResource PictureToVisible}}" />
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock
                                         FontWeight="SemiBold"

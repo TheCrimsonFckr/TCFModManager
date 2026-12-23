@@ -161,7 +161,7 @@
                             <TextBlock Style="{StaticResource EditorHint}" Text="{loc:Str CardLayout_WidthHeader}" />
                             <ComboBox ItemsSource="{Binding WidthOptions}" SelectedItem="{Binding SelectedWidth}" DisplayMemberPath="Label" IsEnabled="{Binding IsEditable}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="4">
+                        <StackPanel Grid.Column="4" Visibility="{Binding ShowsPictureChoice, Converter={StaticResource BoolToVis}}">
                             <TextBlock Style="{StaticResource EditorHint}" Text="{loc:Str CardLayout_PictureHeader}" />
                             <ComboBox ItemsSource="{Binding PictureOptions}" SelectedItem="{Binding SelectedPicture}" DisplayMemberPath="Label" IsEnabled="{Binding IsEditable}" />
                         </StackPanel>

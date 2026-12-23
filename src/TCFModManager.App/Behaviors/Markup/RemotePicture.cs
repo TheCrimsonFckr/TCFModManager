@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TCFModManager.Core.Markup;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Behaviors.Markup;
 
@@ -89,6 +90,13 @@ public sealed class RemotePicture : Image
 
     private async Task LoadAsync(string url)
     {
+        if (!SpModPictures.CanLoad(url))
+        {
+            await Task.Yield();
+            if (Url == url) Failed?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+
         // Seen before this session: shown at once, without fetching or decoding it again.
         if (PictureCache.Find(url) is { } cached)
         {

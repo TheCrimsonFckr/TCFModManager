@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Behaviors;
 
@@ -63,7 +64,7 @@ public static class ThumbnailLoader
         if (d is not Image image) return;
 
         image.Source = null;
-        if (string.IsNullOrWhiteSpace(url)) return;
+        if (!SpModPictures.CanLoad(url)) return;
 
         if (CacheFor(width).Find(url) is { } cached)
         {

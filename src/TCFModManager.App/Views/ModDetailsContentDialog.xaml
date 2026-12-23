@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:behaviors="clr-namespace:TCFModManager.App.Behaviors"
+    xmlns:converters="clr-namespace:TCFModManager.App.Converters"
     xmlns:views="clr-namespace:TCFModManager.App.Views"
     xmlns:loc="clr-namespace:TCFModManager.App.Localization"
     Style="{DynamicResource {x:Type ui:ContentDialog}}"
@@ -56,6 +57,9 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <Grid Margin="0,0,0,12">
+                        <Grid.Resources>
+                            <converters:PictureToVisibilityConverter x:Key="PictureToVisible" />
+                        </Grid.Resources>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
@@ -67,7 +71,8 @@
                             Height="64"
                             Margin="0,0,12,0"
                             Stretch="UniformToFill"
-                            behaviors:ThumbnailLoader.Source="{Binding Thumbnail}" />
+                            behaviors:ThumbnailLoader.Source="{Binding Thumbnail}"
+                            Visibility="{Binding Thumbnail, Converter={StaticResource PictureToVisible}}" />
 
                         <!-- The author opens their page (OPEN-12 A4), closing this dialog first. -->
                         <TextBlock

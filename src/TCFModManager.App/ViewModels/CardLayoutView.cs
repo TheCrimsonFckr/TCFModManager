@@ -1,5 +1,6 @@
 using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.SpModApi;
 using F = TCFModManager.App.Services.CardLayoutFields;
 
 namespace TCFModManager.App.ViewModels;
@@ -92,9 +93,9 @@ public sealed class CardLayoutView
 
     public CardPicture Picture => Layout.Picture;
 
-    public bool ShowSmallPicture => Picture == CardPicture.Small;
+    public bool ShowSmallPicture => SpModPictures.Available && Picture == CardPicture.Small;
 
-    public bool ShowBanner => Picture == CardPicture.Banner;
+    public bool ShowBanner => SpModPictures.Available && Picture == CardPicture.Banner;
 
     public bool DetailsInWindow => Page == CardLayoutPage.Installed && Layout.DetailsInWindow;
 
