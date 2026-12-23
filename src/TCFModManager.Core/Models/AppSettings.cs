@@ -101,6 +101,9 @@ public sealed class AppSettings
 
     public List<string> SeenTours { get; set; } = [];
 
+    // Whether Help has been opened before. Getting started is expanded on the first visit only.
+    public bool HelpOpened { get; set; }
+
     // OPEN-75: hints while Find the mod runs.
     public bool SearchGuide { get; set; }
 

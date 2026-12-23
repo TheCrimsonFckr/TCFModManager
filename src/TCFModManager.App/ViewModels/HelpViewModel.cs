@@ -27,7 +27,15 @@ public partial class HelpViewModel : LocalizedViewModel
             HelpCatalog.Sections.Select(s => new HelpSectionViewModel(s)));
 
         // Getting started opens expanded, so a first visit lands on steps rather than a list of titles.
-        foreach (var topic in Sections[0].Topics) topic.IsExpanded = true;
+        var store = new SettingsService();
+        var settings = store.Load();
+        if (!settings.HelpOpened)
+        {
+            foreach (var topic in Sections[0].Topics) topic.IsExpanded = true;
+
+            settings.HelpOpened = true;
+            store.Save(settings);
+        }
 
         AppLanguage.Changed += (_, _) => ApplyFilter();
 
