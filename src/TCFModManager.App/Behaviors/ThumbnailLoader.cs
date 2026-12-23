@@ -28,17 +28,12 @@ public static class ThumbnailLoader
 
     private static readonly BitmapLru Large = new(32L * 1024 * 1024);
 
-    // files.sp-mod.com serves images only to requests carrying a Referer from sp-mod.com itself;
-    // anything else gets a 403.
-    private static readonly Uri Referrer = new("https://sp-mod.com/");
-
     private static readonly HttpClient Http = CreateClient();
 
     private static HttpClient CreateClient()
     {
         var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd($"TCFModManager/{AppVersion.Current}");
-        http.DefaultRequestHeaders.Referrer = Referrer;
         return http;
     }
 

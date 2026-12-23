@@ -457,7 +457,7 @@ public class SpModListImportTests
         Assert.Equal(11, read.Page!.Items.Count);
         Assert.Equal("https://sp-mod.com/list/126308/addons?share=abc", handler.Last!.RequestUri!.ToString());
         Assert.Equal("TCFModManager/test", handler.Last.Headers.UserAgent.ToString());
-        Assert.Equal("https://sp-mod.com/", handler.Last.Headers.Referrer!.ToString());
+        Assert.Null(handler.Last.Headers.Referrer);
     }
 
     [Fact]

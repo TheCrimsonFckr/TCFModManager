@@ -402,7 +402,6 @@ public static partial class SpModListImport
         request.Headers.UserAgent.ParseAdd(userAgent);
         request.Headers.Accept.ParseAdd("text/html");
         request.Headers.AcceptLanguage.ParseAdd("en");
-        request.Headers.Referrer = new Uri($"https://{Host}/");
 
         HttpResponseMessage response;
         string body;
