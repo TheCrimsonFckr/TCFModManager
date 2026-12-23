@@ -763,6 +763,14 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             // Retried since: the new attempt is the one that goes on.
             if (token != item.Token) return;
 
+            var sptVersion = AppServices.SptEnvironment.InstalledVersion;
+            if (version is not null && SptBuilds.Pick(version, sptVersion) is { } build)
+            {
+                version = version.With(build);
+                item.TotalBytes = version.ContentLength;
+                AppLog.Info("Downloads", $"{item.ModName} {item.VersionLabel}: build {build.Id} ({build.SptVersionConstraint}) for SPT {sptVersion}, of {version.Builds!.Count}");
+            }
+
             if (version?.Link is null)
             {
                 Fail(item, Text(Strings.Downloads_NoLinkFormat, item.ModName, item.VersionLabel));

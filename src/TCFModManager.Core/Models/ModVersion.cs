@@ -21,6 +21,26 @@ public sealed class ModVersion
 
     // This version's immediate dependencies. Only populated when requested via include=dependencies.
     public List<ModVersionDependency>? Dependencies { get; set; }
+
+    // The version's files, one per SPT range the author uploaded. Link and ContentLength above are the first one's.
+    public List<ModVersionBuild>? Builds { get; set; }
+
+    public ModVersion With(ModVersionBuild build)
+    {
+        var copy = (ModVersion)MemberwiseClone();
+        copy.Link = build.Link;
+        copy.ContentLength = build.ContentLength;
+        return copy;
+    }
+}
+
+// One file of a mod version.
+public sealed class ModVersionBuild
+{
+    public int Id { get; set; }
+    public string? Link { get; set; }
+    public long? ContentLength { get; set; }
+    public string? SptVersionConstraint { get; set; }
 }
 
 // One immediate dependency of a mod version, as returned by GET /mod/{modId}/versions?include=dependencies.

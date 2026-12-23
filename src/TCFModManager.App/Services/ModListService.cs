@@ -677,7 +677,7 @@ public sealed class ModListService
 
         foreach (var download in downloads)
         {
-            var version = download.Version;
+            var version = SptBuilds.For(download.Version, AppServices.SptEnvironment.InstalledVersion);
 
             if (mode.DownloadOnly && AlreadySaved(download.Target, version))
             {
@@ -806,6 +806,8 @@ public sealed class ModListService
             || string.Equals(saved.Version, version.Version, StringComparison.Ordinal);
 
         if (!same || !File.Exists(saved.ArchivePath)) return false;
+
+        if (version is { Builds.Count: > 1, ContentLength: { } size } && new FileInfo(saved.ArchivePath).Length != size) return false;
 
         AppLog.Info("ModLists", $"{target.Name} {saved.Version} already saved at {saved.ArchivePath}; not fetched again");
         return true;

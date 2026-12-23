@@ -378,7 +378,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
             {
                 _allVersions.Add(new ModVersionRowViewModel
                 {
-                    Raw = v,
+                    Raw = SptBuilds.For(v, installedSptVersion),
                     IsInstalled = _mod.InstalledVersion is not null
                         && string.Equals(v.Version, _mod.InstalledVersion, StringComparison.OrdinalIgnoreCase),
                     IsCompatible = SptVersionMatcher.IsSatisfiedBy(v.SptVersionConstraint, installedSptVersion),
