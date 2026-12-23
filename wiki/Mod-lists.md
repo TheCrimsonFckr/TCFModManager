@@ -24,7 +24,7 @@ Every list's contents show the same badge on each row against this install - *Mi
 ## Editing a list
 The pencil next to a list's name renames it (Enter saves, Esc cancels). Everything else you do to the list as a whole - export, copy, publish, refresh, stop following, delete - is in its **⋯** menu.
 
-Each mod on a list is a card: its thumbnail, author, downloads and category, its sp-mod summary and badges, with folder, version and remove at the top right and its scope toggles at the bottom right. **Compact**, above the list, switches to one short row per mod - easier to scan on a long list - and **Cards** switches back. The choice is remembered.
+Each mod on a list is a card: its author, downloads and category, its sp-mod summary and badges, with folder, version and remove at the top right and its scope toggles at the bottom right. **Compact**, above the list, switches to one short row per mod - easier to scan on a long list - and **Cards** switches back. The choice is remembered.
 
 Above the mods sit a search box, a sort - A-Z, Z-A, **Last added** (newest first; entries added before v1.29 come after, by name) and **Needs attention first** (warnings, then hints, then mods not correct here) - and the filter toggles: **Server**, **Client** and **Headless** show the entries that go to any machine you tick, and **Needs attention** only the rows the sort puts first - a warning or hint, or not correct here.
 
