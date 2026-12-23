@@ -3941,7 +3941,7 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
     <value>Schrift</value>
   </data>
   <data name="ThemeEditor_FontDefault" xml:space="preserve">
-    <value>Standard (Segoe UI)</value>
+    <value>Standard (Figtree)</value>
   </data>
   <data name="ThemeEditor_ProblemNameMissing" xml:space="preserve">
     <value>Gib dem Theme einen Namen.</value>

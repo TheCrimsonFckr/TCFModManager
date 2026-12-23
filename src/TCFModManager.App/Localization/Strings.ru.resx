@@ -4115,7 +4115,7 @@
     <value>Шрифт</value>
   </data>
   <data name="ThemeEditor_FontDefault" xml:space="preserve">
-    <value>По умолчанию (Segoe UI)</value>
+    <value>По умолчанию (Figtree)</value>
   </data>
   <data name="ThemeEditor_ProblemNameMissing" xml:space="preserve">
     <value>Дай теме название.</value>

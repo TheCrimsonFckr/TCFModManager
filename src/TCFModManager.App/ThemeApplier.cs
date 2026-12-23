@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Threading;
 using TCFModManager.Core.Models;
@@ -13,6 +14,7 @@ internal static class ThemeApplier
 {
     private const string FontKey = "AppThemeFontFamily";
     private const string FontFallbacks = "Segoe UI, DejaVu Sans, Noto Sans, Tahoma";
+    private static readonly FontFamily DefaultFont = new(new Uri("pack://application:,,,/"), string.Join(", ", "./Assets/Fonts/#Figtree", FontFallbacks));
     private const double BadgeTextContrast = 3.0;
     private const double StatusBackgroundMix = 0.18;
 
@@ -34,7 +36,6 @@ internal static class ThemeApplier
 
     private static readonly HashSet<string> Written = new(StringComparer.Ordinal);
     private static ResourceDictionary? _shadow;
-    private static bool _fontActive;
     private static bool _fontHooked;
     private static bool _backgroundHooked;
     private static SolidColorBrush? _stockLightBrush;
@@ -116,19 +117,13 @@ internal static class ThemeApplier
 
         RefreshAccentTints(app, null);
 
-        if (_fontActive)
-        {
-            foreach (Window window in app.Windows) window.ClearValue(Control.FontFamilyProperty);
-            _fontActive = false;
-        }
-
         Active = null;
         AppLog.Info("Theme", "custom theme cleared");
     }
 
     public static void ApplyBaseFont()
     {
-        if (Application.Current is { } app && WineHost.IsWine) ApplyFont(app, null);
+        if (Application.Current is { } app) ApplyFont(app, null);
     }
 
     public static void ApplyStockLightBackground(bool light)
@@ -310,22 +305,10 @@ internal static class ThemeApplier
 
     private static void ApplyFont(Application app, string? family)
     {
-        if (string.IsNullOrWhiteSpace(family) && WineHost.IsWine) family = FontFallbacks;
-
-        if (string.IsNullOrWhiteSpace(family))
-        {
-            if (_fontActive)
-            {
-                foreach (Window window in app.Windows) window.ClearValue(Control.FontFamilyProperty);
-                _fontActive = false;
-            }
-
-            return;
-        }
-
-        app.Resources[FontKey] = new FontFamily(family == FontFallbacks ? family : string.Join(", ", family, FontFallbacks));
+        app.Resources[FontKey] = string.IsNullOrWhiteSpace(family)
+            ? DefaultFont
+            : new FontFamily(string.Join(", ", family, FontFallbacks));
         Written.Add(FontKey);
-        _fontActive = true;
 
         foreach (Window window in app.Windows) BindFont(window);
 
@@ -333,6 +316,8 @@ internal static class ThemeApplier
         _fontHooked = true;
 
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((s, _) => BindFont((FrameworkElement)s)), true);
+        EventManager.RegisterClassHandler(typeof(Page), FrameworkElement.LoadedEvent,
             new RoutedEventHandler((s, _) => BindFont((FrameworkElement)s)), true);
         EventManager.RegisterClassHandler(typeof(ToolTip), ToolTip.OpenedEvent,
             new RoutedEventHandler((s, _) => BindFont((FrameworkElement)s)), true);
@@ -342,8 +327,8 @@ internal static class ThemeApplier
 
     private static void BindFont(FrameworkElement element)
     {
-        if (_fontActive) element.SetResourceReference(Control.FontFamilyProperty, FontKey);
-        else if (element is ToolTip or ContextMenu) element.ClearValue(Control.FontFamilyProperty);
+        element.SetResourceReference(Control.FontFamilyProperty, FontKey);
+        Typography.SetNumeralAlignment(element, FontNumeralAlignment.Tabular);
     }
 
     private static void MergeShadow(Application app, ThemeBase themeBase)

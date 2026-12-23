@@ -3941,7 +3941,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Police</value>
   </data>
   <data name="ThemeEditor_FontDefault" xml:space="preserve">
-    <value>Par défaut (Segoe UI)</value>
+    <value>Par défaut (Figtree)</value>
   </data>
   <data name="ThemeEditor_ProblemNameMissing" xml:space="preserve">
     <value>Donne un nom au thème.</value>

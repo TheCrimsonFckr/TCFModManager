@@ -3941,7 +3941,7 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
     <value>Carattere</value>
   </data>
   <data name="ThemeEditor_FontDefault" xml:space="preserve">
-    <value>Predefinito (Segoe UI)</value>
+    <value>Predefinito (Figtree)</value>
   </data>
   <data name="ThemeEditor_ProblemNameMissing" xml:space="preserve">
     <value>Dai un nome al tema.</value>

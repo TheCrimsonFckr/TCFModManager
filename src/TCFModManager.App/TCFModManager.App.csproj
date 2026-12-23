@@ -74,6 +74,8 @@
     <Resource Include="Assets\AppIconWhite.ico" />
     <Resource Include="Assets\DiscordSymbolBlack.png" />
     <Resource Include="Assets\DiscordSymbolWhite.png" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Fonts\OFL.txt" />
   </ItemGroup>
 
   <!--
