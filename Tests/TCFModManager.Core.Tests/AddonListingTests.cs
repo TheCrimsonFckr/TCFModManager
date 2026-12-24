@@ -100,16 +100,4 @@ public class AddonListingTests
         Assert.Equal([2], Ids(AddonListing.Filter(all, Mods, new() { FollowedOnly = true, IsFollowed = id => id == 2 })));
         Assert.Equal([1], Ids(AddonListing.Filter(all, Mods, new() { ByFollowedAuthorsOnly = true, IsByFollowedAuthor = a => a.Id == 1 })));
     }
-
-    [Fact]
-    public void UpdatedDate_FallsBackToTheNewestRelease_ThenPublished()
-    {
-        var a = Make(1, "A");
-        a.UpdatedAt = null;
-        a.Versions = [new() { PublishedAt = new DateTimeOffset(2026, 9, 1, 0, 0, 0, TimeSpan.Zero) }, new() { PublishedAt = new DateTimeOffset(2026, 10, 1, 0, 0, 0, TimeSpan.Zero) }];
-        Assert.Equal(new DateTimeOffset(2026, 10, 1, 0, 0, 0, TimeSpan.Zero), AddonListing.UpdatedDate(a));
-
-        a.Versions = null;
-        Assert.Equal(a.PublishedAt, AddonListing.UpdatedDate(a));
-    }
 }

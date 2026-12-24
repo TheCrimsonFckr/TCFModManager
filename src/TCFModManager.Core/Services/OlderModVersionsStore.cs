@@ -80,6 +80,7 @@ public sealed class OlderModVersionsStore(string? filePath = null)
                 SptVersionConstraint = v.SptVersionConstraint,
                 Downloads = v.Downloads,
                 PublishedAt = v.PublishedAt,
+                CreatedAt = v.CreatedAt,
                 FikaCompatibility = v.FikaCompatibility,
             }),
     ];

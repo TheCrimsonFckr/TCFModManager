@@ -935,7 +935,7 @@ public sealed class ModListService
                 Author = mod.Owner?.Name,
                 CategoryId = mod.CategoryId ?? mod.Category?.Id,
                 Downloads = mod.Downloads,
-                UpdatedAt = mod.UpdatedAt,
+                UpdatedAt = ListingDates.Released(mod, AppServices.OlderVersions.VersionsOf(mod), AppServices.SptEnvironment.InstalledVersion),
                 FitsInstalledSpt = FitsLine(mod, line),
             });
         }

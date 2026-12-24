@@ -33,15 +33,17 @@ public partial class BrowseViewModel
         return byId;
     }
 
-    private static DateTimeOffset AddonNewestDate(Addon addon) =>
-        addon.Versions?.Select(v => v.PublishedAt).Where(d => d is not null).DefaultIfEmpty(null).Max()
-        ?? AddonListing.PublishedDate(addon)
-        ?? DateTimeOffset.MinValue;
+    private static DateTimeOffset? ReleasedDate(Mod mod, string? sptVersion) =>
+        ListingDates.Released(mod, AppServices.OlderVersions.VersionsOf(mod), sptVersion);
+
+    private static DateTimeOffset? ListedDate(BrowseListing listing) =>
+        listing.Mod is { } mod ? ListingDates.Listed(mod) : ListingDates.Listed(listing.Addon!);
 
     private List<BrowseListing> Sort(IEnumerable<BrowseListing> listings, string? installedSptVersion) => SelectedSortOption.Value switch
     {
         ModSortOrder.LastUpdated => listings
-            .OrderByDescending(l => l.Mod is { } m ? LastUpdatedDate(m, installedSptVersion) : AddonListing.UpdatedDate(l.Addon!) ?? DateTimeOffset.MinValue)
+            .OrderByDescending(l => l.Mod is { } m ? ReleasedDate(m, installedSptVersion) : ListingDates.Released(l.Addon!))
+            .ThenByDescending(ListedDate)
             .ToList(),
         ModSortOrder.MostDownloaded => listings.OrderByDescending(Downloads).ToList(),
         ModSortOrder.MostFavourited => listings
@@ -57,12 +59,7 @@ public partial class BrowseViewModel
             .ThenByDescending(l => l.Mod is { } m ? m.EndorsementsCount ?? 0 : l.Addon?.EndorsementsCount ?? 0)
             .ThenByDescending(Downloads)
             .ToList(),
-        // Newest - by the most recent release that runs on the installed SPT, so a mod that
-        // shipped an update today sorts above an older mod that happened to be created more
-        // recently, while an update for an SPT line this install isn't on doesn't count as new.
-        _ => listings
-            .OrderByDescending(l => l.Mod is { } m ? NewestReleaseDate(m, installedSptVersion) : AddonNewestDate(l.Addon!))
-            .ToList(),
+        _ => listings.OrderByDescending(ListedDate).ToList(),
     };
 
     private static int Downloads(BrowseListing listing) => listing.Mod?.Downloads ?? listing.Addon?.Downloads ?? 0;

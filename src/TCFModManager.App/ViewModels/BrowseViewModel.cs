@@ -54,7 +54,7 @@ public partial class BrowseViewModel : LocalizedViewModel
         // someone changing a filter, so nothing here should run a filter pass over a catalog that
         // has not loaded yet.
         //
-        // With nothing saved these are the app's own defaults - Newest sort, no Featured
+        // With nothing saved these are the app's own defaults - Recently updated sort, no Featured
         // restriction, twelve per page.
         //
         _selectedSortOption = DefaultSortOption();

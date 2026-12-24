@@ -63,15 +63,11 @@ public static class AddonListing
 
     public static DateTimeOffset? PublishedDate(Addon addon) => addon.PublishedAt ?? addon.CreatedAt;
 
-    // When the addon last changed: the listing's own date, or its newest release when it has none.
-    public static DateTimeOffset? UpdatedDate(Addon addon) =>
-        addon.UpdatedAt ?? addon.Versions?.Select(v => v.PublishedAt).Where(d => d is not null).DefaultIfEmpty(null).Max() ?? PublishedDate(addon);
-
     private static bool Passes(Addon addon, Mod? mod, AddonListingCriteria c)
     {
         if (!AddonSearch.IsMatch(addon, c.Query, c.TitleOnly)) return false;
         if (!DateRangeFilter.Contains(PublishedDate(addon), c.PublishedFrom, c.PublishedUntil)) return false;
-        if (!DateRangeFilter.Contains(UpdatedDate(addon), c.UpdatedFrom, c.UpdatedUntil)) return false;
+        if (!DateRangeFilter.Contains(ListingDates.Released(addon), c.UpdatedFrom, c.UpdatedUntil)) return false;
         if (c.HideAds && addon.ContainsAds == true) return false;
         if (c.HideInstalled && c.IsInstalled(addon.Id)) return false;
 

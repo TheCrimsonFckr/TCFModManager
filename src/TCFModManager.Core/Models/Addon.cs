@@ -50,6 +50,7 @@ public sealed class AddonVersionSummary
     public long? ContentLength { get; set; }
 
     public DateTimeOffset? PublishedAt { get; set; }
+    public DateTimeOffset? CreatedAt { get; set; }
 }
 
 // A full addon version as returned by /addon/{addonId}/versions.

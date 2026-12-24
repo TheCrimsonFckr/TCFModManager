@@ -71,7 +71,7 @@ public partial class BrowseViewModel
             // OPEN-12 F19. Published is when the listing first went up; Updated is when it last had
             // a release, the same date the Last updated sort uses.
             .Where(m => DateRangeFilter.Contains(m.PublishedAt ?? m.CreatedAt, publishedFrom, publishedUntil))
-            .Where(m => (updatedFrom is null && updatedUntil is null) || DateRangeFilter.Contains(UpdatedDate(m, sptForDates), updatedFrom, updatedUntil))
+            .Where(m => (updatedFrom is null && updatedUntil is null) || DateRangeFilter.Contains(ReleasedDate(m, sptForDates), updatedFrom, updatedUntil))
             .Where(m => featured switch
             {
                 FeaturedFilter.Only => m.Featured == true,
@@ -138,46 +138,6 @@ public partial class BrowseViewModel
     /// release lines. Checking every cached version rather than only the newest is what keeps a mod
     /// whose latest release targets 4.1 visible under a 4.0 filter when it still has a 4.0 release.
     /// A mod with no cached version data is never hidden.</summary>
-    /// <summary>The publish date of the version this mod's card represents - the newest cached
-    /// version that runs on the installed SPT, or the newest overall when none of them do - falling
-    /// back to the mod's own dates when it carries no usable version data. Dating a mod by a release
-    /// that doesn't run on this install is what let a 4.1-only update sort above a mod that shipped
-    /// a usable update more recently.</summary>
-    private static DateTimeOffset NewestReleaseDate(Mod mod, string? installedSptVersion)
-    {
-        if (ModCardViewModel.PickDisplayVersion(mod, installedSptVersion)?.PublishedAt is { } shown)
-            return shown;
-
-        var newest = (mod.Versions ?? [])
-            .Select(v => v.PublishedAt)
-            .Where(d => d is not null)
-            .DefaultIfEmpty(null)
-            .Max();
-
-        return newest ?? mod.PublishedAt ?? mod.CreatedAt ?? DateTimeOffset.MinValue;
-    }
-
-    /// <summary>The date "Recently updated" sorts by. The Forge's own record date stands while the
-    /// mod's newest release is one that runs on the installed SPT - it moves for description and
-    /// metadata edits too, which is part of what this sort is for - but when the newest release
-    /// targets a line this install isn't on, that date is describing an update that can't be used
-    /// here, so the newest usable release's date is used instead.</summary>
-    private static DateTimeOffset? UpdatedDate(Mod mod, string? installedSptVersion) =>
-        LastUpdatedDate(mod, installedSptVersion) is var when && when != DateTimeOffset.MinValue ? when : null;
-
-    private static DateTimeOffset LastUpdatedDate(Mod mod, string? installedSptVersion)
-    {
-        var newest = ModCardViewModel.LatestVersion(mod);
-
-        var newestRunsHere = newest is not null
-            && SptVersionMatcher.IsSatisfiedBy(newest.SptVersionConstraint, installedSptVersion) == true;
-
-        if (newest is null || newestRunsHere)
-            return mod.UpdatedAt ?? NewestReleaseDate(mod, installedSptVersion);
-
-        return NewestReleaseDate(mod, installedSptVersion);
-    }
-
     private static bool MatchesSptVersionFilter(Mod mod, List<(int Major, int Minor)> selectedLines)
     {
         var versions = AppServices.OlderVersions.VersionsOf(mod);

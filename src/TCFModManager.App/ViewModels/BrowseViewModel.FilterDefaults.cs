@@ -33,9 +33,7 @@ public partial class BrowseViewModel
     private bool _clearingToAppDefaults;
 
     private SortOptionItem DefaultSortOption() =>
-        SavedFilterDefaults.Parse<ModSortOrder>(Defaults?.Sort) is { } value
-            ? SortOptions.FirstOrDefault(o => o.Value == value) ?? SortOptions[0]
-            : SortOptions[0];
+        SortOptions.First(o => o.Value == (SavedFilterDefaults.Parse<ModSortOrder>(Defaults?.Sort) ?? ModSortOrder.LastUpdated));
 
     private FeaturedFilterItem DefaultFeaturedFilter() =>
         SavedFilterDefaults.Parse<FeaturedFilter>(Defaults?.Featured) is { } value
