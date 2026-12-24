@@ -91,7 +91,6 @@ public sealed class InstallJournal
     // The notes left for this install, oldest first. One that can't be read is logged and skipped.
     public List<InstallJournalEntry> PendingFor(string installPath)
     {
-        var stamp = InstallStamp.Of(installPath);
         var found = new List<InstallJournalEntry>();
 
         if (!Directory.Exists(Folder)) return found;
@@ -113,7 +112,7 @@ public sealed class InstallJournal
             {
                 if (JsonSerializer.Deserialize<InstallJournalEntry>(File.ReadAllText(file), Options) is { } entry
                     && !_running.ContainsKey(entry.Id)
-                    && string.Equals(entry.InstallPath, stamp, StringComparison.OrdinalIgnoreCase))
+                    && InstallStamp.Matches(entry.InstallPath, installPath))
                 {
                     found.Add(entry);
                 }

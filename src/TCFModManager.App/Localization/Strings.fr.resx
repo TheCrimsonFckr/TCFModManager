@@ -7718,6 +7718,9 @@ Voir Dépendances et conflits.</value>
   <data name="Play_ServerPortTakenFormat" xml:space="preserve">
     <value>Quelque chose écoutait déjà sur le port {0} avant le démarrage du serveur, impossible donc de savoir quand il est prêt. Ouvrez le lanceur vous-même quand le serveur sera prêt.</value>
   </data>
+  <data name="SptLaunch_NativeServer" xml:space="preserve">
+    <value>SPT.Server.Linux tourne directement sur Linux, l'application ne peut donc pas l'arrêter. Fermez sa fenêtre pour l'arrêter.</value>
+  </data>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Le serveur n'a pas pu démarrer : il a besoin de {0}, qui est absent ou incomplet. Installez les versions x64 de .NET Desktop Runtime et d'ASP.NET Core Runtime, puis réessayez.</value>
   </data>

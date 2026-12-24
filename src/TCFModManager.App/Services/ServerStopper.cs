@@ -157,7 +157,7 @@ public static class ServerStopper
                 var spares = GameCloser.SparesWindowless(settings, installPath);
                 return (
                     SptLaunchService.IsGameRunning(installPath, spares),
-                    SptLaunchService.Describe(installPath, SptLaunchTarget.Server).IsRunning,
+                    SptLaunchService.Describe(installPath, SptLaunchTarget.Server) is { IsRunning: true, IsNative: false },
                     SptLaunchService.Describe(installPath, SptLaunchTarget.Headless, settings.HeadlessLauncherPath).IsRunning);
             });
         }

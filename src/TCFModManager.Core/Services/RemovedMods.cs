@@ -216,14 +216,12 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
     //
     public static List<(string Folder, RemovalLog Log)> Undoable(string installPath)
     {
-        var stamp = InstallStamp.Of(installPath);
-
         return
         [
             .. List(installPath).Where(r =>
                 r.Log.Kind != RemovalKind.ReplacedByUpdate
                 && !r.Log.Undone
-                && string.Equals(StampOrNull(r.Log.InstallPath), stamp, StringComparison.OrdinalIgnoreCase)),
+                && InstallStamp.Matches(StampOrNull(r.Log.InstallPath), installPath)),
         ];
     }
 
@@ -263,14 +261,13 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
     {
         var root = Root(installPath);
         if (!Directory.Exists(root)) return null;
-        var stamp = InstallStamp.Of(installPath);
 
         var match = Directory.EnumerateDirectories(root)
             .Select(folder => (Folder: folder, Brief: BriefOf(folder)))
             .Where(h => h.Brief is { Kind: RemovalKind.ReplacedByUpdate, Undone: false, ModId: { } id } b
                 && id == modId && b.IsAddon == isAddon
                 && !string.Equals(b.Version, currentVersion, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(b.Stamp, stamp, StringComparison.OrdinalIgnoreCase))
+                && InstallStamp.Matches(b.Stamp, installPath))
             .OrderByDescending(h => h.Brief!.RemovedAt)
             .FirstOrDefault();
 

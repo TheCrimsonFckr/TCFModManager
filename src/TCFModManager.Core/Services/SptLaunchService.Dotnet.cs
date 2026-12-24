@@ -36,7 +36,7 @@ public static partial class SptLaunchService
 
         lock (LastServerLock)
         {
-            if (_lastServer is null || _lastServerExe is null || !ModInstallService.IsInside(_lastServerExe, installPath)) return false;
+            if (_lastServer is null || _lastServerExe is null || !ModInstallService.RunsInside(_lastServerExe, installPath)) return false;
 
             try
             {

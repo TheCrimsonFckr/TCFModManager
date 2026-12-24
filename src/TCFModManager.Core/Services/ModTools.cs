@@ -86,12 +86,11 @@ public static class ModTools
         var hiddenKeys = new HashSet<string>(hidden.Select(h => h.ToLowerInvariant()));
         var tools = new List<ModTool>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var stamp = InstallStamp.Of(installPath);
 
         // What this app installed.
         foreach (var record in records)
         {
-            if (record.InstallPath is { } stamped && !string.Equals(stamped, stamp, StringComparison.OrdinalIgnoreCase)) continue;
+            if (record.InstallPath is { } stamped && !InstallStamp.Matches(stamped, installPath)) continue;
 
             var exes = record.Files.Where(f => f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToList();
             if (exes.Count == 0) continue;

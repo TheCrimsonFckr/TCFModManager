@@ -65,7 +65,7 @@ public sealed partial class ModInstallService
     private static void EnsureRecordBelongsHere(InstalledModRecord record, string installPath)
     {
         if (record.InstallPath is not { } stamped) return;
-        if (string.Equals(stamped, InstallStamp.Of(installPath), StringComparison.OrdinalIgnoreCase)) return;
+        if (InstallStamp.Matches(stamped, installPath)) return;
 
         // The install it names is gone - moved or renamed to this one (AdoptMovedInstall, which the
         // App runs at start, re-stamps it on disk; this lets it through before the next start).

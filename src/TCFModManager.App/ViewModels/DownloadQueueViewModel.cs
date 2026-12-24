@@ -516,7 +516,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     public bool HasServerRunNote => ServerRunNote is not null;
 
     private static bool IsServerExe(string executable) =>
-        !executable.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase);
+        !executable.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase) && !NativeServer.Is(executable);
 
     private static bool ForInstall(DownloadQueueItemViewModel item, string installPath) =>
         !item.IsFinished && !item.DownloadOnly && string.Equals(item.InstallPath, installPath, StringComparison.OrdinalIgnoreCase);

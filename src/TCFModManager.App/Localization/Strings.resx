@@ -9760,6 +9760,10 @@ See Dependencies and Conflicts.</value>
     <value>Something was already listening on port {0} before the server started, so there is no telling when it is up. Open the launcher yourself once the server is ready.</value>
     <comment>{0} is one or more port numbers.</comment>
   </data>
+  <data name="SptLaunch_NativeServer" xml:space="preserve">
+    <value>SPT.Server.Linux is running on Linux itself, so the app can't stop it. Close its window to stop it.</value>
+    <comment>Said when the running server is SPT's Linux one, started outside Wine. After another sentence in some places.</comment>
+  </data>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>The server couldn't start: it needs {0}, which is missing or incomplete. Install the x64 .NET Desktop Runtime and ASP.NET Core Runtime, then try again.</value>
     <comment>{0}: the .NET the server needs, such as ".NET 10".</comment>

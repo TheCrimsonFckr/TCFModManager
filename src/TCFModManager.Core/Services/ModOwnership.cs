@@ -58,7 +58,7 @@ public sealed class ModOwnership
 
     private static bool BelongsTo(InstalledModRecord record, string installPath) =>
         record.InstallPath is not { } stamped
-        || string.Equals(stamped, InstallStamp.Of(installPath), StringComparison.OrdinalIgnoreCase);
+        || InstallStamp.Matches(stamped, installPath);
 
     private static string? FolderKeyOf(string relativePath)
     {

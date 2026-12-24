@@ -29,6 +29,12 @@ public static class SptInUsePrompt
             return false;
         }
 
+        if (running.Any(NativeServer.Is))
+        {
+            ShowNotStopped(sentence + " " + Strings.SptLaunch_NativeServer);
+            return false;
+        }
+
         if (AskWindow.Show(new AskRequest
             {
                 Title = Strings.SptInUse_StopTitle,

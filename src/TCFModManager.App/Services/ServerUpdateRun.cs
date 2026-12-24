@@ -372,7 +372,7 @@ public sealed partial class ServerUpdateRun : ObservableObject
     }
 
     private static bool IsServer(string executable) =>
-        !executable.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase);
+        !executable.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase) && !NativeServer.Is(executable);
 
     private static bool Ask(string lead, string button) =>
         AskWindow.Show(new AskRequest

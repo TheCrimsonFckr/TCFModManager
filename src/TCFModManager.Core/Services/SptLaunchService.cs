@@ -44,6 +44,9 @@ public enum SptLaunchProblem
     // It would not stop: refused, or still there after being asked and then killed. Carries
     // ProcessName and Error.
     StopFailed,
+
+    // The server up is SPT.Server.Linux, started outside Wine. This app can't stop it.
+    NativeServer,
 }
 
 // What this install can currently do for one target.
@@ -60,6 +63,9 @@ public sealed record SptLaunchTargetInfo
     public string? ProcessName { get; init; }
 
     public bool IsRunning { get; init; }
+
+    // What is running is SPT.Server.Linux, started outside Wine (NativeServer).
+    public bool IsNative { get; init; }
 
     public SptLaunchProblem Problem { get; init; }
 
@@ -167,6 +173,8 @@ public static partial class SptLaunchService
         }
 
         var processName = Path.GetFileNameWithoutExtension(exePath);
+        var running = IsRunning(target, processName, exePath, installPath, sparesWindowless);
+        var native = !running && target == SptLaunchTarget.Server && NativeServer.IsRunning(installPath);
 
         return new SptLaunchTargetInfo
         {
@@ -174,7 +182,8 @@ public static partial class SptLaunchService
             InstallPath = installPath,
             ExePath = exePath,
             ProcessName = processName,
-            IsRunning = IsRunning(target, processName, exePath, installPath, sparesWindowless),
+            IsRunning = running || native,
+            IsNative = native,
         };
     }
 
@@ -326,6 +335,8 @@ public static partial class SptLaunchService
             return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.NotRunning };
         }
 
+        if (info.IsNative) return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.NativeServer };
+
         if (target == SptLaunchTarget.Headless) MarkHeadlessGamesStoppedByApp(installPath);
 
         int stopped;
@@ -374,6 +385,8 @@ public static partial class SptLaunchService
         {
             return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.NotRunning };
         }
+
+        if (info.IsNative) return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.NativeServer };
 
         if (target == SptLaunchTarget.Headless) MarkHeadlessGamesStoppedByApp(installPath);
 
@@ -607,12 +620,13 @@ public static partial class SptLaunchService
         if (executable is null) return null;
 
         if (exePath is not null
-            && string.Equals(Path.GetFullPath(executable), Path.GetFullPath(exePath), StringComparison.OrdinalIgnoreCase))
+            && (string.Equals(Path.GetFullPath(executable), Path.GetFullPath(exePath), StringComparison.OrdinalIgnoreCase)
+                || WinePaths.Same(executable, exePath)))
         {
             return true;
         }
 
-        return installPath is not null && ModInstallService.IsInside(executable, installPath);
+        return installPath is not null && ModInstallService.RunsInside(executable, installPath);
     }
 
     private static string[] KnownProcessNames(SptLaunchTarget target) => target switch

@@ -66,7 +66,7 @@ public partial class PlayViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(CanPlay));
         PlayCommand.NotifyCanExecuteChanged();
 
-        if (value?.IsRunning == true) return;
+        if (value is { IsRunning: true, IsNative: false }) return;
 
         ConfirmingServerStop = false;
         if (ConfirmingRestart == SptLaunchTarget.Server) ConfirmingRestart = null;
@@ -255,7 +255,7 @@ public partial class PlayViewModel : LocalizedViewModel
     public bool HasMessage => !string.IsNullOrEmpty(Message);
 
     // Only what stops the server being started; running or not is said by the Start server button.
-    public string ServerState => Server is { Problem: SptLaunchProblem.NoInstallFolder or SptLaunchProblem.ExeNotFound }
+    public string ServerState => Server is { Problem: SptLaunchProblem.NoInstallFolder or SptLaunchProblem.ExeNotFound } or { IsNative: true }
         ? SptLaunchProblems.DescribeState(Server)
         : "";
 
@@ -283,11 +283,11 @@ public partial class PlayViewModel : LocalizedViewModel
     // Only while it is actually up. A restart is not a second start - offering it on something that
     // is down invites a press that quietly starts a server nobody asked for.
     //
-    public bool CanRestartServer => Server?.IsRunning == true && !IsBusy;
+    public bool CanRestartServer => Server is { IsRunning: true, IsNative: false } && !IsBusy;
 
     public bool CanRestartHeadless => Headless?.IsRunning == true && !IsBusy;
 
-    public bool CanStopServer => Server?.IsRunning == true && !IsBusy;
+    public bool CanStopServer => Server is { IsRunning: true, IsNative: false } && !IsBusy;
 
     //
     // Which target the page is asking about before it kills anything, or null when it is not asking.

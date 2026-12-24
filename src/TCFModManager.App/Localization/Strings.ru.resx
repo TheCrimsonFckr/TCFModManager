@@ -8048,6 +8048,9 @@
   <data name="Play_ServerPortTakenFormat" xml:space="preserve">
     <value>Порт {0} был занят ещё до запуска сервера, поэтому нельзя понять, когда он готов. Откройте лаунчер сами, когда сервер будет готов.</value>
   </data>
+  <data name="SptLaunch_NativeServer" xml:space="preserve">
+    <value>SPT.Server.Linux работает в самом Linux, поэтому приложение не может его остановить. Чтобы остановить его, закройте его окно.</value>
+  </data>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Сервер не смог запуститься: ему нужен {0}, а он отсутствует или установлен не полностью. Установите x64-версии .NET Desktop Runtime и ASP.NET Core Runtime и попробуйте снова.</value>
   </data>

@@ -26,7 +26,7 @@ public sealed partial class ModInstallService
         var log = RemovedMods.ReadLog(folder);
         if (log is not { Kind: RemovalKind.ReplacedByUpdate, Undone: false, Record: { } old }
             || old.ModId != current.ModId || old.IsAddon != current.IsAddon
-            || !string.Equals(log.InstallPath, InstallStamp.Of(installPath), StringComparison.OrdinalIgnoreCase))
+            || !InstallStamp.Matches(log.InstallPath, installPath))
         {
             return new UndoResult(false, 0, []);
         }

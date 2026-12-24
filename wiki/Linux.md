@@ -19,7 +19,7 @@ TCF Mod Manager is a Windows app, but it runs on Linux under **Wine** or **Proto
    - Steam / Proton: `protontricks-launch --appid <the game's app id> TCFModManager.exe` (find the id with `protontricks -l`)
    - umu: `WINEPREFIX=/path/to/prefix PROTONPATH=/path/to/GE-Proton umu-run "/path/to/SPT/TCFModManager/TCFModManager.exe"`
    - Lutris / Bottles / Heroic: run the exe inside the same prefix the game uses.
-3. In **Options**, set the SPT install folder as the prefix sees it - `Z:\home\you\...` for a folder on your Linux drive, or the prefix's own `C:\...` path. **Under Proton, use the `X:\` drive** if there is one, such as `X:\Games\SPT`: the game runs from there, and with a `Z:\` path the app can't see that it is running.
+3. In **Options**, set the SPT install folder as the prefix sees it - `Z:\home\you\...` for a folder on your Linux drive, or the prefix's own `C:\...` path. Proton also shows your home folder as `X:\`; either drive works.
 
 > [!NOTE]
 > Coming from a version older than 1.28.0-beta under Wine? Its built-in update can't run there - close the app and extract 1.28.0-beta over it by hand. From 1.28.0-beta on, App updates work.
@@ -31,7 +31,7 @@ Browsing, installing, updating, disabling, mod lists, configs, the Play page and
 - **Update notifications and the tray.** Hidden under Wine - neither is reliable there. Closing the window quits the app. The Installed page still shows updates.
 - **Comments inside the app.** Wine has no WebView2, so the Comments tab offers **Open comments on sp-mod** instead.
 - **Some symbols and non-Latin titles** can show as boxes, depending on the fonts installed.
-- **A native Linux SPT server** (`SPT.Server.Linux`) isn't seen. This is what `SPT.Server.desktop` starts. Play and the running-server checks only know about `SPT.Server.exe` in the same prefix, so **close the native server before you change mods**.
+- **A native Linux SPT server** (`SPT.Server.Linux`) can't be started or stopped from the app. This is what `SPT.Server.desktop` starts. If you start it yourself, **Quick play** uses it, and mods can't be changed until you close its window.
 
 ## If something is wrong
 - **Under umu, the game doesn't start while the app is open.** umu waits for everything in the prefix to close. Close the app first, or start the game from the app.

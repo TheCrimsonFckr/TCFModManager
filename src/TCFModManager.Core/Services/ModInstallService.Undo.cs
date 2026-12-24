@@ -47,7 +47,7 @@ public sealed partial class ModInstallService
 
         var log = RemovedMods.ReadLog(folder);
         if (log is null || log.Undone || log.Kind == RemovalKind.ReplacedByUpdate
-            || !string.Equals(log.InstallPath, InstallStamp.Of(installPath), StringComparison.OrdinalIgnoreCase))
+            || !InstallStamp.Matches(log.InstallPath, installPath))
         {
             return new UndoResult(false, 0, []);
         }

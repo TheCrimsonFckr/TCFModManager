@@ -11,6 +11,11 @@ public static class InstallStamp
     public static string Of(string installPath) =>
         Path.TrimEndingDirectorySeparator(Path.GetFullPath(installPath));
 
+    /// <summary>Whether a stamp names this install, on whichever Wine drive it was made.</summary>
+    public static bool Matches(string? stamped, string installPath) =>
+        stamped is not null
+        && (string.Equals(stamped, Of(installPath), StringComparison.OrdinalIgnoreCase) || WinePaths.Same(stamped, installPath));
+
     // Whether this app's own folder sits inside the install - the layout where an unstamped record
     // can only have been made in this install.
     public static bool AppIsInside(string installPath)
@@ -18,7 +23,8 @@ public static class InstallStamp
         try
         {
             var root = Of(installPath) + Path.DirectorySeparatorChar;
-            return Path.GetFullPath(AppContext.BaseDirectory).StartsWith(root, StringComparison.OrdinalIgnoreCase);
+            return Path.GetFullPath(AppContext.BaseDirectory).StartsWith(root, StringComparison.OrdinalIgnoreCase)
+                || WinePaths.IsInside(AppContext.BaseDirectory, installPath);
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
@@ -354,7 +360,7 @@ public static class InstallPathGuard
     //
     private static bool IsInAppFolder(string full, string root)
     {
-        if (!TryFullPath(AppDirectory, out var app)) return false;
+        if (!TryFullPath(WinePaths.AsSeenFrom(AppDirectory, root), out var app)) return false;
 
         if (AppFolderIsDedicated(app, root)) return IsStrictlyInside(full, app) || PathsEqual(full, app);
 

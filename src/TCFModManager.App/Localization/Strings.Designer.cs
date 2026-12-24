@@ -2690,6 +2690,7 @@ internal static class Strings
     internal static string Play_ServerNotUpFormat => LocalizationService.Get("Play_ServerNotUpFormat");
     internal static string Play_ServerNotUpOnlyFormat => LocalizationService.Get("Play_ServerNotUpOnlyFormat");
     internal static string Play_ServerPortTakenFormat => LocalizationService.Get("Play_ServerPortTakenFormat");
+    internal static string SptLaunch_NativeServer => LocalizationService.Get("SptLaunch_NativeServer");
     internal static string SptLaunch_DotnetMissingFormat => LocalizationService.Get("SptLaunch_DotnetMissingFormat");
     internal static string SptLaunch_DotnetMissingWineFormat => LocalizationService.Get("SptLaunch_DotnetMissingWineFormat");
     internal static string Play_ServerStoppedStarting => LocalizationService.Get("Play_ServerStoppedStarting");

@@ -76,6 +76,8 @@ public static class SptLaunchProblems
                 result.Info.ProcessName,
                 result.Error.Message),
 
+        SptLaunchProblem.NativeServer => Strings.SptLaunch_NativeServer,
+
         _ => "",
     };
 
@@ -108,6 +110,8 @@ public static class SptLaunchProblems
             SptLaunchTarget.Client => Strings.SptLaunch_ClientNotFoundHere,
             _ => Strings.SptLaunch_HeadlessNotFoundHere,
         },
+
+        _ when info.IsNative => Strings.SptLaunch_NativeServer,
 
         _ when info.IsRunning => info.Target switch
         {

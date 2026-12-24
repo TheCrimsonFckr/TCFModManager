@@ -91,11 +91,10 @@ public static class ProblemFacts
     private static IReadOnlyList<ProblemMod> ReadInstalledMods()
     {
         var install = AppServices.SptEnvironment.InstallPath;
-        var stamp = string.IsNullOrWhiteSpace(install) ? null : InstallStamp.Of(install);
 
         return AppServices.InstallManifest.Snapshot().Mods
-            .Where(r => r.InstallPath is not { } stamped || stamp is null
-                || string.Equals(stamped, stamp, StringComparison.OrdinalIgnoreCase))
+            .Where(r => r.InstallPath is not { } stamped || string.IsNullOrWhiteSpace(install)
+                || InstallStamp.Matches(stamped, install))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
             .Select(r => new ProblemMod(
                 r.Name,

@@ -84,6 +84,8 @@ public sealed partial class ModInstallService(
             }
         }
 
+        if (!gameOnly && NativeServer.IsRunning(installPath)) running.Add(NativeServer.FileName);
+
         return running;
     }
 
@@ -113,8 +115,11 @@ public sealed partial class ModInstallService(
             return true;
         }
 
-        return executable is null || IsInside(executable, installPath);
+        return executable is null || RunsInside(executable, installPath);
     }
+
+    internal static bool RunsInside(string executable, string installPath) =>
+        IsInside(executable, installPath) || WinePaths.IsInside(executable, installPath);
 
     //
     // Whether a file sits inside a folder.

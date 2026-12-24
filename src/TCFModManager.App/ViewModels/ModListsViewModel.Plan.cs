@@ -342,7 +342,7 @@ public partial class ModListsViewModel
     // OPEN-87 A-Q6: only the server blocks, so it can be stopped for the apply and started again.
     public bool CanStopServerToApply =>
         _applyBlockers.Count > 0
-        && !_applyBlockers.Any(b => b.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase));
+        && !_applyBlockers.Any(b => b.StartsWith("EscapeFromTarkov", StringComparison.OrdinalIgnoreCase) || NativeServer.Is(b));
 
     //
     // Apply stays greyed out while SPT runs from the install, and comes back by itself once it is

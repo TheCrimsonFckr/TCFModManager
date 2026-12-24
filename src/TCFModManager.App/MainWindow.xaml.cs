@@ -304,7 +304,7 @@ public partial class MainWindow : FluentWindow
         if (string.IsNullOrWhiteSpace(installPath)) return;
 
         var server = await Task.Run(() => SptLaunchService.Describe(installPath, SptLaunchTarget.Server));
-        if (!server.IsRunning) return;
+        if (!server.IsRunning || server.IsNative) return;
 
         AppLog.Info("Launch", "the server was already running as the app opened");
         var hidden = new SettingsService().Load().HideServerWindow;

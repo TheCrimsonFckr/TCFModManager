@@ -1,4 +1,6 @@
+using System.Net;
 using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -82,7 +84,8 @@ public static partial class SptServerReadiness
     {
         try
         {
-            return IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(e => ports.Contains(e.Port));
+            return IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(e => ports.Contains(e.Port))
+                || (WineHost.IsWine && ports.Any(Answers));
         }
         catch (NetworkInformationException ex)
         {
@@ -90,6 +93,22 @@ public static partial class SptServerReadiness
             return false;
         }
     }
+
+    // Wine's list of listeners leaves out programs running on Linux itself.
+    private static bool Answers(int port)
+    {
+        try
+        {
+            using var client = new TcpClient();
+            return client.ConnectAsync(IPAddress.Loopback, port).Wait(ConnectWait) && client.Connected;
+        }
+        catch (Exception ex) when (ex is AggregateException or SocketException)
+        {
+            return false;
+        }
+    }
+
+    private static readonly TimeSpan ConnectWait = TimeSpan.FromMilliseconds(300);
 
     /// <summary>Waits until one of the ports is listened on, or the time runs out.</summary>
     public static async Task<bool> WaitUntilListeningAsync(

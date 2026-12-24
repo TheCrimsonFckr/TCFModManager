@@ -20,7 +20,7 @@ public static class ServerExitCheck
 
         var installPath = AppServices.SptEnvironment.InstallPath;
         var server = SptLaunchService.Describe(installPath, SptLaunchTarget.Server);
-        if (!server.IsRunning) return true;
+        if (!server.IsRunning || server.IsNative) return true;
 
         var hidden = new SettingsService().Load().HideServerWindow;
         var choice = ServerStillRunningWindow.Ask(closing: true, server.ExePath ?? "", hidden);

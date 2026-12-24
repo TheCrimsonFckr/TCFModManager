@@ -211,8 +211,14 @@ public partial class PlayViewModel
             return false;
 
         var held = false;
-        if (ModInstallService.RunningBlockers(installPath).Count > 0)
+        if (ModInstallService.RunningBlockers(installPath) is { Count: > 0 } running)
         {
+            if (running.Any(NativeServer.Is))
+            {
+                Fail(ModInstallProblems.InstallInUse(running, ModInstallAction.ApplyList) + " " + Strings.SptLaunch_NativeServer);
+                return false;
+            }
+
             if (!ServerUpdateRun.AskForList()) return false;
             if (!await AppServices.ServerRun.HoldForListAsync(installPath))
             {

@@ -94,12 +94,11 @@ public sealed class ModInstallManifestService
     {
         if (string.IsNullOrWhiteSpace(installPath) || !Directory.Exists(installPath)) return [];
 
-        var current = InstallStamp.Of(installPath);
         var gone = new List<InstalledModRecord>();
 
         bool Gone(InstalledModRecord r) =>
             r is { IsAddon: true, IsAppManaged: true, Files.Count: > 0 }
-            && string.Equals(r.InstallPath, current, StringComparison.OrdinalIgnoreCase)
+            && InstallStamp.Matches(r.InstallPath, installPath)
             && !r.Files.Any(f => DisabledModPaths.OnDisk(installPath, f));
 
         if (!Snapshot().Mods.Any(Gone)) return [];
@@ -178,11 +177,15 @@ public sealed class ModInstallManifestService
             {
                 if (record.InstallPath is not { } stamped) continue;
                 if (string.Equals(stamped, current, StringComparison.OrdinalIgnoreCase)) continue;
-                if (Directory.Exists(stamped)) continue;
 
-                var filesHere = record.Files.Count > 0
-                    && record.Files.All(f => File.Exists(Path.Combine(installPath, f.Replace('/', Path.DirectorySeparatorChar))));
-                if (!appInside && !filesHere) continue;
+                if (!WinePaths.Same(stamped, installPath))
+                {
+                    if (Directory.Exists(stamped)) continue;
+
+                    var filesHere = record.Files.Count > 0
+                        && record.Files.All(f => File.Exists(Path.Combine(installPath, f.Replace('/', Path.DirectorySeparatorChar))));
+                    if (!appInside && !filesHere) continue;
+                }
 
                 moved.Add($"{record.Name} ({stamped})");
                 record.InstallPath = current;

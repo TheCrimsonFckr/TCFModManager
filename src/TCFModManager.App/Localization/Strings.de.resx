@@ -7718,6 +7718,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Play_ServerPortTakenFormat" xml:space="preserve">
     <value>Auf Port {0} hat schon vor dem Serverstart etwas gelauscht, daher lässt sich nicht erkennen, wann er bereit ist. Öffne den Launcher selbst, sobald der Server bereit ist.</value>
   </data>
+  <data name="SptLaunch_NativeServer" xml:space="preserve">
+    <value>SPT.Server.Linux läuft direkt unter Linux, deshalb kann die App ihn nicht stoppen. Schließe sein Fenster, um ihn zu stoppen.</value>
+  </data>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Der Server konnte nicht starten: Er braucht {0}, das fehlt oder unvollständig ist. Installiere die x64-Versionen von .NET Desktop Runtime und ASP.NET Core Runtime und versuche es erneut.</value>
   </data>
