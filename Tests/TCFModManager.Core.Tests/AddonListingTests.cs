@@ -40,9 +40,12 @@ public class AddonListingTests
     [Fact]
     public void Dates_AreTheAddonsOwn()
     {
-        Addon[] all = [Make(244, "A")];
+        var addon = Make(244, "A");
+        addon.Versions = [new() { PublishedAt = new DateTimeOffset(2026, 10, 1, 0, 0, 0, TimeSpan.Zero) }];
+        Addon[] all = [addon];
 
-        Assert.Single(AddonListing.Filter(all, Mods, new() { UpdatedFrom = new DateTime(2026, 11, 1) }));
+        Assert.Single(AddonListing.Filter(all, Mods, new() { UpdatedFrom = new DateTime(2026, 9, 1) }));
+        Assert.Empty(AddonListing.Filter(all, Mods, new() { UpdatedFrom = new DateTime(2026, 11, 1) }));
         Assert.Empty(AddonListing.Filter(all, Mods, new() { PublishedFrom = new DateTime(2026, 7, 1) }));
     }
 
