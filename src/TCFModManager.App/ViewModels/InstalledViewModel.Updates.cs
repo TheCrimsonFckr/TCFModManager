@@ -92,6 +92,10 @@ public partial class InstalledViewModel
             else resolved.Add((card, match, version));
         }
 
+        resolved = [.. resolved
+            .GroupBy(r => r.Mod.Id)
+            .Select(g => g.OrderByDescending(r => r.Card.IsAppManaged).First())];
+
         //
         // Any update whose version doesn't support the installed SPT - PickDisplayVersion falls back
         // to the newest when none does - is asked about once for the batch. Skipping leaves those out
