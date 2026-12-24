@@ -12,6 +12,9 @@ public enum ServerTrialProblem
     PortTaken,
     CouldNotStart,
     CouldNotStop,
+
+    // The server needs .NET, and it is missing.
+    DotnetMissing,
 }
 
 public sealed class ServerTrialException(ServerTrialProblem problem, string? detail = null)
@@ -65,6 +68,9 @@ public static partial class ServerTrial
                     started = true;
                     break;
                 }
+
+                if (SptLaunchService.LastServerLackedDotnet(installPath))
+                    throw new ServerTrialException(ServerTrialProblem.DotnetMissing);
 
                 var running = SptLaunchService.Describe(installPath, SptLaunchTarget.Server).IsRunning;
                 seen |= running;

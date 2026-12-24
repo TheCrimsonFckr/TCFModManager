@@ -644,6 +644,12 @@ public partial class PlayViewModel
 
             if (await PingAsync(api, ct)) return true;
 
+            if (SptLaunchService.LastServerLackedDotnet(installPath))
+            {
+                Fail(SptLaunchProblems.DescribeDotnetMissing(installPath));
+                return false;
+            }
+
             // The first seconds are given regardless: the new process may not be listed yet.
             if (DateTime.UtcNow - since > TimeSpan.FromSeconds(15)
                 && !SptLaunchService.Describe(installPath, SptLaunchTarget.Server).IsRunning)

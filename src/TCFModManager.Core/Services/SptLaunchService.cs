@@ -194,6 +194,8 @@ public static partial class SptLaunchService
             return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.AlreadyRunning };
         }
 
+        if (target == SptLaunchTarget.Client) WineLaunch.LetBepInExLoad(SptInstallationService.ToGameRoot(installPath));
+
         try
         {
             //
@@ -218,14 +220,20 @@ public static partial class SptLaunchService
             // WorkingDirectory is the exe's own folder because SPT resolves its data folders
             // relative to it; started from this app's directory it looks for them here.
             //
-            using var process = Process.Start(new ProcessStartInfo
+            var process = Process.Start(new ProcessStartInfo
             {
                 FileName = info.ExePath!,
                 WorkingDirectory = Path.GetDirectoryName(info.ExePath!),
                 UseShellExecute = true,
             });
 
-            if (process is not null) Launched[process.Id] = 0;
+            if (process is not null)
+            {
+                Launched[process.Id] = 0;
+                if (target == SptLaunchTarget.Server) RememberServer(process, info.ExePath!);
+                else process.Dispose();
+            }
+
             return new SptLaunchResult { Info = info, Started = true };
             }
         }
@@ -249,7 +257,7 @@ public static partial class SptLaunchService
     //
     private static int StartHidden(string exePath)
     {
-        using var process = Process.Start(new ProcessStartInfo
+        var process = Process.Start(new ProcessStartInfo
         {
             FileName = exePath,
             WorkingDirectory = Path.GetDirectoryName(exePath),
@@ -258,8 +266,10 @@ public static partial class SptLaunchService
             RedirectStandardInput = true,
         }) ?? throw new InvalidOperationException("the server process did not start");
 
+        var id = process.Id;
         process.StandardInput.Close();
-        return process.Id;
+        RememberServer(process, exePath);
+        return id;
     }
 
     // Process ids this app started, this session (OPEN-87 A-Q5).

@@ -79,6 +79,12 @@ public static class SptLaunchProblems
         _ => "",
     };
 
+    // The server stopped at once because the .NET it needs is missing.
+    public static string DescribeDotnetMissing(string? installPath) => string.Format(
+        CultureInfo.CurrentCulture,
+        WineHost.IsWine ? Strings.SptLaunch_DotnetMissingWineFormat : Strings.SptLaunch_DotnetMissingFormat,
+        SptLaunchService.DotnetMajorFor(installPath) is { } major ? $".NET {major}" : ".NET");
+
     // A stop's result. Only NotRunning reads differently - the restart wording sends the reader to
     // Start, which is the opposite of what a Stop press wanted.
     public static string DescribeStop(SptLaunchResult result) => result.Problem switch

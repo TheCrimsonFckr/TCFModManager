@@ -655,6 +655,8 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
 
     private DirectLaunchResult Start(string exe, SptMiniProfile profile)
     {
+        WineLaunch.LetBepInExLoad(GameRoot);
+
         try
         {
             StartProcess(new ProcessStartInfo(exe)

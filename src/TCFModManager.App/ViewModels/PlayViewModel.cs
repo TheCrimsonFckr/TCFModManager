@@ -529,7 +529,7 @@ public partial class PlayViewModel : LocalizedViewModel
 
         // Watched for without the launcher too when it has no window: otherwise a server that gives
         // up on starting would just be gone, with nothing said.
-        if (openLauncher || settings.HideServerWindow || withHeadless) await WaitForServerAsync(openLauncher, withHeadless);
+        if (openLauncher || settings.HideServerWindow || withHeadless || WineHost.IsWine) await WaitForServerAsync(openLauncher, withHeadless);
     }
 
     //
@@ -566,10 +566,11 @@ public partial class PlayViewModel : LocalizedViewModel
             // Looked at afresh each second (the page's own poll stops when it is left). The first
             // seconds are given regardless: the new process may not be listed yet.
             bool StillWanted() =>
-                DateTime.UtcNow - started < TimeSpan.FromSeconds(15)
-                || (SptLaunchService.Describe(installPath, SptLaunchTarget.Server).IsRunning
-                    && (!openLauncher || !SptLaunchService.Describe(
-                        installPath, SptLaunchTarget.Client, sparesWindowless: spares).IsRunning));
+                !SptLaunchService.LastServerLackedDotnet(installPath)
+                && (DateTime.UtcNow - started < TimeSpan.FromSeconds(15)
+                    || (SptLaunchService.Describe(installPath, SptLaunchTarget.Server).IsRunning
+                        && (!openLauncher || !SptLaunchService.Describe(
+                            installPath, SptLaunchTarget.Client, sparesWindowless: spares).IsRunning)));
 
             bool up;
             try
@@ -615,6 +616,12 @@ public partial class PlayViewModel : LocalizedViewModel
             {
                 HasError = false;
                 Message = headlessStarted ? Strings.Play_ServerUpHeadlessStarted : Strings.Play_ServerIsUp;
+            }
+            else if (Server?.IsRunning != true && SptLaunchService.LastServerLackedDotnet(installPath))
+            {
+                HasError = true;
+                Message = SptLaunchProblems.DescribeDotnetMissing(installPath);
+                ShowServerLog = false;
             }
             else if (Server?.IsRunning != true)
             {

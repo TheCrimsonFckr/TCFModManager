@@ -6,6 +6,7 @@ TCF Mod Manager is a Windows app, but it runs on Linux under **Wine** or **Proto
 ## You need
 - **Wine 10 or newer**, or **Proton 10 / GE-Proton10 or newer**. Wine 9 and Proton 9 don't start the release build.
 - SPT already working in that prefix.
+- **.NET 10 in that prefix**, for SPT 4.1 and 5.0: the Windows x64 **.NET Desktop Runtime** and **ASP.NET Core Runtime** from [Microsoft](https://dotnet.microsoft.com/download/dotnet/10.0). The app starts SPT's Windows server, which can't use the .NET installed on Linux itself.
 
 > [!NOTE]
 > Tested on Wine 10 and Wine 11. **Proton and GE-Proton haven't been tested yet** - if you run it under Proton, please report how it went on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues).
@@ -28,9 +29,10 @@ Browsing, installing, updating, disabling, mod lists, configs, the Play page and
 - **Update notifications and the tray.** Hidden under Wine - neither is reliable there. Closing the window quits the app. The Installed page still shows updates.
 - **Comments inside the app.** Wine has no WebView2, so the Comments tab offers **Open comments on sp-mod** instead.
 - **Some symbols and non-Latin titles** can show as boxes, depending on the fonts installed.
-- **A native Linux SPT server** (`SPT.Server.Linux`) isn't seen. Play and the running-server checks only know about `SPT.Server.exe` in the same prefix.
+- **A native Linux SPT server** (`SPT.Server.Linux`) isn't seen. This is what `SPT.Server.desktop` starts. Play and the running-server checks only know about `SPT.Server.exe` in the same prefix, so **close the native server before you change mods**.
 
 ## If something is wrong
+- **The server won't start, and the app says .NET is missing.** Install both runtimes into the prefix - see **You need**.
 - **The app closes as soon as it opens.** Check your Wine or Proton version - see **You need**.
 - **Mods change while the game is running.** The app is in a different prefix from the game.
 - Reporting a problem: the log's header names your Wine version, so include it - see [Reporting issues](Reporting-issues).

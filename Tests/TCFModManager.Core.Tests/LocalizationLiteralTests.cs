@@ -60,6 +60,8 @@ public class LocalizationLiteralTests
             "the Windows event source that records a .NET crash's exception (event 1026), queried by name (OPEN-54 N30)"),
         ("WindowsCrashLog.cs", "*[System[Provider[@Name='{provider}'] and (EventID={id}) and TimeCreated[timediff(@SystemTime) <= {withinMs}]]]",
             "an event log XPath query"),
+        ("SptLaunchProblems.cs", ".NET {major}",
+            "a product name and its version, put into a keyed sentence (OPEN-40)"),
     ];
 
     //

@@ -9760,6 +9760,14 @@ See Dependencies and Conflicts.</value>
     <value>Something was already listening on port {0} before the server started, so there is no telling when it is up. Open the launcher yourself once the server is ready.</value>
     <comment>{0} is one or more port numbers.</comment>
   </data>
+  <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
+    <value>The server couldn't start: it needs {0}, which is missing or incomplete. Install the x64 .NET Desktop Runtime and ASP.NET Core Runtime, then try again.</value>
+    <comment>{0}: the .NET the server needs, such as ".NET 10".</comment>
+  </data>
+  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
+    <value>The server couldn't start: it needs {0}, which is missing or incomplete in this Wine or Proton prefix. .NET installed on Linux itself doesn't count here. Install the Windows x64 .NET Desktop Runtime and ASP.NET Core Runtime into this prefix, then try again.</value>
+    <comment>{0}: the .NET the server needs, such as ".NET 10".</comment>
+  </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>The server closed before it was ready, so the launcher was not opened. The server log shows why.</value>
   </data>

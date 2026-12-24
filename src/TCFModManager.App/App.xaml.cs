@@ -48,6 +48,7 @@ public partial class App : Application
         StartupTimeline.Mark(StartupPoint.SingleInstanceClaimed);
 
         AppLog.Start($"{AppVersion.Current}, SPT install: {AppServices.SptEnvironment.InstallPath ?? "(not set)"}");
+        WineLaunch.DropHostDotnetRoot();
         StartupTimeline.LogStarted();
         StartupTimeline.Mark(StartupPoint.LogStarted);
 

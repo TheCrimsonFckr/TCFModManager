@@ -7718,6 +7718,12 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Play_ServerPortTakenFormat" xml:space="preserve">
     <value>Qualcosa ascoltava già sulla porta {0} prima che il server partisse, quindi non si può sapere quando è pronto. Apri tu il launcher quando il server è pronto.</value>
   </data>
+  <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
+    <value>Il server non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto. Installa le versioni x64 di .NET Desktop Runtime e ASP.NET Core Runtime, poi riprova.</value>
+  </data>
+  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
+    <value>Il server non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto in questo prefisso Wine o Proton. Il .NET installato su Linux qui non conta. Installa le versioni Windows x64 di .NET Desktop Runtime e ASP.NET Core Runtime in questo prefisso, poi riprova.</value>
+  </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Il server si è chiuso prima di essere pronto, quindi il launcher non è stato aperto. Il log del server mostra perché.</value>
   </data>
