@@ -6,18 +6,20 @@ TCF Mod Manager is a Windows app, but it runs on Linux under **Wine** or **Proto
 ## You need
 - **Wine 10 or newer**, or **Proton 10 / GE-Proton10 or newer**. Wine 9 and Proton 9 don't start the release build.
 - SPT already working in that prefix.
-- **.NET 10 in that prefix**, for SPT 4.1 and 5.0: the Windows x64 **.NET Desktop Runtime** and **ASP.NET Core Runtime** from [Microsoft](https://dotnet.microsoft.com/download/dotnet/10.0). The app starts SPT's Windows server, which can't use the .NET installed on Linux itself.
+- **.NET 10 in that prefix**, for SPT 4.1 and 5.0: the Windows x64 **.NET Desktop Runtime** and **ASP.NET Core Runtime** from [Microsoft](https://dotnet.microsoft.com/download/dotnet/10.0). The app starts SPT's Windows server, which can't use the .NET installed on Linux itself. Under Proton, run each installer with the same prefix and Proton build as SPT's launcher (its Linux settings show both):
+  `WINEPREFIX=/path/to/prefix PROTONPATH=/path/to/GE-Proton umu-run /path/to/installer.exe`
 
 > [!NOTE]
-> Tested on Wine 10 and Wine 11. **Proton and GE-Proton haven't been tested yet** - if you run it under Proton, please report how it went on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues).
+> Tested on Wine 10, Wine 11 and GE-Proton 11 with umu, though not with the real game under Proton. Please report how it went on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues).
 
 ## Install
 1. Extract `TCF-ModManager-<version>.zip` into your SPT folder as `<SPT root>\TCFModManager\`, as on Windows - see [Install](Install).
 2. Start `TCFModManager.exe` in the game's prefix. Any of these work:
    - Wine: `WINEPREFIX=/path/to/prefix wine "/path/to/SPT/TCFModManager/TCFModManager.exe"`
    - Steam / Proton: `protontricks-launch --appid <the game's app id> TCFModManager.exe` (find the id with `protontricks -l`)
-   - umu / Lutris / Bottles / Heroic: run the exe inside the same prefix the game uses.
-3. In **Options**, set the SPT install folder as the prefix sees it - `Z:\home\you\...` for a folder on your Linux drive, or the prefix's own `C:\...` path.
+   - umu: `WINEPREFIX=/path/to/prefix PROTONPATH=/path/to/GE-Proton umu-run "/path/to/SPT/TCFModManager/TCFModManager.exe"`
+   - Lutris / Bottles / Heroic: run the exe inside the same prefix the game uses.
+3. In **Options**, set the SPT install folder as the prefix sees it - `Z:\home\you\...` for a folder on your Linux drive, or the prefix's own `C:\...` path. **Under Proton, use the `X:\` drive** if there is one, such as `X:\Games\SPT`: the game runs from there, and with a `Z:\` path the app can't see that it is running.
 
 > [!NOTE]
 > Coming from a version older than 1.28.0-beta under Wine? Its built-in update can't run there - close the app and extract 1.28.0-beta over it by hand. From 1.28.0-beta on, App updates work.
@@ -32,6 +34,7 @@ Browsing, installing, updating, disabling, mod lists, configs, the Play page and
 - **A native Linux SPT server** (`SPT.Server.Linux`) isn't seen. This is what `SPT.Server.desktop` starts. Play and the running-server checks only know about `SPT.Server.exe` in the same prefix, so **close the native server before you change mods**.
 
 ## If something is wrong
+- **Under umu, the game doesn't start while the app is open.** umu waits for everything in the prefix to close. Close the app first, or start the game from the app.
 - **The server won't start, and the app says .NET is missing.** Install both runtimes into the prefix - see **You need**.
 - **The app closes as soon as it opens.** Check your Wine or Proton version - see **You need**.
 - **Mods change while the game is running.** The app is in a different prefix from the game.
