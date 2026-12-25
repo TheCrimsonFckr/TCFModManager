@@ -2733,6 +2733,13 @@ internal static class Strings
     internal static string Options_QuickShortcutFailedFormat => LocalizationService.Get("Options_QuickShortcutFailedFormat");
     internal static string QuickPlay_ShortcutName => LocalizationService.Get("QuickPlay_ShortcutName");
     internal static string QuickPlay_ShortcutDescription => LocalizationService.Get("QuickPlay_ShortcutDescription");
+    internal static string Options_QuickShortcutLinuxNote => LocalizationService.Get("Options_QuickShortcutLinuxNote");
+    internal static string Options_QuickShortcutNoLinuxServer => LocalizationService.Get("Options_QuickShortcutNoLinuxServer");
+    internal static string Options_QuickShortcutUnknownRunner => LocalizationService.Get("Options_QuickShortcutUnknownRunner");
+    internal static string QuickPlay_ScriptAppIsOpen => LocalizationService.Get("QuickPlay_ScriptAppIsOpen");
+    internal static string QuickPlay_ScriptServerStopped => LocalizationService.Get("QuickPlay_ScriptServerStopped");
+    internal static string QuickPlay_ScriptNoUmu => LocalizationService.Get("QuickPlay_ScriptNoUmu");
+    internal static string QuickPlay_ScriptPressEnter => LocalizationService.Get("QuickPlay_ScriptPressEnter");
     internal static string Play_ToolsHeader => LocalizationService.Get("Play_ToolsHeader");
     internal static string Play_ToolsDescription => LocalizationService.Get("Play_ToolsDescription");
     internal static string Play_ToolFromFormat => LocalizationService.Get("Play_ToolFromFormat");

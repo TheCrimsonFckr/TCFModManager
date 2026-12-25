@@ -1,7 +1,9 @@
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
+using System.Windows.Media.Imaging;
 using TCFModManager.App.Localization;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.App.Services;
 
@@ -15,6 +17,32 @@ internal static class DesktopShortcut
 
     public static bool IsQuickPlay(IEnumerable<string> args) =>
         args.Any(a => string.Equals(a, QuickPlayArgument, StringComparison.OrdinalIgnoreCase));
+
+    // The same from the Linux desktop, for the app under Wine or Proton (OPEN-40 Q14).
+    public static LinuxShortcutResult CreateLinuxQuickPlay(string? installPath) => LinuxShortcut.Create(
+        installPath,
+        Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "TCFModManager.exe"),
+        QuickPlayArgument,
+        new LinuxShortcutTexts(
+            Strings.QuickPlay_ShortcutName,
+            Strings.QuickPlay_ShortcutDescription,
+            Strings.QuickPlay_ScriptAppIsOpen,
+            Strings.QuickPlay_ScriptServerStopped,
+            Strings.QuickPlay_ScriptNoUmu,
+            Strings.QuickPlay_ScriptPressEnter),
+        WriteIcon);
+
+    // The app's icon at its largest, as a PNG.
+    private static void WriteIcon(string path)
+    {
+        var icon = BitmapDecoder.Create(
+            new Uri("pack://application:,,,/Assets/AppIcon.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(icon.Frames.MaxBy(f => f.PixelWidth)!);
+
+        using var file = File.Create(path);
+        png.Save(file);
+    }
 
     // Writes or replaces the shortcut and returns its path. Throws what the shell or the disk threw.
     public static string CreateQuickPlay()

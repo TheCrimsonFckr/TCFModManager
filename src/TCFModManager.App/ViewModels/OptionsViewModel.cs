@@ -593,9 +593,34 @@ public partial class OptionsViewModel : LocalizedViewModel
     [ObservableProperty]
     private bool _quickShortcutFailed;
 
+    public string QuickShortcutNote => RunsUnderWine ? Strings.Options_QuickShortcutLinuxNote : Strings.Options_QuickShortcutNote;
+
+    private void CreateLinuxQuickShortcut()
+    {
+        var result = DesktopShortcut.CreateLinuxQuickPlay(AppServices.SptEnvironment.InstallPath);
+
+        QuickShortcutFailed = result.Problem != LinuxShortcutProblem.None;
+        QuickShortcutStatus = result.Problem switch
+        {
+            LinuxShortcutProblem.None => Text(Strings.Options_QuickShortcutDoneFormat, result.Path),
+            LinuxShortcutProblem.NoLinuxServer => Strings.Options_QuickShortcutNoLinuxServer,
+            LinuxShortcutProblem.UnknownRunner => Strings.Options_QuickShortcutUnknownRunner,
+            _ => Text(Strings.Options_QuickShortcutFailedFormat, result.Error?.Message),
+        };
+
+        if (QuickShortcutFailed) AppLog.Warn("Launch", $"couldn't write the Linux quick play shortcut: {result.Problem} {result.Error?.Message}");
+        else AppLog.Info("Launch", $"Linux quick play shortcut written to {result.Path}");
+    }
+
     [RelayCommand]
     private void CreateQuickShortcut()
     {
+        if (RunsUnderWine)
+        {
+            CreateLinuxQuickShortcut();
+            return;
+        }
+
         try
         {
             var path = DesktopShortcut.CreateQuickPlay();

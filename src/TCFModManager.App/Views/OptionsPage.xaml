@@ -1326,7 +1326,7 @@
                         <TextBlock
                             Style="{StaticResource SettingNote}"
                             Margin="0,6,0,0"
-                            Text="{loc:Str Options_QuickShortcutNote}" />
+                            Text="{Binding QuickShortcutNote}" />
                         <TextBlock
                             Margin="0,6,0,0"
                             TextWrapping="Wrap"

@@ -9773,8 +9773,8 @@ See Dependencies and Conflicts.</value>
     <comment>{0}: the .NET the launcher needs, such as ".NET 10".</comment>
   </data>
   <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
-    <value>SPT's Windows server can't run under Wine or Proton. Start the Linux server with SPT.Server.desktop, wait until it's ready, then try again.</value>
-    <comment>Said on Linux when the app is asked to start the server. SPT.Server.desktop is a file name and stays as it is.</comment>
+    <value>SPT's Windows server can't run under Wine or Proton. Start the Linux server with SPT.Server.desktop, wait until it's ready, then try again. Or play with the desktop shortcut from Options, which starts the server for you.</value>
+    <comment>Said on Linux when the app is asked to start the server. SPT.Server.desktop is a file name and stays as it is. Options is the app's page.</comment>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>The server closed before it was ready, so the launcher was not opened. The server log shows why.</value>
@@ -9910,6 +9910,34 @@ See Dependencies and Conflicts.</value>
   <data name="QuickPlay_ShortcutDescription" xml:space="preserve">
     <value>Starts the SPT server and your last profile</value>
     <comment>The shortcut's tooltip in Explorer.</comment>
+  </data>
+  <data name="Options_QuickShortcutLinuxNote" xml:space="preserve">
+    <value>A Quick play shortcut on your Linux desktop and in your applications menu: it starts SPT's Linux server, opens this app and plays. The server stops when you close the app and the game. Make it again if you move SPT, or change its prefix or Proton version.</value>
+    <comment>Note under Create desktop shortcut when the app runs on Linux.</comment>
+  </data>
+  <data name="Options_QuickShortcutNoLinuxServer" xml:space="preserve">
+    <value>Couldn't make the shortcut: there is no SPT.Server.Linux in your SPT folder.</value>
+    <comment>Said under the button on Linux. SPT.Server.Linux is a file name and stays as it is.</comment>
+  </data>
+  <data name="Options_QuickShortcutUnknownRunner" xml:space="preserve">
+    <value>Couldn't make the shortcut: it needs the app to be started with umu-run or with Wine itself.</value>
+    <comment>Said under the button on Linux. umu-run and Wine are program names.</comment>
+  </data>
+  <data name="QuickPlay_ScriptAppIsOpen" xml:space="preserve">
+    <value>TCF Mod Manager is already open. Close it, then try again.</value>
+    <comment>Said in the Linux shortcut's terminal window.</comment>
+  </data>
+  <data name="QuickPlay_ScriptServerStopped" xml:space="preserve">
+    <value>The server stopped before it was ready. What it said is above.</value>
+    <comment>Said in the Linux shortcut's terminal window, under the server's own output.</comment>
+  </data>
+  <data name="QuickPlay_ScriptNoUmu" xml:space="preserve">
+    <value>umu-run wasn't found. Install umu-launcher, then try again.</value>
+    <comment>Said in the Linux shortcut's terminal window. umu-run and umu-launcher are names and stay as they are.</comment>
+  </data>
+  <data name="QuickPlay_ScriptPressEnter" xml:space="preserve">
+    <value>Press Enter to close this window.</value>
+    <comment>Said in the Linux shortcut's terminal window after a problem.</comment>
   </data>
   <data name="Play_ToolsHeader" xml:space="preserve">
     <value>Mod tools</value>

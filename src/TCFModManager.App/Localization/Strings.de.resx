@@ -7728,7 +7728,7 @@ Siehe Abhängigkeiten und Konflikte.</value>
     <value>Der SPT-Launcher konnte nicht starten: Er braucht {0}, das in diesem Wine- oder Proton-Präfix fehlt oder unvollständig ist. Ein unter Linux selbst installiertes .NET zählt hier nicht. Installiere die Windows-x64-Version von .NET Desktop Runtime in dieses Präfix und versuche es erneut.</value>
   </data>
   <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
-    <value>Der Windows-Server von SPT läuft nicht unter Wine oder Proton. Starte den Linux-Server mit SPT.Server.desktop, warte, bis er bereit ist, und versuche es erneut.</value>
+    <value>Der Windows-Server von SPT läuft nicht unter Wine oder Proton. Starte den Linux-Server mit SPT.Server.desktop, warte, bis er bereit ist, und versuche es erneut. Oder spiele über die Desktop-Verknüpfung aus den Optionen, die den Server für dich startet.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Der Server hat sich geschlossen, bevor er bereit war, deshalb wurde der Launcher nicht geöffnet. Das Server-Log zeigt, warum.</value>
@@ -7846,6 +7846,27 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="QuickPlay_ShortcutDescription" xml:space="preserve">
     <value>Startet den SPT-Server und dein letztes Profil</value>
+  </data>
+  <data name="Options_QuickShortcutLinuxNote" xml:space="preserve">
+    <value>Eine Schnellstart-Verknüpfung auf deinem Linux-Desktop und im Anwendungsmenü: Sie startet den Linux-Server von SPT, öffnet diese App und startet das Spiel. Der Server stoppt, wenn du die App und das Spiel schließt. Erstelle sie neu, wenn du SPT verschiebst oder Präfix oder Proton-Version änderst.</value>
+  </data>
+  <data name="Options_QuickShortcutNoLinuxServer" xml:space="preserve">
+    <value>Verknüpfung konnte nicht erstellt werden: In deinem SPT-Ordner gibt es kein SPT.Server.Linux.</value>
+  </data>
+  <data name="Options_QuickShortcutUnknownRunner" xml:space="preserve">
+    <value>Verknüpfung konnte nicht erstellt werden: Dafür muss die App mit umu-run oder direkt mit Wine gestartet sein.</value>
+  </data>
+  <data name="QuickPlay_ScriptAppIsOpen" xml:space="preserve">
+    <value>TCF Mod Manager ist bereits geöffnet. Schließe ihn und versuche es erneut.</value>
+  </data>
+  <data name="QuickPlay_ScriptServerStopped" xml:space="preserve">
+    <value>Der Server wurde beendet, bevor er bereit war. Seine Meldungen stehen oben.</value>
+  </data>
+  <data name="QuickPlay_ScriptNoUmu" xml:space="preserve">
+    <value>umu-run wurde nicht gefunden. Installiere umu-launcher und versuche es erneut.</value>
+  </data>
+  <data name="QuickPlay_ScriptPressEnter" xml:space="preserve">
+    <value>Drücke die Eingabetaste, um dieses Fenster zu schließen.</value>
   </data>
   <data name="Play_ToolsHeader" xml:space="preserve">
     <value>Mod-Werkzeuge</value>

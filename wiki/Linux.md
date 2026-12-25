@@ -25,13 +25,17 @@ TCF Mod Manager is a Windows app, but it runs on Linux under **Wine** or **Proto
 > Coming from a version older than 1.28.0-beta under Wine? Its built-in update can't run there - close the app and extract 1.28.0-beta over it by hand. From 1.28.0-beta on, App updates work.
 
 ## Play
-SPT's Windows server can't run under Wine or Proton, so the app can't start the server for you. From version 2.0.3:
+SPT's Windows server can't run under Wine or Proton, so the app uses SPT's Linux server. From version 2.0.3:
 
-1. Start the server with `SPT.Server.desktop` and wait until it's ready.
-2. Start the app in the game's prefix.
-3. Press **Quick play**. It uses the server you started.
+1. Start the app in the game's prefix, and open **Options**, then **Starting SPT**.
+2. Press **Create desktop shortcut**, then close the app.
+3. Start **TCF Mod Manager - Quick play** from your desktop or applications menu.
 
-Close the server's window before you change mods.
+The shortcut starts the server, waits until it's ready, opens the app in the same prefix and presses **Quick play**. The server stops once you close the app and the game. Make the shortcut again if you move SPT or change its prefix or Proton version. It works when the app was started with `umu-run` or with Wine itself.
+
+You can also start the server yourself with `SPT.Server.desktop`, then press **Quick play** in the app.
+
+To change mods, start the app without the shortcut. Mods can't be changed while the server runs.
 
 ## What works
 Browsing, installing, updating, disabling, mod lists, configs, **Quick play** with SPT's Linux server, and [App updates](App-updates). Links open in your Linux browser.
@@ -40,7 +44,7 @@ Browsing, installing, updating, disabling, mod lists, configs, **Quick play** wi
 - **Update notifications and the tray.** Hidden under Wine - neither is reliable there. Closing the window quits the app. The Installed page still shows updates.
 - **Comments inside the app.** Wine has no WebView2, so the Comments tab offers **Open comments on sp-mod** instead.
 - **Some symbols and non-Latin titles** can show as boxes, depending on the fonts installed.
-- **Starting or stopping the server.** Start it with `SPT.Server.desktop` and close its window to stop it - see **Play**. Mods can't be changed while it runs.
+- **Starting or stopping the server from inside the app.** Use the shortcut or `SPT.Server.desktop` - see **Play**.
 - **Finding a mod that stops the server.** That search has to start the server itself.
 
 ## If something is wrong

@@ -7728,7 +7728,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Il launcher SPT non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto in questo prefisso Wine o Proton. Il .NET installato su Linux qui non conta. Installa la versione Windows x64 di .NET Desktop Runtime in questo prefisso, poi riprova.</value>
   </data>
   <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
-    <value>Il server Windows di SPT non può funzionare con Wine o Proton. Avvia il server Linux con SPT.Server.desktop, attendi che sia pronto, poi riprova.</value>
+    <value>Il server Windows di SPT non può funzionare con Wine o Proton. Avvia il server Linux con SPT.Server.desktop, attendi che sia pronto, poi riprova. Oppure gioca con il collegamento sul desktop creato nelle Opzioni, che avvia il server per te.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Il server si è chiuso prima di essere pronto, quindi il launcher non è stato aperto. Il log del server mostra perché.</value>
@@ -7846,6 +7846,27 @@ Vedi Dipendenze e conflitti.</value>
   </data>
   <data name="QuickPlay_ShortcutDescription" xml:space="preserve">
     <value>Avvia il server SPT e il tuo ultimo profilo</value>
+  </data>
+  <data name="Options_QuickShortcutLinuxNote" xml:space="preserve">
+    <value>Un collegamento Gioco rapido sul desktop Linux e nel menu delle applicazioni: avvia il server Linux di SPT, apre questa app e avvia il gioco. Il server si ferma quando chiudi l'app e il gioco. Ricrealo se sposti SPT o cambi il prefisso o la versione di Proton.</value>
+  </data>
+  <data name="Options_QuickShortcutNoLinuxServer" xml:space="preserve">
+    <value>Impossibile creare il collegamento: nella cartella di SPT non c'è SPT.Server.Linux.</value>
+  </data>
+  <data name="Options_QuickShortcutUnknownRunner" xml:space="preserve">
+    <value>Impossibile creare il collegamento: l'app deve essere avviata con umu-run o direttamente con Wine.</value>
+  </data>
+  <data name="QuickPlay_ScriptAppIsOpen" xml:space="preserve">
+    <value>TCF Mod Manager è già aperto. Chiudilo, poi riprova.</value>
+  </data>
+  <data name="QuickPlay_ScriptServerStopped" xml:space="preserve">
+    <value>Il server si è fermato prima di essere pronto. I suoi messaggi sono qui sopra.</value>
+  </data>
+  <data name="QuickPlay_ScriptNoUmu" xml:space="preserve">
+    <value>umu-run non è stato trovato. Installa umu-launcher, poi riprova.</value>
+  </data>
+  <data name="QuickPlay_ScriptPressEnter" xml:space="preserve">
+    <value>Premi Invio per chiudere questa finestra.</value>
   </data>
   <data name="Play_ToolsHeader" xml:space="preserve">
     <value>Strumenti dei mod</value>

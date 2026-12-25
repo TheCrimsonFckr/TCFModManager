@@ -8058,7 +8058,7 @@
     <value>Лаунчер SPT не смог запуститься: ему нужен {0}, а в этом префиксе Wine или Proton он отсутствует или установлен не полностью. .NET, установленный в самом Linux, здесь не учитывается. Установите в этот префикс Windows-версию x64 .NET Desktop Runtime и попробуйте снова.</value>
   </data>
   <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
-    <value>Windows-сервер SPT не может работать в Wine или Proton. Запустите Linux-сервер через SPT.Server.desktop, дождитесь его готовности и попробуйте снова.</value>
+    <value>Windows-сервер SPT не может работать в Wine или Proton. Запустите Linux-сервер через SPT.Server.desktop, дождитесь его готовности и попробуйте снова. Или играйте через ярлык на рабочем столе из раздела «Параметры»: он запускает сервер сам.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Сервер закрылся, не успев запуститься, поэтому лаунчер не был открыт. Причина - в журнале сервера.</value>
@@ -8176,6 +8176,27 @@
   </data>
   <data name="QuickPlay_ShortcutDescription" xml:space="preserve">
     <value>Запускает сервер SPT и ваш последний профиль</value>
+  </data>
+  <data name="Options_QuickShortcutLinuxNote" xml:space="preserve">
+    <value>Ярлык быстрой игры на рабочем столе Linux и в меню приложений: запускает Linux-сервер SPT, открывает это приложение и начинает игру. Сервер останавливается, когда вы закроете приложение и игру. Создайте его заново, если переместите SPT или смените префикс или версию Proton.</value>
+  </data>
+  <data name="Options_QuickShortcutNoLinuxServer" xml:space="preserve">
+    <value>Не удалось создать ярлык: в папке SPT нет файла SPT.Server.Linux.</value>
+  </data>
+  <data name="Options_QuickShortcutUnknownRunner" xml:space="preserve">
+    <value>Не удалось создать ярлык: приложение должно быть запущено через umu-run или напрямую через Wine.</value>
+  </data>
+  <data name="QuickPlay_ScriptAppIsOpen" xml:space="preserve">
+    <value>TCF Mod Manager уже открыт. Закройте его и попробуйте снова.</value>
+  </data>
+  <data name="QuickPlay_ScriptServerStopped" xml:space="preserve">
+    <value>Сервер остановился, не успев запуститься. Его сообщения выше.</value>
+  </data>
+  <data name="QuickPlay_ScriptNoUmu" xml:space="preserve">
+    <value>umu-run не найден. Установите umu-launcher и попробуйте снова.</value>
+  </data>
+  <data name="QuickPlay_ScriptPressEnter" xml:space="preserve">
+    <value>Нажмите Enter, чтобы закрыть это окно.</value>
   </data>
   <data name="Play_ToolsHeader" xml:space="preserve">
     <value>Инструменты модов</value>

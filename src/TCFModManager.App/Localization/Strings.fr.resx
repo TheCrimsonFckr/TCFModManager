@@ -7728,7 +7728,7 @@ Voir Dépendances et conflits.</value>
     <value>Le lanceur SPT n'a pas pu démarrer : il a besoin de {0}, qui est absent ou incomplet dans ce préfixe Wine ou Proton. Un .NET installé sur Linux même ne compte pas ici. Installez la version Windows x64 de .NET Desktop Runtime dans ce préfixe, puis réessayez.</value>
   </data>
   <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
-    <value>Le serveur Windows de SPT ne peut pas fonctionner sous Wine ou Proton. Démarrez le serveur Linux avec SPT.Server.desktop, attendez qu'il soit prêt, puis réessayez.</value>
+    <value>Le serveur Windows de SPT ne peut pas fonctionner sous Wine ou Proton. Démarrez le serveur Linux avec SPT.Server.desktop, attendez qu'il soit prêt, puis réessayez. Ou jouez avec le raccourci du bureau créé dans les Options, qui démarre le serveur pour vous.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Le serveur s'est fermé avant d'être prêt, le lanceur n'a donc pas été ouvert. Le journal du serveur indique pourquoi.</value>
@@ -7846,6 +7846,27 @@ Voir Dépendances et conflits.</value>
   </data>
   <data name="QuickPlay_ShortcutDescription" xml:space="preserve">
     <value>Démarre le serveur SPT et votre dernier profil</value>
+  </data>
+  <data name="Options_QuickShortcutLinuxNote" xml:space="preserve">
+    <value>Un raccourci Jeu rapide sur votre bureau Linux et dans le menu des applications : il démarre le serveur Linux de SPT, ouvre cette application et lance le jeu. Le serveur s'arrête quand vous fermez l'application et le jeu. Recréez-le si vous déplacez SPT ou changez de préfixe ou de version de Proton.</value>
+  </data>
+  <data name="Options_QuickShortcutNoLinuxServer" xml:space="preserve">
+    <value>Impossible de créer le raccourci : il n'y a pas de SPT.Server.Linux dans votre dossier SPT.</value>
+  </data>
+  <data name="Options_QuickShortcutUnknownRunner" xml:space="preserve">
+    <value>Impossible de créer le raccourci : l'application doit être lancée avec umu-run ou directement avec Wine.</value>
+  </data>
+  <data name="QuickPlay_ScriptAppIsOpen" xml:space="preserve">
+    <value>TCF Mod Manager est déjà ouvert. Fermez-le, puis réessayez.</value>
+  </data>
+  <data name="QuickPlay_ScriptServerStopped" xml:space="preserve">
+    <value>Le serveur s'est arrêté avant d'être prêt. Ses messages sont ci-dessus.</value>
+  </data>
+  <data name="QuickPlay_ScriptNoUmu" xml:space="preserve">
+    <value>umu-run est introuvable. Installez umu-launcher, puis réessayez.</value>
+  </data>
+  <data name="QuickPlay_ScriptPressEnter" xml:space="preserve">
+    <value>Appuyez sur Entrée pour fermer cette fenêtre.</value>
   </data>
   <data name="Play_ToolsHeader" xml:space="preserve">
     <value>Outils des mods</value>
