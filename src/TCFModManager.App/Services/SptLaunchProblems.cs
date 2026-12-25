@@ -78,14 +78,25 @@ public static class SptLaunchProblems
 
         SptLaunchProblem.NativeServer => Strings.SptLaunch_NativeServer,
 
+        SptLaunchProblem.WindowsServerOnWine => Strings.SptLaunch_WindowsServerOnWine,
+
         _ => "",
     };
 
     // The server stopped at once because the .NET it needs is missing.
     public static string DescribeDotnetMissing(string? installPath) => string.Format(
         CultureInfo.CurrentCulture,
-        WineHost.IsWine ? Strings.SptLaunch_DotnetMissingWineFormat : Strings.SptLaunch_DotnetMissingFormat,
-        SptLaunchService.DotnetMajorFor(installPath) is { } major ? $".NET {major}" : ".NET");
+        Strings.SptLaunch_DotnetMissingFormat,
+        DotnetName(installPath, SptLaunchTarget.Server));
+
+    // SPT's launcher closed at once because the Wine prefix has no .NET for it.
+    public static string DescribeLauncherDotnetMissing(string? installPath) => string.Format(
+        CultureInfo.CurrentCulture,
+        Strings.SptLaunch_LauncherDotnetMissingFormat,
+        DotnetName(installPath, SptLaunchTarget.Client));
+
+    private static string DotnetName(string? installPath, SptLaunchTarget target) =>
+        SptLaunchService.DotnetMajorFor(installPath, target) is { } major ? $".NET {major}" : ".NET";
 
     // A stop's result. Only NotRunning reads differently - the restart wording sends the reader to
     // Start, which is the opposite of what a Stop press wanted.

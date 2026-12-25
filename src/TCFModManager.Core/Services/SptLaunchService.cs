@@ -47,6 +47,9 @@ public enum SptLaunchProblem
 
     // The server up is SPT.Server.Linux, started outside Wine. This app can't stop it.
     NativeServer,
+
+    // SPT's Windows server can't run under Wine or Proton (OPEN-40 Q13).
+    WindowsServerOnWine,
 }
 
 // What this install can currently do for one target.
@@ -86,6 +89,9 @@ public sealed record SptLaunchResult
     public SptLaunchProblem Problem { get; init; }
 
     public Exception? Error { get; init; }
+
+    // Under Wine, for SPT's launcher: once it has closed, whether that was for want of .NET.
+    public Task<bool>? LackedDotnet { get; init; }
 }
 
 //
@@ -203,6 +209,12 @@ public static partial class SptLaunchService
             return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.AlreadyRunning };
         }
 
+        if (target == SptLaunchTarget.Server && WineHost.IsWine && IsDotnetServer(info.ExePath!))
+        {
+            AppLog.Info("Launch", $"not starting {info.ExePath}: SPT's Windows server can't run under Wine");
+            return new SptLaunchResult { Info = info, Problem = SptLaunchProblem.WindowsServerOnWine };
+        }
+
         if (target == SptLaunchTarget.Client) WineLaunch.LetBepInExLoad(SptInstallationService.ToGameRoot(installPath));
 
         try
@@ -236,14 +248,17 @@ public static partial class SptLaunchService
                 UseShellExecute = true,
             });
 
+            Task<bool>? lackedDotnet = null;
+
             if (process is not null)
             {
                 Launched[process.Id] = 0;
                 if (target == SptLaunchTarget.Server) RememberServer(process, info.ExePath!);
+                else if (target == SptLaunchTarget.Client && WineHost.IsWine) lackedDotnet = LackedDotnetAsync(process);
                 else process.Dispose();
             }
 
-            return new SptLaunchResult { Info = info, Started = true };
+            return new SptLaunchResult { Info = info, Started = true, LackedDotnet = lackedDotnet };
             }
         }
         catch (Exception ex)

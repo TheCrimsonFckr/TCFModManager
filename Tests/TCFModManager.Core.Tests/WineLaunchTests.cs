@@ -45,6 +45,25 @@ public class WineLaunchTests
     public void Reads_the_dotnet_version_the_server_asks_for(string json, int? expected) =>
         Assert.Equal(expected, SptLaunchService.ReadDotnetMajor(json));
 
+    [Theory]
+    [InlineData("SPT.Server.runtimeconfig.json", true)]
+    [InlineData("SPT.Server.dll", true)]
+    [InlineData("SPT.Server.Linux", true)]
+    [InlineData("package.json", false)]
+    public void A_dotnet_server_is_told_by_the_files_beside_it(string beside, bool expected)
+    {
+        var folder = Directory.CreateTempSubdirectory("dotnet-server-").FullName;
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, beside), "");
+            Assert.Equal(expected, SptLaunchService.IsDotnetServer(Path.Combine(folder, "SPT.Server.exe")));
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
     [Fact]
     public void No_server_started_here_is_not_missing_dotnet()
     {

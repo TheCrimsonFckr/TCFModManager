@@ -8054,8 +8054,11 @@
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Сервер не смог запуститься: ему нужен {0}, а он отсутствует или установлен не полностью. Установите x64-версии .NET Desktop Runtime и ASP.NET Core Runtime и попробуйте снова.</value>
   </data>
-  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
-    <value>Сервер не смог запуститься: ему нужен {0}, а в этом префиксе Wine или Proton он отсутствует или установлен не полностью. .NET, установленный в самом Linux, здесь не учитывается. Установите в этот префикс Windows-версии x64 .NET Desktop Runtime и ASP.NET Core Runtime и попробуйте снова.</value>
+  <data name="SptLaunch_LauncherDotnetMissingFormat" xml:space="preserve">
+    <value>Лаунчер SPT не смог запуститься: ему нужен {0}, а в этом префиксе Wine или Proton он отсутствует или установлен не полностью. .NET, установленный в самом Linux, здесь не учитывается. Установите в этот префикс Windows-версию x64 .NET Desktop Runtime и попробуйте снова.</value>
+  </data>
+  <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
+    <value>Windows-сервер SPT не может работать в Wine или Proton. Запустите Linux-сервер через SPT.Server.desktop, дождитесь его готовности и попробуйте снова.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Сервер закрылся, не успев запуститься, поэтому лаунчер не был открыт. Причина - в журнале сервера.</value>
@@ -11953,6 +11956,9 @@
   </data>
   <data name="Search_ProblemCouldNotStop" xml:space="preserve">
     <value>Не удалось остановить сервер SPT.</value>
+  </data>
+  <data name="Search_ProblemWindowsServerOnWine" xml:space="preserve">
+    <value>Для этого поиска приложение само запускает сервер SPT, а Windows-сервер SPT не может работать в Wine или Proton.</value>
   </data>
   <data name="Search_ProblemCouldNotStartFormat" xml:space="preserve">
     <value>Не удалось запустить сервер SPT ({0}).</value>

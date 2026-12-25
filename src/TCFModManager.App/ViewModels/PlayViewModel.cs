@@ -683,6 +683,18 @@ public partial class PlayViewModel : LocalizedViewModel
             : SptLaunchProblems.Describe(result);
 
         Refresh();
+
+        if (result.LackedDotnet is { } lacked) _ = SayLauncherLackedDotnetAsync(lacked, installPath, _isQuickPlay);
+    }
+
+    private async Task SayLauncherLackedDotnetAsync(Task<bool> lacked, string? installPath, bool quickPlay)
+    {
+        if (!await lacked) return;
+
+        Refresh();
+        HasError = true;
+        Message = SptLaunchProblems.DescribeLauncherDotnetMissing(installPath);
+        if (quickPlay) AppNavigation.ShowPlayProblem();
     }
 
     // Only one question on the page at a time, so asking one withdraws the other.

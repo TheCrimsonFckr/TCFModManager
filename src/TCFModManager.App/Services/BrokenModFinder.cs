@@ -969,6 +969,7 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
         ServerTrialProblem.PortTaken => Strings.Search_ProblemPortTaken,
         ServerTrialProblem.CouldNotStop => Strings.Search_ProblemCouldNotStop,
         ServerTrialProblem.DotnetMissing => SptLaunchProblems.DescribeDotnetMissing(AppServices.SptEnvironment.InstallPath),
+        ServerTrialProblem.WindowsServerOnWine => Strings.Search_ProblemWindowsServerOnWine,
         _ => T(Strings.Search_ProblemCouldNotStartFormat, ex.Message),
     };
 

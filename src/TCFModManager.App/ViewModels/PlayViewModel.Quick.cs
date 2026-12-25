@@ -107,6 +107,9 @@ public partial class PlayViewModel
         QuickTimes.Add(timer);
     }
 
+    // Whether what is being started was asked for with Quick play, which can be pressed on any page.
+    private bool _isQuickPlay;
+
     [RelayCommand(CanExecute = nameof(CanQuickPlay))]
     private async Task QuickPlayAsync()
     {
@@ -125,8 +128,16 @@ public partial class PlayViewModel
 
         if (!await WaitForKeepUpAsync(m => Message = m)) return;
 
-        if (Server?.IsRunning == true) Start(SptLaunchTarget.Client);
-        else await StartServerAndWaitAsync(new SettingsService().Load(), openLauncher: true);
+        _isQuickPlay = true;
+        try
+        {
+            if (Server?.IsRunning == true) Start(SptLaunchTarget.Client);
+            else await StartServerAndWaitAsync(new SettingsService().Load(), openLauncher: true);
+        }
+        finally
+        {
+            _isQuickPlay = false;
+        }
 
         if (HasError) AppNavigation.ShowPlayProblem();
     }

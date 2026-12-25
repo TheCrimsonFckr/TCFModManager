@@ -7724,8 +7724,11 @@ Vedi Dipendenze e conflitti.</value>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Il server non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto. Installa le versioni x64 di .NET Desktop Runtime e ASP.NET Core Runtime, poi riprova.</value>
   </data>
-  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
-    <value>Il server non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto in questo prefisso Wine o Proton. Il .NET installato su Linux qui non conta. Installa le versioni Windows x64 di .NET Desktop Runtime e ASP.NET Core Runtime in questo prefisso, poi riprova.</value>
+  <data name="SptLaunch_LauncherDotnetMissingFormat" xml:space="preserve">
+    <value>Il launcher SPT non è riuscito ad avviarsi: richiede {0}, che manca o è incompleto in questo prefisso Wine o Proton. Il .NET installato su Linux qui non conta. Installa la versione Windows x64 di .NET Desktop Runtime in questo prefisso, poi riprova.</value>
+  </data>
+  <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
+    <value>Il server Windows di SPT non può funzionare con Wine o Proton. Avvia il server Linux con SPT.Server.desktop, attendi che sia pronto, poi riprova.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Il server si è chiuso prima di essere pronto, quindi il launcher non è stato aperto. Il log del server mostra perché.</value>
@@ -11539,6 +11542,9 @@ Prima vengono copiati i profili, e alla fine tutti i mod vengono riattivati. Non
   </data>
   <data name="Search_ProblemCouldNotStop" xml:space="preserve">
     <value>Non è stato possibile fermare il server SPT.</value>
+  </data>
+  <data name="Search_ProblemWindowsServerOnWine" xml:space="preserve">
+    <value>Questa ricerca deve avviare da sola il server SPT, e il server Windows di SPT non può funzionare con Wine o Proton.</value>
   </data>
   <data name="Search_ProblemCouldNotStartFormat" xml:space="preserve">
     <value>Non è stato possibile avviare il server SPT ({0}).</value>

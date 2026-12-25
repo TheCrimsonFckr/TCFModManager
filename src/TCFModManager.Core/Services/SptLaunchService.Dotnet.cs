@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace TCFModManager.Core.Services;
 
-// Whether the server this app last started stopped because .NET is missing, read from its exit code.
+// Whether the server or launcher this app started stopped because .NET is missing, read from its exit code.
 public static partial class SptLaunchService
 {
     // .NET's own exit codes: CoreHostLibMissingFailure and FrameworkMissingFailure.
@@ -54,10 +54,37 @@ public static partial class SptLaunchService
         }
     }
 
-    /// <summary>The .NET major version this install's server asks for, or null when its runtimeconfig.json doesn't say.</summary>
-    public static int? DotnetMajorFor(string? installPath)
+    // Waits for the process to close, and lets go of it.
+    private static async Task<bool> LackedDotnetAsync(Process process)
     {
-        if (Describe(installPath, SptLaunchTarget.Server).ExePath is not { } exePath) return null;
+        using (process)
+        {
+            try
+            {
+                await process.WaitForExitAsync().ConfigureAwait(false);
+                if (!IsDotnetMissing(process.ExitCode)) return false;
+
+                AppLog.Warn("Launch", $"the launcher couldn't start: .NET is missing (exit code 0x{process.ExitCode:X8})");
+                return true;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+            {
+                AppLog.Debug("Launch", $"couldn't read the launcher's exit code: {ex.Message}");
+                return false;
+            }
+        }
+    }
+
+    /// <summary>Whether a server is SPT's .NET one (4.0 and later), going by the files beside it.</summary>
+    internal static bool IsDotnetServer(string exePath) =>
+        File.Exists(Path.ChangeExtension(exePath, ".runtimeconfig.json"))
+        || File.Exists(Path.ChangeExtension(exePath, ".dll"))
+        || File.Exists(Path.Combine(Path.GetDirectoryName(exePath) ?? "", NativeServer.FileName));
+
+    /// <summary>The .NET major version this install's server or launcher asks for, or null when its runtimeconfig.json doesn't say.</summary>
+    public static int? DotnetMajorFor(string? installPath, SptLaunchTarget target = SptLaunchTarget.Server)
+    {
+        if (Describe(installPath, target).ExePath is not { } exePath) return null;
 
         var config = Path.ChangeExtension(exePath, ".runtimeconfig.json");
 

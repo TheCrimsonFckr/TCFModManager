@@ -15,6 +15,9 @@ public enum ServerTrialProblem
 
     // The server needs .NET, and it is missing.
     DotnetMissing,
+
+    // SPT's Windows server can't run under Wine or Proton.
+    WindowsServerOnWine,
 }
 
 public sealed class ServerTrialException(ServerTrialProblem problem, string? detail = null)
@@ -49,6 +52,8 @@ public static partial class ServerTrial
         var before = LogLengths(installPath);
 
         var launch = SptLaunchService.Launch(installPath, SptLaunchTarget.Server, hidden: true);
+        if (launch.Problem == SptLaunchProblem.WindowsServerOnWine)
+            throw new ServerTrialException(ServerTrialProblem.WindowsServerOnWine);
         if (!launch.Started)
             throw new ServerTrialException(ServerTrialProblem.CouldNotStart, launch.Error?.Message ?? launch.Problem.ToString());
 

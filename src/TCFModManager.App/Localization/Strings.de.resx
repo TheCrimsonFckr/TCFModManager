@@ -7724,8 +7724,11 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="SptLaunch_DotnetMissingFormat" xml:space="preserve">
     <value>Der Server konnte nicht starten: Er braucht {0}, das fehlt oder unvollständig ist. Installiere die x64-Versionen von .NET Desktop Runtime und ASP.NET Core Runtime und versuche es erneut.</value>
   </data>
-  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
-    <value>Der Server konnte nicht starten: Er braucht {0}, das in diesem Wine- oder Proton-Präfix fehlt oder unvollständig ist. Ein unter Linux selbst installiertes .NET zählt hier nicht. Installiere die Windows-x64-Versionen von .NET Desktop Runtime und ASP.NET Core Runtime in dieses Präfix und versuche es erneut.</value>
+  <data name="SptLaunch_LauncherDotnetMissingFormat" xml:space="preserve">
+    <value>Der SPT-Launcher konnte nicht starten: Er braucht {0}, das in diesem Wine- oder Proton-Präfix fehlt oder unvollständig ist. Ein unter Linux selbst installiertes .NET zählt hier nicht. Installiere die Windows-x64-Version von .NET Desktop Runtime in dieses Präfix und versuche es erneut.</value>
+  </data>
+  <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
+    <value>Der Windows-Server von SPT läuft nicht unter Wine oder Proton. Starte den Linux-Server mit SPT.Server.desktop, warte, bis er bereit ist, und versuche es erneut.</value>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>Der Server hat sich geschlossen, bevor er bereit war, deshalb wurde der Launcher nicht geöffnet. Das Server-Log zeigt, warum.</value>
@@ -11539,6 +11542,9 @@ Vorher werden die Profile kopiert, und am Ende sind alle Mods wieder an. Starte 
   </data>
   <data name="Search_ProblemCouldNotStop" xml:space="preserve">
     <value>Der SPT-Server konnte nicht gestoppt werden.</value>
+  </data>
+  <data name="Search_ProblemWindowsServerOnWine" xml:space="preserve">
+    <value>Diese Suche muss den SPT-Server selbst starten, und der Windows-Server von SPT läuft nicht unter Wine oder Proton.</value>
   </data>
   <data name="Search_ProblemCouldNotStartFormat" xml:space="preserve">
     <value>Der SPT-Server konnte nicht gestartet werden ({0}).</value>

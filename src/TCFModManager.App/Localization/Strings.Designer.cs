@@ -2692,7 +2692,8 @@ internal static class Strings
     internal static string Play_ServerPortTakenFormat => LocalizationService.Get("Play_ServerPortTakenFormat");
     internal static string SptLaunch_NativeServer => LocalizationService.Get("SptLaunch_NativeServer");
     internal static string SptLaunch_DotnetMissingFormat => LocalizationService.Get("SptLaunch_DotnetMissingFormat");
-    internal static string SptLaunch_DotnetMissingWineFormat => LocalizationService.Get("SptLaunch_DotnetMissingWineFormat");
+    internal static string SptLaunch_LauncherDotnetMissingFormat => LocalizationService.Get("SptLaunch_LauncherDotnetMissingFormat");
+    internal static string SptLaunch_WindowsServerOnWine => LocalizationService.Get("SptLaunch_WindowsServerOnWine");
     internal static string Play_ServerStoppedStarting => LocalizationService.Get("Play_ServerStoppedStarting");
     internal static string Play_ServerStoppedStartingOnly => LocalizationService.Get("Play_ServerStoppedStartingOnly");
     internal static string Play_ServerLog => LocalizationService.Get("Play_ServerLog");
@@ -3924,6 +3925,7 @@ internal static class Strings
     internal static string Search_ProblemAlreadyRunning => LocalizationService.Get("Search_ProblemAlreadyRunning");
     internal static string Search_ProblemPortTaken => LocalizationService.Get("Search_ProblemPortTaken");
     internal static string Search_ProblemCouldNotStop => LocalizationService.Get("Search_ProblemCouldNotStop");
+    internal static string Search_ProblemWindowsServerOnWine => LocalizationService.Get("Search_ProblemWindowsServerOnWine");
     internal static string Search_ProblemCouldNotStartFormat => LocalizationService.Get("Search_ProblemCouldNotStartFormat");
     internal static string Search_MoveFailedFormat => LocalizationService.Get("Search_MoveFailedFormat");
     internal static string Search_InterruptedWhere => LocalizationService.Get("Search_InterruptedWhere");

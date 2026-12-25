@@ -9768,9 +9768,13 @@ See Dependencies and Conflicts.</value>
     <value>The server couldn't start: it needs {0}, which is missing or incomplete. Install the x64 .NET Desktop Runtime and ASP.NET Core Runtime, then try again.</value>
     <comment>{0}: the .NET the server needs, such as ".NET 10".</comment>
   </data>
-  <data name="SptLaunch_DotnetMissingWineFormat" xml:space="preserve">
-    <value>The server couldn't start: it needs {0}, which is missing or incomplete in this Wine or Proton prefix. .NET installed on Linux itself doesn't count here. Install the Windows x64 .NET Desktop Runtime and ASP.NET Core Runtime into this prefix, then try again.</value>
-    <comment>{0}: the .NET the server needs, such as ".NET 10".</comment>
+  <data name="SptLaunch_LauncherDotnetMissingFormat" xml:space="preserve">
+    <value>SPT's launcher couldn't start: it needs {0}, which is missing or incomplete in this Wine or Proton prefix. .NET installed on Linux itself doesn't count here. Install the Windows x64 .NET Desktop Runtime into this prefix, then try again.</value>
+    <comment>{0}: the .NET the launcher needs, such as ".NET 10".</comment>
+  </data>
+  <data name="SptLaunch_WindowsServerOnWine" xml:space="preserve">
+    <value>SPT's Windows server can't run under Wine or Proton. Start the Linux server with SPT.Server.desktop, wait until it's ready, then try again.</value>
+    <comment>Said on Linux when the app is asked to start the server. SPT.Server.desktop is a file name and stays as it is.</comment>
   </data>
   <data name="Play_ServerStoppedStarting" xml:space="preserve">
     <value>The server closed before it was ready, so the launcher was not opened. The server log shows why.</value>
@@ -14409,6 +14413,10 @@ The profiles are copied first, and every mod is turned back on at the end. Don't
   <data name="Search_ProblemCouldNotStop" xml:space="preserve">
     <value>The SPT server couldn't be stopped.</value>
     <comment>Why a search couldn't go on.</comment>
+  </data>
+  <data name="Search_ProblemWindowsServerOnWine" xml:space="preserve">
+    <value>This search has to start the SPT server itself, and SPT's Windows server can't run under Wine or Proton.</value>
+    <comment>Why a search couldn't go on, on Linux.</comment>
   </data>
   <data name="Search_ProblemCouldNotStartFormat" xml:space="preserve">
     <value>The SPT server couldn't be started ({0}).</value>
