@@ -4,15 +4,15 @@
     <!-- The WebView2 package's API docs are for the IDE, not for the folder people run the app from. -->
     <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
     <!--
-      The Windows 10 1809 TFM, not plain net9.0-windows, for the WinRT projection that update
+      The Windows 10 1809 TFM, not plain net10.0-windows, for the WinRT projection that update
       notifications' toasts go through (Microsoft.Toolkit.Uwp.Notifications). Measured 2026-09-27:
       +24.8 MB on the single-file exe, nearly all of it Microsoft.Windows.SDK.NET.dll, and the
       published host still reads CET-compat 0 with CetCompat=false below. 1809 is also the floor the
       toolkit's unpackaged-app activation needs. See docs\CLOSED-07-TCFUpdateNotifications-DESIGN.md §10.
 
-      The output folder follows the TFM: bin\<config>\net9.0-windows10.0.17763.0\.
+      The output folder follows the TFM: bin\<config>\net10.0-windows10.0.17763.0\.
     -->
-    <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <OutputType>WinExe</OutputType>
     <RootNamespace>TCFModManager.App</RootNamespace>
