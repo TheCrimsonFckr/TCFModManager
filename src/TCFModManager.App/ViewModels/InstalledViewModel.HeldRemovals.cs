@@ -158,6 +158,8 @@ public partial class InstalledViewModel
             IsBusy = false;
         }
 
+        var shown = StatusMessage;
         await ScanAsync();
+        StatusMessage = shown;
     }
 }

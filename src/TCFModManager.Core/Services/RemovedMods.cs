@@ -126,6 +126,9 @@ public sealed record RemovalBatch(string Id, string Lead)
     public static RemovalBatch For(string lead) => new(System.Guid.NewGuid().ToString("N"), lead);
 }
 
+// What Clear removed mods did: how many held removals went and how many are still there, in bytes too.
+public sealed record ClearedRemovals(int Deleted, int Left, long FreedBytes, long LeftBytes);
+
 //
 // The holding folder: <install>\.tcfmm-removed\<time>_<mod>\, with files\ (what left the install, at
 // its install-relative path), originals\ (the copies this mod had kept of files it replaced, at their
@@ -381,13 +384,43 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         return deleted;
     }
 
-    // Deletes every held removal for this install - the Clear removed mods button.
-    public static int Clear(string installPath)
+    //
+    // Deletes every held removal for this install - the Clear removed mods button. Waits for a change
+    // under way, and leaves a removal that was cut off: it may hold the only copy of files the mod still
+    // needs. What couldn't be deleted is counted as left.
+    //
+    public static ClearedRemovals Clear(string installPath) =>
+        InstallGate.Run(InstallWork.Remove, null, () => ClearInside(installPath));
+
+    private static ClearedRemovals ClearInside(string installPath)
     {
         var root = Root(installPath);
-        if (!Directory.Exists(root)) return 0;
+        if (!Directory.Exists(root)) return new ClearedRemovals(0, 0, 0, 0);
 
-        return Directory.EnumerateDirectories(root).ToList().Count(folder => DeleteHeld(installPath, folder));
+        var before = Size(installPath);
+        var deleted = 0;
+        var left = 0;
+
+        foreach (var folder in Directory.EnumerateDirectories(root).ToList())
+        {
+            if (BriefOf(folder) is { InProgress: true })
+            {
+                AppLog.Warn("Remove", $"left {Path.GetFileName(folder)}: that removal was cut off and hasn't been settled");
+                left++;
+            }
+            else if (DeleteHeld(installPath, folder))
+            {
+                deleted++;
+            }
+            else
+            {
+                left++;
+            }
+        }
+
+        var after = Size(installPath);
+        AppLog.Info("Remove", $"cleared removed mods: {deleted} deleted, {left} left, {before - after} byte(s) freed");
+        return new ClearedRemovals(deleted, left, before - after, after);
     }
 
     // Bytes held for this install.

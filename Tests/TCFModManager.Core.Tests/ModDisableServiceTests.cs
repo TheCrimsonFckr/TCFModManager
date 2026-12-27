@@ -63,6 +63,46 @@ public class ModDisableServiceTests : IDisposable
     }
 
     [Fact]
+    public void Apply_NamesTheModsThatStayedPut()
+    {
+        var goes = Scanned(ServerMod("Goes"), "Goes", false);
+        var stays = Scanned(ServerMod("Stays"), "Stays", false);
+        ServerMod("Stays", disabled: true);
+
+        var outcome = ModDisableService.Apply([goes, stays], disable: true);
+
+        Assert.Same(stays, Assert.Single(outcome.Stuck));
+        Assert.Equal("Stays", Assert.Single(outcome.Failed).ModName);
+        Assert.Single(outcome.Moved);
+    }
+
+    [Fact]
+    public void Apply_NamesASharedFolderModWhoseFilesStayedPut()
+    {
+        var folder = ServerMod("Host");
+        File.WriteAllText(Path.Combine(folder, "guest.json"), "{}");
+        var guest = new InstalledMod
+        {
+            Name = "Guest",
+            Target = InstalledModTarget.Server,
+            FolderPath = folder,
+            OwnedFiles = ["guest.json"],
+        };
+        Assert.True(guest.IsShare);
+        File.WriteAllText(Path.Combine(ServerMod("Host", disabled: true), "guest.json"), "{}");
+
+        Assert.Same(guest, Assert.Single(ModDisableService.Apply([guest], disable: true).Stuck));
+    }
+
+    [Fact]
+    public void Apply_WithEverythingMoved_NamesNone()
+    {
+        var mod = Scanned(ServerMod("SomeMod"), "SomeMod", false);
+
+        Assert.Empty(ModDisableService.Apply([mod], disable: true).Stuck);
+    }
+
+    [Fact]
     public void Apply_SkipsModsAlreadyInTheRequestedState()
     {
         var folder = ServerMod("SomeMod");

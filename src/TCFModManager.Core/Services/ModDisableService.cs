@@ -16,6 +16,9 @@ public sealed record ModDisableFailure(string ModName, string Reason);
 public sealed record ModDisableOutcome(IReadOnlyList<ModMove> Moved, IReadOnlyList<ModDisableFailure> Failed)
 {
     public static ModDisableOutcome Empty { get; } = new([], []);
+
+    // The mods that are still where they were.
+    public IReadOnlyList<InstalledMod> Stuck { get; init; } = [];
 }
 
 //
@@ -53,6 +56,7 @@ public static class ModDisableService
 
         var moved = new List<ModMove>();
         var failed = new List<ModDisableFailure>();
+        var stuck = new List<InstalledMod>();
 
         foreach (var mod in targets)
         {
@@ -61,12 +65,13 @@ public static class ModDisableService
             if (destination is null)
             {
                 failed.Add(new ModDisableFailure(mod.Name, "couldn't work out where to move it to"));
+                stuck.Add(mod);
                 continue;
             }
 
             if (mod.IsShare)
             {
-                MoveShare(mod, destination, moved, failed);
+                if (!MoveShare(mod, destination, moved, failed)) stuck.Add(mod);
                 continue;
             }
 
@@ -75,18 +80,21 @@ public static class ModDisableService
                 failed.Add(new ModDisableFailure(
                     mod.Name,
                     $"something is already at {destination} - remove or rename it first"));
+                stuck.Add(mod);
                 continue;
             }
 
             if (TryMove(mod.FolderPath, destination, mod.Name, failed))
                 moved.Add(new ModMove(mod.FolderPath, destination));
+            else
+                stuck.Add(mod);
         }
 
         AppLog.Info("Disable", $"{(disable ? "disabled" : "enabled")} {moved.Count} mod(s), {failed.Count} failed");
 
         foreach (var move in moved) TryRemoveEmptyDisabledContainer(Path.GetDirectoryName(move.From));
 
-        return new ModDisableOutcome(moved, failed);
+        return new ModDisableOutcome(moved, failed) { Stuck = stuck };
     }
 
     //

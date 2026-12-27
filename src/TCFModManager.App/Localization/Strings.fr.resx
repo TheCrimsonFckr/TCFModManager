@@ -6595,6 +6595,12 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="Options_RemovedModsClearedFormat" xml:space="preserve">
     <value>Mods supprimés effacés - {0} libérés.</value>
   </data>
+  <data name="Options_RemovedModsClearing" xml:space="preserve">
+    <value>Effacement des mods supprimés...</value>
+  </data>
+  <data name="Options_RemovedModsPartlyClearedFormat" xml:space="preserve">
+    <value>{0} libérés, mais {1} n'ont pas pu être effacés. Fermez SPT et tout ce qui utilise ces fichiers, puis réessayez.</value>
+  </data>
   <data name="Options_RemovedModsNothingToClear" xml:space="preserve">
     <value>Rien à effacer</value>
   </data>

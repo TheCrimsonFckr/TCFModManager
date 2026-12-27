@@ -574,7 +574,7 @@ public class ResilienceRemovalTests : IDisposable
         Assert.Equal(0, new RemovedMods(() => _retention).Prune(_install, DateTimeOffset.Now.AddYears(5)));
         Assert.True(RemovedMods.Size(_install) > 0);
 
-        Assert.Equal(1, RemovedMods.Clear(_install));
+        Assert.Equal(1, RemovedMods.Clear(_install).Deleted);
         Assert.Empty(RemovedMods.List(_install));
         Assert.True(File.Exists(Full("EscapeFromTarkov.exe")));
     }

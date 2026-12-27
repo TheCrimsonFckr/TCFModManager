@@ -132,6 +132,11 @@ public partial class InstalledViewModel
                 // SPT or its server is running - the message names what to close.
                 StatusMessage = ModInstallProblems.Describe(ex);
             }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Warn("Remove", $"{mod.Name}: {ex.Message}");
+                StatusMessage = Text(Strings.Installed_RemoveFailedFormat, mod.DisplayTitle, ex.Message);
+            }
             finally
             {
                 IsBusy = false;
@@ -220,7 +225,9 @@ public partial class InstalledViewModel
             }
         }
 
+        var shown = StatusMessage;
         await ScanAsync();
+        StatusMessage = shown;
     }
 
     private static AskPicks? ListPicksFor(IEnumerable<InstalledModCardViewModel> leaving)

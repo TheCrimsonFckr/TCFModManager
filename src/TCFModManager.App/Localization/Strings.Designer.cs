@@ -2294,6 +2294,8 @@ internal static class Strings
     internal static string Options_ClearRemovedNoUndo => LocalizationService.Get("Options_ClearRemovedNoUndo");
     internal static string Options_ClearRemovedButton => LocalizationService.Get("Options_ClearRemovedButton");
     internal static string Options_RemovedModsClearedFormat => LocalizationService.Get("Options_RemovedModsClearedFormat");
+    internal static string Options_RemovedModsClearing => LocalizationService.Get("Options_RemovedModsClearing");
+    internal static string Options_RemovedModsPartlyClearedFormat => LocalizationService.Get("Options_RemovedModsPartlyClearedFormat");
     internal static string Options_RemovedModsNothingToClear => LocalizationService.Get("Options_RemovedModsNothingToClear");
     internal static string Installed_RemovedKeptChanged(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_RemovedKeptChanged", count, values);

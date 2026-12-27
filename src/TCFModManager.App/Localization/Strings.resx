@@ -8259,6 +8259,14 @@ The details are in the log:
     <value>Removed mods cleared - {0} freed.</value>
     <comment>Shown after clearing. {0} is a size.</comment>
   </data>
+  <data name="Options_RemovedModsClearing" xml:space="preserve">
+    <value>Deleting removed mods...</value>
+    <comment>Shown while Clear removed mods runs.</comment>
+  </data>
+  <data name="Options_RemovedModsPartlyClearedFormat" xml:space="preserve">
+    <value>Freed {0}, but {1} couldn't be deleted. Close SPT and anything else using those files, then try again.</value>
+    <comment>Shown after clearing when some files are still there. {0} and {1} are sizes.</comment>
+  </data>
   <data name="Options_RemovedModsNothingToClear" xml:space="preserve">
     <value>Nothing to clear</value>
     <comment>Clear button text when nothing is held.</comment>

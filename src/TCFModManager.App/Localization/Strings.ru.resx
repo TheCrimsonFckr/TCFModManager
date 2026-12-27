@@ -6862,6 +6862,12 @@
   <data name="Options_RemovedModsClearedFormat" xml:space="preserve">
     <value>Удалённые моды очищены - освобождено {0}.</value>
   </data>
+  <data name="Options_RemovedModsClearing" xml:space="preserve">
+    <value>Очистка удалённых модов...</value>
+  </data>
+  <data name="Options_RemovedModsPartlyClearedFormat" xml:space="preserve">
+    <value>Освобождено {0}, но {1} удалить не удалось. Закройте SPT и всё, что использует эти файлы, и попробуйте снова.</value>
+  </data>
   <data name="Options_RemovedModsNothingToClear" xml:space="preserve">
     <value>Нечего очищать</value>
   </data>

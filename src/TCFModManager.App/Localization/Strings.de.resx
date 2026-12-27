@@ -6595,6 +6595,12 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="Options_RemovedModsClearedFormat" xml:space="preserve">
     <value>Entfernte Mods gelöscht - {0} freigegeben.</value>
   </data>
+  <data name="Options_RemovedModsClearing" xml:space="preserve">
+    <value>Entfernte Mods werden gelöscht...</value>
+  </data>
+  <data name="Options_RemovedModsPartlyClearedFormat" xml:space="preserve">
+    <value>{0} freigegeben, aber {1} konnten nicht gelöscht werden. Schließe SPT und alles andere, was diese Dateien verwendet, und versuche es dann erneut.</value>
+  </data>
   <data name="Options_RemovedModsNothingToClear" xml:space="preserve">
     <value>Nichts zu löschen</value>
   </data>

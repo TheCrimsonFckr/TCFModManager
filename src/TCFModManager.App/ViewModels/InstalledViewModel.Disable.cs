@@ -272,17 +272,21 @@ public partial class InstalledViewModel
             IsBusy = false;
         }
 
-        MarkAddonsDisabledWithParent(targets, disable);
+        var done = targets.Where(c => !c.Entries.Any(outcome.Stuck.Contains)).ToList();
+        var changed = targets.Where(c => c.Entries.Any(e => e.IsDisabled != disable && !outcome.Stuck.Contains(e))).ToList();
+
+        MarkAddonsDisabledWithParent(changed, disable);
 
         var moves = (carryOver ?? []).Concat(outcome.Moved).ToList();
-        SetLastMoves(moves, label ?? DescribeTargets(targets, disable));
+        SetLastMoves(moves, label ?? DescribeTargets(changed, disable));
 
         var message = disable
-            ? Strings.Installed_DisabledCount(targets.Count)
-            : Strings.Installed_EnabledCount(targets.Count);
-        if (outcome.Failed.Count > 0) message = Sentences(message, DescribeFailures(outcome.Failed));
+            ? Strings.Installed_DisabledCount(done.Count)
+            : Strings.Installed_EnabledCount(done.Count);
+        if (outcome.Failed.Count > 0)
+            message = done.Count == 0 ? DescribeFailures(outcome.Failed) : Sentences(message, DescribeFailures(outcome.Failed));
         if (outcome.Moved.Count > 0 && await offer.CleanAsync() is { } cleaned) message = Sentences(message, cleaned);
-        if (!disable && outcome.Moved.Count > 0 && await (await ProfileKeptOffer.ForModsAsync(ServerGuids(targets))).OfferAsync() is { } putBack)
+        if (!disable && outcome.Moved.Count > 0 && await (await ProfileKeptOffer.ForModsAsync(ServerGuids(done))).OfferAsync() is { } putBack)
             message = Sentences(message, putBack);
 
         await ScanAsync();

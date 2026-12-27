@@ -158,7 +158,7 @@ public partial class OptionsViewModel : LocalizedViewModel
 
     // Deletes everything held for this install, after saying how much and that it ends every Undo.
     [RelayCommand(CanExecute = nameof(CanClearRemovedMods))]
-    private void ClearRemovedMods()
+    private async Task ClearRemovedModsAsync()
     {
         var installPath = AppServices.SptEnvironment.InstallPath;
         if (string.IsNullOrWhiteSpace(installPath)) return;
@@ -177,10 +177,36 @@ public partial class OptionsViewModel : LocalizedViewModel
 
         if (answer != AskChoice.First) return;
 
-        RemovedMods.Clear(installPath);
+        RemovedModsStatus = Strings.Options_RemovedModsClearing;
+        try
+        {
+            var cleared = await InstallGate.RunAsync(
+                InstallWork.Remove,
+                null,
+                () => ForegroundTask.Run(() =>
+                {
+                    AppServices.ModInstall.RecoverInterruptedInstalls(installPath);
+                    return RemovedMods.Clear(installPath);
+                }),
+                holder => RemovedModsStatus = ModInstallWording.Waiting(holder));
+
+            RemovedModsStatus = cleared.LeftBytes == 0
+                ? Text(Strings.Options_RemovedModsClearedFormat, DownloadQueueItemViewModel.SizeLabel(cleared.FreedBytes))
+                : PartlyCleared(cleared.FreedBytes, cleared.LeftBytes);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Remove", $"couldn't clear removed mods: {ex.Message}");
+            RemovedModsStatus = PartlyCleared(0, RemovedMods.Size(installPath));
+        }
+
         RefreshRemovedModsSize();
-        RemovedModsStatus = Text(Strings.Options_RemovedModsClearedFormat, size);
     }
+
+    private static string PartlyCleared(long freed, long left) => Text(
+        Strings.Options_RemovedModsPartlyClearedFormat,
+        DownloadQueueItemViewModel.SizeLabel(freed),
+        DownloadQueueItemViewModel.SizeLabel(left));
 
     //
     // Monitor mode: what the install buttons do, and where a download-only save goes. The mode is

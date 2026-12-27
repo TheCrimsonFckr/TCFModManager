@@ -6595,6 +6595,12 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="Options_RemovedModsClearedFormat" xml:space="preserve">
     <value>Mod rimosse eliminate - {0} liberati.</value>
   </data>
+  <data name="Options_RemovedModsClearing" xml:space="preserve">
+    <value>Eliminazione delle mod rimosse...</value>
+  </data>
+  <data name="Options_RemovedModsPartlyClearedFormat" xml:space="preserve">
+    <value>{0} liberati, ma non è stato possibile eliminare {1}. Chiudi SPT e tutto ciò che usa questi file, poi riprova.</value>
+  </data>
   <data name="Options_RemovedModsNothingToClear" xml:space="preserve">
     <value>Niente da eliminare</value>
   </data>
