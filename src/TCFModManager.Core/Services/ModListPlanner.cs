@@ -104,6 +104,10 @@ public sealed class ModListPlan
     public required Guid ListId { get; init; }
     public required string ListName { get; init; }
     public required ModListPolicy Policy { get; init; }
+
+    // The list turns off nothing it doesn't name: an Additive one, or any a server handed over.
+    public required bool OnlyAdds { get; init; }
+
     public required IReadOnlyList<ModListAction> Actions { get; init; }
 
     public IEnumerable<ModListAction> Install => Of(ModListActionKind.Install);
@@ -246,6 +250,27 @@ public static class ModListPlanner
         }
 
         //
+        // OPEN-103 S8 (R4): undoing an apply turns off what it added. The followed server list protects
+        // its mods here too, except from undoing the apply of that very list.
+        //
+        if (list.Added is { } added)
+        {
+            var spared = alsoRequiredBy?.Id == added.ListId ? null : serverProtected;
+
+            foreach (var entry in added.Entries)
+            {
+                var found = match.IndexOf(entry);
+                if (found < 0 || matched[found]) continue;
+
+                var candidate = candidates[found];
+                if (candidate.IsDisabled || !candidate.CanBeDisabled || IsPinned(candidate, spared)) continue;
+
+                matched[found] = true;
+                actions.Add(TurnOff(candidate, neverAutoDisable));
+            }
+        }
+
+        //
         // A list a server handed you never disables anything, whatever policy its author chose.
         //
         // An operator writing an Exclusive list is describing THEIR install; applying that verbatim
@@ -253,7 +278,8 @@ public static class ModListPlanner
         // opinion about - a HUD tweak, a sound pack. The server says what you need, not what you may
         // not have. Your own lists keep working exactly as before.
         //
-        if (list.Policy == ModListPolicy.Exclusive && list.Origin != ModListOrigin.Server)
+        var onlyAdds = list.Policy != ModListPolicy.Exclusive || list.Origin == ModListOrigin.Server;
+        if (!onlyAdds)
         {
             for (var index = 0; index < candidates.Count; index++)
             {
@@ -262,17 +288,7 @@ public static class ModListPlanner
                 if (!candidate.CanBeDisabled) continue;
                 if (IsPinned(candidate, serverProtected)) continue;
 
-                actions.Add(new ModListAction
-                {
-                    Kind = IsPinned(candidate, neverAutoDisable)
-                        ? ModListActionKind.Pinned
-                        : ModListActionKind.Disable,
-                    Name = candidate.Name.Trim(),
-                    Installed = candidate,
-                    ModId = candidate.ModId,
-                    IsAddon = candidate.IsAddon,
-                    InstalledVersion = candidate.Version,
-                });
+                actions.Add(TurnOff(candidate, neverAutoDisable));
             }
         }
 
@@ -281,9 +297,20 @@ public static class ModListPlanner
             ListId = list.Id,
             ListName = list.Name,
             Policy = list.Policy,
+            OnlyAdds = onlyAdds,
             Actions = actions,
         };
     }
+
+    private static ModListAction TurnOff(ModListCandidate candidate, IReadOnlySet<string>? neverAutoDisable) => new()
+    {
+        Kind = IsPinned(candidate, neverAutoDisable) ? ModListActionKind.Pinned : ModListActionKind.Disable,
+        Name = candidate.Name.Trim(),
+        Installed = candidate,
+        ModId = candidate.ModId,
+        IsAddon = candidate.IsAddon,
+        InstalledVersion = candidate.Version,
+    };
 
     // One half in .disabled and one live (OPEN-44 Q14): a split the list heals by enabling the whole mod.
     private static bool IsSplit(ModListCandidate candidate) =>

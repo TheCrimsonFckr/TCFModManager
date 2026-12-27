@@ -243,6 +243,10 @@ public sealed class ModList
     //
     public bool IsSnapshot { get; init; }
 
+    // OPEN-103 S8: on a snapshot, what the apply it was taken for added. Null for every other list.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ModListAdditions? Added { get; init; }
+
     public required DateTimeOffset CreatedAt { get; init; }
 
     public DateTimeOffset UpdatedAt { get; set; }
@@ -297,6 +301,15 @@ public sealed class ModList
     //
     public static bool ScopeApplies(ModListEntryScope entry, ModListEntryScope machine) =>
         (entry & machine) != 0;
+}
+
+// What applying a list turned on that wasn't on before: mods it installed, and ones it enabled.
+public sealed class ModListAdditions
+{
+    // The list that was applied.
+    public Guid ListId { get; init; }
+
+    public List<ModListEntry> Entries { get; init; } = [];
 }
 
 // Every list this install holds, plus which one is currently applied.

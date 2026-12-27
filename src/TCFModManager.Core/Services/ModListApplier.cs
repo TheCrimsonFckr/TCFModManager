@@ -152,6 +152,8 @@ public static class ModListApplier
             return Stopped(plan, manual, null, ModListStop.InstallInUse, running: blockers);
         }
 
+        var added = new ModListAdditions { ListId = plan.ListId };
+
         var snapshot = options.SnapshotName is null
             ? null
             : ModListCapture.Build(
@@ -160,9 +162,10 @@ public static class ModListApplier
                 timestamp ?? DateTimeOffset.UtcNow,
                 options.SnapshotVersions,
                 options.SptVersion,
-                plan.Policy,
+                plan.OnlyAdds ? ModListPolicy.Additive : ModListPolicy.Exclusive,
                 isSnapshot: true,
-                addonVersions: options.SnapshotAddonVersions);
+                addonVersions: options.SnapshotAddonVersions,
+                added: added);
 
         var enabled = ModDisableOutcome.Empty;
 
@@ -194,6 +197,11 @@ public static class ModListApplier
         var fetched = fetches.Count == 0
             ? ModListFetchOutcome.Empty
             : await fetch(fetches, ct).ConfigureAwait(false);
+
+        added.Entries.AddRange(fetched.Fetched
+            .Where(a => a.Kind == ModListActionKind.Install)
+            .Select(a => a.Entry?.WithConfigs(null))
+            .OfType<ModListEntry>());
 
         if (!fetched.Succeeded)
         {
@@ -239,6 +247,12 @@ public static class ModListApplier
             }
         }
 
+        // Only once the apply has run to its end: one that stops has its enables put back by the caller.
+        added.Entries.AddRange(enables
+            .Where(a => !DidNotMove(a, enabled))
+            .Select(a => a.Entry?.WithConfigs(null))
+            .OfType<ModListEntry>());
+
         return new ModListApplyResult
         {
             ListId = plan.ListId,
@@ -260,15 +274,11 @@ public static class ModListApplier
     {
         if (enabled.Failed.Count == 0) return [.. plan.Actions.Where(a => a.IsFetch)];
 
-        var failed = enabled.Failed.Select(f => f.ModName).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        return
-        [
-            .. plan.Actions.Where(a => a.IsFetch
-                && !(a.NeedsUpdateAfterEnable
-                    && (a.Installed?.Entries.Any(e => failed.Contains(e.Name)) ?? false)))
-        ];
+        return [.. plan.Actions.Where(a => a.IsFetch && !(a.NeedsUpdateAfterEnable && DidNotMove(a, enabled)))];
     }
+
+    private static bool DidNotMove(ModListAction action, ModDisableOutcome outcome) =>
+        action.Installed?.Entries.Any(e => outcome.Failed.Any(f => string.Equals(f.ModName, e.Name, StringComparison.OrdinalIgnoreCase))) ?? false;
 
     private static IEnumerable<InstalledMod> Entries(IEnumerable<ModListAction> actions) =>
         actions.SelectMany(a => a.Installed?.Entries ?? []);

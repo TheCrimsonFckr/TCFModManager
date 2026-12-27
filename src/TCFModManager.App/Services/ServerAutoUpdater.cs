@@ -532,6 +532,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
+        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions, .. disables],
     };
 
@@ -540,6 +541,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
+        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions.Select(a => Held(a, inProfiles) ? a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false } : a)],
     };
 
@@ -563,6 +565,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
+        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions.Select(a => keeps(a.Kind) ? a : a with { Kind = ModListActionKind.Keep })],
     };
 

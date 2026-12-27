@@ -104,7 +104,8 @@ public static class ModListCapture
         bool includeDisabled = false,
         bool isSnapshot = false,
         AddonVersionLookup? addonVersions = null,
-        IReadOnlyList<ModListEntry>? followed = null)
+        IReadOnlyList<ModListEntry>? followed = null,
+        ModListAdditions? added = null)
     {
         var list = new ModList
         {
@@ -114,6 +115,7 @@ public static class ModListCapture
             Policy = policy,
             SptVersion = sptVersion,
             IsSnapshot = isSnapshot,
+            Added = added,
             CreatedAt = timestamp,
             UpdatedAt = timestamp,
         };
