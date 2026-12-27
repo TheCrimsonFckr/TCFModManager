@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
@@ -254,23 +253,14 @@ public partial class ModListsViewModel
     [RelayCommand(CanExecute = nameof(CanOpenOnSpMod))]
     private void OpenOnSpMod()
     {
-        if (Selected?.List.SpModSource is not { } source) return;
-
-        try
-        {
-            Process.Start(new ProcessStartInfo(source.Url) { UseShellExecute = true });
-        }
-        catch (Exception ex)
-        {
-            AppLog.Warn("ModLists", $"couldn't open {source.Url}: {ex.Message}");
-        }
+        if (SpModPageLink.ListAddress(Selected?.List.SpModSource?.Url) is { } address) MarkupActions.OpenInBrowser(address);
     }
 
     private bool CanUseSpMod() => !IsBusy;
 
     private bool CanRefreshFromSpMod() => SelectionIsFromSpMod && !IsBusy;
 
-    private bool CanOpenOnSpMod() => SelectionIsFromSpMod;
+    private bool CanOpenOnSpMod() => SpModPageLink.ListAddress(Selected?.List.SpModSource?.Url) is not null;
 
     private void StoreFromSpMod(SpModListUpdate? update)
     {

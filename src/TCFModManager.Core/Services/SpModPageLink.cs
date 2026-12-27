@@ -43,4 +43,7 @@ public static partial class SpModPageLink
         var slug = Uri.UnescapeDataString(match.Groups[3].Value);
         return new SpModLink(kind, id, slug.Length == 0 ? null : slug);
     }
+
+    public static string? ListAddress(string? text) =>
+        SpModListImport.TryParseListUrl(text, out _, out var url) ? url.AbsoluteUri : null;
 }

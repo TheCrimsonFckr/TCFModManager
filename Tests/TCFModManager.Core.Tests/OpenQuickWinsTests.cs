@@ -48,6 +48,15 @@ public class OpenQuickWinsTests
     public void SpModPageLink_IgnoresAnythingElse(string? text) => Assert.Null(SpModPageLink.Parse(text));
 
     [Theory]
+    [InlineData("https://sp-mod.com/list/12/my-list?share=s3cret", "https://sp-mod.com/list/12/my-list?share=s3cret")]
+    [InlineData("http://www.sp-mod.com/list/12", "https://sp-mod.com/list/12")]
+    [InlineData("https://someone@sp-mod.com/list/12/my-list", "https://sp-mod.com/list/12/my-list")]
+    [InlineData("https://sp-mod.com/mod/791/sain", null)]
+    [InlineData("file:///C:/run.exe", null)]
+    [InlineData(null, null)]
+    public void SpModPageLink_GivesOnlyAListsOwnAddress(string? text, string? address) => Assert.Equal(address, SpModPageLink.ListAddress(text));
+
+    [Theory]
     [InlineData("https://sp-mod.com/index.php/addon/177/sain-personality-mixer", "sain-personality-mixer")]
     [InlineData("https://sp-mod.com/mod/791/sain?tab=versions", "sain")]
     [InlineData("https://sp-mod.com/mod/791", null)]

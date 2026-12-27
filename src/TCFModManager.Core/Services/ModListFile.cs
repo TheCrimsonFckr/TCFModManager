@@ -242,7 +242,7 @@ public static class ModListFile
             IsSnapshot = false,
             CreatedAt = list.CreatedAt,
             UpdatedAt = list.UpdatedAt,
-            SpModSource = list.SpModSource,
+            SpModSource = SpModPageLink.ListAddress(list.SpModSource?.Url) is null ? null : list.SpModSource,
         };
 
         // Entries with no name at all can't be shown or matched on, so they are dropped rather than

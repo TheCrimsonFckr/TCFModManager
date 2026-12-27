@@ -34,6 +34,48 @@ public class ModListFileTests
     private static ModListEntry Entry(string name, int? modId = null, int? versionId = null, string? version = null) =>
         new() { Name = name, ModId = modId, VersionId = versionId, Version = version };
 
+    private static ModListImport ReadWithSource(string address, ModListOrigin origin) =>
+        ModListFile.Read($$"""
+            { "SchemaVersion": 1, "List": { "Id": "11111111-1111-1111-1111-111111111111", "Name": "Fika night", "CreatedAt": "2026-12-01T00:00:00Z",
+              "Entries": [ { "Name": "SAIN", "ModId": 791 } ],
+              "SpModSource": { "ListId": 4242, "Url": {{System.Text.Json.JsonSerializer.Serialize(address)}}, "ReadAt": "2026-12-01T00:00:00Z" } } }
+            """, "x", origin);
+
+    public static TheoryData<string, ModListOrigin> NotSpModLists()
+    {
+        var data = new TheoryData<string, ModListOrigin>();
+        foreach (var origin in new[] { ModListOrigin.Imported, ModListOrigin.Server })
+        {
+            data.Add(@"\\evil.example\share\run.exe", origin);
+            data.Add(@"C:\Windows\System32\calc.exe", origin);
+            data.Add("file:///C:/Windows/System32/calc.exe", origin);
+            data.Add("https://evil.example/list/4242/fika-night", origin);
+            data.Add("https://sp-mod.com.evil.example/list/4242/fika-night", origin);
+            data.Add("https://sp-mod.com@evil.example/list/4242/fika-night", origin);
+            data.Add("https://sp-mod.com/mod/791/sain", origin);
+            data.Add("", origin);
+        }
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(NotSpModLists))]
+    public void AnAddressThatIsNotAnSpModListIsLeftOut(string address, ModListOrigin origin)
+    {
+        var read = ReadWithSource(address, origin);
+
+        Assert.True(read.Succeeded, read.Error);
+        Assert.Null(read.List!.SpModSource);
+        Assert.Equal(791, Assert.Single(read.List.Entries).ModId);
+    }
+
+    [Theory]
+    [InlineData(ModListOrigin.Imported)]
+    [InlineData(ModListOrigin.Server)]
+    public void AnSpModListAddressIsKept(ModListOrigin origin) =>
+        Assert.Equal("https://sp-mod.com/list/4242/fika-night",
+            ReadWithSource("https://sp-mod.com/list/4242/fika-night", origin).List!.SpModSource?.Url);
+
     [Fact]
     public void AListSurvivesTheRoundTrip()
     {
