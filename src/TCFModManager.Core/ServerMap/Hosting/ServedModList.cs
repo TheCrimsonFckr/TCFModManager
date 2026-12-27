@@ -10,7 +10,8 @@ public sealed record ServedList
 
     public string? Name { get; init; }
 
-    public int Revision { get; init; }
+    // Null when the file's revision isn't a whole number.
+    public int? Revision { get; init; }
 
     public int EntryCount { get; init; }
 
@@ -122,14 +123,17 @@ public static class ServedModList
 
             var entries = Property(list, "entries");
 
-            if (String(list, "name") is null && Number(list, "revision") is null) return null;
+            var name = String(list, "name");
+            var revision = Property(list, "revision");
+
+            if (name is null && Number(revision) is null) return null;
 
             return new ServedList
             {
                 Path = path,
                 Json = json,
-                Name = String(list, "name"),
-                Revision = Number(list, "revision") ?? 1,
+                Name = name,
+                Revision = revision is null ? 1 : Number(revision),
                 EntryCount = entries is { ValueKind: JsonValueKind.Array } ? entries.Value.GetArrayLength() : 0,
                 SptVersion = String(list, "sptVersion"),
             };
@@ -153,6 +157,6 @@ public static class ServedModList
     private static string? String(JsonElement element, string name) =>
         Property(element, name) is { ValueKind: JsonValueKind.String } value ? value.GetString() : null;
 
-    private static int? Number(JsonElement element, string name) =>
-        Property(element, name) is { ValueKind: JsonValueKind.Number } value ? value.GetInt32() : null;
+    private static int? Number(JsonElement? element) =>
+        element is { ValueKind: JsonValueKind.Number } value && value.TryGetInt32(out var number) ? number : null;
 }

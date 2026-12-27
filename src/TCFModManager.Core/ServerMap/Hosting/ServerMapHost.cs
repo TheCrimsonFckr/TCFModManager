@@ -18,7 +18,7 @@ public sealed record HostResponse(int StatusCode, string Body);
 // What this machine's app answers to the players who connect (OPEN-101): the routes the Server Map
 // addon answers on SPT's own port, read from the same files in data\ServerMap\.
 //
-//   GET  /hello      the only route without the key
+//   GET  /hello      the only route without the key; the PC's name comes with the key only
 //   GET  /list       the published list, byte for byte
 //   POST /report     a machine says it is here; POST /withdraw takes it off
 //   GET  /clients    the machines that report here
@@ -70,12 +70,12 @@ public sealed class ServerMapHost : IDisposable
         if (HostSettings.Current(_directory).LanOnly && !LocalNetwork.IsLocal(request.RemoteAddress))
             return Reply(403, new { protocol = Protocol, reason = "lanOnly" });
 
-        if (route != "/hello" && !HostKey.Verify(HostKey.Current(_directory), Header(request, HostKey.HeaderName)))
-            return Error(401, "key");
+        var hasKey = HostKey.Verify(HostKey.Current(_directory), Header(request, HostKey.HeaderName));
+        if (route != "/hello" && !hasKey) return Error(401, "key");
 
         return (request.Method.ToUpperInvariant(), route) switch
         {
-            ("GET", "/hello") => Hello(),
+            ("GET", "/hello") => Hello(hasKey),
             ("GET", "/list") => List(),
             ("POST", "/report") => Report(request),
             ("POST", "/withdraw") => Withdraw(request),
@@ -88,14 +88,14 @@ public sealed class ServerMapHost : IDisposable
         };
     }
 
-    private HostResponse Hello()
+    private HostResponse Hello(bool hasKey)
     {
         var published = ServedModList.Current(_directory);
 
         return Reply(200, new
         {
             protocol = Protocol,
-            serverName = Environment.MachineName,
+            serverName = hasKey ? Environment.MachineName : null,
             sptVersion = _sptVersion,
             requiresKey = true,
             hasList = published is not null,

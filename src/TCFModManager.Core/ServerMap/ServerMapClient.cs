@@ -70,7 +70,7 @@ public sealed class ServerMapClient : IDisposable
         //
         // Set once, as a default header, rather than per request: every route except the handshake
         // needs it, and a route added later that forgot to attach it would fail in a way that looks
-        // like a server problem. Harmless on /hello, which ignores it.
+        // like a server problem. /hello answers without it, but keeps the PC's name back.
         //
         if (endpoint.HasKey)
         {

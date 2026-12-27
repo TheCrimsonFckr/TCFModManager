@@ -3,9 +3,8 @@ namespace TCFModManager.Core.ServerMap;
 //
 // The Server Map handshake, returned by GET /tcfservermap/hello.
 //
-// Unauthenticated by design: it is asked before the user has entered a shared key, and it discloses
-// nothing a port scan would not. It is also what decides whether the Server Map page appears at
-// all, so it has to be cheap and safe to poll.
+// Answered without the shared key, because it is asked before the user has entered one. It is also
+// what decides whether the Server Map page appears at all, so it has to be cheap and safe to poll.
 //
 // Lives beside the client rather than in Core/Models with the sp-mod DTOs (D4). The Server Map is
 // meant to be a feature that owns its own files with a short, listed set of touch points on the
@@ -21,6 +20,7 @@ public sealed class ServerHello
 
     public string? ModVersion { get; set; }
 
+    // Null from a TCF Mod Manager host when the key was missing or wrong.
     public string? ServerName { get; set; }
 
     public string? SptVersion { get; set; }

@@ -44,6 +44,23 @@ public class HostRouteTests : IDisposable
         Assert.Equal(["hello", "map", "profile", "owners", "app"], reply.Json.GetProperty("capabilities").EnumerateArray().Select(e => e.GetString()));
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("AAAA-BBBB-CCCC-DDDD-EEEE-FFFF")]
+    public void Hello_keeps_the_pc_name_back_without_the_right_key(string? key)
+    {
+        var reply = _server.Send("GET", "/hello", key: key);
+
+        Assert.Equal(200, reply.Status);
+        Assert.Equal(JsonValueKind.Null, reply.Json.GetProperty("serverName").ValueKind);
+    }
+
+    [Fact]
+    public void Hello_gives_the_pc_name_with_the_key()
+    {
+        Assert.Equal(Environment.MachineName, _server.Get("/hello").Json.GetProperty("serverName").GetString());
+    }
+
     [Fact]
     public void Hello_carries_the_published_list_revision()
     {

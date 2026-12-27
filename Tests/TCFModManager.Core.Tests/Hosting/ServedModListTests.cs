@@ -86,6 +86,36 @@ public class ServedModListTests
         Assert.Equal(1, ServedModList.ReadFrom(path)!.Revision);
     }
 
+    [Theory]
+    [InlineData("1.5")]
+    [InlineData("99999999999")]
+    [InlineData("1e400")]
+    [InlineData("\"7\"")]
+    [InlineData("null")]
+    public void A_revision_that_cannot_be_read_is_left_out(string revision)
+    {
+        using var server = new HostDriver();
+        server.Publish(Minimal.Replace("\"revision\": 3", $"\"revision\": {revision}"));
+
+        var hello = server.Get("/hello");
+
+        Assert.Equal(200, hello.Status);
+        Assert.True(hello.Json.GetProperty("hasList").GetBoolean());
+        Assert.Equal("Mine", hello.Json.GetProperty("listName").GetString());
+        Assert.Equal(System.Text.Json.JsonValueKind.Null, hello.Json.GetProperty("listRevision").ValueKind);
+        Assert.Equal(200, server.Get("/list").Status);
+    }
+
+    [Fact]
+    public void A_list_with_no_name_and_a_bad_revision_is_not_published()
+    {
+        using var dir = new TempDirectory();
+        var path = dir.File(ServedModList.PreferredFileName);
+        File.WriteAllText(path, "{ \"list\": { \"revision\": 1.5, \"entries\": [] } }");
+
+        Assert.Null(ServedModList.ReadFrom(path));
+    }
+
     [Fact]
     public void A_republished_list_is_read_again()
     {

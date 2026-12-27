@@ -151,6 +151,7 @@ public class HostListenerTests : IAsyncLifetime
         await ShareAsync();
         using var http = new HttpClient(new HttpClientHandler { UseProxy = false, ServerCertificateCustomValidationCallback = (_, _, _, _) => true });
         http.DefaultRequestHeaders.Add(HostKey.HeaderName, HostKey.Current(_map));
+        http.DefaultRequestHeaders.ExpectContinue = true;
 
         using var response = await http.PostAsync($"https://127.0.0.1:{_app!.Port}/tcfservermap/report", new ByteArrayContent(new byte[ServerMapHost.MaxBodyBytes + 100]));
 
