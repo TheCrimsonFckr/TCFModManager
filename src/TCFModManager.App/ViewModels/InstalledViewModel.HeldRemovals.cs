@@ -131,6 +131,12 @@ public partial class InstalledViewModel
             // Off the UI thread: putting back a large mod copies a lot of files.
             var result = await Gated(InstallWork.Undo, latest.Name, () => Task.Run(() => AppServices.ModInstall.UndoRemovalBatch(installPath, latest.Folder)));
 
+            if (result.InstalledAgain is { } now)
+            {
+                StatusMessage = Text(Strings.Installed_UndoInstalledAgainFormat, latest.Name, now.Name, now.Version);
+                return;
+            }
+
             StatusMessage = !result.Ran
                 ? Strings.Installed_UndoNothing
                 : result.Blocked.Count == 0

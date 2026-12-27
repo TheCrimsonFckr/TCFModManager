@@ -22,6 +22,11 @@ public sealed partial class ModInstallService
         var batch = RemovedMods.BatchOf(installPath, folder);
         if (batch.Count == 0) return UndoRemoval(installPath, folder);
 
+        foreach (var (_, heldLog) in batch)
+        {
+            if (Refused(installPath, heldLog) is { } refused) return refused;
+        }
+
         var ran = false;
         var putBack = 0;
         var blocked = new List<string>();
@@ -51,6 +56,8 @@ public sealed partial class ModInstallService
         {
             return new UndoResult(false, 0, []);
         }
+
+        if (Refused(installPath, log) is { } refused) return refused;
 
         var blocked = new List<string>();
 
@@ -131,6 +138,33 @@ public sealed partial class ModInstallService
         if (blocked.Count == 0) RemovedMods.DeleteHeld(installPath, folder);
 
         return new UndoResult(true, back, blocked);
+    }
+
+    private UndoResult? Refused(string installPath, RemovalLog log)
+    {
+        if (InstalledAgain(installPath, log) is not { } now) return null;
+
+        AppLog.Info("Undo", $"{log.ModName}: not put back, {now.Name} {now.Version} was installed after it was removed");
+        return new UndoResult(false, 0, []) { InstalledAgain = now };
+    }
+
+    private InstalledModRecord? InstalledAgain(string installPath, RemovalLog log)
+    {
+        var manifest = manifestService.Load();
+
+        if (log.Record is { } removed)
+            return manifest.Find(removed.ModId, removed.IsAddon) is { } now && now.InstalledAt != removed.InstalledAt ? now : null;
+
+        var places = log.Entries
+            .Where(e => e.Outcome == RemovalOutcome.Moved)
+            .Select(e => DisabledModPaths.ToEnabledRelativePath(e.Path))
+            .ToList();
+
+        return manifest.Mods.FirstOrDefault(m =>
+            m.InstalledAt > log.RemovedAt
+            && InstallStamp.Matches(m.InstallPath, installPath)
+            && m.Files.Any(f => places.Any(p =>
+                string.Equals(f, p, StringComparison.OrdinalIgnoreCase) || f.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase))));
     }
 
     // A removal's moved files and folders, back from the holding folder into free paths. Returns how

@@ -8198,6 +8198,10 @@ The details are in the log:
     <value>There's nothing to undo - the removed files have been cleared.</value>
     <comment>Shown when Undo is pressed but the removal can no longer be undone.</comment>
   </data>
+  <data name="Installed_UndoInstalledAgainFormat" xml:space="preserve">
+    <value>{0} wasn't put back, because {1} {2} is installed now. Remove that first if you want the old one back.</value>
+    <comment>{0} what Undo was asked to put back, {1} the mod installed now, {2} its version. {0} and {1} are often the same name.</comment>
+  </data>
   <data name="Options_RemovedModsHeader" xml:space="preserve">
     <value>Keep removed mods</value>
     <comment>Options setting title.</comment>

@@ -107,8 +107,6 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     // cross a volume boundary and the whole app folder stays self-contained.
     public static string UpdateDirectory { get; } = Path.Combine(AppContext.BaseDirectory, ".tcfmmUpdate");
 
-    private static string PreV132UpdateDirectory => Path.Combine(AppContext.BaseDirectory, ".tcfmm-update");
-
     private static string AppDirectory => AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
 
     private static string PayloadDirectory => Path.Combine(UpdateDirectory, PayloadFolderName);
@@ -123,7 +121,6 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     public static void SweepAfterStartup()
     {
         Sweep(UpdateDirectory);
-        Sweep(PreV132UpdateDirectory);
     }
 
     private static void Sweep(string updateDirectory)

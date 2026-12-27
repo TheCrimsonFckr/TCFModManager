@@ -339,6 +339,92 @@ public class ResilienceRemovalTests : IDisposable
         Assert.False(Service().UndoRemoval(_install, removal.HoldingFolder!).Ran);
     }
 
+    [Theory]
+    [InlineData("2.0.0")]
+    [InlineData("1.0.0")]
+    public async Task Undo_IsRefusedWhenTheModIsInstalledAgain(string version)
+    {
+        var target = NewTarget();
+        await Install(target, "1.0.0", ("BepInEx/plugins/Mod/mod.dll", "v1"), ("BepInEx/plugins/Mod/old.dll", "old"));
+        var held = (await Service().UninstallAsync(_install, RecordOf(target), ConfigAction.Delete)).HoldingFolder!;
+        await Install(target, version, ("BepInEx/plugins/Mod/mod.dll", "again"), ("BepInEx/plugins/Mod/new.dll", "new"));
+
+        var undo = Service().UndoRemoval(_install, held);
+
+        Assert.False(undo.Ran);
+        Assert.Equal(target.Id, undo.InstalledAgain?.ModId);
+        Assert.Equal(version, RecordOf(target).Version);
+        Assert.Equal(["BepInEx/plugins/Mod/mod.dll", "BepInEx/plugins/Mod/new.dll"], RecordOf(target).Files.Order());
+        Assert.Equal("again", File.ReadAllText(Full("BepInEx/plugins/Mod/mod.dll")));
+        Assert.False(File.Exists(Full("BepInEx/plugins/Mod/old.dll")));
+
+        await Service().UninstallAsync(_install, RecordOf(target), ConfigAction.Delete);
+        Assert.Empty(Service().UndoRemoval(_install, held).Blocked);
+        Assert.Equal("v1", File.ReadAllText(Full("BepInEx/plugins/Mod/mod.dll")));
+        Assert.Equal("old", File.ReadAllText(Full("BepInEx/plugins/Mod/old.dll")));
+    }
+
+    [Fact]
+    public async Task Undo_OfAHandInstalledRemoval_IsRefusedWhenAnInstallTookItsFolder()
+    {
+        Write("BepInEx/plugins/Mod/mod.dll", "by hand");
+        Write("BepInEx/plugins/Mod/old.dll", "old");
+        var held = Service().RemoveHandInstalled([Full("BepInEx/plugins/Mod")], _install, "Mod")!;
+        var target = NewTarget();
+        await Install(target, "2.0.0", ("BepInEx/plugins/Mod/mod.dll", "v2"));
+
+        var undo = Service().UndoRemoval(_install, held);
+
+        Assert.False(undo.Ran);
+        Assert.Equal(target.Id, undo.InstalledAgain?.ModId);
+        Assert.False(File.Exists(Full("BepInEx/plugins/Mod/old.dll")));
+        Assert.True(Directory.Exists(held));
+    }
+
+    [Fact]
+    public async Task Undo_OfAModAndItsAddon_IsRefusedWholeWhenTheModIsInstalledAgain()
+    {
+        var mod = NewTarget();
+        var addon = NewTarget();
+        await Install(mod, "1.0.0", ("BepInEx/plugins/Mod/mod.dll", "v1"));
+        await Install(addon, "1.0.0", ("BepInEx/plugins/Addon/addon.dll", "addon"));
+        var batch = RemovalBatch.For("Mod");
+        await Service().UninstallAsync(_install, RecordOf(addon), ConfigAction.Delete, batch: batch);
+        var held = (await Service().UninstallAsync(_install, RecordOf(mod), ConfigAction.Delete, batch: batch)).HoldingFolder!;
+        await Install(mod, "2.0.0", ("BepInEx/plugins/Mod/mod.dll", "v2"));
+
+        var undo = Service().UndoRemovalBatch(_install, held);
+
+        Assert.False(undo.Ran);
+        Assert.Equal(mod.Id, undo.InstalledAgain?.ModId);
+        Assert.False(File.Exists(Full("BepInEx/plugins/Addon/addon.dll")));
+        Assert.Equal(2, RemovedMods.Undoable(_install).Count);
+    }
+
+    [Fact]
+    public async Task Undo_StillPutsBackARemovalThatOnlyPartlyWentThrough()
+    {
+        var target = NewTarget();
+        await Install(target, "1.0.0", ("BepInEx/plugins/Mod/mod.dll", "v1"), ("BepInEx/plugins/Mod/stuck.dll", "stuck"));
+        var before = RecordOf(target);
+        var held = (await Service().UninstallAsync(_install, before, ConfigAction.Delete)).HoldingFolder!;
+        Write("BepInEx/plugins/Mod/stuck.dll", "stuck");
+        File.Delete(Held(held, "BepInEx/plugins/Mod/stuck.dll"));
+        _manifest.Change(m => m.Mods.Add(new InstalledModRecord
+        {
+            ModId = before.ModId, IsAddon = before.IsAddon, Name = before.Name, VersionId = before.VersionId, Version = before.Version,
+            InstalledAt = before.InstalledAt, Files = ["BepInEx/plugins/Mod/stuck.dll"], Folders = before.Folders, Incomplete = true, InstallPath = before.InstallPath,
+        }));
+
+        var undo = Service().UndoRemoval(_install, held);
+
+        Assert.True(undo.Ran);
+        Assert.Null(undo.InstalledAgain);
+        Assert.Equal("v1", File.ReadAllText(Full("BepInEx/plugins/Mod/mod.dll")));
+        Assert.False(RecordOf(target).Incomplete);
+        Assert.Equal(2, RecordOf(target).Files.Count);
+    }
+
     // --- Chris's 2026-10-01 Windows test: a file the user added, several removals -----------------
 
     [Fact]

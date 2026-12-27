@@ -6559,6 +6559,9 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="Installed_UndoNothing" xml:space="preserve">
     <value>Non c'è niente da annullare - i file rimossi sono stati eliminati.</value>
   </data>
+  <data name="Installed_UndoInstalledAgainFormat" xml:space="preserve">
+    <value>{0} non è stato rimesso, perché ora è installato {1} {2}. Rimuovilo prima, se vuoi riavere quello vecchio.</value>
+  </data>
   <data name="Options_RemovedModsHeader" xml:space="preserve">
     <value>Conserva le mod rimosse</value>
   </data>

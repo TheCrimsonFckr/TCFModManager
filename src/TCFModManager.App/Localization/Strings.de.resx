@@ -6559,6 +6559,9 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="Installed_UndoNothing" xml:space="preserve">
     <value>Es gibt nichts rückgängig zu machen - die entfernten Dateien wurden gelöscht.</value>
   </data>
+  <data name="Installed_UndoInstalledAgainFormat" xml:space="preserve">
+    <value>{0} wurde nicht zurückgelegt, weil jetzt {1} {2} installiert ist. Entferne das zuerst, wenn du die alte Version zurückhaben willst.</value>
+  </data>
   <data name="Options_RemovedModsHeader" xml:space="preserve">
     <value>Entfernte Mods behalten</value>
   </data>

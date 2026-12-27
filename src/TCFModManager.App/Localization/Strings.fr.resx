@@ -6559,6 +6559,9 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="Installed_UndoNothing" xml:space="preserve">
     <value>Il n'y a rien à annuler - les fichiers supprimés ont été effacés.</value>
   </data>
+  <data name="Installed_UndoInstalledAgainFormat" xml:space="preserve">
+    <value>{0} n'a pas été remis en place, car {1} {2} est maintenant installé. Supprimez-le d'abord si vous voulez retrouver l'ancien.</value>
+  </data>
   <data name="Options_RemovedModsHeader" xml:space="preserve">
     <value>Conserver les mods supprimés</value>
   </data>

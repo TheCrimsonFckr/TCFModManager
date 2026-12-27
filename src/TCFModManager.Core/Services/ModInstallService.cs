@@ -266,7 +266,10 @@ public sealed record LeftoverFolder(string Folder, string FullPath, IReadOnlyLis
 
 // What Undo did: whether it ran at all, how many files and folders came back, and the paths it left in
 // the holding folder because something else now occupies them.
-public sealed record UndoResult(bool Ran, int PutBack, List<string> Blocked);
+public sealed record UndoResult(bool Ran, int PutBack, List<string> Blocked)
+{
+    public InstalledModRecord? InstalledAgain { get; init; }
+}
 
 // What to do with a mod's own config and user-data files when its files are being removed.
 public enum ConfigAction

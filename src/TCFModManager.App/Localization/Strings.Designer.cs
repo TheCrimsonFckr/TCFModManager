@@ -2279,6 +2279,7 @@ internal static class Strings
     internal static string Installed_UndoRemovalToolTip => LocalizationService.Get("Installed_UndoRemovalToolTip");
     internal static string Installed_UndoneFormat => LocalizationService.Get("Installed_UndoneFormat");
     internal static string Installed_UndoNothing => LocalizationService.Get("Installed_UndoNothing");
+    internal static string Installed_UndoInstalledAgainFormat => LocalizationService.Get("Installed_UndoInstalledAgainFormat");
     internal static string Options_RemovedModsHeader => LocalizationService.Get("Options_RemovedModsHeader");
     internal static string Options_RemovedModsHint => LocalizationService.Get("Options_RemovedModsHint");
     internal static string Options_RemovedModsDescription => LocalizationService.Get("Options_RemovedModsDescription");

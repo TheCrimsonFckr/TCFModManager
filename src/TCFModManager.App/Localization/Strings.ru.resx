@@ -6826,6 +6826,9 @@
   <data name="Installed_UndoNothing" xml:space="preserve">
     <value>Отменять нечего - удалённые файлы уже стёрты.</value>
   </data>
+  <data name="Installed_UndoInstalledAgainFormat" xml:space="preserve">
+    <value>{0} не возвращён, потому что сейчас установлен {1} {2}. Сначала удалите его, если хотите вернуть старый.</value>
+  </data>
   <data name="Options_RemovedModsHeader" xml:space="preserve">
     <value>Хранить удалённые моды</value>
   </data>
