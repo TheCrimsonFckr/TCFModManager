@@ -3,7 +3,9 @@ using System.Text.Json;
 
 namespace TCFModManager.Core.Services;
 
-public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = null, bool keepBackups = false, bool preserveDamaged = true)
+// skipUnknown leaves out a value this version can't read instead of counting the whole file as damaged.
+public sealed class JsonFile<T>(
+    string path, JsonSerializerOptions? options = null, bool keepBackups = false, bool preserveDamaged = true, bool skipUnknown = false)
     where T : class
 {
     public string FilePath => path;
@@ -42,7 +44,7 @@ public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = nu
         catch (JsonException)
         {
             value = null;
-            return false;
+            return skipUnknown && JsonSalvage.TryRead(json, options, Path.GetFileName(path), out value);
         }
     }
 

@@ -5,10 +5,10 @@ namespace TCFModManager.Core.Services;
 // 
 // Loads/saves AppSettings as JSON under &lt;app folder&gt;\Data\settings.json (see AppPaths).
 // 
-public sealed class SettingsService
+public sealed class SettingsService(string? filePath = null)
 {
     private readonly JsonFile<AppSettings> _file =
-        new(Path.Combine(AppPaths.DataDirectory, "settings.json"), JsonFileOptions.Indented, keepBackups: true);
+        new(filePath ?? Path.Combine(AppPaths.DataDirectory, "settings.json"), JsonFileOptions.Indented, keepBackups: true, skipUnknown: true);
 
     public AppSettings Load() => _file.Read() ?? new AppSettings();
 
