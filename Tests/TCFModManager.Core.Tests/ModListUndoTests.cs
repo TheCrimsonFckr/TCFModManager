@@ -5,7 +5,7 @@ using Xunit;
 namespace TCFModManager.Core.Tests;
 
 //
-// OPEN-103 S8 (R4): Undo last apply turns off what a list that only adds had added, and nothing else.
+// OPEN-103 S8 (R4, R9): Undo last apply turns off what the list added, and nothing installed since.
 //
 public class ModListUndoTests : IDisposable
 {
@@ -96,6 +96,7 @@ public class ModListUndoTests : IDisposable
     [InlineData(ModListPolicy.Additive, ModListOrigin.Imported)]
     [InlineData(ModListPolicy.Additive, ModListOrigin.Server)]
     [InlineData(ModListPolicy.Exclusive, ModListOrigin.Server)]
+    [InlineData(ModListPolicy.Exclusive, ModListOrigin.Local)]
     public async Task AModInstalledAfterTheApplyStaysOn(ModListPolicy policy, ModListOrigin origin)
     {
         var undo = await UndoPointAfter(List(policy, origin, Entry("New", 5)), []);
@@ -179,14 +180,25 @@ public class ModListUndoTests : IDisposable
     }
 
     [Fact]
-    public async Task AnOwnExclusiveListStillGoesBackToExactlyWhatWasThere()
+    public async Task WhatAnExclusiveListTurnedOffComesBack()
     {
         var undo = await UndoPointAfter(
             List(ModListPolicy.Exclusive, ModListOrigin.Local, Entry("New", 5)), [Mod("Had", 6)]);
 
         var plan = ModListPlanner.Build(undo, [Mod("New", 5), Mod("Had", 6, disabled: true), Mod("Mine", 7)]);
 
-        Assert.Equal(["Mine", "New"], Names(plan.Disable));
+        Assert.Equal(["New"], Names(plan.Disable));
+        Assert.Equal(["Had"], Names(plan.Enable));
+    }
+
+    [Fact]
+    public void AnUndoPointFromAnOlderBuildWorksAsItDid()
+    {
+        var undo = ModListCapture.Build("Fika night", [Mod("Had", 6)], At, policy: ModListPolicy.Exclusive, isSnapshot: true);
+
+        var plan = ModListPlanner.Build(undo, [Mod("New", 5), Mod("Had", 6, disabled: true)]);
+
+        Assert.Equal(["New"], Names(plan.Disable));
         Assert.Equal(["Had"], Names(plan.Enable));
     }
 }

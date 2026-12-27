@@ -162,7 +162,7 @@ public static class ModListApplier
                 timestamp ?? DateTimeOffset.UtcNow,
                 options.SnapshotVersions,
                 options.SptVersion,
-                plan.OnlyAdds ? ModListPolicy.Additive : ModListPolicy.Exclusive,
+                ModListPolicy.Additive,
                 isSnapshot: true,
                 addonVersions: options.SnapshotAddonVersions,
                 added: added);
