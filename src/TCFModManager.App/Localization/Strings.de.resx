@@ -13240,6 +13240,9 @@ Klicken, um sie anzuzeigen.</value>
   <data name="Installed_RefusedBySptFormat" xml:space="preserve">
     <value>SPT {0} lädt diesen Mod nicht und lädt dann gar keine Server-Mods. Aktualisiere, deaktiviere oder entferne ihn.</value>
   </data>
+  <data name="Installed_RefusedBySptRedownloadFormat" xml:space="preserve">
+    <value>SPT {0} lädt diesen Mod nicht und lädt dann gar keine Server-Mods. Auf sp-mod gibt es eine Datei dieser Version für SPT {0}. Klicke unter „{1}“ auf „{2}“, oder deaktiviere oder entferne den Mod.</value>
+  </data>
   <data name="Play_RefusedBySptHint" xml:space="preserve">
     <value>Solange einer davon aktiviert ist, startet SPT ohne Server-Mods.</value>
   </data>

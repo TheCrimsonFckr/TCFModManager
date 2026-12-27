@@ -4413,6 +4413,7 @@ internal static class Strings
     internal static string Installed_RefusedBySptCount(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_RefusedBySptCount", count, values);
     internal static string Installed_RefusedBySptFormat => LocalizationService.Get("Installed_RefusedBySptFormat");
+    internal static string Installed_RefusedBySptRedownloadFormat => LocalizationService.Get("Installed_RefusedBySptRedownloadFormat");
     internal static string Play_RefusedBySptHint => LocalizationService.Get("Play_RefusedBySptHint");
     internal static string ModStatus_RefusedBySpt => LocalizationService.Get("ModStatus_RefusedBySpt");
     internal static string Play_ProfileLabel => LocalizationService.Get("Play_ProfileLabel");

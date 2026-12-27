@@ -76,6 +76,9 @@ public sealed class ModCacheService(SpModApiClient spModApi)
             failures = 0;
 
             var fresh = result.Data.Where(m => seen.Add(m.Id)).ToList();
+            foreach (var version in fresh.SelectMany(m => m.Versions ?? []))
+                if (version.Builds is not { Count: > 1 }) version.Builds = null;
+
             var kept = updatedBetween is null ? fresh.Where(StillRunsOnASupportedRelease).ToList() : fresh;
             dropped += fresh.Count - kept.Count;
             all.AddRange(kept);

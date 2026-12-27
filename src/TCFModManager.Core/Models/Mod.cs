@@ -60,4 +60,7 @@ public sealed class ModVersionSummary
     // sp-mod's fika_compatibility for this release: "compatible", "incompatible" or "unknown". Null
     // in a catalog cache written before OPEN-13 - read as unknown.
     public string? FikaCompatibility { get; set; }
+
+    // Kept only for a release with more than one file.
+    public List<ModVersionBuild>? Builds { get; set; }
 }

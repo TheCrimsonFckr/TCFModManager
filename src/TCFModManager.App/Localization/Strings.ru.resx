@@ -13794,6 +13794,9 @@
   <data name="Installed_RefusedBySptFormat" xml:space="preserve">
     <value>SPT {0} не загружает этот мод, и тогда не загружает ни одного серверного мода. Обновите, отключите или удалите его.</value>
   </data>
+  <data name="Installed_RefusedBySptRedownloadFormat" xml:space="preserve">
+    <value>SPT {0} не загружает этот мод, и тогда не загружает ни одного серверного мода. На sp-mod есть файл этой версии для SPT {0}. Нажмите «{2}» в разделе «{1}» либо отключите или удалите мод.</value>
+  </data>
   <data name="Play_RefusedBySptHint" xml:space="preserve">
     <value>Пока включён хотя бы один из них, SPT запускается без серверных модов.</value>
   </data>

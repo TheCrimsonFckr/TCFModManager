@@ -179,7 +179,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
     }
 
     private static string ReleasesOf(Mod mod) =>
-        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}"));
+        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{v.Builds?.Count}"));
 
     private async Task<List<Mod>> LoadAsync(CancellationToken ct)
     {

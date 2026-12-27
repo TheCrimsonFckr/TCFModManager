@@ -127,4 +127,50 @@ public class SptBuildsTests
         Assert.Same(single, SptBuilds.For(single, "5.0.0"));
         Assert.Same(none, SptBuilds.For(none, "5.0.0"));
     }
+
+    private static List<ModVersionSummary> Published(params (string Version, string[] Constraints)[] versions) =>
+    [
+        .. versions.Select(v => new ModVersionSummary
+        {
+            Version = v.Version,
+            SptVersionConstraint = string.Join(" || ", v.Constraints),
+            Builds = [.. v.Constraints.Select((c, i) => new ModVersionBuild { Id = i + 1, Link = $"https://example.test/{i}", SptVersionConstraint = c })],
+        }),
+    ];
+
+    [Theory]
+    [InlineData("4.0.4", "4.1.7", true)]
+    [InlineData("4.0.4.0", "4.1.7", true)]
+    [InlineData("4.0.4", "5.0.0", true)]
+    [InlineData("4.0.4", "4.1.2", false)]
+    [InlineData("4.0.4", null, false)]
+    [InlineData("4.0.3", "5.0.0", false)]
+    [InlineData("9.9.9", "5.0.0", false)]
+    [InlineData(null, "5.0.0", false)]
+    public void SaysWhetherTheInstalledReleaseHasAFileForTheSpt(string? installed, string? spt, bool expected) =>
+        Assert.Equal(expected, SptBuilds.HasFileFor(installed, Published(("4.0.4", ["5.0.0", "~4.1.3"]), ("4.0.3", ["5.0.0"])), spt));
+
+    [Fact]
+    public void SaysNoWithoutACatalogRelease() => Assert.False(SptBuilds.HasFileFor("1.0.0", null, "5.0.0"));
+
+    [Fact]
+    public async Task TheCatalogKeepsBuildsOnlyForSeveralFiles()
+    {
+        const string mods = """
+            {"success":true,"data":[{"id":2930,"name":"ECOTI","versions":[
+            {"id":18418,"version":"4.0.4","spt_version_constraint":"5.0.0 || ~4.1.3","builds":[
+            {"id":33738,"link":"https://example.test/33738","spt_version_constraint":"5.0.0"},
+            {"id":33739,"link":"https://example.test/33739","spt_version_constraint":"~4.1.3"}]},
+            {"id":18153,"version":"4.0.3","spt_version_constraint":"5.0.0","builds":[
+            {"id":33403,"link":"https://example.test/33403","spt_version_constraint":"5.0.0"}]}]}],
+            "links":{},"meta":{"current_page":1,"last_page":1,"per_page":50,"total":1}}
+            """;
+        using var client = new SpModApiClient(new HttpClient(new FakeHttpMessageHandler(HttpStatusCode.OK, mods)));
+
+        var versions = (await new ModCacheService(client).FetchAllAsync()).Single().Versions!;
+
+        Assert.Equal([33738, 33739], versions[0].Builds!.Select(b => b.Id));
+        Assert.Null(versions[1].Builds);
+        Assert.True(SptBuilds.HasFileFor("4.0.4", versions, "4.1.7"));
+    }
 }

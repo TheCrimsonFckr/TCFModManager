@@ -550,6 +550,7 @@ public sealed partial class InstalledModCardViewModel
             InstalledSptVersion = installedSptVersion,
             IsFikaIncompatible = fikaIncompatible,
             RefusedBySpt = IsRefusedBySpt(entries, installedSptVersion),
+            HasFileForSpt = !versionUndetermined && SptBuilds.HasFileFor(installedVersion, match?.Versions, installedSptVersion),
             IsReleaseFikaIncompatible = FikaInstall.IsIncompatible(installedReleaseFika),
             IsReleaseFikaUnknown = match is not null && FikaInstall.IsUnknown(installedReleaseFika),
             // Client's folder/package name wins when client and server disagree.

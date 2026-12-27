@@ -185,7 +185,14 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     //
     public bool RefusedBySpt { get; init; }
 
-    public string? RefusedBySptNote => RefusedBySpt ? Text(Strings.Installed_RefusedBySptFormat, InstalledSptVersion) : null;
+    // sp-mod has the installed version as several files, one of them for this SPT.
+    public bool HasFileForSpt { get; init; }
+
+    public string? RefusedBySptNote => !RefusedBySpt
+        ? null
+        : HasFileForSpt && UpdateAvailable != true
+            ? Text(Strings.Installed_RefusedBySptRedownloadFormat, InstalledSptVersion, Strings.Installed_DetailsAndVersions, Strings.ModUpdate_Redownload)
+            : Text(Strings.Installed_RefusedBySptFormat, InstalledSptVersion);
 
     // The Not for this SPT filter (D5) - any reason, unless dismissed.
     public bool IsNotForThisSpt => IsSptWarningShown || RefusedBySpt;

@@ -13240,6 +13240,9 @@ Fai clic per mostrarle.</value>
   <data name="Installed_RefusedBySptFormat" xml:space="preserve">
     <value>SPT {0} non carica questa mod, e allora non carica nessuna mod server. Aggiornala, disattivala o rimuovila.</value>
   </data>
+  <data name="Installed_RefusedBySptRedownloadFormat" xml:space="preserve">
+    <value>SPT {0} non carica questa mod, e allora non carica nessuna mod server. Su sp-mod c'è un file di questa versione per SPT {0}. Premi "{2}" in "{1}", oppure disattiva o rimuovi la mod.</value>
+  </data>
   <data name="Play_RefusedBySptHint" xml:space="preserve">
     <value>Finché una di queste è attiva, SPT si avvia senza mod server.</value>
   </data>
