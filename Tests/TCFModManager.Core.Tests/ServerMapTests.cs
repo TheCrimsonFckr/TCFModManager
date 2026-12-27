@@ -925,8 +925,6 @@ public class ServerMapConfigFolderTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "smcfg-" + Guid.NewGuid().ToString("N"));
 
-    private const string Key = "D7SM-YSW3-PQJV-KM5W-CQQF-VHD5";
-
     public void Dispose()
     {
         try

@@ -423,7 +423,7 @@ public static class ListConfigApplier
             foreach (var (key, value) in hostValues) toSet[key] = value;
         }
 
-        var (text, missing) = isCfg ? SetCfg(TextOf(startFrom), toSet, file) : SetJson(startFrom, toSet);
+        var (text, missing) = isCfg ? SetCfg(TextOf(startFrom), toSet) : SetJson(startFrom, toSet);
 
         if (text is null)
         {
@@ -511,7 +511,7 @@ public static class ListConfigApplier
                 .ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.Ordinal)
             : JsonConfigMerge.Values(Encoding.UTF8.GetBytes(text));
 
-    private static (string? Text, List<string> Missing) SetCfg(string text, IReadOnlyDictionary<string, string> values, ListConfigFile file)
+    private static (string? Text, List<string> Missing) SetCfg(string text, IReadOnlyDictionary<string, string> values)
     {
         var parsed = BepInExConfigFile.Parse(text);
         var missing = new List<string>();

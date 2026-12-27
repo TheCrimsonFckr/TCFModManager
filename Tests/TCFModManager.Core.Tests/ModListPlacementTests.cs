@@ -344,7 +344,7 @@ public class ModListPlacementTests
     {
         var variants = Mod(2010, "Definitive Weapon Variants", ServerAndClient, "definitiveweaponvariants", "DefinitiveWeaponVariants");
 
-        Assert.Empty(ModListPlacement.Check(new PlacementFacts
+        Assert.DoesNotContain(ModListPlacement.Check(new PlacementFacts
         {
             Entries = [variants],
             Halves = new Dictionary<ModListEntry, PlacementHalves> { [variants] = new(true, true, ShipsItems: true) },
@@ -352,7 +352,7 @@ public class ModListPlacementTests
             {
                 [variants] = HeadlessAdviceReader.Read("<p>Project Fika : The server-side part has been tested and is working.</p><p>The client-side part, added in v5.0, should work as well.</p><p>Just install it on all players\u2019 computers, except the headless client</p>"),
             },
-        }).Where(f => f.Rule == PlacementRule.BotsCarryItems));
+        }), f => f.Rule == PlacementRule.BotsCarryItems);
     }
 
     [Fact]
