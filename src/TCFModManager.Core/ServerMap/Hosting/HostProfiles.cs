@@ -8,7 +8,7 @@ public static partial class HostProfiles
 {
     public static bool IsProfileId(string? id) => id is not null && ProfileId().IsMatch(id);
 
-    [GeneratedRegex("^[0-9a-fA-F]{24}$")]
+    [GeneratedRegex(@"^[0-9a-fA-F]{24}\z")]
     private static partial Regex ProfileId();
 
     public static DateTime? CreatedUtc(string directory, string id)

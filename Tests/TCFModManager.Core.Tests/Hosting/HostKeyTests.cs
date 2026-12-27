@@ -81,4 +81,84 @@ public class HostKeyTests
         Assert.NotEqual(a, b);
         Assert.True(File.Exists(second.File(HostKey.FileName)));
     }
+
+    // ---- a key file that can't be read (OPEN-103 S19) ----
+
+    // Open and unshared on Windows; without read permission elsewhere.
+    private sealed class Unreadable : IDisposable
+    {
+        private readonly FileStream? _open;
+        private readonly string _file;
+
+        public Unreadable(string file)
+        {
+            _file = file;
+            if (OperatingSystem.IsWindows()) _open = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+            else File.SetUnixFileMode(file, UnixFileMode.UserWrite);
+        }
+
+        public void Dispose()
+        {
+            _open?.Dispose();
+            if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(_file, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        }
+    }
+
+    [Fact]
+    public void A_key_file_that_cannot_be_read_is_not_replaced()
+    {
+        using var dir = new TempDirectory();
+        var file = dir.File(HostKey.FileName);
+        File.WriteAllText(file, "HAND-EDOU-TKEY");
+
+        using (new Unreadable(file)) Assert.Equal("", HostKey.Current(dir.Path));
+
+        Assert.Equal("HAND-EDOU-TKEY", File.ReadAllText(file));
+        Assert.Equal("HAND-EDOU-TKEY", HostKey.Current(dir.Path));
+    }
+
+    [Fact]
+    public void Another_folders_key_is_not_used_for_one_that_cannot_be_read()
+    {
+        using var first = new TempDirectory();
+        using var second = new TempDirectory();
+        HostKey.Current(first.Path);
+        File.WriteAllText(second.File(HostKey.FileName), "HAND-EDOU-TKEY");
+
+        using (new Unreadable(second.File(HostKey.FileName))) Assert.Equal("", HostKey.Current(second.Path));
+    }
+
+    [Fact]
+    public void An_empty_key_file_still_gets_a_new_key()
+    {
+        using var dir = new TempDirectory();
+        File.WriteAllText(dir.File(HostKey.FileName), "  \n");
+
+        var key = HostKey.Current(dir.Path);
+
+        Assert.Equal(29, key.Length);
+        Assert.Equal(key, File.ReadAllText(dir.File(HostKey.FileName)).Trim());
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("---")]
+    [InlineData("AAAA")]
+    public void With_no_key_nothing_is_accepted(string presented) => Assert.False(HostKey.Verify("", presented));
+
+    [Fact]
+    public void While_the_key_cannot_be_read_only_hello_is_answered()
+    {
+        using var dir = new TempDirectory();
+        File.WriteAllText(dir.File(HostKey.FileName), "HAND-EDOU-TKEY");
+
+        using (new Unreadable(dir.File(HostKey.FileName)))
+        {
+            using var host = new ServerMapHost(dir.Path, dir.Path);
+            int Status(string route) => host.Handle(new HostRequest("GET", ServerMapHost.RoutePrefix + route, "",
+                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { [HostKey.HeaderName] = "---" }, [], System.Net.IPAddress.Loopback)).StatusCode;
+
+            Assert.Equal((200, 401), (Status("/hello"), Status("/list")));
+        }
+    }
 }

@@ -2215,6 +2215,9 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>The server answered the first time and then stopped, so the list wasn't fetched.</value>
   </data>
+  <data name="ServerMap_ListTooLarge" xml:space="preserve">
+    <value>The server sent a list that's too big, so it wasn't read.</value>
+  </data>
   <data name="ServerMap_ListCertificateRejected" xml:space="preserve">
     <value>The list wasn't fetched - the server's certificate is not the one this app recorded.</value>
   </data>
@@ -10194,6 +10197,9 @@ See Dependencies and Conflicts.</value>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>The server doesn't have this profile any more. Pick another.</value>
+  </data>
+  <data name="Play_DirectBadProfileId" xml:space="preserve">
+    <value>The server gave this profile an id SPT doesn't use, so the game wasn't started.</value>
   </data>
   <data name="Play_DirectWipeRefused" xml:space="preserve">
     <value>The server refused the wipe - its config doesn't allow wiping profiles. Nothing was started.</value>

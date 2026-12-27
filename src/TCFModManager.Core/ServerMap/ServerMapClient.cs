@@ -47,6 +47,13 @@ public sealed class ServerMapClient : IDisposable
 
     private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(6);
 
+    // The most of an answer that is read, by route.
+    private const int MaxHelloBytes = 64 * 1024;
+
+    private const int MaxAnswerBytes = 16 * 1024 * 1024;
+
+    private const int MaxProfileBytes = 128 * 1024 * 1024;
+
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
     // Endpoints whose host answers on its app's port rather than SPT's.
@@ -57,6 +64,8 @@ public sealed class ServerMapClient : IDisposable
     private readonly PinRecorder _pin;
     private readonly Uri _sptUri;
     private readonly Uri? _appUri;
+    private readonly TimeSpan _timeout;
+    private bool _keyGiven;
 
     private ServerMapClient(ServerMapEndpoint endpoint, HttpMessageHandler handler, Uri baseUri, TimeSpan timeout,
         PinRecorder pin, bool findsApp)
@@ -65,18 +74,25 @@ public sealed class ServerMapClient : IDisposable
         _pin = pin;
         _sptUri = baseUri;
         _appUri = findsApp && endpoint.TryGetSharingUri(out var appUri) ? appUri : null;
+        _timeout = timeout;
         _http = new HttpClient(handler) { Timeout = timeout };
+        _pin.Expected = endpoint.PinnedThumbprint;
 
-        //
-        // Set once, as a default header, rather than per request: every route except the handshake
-        // needs it, and a route added later that forgot to attach it would fail in a way that looks
-        // like a server problem. /hello answers without it, but keeps the PC's name back.
-        //
-        if (endpoint.HasKey)
-        {
-            _http.DefaultRequestHeaders.TryAddWithoutValidation(
-                ServerMapEndpoint.KeyHeaderName, endpoint.SharedKey!.Trim());
-        }
+        if (!string.IsNullOrWhiteSpace(endpoint.PinnedThumbprint)) GiveKey();
+    }
+
+    //
+    // Set once, as a default header, rather than per request: every route except the handshake
+    // needs it, and a route added later that forgot to attach it would fail in a way that looks
+    // like a server problem. A server with no pinned certificate gets it only after it has answered
+    // /hello, and only on that certificate.
+    //
+    private void GiveKey()
+    {
+        if (_keyGiven || !_endpoint.HasKey) return;
+
+        _http.DefaultRequestHeaders.TryAddWithoutValidation(ServerMapEndpoint.KeyHeaderName, _endpoint.SharedKey!.Trim());
+        _keyGiven = true;
     }
 
     //
@@ -103,7 +119,8 @@ public sealed class ServerMapClient : IDisposable
             ServerCertificateCustomValidationCallback = (_, certificate, _, _) =>
             {
                 pin.Presented = certificate is null ? null : ServerCertificatePin.Thumbprint(certificate);
-                pin.Verdict = ServerCertificatePin.Decide(endpoint.PinnedThumbprint, pin.Presented);
+                pin.LastPresented = pin.Presented;
+                pin.Verdict = ServerCertificatePin.Decide(pin.Expected, pin.Presented);
 
                 return ServerCertificatePin.Accepts(pin.Verdict);
             },
@@ -139,7 +156,7 @@ public sealed class ServerMapClient : IDisposable
 
     private async Task FindRouteAsync(CancellationToken cancellationToken)
     {
-        if (!KnowsRoute) await HelloAsync(cancellationToken).ConfigureAwait(false);
+        if (!KnowsRoute || (_endpoint.HasKey && !_keyGiven)) await HelloAsync(cancellationToken).ConfigureAwait(false);
     }
 
     //
@@ -147,6 +164,24 @@ public sealed class ServerMapClient : IDisposable
     // revision it carries is what avoids fetching a list that has not changed.
     //
     public async Task<ServerHelloProbe> HelloAsync(CancellationToken cancellationToken = default)
+    {
+        var probe = await LookAsync(cancellationToken).ConfigureAwait(false);
+        if (!probe.Found || !_endpoint.HasKey || _keyGiven) return probe;
+
+        _pin.Expected = probe.ActualThumbprint ?? _pin.LastPresented;
+        GiveKey();
+
+        // The host gives its PC's name only with the key.
+        if (probe.Hello!.ServerName is null)
+        {
+            var named = await HelloAtAsync(Url("/"), cancellationToken).ConfigureAwait(false);
+            probe.Hello.ServerName = named.Hello?.ServerName;
+        }
+
+        return probe;
+    }
+
+    private async Task<ServerHelloProbe> LookAsync(CancellationToken cancellationToken)
     {
         if (_appUri is null) return await HelloAtAsync(_sptUri, cancellationToken).ConfigureAwait(false);
 
@@ -187,9 +222,8 @@ public sealed class ServerMapClient : IDisposable
 
         try
         {
-            using var response = await _http
-                .GetAsync(new Uri(baseUri, HelloPath), HttpCompletionOption.ResponseContentRead, cancellationToken)
-                .ConfigureAwait(false);
+            using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(baseUri, HelloPath));
+            using var response = await ReadAsync(request, MaxHelloBytes, cancellationToken).ConfigureAwait(false);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -233,6 +267,10 @@ public sealed class ServerMapClient : IDisposable
                 StatusCode = (int)response.StatusCode,
             };
         }
+        catch (HttpRequestException ex) when (IsTooLarge(ex))
+        {
+            return Fail(ServerMapProblem.NotServerMap, error: ex);
+        }
         catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
             //
@@ -266,9 +304,8 @@ public sealed class ServerMapClient : IDisposable
 
         try
         {
-            using var response = await _http
-                .GetAsync(Url(ListPath), HttpCompletionOption.ResponseContentRead, cancellationToken)
-                .ConfigureAwait(false);
+            using var request = new HttpRequestMessage(HttpMethod.Get, Url(ListPath));
+            using var response = await ReadAsync(request, MaxAnswerBytes, cancellationToken).ConfigureAwait(false);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -326,6 +363,10 @@ public sealed class ServerMapClient : IDisposable
                 List = import.List,
                 StatusCode = (int)response.StatusCode,
             };
+        }
+        catch (HttpRequestException ex) when (IsTooLarge(ex))
+        {
+            return new ServerMapListResult { Endpoint = _endpoint, Problem = ServerMapProblem.TooLarge, Error = ex };
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
@@ -604,9 +645,8 @@ public sealed class ServerMapClient : IDisposable
             if (json is not null) request.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
             if (!string.IsNullOrWhiteSpace(clientId)) request.Headers.TryAddWithoutValidation(ClientHeaderName, clientId);
 
-            using var response = await _http
-                .SendAsync(request, HttpCompletionOption.ResponseContentRead, cancellationToken)
-                .ConfigureAwait(false);
+            var limit = path.StartsWith(ProfilePath + "?", StringComparison.Ordinal) ? MaxProfileBytes : MaxAnswerBytes;
+            using var response = await ReadAsync(request, limit, cancellationToken).ConfigureAwait(false);
 
             var status = (int)response.StatusCode;
 
@@ -637,6 +677,10 @@ public sealed class ServerMapClient : IDisposable
             // only the HttpClient's own timeout, which arrives without the caller's token, is.
             throw;
         }
+        catch (HttpRequestException ex) when (IsTooLarge(ex))
+        {
+            return (ServerMapProblem.TooLarge, null, null, ex);
+        }
         catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
             return (_pin.Verdict == PinVerdict.Mismatch ? ServerMapProblem.CertificateRejected : ServerMapProblem.Unreachable,
@@ -652,6 +696,27 @@ public sealed class ServerMapClient : IDisposable
     // A LAN-only server refuses with a 403 carrying "reason": "lanOnly". Read from the body because
     // the status alone is the same one a rejected key gets, and the two need different sentences.
     //
+    // The whole answer, up to limit bytes, inside the timeout: HttpClient's own ends with the headers here.
+    private async Task<HttpResponseMessage> ReadAsync(HttpRequestMessage request, int limit, CancellationToken cancellationToken)
+    {
+        using var timed = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timed.CancelAfter(_timeout);
+
+        var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timed.Token).ConfigureAwait(false);
+        try
+        {
+            await response.Content.LoadIntoBufferAsync(limit, timed.Token).ConfigureAwait(false);
+            return response;
+        }
+        catch
+        {
+            response.Dispose();
+            throw;
+        }
+    }
+
+    private static bool IsTooLarge(HttpRequestException ex) => ex.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded;
+
     private static async Task<bool> IsLanOnlyRefusalAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {
         if (response.StatusCode != System.Net.HttpStatusCode.Forbidden) return false;
@@ -686,7 +751,7 @@ public sealed class ServerMapClient : IDisposable
             Endpoint = _endpoint,
             Problem = problem,
             ActualThumbprint = _pin.Presented,
-            ExpectedThumbprint = _endpoint.PinnedThumbprint,
+            ExpectedThumbprint = _pin.Expected,
             ServerProtocol = serverProtocol,
             StatusCode = statusCode,
             Error = error,
@@ -702,7 +767,13 @@ public sealed class ServerMapClient : IDisposable
 //
 internal sealed class PinRecorder
 {
+    // What the next certificate has to be; null takes any.
+    public string? Expected { get; set; }
+
     public string? Presented { get; set; }
+
+    // Kept over Reset: a request on a connection already open presents none.
+    public string? LastPresented { get; set; }
 
     public PinVerdict Verdict { get; set; } = PinVerdict.NoCertificate;
 

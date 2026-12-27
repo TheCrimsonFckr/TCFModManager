@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using TCFModManager.Core.ServerMap.Hosting;
 
 namespace TCFModManager.Core.Services;
 
@@ -50,6 +51,9 @@ public enum DirectLaunchProblem
 
     // The server has no profile by that name (it was removed meanwhile).
     NoSuchProfile,
+
+    // The profile's id isn't one SPT makes, so it isn't put on the game's command line.
+    BadProfileId,
 
     // The server refused the wipe (its config forbids wiping).
     WipeRefused,
@@ -263,6 +267,12 @@ public sealed partial class SptDirectLaunch(string gameRoot, string serverRoot, 
     {
         var exe = Path.Combine(GameRoot, GameExe);
         if (!File.Exists(exe)) return new DirectLaunchResult { Problem = DirectLaunchProblem.NoGameExe };
+
+        if (!HostProfiles.IsProfileId(profile.ProfileId))
+        {
+            AppLog.Warn("DirectLaunch", $"{profile.Username} has the id \"{profile.ProfileId}\", which isn't one SPT makes - not started");
+            return new DirectLaunchResult { Problem = DirectLaunchProblem.BadProfileId };
+        }
 
         try
         {

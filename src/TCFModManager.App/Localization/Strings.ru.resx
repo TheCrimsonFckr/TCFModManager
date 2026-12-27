@@ -4681,6 +4681,9 @@
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Сервер ответил в первый раз и затем замолчал, поэтому список не получен.</value>
   </data>
+  <data name="ServerMap_ListTooLarge" xml:space="preserve">
+    <value>Сервер прислал слишком большой список, поэтому он не прочитан.</value>
+  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Сервер прислал список, который приложение не смогло прочитать - {0}.</value>
   </data>
@@ -8398,6 +8401,9 @@
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>На сервере больше нет этого профиля. Выберите другой.</value>
+  </data>
+  <data name="Play_DirectBadProfileId" xml:space="preserve">
+    <value>Сервер указал для этого профиля ID, который SPT не использует, поэтому игра не запущена.</value>
   </data>
   <data name="Play_DirectWipeRefused" xml:space="preserve">
     <value>Сервер отказал в сбросе - его конфигурация не разрешает сбрасывать профили. Ничего не запущено.</value>

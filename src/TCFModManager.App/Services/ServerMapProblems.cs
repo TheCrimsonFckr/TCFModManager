@@ -118,6 +118,8 @@ public static class ServerMapProblems
 
         ServerMapProblem.ListUnreadable => Format(Strings.ServerMap_ListUnreadableFormat, result.ParseError),
 
+        ServerMapProblem.TooLarge => Strings.ServerMap_ListTooLarge,
+
         ServerMapProblem.Unreachable => Strings.ServerMap_ListFetchDropped,
 
         ServerMapProblem.CertificateRejected => Strings.ServerMap_ListCertificateRejected,

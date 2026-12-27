@@ -632,6 +632,7 @@ internal static class Strings
     internal static string ServerMap_NotConnected => LocalizationService.Get("ServerMap_NotConnected");
     internal static string ServerMap_ListUnreadableFormat => LocalizationService.Get("ServerMap_ListUnreadableFormat");
     internal static string ServerMap_ListFetchDropped => LocalizationService.Get("ServerMap_ListFetchDropped");
+    internal static string ServerMap_ListTooLarge => LocalizationService.Get("ServerMap_ListTooLarge");
     internal static string ServerMap_ListCertificateRejected => LocalizationService.Get("ServerMap_ListCertificateRejected");
     internal static string ServerMap_ListFailed => LocalizationService.Get("ServerMap_ListFailed");
     internal static string ServerMap_ListFailedReasonFormat => LocalizationService.Get("ServerMap_ListFailedReasonFormat");
@@ -2815,6 +2816,7 @@ internal static class Strings
     internal static string Play_DirectNoCoreDllFormat => LocalizationService.Get("Play_DirectNoCoreDllFormat");
     internal static string Play_DirectVersionMismatchFormat => LocalizationService.Get("Play_DirectVersionMismatchFormat");
     internal static string Play_DirectNoSuchProfile => LocalizationService.Get("Play_DirectNoSuchProfile");
+    internal static string Play_DirectBadProfileId => LocalizationService.Get("Play_DirectBadProfileId");
     internal static string Play_DirectWipeRefused => LocalizationService.Get("Play_DirectWipeRefused");
     internal static string Play_DirectProfileInvalid => LocalizationService.Get("Play_DirectProfileInvalid");
     internal static string Play_DirectProfileUnreadable => LocalizationService.Get("Play_DirectProfileUnreadable");

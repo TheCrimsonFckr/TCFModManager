@@ -4492,6 +4492,9 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Le serveur a répondu la première fois puis s'est arrêté, donc la liste n'a pas été récupérée.</value>
   </data>
+  <data name="ServerMap_ListTooLarge" xml:space="preserve">
+    <value>Le serveur a envoyé une liste trop volumineuse, elle n'a donc pas été lue.</value>
+  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Le serveur a envoyé une liste que cette app n'a pas pu lire - {0}.</value>
   </data>
@@ -8059,6 +8062,9 @@ Voir Dépendances et conflits.</value>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>Le serveur n'a plus ce profil. Choisissez-en un autre.</value>
+  </data>
+  <data name="Play_DirectBadProfileId" xml:space="preserve">
+    <value>Le serveur a donné à ce profil un identifiant que SPT n'utilise pas, le jeu n'a donc pas été lancé.</value>
   </data>
   <data name="Play_DirectWipeRefused" xml:space="preserve">
     <value>Le serveur a refusé la réinitialisation - sa configuration ne l'autorise pas. Rien n'a été lancé.</value>

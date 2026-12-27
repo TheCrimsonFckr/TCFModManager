@@ -597,6 +597,7 @@ public partial class PlayViewModel
         DirectLaunchProblem.CoreDllMissing => Text(Strings.Play_DirectNoCoreDllFormat, result.Detail),
         DirectLaunchProblem.VersionMismatch => Text(Strings.Play_DirectVersionMismatchFormat, result.ServerVersion, result.DllVersion, result.Detail),
         DirectLaunchProblem.NoSuchProfile => Strings.Play_DirectNoSuchProfile,
+        DirectLaunchProblem.BadProfileId => Strings.Play_DirectBadProfileId,
         DirectLaunchProblem.WipeRefused => Strings.Play_DirectWipeRefused,
         DirectLaunchProblem.ProfileInvalid => Strings.Play_DirectProfileInvalid,
         DirectLaunchProblem.ProfileUnreadable => Strings.Play_DirectProfileUnreadable,

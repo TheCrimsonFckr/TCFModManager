@@ -597,7 +597,7 @@ public class ServerMapKeyTests
     private const string Key = "K7Q2-9FJM-3XBA-TW4N-P6HD-R2VC";
 
     private static ServerMapEndpoint Endpoint(string? key = null) =>
-        new("192.168.1.111", 6969, PinnedThumbprint: null, SharedKey: key);
+        new("192.168.1.111", 6969, PinnedThumbprint: "AABB", SharedKey: key);
 
     [Fact]
     public void AnEndpointKnowsWhetherItHasAKey()

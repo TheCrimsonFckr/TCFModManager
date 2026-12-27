@@ -64,6 +64,9 @@ public enum ServerMapProblem
     //
     LanOnly,
 
+    // The answer was larger than the app accepts, so it wasn't read.
+    TooLarge,
+
     // Anything else. Carries Error.
     Failed,
 }

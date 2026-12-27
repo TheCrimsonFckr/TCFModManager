@@ -4492,6 +4492,9 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Der Server hat beim ersten Mal geantwortet und dann aufgehört, also wurde die Liste nicht geholt.</value>
   </data>
+  <data name="ServerMap_ListTooLarge" xml:space="preserve">
+    <value>Der Server hat eine zu große Liste geschickt, daher wurde sie nicht gelesen.</value>
+  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Der Server hat eine Liste gesendet, die diese App nicht lesen konnte - {0}.</value>
   </data>
@@ -8059,6 +8062,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>Der Server hat dieses Profil nicht mehr. Wähle ein anderes.</value>
+  </data>
+  <data name="Play_DirectBadProfileId" xml:space="preserve">
+    <value>Der Server hat diesem Profil eine ID gegeben, die SPT nicht verwendet, daher wurde das Spiel nicht gestartet.</value>
   </data>
   <data name="Play_DirectWipeRefused" xml:space="preserve">
     <value>Der Server hat das Zurücksetzen abgelehnt - seine Konfiguration erlaubt es nicht. Es wurde nichts gestartet.</value>

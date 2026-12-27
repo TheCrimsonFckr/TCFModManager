@@ -242,6 +242,25 @@ public class DirectLaunchTests : IDisposable
         Assert.Single(started);
     }
 
+    [Theory]
+    [InlineData("6abee519842869498c34024b -window-mode windowed")]
+    [InlineData("6abee519842869498c34024b\" -x")]
+    [InlineData("6abee519842869498c34024b\n")]
+    [InlineData("trap")]
+    [InlineData("")]
+    public async Task A_profile_id_spt_does_not_make_never_reaches_the_game(string id)
+    {
+        var (server, launch, started, _) = Setup();
+        Write(Game("ConsistencyInfo"), "ci");
+
+        var result = await launch.RunAsync(Trap with { ProfileId = id }, new DirectLaunchOptions { Wipe = true }, null, default);
+
+        Assert.Equal(DirectLaunchProblem.BadProfileId, result.Problem);
+        Assert.Empty(started);
+        Assert.Empty(server.Calls);
+        Assert.True(File.Exists(Game("ConsistencyInfo")));
+    }
+
     [Fact]
     public async Task Patches_put_the_backups_back_then_patch_from_them()
     {

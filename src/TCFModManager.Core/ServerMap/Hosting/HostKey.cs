@@ -1,9 +1,11 @@
 using System.Security.Cryptography;
 using System.Text;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.ServerMap.Hosting;
 
-// The key the players send. Read again whenever its file changes; made when there is none.
+// The key the players send. Read again whenever its file changes; made when there is none. A key file
+// that can't be read is left alone: Current is "" until it can be, and Verify accepts nothing for "".
 public static class HostKey
 {
     public const string HeaderName = ServerMapEndpoint.KeyHeaderName;
@@ -20,6 +22,8 @@ public static class HostKey
 
     private static string? _key;
 
+    private static bool _saidUnreadable;
+
     private static string? _keyPath;
     private static string? _cachedPath;
     private static long _cachedLength;
@@ -29,6 +33,7 @@ public static class HostKey
     {
         var path = Path.Combine(configDirectory, FileName);
 
+        var unreadable = false;
         FileInfo? info = null;
         try
         {
@@ -50,7 +55,8 @@ public static class HostKey
                 return _key;
             }
 
-            if (info is not null && TryRead(path) is { } existing)
+            var existing = info is null ? null : Read(path, out unreadable);
+            if (info is not null && existing is not null)
             {
                 _cachedPath = path;
                 _cachedLength = info.Length;
@@ -60,6 +66,8 @@ public static class HostKey
             }
 
             if (_key is not null && _keyPath == path) return _key;
+
+            if (unreadable) return "";
 
             return Write(configDirectory, Generate());
         }
@@ -92,7 +100,10 @@ public static class HostKey
     {
         if (string.IsNullOrWhiteSpace(presented)) return false;
 
-        var a = Encoding.UTF8.GetBytes(Normalize(expected));
+        var key = Normalize(expected);
+        if (key.Length == 0) return false;
+
+        var a = Encoding.UTF8.GetBytes(key);
         var b = Encoding.UTF8.GetBytes(Normalize(presented));
 
         return CryptographicOperations.FixedTimeEquals(a, b);
@@ -126,18 +137,26 @@ public static class HostKey
         return builder.ToString();
     }
 
-    private static string? TryRead(string path)
+    private static string? Read(string path, out bool unreadable)
     {
+        unreadable = false;
         try
         {
             if (!File.Exists(path)) return null;
 
             var contents = File.ReadAllText(path);
+            _saidUnreadable = false;
 
             return string.IsNullOrWhiteSpace(Normalize(contents)) ? null : contents.Trim();
         }
+        catch (FileNotFoundException)
+        {
+            return null;
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            if (!_saidUnreadable) AppLog.Warn("ServerMap", $"couldn't read the key in {path}: {ex.Message}");
+            _saidUnreadable = unreadable = true;
             return null;
         }
     }

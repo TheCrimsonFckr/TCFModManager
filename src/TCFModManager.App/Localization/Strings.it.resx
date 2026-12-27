@@ -4492,6 +4492,9 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>Il server ha risposto la prima volta e poi si è fermato, così la lista non è stata scaricata.</value>
   </data>
+  <data name="ServerMap_ListTooLarge" xml:space="preserve">
+    <value>Il server ha inviato una lista troppo grande, quindi non è stata letta.</value>
+  </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>Il server ha inviato una lista che questa app non è riuscita a leggere - {0}.</value>
   </data>
@@ -8059,6 +8062,9 @@ Vedi Dipendenze e conflitti.</value>
   </data>
   <data name="Play_DirectNoSuchProfile" xml:space="preserve">
     <value>Il server non ha più questo profilo. Scegline un altro.</value>
+  </data>
+  <data name="Play_DirectBadProfileId" xml:space="preserve">
+    <value>Il server ha dato a questo profilo un ID che SPT non usa, quindi il gioco non è stato avviato.</value>
   </data>
   <data name="Play_DirectWipeRefused" xml:space="preserve">
     <value>Il server ha rifiutato l'azzeramento - la sua configurazione non lo consente. Non è stato avviato nulla.</value>
