@@ -368,6 +368,103 @@ public class ListConfigApplierTests : IDisposable
         Assert.Equal(ListConfigNoteKind.Refused, Assert.Single(plan.Notes).Kind);
     }
 
+    // --- OPEN-103 S9: files that belong to BepInEx or SPT -------------------------------------------
+
+    private const string LoaderCfg = """
+        [Preloader.Entrypoint]
+
+        ## The assembly the loader starts from.
+        # Setting type: String
+        # Default value: UnityEngine.CoreModule.dll
+        Assembly = UnityEngine.CoreModule.dll
+        """;
+
+    private string LoaderPath => Path.Combine(_install, "BepInEx", "config", "BepInEx.cfg");
+
+    private static ListConfigFile ChangedLoader(string path) => new()
+    {
+        Root = ListConfigRoot.BepInExConfig,
+        Path = path,
+        Format = ListConfigFormat.Cfg,
+        Offer = ListConfigOffer.Changed,
+        ModVersion = "1.0.0",
+        Values = [new ListConfigValue { Section = "Preloader.Entrypoint", Key = "Assembly", Value = "Nope.dll" }],
+    };
+
+    [Theory]
+    [InlineData("BepInEx.cfg")]
+    [InlineData("bepinex.CFG")]
+    [InlineData("/BepInEx.cfg")]
+    [InlineData("\\BepInEx.cfg ")]
+    public void BepInExsOwnConfigIsRefused(string path)
+    {
+        File.WriteAllText(LoaderPath, LoaderCfg);
+        _state.Take = ListConfigTake.Whole;
+
+        foreach (var file in new[] { ChangedLoader(path), WholeCfg(LoaderCfg.Replace("= UnityEngine", "= Nope"), path: path) })
+        {
+            var plan = Plan(List(null, file));
+            ListConfigApplier.Apply(_install, plan, _state, _originals, DateTimeOffset.UtcNow);
+
+            Assert.Empty(plan.Actions);
+            Assert.Equal(ListConfigNoteKind.Refused, Assert.Single(plan.Notes).Kind);
+            Assert.Equal(LoaderCfg, File.ReadAllText(LoaderPath));
+            Assert.Empty(_state.Files);
+        }
+    }
+
+    [Fact]
+    public void BepInExsOwnConfigIsNotCreatedEither()
+    {
+        Run(List(null, WholeCfg(LoaderCfg, path: "BepInEx.cfg")));
+
+        Assert.False(File.Exists(LoaderPath));
+    }
+
+    [Fact]
+    public void AFileInSptsOwnPluginFolderIsRefused()
+    {
+        var folder = Path.Combine(_install, "BepInEx", "plugins", "spt");
+        _installed.Add(new InstalledMod { Name = "spt", Target = InstalledModTarget.Client, FolderPath = folder, Version = "1.0.0" });
+
+        var plan = Plan(List(null, new ListConfigFile
+        {
+            Root = ListConfigRoot.Plugin, Folder = "spt", Path = "config.json", Format = ListConfigFormat.Json,
+            Offer = ListConfigOffer.Whole, ModVersion = "1.0.0", Content = "{}",
+        }));
+
+        Assert.Empty(plan.Actions);
+        Assert.Equal(ListConfigNoteKind.Refused, Assert.Single(plan.Notes).Kind);
+    }
+
+    [Fact]
+    public void TheModsOwnConfigsAreStillApplied_BesideARefusedOne()
+    {
+        File.WriteAllText(LoaderPath, LoaderCfg);
+
+        var result = Run(List(null, ChangedLoader("BepInEx.cfg"), ChangedCfg(("Count", "9")), ChangedJson(("a", "2"))));
+
+        Assert.Equal(2, result.Written.Count);
+        Assert.Equal("9", CfgValues(_cfgPath)["Count"]);
+        Assert.Equal(LoaderCfg, File.ReadAllText(LoaderPath));
+    }
+
+    [Fact]
+    public void AnOriginalAnOlderBuildReplacedCanStillBePutBack()
+    {
+        File.WriteAllText(LoaderPath, "replaced by a list");
+        Directory.CreateDirectory(Path.Combine(_originals, "BepInEx", "config"));
+        File.WriteAllText(Path.Combine(_originals, "BepInEx", "config", "BepInEx.cfg"), LoaderCfg);
+        _state.Files.Add(new ListConfigFileState
+        {
+            Root = ListConfigRoot.BepInExConfig, Path = "BepInEx.cfg", ModKey = "mod:42",
+            Target = "BepInEx/config/BepInEx.cfg", Original = "BepInEx/config/BepInEx.cfg",
+        });
+
+        Assert.Single(ListConfigApplier.RestoreOriginals(_install, _state, _originals).Restored);
+        Assert.Equal(LoaderCfg, File.ReadAllText(LoaderPath));
+    }
+
     [Fact]
     public void AFolderThatClimbsOutIsRefused()
     {

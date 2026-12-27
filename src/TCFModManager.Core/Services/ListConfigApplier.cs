@@ -278,6 +278,8 @@ public static class ListConfigApplier
             ? Path.Combine(ModConfigDiscovery.ClientConfigFolder(installPath), native)
             : Path.Combine(mod.FolderPath, native);
 
+        if (ProtectedInstallPaths.IsProtected(Path.GetRelativePath(installPath, target))) return new Located(string.Empty, null, LocateOutcome.Refused);
+
         return new Located(target, mod, LocateOutcome.Found);
     }
 
