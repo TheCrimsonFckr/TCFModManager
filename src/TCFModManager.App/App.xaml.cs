@@ -47,6 +47,9 @@ public partial class App : Application
         }
         StartupTimeline.Mark(StartupPoint.SingleInstanceClaimed);
 
+        DataFolderMigration.Run();
+        StartupTimeline.Mark(StartupPoint.DataFolderMigration);
+
         AppLog.Start($"{AppVersion.Current}, SPT install: {AppServices.SptEnvironment.InstallPath ?? "(not set)"}");
         WineLaunch.DropHostDotnetRoot();
         StartupTimeline.LogStarted();
