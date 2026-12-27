@@ -1378,11 +1378,6 @@ internal static class Strings
     internal static string Downloads_CancelledItemFormat => LocalizationService.Get("Downloads_CancelledItemFormat");
     internal static string Downloads_UnexpectedFormat => LocalizationService.Get("Downloads_UnexpectedFormat");
     internal static string Downloads_UnnamedModFormat => LocalizationService.Get("Downloads_UnnamedModFormat");
-    internal static string Downloads_EnterModId => LocalizationService.Get("Downloads_EnterModId");
-    internal static string Downloads_VersionNotFound => LocalizationService.Get("Downloads_VersionNotFound");
-    internal static string Downloads_DownloadedToFormat => LocalizationService.Get("Downloads_DownloadedToFormat");
-    internal static string Downloads_FailedFormat => LocalizationService.Get("Downloads_FailedFormat");
-    internal static string Downloads_WriteFailedFormat => LocalizationService.Get("Downloads_WriteFailedFormat");
     internal static string Install_StageDownloadingFormat => LocalizationService.Get("Install_StageDownloadingFormat");
     internal static string Install_StageExtracting => LocalizationService.Get("Install_StageExtracting");
     internal static string Install_StageExtractingCountFormat => LocalizationService.Get("Install_StageExtractingCountFormat");

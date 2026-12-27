@@ -1260,17 +1260,8 @@
   <data name="Downloads_Description" xml:space="preserve">
     <value>Загрузки устанавливаются строго по одной, в том порядке, в котором вы их поставили в очередь, - добавляйте сколько угодно со страницы Обзор или из окна обновления и возвращайтесь сюда за прогрессом.</value>
   </data>
-  <data name="Downloads_DownloadedToFormat" xml:space="preserve">
-    <value>Загружено в {0}</value>
-  </data>
   <data name="Downloads_Empty" xml:space="preserve">
     <value>В очереди пока ничего нет - нажмите Установить на карточке на странице Обзор или Обновить в окне сведений о моде, чтобы что-то сюда добавить.</value>
-  </data>
-  <data name="Downloads_EnterModId" xml:space="preserve">
-    <value>Введите id мода (или GUID) и точную версию.</value>
-  </data>
-  <data name="Downloads_FailedFormat" xml:space="preserve">
-    <value>Загрузка не удалась: {0}</value>
   </data>
   <data name="Downloads_InstalledFormat" xml:space="preserve">
     <value>{0} {1} установлен.</value>
@@ -1389,14 +1380,8 @@
   <data name="Downloads_UnnamedModFormat" xml:space="preserve">
     <value>мод {0}</value>
   </data>
-  <data name="Downloads_VersionNotFound" xml:space="preserve">
-    <value>Не удалось найти эту версию мода на sp-mod.com.</value>
-  </data>
   <data name="Downloads_WaitingInQueue" xml:space="preserve">
     <value>Ожидание в очереди...</value>
-  </data>
-  <data name="Downloads_WriteFailedFormat" xml:space="preserve">
-    <value>Не удалось записать файл: {0}</value>
   </data>
   <data name="Filter_AllCategories" xml:space="preserve">
     <value>Все категории</value>

@@ -11,9 +11,7 @@ public static class AppPaths
 
     public static string DataDirectory => DataDir;
 
-    // Default destination for manually-fetched mod archives (see
-    // DownloadsViewModel.DestinationFolder) - a "staging" subfolder next to the exe. Can be
-    // overridden per-download via the Downloads page's Browse... button.
+    // Where older builds put archives downloaded by hand. Only BetaLeftovers looks there now.
     public static string StagingDirectory => StagingDir;
 
     //

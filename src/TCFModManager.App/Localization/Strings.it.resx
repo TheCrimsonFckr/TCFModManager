@@ -1227,17 +1227,8 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Downloads_Description" xml:space="preserve">
     <value>I download si installano rigorosamente uno alla volta, nell'ordine in cui li hai messi in coda - mettine in coda quanti vuoi da Sfoglia o da una finestra di aggiornamento e torna qui per vedere l'avanzamento.</value>
   </data>
-  <data name="Downloads_DownloadedToFormat" xml:space="preserve">
-    <value>Scaricato in {0}</value>
-  </data>
   <data name="Downloads_Empty" xml:space="preserve">
     <value>Ancora niente in coda - fai clic su Installa su una scheda di Sfoglia, o su Aggiorna nella finestra dei dettagli di un mod, per aggiungere qualcosa qui.</value>
-  </data>
-  <data name="Downloads_EnterModId" xml:space="preserve">
-    <value>Inserisci un id mod (o GUID) e una versione esatta.</value>
-  </data>
-  <data name="Downloads_FailedFormat" xml:space="preserve">
-    <value>Download non riuscito: {0}</value>
   </data>
   <data name="Downloads_InstalledFormat" xml:space="preserve">
     <value>{0} {1} installato.</value>
@@ -1356,14 +1347,8 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Downloads_UnnamedModFormat" xml:space="preserve">
     <value>mod {0}</value>
   </data>
-  <data name="Downloads_VersionNotFound" xml:space="preserve">
-    <value>Impossibile trovare quella versione del mod su sp-mod.com.</value>
-  </data>
   <data name="Downloads_WaitingInQueue" xml:space="preserve">
     <value>In attesa in coda...</value>
-  </data>
-  <data name="Downloads_WriteFailedFormat" xml:space="preserve">
-    <value>Impossibile scrivere il file: {0}</value>
   </data>
   <data name="Filter_AllCategories" xml:space="preserve">
     <value>Tutte le categorie</value>
