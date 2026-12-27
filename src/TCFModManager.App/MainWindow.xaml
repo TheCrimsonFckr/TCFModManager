@@ -151,6 +151,17 @@
                     Click="HowToSetUp_Click" />
             </Grid>
 
+            <!-- OPEN-103 S6: a damaged data file, and the backup loaded in its place. -->
+            <ui:InfoBar
+                Margin="12,8,12,0"
+                DataContext="{x:Static app:AppServices.DataFileBar}"
+                IsClosable="True"
+                Severity="Warning"
+                Title="{loc:Str DataFile_BarTitle}"
+                Message="{Binding Message}"
+                IsOpen="{Binding IsOpen, Mode=TwoWay}"
+                Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
+
             <!-- New version of this app published on sp-mod.com. The action button sits beside the
                  InfoBar rather than inside it: InfoBar's own template button is the close button. -->
             <Grid

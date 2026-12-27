@@ -149,6 +149,9 @@ internal static class AppServices
     // The crash bar at the top of the window (OPEN-54 N30) - see CrashWatcher.
     public static CrashBarViewModel CrashBar { get; } = new();
 
+    // The bar for a damaged data file (OPEN-103 S6) - see DamagedFiles.
+    public static DataFileBarViewModel DataFileBar { get; } = new();
+
     // Find the broken mod (OPEN-54 N27) - see BrokenModFinder.
     public static BrokenModFinder BrokenModFinder { get; } = new();
 

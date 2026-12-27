@@ -4469,4 +4469,14 @@ internal static class Strings
     internal static string Help_ServerMap_Share_Step3 => LocalizationService.Get("Help_ServerMap_Share_Step3");
     internal static string Help_ServerMap_Share_Note => LocalizationService.Get("Help_ServerMap_Share_Note");
     internal static string Help_ServerMap_Share_Keywords => LocalizationService.Get("Help_ServerMap_Share_Keywords");
+    internal static string DataFile_BarTitle => LocalizationService.Get("DataFile_BarTitle");
+    internal static string DataFile_RestoredFormat => LocalizationService.Get("DataFile_RestoredFormat");
+    internal static string DataFile_StartsEmptyFormat => LocalizationService.Get("DataFile_StartsEmptyFormat");
+    internal static string DataFile_InstalledMods => LocalizationService.Get("DataFile_InstalledMods");
+    internal static string DataFile_ModGroups => LocalizationService.Get("DataFile_ModGroups");
+    internal static string DataFile_ModNotes => LocalizationService.Get("DataFile_ModNotes");
+    internal static string DataFile_ModLinks => LocalizationService.Get("DataFile_ModLinks");
+    internal static string DataFile_Settings => LocalizationService.Get("DataFile_Settings");
+    internal static string DataFile_Downloads => LocalizationService.Get("DataFile_Downloads");
+    internal static string DataFile_Theme => LocalizationService.Get("DataFile_Theme");
 }

@@ -24,18 +24,12 @@ public sealed class ThemeStore
 
         var themes = new List<ThemeDefinition>();
 
-        foreach (var path in Directory.EnumerateFiles(_folder, "*.json"))
+        foreach (var path in Directory.GetFiles(_folder, "*.json"))
         {
             var stem = Path.GetFileNameWithoutExtension(path);
             if (!Guid.TryParse(stem, out var id)) continue;
 
-            var read = ThemeFile.ReadFile(path);
-            if (read.Theme is not { } theme)
-            {
-                SafeFile.PreserveDamaged(path);
-                AppLog.Warn("Themes", $"skipped {Path.GetFileName(path)}: {read.Problem}");
-                continue;
-            }
+            if (ReadOrRecover(path) is not { } theme) continue;
 
             theme.Id = IdText(id);
             themes.Add(theme);
@@ -48,9 +42,35 @@ public sealed class ThemeStore
     {
         if (!TryId(id, out var guid) || !File.Exists(PathFor(guid))) return null;
 
-        var theme = ThemeFile.ReadFile(PathFor(guid)).Theme;
+        var theme = ReadOrRecover(PathFor(guid));
         if (theme is not null) theme.Id = IdText(guid);
         return theme;
+    }
+
+    private static ThemeDefinition? ReadOrRecover(string path)
+    {
+        ThemeFileProblem? problem = null;
+
+        try
+        {
+            if (TryRead(path, out var theme) && theme is not null) return theme;
+            if (problem != ThemeFileProblem.NewerVersion) theme = DamagedFiles.Recover<ThemeDefinition>(path, TryRead);
+            if (theme is null) AppLog.Warn("Themes", $"skipped {Path.GetFileName(path)}: {problem}");
+            return theme;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Themes", $"skipped {Path.GetFileName(path)}: {ex.Message}");
+            return null;
+        }
+
+        bool TryRead(string file, out ThemeDefinition? theme)
+        {
+            var read = ThemeFile.Read(File.ReadAllText(file));
+            theme = read.Theme;
+            problem = read.Problem;
+            return read.Problem is null or ThemeFileProblem.NewerVersion;
+        }
     }
 
     public ThemeDefinition Save(ThemeDefinition theme)

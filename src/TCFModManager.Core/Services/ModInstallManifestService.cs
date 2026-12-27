@@ -4,7 +4,8 @@ namespace TCFModManager.Core.Services;
 
 // 
 // Loads/saves the ModInstallManifest as JSON under &lt;app folder&gt;\Data\installedMods.json.
-// A corrupt or hand-edited manifest falls back to an empty one rather than blocking the app.
+// A corrupt or hand-edited manifest is replaced by its newest good backup, or falls back to an empty
+// one when there is none (see DamagedFiles).
 // 
 public sealed class ModInstallManifestService
 {

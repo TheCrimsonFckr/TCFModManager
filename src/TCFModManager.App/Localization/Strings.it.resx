@@ -13486,4 +13486,34 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Help_ServerMap_Share_Keywords" xml:space="preserve">
     <value>condividere, ospitare, server, altro PC, firewall, porta, chiave</value>
   </data>
+  <data name="DataFile_BarTitle" xml:space="preserve">
+    <value>Alcuni dati dell'app erano danneggiati</value>
+  </data>
+  <data name="DataFile_RestoredFormat" xml:space="preserve">
+    <value>{0}: al suo posto è stato caricato il backup del {1}. Manca tutto ciò che è cambiato dopo.</value>
+  </data>
+  <data name="DataFile_StartsEmptyFormat" xml:space="preserve">
+    <value>{0}: non c'era nessun backup da caricare, quindi si riparte da zero. Il file danneggiato è {1}.</value>
+  </data>
+  <data name="DataFile_InstalledMods" xml:space="preserve">
+    <value>Mod installati</value>
+  </data>
+  <data name="DataFile_ModGroups" xml:space="preserve">
+    <value>Gruppi di mod</value>
+  </data>
+  <data name="DataFile_ModNotes" xml:space="preserve">
+    <value>Note sui mod</value>
+  </data>
+  <data name="DataFile_ModLinks" xml:space="preserve">
+    <value>Collegamenti alle pagine sp-mod</value>
+  </data>
+  <data name="DataFile_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="DataFile_Downloads" xml:space="preserve">
+    <value>Download da installare da te</value>
+  </data>
+  <data name="DataFile_Theme" xml:space="preserve">
+    <value>Un tuo tema</value>
+  </data>
 </root>

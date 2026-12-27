@@ -12,9 +12,9 @@ namespace TCFModManager.Core.Services;
 // the old one - so a crash, a full disk or a killed process leaves either the old file or the new
 // one, never half of either. ServerMapServerSettings already worked this way; now everything does.
 //
-// A file that can't be parsed is copied aside as "<name>.damaged-<time>" before its store falls back
-// to an empty default, so the next save - which writes that default over it - can no longer lose
-// what was there.
+// A file that can't be parsed is copied aside as "<name>.damaged-<time>" before its store loads the
+// newest good backup (see DamagedFiles) or, with none, falls back to an empty default - so the next
+// save can no longer lose what was there.
 //
 // User-data files also keep rolling backups: before a save replaces a file that still parses, a copy
 // goes into "backups\<name>\" beside it. At most one every BackupInterval, the newest BackupsKept
@@ -67,7 +67,7 @@ public static class SafeFile
 
     //
     // Copies a file that failed to parse to "<name>.damaged-<time>" beside it, and logs it at Error.
-    // Called by a store's Load just before it falls back to an empty default. Returns the copy, or
+    // Called before the file's backup or an empty default is used instead. Returns the copy, or
     // null when there was nothing to copy or the copy itself failed.
     //
     // A store can be loaded many times while its file stays damaged, so an identical copy already
@@ -93,7 +93,7 @@ public static class SafeFile
             var copy = UniquePath(Path.Combine(directory, $"{name}{DamagedMarker}{DateTime.Now.ToString(StampFormat, CultureInfo.InvariantCulture)}"));
             File.WriteAllBytes(copy, bytes);
 
-            AppLog.Error("Data", $"{name} could not be read; kept it as {Path.GetFileName(copy)} and carried on without it");
+            AppLog.Error("Data", $"{name} could not be read; kept it as {Path.GetFileName(copy)}");
 
             Prune(Directory.EnumerateFiles(directory, name + DamagedMarker + "*"), DamagedCopiesKept);
             return copy;
@@ -110,6 +110,30 @@ public static class SafeFile
     {
         var full = Path.GetFullPath(path);
         return Path.Combine(Path.GetDirectoryName(full)!, BackupFolderName, Path.GetFileName(full));
+    }
+
+    // The file's rolling backups with when each was taken, newest first.
+    public static IReadOnlyList<(string Path, DateTime Taken)> BackupsOf(string path)
+    {
+        var folder = BackupFolderFor(path);
+        if (!Directory.Exists(folder)) return [];
+
+        try
+        {
+            return
+            [
+                .. Directory.GetFiles(folder)
+                    .OrderByDescending(Path.GetFileName, StringComparer.Ordinal)
+                    .Select(f => (Path: f, Taken: StampOf(Path.GetFileName(f))))
+                    .Where(b => b.Taken is not null)
+                    .Select(b => (b.Path, b.Taken!.Value)),
+            ];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Data", $"couldn't list the backups of {Path.GetFileName(path)}: {ex.Message}");
+            return [];
+        }
     }
 
     //

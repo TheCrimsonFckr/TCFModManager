@@ -157,6 +157,9 @@ public partial class MainWindow : FluentWindow
             // Stops the server once the game has closed, if that is switched on (OPEN-45).
             Services.ServerStopper.Start();
 
+            // Says when a data file was damaged and its backup loaded (OPEN-103 S6).
+            AppServices.DataFileBar.Start();
+
             // Raises the crash bar when the server, the game or the headless crashes (OPEN-54 N30).
             Services.CrashWatcher.Start();
 

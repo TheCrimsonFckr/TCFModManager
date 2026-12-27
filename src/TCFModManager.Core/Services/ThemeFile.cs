@@ -63,16 +63,4 @@ public static class ThemeFile
         ThemeRules.Normalise(theme);
         return new ThemeRead(theme, null);
     }
-
-    public static ThemeRead ReadFile(string path)
-    {
-        try
-        {
-            return Read(File.ReadAllText(path));
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            return ThemeRead.Failed(ThemeFileProblem.Unreadable);
-        }
-    }
 }

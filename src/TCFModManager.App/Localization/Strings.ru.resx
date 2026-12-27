@@ -14046,4 +14046,34 @@
   <data name="Help_ServerMap_Share_Keywords" xml:space="preserve">
     <value>доступ, хост, сервер, другой ПК, брандмауэр, порт, ключ</value>
   </data>
+  <data name="DataFile_BarTitle" xml:space="preserve">
+    <value>Часть данных приложения была повреждена</value>
+  </data>
+  <data name="DataFile_RestoredFormat" xml:space="preserve">
+    <value>{0}: вместо них загружена резервная копия от {1}. Всё, что изменилось позже, отсутствует.</value>
+  </data>
+  <data name="DataFile_StartsEmptyFormat" xml:space="preserve">
+    <value>{0}: резервной копии нет, поэтому всё начинается с нуля. Повреждённый файл: {1}.</value>
+  </data>
+  <data name="DataFile_InstalledMods" xml:space="preserve">
+    <value>Установленные моды</value>
+  </data>
+  <data name="DataFile_ModGroups" xml:space="preserve">
+    <value>Группы модов</value>
+  </data>
+  <data name="DataFile_ModNotes" xml:space="preserve">
+    <value>Заметки к модам</value>
+  </data>
+  <data name="DataFile_ModLinks" xml:space="preserve">
+    <value>Связи со страницами sp-mod</value>
+  </data>
+  <data name="DataFile_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="DataFile_Downloads" xml:space="preserve">
+    <value>Загрузки для ручной установки</value>
+  </data>
+  <data name="DataFile_Theme" xml:space="preserve">
+    <value>Ваша тема</value>
+  </data>
 </root>

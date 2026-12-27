@@ -11,27 +11,38 @@ public sealed class JsonFile<T>(string path, JsonSerializerOptions? options = nu
     public T? Read()
     {
         if (!File.Exists(path)) return null;
+        if (TryRead(path, out var value)) return value;
 
+        if (keepBackups) return DamagedFiles.Recover<T>(path, TryRead);
+
+        if (preserveDamaged) SafeFile.PreserveDamaged(path);
+        return null;
+    }
+
+    private bool TryRead(string file, out T? value)
+    {
         try
         {
-            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            return JsonSerializer.Deserialize<T>(stream, options);
+            using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+            value = JsonSerializer.Deserialize<T>(stream, options);
+            return true;
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException or System.Text.DecoderFallbackException)
         {
-            AppLog.Debug("Json", $"{Path.GetFileName(path)}: reading it as text instead ({ex.Message})");
+            AppLog.Debug("Json", $"{Path.GetFileName(file)}: reading it as text instead ({ex.Message})");
         }
 
-        var json = File.ReadAllText(path);
+        var json = File.ReadAllText(file);
 
         try
         {
-            return JsonSerializer.Deserialize<T>(json, options);
+            value = JsonSerializer.Deserialize<T>(json, options);
+            return true;
         }
         catch (JsonException)
         {
-            if (preserveDamaged) SafeFile.PreserveDamaged(path);
-            return null;
+            value = null;
+            return false;
         }
     }
 

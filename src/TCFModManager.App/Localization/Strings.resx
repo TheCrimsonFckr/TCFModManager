@@ -16433,4 +16433,44 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   <data name="Help_ServerMap_Share_Keywords" xml:space="preserve">
     <value>share, host, server, other pc, firewall, port, key</value>
   </data>
+  <data name="DataFile_BarTitle" xml:space="preserve">
+    <value>Some of the app's own data was damaged</value>
+    <comment>Title of the bar at the top of the window. Under it, one line per file: DataFile_RestoredFormat or DataFile_StartsEmptyFormat.</comment>
+  </data>
+  <data name="DataFile_RestoredFormat" xml:space="preserve">
+    <value>{0}: the backup from {1} was loaded instead. Anything changed after that is missing.</value>
+    <comment>{0} what the file holds, one of the DataFile_ names or a file name, {1} a date and time.</comment>
+  </data>
+  <data name="DataFile_StartsEmptyFormat" xml:space="preserve">
+    <value>{0}: there was no backup to load, so this starts empty. The damaged file is {1}.</value>
+    <comment>{0} as in DataFile_RestoredFormat, {1} a path inside the app's folder.</comment>
+  </data>
+  <data name="DataFile_InstalledMods" xml:space="preserve">
+    <value>Installed mods</value>
+    <comment>What a data file holds, before the colon in DataFile_RestoredFormat.</comment>
+  </data>
+  <data name="DataFile_ModGroups" xml:space="preserve">
+    <value>Mod groups</value>
+    <comment>As DataFile_InstalledMods.</comment>
+  </data>
+  <data name="DataFile_ModNotes" xml:space="preserve">
+    <value>Notes on mods</value>
+    <comment>As DataFile_InstalledMods.</comment>
+  </data>
+  <data name="DataFile_ModLinks" xml:space="preserve">
+    <value>Links to sp-mod pages</value>
+    <comment>As DataFile_InstalledMods. Hand-installed mods the user linked to their sp-mod page.</comment>
+  </data>
+  <data name="DataFile_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>As DataFile_InstalledMods.</comment>
+  </data>
+  <data name="DataFile_Downloads" xml:space="preserve">
+    <value>Downloads to install yourself</value>
+    <comment>As DataFile_InstalledMods. Files the app downloaded for the user to install.</comment>
+  </data>
+  <data name="DataFile_Theme" xml:space="preserve">
+    <value>A theme of yours</value>
+    <comment>As DataFile_InstalledMods. One theme the user made.</comment>
+  </data>
 </root>

@@ -13486,4 +13486,34 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Help_ServerMap_Share_Keywords" xml:space="preserve">
     <value>teilen, hosten, Server, anderer PC, Firewall, Port, Schlüssel</value>
   </data>
+  <data name="DataFile_BarTitle" xml:space="preserve">
+    <value>Ein Teil der App-Daten war beschädigt</value>
+  </data>
+  <data name="DataFile_RestoredFormat" xml:space="preserve">
+    <value>{0}: Stattdessen wurde die Sicherung vom {1} geladen. Alles, was danach geändert wurde, fehlt.</value>
+  </data>
+  <data name="DataFile_StartsEmptyFormat" xml:space="preserve">
+    <value>{0}: Es gab keine Sicherung zum Laden, daher fängt das leer an. Die beschädigte Datei ist {1}.</value>
+  </data>
+  <data name="DataFile_InstalledMods" xml:space="preserve">
+    <value>Installierte Mods</value>
+  </data>
+  <data name="DataFile_ModGroups" xml:space="preserve">
+    <value>Mod-Gruppen</value>
+  </data>
+  <data name="DataFile_ModNotes" xml:space="preserve">
+    <value>Notizen zu Mods</value>
+  </data>
+  <data name="DataFile_ModLinks" xml:space="preserve">
+    <value>Verknüpfungen mit sp-mod-Seiten</value>
+  </data>
+  <data name="DataFile_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="DataFile_Downloads" xml:space="preserve">
+    <value>Downloads zum Selbstinstallieren</value>
+  </data>
+  <data name="DataFile_Theme" xml:space="preserve">
+    <value>Ein eigenes Theme</value>
+  </data>
 </root>

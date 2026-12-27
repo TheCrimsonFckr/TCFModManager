@@ -10,7 +10,8 @@ namespace TCFModManager.Core.Services;
 //
 // Nothing here touches the game folder. A list is a description of a set of mods; turning one into
 // files on disk is the apply engine's job, and reading which mods are installed is the scanner's.
-// A corrupt or hand-edited file falls back to an empty set rather than blocking the app.
+// A corrupt or hand-edited file is replaced by its newest good backup, or falls back to an empty set
+// when there is none (see DamagedFiles).
 //
 public sealed class ModListStore
 {
