@@ -203,9 +203,10 @@ public partial class ModListsViewModel
     {
         await RunAsync(async () =>
         {
-            var result = await _service.RevertAsync(ModListPrompts.Default);
+            var outcome = await ListApplyRun.UndoAsync(ModListPrompts.Default, CheckingProfiles);
+            if (outcome.End == ListUndoEnd.TurnedDown) return;
 
-            if (result is null)
+            if (outcome.Result is not { } result)
             {
                 StatusMessage = Strings.ModLists_NothingToUndo;
                 Refresh();
@@ -218,6 +219,7 @@ public partial class ModListsViewModel
                     Strings.ModLists_UndoneFormat,
                     result.Enabled.Moved.Count,
                     result.Disabled.Moved.Count);
+                if (outcome.Profiles is { } profiles) StatusMessage += " " + profiles;
             }
             else
             {

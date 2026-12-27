@@ -10173,6 +10173,9 @@ Die Details stehen im Log:
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Trotzdem anwenden</value>
   </data>
+  <data name="ProfileItems_UndoAnyway" xml:space="preserve">
+    <value>Trotzdem rückgängig machen</value>
+  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Händler: {0}</value>
   </data>

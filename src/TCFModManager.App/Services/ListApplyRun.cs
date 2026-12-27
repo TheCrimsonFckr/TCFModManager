@@ -18,13 +18,24 @@ internal sealed record ListApplyOutcome(ListApplyEnd End, string Message, ModLis
     public string? Refused { get; init; }
 }
 
+internal enum ListUndoEnd
+{
+    NothingToUndo,
+    TurnedDown,
+    Completed,
+    Stopped,
+}
+
+// Profiles is what happened to the profiles afterwards, for the status line.
+internal sealed record ListUndoOutcome(ListUndoEnd End, ModListApplyResult? Result = null, string? Profiles = null);
+
 // OPEN-92 S3: applying a previewed list - the profile question, the apply and what follows it - for every page that applies one.
 internal static class ListApplyRun
 {
     private static readonly ConfigBaselineStore ConfigBaselines = new();
 
     // Null when the user turned the profile question down.
-    public static async Task<ProfileCleanOffer?> AskAboutProfilesAsync(ModListPreview preview, Action<bool> checking)
+    public static async Task<ProfileCleanOffer?> AskAboutProfilesAsync(ModListPreview preview, Action<bool> checking, string? goAhead = null)
     {
         if (!preview.Plan.Disable.Any()) return ProfileCleanOffer.None;
 
@@ -39,7 +50,7 @@ internal static class ListApplyRun
             checking(false);
         }
 
-        return offer.IsEmpty || ProfileItemsWarning.Confirm(offer, Strings.ProfileItems_ApplyAnyway) ? offer : null;
+        return offer.IsEmpty || ProfileItemsWarning.Confirm(offer, goAhead ?? Strings.ProfileItems_ApplyAnyway) ? offer : null;
     }
 
     public static bool InstallsWaitForSpt(ModListPreview preview) =>
@@ -62,13 +73,7 @@ internal static class ListApplyRun
             var message = Completed(result, mode);
             say(message);
             if (await offer.CleanAsync() is { } cleaned) say(message = message + " " + cleaned);
-            if (result.Enabled.Moved.Count > 0
-                && await (await ProfileKeptOffer.ForModsAsync(
-                    preview.Plan.Enable.Select(a => a.Installed?.Guid),
-                    preview.Plan.Enable.SelectMany(a => a.Installed?.Folders ?? []))).OfferAsync() is { } keptBack)
-            {
-                say(message = message + " " + keptBack);
-            }
+            if (await PutKeptBackAsync(preview, result) is { } keptBack) say(message = message + " " + keptBack);
             if (!mode.DownloadOnly && await ApplyConfigsAsync(preview.List) is { } configs) say(message = message + " " + configs);
             return new ListApplyOutcome(ListApplyEnd.Completed, message, result);
         }
@@ -87,6 +92,29 @@ internal static class ListApplyRun
 
         return new ListApplyOutcome(ListApplyEnd.Stopped, ModListProblems.Describe(result) + putBack + FailureDetail(result), result);
     }
+
+    // OPEN-103 R10: Undo last apply, asking about profiles as an apply does.
+    public static async Task<ListUndoOutcome> UndoAsync(ModListPrompts prompts, Action<bool> checking)
+    {
+        if (await AppServices.ModListWorkflow.PreviewRevertAsync() is not { } preview) return new ListUndoOutcome(ListUndoEnd.NothingToUndo);
+
+        var refused = await Task.Run(() => ModInstallService.RunningBlockers(preview.Install.InstallPath).Count > 0);
+        var offer = refused ? ProfileCleanOffer.None : await AskAboutProfilesAsync(preview, checking, Strings.ProfileItems_UndoAnyway);
+        if (offer is null) return new ListUndoOutcome(ListUndoEnd.TurnedDown);
+
+        var result = await AppServices.ModListWorkflow.RevertAsync(preview, prompts);
+        if (!result.Completed) return new ListUndoOutcome(ListUndoEnd.Stopped, result);
+
+        var profiles = new[] { await offer.CleanAsync(), await PutKeptBackAsync(preview, result) }.OfType<string>().ToList();
+        return new ListUndoOutcome(ListUndoEnd.Completed, result, profiles.Count == 0 ? null : string.Join(" ", profiles));
+    }
+
+    private static async Task<string?> PutKeptBackAsync(ModListPreview preview, ModListApplyResult result) =>
+        result.Enabled.Moved.Count == 0
+            ? null
+            : await (await ProfileKeptOffer.ForModsAsync(
+                preview.Plan.Enable.Select(a => a.Installed?.Guid),
+                preview.Plan.Enable.SelectMany(a => a.Installed?.Folders ?? []))).OfferAsync();
 
     public static Task<ModDisableOutcome> RevertMovesAsync(IReadOnlyList<ModMove> moves, Action<InstallGateHolder> waiting) =>
         InstallGate.RunAsync(

@@ -10173,6 +10173,9 @@ I dettagli sono nel log:
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Applica comunque</value>
   </data>
+  <data name="ProfileItems_UndoAnyway" xml:space="preserve">
+    <value>Ripristina comunque</value>
+  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Commerciante: {0}</value>
   </data>

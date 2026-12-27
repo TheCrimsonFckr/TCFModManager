@@ -180,8 +180,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
 
         if (ask.Kind == KeepUpAskKind.Conflict)
         {
-            await UndoLastRunAsync();
-            Drop(ask);
+            if (await UndoLastRunAsync()) Drop(ask);
             return;
         }
 
@@ -532,7 +531,6 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
-        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions, .. disables],
     };
 
@@ -541,7 +539,6 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
-        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions.Select(a => Held(a, inProfiles) ? a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false } : a)],
     };
 
@@ -565,7 +562,6 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ListId = plan.ListId,
         ListName = plan.ListName,
         Policy = plan.Policy,
-        OnlyAdds = plan.OnlyAdds,
         Actions = [.. plan.Actions.Select(a => keeps(a.Kind) ? a : a with { Kind = ModListActionKind.Keep })],
     };
 
@@ -607,18 +603,27 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         }
     }
 
-    private async Task UndoLastRunAsync()
+    // False when the user turned the profile question down.
+    private async Task<bool> UndoLastRunAsync()
     {
-        if (LastRun is not { } run) return;
+        if (LastRun is not { } run) return true;
 
-        foreach (var name in run.Installed.Concat(run.Updated)) _undone.Add(name);
+        var undoing = run.Installed.Concat(run.Updated).Where(_undone.Add).ToList();
 
-        var result = await AppServices.ModListWorkflow.RevertAsync(ModListPrompts.Reject);
+        var outcome = await ListApplyRun.UndoAsync(ModListPrompts.Reject, _ => { });
+        if (outcome.End == ListUndoEnd.TurnedDown)
+        {
+            _undone.ExceptWith(undoing);
+            return false;
+        }
+
+        var result = outcome.Result;
         AppLog.Info("ServerMap", result?.Completed == true
             ? $"keep up: undid the last automatic update of \"{run.ListName}\""
             : $"keep up: couldn't undo the last automatic update ({result?.Stopped})");
 
         if (result?.Completed == true) _ = AppServices.ServerMap.RefreshAfterModsChangedAsync();
+        return true;
     }
 
     private bool? Answer(KeepUpAskKind kind, string name) =>

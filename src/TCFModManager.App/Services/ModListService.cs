@@ -553,12 +553,9 @@ public sealed class ModListService
     // Normally downloads nothing - the snapshot only ever names mods that were installed at the
     // time, so the plan comes out as enables and disables.
     //
-    public async Task<ModListApplyResult?> RevertAsync(ModListPrompts? prompts = null, CancellationToken ct = default)
+    public async Task<ModListApplyResult> RevertAsync(ModListPreview preview, ModListPrompts? prompts = null, CancellationToken ct = default)
     {
-        if (AppServices.ModLists.GetSnapshot() is not { } snapshot) return null;
-
-        var preview = await PreviewAsync(snapshot);
-        if (preview is null) return null;
+        var snapshot = preview.List;
 
         await BackUpProfilesAsync(preview.Install.InstallPath, preview.List.Name);
 
@@ -582,6 +579,10 @@ public sealed class ModListService
 
         return result;
     }
+
+    // What Undo would do, or null when there is nothing to undo.
+    public async Task<ModListPreview?> PreviewRevertAsync() =>
+        PendingRevert() is { } snapshot ? await PreviewAsync(snapshot) : null;
 
     // How the install stood before the last apply, or null when nothing has been applied yet.
     public ModList? PendingRevert() => AppServices.ModLists.GetSnapshot();

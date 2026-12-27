@@ -9,7 +9,7 @@ internal static class LinkedProfiles
     public static IReadOnlySet<string> OnOtherLists() => OnOtherLists(AppServices.ModLists.GetActiveListId());
 
     public static IReadOnlySet<string> OnOtherLists(ModList applying) =>
-        applying.Origin == ModListOrigin.Server ? OnOtherLists() : OnOtherLists(applying.Id);
+        applying.Origin == ModListOrigin.Server || applying.IsSnapshot ? OnOtherLists() : OnOtherLists(applying.Id);
 
     public static IReadOnlySet<string> OnOtherLists(Guid? playing) =>
         AppServices.ModLists.GetProfileLinks()

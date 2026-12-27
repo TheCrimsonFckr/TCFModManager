@@ -12497,6 +12497,10 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>Apply anyway</value>
     <comment>Button on the profile warning when applying a mod list</comment>
   </data>
+  <data name="ProfileItems_UndoAnyway" xml:space="preserve">
+    <value>Undo anyway</value>
+    <comment>Button on the profile warning when undoing the last list apply. Not the word used for Cancel, which is beside it.</comment>
+  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Trader: {0}</value>
     <comment>A trader a mod adds, in the opened list under a profile warning line. {0} the trader's name</comment>

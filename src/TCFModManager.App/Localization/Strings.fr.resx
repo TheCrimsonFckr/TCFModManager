@@ -10173,6 +10173,9 @@ Les détails sont dans le journal :
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Appliquer quand même</value>
   </data>
+  <data name="ProfileItems_UndoAnyway" xml:space="preserve">
+    <value>Restaurer quand même</value>
+  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Marchand : {0}</value>
   </data>

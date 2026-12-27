@@ -105,9 +105,6 @@ public sealed class ModListPlan
     public required string ListName { get; init; }
     public required ModListPolicy Policy { get; init; }
 
-    // The list turns off nothing it doesn't name: an Additive one, or any a server handed over.
-    public required bool OnlyAdds { get; init; }
-
     public required IReadOnlyList<ModListAction> Actions { get; init; }
 
     public IEnumerable<ModListAction> Install => Of(ModListActionKind.Install);
@@ -278,8 +275,7 @@ public static class ModListPlanner
         // opinion about - a HUD tweak, a sound pack. The server says what you need, not what you may
         // not have. Your own lists keep working exactly as before.
         //
-        var onlyAdds = list.Policy != ModListPolicy.Exclusive || list.Origin == ModListOrigin.Server;
-        if (!onlyAdds)
+        if (list.Policy == ModListPolicy.Exclusive && list.Origin != ModListOrigin.Server)
         {
             for (var index = 0; index < candidates.Count; index++)
             {
@@ -297,7 +293,6 @@ public static class ModListPlanner
             ListId = list.Id,
             ListName = list.Name,
             Policy = list.Policy,
-            OnlyAdds = onlyAdds,
             Actions = actions,
         };
     }

@@ -10569,6 +10569,9 @@
   <data name="ProfileItems_ApplyAnyway" xml:space="preserve">
     <value>Всё равно применить</value>
   </data>
+  <data name="ProfileItems_UndoAnyway" xml:space="preserve">
+    <value>Всё равно вернуть</value>
+  </data>
   <data name="ProfileItems_TraderFormat" xml:space="preserve">
     <value>Торговец: {0}</value>
   </data>
