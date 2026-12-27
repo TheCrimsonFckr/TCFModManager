@@ -124,6 +124,10 @@ public sealed partial class ModInstallService
         {
             manifestService.Change(manifest =>
             {
+                // The rest of a mod whose removal was cut off: undoing the first half brought the whole record back.
+                if (record.Incomplete && manifest.Find(record.ModId, record.IsAddon) is { Incomplete: false } whole
+                    && whole.InstalledAt == record.InstalledAt) return;
+
                 manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
                 manifest.Mods.Add(record);
             });

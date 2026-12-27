@@ -12464,10 +12464,10 @@ Fai clic per mostrarle.</value>
     <value>Impostazioni e cartelle controllate.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
-    <value>1 installazione interrotta l'ultima volta è segnata come installata in parte.</value>
+    <value>1 mod rimasta a metà l'ultima volta è segnata come installata in parte.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
-    <value>{0} installazioni interrotte l'ultima volta sono segnate come installate in parte.</value>
+    <value>{0} mod rimaste a metà l'ultima volta sono segnate come installate in parte.</value>
   </data>
   <data name="Startup_YourSptFormat" xml:space="preserve">
     <value>Il tuo SPT è {0}.</value>

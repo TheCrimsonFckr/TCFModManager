@@ -12464,10 +12464,10 @@ Klicken, um sie anzuzeigen.</value>
     <value>Einstellungen und Ordner geprüft.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
-    <value>1 beim letzten Mal unterbrochene Installation ist als teilweise installiert markiert.</value>
+    <value>1 beim letzten Mal nicht fertig gewordene Mod ist als teilweise installiert markiert.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
-    <value>{0} beim letzten Mal unterbrochene Installationen sind als teilweise installiert markiert.</value>
+    <value>{0} beim letzten Mal nicht fertig gewordene Mods sind als teilweise installiert markiert.</value>
   </data>
   <data name="Startup_YourSptFormat" xml:space="preserve">
     <value>Dein SPT ist {0}.</value>

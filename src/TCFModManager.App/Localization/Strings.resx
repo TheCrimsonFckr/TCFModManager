@@ -15548,11 +15548,11 @@ Click to show them.</value>
     <value>Settings and folders checked.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
-    <value>1 install left unfinished last time is marked as partly installed.</value>
+    <value>1 mod left half done last time is marked as partly installed.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
-    <value>{0} installs left unfinished last time are marked as partly installed.</value>
-    <comment>{0} is how many installs the app was stopped in the middle of last time.</comment>
+    <value>{0} mods left half done last time are marked as partly installed.</value>
+    <comment>{0} is how many mods the app was stopped in the middle of installing or removing last time.</comment>
   </data>
   <data name="Startup_YourSptFormat" xml:space="preserve">
     <value>Your SPT is {0}.</value>

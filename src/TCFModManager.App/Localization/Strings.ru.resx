@@ -12922,16 +12922,16 @@
     <value>Настройки и папки проверены.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_one" xml:space="preserve">
-    <value>{0} установка, прерванная в прошлый раз, отмечена как установленная частично.</value>
+    <value>{0} мод, изменение которого прервалось в прошлый раз, отмечен как установленный частично.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_few" xml:space="preserve">
-    <value>{0} установки, прерванные в прошлый раз, отмечены как установленные частично.</value>
+    <value>{0} мода, изменение которых прервалось в прошлый раз, отмечены как установленные частично.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_many" xml:space="preserve">
-    <value>{0} установок, прерванных в прошлый раз, отмечены как установленные частично.</value>
+    <value>{0} модов, изменение которых прервалось в прошлый раз, отмечены как установленные частично.</value>
   </data>
   <data name="Startup_UnfinishedInstalls_other" xml:space="preserve">
-    <value>{0} установок, прерванных в прошлый раз, отмечены как установленные частично.</value>
+    <value>{0} модов, изменение которых прервалось в прошлый раз, отмечены как установленные частично.</value>
   </data>
   <data name="Startup_YourSptFormat" xml:space="preserve">
     <value>Ваш SPT: {0}.</value>

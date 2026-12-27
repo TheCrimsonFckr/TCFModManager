@@ -99,6 +99,14 @@ public sealed class RemovalLog
     // (a file the user added, say), install-relative. The Installed page marks those folders' cards.
     public List<string> FoldersLeft { get; set; } = [];
 
+    // True from the start of a removal until it ends. Found at the next start, it was cut off.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool InProgress { get; set; }
+
+    // What a hand-installed mod's removal is to move, install-relative.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Planned { get; set; }
+
     // True once Undo has put this removal back.
     public bool Undone { get; set; }
 
@@ -135,16 +143,17 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
     public const string FilesFolder = "files";
     public const string OriginalsFolder = "originals";
 
-    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+    internal static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
     private readonly Func<RemovedModsRetention> _retention =
         retention ?? (() => new SettingsService().Load().RemovedModsRetention);
 
     public static string Root(string installPath) => Path.Combine(installPath, FolderName);
 
-    // Starts a removal: makes its folder and returns it. Nothing has moved yet.
+    // Starts a removal: makes its folder with its removal.json and returns it. Nothing has moved yet.
     public static RemovalSession Begin(
-        string installPath, string modName, RemovalKind kind, InstalledModRecord? record, RemovalBatch? batch = null)
+        string installPath, string modName, RemovalKind kind, InstalledModRecord? record, RemovalBatch? batch = null,
+        IReadOnlyList<string>? planned = null, string? configsFolder = null)
     {
         var root = Root(installPath);
         Directory.CreateDirectory(root);
@@ -157,7 +166,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
 
         Directory.CreateDirectory(folder);
 
-        return new RemovalSession(installPath, folder, new RemovalLog
+        var session = new RemovalSession(installPath, folder, new RemovalLog
         {
             Id = Path.GetFileName(folder),
             Kind = kind,
@@ -167,7 +176,22 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
             Record = record,
             BatchId = batch?.Id,
             BatchLead = batch?.Lead,
+            ConfigsKeptFolder = configsFolder,
+            Planned = planned is null ? null : [.. planned],
+            InProgress = true,
         });
+
+        try
+        {
+            session.Save();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            DeleteHeld(installPath, folder);
+            throw;
+        }
+
+        return session;
     }
 
     //
@@ -182,7 +206,9 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
                 $"{session.Log.ModName}: {entry.Path} - {entry.Outcome}{(entry.Refusal is { } r ? $" ({r})" : "")}");
         }
 
-        SafeFile.WriteText(Path.Combine(session.Folder, LogName), JsonSerializer.Serialize(session.Log, Options));
+        session.Log.InProgress = false;
+        session.Log.Planned = null;
+        session.Save();
 
         if (_retention() == RemovedModsRetention.DeleteStraightAway)
         {
@@ -220,9 +246,26 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         [
             .. List(installPath).Where(r =>
                 r.Log.Kind != RemovalKind.ReplacedByUpdate
-                && !r.Log.Undone
+                && r.Log is { Undone: false, InProgress: false }
                 && InstallStamp.Matches(StampOrNull(r.Log.InstallPath), installPath)),
         ];
+    }
+
+    // Every removal in this install that hasn't ended, oldest first.
+    public static List<(string Folder, RemovalLog Log)> Interrupted(string installPath)
+    {
+        var root = Root(installPath);
+        if (!Directory.Exists(root)) return [];
+
+        var found = new List<(string Folder, RemovalLog Log)>();
+
+        foreach (var folder in Directory.EnumerateDirectories(root))
+        {
+            if (BriefOf(folder) is { InProgress: true } brief && InstallStamp.Matches(brief.Stamp, installPath) && ReadLog(folder) is { } log)
+                found.Add((folder, log));
+        }
+
+        return [.. found.OrderBy(f => f.Log.RemovedAt)];
     }
 
     //
@@ -264,7 +307,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
 
         var match = Directory.EnumerateDirectories(root)
             .Select(folder => (Folder: folder, Brief: BriefOf(folder)))
-            .Where(h => h.Brief is { Kind: RemovalKind.ReplacedByUpdate, Undone: false, ModId: { } id } b
+            .Where(h => h.Brief is { Kind: RemovalKind.ReplacedByUpdate, Undone: false, InProgress: false, ModId: { } id } b
                 && id == modId && b.IsAddon == isAddon
                 && !string.Equals(b.Version, currentVersion, StringComparison.OrdinalIgnoreCase)
                 && InstallStamp.Matches(b.Stamp, installPath))
@@ -274,7 +317,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         return match.Folder is not null && ReadLog(match.Folder) is { } log ? (match.Folder, log) : null;
     }
 
-    private sealed record Brief(RemovalKind Kind, bool Undone, int? ModId, bool IsAddon, string? Version, string? Stamp, DateTimeOffset RemovedAt);
+    private sealed record Brief(RemovalKind Kind, bool Undone, bool InProgress, int? ModId, bool IsAddon, string? Version, string? Stamp, DateTimeOffset RemovedAt);
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (DateTime Written, long Length, Brief? Brief)> Briefs =
         new(StringComparer.OrdinalIgnoreCase);
@@ -290,7 +333,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
                 return known.Brief;
 
             var brief = ReadLog(folder) is { } log
-                ? new Brief(log.Kind, log.Undone, log.Record?.ModId, log.Record?.IsAddon ?? false, log.Record?.Version,
+                ? new Brief(log.Kind, log.Undone, log.InProgress, log.Record?.ModId, log.Record?.IsAddon ?? false, log.Record?.Version,
                     StampOrNull(log.InstallPath), log.RemovedAt)
                 : null;
             Briefs[path] = (info.LastWriteTimeUtc, info.Length, brief);
@@ -331,6 +374,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
 
         foreach (var (folder, log) in List(installPath))
         {
+            if (log.InProgress && now - log.RemovedAt < TimeSpan.FromDays(1)) continue;
             if (now - log.RemovedAt >= keepFor && DeleteHeld(installPath, folder)) deleted++;
         }
 
@@ -443,6 +487,35 @@ public sealed class RemovalSession(string installPath, string folder, RemovalLog
     public string InstallPath { get; } = installPath;
     public string Folder { get; } = folder;
     public RemovalLog Log { get; } = log;
+
+    public void Save() =>
+        SafeFile.WriteText(Path.Combine(Folder, RemovedMods.LogName), JsonSerializer.Serialize(Log, RemovedMods.Options));
+
+    // Part way through, where not being able to write it is no reason to stop.
+    public void TrySave()
+    {
+        try { Save(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Remove", $"{Log.ModName}: couldn't update {RemovedMods.LogName}: {ex.Message}");
+        }
+    }
+
+    // What is in files\ now: the planned paths that are there, or every file when nothing was planned.
+    public List<string> HeldPaths()
+    {
+        var files = Path.Combine(Folder, RemovedMods.FilesFolder);
+        if (!Directory.Exists(files)) return [];
+
+        if (Log.Planned is { } planned)
+            return [.. planned.Where(p => Path.Exists(Path.Combine(files, p.Replace('/', Path.DirectorySeparatorChar))))];
+
+        return
+        [
+            .. Directory.EnumerateFiles(files, "*", SearchOption.AllDirectories)
+                .Select(f => Path.GetRelativePath(files, f).Replace('\\', '/')),
+        ];
+    }
 
     public void Note(string path, RemovalOutcome outcome, PathRefusal? refusal = null) =>
         Log.Entries.Add(new RemovalEntry(path, outcome, refusal));

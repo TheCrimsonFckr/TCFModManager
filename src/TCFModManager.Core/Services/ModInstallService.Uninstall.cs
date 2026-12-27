@@ -40,8 +40,9 @@ public sealed partial class ModInstallService
 
     //
     // Installs this app was stopped in the middle of, settled so every file they placed is owned by a
-    // record (OPEN-12 F1, see InstallJournal). Run before every change to the install, and by the App
-    // once at start. Returns the names of the mods now marked partly installed.
+    // record (OPEN-12 F1, see InstallJournal), and removals it was stopped in (SettleRemovals). Run
+    // before every change to the install, and by the App once at start. Returns the names of the mods
+    // now marked partly installed.
     //
     public IReadOnlyList<string> RecoverInterruptedInstalls(string installPath)
     {
@@ -49,11 +50,15 @@ public sealed partial class ModInstallService
 
         try
         {
-            return InstallGate.Run(InstallWork.Install, null, () => _journal.Recover(installPath, manifestService));
+            return InstallGate.Run(InstallWork.Install, null, () =>
+            {
+                List<string> partly = [.. _journal.Recover(installPath, manifestService), .. SettleRemovals(installPath)];
+                return partly;
+            });
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            AppLog.Warn("Install", $"couldn't settle interrupted installs: {ex.Message}");
+            AppLog.Warn("Install", $"couldn't settle interrupted installs and removals: {ex.Message}");
             return [];
         }
     }
@@ -128,7 +133,6 @@ public sealed partial class ModInstallService
         var keptOwned = new List<string>();
         var moved = 0;
         var restored = 0;
-        var touchedDirectories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         var options = _options.Effective();
 
@@ -148,7 +152,6 @@ public sealed partial class ModInstallService
             : relative => relative;
 
         var disabledFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var disabledContainers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         //
         // A real removal rescues both a mod's settings and the documents the user wrote in it, and the
@@ -168,8 +171,13 @@ public sealed partial class ModInstallService
             ]
             : [];
 
+        var startedAt = DateTimeOffset.UtcNow;
+        var session = RemovedMods.Begin(installPath, record.Name, kind, record, batch,
+            configsFolder: configFiles.Count > 0 ? ModConfigFiles.ArchiveFolder(AppPaths.LegacyConfigsDirectory, record.Name, startedAt) : null);
+
         if (configFiles.Count > 0)
-            kept = ModConfigFiles.MoveOut(installPath, configFiles, record.Name, DateTimeOffset.UtcNow);
+            kept = ModConfigFiles.MoveOut(installPath, configFiles, record.Name, startedAt);
+        session.Log.ConfigsKeptFolder = kept.Folder;
 
         // An update: the settings are already copied aside and about to be replaced, but the user's own
         // documents stay where they are.
@@ -183,9 +191,6 @@ public sealed partial class ModInstallService
             .SelectMany(m => m.Files)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        var session = RemovedMods.Begin(installPath, record.Name, kind, record, batch);
-        session.Log.ConfigsKeptFolder = kept.Folder;
-
         foreach (var relative in record.Files)
         {
             ct.ThrowIfCancellationRequested();
@@ -197,11 +202,10 @@ public sealed partial class ModInstallService
             }
 
             var onDisk = onDiskOf(relative);
-            if (!string.Equals(onDisk, relative, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(onDisk, relative, StringComparison.OrdinalIgnoreCase)
+                && InstallPathGuard.ModFolderOf(relative) is { } recordFolder)
             {
-                if (InstallPathGuard.ModFolderOf(relative) is { } recordFolder) disabledFolders.Add(recordFolder);
-                if (DisabledModPaths.TryFindRelativeContainer(onDisk, out var container, out var inDisabled) && inDisabled)
-                    disabledContainers.Add(container);
+                disabledFolders.Add(recordFolder);
             }
 
             // A file in a new-file-only area (R17) is taken only when its fingerprint proves it is the
@@ -224,7 +228,6 @@ public sealed partial class ModInstallService
             if (!File.Exists(fullPath))
             {
                 session.Note(onDisk, RemovalOutcome.AlreadyGone);
-                NoteFoldersToTidy(installPath, fullPath, touchedDirectories);
                 continue;
             }
 
@@ -252,7 +255,6 @@ public sealed partial class ModInstallService
                     movedChanged.Add(onDisk);
                     AppLog.Info("Remove", $"{record.Name}: {onDisk} changed since install and the update doesn't ship it; held with the old version");
                 }
-                NoteFoldersToTidy(installPath, fullPath, touchedDirectories);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -263,39 +265,14 @@ public sealed partial class ModInstallService
             }
         }
 
+        session.TrySave();
+
         // On a real removal, what this mod replaced comes back - on the side its mod folder sat on.
         // An update carries them forward instead.
         if (kind == RemovalKind.AppInstalled)
-            restored = RestoreOriginals(installPath, record, session, path => SideOf(path, disabledFolders));
+            restored = RestoreOriginals(installPath, record, record.Overwrote, session, path => SideOf(path, disabledFolders));
 
-        // The empty folders the archive shipped go too, while still empty and no other record lists
-        // them. An update's own install creates them again.
-        var otherEmptyFolders = records
-            .Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon))
-            .SelectMany(m => m.EmptyFolders)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var folder in record.EmptyFolders.Where(f => !otherEmptyFolders.Contains(f)))
-        {
-            if (InstallPathGuard.CheckRecordedPath(installPath, onDiskOf(folder), out var fullFolder) is null)
-                NoteFoldersToTidy(installPath, Path.Combine(fullFolder, "_"), touchedDirectories);
-        }
-
-        TidyEmptyFolders(installPath, touchedDirectories);
-
-        var otherCreatedFolders = records
-            .Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon))
-            .SelectMany(m => m.CreatedFolders)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        TidyCreatedFolders(installPath, record.CreatedFolders.Where(f => !otherCreatedFolders.Contains(f)));
-
-        foreach (var container in disabledContainers)
-            ModDisableService.TryRemoveEmptyDisabledContainer(Path.Combine(installPath, container.Replace('/', Path.DirectorySeparatorChar)));
-
-        // On a real removal, the mod's folders that had to stay because they hold files it didn't
-        // install - said in the result and marked on the leftover's card, never taken.
-        var foldersLeft = kind == RemovalKind.ReplacedByUpdate ? [] : FoldersLeftBehind(installPath, record, onDiskOf);
-        session.Log.FoldersLeft = [.. foldersLeft.Select(f => f.Folder)];
+        var foldersLeft = TidyAfterRemoval(installPath, record, session, records, onDiskOf);
 
         var leftBehind = kind == RemovalKind.AppInstalled && failedRecorded.Count > 0 ? LeftBehind(record, failedRecorded) : null;
         manifestService.Change(manifest =>
@@ -323,7 +300,49 @@ public sealed partial class ModInstallService
         };
     }
 
-    private static InstalledModRecord LeftBehind(InstalledModRecord record, List<string> files)
+    //
+    // The folders a removal emptied: the mod's own ones it took files from, the empty ones the archive
+    // shipped - while still empty and no other record lists them; an update's own install creates them
+    // again - the ones the install created, and an emptied ".disabled" container. Returns, on a real
+    // removal, the mod's folders that had to stay because they hold files it didn't install - said in
+    // the result and marked on the leftover's card, never taken.
+    //
+    private static List<FolderLeft> TidyAfterRemoval(
+        string installPath, InstalledModRecord record, RemovalSession session, IReadOnlyList<InstalledModRecord> records, Func<string, string> onDiskOf)
+    {
+        var others = records.Where(m => !(m.ModId == record.ModId && m.IsAddon == record.IsAddon)).ToList();
+        var touched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var taken = session.Log.Entries.Where(e => e.Outcome is RemovalOutcome.Moved or RemovalOutcome.AlreadyGone);
+
+        foreach (var entry in taken)
+            NoteFoldersToTidy(installPath, Path.GetFullPath(Path.Combine(installPath, entry.Path.Replace('/', Path.DirectorySeparatorChar))), touched);
+
+        var otherEmptyFolders = others.SelectMany(m => m.EmptyFolders).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in record.EmptyFolders.Where(f => !otherEmptyFolders.Contains(f)))
+        {
+            if (InstallPathGuard.CheckRecordedPath(installPath, onDiskOf(folder), out var fullFolder) is null)
+                NoteFoldersToTidy(installPath, Path.Combine(fullFolder, "_"), touched);
+        }
+
+        TidyEmptyFolders(installPath, touched);
+
+        var otherCreatedFolders = others.SelectMany(m => m.CreatedFolders).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        TidyCreatedFolders(installPath, record.CreatedFolders.Where(f => !otherCreatedFolders.Contains(f)));
+
+        var disabledContainers = session.Log.Entries
+            .Select(e => DisabledModPaths.TryFindRelativeContainer(e.Path, out var container, out var disabled) && disabled ? container : null)
+            .OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+        foreach (var container in disabledContainers)
+            ModDisableService.TryRemoveEmptyDisabledContainer(Path.Combine(installPath, container.Replace('/', Path.DirectorySeparatorChar)));
+
+        List<FolderLeft> left = session.Log.Kind == RemovalKind.ReplacedByUpdate ? [] : FoldersLeftBehind(installPath, record, onDiskOf);
+        session.Log.FoldersLeft = [.. left.Select(f => f.Folder)];
+        return left;
+    }
+
+    // stillOwes: the files that went are only part of it, so what the mod replaced is still to go back.
+    private static InstalledModRecord LeftBehind(InstalledModRecord record, List<string> files, bool stillOwes = false)
     {
         var keep = files.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var node = System.Text.Json.JsonSerializer.SerializeToNode(record)!.AsObject();
@@ -332,8 +351,11 @@ public sealed partial class ModInstallService
         node[nameof(InstalledModRecord.Folders)] = System.Text.Json.JsonSerializer.SerializeToNode(InstalledModFolders.FromPlacedFiles(files));
         node[nameof(InstalledModRecord.Fingerprints)] =
             System.Text.Json.JsonSerializer.SerializeToNode(record.Fingerprints.Where(p => keep.Contains(p.Path)).ToList());
-        node[nameof(InstalledModRecord.Overwrote)] = new System.Text.Json.Nodes.JsonArray();
-        node[nameof(InstalledModRecord.EmptyFolders)] = new System.Text.Json.Nodes.JsonArray();
+        if (!stillOwes)
+        {
+            node[nameof(InstalledModRecord.Overwrote)] = new System.Text.Json.Nodes.JsonArray();
+            node[nameof(InstalledModRecord.EmptyFolders)] = new System.Text.Json.Nodes.JsonArray();
+        }
         node[nameof(InstalledModRecord.Incomplete)] = true;
 
         return System.Text.Json.JsonSerializer.Deserialize<InstalledModRecord>(node)!;
@@ -345,11 +367,11 @@ public sealed partial class ModInstallService
     // copy then moves out of Data into the holding folder, so Undo has it and retention clears it.
     //
     private static int RestoreOriginals(
-        string installPath, InstalledModRecord record, RemovalSession session, Func<string, string> placeOf)
+        string installPath, InstalledModRecord record, IReadOnlyList<OverwrittenFile> originals, RemovalSession session, Func<string, string> placeOf)
     {
         var restored = 0;
 
-        foreach (var original in record.Overwrote)
+        foreach (var original in originals)
         {
             var backup = Path.Combine(AppPaths.DataDirectory, original.BackupPath.Replace('/', Path.DirectorySeparatorChar));
             var place = placeOf(original.Path);
@@ -546,8 +568,9 @@ public sealed partial class ModInstallService
 
         profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, modName);
 
-        var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch);
-        session.Log.ConfigsKeptFolder = configsFolder;
+        var root = Path.GetFullPath(installPath);
+        var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch,
+            [.. paths.Select(p => Path.GetRelativePath(root, Path.GetFullPath(p)).Replace('\\', '/'))], configsFolder);
 
         string? held = null;
         try
@@ -555,7 +578,7 @@ public sealed partial class ModInstallService
             foreach (var path in paths)
             {
                 var full = Path.GetFullPath(path);
-                var relative = Path.GetRelativePath(Path.GetFullPath(installPath), full).Replace('\\', '/');
+                var relative = Path.GetRelativePath(root, full).Replace('\\', '/');
 
                 try
                 {
@@ -641,8 +664,8 @@ public sealed partial class ModInstallService
 
         profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, modName);
 
-        var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch);
-        session.Log.ConfigsKeptFolder = configsFolder;
+        var session = RemovedMods.Begin(installPath, modName, RemovalKind.HandInstalled, record: null, batch,
+            [.. files.Select(f => f.Relative)], configsFolder);
         var touched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         string? held = null;
