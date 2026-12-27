@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using TCFModManager.Core.ServerMap;
+using TCFModManager.Core.ServerMap.Hosting;
 using Xunit;
 
 namespace TCFModManager.Core.Tests;
@@ -93,6 +94,7 @@ public class ServerMapLanOnlyTests
     }
 }
 
+[Collection("Server map host")]
 public class ServerMapServerSettingsTests : IDisposable
 {
     private readonly string _dir = Path.Combine(Path.GetTempPath(), "tcfmm-lan-" + Guid.NewGuid().ToString("N"));
@@ -135,8 +137,42 @@ public class ServerMapServerSettingsTests : IDisposable
     {
         File.WriteAllText(File_, "{ lanOnly: tru");
 
+        Assert.True(ServerMapServerSettings.TryWriteLanOnly(File_, false));
         Assert.False(ServerMapServerSettings.ReadLanOnly(File_));
-        Assert.True(ServerMapServerSettings.TryWriteLanOnly(File_, true));
+    }
+
+    // Options shows what the server does with a file neither can read: every switch on.
+    [Theory]
+    [InlineData("{ lanOnly: tru")]
+    [InlineData("{ \"lanOnly\": \"true\" }")]
+    [InlineData("{ \"lanOnly\": null }")]
+    [InlineData("{ \"lanOnly\": 1, \"hideOtherProfiles\": false }")]
+    [InlineData("[]")]
+    [InlineData("null")]
+    [InlineData("")]
+    public void AnUnreadableFileReadsAsEverySwitchOn_AsItDoesOnTheServer(string text)
+    {
+        File.WriteAllText(File_, text);
+
         Assert.True(ServerMapServerSettings.ReadLanOnly(File_));
+        Assert.True(ServerMapServerSettings.ReadSwitch(File_, ServerMapServerSettings.HideOtherProfilesProperty));
+        Assert.True(ServerMapServerSettings.ReadSwitch(File_, ServerMapServerSettings.ProtectOtherProfilesProperty));
+        Assert.True(HostSettings.Current(_dir).LanOnly);
+        Assert.True(HostSettings.Current(_dir).HideOtherProfiles);
+    }
+
+    [Theory]
+    [InlineData("{ \"lanOnly\": true, ")]
+    [InlineData("{ \"lanOnly\": \"true\" }")]
+    public void SwitchingAnotherOneInABrokenFileLeavesLanOnlyOn(string text)
+    {
+        File.WriteAllText(File_, text);
+
+        Assert.True(ServerMapServerSettings.TryWriteSwitch(File_, ServerMapServerSettings.HideOtherProfilesProperty, false));
+
+        Assert.True(ServerMapServerSettings.ReadLanOnly(File_));
+        Assert.False(ServerMapServerSettings.ReadSwitch(File_, ServerMapServerSettings.HideOtherProfilesProperty));
+        Assert.True(HostSettings.Current(_dir).LanOnly);
+        Assert.False(HostSettings.Current(_dir).HideOtherProfiles);
     }
 }

@@ -57,13 +57,55 @@ public class HostSettingsTests
         Assert.True(HostSettings.Current(dir.Path).LanOnly);
     }
 
-    [Fact]
-    public void A_file_never_readable_is_the_defaults()
+    [Theory]
+    [InlineData("{ \"lanOnly\": true, ")]
+    [InlineData("{ \"lanOnly\": \"true\" }")]
+    [InlineData("{ \"lanOnly\": null }")]
+    [InlineData("null")]
+    [InlineData("not json")]
+    [InlineData("")]
+    public void A_file_never_readable_means_every_switch_is_on(string json)
     {
         using var dir = new TempDirectory();
-        Write(dir, "not json", 1);
+        Write(dir, json, 1);
+
+        var settings = HostSettings.Current(dir.Path);
+
+        Assert.True(settings.LanOnly);
+        Assert.True(settings.HideOtherProfiles);
+        Assert.True(settings.ProtectOtherProfiles);
+    }
+
+    [Fact]
+    public void A_file_that_turns_up_unreadable_means_on_though_there_was_none_before()
+    {
+        using var dir = new TempDirectory();
+        Assert.False(HostSettings.Current(dir.Path).LanOnly);
+
+        Write(dir, "{ \"lanOnly\": tru", 1);
+
+        Assert.True(HostSettings.Current(dir.Path).LanOnly);
+    }
+
+    [Fact]
+    public void Putting_an_unreadable_file_right_takes_effect_straight_away()
+    {
+        using var dir = new TempDirectory();
+        Write(dir, "{ \"lanOnly\": fals", 1);
+        Assert.True(HostSettings.Current(dir.Path).LanOnly);
+
+        Write(dir, "{ \"lanOnly\": false }", 2);
 
         Assert.False(HostSettings.Current(dir.Path).LanOnly);
+    }
+
+    [Fact]
+    public void A_switch_that_is_not_in_the_file_is_off()
+    {
+        using var dir = new TempDirectory();
+        Write(dir, "{ \"lanOnly\": true }", 1);
+
+        Assert.False(HostSettings.Current(dir.Path).HideOtherProfiles);
     }
 
     [Fact]

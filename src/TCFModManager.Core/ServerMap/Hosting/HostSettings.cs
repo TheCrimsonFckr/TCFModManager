@@ -1,15 +1,19 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
+using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.ServerMap.Hosting;
 
-// The host's switches in servermap.json (see ServerMapServerSettings). A file that can't be read means the last good read.
+// The host's switches in servermap.json (see ServerMapServerSettings). A file that can't be read means the last
+// good read, or every switch on when there wasn't one.
 public sealed record HostSettings
 {
     public const string FileName = "servermap.json";
 
     public static readonly HostSettings Defaults = new();
+
+    private static readonly HostSettings AllOn = new() { LanOnly = true, HideOtherProfiles = true, ProtectOtherProfiles = true };
 
     public bool LanOnly { get; init; }
 
@@ -22,6 +26,7 @@ public sealed record HostSettings
     private static long _cachedLength = -1;
     private static DateTime _cachedWrittenUtc;
     private static HostSettings _cached = Defaults;
+    private static string? _warned;
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
@@ -39,14 +44,26 @@ public sealed record HostSettings
                 if (path == _cachedPath && info.Length == _cachedLength && info.LastWriteTimeUtc == _cachedWrittenUtc)
                     return _cached;
 
-                var read = JsonSerializer.Deserialize<HostSettings>(File.ReadAllText(path), Json) ?? Defaults;
+                var read = JsonSerializer.Deserialize<HostSettings>(File.ReadAllText(path), Json)
+                    ?? throw new JsonException("it holds no settings");
                 return Remember(path, info.Length, info.LastWriteTimeUtc, read);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
             {
-                return path == _cachedPath ? _cached : Defaults;
+                var settings = path == _cachedPath && _cachedLength >= 0 ? _cached : AllOn;
+                WarnOnce(path, ex, settings);
+                return settings;
             }
         }
+    }
+
+    private static void WarnOnce(string path, Exception ex, HostSettings settings)
+    {
+        var problem = $"{path}|{ex.Message}";
+        if (problem == _warned) return;
+
+        _warned = problem;
+        AppLog.Warn("ServerMap", $"couldn't read {path}: {ex.Message}; {(settings == AllOn ? "every switch counts as on" : "going by the last good read")}");
     }
 
     private static HostSettings Remember(string path, long length, DateTime written, HostSettings settings)
@@ -55,6 +72,7 @@ public sealed record HostSettings
         _cachedLength = length;
         _cachedWrittenUtc = written;
         _cached = settings;
+        _warned = null;
         return settings;
     }
 }

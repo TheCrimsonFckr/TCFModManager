@@ -34,6 +34,15 @@ public class HostLanOnlyTests : IDisposable
     }
 
     [Fact]
+    public void With_its_file_damaged_an_outside_caller_is_refused()
+    {
+        File.WriteAllText(_server.File(HostSettings.FileName), "{ \"lanOnly\": true, ");
+
+        AssertLanOnlyRefusal(_server.Get("/hello", address: HostDriver.Outside));
+        Assert.Equal(200, _server.Get("/hello", address: "192.168.1.20").Status);
+    }
+
+    [Fact]
     public void The_refusal_comes_before_the_key()
     {
         _server.LanOnly(true);

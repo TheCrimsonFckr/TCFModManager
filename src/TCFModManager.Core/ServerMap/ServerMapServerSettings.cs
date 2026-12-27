@@ -12,6 +12,8 @@ namespace TCFModManager.Core.ServerMap;
 // Written as a merge into whatever is already there, so a setting a later mod version adds, or one
 // the operator typed by hand, survives the app switching another one.
 //
+// In a file that can't be read every switch counts as on, here as on the server (HostSettings).
+//
 public static class ServerMapServerSettings
 {
     public const string FileName = "servermap.json";
@@ -21,6 +23,8 @@ public static class ServerMapServerSettings
     public const string HideOtherProfilesProperty = "hideOtherProfiles";
 
     public const string ProtectOtherProfilesProperty = "protectOtherProfiles";
+
+    private static readonly string[] Switches = [LanOnlyProperty, HideOtherProfilesProperty, ProtectOtherProfilesProperty];
 
     // Null when this machine runs no Server Map server.
     public static string? PathFor(string? sptInstallPath, string? appDirectory = null) =>
@@ -38,40 +42,65 @@ public static class ServerMapServerSettings
         {
             if (!File.Exists(path)) return false;
 
-            return JsonNode.Parse(File.ReadAllText(path)) is JsonObject root
-                && root.FirstOrDefault(p => string.Equals(p.Key, property, StringComparison.OrdinalIgnoreCase))
-                    .Value is JsonValue value
-                && value.TryGetValue<bool>(out var on)
-                && on;
+            var root = Parse(File.ReadAllText(path), out var readable);
+            return !readable || Find(root, property) is { } value && value.GetValue<bool>();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return false;
+            return true;
         }
+    }
+
+    // Not readable when it isn't an object, or when one of the switches in it isn't true or false.
+    private static JsonObject Parse(string text, out bool readable)
+    {
+        try
+        {
+            if (JsonNode.Parse(text) is JsonObject root)
+            {
+                readable = Switches.All(s => !Has(root, s) || Find(root, s)?.GetValueKind() is JsonValueKind.True or JsonValueKind.False);
+                return root;
+            }
+        }
+        catch (Exception ex) when (ex is JsonException or ArgumentException)
+        {
+        }
+
+        readable = false;
+        return [];
+    }
+
+    private static bool Has(JsonObject root, string property) =>
+        root.Any(p => string.Equals(p.Key, property, StringComparison.OrdinalIgnoreCase));
+
+    private static JsonNode? Find(JsonObject root, string property) =>
+        root.LastOrDefault(p => string.Equals(p.Key, property, StringComparison.OrdinalIgnoreCase)).Value;
+
+    private static void Set(JsonObject root, string property, bool on)
+    {
+        foreach (var key in root.Select(p => p.Key).Where(k => string.Equals(k, property, StringComparison.OrdinalIgnoreCase)).ToList())
+            root.Remove(key);
+
+        root[property] = on;
     }
 
     public static bool TryWriteSwitch(string path, string property, bool on)
     {
         try
         {
-            JsonObject root;
-            try
+            var root = new JsonObject();
+            if (File.Exists(path))
             {
-                root = File.Exists(path) && JsonNode.Parse(File.ReadAllText(path)) is JsonObject existing
-                    ? existing
-                    : new JsonObject();
-            }
-            catch (JsonException)
-            {
+                root = Parse(File.ReadAllText(path), out var readable);
+
                 // A hand edit that broke the file is replaced rather than left blocking the switch.
-                root = new JsonObject();
+                if (!readable)
+                {
+                    foreach (var other in Switches) Set(root, other, true);
+                }
             }
 
-            foreach (var key in root.Select(p => p.Key)
-                         .Where(k => string.Equals(k, property, StringComparison.OrdinalIgnoreCase)).ToList())
-                root.Remove(key);
-
-            root[property] = on;
+            Set(root, property, on);
 
             var temp = path + ".tmp";
             File.WriteAllText(temp, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
