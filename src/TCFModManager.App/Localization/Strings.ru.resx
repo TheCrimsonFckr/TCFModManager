@@ -2412,6 +2412,9 @@
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} установлен лишь частично - размещено файлов: {2} из {3}, после чего произошёл сбой: {4} Закройте SPT и его сервер, затем установите мод заново.</value>
   </data>
+  <data name="ModInstall_ConfigsCopyFormat" xml:space="preserve">
+    <value>Копия его файлов конфигурации до обновления лежит в data\legacyConfigs\{0}.</value>
+  </data>
   <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
     <value>{0} удалён лишь частично - не удалось переместить {1}: {2} Закройте то, что его использует, затем удалите мод заново. «Отменить» вернёт то, что уже было перемещено.</value>
   </data>

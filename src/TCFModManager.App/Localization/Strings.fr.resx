@@ -2292,6 +2292,9 @@ Voir Dépendances et conflits.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} n'a été que partiellement installé - {2} fichiers sur {3} ont été placés avant l'échec : {4} Fermez SPT et son serveur, puis installez-le à nouveau.</value>
   </data>
+  <data name="ModInstall_ConfigsCopyFormat" xml:space="preserve">
+    <value>Une copie de ses fichiers de configuration d'avant se trouve dans data\legacyConfigs\{0}.</value>
+  </data>
   <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
     <value>{0} n'a été que partiellement supprimé - {1} n'a pas pu être déplacé : {2} Fermez ce qui l'utilise, puis supprimez-le à nouveau. Annuler remet ce qui a déjà été déplacé.</value>
   </data>

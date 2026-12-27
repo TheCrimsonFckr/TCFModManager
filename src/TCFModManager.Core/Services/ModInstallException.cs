@@ -158,4 +158,6 @@ public sealed class ModInstallException(ModInstallFailure reason, Exception? inn
 
     // Which of InstallPathGuard's checks refused a removal.
     public PathRefusal? Refusal { get; init; }
+
+    public string? ConfigsFolder { get; init; }
 }

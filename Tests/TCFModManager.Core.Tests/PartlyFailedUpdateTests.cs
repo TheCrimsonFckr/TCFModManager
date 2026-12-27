@@ -120,4 +120,74 @@ public class PartlyFailedUpdateTests : IDisposable
         Assert.Empty(removed.FailedFiles);
         Assert.False(File.Exists(Full(A)) || File.Exists(Full(B)) || File.Exists(Full(Old)));
     }
+
+    private const string Config = "SPT/user/mods/Mod/config/config.json";
+    private const string ServerDll = "SPT/user/mods/Mod/held/mod.dll";
+    private const string OldDefaults = """{ "a": 1, "b": 1 }""";
+    private const string NewDefaults = """{ "a": 1, "b": 2, "c": 3 }""";
+
+    private string Settings()
+    {
+        var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Full(Config)))!;
+        return $"a={json["a"]} b={json["b"]} c={json["c"]}";
+    }
+
+    private async Task<ModInstallException> UpdateWithAnEditedConfig(string stuck, params (string, string)[] update)
+    {
+        await Install("1.0.0", (Config, OldDefaults), (ServerDll, "old"), (B, "old"));
+        Write(Config, """{ "a": 99, "b": 1 }""");
+        using var held = new Held(Full(stuck));
+        return await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", update));
+    }
+
+    [Theory]
+    [InlineData(ServerDll)]
+    [InlineData(B)]
+    public async Task An_edited_setting_is_carried_over_when_another_file_stops_the_update(string stuck)
+    {
+        (string, string)[] update = [(Config, NewDefaults), (stuck, "new")];
+        await UpdateWithAnEditedConfig(stuck, update);
+
+        Assert.Equal("a=99 b=2 c=3", Settings());
+        Assert.Contains(Config, Record.Files);
+        Assert.True(Record.FingerprintFor(Config)!.Matches(Full(Config)));
+
+        await Install("2.0.0", update);
+
+        Assert.Equal("a=99 b=2 c=3", Settings());
+        Assert.False(Record.Incomplete);
+    }
+
+    [Fact]
+    public async Task A_config_that_is_itself_stuck_keeps_the_edit()
+    {
+        (string, string)[] update = [(Config, NewDefaults), (ServerDll, "new")];
+        await UpdateWithAnEditedConfig(Config, update);
+
+        Assert.Equal("""{ "a": 99, "b": 1 }""", File.ReadAllText(Full(Config)));
+        Assert.Contains(Config, Record.Files);
+        Assert.Null(_carry.Baselines.Find(_mod.Id, false, "2.0.0", Config));
+
+        await Install("2.0.0", update);
+
+        Assert.StartsWith("a=99 ", Settings());
+    }
+
+    [Fact]
+    public async Task The_failure_names_the_folder_the_config_copies_are_in()
+    {
+        var failure = await UpdateWithAnEditedConfig(ServerDll, (Config, NewDefaults), (ServerDll, "new"));
+
+        Assert.Equal("""{ "a": 99, "b": 1 }""",
+            File.ReadAllText(Path.Combine(failure.ConfigsFolder!, Config.Replace('/', Path.DirectorySeparatorChar))));
+    }
+
+    [Fact]
+    public async Task A_mod_without_configs_names_no_folder()
+    {
+        await Install("1.0.0", (B, "b1"));
+        using var held = new Held(Full(B));
+
+        Assert.Null((await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", (B, "b2")))).ConfigsFolder);
+    }
 }

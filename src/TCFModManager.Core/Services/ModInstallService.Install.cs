@@ -364,34 +364,52 @@ public sealed partial class ModInstallService
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             var keptSettings = new List<string>();
             var reportClock = Stopwatch.StartNew();
+            var i = 0;
+
+            bool KeptAsItIs(string relative)
+            {
+                //
+                // Two kinds of file the archive does not get to place: a config that could not be
+                // copied aside, and one of the user's own documents that is already there. Both
+                // keep the version on disk, and both are still recorded as this install's files so
+                // a later removal knows about them.
+                //
+                // The user's plugin settings already in BepInEx\config - see ConfigCarryOver.
+                if (pending.KeptSettings.Contains(relative))
+                {
+                    keptSettings.Add(relative);
+                    if (existing?.Files.Contains(relative, StringComparer.OrdinalIgnoreCase) == true)
+                        placedFiles.Add(relative);
+                    return true;
+                }
+
+                if (!pending.Untouchable.Contains(relative) && !pending.Preserved.Contains(relative)) return false;
+
+                placedFiles.Add(relative);
+                return true;
+            }
+
+            void Place(string file, string relative, string relativeForward)
+            {
+                var destination = Path.Combine(installPath, relative);
+                if (Path.GetDirectoryName(destination) is { Length: > 0 } folder)
+                {
+                    NoteCreatedFolders(installPath, folder, createdFolders, claimedFolders);
+                    Directory.CreateDirectory(folder);
+                }
+
+                if (canMoveIntoInstall) File.Move(file, destination, overwrite: true);
+                else File.Copy(file, destination, overwrite: true);
+
+                placedFiles.Add(relativeForward);
+            }
 
             try
             {
-                for (var i = 0; i < placements.Count; i++)
+                for (; i < placements.Count; i++)
                 {
                     var (file, installRelative, installRelativeForward) = placements[i];
-
-                    //
-                    // Two kinds of file the archive does not get to place: a config that could not be
-                    // copied aside, and one of the user's own documents that is already there. Both
-                    // keep the version on disk, and both are still recorded as this install's files so
-                    // a later removal knows about them.
-                    //
-                    // The user's plugin settings already in BepInEx\config - see ConfigCarryOver.
-                    if (pending.KeptSettings.Contains(installRelativeForward))
-                    {
-                        keptSettings.Add(installRelativeForward);
-                        if (existing?.Files.Contains(installRelativeForward, StringComparer.OrdinalIgnoreCase) == true)
-                            placedFiles.Add(installRelativeForward);
-                        continue;
-                    }
-
-                    if (pending.Untouchable.Contains(installRelativeForward)
-                        || pending.Preserved.Contains(installRelativeForward))
-                    {
-                        placedFiles.Add(installRelativeForward);
-                        continue;
-                    }
+                    if (KeptAsItIs(installRelativeForward)) continue;
 
                     var destination = Path.Combine(installPath, installRelative);
 
@@ -405,17 +423,7 @@ public sealed partial class ModInstallService
                         continue;
                     }
 
-                    var destinationDir = Path.GetDirectoryName(destination);
-                    if (!string.IsNullOrEmpty(destinationDir))
-                    {
-                        NoteCreatedFolders(installPath, destinationDir, createdFolders, claimedFolders);
-                        Directory.CreateDirectory(destinationDir);
-                    }
-
-                    if (canMoveIntoInstall) File.Move(file, destination, overwrite: true);
-                    else File.Copy(file, destination, overwrite: true);
-
-                    placedFiles.Add(installRelativeForward);
+                    Place(file, installRelative, installRelativeForward);
 
                     if (reportClock.Elapsed >= ProgressInterval)
                     {
@@ -427,17 +435,45 @@ public sealed partial class ModInstallService
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
+                for (; i < placements.Count; i++)
+                {
+                    var (file, installRelative, installRelativeForward) = placements[i];
+                    if (KeptAsItIs(installRelativeForward) || !pending.Archived.ContainsKey(installRelativeForward)) continue;
+
+                    try
+                    {
+                        Place(file, installRelative, installRelativeForward);
+                    }
+                    catch (Exception inner) when (inner is IOException or UnauthorizedAccessException)
+                    {
+                        AppLog.Warn("Configs", $"{target.Name} {version.Version}: couldn't place {installRelativeForward} either: {inner.Message}");
+                    }
+                }
+
                 // What was placed before the failure is recorded anyway, so those files stay
                 // app-managed: a retry overwrites them and a removal cleans them up. Without this an
                 // interrupted update leaves the old version deleted and the new one untracked. The
                 // originals kept so far are recorded too - they are owed back whatever happens next.
                 var stayed = NotReplaced(previous, placedFiles);
+                var partial = SaveRecord(target, version, [.. placedFiles, .. stayed], incomplete: true, installPath, overwrote,
+                    fingerprints: [], createdFolders: createdFolders, edition: edition);
+
+                try
+                {
+                    var untouched = pending.Untouchable.Concat(stayed.Where(pending.Archived.ContainsKey)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    LogConfigs(_configs.Settle(pending with { Untouchable = untouched }, installPath, target, existing, partial, timestamp));
+                }
+                catch (Exception inner) when (inner is IOException or UnauthorizedAccessException)
+                {
+                    AppLog.Warn("Configs", $"{target.Name} {version.Version}: couldn't settle its configs: {inner.Message}");
+                }
+
                 List<FileFingerprint> prints =
                 [
                     .. Fingerprint(installPath, placedFiles),
                     .. stayed.Select(f => existing?.FingerprintFor(f)).OfType<FileFingerprint>(),
                 ];
-                SaveRecord(target, version, [.. placedFiles, .. stayed], incomplete: true, installPath, overwrote,
+                SaveRecord(target, version, partial.Files, incomplete: true, installPath, overwrote,
                     KeepSettingsPrints(prints, pending, existing), createdFolders: createdFolders, edition: edition);
                 _journal.Delete(journalEntry);
 
@@ -451,6 +487,7 @@ public sealed partial class ModInstallService
                     Version = version.Version,
                     PlacedFiles = placedFiles.Count,
                     TotalFiles = placements.Count,
+                    ConfigsFolder = pending.ArchiveFolder,
                 };
             }
 
@@ -471,13 +508,7 @@ public sealed partial class ModInstallService
 
             var report = _configs.Settle(pending, installPath, target, existing, record, timestamp);
 
-            if (report.Files.Count > 0)
-            {
-                _configLog.Add(report);
-                AppLog.Info("Configs",
-                    $"{target.Name} {record.Version}: " +
-                    string.Join(", ", report.Files.Select(f => $"{f.Path} {f.Kind}{(f.Reason is { } r ? $" ({r})" : "")}")));
-            }
+            LogConfigs(report);
 
             //
             // Fingerprinted last, after Settle has merged or restored configs, so what is recorded is

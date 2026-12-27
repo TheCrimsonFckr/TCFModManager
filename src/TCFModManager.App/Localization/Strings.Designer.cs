@@ -540,6 +540,7 @@ internal static class Strings
     internal static string ModInstall_UnrecognisedArchiveFormat => LocalizationService.Get("ModInstall_UnrecognisedArchiveFormat");
     internal static string ModInstall_SeveralEditionsFormat => LocalizationService.Get("ModInstall_SeveralEditionsFormat");
     internal static string ModInstall_PartlyInstalledFormat => LocalizationService.Get("ModInstall_PartlyInstalledFormat");
+    internal static string ModInstall_ConfigsCopyFormat => LocalizationService.Get("ModInstall_ConfigsCopyFormat");
     internal static string ModInstall_RemovalStoppedFormat => LocalizationService.Get("ModInstall_RemovalStoppedFormat");
     internal static string ModInstall_DownloadIncompleteFormat => LocalizationService.Get("ModInstall_DownloadIncompleteFormat");
     internal static string ModInstall_UnsafeArchiveEntryFormat => LocalizationService.Get("ModInstall_UnsafeArchiveEntryFormat");

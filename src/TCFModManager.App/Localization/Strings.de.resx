@@ -2292,6 +2292,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} wurde nur teilweise installiert - {2} von {3} Dateien waren abgelegt, als es fehlschlug: {4} Schließe SPT und seinen Server und installiere es dann erneut.</value>
   </data>
+  <data name="ModInstall_ConfigsCopyFormat" xml:space="preserve">
+    <value>Eine Kopie seiner Konfigurationsdateien von vorher liegt in data\legacyConfigs\{0}.</value>
+  </data>
   <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
     <value>{0} wurde nur teilweise entfernt - {1} konnte nicht verschoben werden: {2} Schließe alles, was es verwendet, und entferne ihn dann erneut. Rückgängig legt zurück, was schon verschoben wurde.</value>
   </data>

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 using TCFModManager.App.Localization;
 using TCFModManager.App.ViewModels;
 using TCFModManager.Core.Services;
@@ -17,6 +18,10 @@ namespace TCFModManager.App.Services;
 //
 public static class ModInstallProblems
 {
+    private static string ConfigsCopy(string? folder) => folder is null
+        ? string.Empty
+        : " " + string.Format(CultureInfo.CurrentCulture, Strings.ModInstall_ConfigsCopyFormat, Path.GetFileName(folder));
+
     public static string Describe(ModInstallException problem) => problem.Reason switch
     {
         ModInstallFailure.InstallInUse => InstallInUse(problem.Running, problem.Action),
@@ -55,7 +60,7 @@ public static class ModInstallProblems
             problem.Version,
             problem.PlacedFiles,
             problem.TotalFiles,
-            problem.InnerException?.Message),
+            problem.InnerException?.Message) + ConfigsCopy(problem.ConfigsFolder),
 
         ModInstallFailure.DownloadIncomplete => string.Format(
             CultureInfo.CurrentCulture,

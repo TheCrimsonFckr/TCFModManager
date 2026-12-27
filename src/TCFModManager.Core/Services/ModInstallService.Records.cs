@@ -54,6 +54,16 @@ public sealed partial class ModInstallService
         return record;
     }
 
+    private void LogConfigs(ConfigUpdateReport report)
+    {
+        if (report.Files.Count == 0) return;
+
+        _configLog.Add(report);
+        AppLog.Info("Configs",
+            $"{report.ModName} {report.ToVersion}: " +
+            string.Join(", ", report.Files.Select(f => $"{f.Path} {f.Kind}{(f.Reason is { } r ? $" ({r})" : "")}")));
+    }
+
     private static List<string> NotReplaced(UninstallResult? previous, IEnumerable<string> placed)
     {
         var replaced = placed.ToHashSet(StringComparer.OrdinalIgnoreCase);

@@ -2292,6 +2292,9 @@ Vedi Dipendenze e conflitti.</value>
   <data name="ModInstall_PartlyInstalledFormat" xml:space="preserve">
     <value>{0} {1} è stato installato solo in parte - {2} file su {3} erano stati messi al loro posto prima dell'errore: {4} Chiudi SPT e il suo server, poi installalo di nuovo.</value>
   </data>
+  <data name="ModInstall_ConfigsCopyFormat" xml:space="preserve">
+    <value>Una copia dei suoi file di configurazione di prima è in data\legacyConfigs\{0}.</value>
+  </data>
   <data name="ModInstall_RemovalStoppedFormat" xml:space="preserve">
     <value>{0} è stata rimossa solo in parte - non è stato possibile spostare {1}: {2} Chiudi ciò che lo sta usando, poi rimuovila di nuovo. Annulla rimette ciò che era già stato spostato.</value>
   </data>
