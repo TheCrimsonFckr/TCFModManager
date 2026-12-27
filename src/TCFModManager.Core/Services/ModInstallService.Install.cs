@@ -431,12 +431,19 @@ public sealed partial class ModInstallService
                 // app-managed: a retry overwrites them and a removal cleans them up. Without this an
                 // interrupted update leaves the old version deleted and the new one untracked. The
                 // originals kept so far are recorded too - they are owed back whatever happens next.
-                SaveRecord(target, version, placedFiles, incomplete: true, installPath, overwrote,
-                    KeepSettingsPrints(Fingerprint(installPath, placedFiles), pending, existing), createdFolders: createdFolders, edition: edition);
+                var stayed = NotReplaced(previous, placedFiles);
+                List<FileFingerprint> prints =
+                [
+                    .. Fingerprint(installPath, placedFiles),
+                    .. stayed.Select(f => existing?.FingerprintFor(f)).OfType<FileFingerprint>(),
+                ];
+                SaveRecord(target, version, [.. placedFiles, .. stayed], incomplete: true, installPath, overwrote,
+                    KeepSettingsPrints(prints, pending, existing), createdFolders: createdFolders, edition: edition);
                 _journal.Delete(journalEntry);
 
                 AppLog.Error("Install",
-                    $"{target.Name} {version.Version} incomplete after {placedFiles.Count}/{placements.Count} file(s)", ex);
+                    $"{target.Name} {version.Version} incomplete after {placedFiles.Count}/{placements.Count} file(s)"
+                    + (stayed.Count > 0 ? $"; {stayed.Count} file(s) of {existing?.Version} stayed and are kept in the record: {string.Join(", ", stayed)}" : ""), ex);
 
                 throw new ModInstallException(ModInstallFailure.PartlyInstalled, ex)
                 {
@@ -449,8 +456,7 @@ public sealed partial class ModInstallService
 
             var emptyFolders = PlaceEmptyFolders(folderEntries, contentRoot, bareBepInEx, serverRoot, installPath, existing, target, version);
 
-            var placedSet = placedFiles.ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var leftBehind = (previous?.FailedRecorded ?? []).Where(f => !placedSet.Contains(f)).ToList();
+            var leftBehind = NotReplaced(previous, placedFiles);
             var recordedFiles = leftBehind.Count == 0 ? placedFiles : [.. placedFiles, .. leftBehind];
             if (leftBehind.Count > 0)
                 AppLog.Warn("Install", $"{target.Name} {version.Version}: {leftBehind.Count} file(s) of {existing?.Version} couldn't be moved out; kept in the record, marked partly installed");

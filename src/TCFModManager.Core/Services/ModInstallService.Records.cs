@@ -54,6 +54,12 @@ public sealed partial class ModInstallService
         return record;
     }
 
+    private static List<string> NotReplaced(UninstallResult? previous, IEnumerable<string> placed)
+    {
+        var replaced = placed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return [.. (previous?.FailedRecorded ?? []).Where(f => !replaced.Contains(f))];
+    }
+
     //
     // A kept BepInEx\config file keeps the PREVIOUS version's fingerprint rather than one taken
     // now. Taken now, the user's tuned copy would read as "exactly what this app placed", and the next

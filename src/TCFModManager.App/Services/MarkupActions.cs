@@ -19,6 +19,12 @@ public static partial class MarkupActions
 
     public static void OpenInBrowser(string url)
     {
+        if (!WebAddress.IsWeb(url))
+        {
+            AppLog.Warn("Links", $"not opened, because it isn't a web address: {url}");
+            return;
+        }
+
         try
         {
             Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
