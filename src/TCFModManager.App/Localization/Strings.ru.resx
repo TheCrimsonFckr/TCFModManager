@@ -841,6 +841,9 @@
   <data name="ConfigUpdate_NoteKeptMineFormat" xml:space="preserve">
     <value>Обновление до {0} оставило этот файл ровно таким, каким он был, как вы и просили.</value>
   </data>
+  <data name="ConfigUpdate_NoteKeptChangedFormat" xml:space="preserve">
+    <value>При обновлении до {0} этот файл оставлен на месте: вы его изменили, а в новой версии его нет.</value>
+  </data>
   <data name="ConfigUpdate_NoteMerged_few" xml:space="preserve">
     <value>При обновлении до {0} в этом файле сохранены {1} ваши настройки.</value>
   </data>
@@ -6969,6 +6972,15 @@
   </data>
   <data name="Downloads_ChangedMovedOut_many" xml:space="preserve">
     <value>{0} изменённых вами DLL отсутствуют в этой версии, поэтому они ушли вместе со старой. «Вернуться» вернёт их.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_one" xml:space="preserve">
+    <value>{0} изменённая вами DLL отсутствует в этой версии, поэтому она удалена вместе со старой.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_few" xml:space="preserve">
+    <value>{0} изменённые вами DLL отсутствуют в этой версии, поэтому они удалены вместе со старой.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_many" xml:space="preserve">
+    <value>{0} изменённых вами DLL отсутствуют в этой версии, поэтому они удалены вместе со старой.</value>
   </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Отменить удаление ({0})</value>

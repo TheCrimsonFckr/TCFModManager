@@ -105,6 +105,7 @@ public static class ConfigUpdateWording
                 Reason(outcome.Reason)),
 
             ConfigOutcomeKind.KeptMine => Format(Strings.ConfigUpdate_NoteKeptMineFormat, move),
+            ConfigOutcomeKind.KeptChanged => Format(Strings.ConfigUpdate_NoteKeptChangedFormat, move),
             ConfigOutcomeKind.DefaultsUpdated => Format(Strings.ConfigUpdate_NoteDefaultsUpdatedFormat, move),
             ConfigOutcomeKind.Preserved => Format(Strings.ConfigUpdate_NotePreservedFormat, move),
             ConfigOutcomeKind.NotUpdated => Format(Strings.ConfigUpdate_NoteNotUpdatedFormat, move),

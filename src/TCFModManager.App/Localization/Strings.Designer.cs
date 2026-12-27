@@ -611,6 +611,7 @@ internal static class Strings
     internal static string ConfigUpdate_ReasonNotMergeable => LocalizationService.Get("ConfigUpdate_ReasonNotMergeable");
     internal static string ConfigUpdate_ReasonTooLarge => LocalizationService.Get("ConfigUpdate_ReasonTooLarge");
     internal static string ConfigUpdate_NoteKeptMineFormat => LocalizationService.Get("ConfigUpdate_NoteKeptMineFormat");
+    internal static string ConfigUpdate_NoteKeptChangedFormat => LocalizationService.Get("ConfigUpdate_NoteKeptChangedFormat");
     internal static string ConfigUpdate_NoteDefaultsUpdatedFormat => LocalizationService.Get("ConfigUpdate_NoteDefaultsUpdatedFormat");
     internal static string ConfigUpdate_NotePreservedFormat => LocalizationService.Get("ConfigUpdate_NotePreservedFormat");
     internal static string ConfigUpdate_NoteNotUpdatedFormat => LocalizationService.Get("ConfigUpdate_NoteNotUpdatedFormat");
@@ -2319,6 +2320,8 @@ internal static class Strings
         LocalizationService.Plural("Downloads_PreviousLeftBehind", count, values);
     internal static string Downloads_ChangedMovedOut(int count, params object?[] values) =>
         LocalizationService.Plural("Downloads_ChangedMovedOut", count, values);
+    internal static string Downloads_ChangedDeleted(int count, params object?[] values) =>
+        LocalizationService.Plural("Downloads_ChangedDeleted", count, values);
     internal static string Installed_UndoRemovalPickFormat => LocalizationService.Get("Installed_UndoRemovalPickFormat");
     internal static string Installed_UndoRemovalItemFormat => LocalizationService.Get("Installed_UndoRemovalItemFormat");
     internal static string Installed_LeftoverFormat => LocalizationService.Get("Installed_LeftoverFormat");

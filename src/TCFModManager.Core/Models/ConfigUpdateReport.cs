@@ -78,6 +78,9 @@ public enum ConfigOutcomeKind
 
     // A user-data file (a preset) that the update leaves exactly where it is.
     Preserved,
+
+    // The new version doesn't ship it, and the user had changed it: left where it is.
+    KeptChanged,
 }
 
 public enum ConfigReplaceReason

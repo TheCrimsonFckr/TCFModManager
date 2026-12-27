@@ -199,7 +199,8 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
 
     //
     // Writes the trail, logs every line of it, and - when the setting is Delete straight away - deletes
-    // this removal's folder as the last step. Returns the folder, or null once it has been deleted.
+    // this removal's folder as the last step. Returns the folder, or null once it has been deleted. The
+    // version an update replaced stays until the new one is in: see LetReplacedGo.
     //
     public string? Finish(RemovalSession session)
     {
@@ -213,13 +214,31 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         session.Log.Planned = null;
         session.Save();
 
-        if (_retention() == RemovedModsRetention.DeleteStraightAway)
+        if (session.Log.Kind != RemovalKind.ReplacedByUpdate && _retention() == RemovedModsRetention.DeleteStraightAway)
         {
             DeleteHeld(session.InstallPath, session.Folder);
             return null;
         }
 
         return session.Folder;
+    }
+
+    // Once an update, or going back, is in: under Delete straight away, deletes the versions of the mod
+    // it replaced. True under that setting.
+    public bool LetReplacedGo(string installPath, int modId, bool isAddon)
+    {
+        if (_retention() != RemovedModsRetention.DeleteStraightAway) return false;
+
+        foreach (var (folder, log) in List(installPath))
+        {
+            if (log is { Kind: RemovalKind.ReplacedByUpdate, InProgress: false, Record: { } record }
+                && record.ModId == modId && record.IsAddon == isAddon)
+            {
+                DeleteHeld(installPath, folder);
+            }
+        }
+
+        return true;
     }
 
     // Every removal still held for this install, newest first. Folders with no readable log are skipped.
@@ -368,8 +387,8 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         }
     }
 
-    // Deletes held removals older than the retention (D27). Run at startup.
-    public int Prune(string installPath, DateTimeOffset now)
+    // Deletes held removals older than the retention (D27), except those still needed. Run at startup.
+    public int Prune(string installPath, DateTimeOffset now, Func<RemovalLog, bool>? needed = null)
     {
         if (KeepFor(_retention()) is not { } keepFor) return 0;
 
@@ -378,7 +397,8 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
         foreach (var (folder, log) in List(installPath))
         {
             if (log.InProgress && now - log.RemovedAt < TimeSpan.FromDays(1)) continue;
-            if (now - log.RemovedAt >= keepFor && DeleteHeld(installPath, folder)) deleted++;
+            if (now - log.RemovedAt < keepFor || needed?.Invoke(log) == true) continue;
+            if (DeleteHeld(installPath, folder)) deleted++;
         }
 
         return deleted;

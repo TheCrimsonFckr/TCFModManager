@@ -225,6 +225,12 @@ public sealed record ModInstallResult(
 
     // Files of the previous version that couldn't be moved out; still recorded, so the mod reads as partly installed.
     public IReadOnlyList<string> PreviousLeftBehind { get; init; } = [];
+
+    // Files changed since install that this version no longer ships, left where they are and still recorded.
+    public IReadOnlyList<string> ChangedLeft { get; init; } = [];
+
+    // False when Keep removed mods is off, so there is no old version to go back to.
+    public bool PreviousHeld { get; init; } = true;
 }
 
 // Result of ModInstallService.UninstallAsync. FailedFiles lists files that couldn't be
@@ -269,6 +275,9 @@ public sealed record LeftoverFolder(string Folder, string FullPath, IReadOnlyLis
 public sealed record UndoResult(bool Ran, int PutBack, List<string> Blocked)
 {
     public InstalledModRecord? InstalledAgain { get; init; }
+
+    // Going back only: files changed since install that the older version doesn't have, left where they are.
+    public IReadOnlyList<string> ChangedLeft { get; init; } = [];
 }
 
 // What to do with a mod's own config and user-data files when its files are being removed.

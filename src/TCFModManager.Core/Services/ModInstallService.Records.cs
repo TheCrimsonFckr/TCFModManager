@@ -71,6 +71,19 @@ public sealed partial class ModInstallService
     }
 
     //
+    // Files the user changed that the new version doesn't ship: left in the install by the removal half,
+    // and kept in the record with the fingerprint they were installed with, so they still read as changed.
+    //
+    private static List<string> ChangedAndDropped(UninstallResult? previous, IEnumerable<string> placed)
+    {
+        var replaced = placed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return [.. (previous?.KeptChanged ?? []).Where(f => !replaced.Contains(f))];
+    }
+
+    private static IEnumerable<FileFingerprint> PrintsOf(InstalledModRecord? record, IEnumerable<string> files) =>
+        files.Select(f => record?.FingerprintFor(f)).OfType<FileFingerprint>();
+
+    //
     // A kept BepInEx\config file keeps the PREVIOUS version's fingerprint rather than one taken
     // now. Taken now, the user's tuned copy would read as "exactly what this app placed", and the next
     // update would put its defaults over it, a removal take it out. With the old one it still reads as

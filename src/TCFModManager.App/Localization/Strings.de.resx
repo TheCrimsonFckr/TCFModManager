@@ -829,6 +829,9 @@
   <data name="ConfigUpdate_NoteKeptMineFormat" xml:space="preserve">
     <value>Das Update auf {0} hat diese Datei genau so gelassen, wie sie war - so, wie du es wolltest.</value>
   </data>
+  <data name="ConfigUpdate_NoteKeptChangedFormat" xml:space="preserve">
+    <value>Beim Update auf {0} blieb diese Datei an ihrem Platz: Du hattest sie geändert, und die neue Version enthält sie nicht.</value>
+  </data>
   <data name="ConfigUpdate_NoteMerged_one" xml:space="preserve">
     <value>Das Update auf {0} hat 1 Einstellung von dir in dieser Datei behalten.</value>
   </data>
@@ -6669,6 +6672,12 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   </data>
   <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
     <value>{0} DLLs, die du geändert hattest, sind in dieser Version nicht enthalten und gingen mit der alten. Zurückgehen bringt sie zurück.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_one" xml:space="preserve">
+    <value>1 DLL, die du geändert hattest, ist in dieser Version nicht enthalten und wurde mit der alten gelöscht.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_other" xml:space="preserve">
+    <value>{0} DLLs, die du geändert hattest, sind in dieser Version nicht enthalten und wurden mit der alten gelöscht.</value>
   </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Entfernen rückgängig machen ({0})</value>

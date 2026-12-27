@@ -2143,6 +2143,9 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="ConfigUpdate_NoteKeptMineFormat" xml:space="preserve">
     <value>Updating to {0} left this file exactly as it was, as you asked.</value>
   </data>
+  <data name="ConfigUpdate_NoteKeptChangedFormat" xml:space="preserve">
+    <value>Updating to {0} left this file where it was: you had changed it, and the new version doesn't have it.</value>
+  </data>
   <data name="ConfigUpdate_NoteDefaultsUpdatedFormat" xml:space="preserve">
     <value>Updating to {0} brought this file's defaults with it. Nothing of yours was in it.</value>
   </data>
@@ -8358,6 +8361,14 @@ The details are in the log:
   <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
     <value>{0} DLLs you had changed aren't in this version, so they went with the old one. Going back brings them back.</value>
     <comment>OPEN-86 M12: {0} is a count. Added to a finished update's status line: DLLs the user changed that the new version does not ship were held with the old version.</comment>
+  </data>
+  <data name="Downloads_ChangedDeleted_one" xml:space="preserve">
+    <value>1 DLL you had changed isn't in this version, so it was deleted with the old one.</value>
+    <comment>{0} is a count. Added to a finished update's status line when Keep removed mods is set to Delete straight away.</comment>
+  </data>
+  <data name="Downloads_ChangedDeleted_other" xml:space="preserve">
+    <value>{0} DLLs you had changed aren't in this version, so they were deleted with the old one.</value>
+    <comment>{0} is a count. Added to a finished update's status line when Keep removed mods is set to Delete straight away.</comment>
   </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Undo a removal ({0})</value>

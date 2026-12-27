@@ -132,7 +132,7 @@ public partial class App : Application
             {
                 try
                 {
-                    var pruned = new RemovedMods().Prune(pruneInstall, DateTimeOffset.Now);
+                    var pruned = AppServices.ModInstall.PruneRemoved(pruneInstall, DateTimeOffset.Now);
                     if (pruned > 0) AppLog.Info("Remove", $"cleared {pruned} held removal(s) past Keep removed mods");
                 }
                 catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)

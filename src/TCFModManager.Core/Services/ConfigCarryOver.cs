@@ -134,6 +134,7 @@ public sealed class ConfigCarryOver(
 
         var placed = installed.Files
             .Where(p => ModConfigFiles.IsServerModConfig(p, ModConfigFiles.OptionsFor(p, options)))
+            .Except(pending.LeftChanged, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         var outcomes = new List<ConfigFileOutcome>();
@@ -164,7 +165,13 @@ public sealed class ConfigCarryOver(
         {
             if (placed.Contains(relative, StringComparer.OrdinalIgnoreCase)) continue;
 
-            outcomes.Add(new ConfigFileOutcome { Path = relative, Kind = ConfigOutcomeKind.Removed });
+            outcomes.Add(new ConfigFileOutcome
+            {
+                Path = relative,
+                Kind = pending.LeftChanged.Contains(relative, StringComparer.OrdinalIgnoreCase)
+                    ? ConfigOutcomeKind.KeptChanged
+                    : ConfigOutcomeKind.Removed,
+            });
         }
 
         // The user's own documents, left exactly where they were.
@@ -354,4 +361,7 @@ public sealed record PendingConfigs(
     // fingerprint, so they still read as changed); one that was there before this mod was installed
     // is not this mod's file, and is not recorded at all.
     public IReadOnlySet<string> KeptSettings { get; init; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+    // Files the user changed that the new version doesn't ship, left where they are.
+    public IReadOnlyCollection<string> LeftChanged { get; init; } = [];
 }

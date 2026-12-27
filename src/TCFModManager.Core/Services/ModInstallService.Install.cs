@@ -455,13 +455,14 @@ public sealed partial class ModInstallService
                 // interrupted update leaves the old version deleted and the new one untracked. The
                 // originals kept so far are recorded too - they are owed back whatever happens next.
                 var stayed = NotReplaced(previous, placedFiles);
-                var partial = SaveRecord(target, version, [.. placedFiles, .. stayed], incomplete: true, installPath, overwrote,
+                var changedLeft = ChangedAndDropped(previous, placedFiles);
+                var partial = SaveRecord(target, version, [.. placedFiles, .. stayed, .. changedLeft], incomplete: true, installPath, overwrote,
                     fingerprints: [], createdFolders: createdFolders, edition: edition);
 
                 try
                 {
                     var untouched = pending.Untouchable.Concat(stayed.Where(pending.Archived.ContainsKey)).ToHashSet(StringComparer.OrdinalIgnoreCase);
-                    LogConfigs(_configs.Settle(pending with { Untouchable = untouched }, installPath, target, existing, partial, timestamp));
+                    LogConfigs(_configs.Settle(pending with { Untouchable = untouched, LeftChanged = changedLeft }, installPath, target, existing, partial, timestamp));
                 }
                 catch (Exception inner) when (inner is IOException or UnauthorizedAccessException)
                 {
@@ -471,7 +472,8 @@ public sealed partial class ModInstallService
                 List<FileFingerprint> prints =
                 [
                     .. Fingerprint(installPath, placedFiles),
-                    .. stayed.Select(f => existing?.FingerprintFor(f)).OfType<FileFingerprint>(),
+                    .. PrintsOf(existing, stayed),
+                    .. PrintsOf(existing, changedLeft),
                 ];
                 SaveRecord(target, version, partial.Files, incomplete: true, installPath, overwrote,
                     KeepSettingsPrints(prints, pending, existing), createdFolders: createdFolders, edition: edition);
@@ -494,9 +496,13 @@ public sealed partial class ModInstallService
             var emptyFolders = PlaceEmptyFolders(folderEntries, contentRoot, bareBepInEx, serverRoot, installPath, existing, target, version);
 
             var leftBehind = NotReplaced(previous, placedFiles);
-            var recordedFiles = leftBehind.Count == 0 ? placedFiles : [.. placedFiles, .. leftBehind];
+            var changedStayed = ChangedAndDropped(previous, placedFiles);
+            List<string> recordedFiles = [.. placedFiles, .. leftBehind, .. changedStayed];
             if (leftBehind.Count > 0)
                 AppLog.Warn("Install", $"{target.Name} {version.Version}: {leftBehind.Count} file(s) of {existing?.Version} couldn't be moved out; kept in the record, marked partly installed");
+
+            if (changedStayed.Count > 0)
+                AppLog.Info("Install", $"{target.Name} {version.Version}: left {string.Join(", ", changedStayed)}, changed since install and not in this version");
 
             var record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote, fingerprints: [], emptyFolders, createdFolders, edition);
 
@@ -506,7 +512,7 @@ public sealed partial class ModInstallService
                 + (skippedAppFolder.Count > 0 ? $"; left out {skippedAppFolder.Count} file(s) that are part of this app" : "")
                 + (overwrote.Count > 0 ? $"; kept {overwrote.Count} original(s) it replaced" : ""));
 
-            var report = _configs.Settle(pending, installPath, target, existing, record, timestamp);
+            var report = _configs.Settle(pending with { LeftChanged = changedStayed }, installPath, target, existing, record, timestamp);
 
             LogConfigs(report);
 
@@ -516,8 +522,10 @@ public sealed partial class ModInstallService
             //
             var fingerprintClock = Stopwatch.StartNew();
             record = SaveRecord(target, version, recordedFiles, incomplete: leftBehind.Count > 0, installPath, overwrote,
-                KeepSettingsPrints(Fingerprint(installPath, recordedFiles), pending, existing), emptyFolders, createdFolders, edition);
+                KeepSettingsPrints([.. Fingerprint(installPath, placedFiles.Concat(leftBehind)), .. PrintsOf(existing, changedStayed)], pending, existing),
+                emptyFolders, createdFolders, edition);
             _journal.Delete(journalEntry);
+            var letGo = existing is not null && leftBehind.Count == 0 && _removed.LetReplacedGo(installPath, target.Id, target.IsAddon);
             AppLog.Debug("Install", $"fingerprinted {record.Fingerprints.Count} file(s) in {fingerprintClock.ElapsedMilliseconds}ms");
 
             bool? setAsideAgain = broughtBack.Whole
@@ -535,6 +543,8 @@ public sealed partial class ModInstallService
                 SetAsideAgain = setAsideAgain,
                 ChangedMovedOut = previous?.MovedChanged ?? [],
                 PreviousLeftBehind = leftBehind,
+                ChangedLeft = changedStayed,
+                PreviousHeld = !letGo,
             };
         }
         catch (OperationCanceledException)

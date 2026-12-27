@@ -4,6 +4,15 @@ namespace TCFModManager.Core.Services;
 
 public sealed partial class ModInstallService
 {
+    // RemovedMods.Prune, keeping the old version of a mod whose update only went in part way.
+    public int PruneRemoved(string installPath, DateTimeOffset now)
+    {
+        var manifest = manifestService.Snapshot();
+        return _removed.Prune(installPath, now, log =>
+            log is { Kind: RemovalKind.ReplacedByUpdate, Undone: false, Record: { } old }
+            && manifest.Find(old.ModId, old.IsAddon) is { Incomplete: true });
+    }
+
     //
     // Goes back to the version an update replaced, from the files the update's removal half held
     // (RemovedMods.LatestReplaced). The current version leaves the way an update's old one does, held
@@ -50,7 +59,18 @@ public sealed partial class ModInstallService
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var incoming = moved.Where(p => !tuned.Contains(p)).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        RemoveRecordedFiles(installPath, current, ConfigAction.Preserve, tuned, incoming, RemovalKind.ReplacedByUpdate, CancellationToken.None);
+        // Files of the older version the update couldn't move out are still where they belong.
+        var neverLeft = log.Entries
+            .Where(e => e.Outcome == RemovalOutcome.Failed)
+            .Select(e => e.Path)
+            .Where(p => old.FingerprintFor(p) is { } print && current.FingerprintFor(p) is { } now && print.Size == now.Size && print.Sha256 == now.Sha256);
+
+        var replaced = RemoveRecordedFiles(installPath, current, ConfigAction.Preserve,
+            tuned.Concat(neverLeft).ToHashSet(StringComparer.OrdinalIgnoreCase), incoming, RemovalKind.ReplacedByUpdate, CancellationToken.None);
+
+        var changed = replaced.KeptChanged.Where(p => !old.Files.Contains(p, StringComparer.OrdinalIgnoreCase)).ToList();
+        old.Files.AddRange(changed);
+        old.Fingerprints.AddRange(PrintsOf(current, changed));
 
         //
         // What the newer version replaced: its entry wins over the older record's for the same path,
@@ -84,9 +104,13 @@ public sealed partial class ModInstallService
 
         AppLog.Info("Undo", $"{old.Name}: back to {old.Version} from {current.Version}, {back} item(s){(blocked.Count > 0 ? $"; {blocked.Count} path(s) were occupied and left in {folder}" : "")}");
 
-        if (blocked.Count == 0) RemovedMods.DeleteHeld(installPath, folder);
+        if (blocked.Count == 0)
+        {
+            RemovedMods.DeleteHeld(installPath, folder);
+            _removed.LetReplacedGo(installPath, old.ModId, old.IsAddon);
+        }
 
-        return new UndoResult(true, back, blocked);
+        return new UndoResult(true, back, blocked) { ChangedLeft = replaced.KeptChanged };
     }
 
     // A file one version replaced, copied back from Data when its path is free and passes the guard.

@@ -11,12 +11,13 @@ namespace TCFModManager.App.ViewModels;
 public partial class InstalledViewModel
 {
     // "Go back to 1.2.0 - kept until 3 December" for an app-installed mod whose last update's
-    // replaced version is still held; null when there is none.
+    // replaced version is still held; null when there is none. No date while the mod is partly
+    // installed: the old version is kept until that is put right.
     public static string? GoBackMenuLabel(InstalledModCardViewModel mod)
     {
         if (Held(mod) is not { } held || held.Log.Record?.Version is not { } version) return null;
 
-        return RemovedMods.KeepFor(new SettingsService().Load().RemovedModsRetention) is { } keepFor
+        return !mod.WasPartlyInstalled && RemovedMods.KeepFor(new SettingsService().Load().RemovedModsRetention) is { } keepFor
             ? Text(Strings.Installed_GoBackUntilFormat, version, (held.Log.RemovedAt + keepFor).ToLocalTime().ToString("M", CultureInfo.CurrentCulture))
             : Text(Strings.Installed_GoBackFormat, version);
     }
@@ -79,6 +80,8 @@ public partial class InstalledViewModel
                 : result.Blocked.Count == 0
                     ? Text(Strings.Installed_WentBackFormat, title, old.Version)
                     : Text(Strings.Installed_WentBackBlockedFormat, title, old.Version, held.Folder);
+            if (result.ChangedLeft.Count > 0)
+                StatusMessage = Sentences(StatusMessage, Strings.Installed_RemovedKeptChanged(result.ChangedLeft.Count, result.ChangedLeft.Count));
 
             ModRemoved?.Invoke(this, EventArgs.Empty);
         }

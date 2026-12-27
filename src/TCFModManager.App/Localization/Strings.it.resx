@@ -829,6 +829,9 @@
   <data name="ConfigUpdate_NoteKeptMineFormat" xml:space="preserve">
     <value>L'aggiornamento a {0} ha lasciato questo file esattamente com'era, come hai chiesto.</value>
   </data>
+  <data name="ConfigUpdate_NoteKeptChangedFormat" xml:space="preserve">
+    <value>L'aggiornamento a {0} ha lasciato questo file al suo posto: lo avevi modificato e la nuova versione non lo ha.</value>
+  </data>
   <data name="ConfigUpdate_NoteMerged_one" xml:space="preserve">
     <value>L'aggiornamento a {0} ha mantenuto 1 tua impostazione in questo file.</value>
   </data>
@@ -6669,6 +6672,12 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   </data>
   <data name="Downloads_ChangedMovedOut_other" xml:space="preserve">
     <value>{0} DLL che avevi modificato non sono in questa versione, quindi sono state tolte con la vecchia. Torna indietro le rimette.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_one" xml:space="preserve">
+    <value>1 DLL che avevi modificato non è in questa versione, quindi è stata eliminata con la vecchia.</value>
+  </data>
+  <data name="Downloads_ChangedDeleted_other" xml:space="preserve">
+    <value>{0} DLL che avevi modificato non sono in questa versione, quindi sono state eliminate con la vecchia.</value>
   </data>
   <data name="Installed_UndoRemovalPickFormat" xml:space="preserve">
     <value>Annulla una rimozione ({0})</value>

@@ -1081,14 +1081,20 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         var leftBehind = result.PreviousLeftBehind.Count > 0
             ? Strings.Downloads_PreviousLeftBehind(result.PreviousLeftBehind.Count, result.PreviousLeftBehind.Count)
             : null;
-        var changedOut = result.ChangedMovedOut.Count > 0
-            ? Strings.Downloads_ChangedMovedOut(result.ChangedMovedOut.Count, result.ChangedMovedOut.Count)
+        var changedOut = result.ChangedMovedOut.Count switch
+        {
+            0 => null,
+            var count when result.PreviousHeld => Strings.Downloads_ChangedMovedOut(count, count),
+            var count => Strings.Downloads_ChangedDeleted(count, count),
+        };
+        var changedLeft = result.ChangedLeft.Count > 0
+            ? Strings.Installed_RemovedKeptChanged(result.ChangedLeft.Count, result.ChangedLeft.Count)
             : null;
 
         item.StatusMessage = string.Join(
             Strings.Common_SentenceSeparator,
-            new[] { installed, notChecked, leftBehind, disabled, configs, changedOut, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
-        var named = skipped.Concat(result.KeptSettings).Concat(result.PreviousLeftBehind).Concat(result.ChangedMovedOut).ToList();
+            new[] { installed, notChecked, leftBehind, disabled, configs, changedOut, changedLeft, keptSpt, keptApp, keptSettings, keptOriginals }.Where(s => !string.IsNullOrEmpty(s)));
+        var named = skipped.Concat(result.KeptSettings).Concat(result.PreviousLeftBehind).Concat(result.ChangedMovedOut).Concat(result.ChangedLeft).ToList();
         item.StatusDetail = named.Count > 0
             ? string.Join(Environment.NewLine, new[] { item.StatusMessage, "" }.Concat(named))
             : null;
