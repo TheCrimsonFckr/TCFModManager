@@ -26,6 +26,9 @@ public enum KeepUpAskKind
 public sealed record KeepUpAsk(KeepUpAskKind Kind, string Name, string Text, string YesLabel, string NoLabel)
 {
     public string Key => $"{Kind}:{Name.ToLowerInvariant()}";
+
+    // For a Conflict: the undo point of the run that caused it.
+    public Guid? UndoPoint { get; init; }
 }
 
 public sealed record ServerAutoUpdateRun
@@ -67,7 +70,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     private readonly SettingsService _settings = new();
     private readonly HashSet<string> _failedThisSession = [];
     private readonly Dictionary<string, bool> _answers = new(StringComparer.Ordinal);
-    private readonly HashSet<string> _undone = new(StringComparer.OrdinalIgnoreCase);
+    private readonly KeepUpUndo _undo = new();
     private readonly Dictionary<string, ModListAction> _profileActions = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ProfileCleanOffer> _cleanOffers = new(StringComparer.OrdinalIgnoreCase);
     private string? _answersKey;
@@ -77,6 +80,13 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     [NotifyPropertyChangedFor(nameof(Summary))]
     [NotifyPropertyChangedFor(nameof(PreLaunchNote))]
     private bool _isRunning;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Summary))]
+    private bool _isUndoing;
+
+    [ObservableProperty]
+    private string? _undoProblem;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
@@ -122,6 +132,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     {
         get
         {
+            if (IsUndoing) return Strings.KeepUp_Undoing;
             if (IsRunning) return IsWaitingForHeadlessRaid ? Strings.KeepUp_Running + Environment.NewLine + Strings.KeepUp_HeadlessWaitingForRaid : Strings.KeepUp_Running;
             if (LastRun is not { } run) return null;
 
@@ -134,6 +145,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             Add(details, Strings.KeepUp_Dropped, run.Dropped);
             Add(details, Strings.KeepUp_WaitingForSpt, run.WaitingForSpt);
             Add(details, Strings.KeepUp_LeftDisabled, run.LeftDisabled);
+            Add(details, Strings.KeepUp_Undone, [.. _undo.Held]);
             if (run.Failed.Count > 0)
                 details.Add(LocalizationService.Text(Strings.KeepUp_Failed, string.Concat(run.Failed
                     .OrderBy(f => f.ModName, StringComparer.OrdinalIgnoreCase)
@@ -178,9 +190,11 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     {
         if (ask is null || IsRunning) return;
 
+        UndoProblem = null;
+
         if (ask.Kind == KeepUpAskKind.Conflict)
         {
-            if (await UndoLastRunAsync()) Drop(ask);
+            await UndoRunAsync(ask);
             return;
         }
 
@@ -211,7 +225,9 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
     [RelayCommand]
     private void AnswerNo(KeepUpAsk? ask)
     {
-        if (ask is null) return;
+        if (ask is null || IsUndoing) return;
+
+        UndoProblem = null;
 
         if (ask.Kind != KeepUpAskKind.Conflict) _answers[ask.Key] = false;
         Drop(ask);
@@ -255,9 +271,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         {
             _answersKey = key;
             _answers.Clear();
-            _undone.Clear();
+            _undo.Release();
             _cleanOffers.Clear();
             Asks = [];
+            UndoProblem = null;
         }
 
         IsRunning = true;
@@ -347,7 +364,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                 LocalizationService.Text(Strings.KeepUp_AskInProfilesFormat, name), Strings.KeepUp_AskTurnOff);
         }
 
-        run = run with { LeftDisabled = [.. preview.Plan.Enable.Select(a => a.Name)] };
+        run = run with { LeftDisabled = [.. preview.Plan.Enable.Select(a => a.Name).Except(_undo.Held, StringComparer.OrdinalIgnoreCase)] };
 
         var plan = Unattended(preview.Plan, inProfiles);
         var disables = plan.Disable.Select(a => a.Name).ToList();
@@ -443,13 +460,16 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         var onlyHeld = result.Stopped == ModListStop.FetchFailed && failed.Count == 0;
         var stopped = result.Stopped;
         IReadOnlyList<string> turnedOff = result.Completed ? disables : [];
+        var undoPoint = result.ReplacesUndoPoint ? result.Snapshot : null;
 
         if (onlyHeld && disables.Count > 0)
         {
             var second = await AppServices.ModListWorkflow.ApplyAsync(
                 preview with { Plan = Only(plan, kind => kind == ModListActionKind.Disable) },
                 ModListPrompts.Reject,
-                takeSnapshot: false);
+                takeSnapshot: undoPoint is null);
+
+            if (second.ReplacesUndoPoint) undoPoint = second.Snapshot;
 
             if (second.Completed) turnedOff = disables;
             else if (second.Stopped == ModListStop.InstallInUse) run = run with { WaitingForSpt = disables };
@@ -477,8 +497,10 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         ours.ExceptWith(dropped.Where(a => turnedOff.Contains(a.Name, StringComparer.OrdinalIgnoreCase)).Select(a => KeepUpInstalls.Key(a.ModId!.Value, a.IsAddon)));
         AppServices.KeepUpInstalls.Set(list.Id, ours);
 
+        _undo.Ran(undoPoint, [.. installed.Select(a => a.Name), .. updated.Select(a => a.Name), .. turnedOff]);
+
         if (installed.Count + updated.Count > 0)
-            await AskAboutConflictsAsync(asks, preview.Install.InstallPath, [.. installed, .. updated]);
+            await AskAboutConflictsAsync(asks, preview.Install.InstallPath, [.. installed, .. updated], undoPoint?.Id);
 
         run = run with
         {
@@ -542,14 +564,13 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         Actions = [.. plan.Actions.Select(a => Held(a, inProfiles) ? a with { Kind = ModListActionKind.Keep, NeedsUpdateAfterEnable = false } : a)],
     };
 
-    private bool Held(ModListAction action, IReadOnlySet<string> inProfiles) => action.Kind switch
+    private bool Held(ModListAction action, IReadOnlySet<string> inProfiles) => _undo.IsHeld(action) || action.Kind switch
     {
         ModListActionKind.Enable => true,
         ModListActionKind.Update when action.IsDowngrade => Answer(KeepUpAskKind.Downgrade, action.Name) != true,
         ModListActionKind.Disable => inProfiles.Contains(action.Name) && Answer(KeepUpAskKind.InProfiles, action.Name) != true,
         ModListActionKind.Install or ModListActionKind.Update =>
-            _undone.Contains(action.Name)
-            || Answer(KeepUpAskKind.NotPublished, action.Name) == false
+            Answer(KeepUpAskKind.NotPublished, action.Name) == false
             || Answer(KeepUpAskKind.NotForSpt, action.Name) == false
             || Answer(KeepUpAskKind.NoFitForParent, action.Name) == false
             || Asks.Any(a => a.Kind is KeepUpAskKind.NotPublished or KeepUpAskKind.NotForSpt or KeepUpAskKind.NoFitForParent
@@ -577,7 +598,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         return names;
     }
 
-    private static async Task AskAboutConflictsAsync(Dictionary<string, KeepUpAsk> asks, string installPath, IReadOnlyList<ModListAction> changed)
+    private static async Task AskAboutConflictsAsync(
+        Dictionary<string, KeepUpAsk> asks, string installPath, IReadOnlyList<ModListAction> changed, Guid? undoPoint)
     {
         var ids = changed.Where(a => a.ModId is not null).Select(a => a.ModId!.Value).ToHashSet();
         if (ids.Count == 0) return;
@@ -594,7 +616,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                 if (caused is null) continue;
 
                 Ask(asks, KeepUpAskKind.Conflict, LocalizationService.Text(Strings.KeepUp_AskConflictNameFormat, caused.Name, conflict.Identifier),
-                    LocalizationService.Text(Strings.KeepUp_AskConflictFormat, ModConflicts.Explanation(conflict)), Strings.KeepUp_AskUndo);
+                    LocalizationService.Text(Strings.KeepUp_AskConflictFormat, ModConflicts.Explanation(conflict)), Strings.KeepUp_AskUndo, undoPoint);
             }
         }
         catch (Exception ex)
@@ -603,35 +625,74 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
         }
     }
 
-    // False when the user turned the profile question down.
-    private async Task<bool> UndoLastRunAsync()
+    private static ModListPrompts UndoPrompts { get; } = new(
+        changes => [.. changes.Where(c => c.InstallAnyway)],
+        _ => true,
+        _ => IncompatibleAnswer.InstallAll);
+
+    private async Task UndoRunAsync(KeepUpAsk ask)
     {
-        if (LastRun is not { } run) return true;
-
-        var undoing = run.Installed.Concat(run.Updated).Where(_undone.Add).ToList();
-
-        var outcome = await ListApplyRun.UndoAsync(ModListPrompts.Reject, _ => { });
-        if (outcome.End == ListUndoEnd.TurnedDown)
+        if (!_undo.CanUndo(ask.UndoPoint, AppServices.ModLists.GetSnapshot()))
         {
-            _undone.ExceptWith(undoing);
-            return false;
+            AppLog.Info("ServerMap", $"keep up: can't undo the update behind {ask.Name}, its undo point has been replaced");
+            UndoProblem = LocalizationService.Text(Strings.ModLists_UndoFailedFormat, Strings.KeepUp_UndoReplaced);
+            return;
         }
 
-        var result = outcome.Result;
-        AppLog.Info("ServerMap", result?.Completed == true
-            ? $"keep up: undid the last automatic update of \"{run.ListName}\""
-            : $"keep up: couldn't undo the last automatic update ({result?.Stopped})");
+        IsUndoing = true;
+        IsRunning = true;
 
-        if (result?.Completed == true) _ = AppServices.ServerMap.RefreshAfterModsChangedAsync();
-        return true;
+        try
+        {
+            var outcome = await ListApplyRun.UndoAsync(UndoPrompts, _ => { });
+            if (outcome.End == ListUndoEnd.TurnedDown) return;
+
+            if (outcome.Result is not { } result)
+            {
+                UndoProblem = LocalizationService.Text(Strings.ModLists_UndoFailedFormat, Strings.KeepUp_UndoReplaced);
+                return;
+            }
+
+            if (result.Completed)
+            {
+                _undo.Undone();
+                Asks = [.. Asks.Where(a => a.UndoPoint != ask.UndoPoint)];
+                AppLog.Info("ServerMap", $"keep up: undid the last automatic update - fetched {result.Fetched.Fetched.Count}, "
+                    + $"enabled {result.Enabled.Moved.Count}, disabled {result.Disabled.Moved.Count}");
+            }
+            else
+            {
+                _undo.Hold(result.Fetched.Fetched.Select(a => a.Name));
+                if (result.Moves.Count > 0) await ListApplyRun.RevertMovesAsync(result.Moves, _ => { });
+
+                UndoProblem = LocalizationService.Text(Strings.ModLists_UndoFailedFormat, ModListProblems.Describe(result) + ListApplyRun.FailureDetail(result));
+                AppLog.Warn("ServerMap", $"keep up: couldn't undo the last automatic update ({result.Stopped}) - "
+                    + $"{result.Fetched.Fetched.Count} fetched, {result.Fetched.Failed.Count} failed");
+            }
+
+            if (result.Completed || result.Fetched.Fetched.Count > 0) _ = AppServices.ServerMap.RefreshAfterModsChangedAsync();
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("ServerMap", "keep up: undoing the last automatic update failed", ex);
+            UndoProblem = LocalizationService.Text(Strings.ModLists_UndoFailedFormat, Strings.ModListApply_Stopped);
+        }
+        finally
+        {
+            IsUndoing = false;
+            IsRunning = false;
+        }
     }
 
     private bool? Answer(KeepUpAskKind kind, string name) =>
         _answers.TryGetValue($"{kind}:{name.ToLowerInvariant()}", out var yes) ? yes : null;
 
-    private static void Ask(Dictionary<string, KeepUpAsk> asks, KeepUpAskKind kind, string name, string text, string yes)
+    private static void Ask(Dictionary<string, KeepUpAsk> asks, KeepUpAskKind kind, string name, string text, string yes, Guid? undoPoint = null)
     {
-        var ask = new KeepUpAsk(kind, name, text, yes, kind == KeepUpAskKind.Conflict ? Strings.KeepUp_AskKeep : Strings.KeepUp_AskSkip);
+        var ask = new KeepUpAsk(kind, name, text, yes, kind == KeepUpAskKind.Conflict ? Strings.KeepUp_AskKeep : Strings.KeepUp_AskSkip)
+        {
+            UndoPoint = undoPoint,
+        };
         asks[ask.Key] = ask;
     }
 

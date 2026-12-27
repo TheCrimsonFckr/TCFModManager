@@ -255,6 +255,14 @@ public sealed class ModListStore
 
     public ModList? GetSnapshot() => Load().Snapshot;
 
+    public void FinishUndo(ModList undone)
+    {
+        var data = Load();
+        data.Snapshot = null;
+        if (undone.Added is not { } added || added.ListId == data.ActiveListId) data.ActiveListId = null;
+        Save(data);
+    }
+
     public IReadOnlySet<string> GetPins() =>
         new HashSet<string>(JsonFileCache.Shared(_file.FilePath, Load).NeverAutoDisable, StringComparer.OrdinalIgnoreCase);
 

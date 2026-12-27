@@ -4396,6 +4396,15 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Laissés désactivés car vous les avez désactivés : {0}</value>
   </data>
+  <data name="KeepUp_Undoing" xml:space="preserve">
+    <value>Annulation de la dernière mise à jour automatique en cours.</value>
+  </data>
+  <data name="KeepUp_Undone" xml:space="preserve">
+    <value>Annulé, et plus mis à jour jusqu'à ce que la liste change ou que l'application redémarre : {0}</value>
+  </data>
+  <data name="KeepUp_UndoReplaced" xml:space="preserve">
+    <value>Une liste de mods a modifié vos mods depuis cette mise à jour, il n'y a donc plus d'état à rétablir.</value>
+  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Échec, nouvel essai à la prochaine connexion : {0}</value>
   </data>

@@ -4585,6 +4585,15 @@
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Оставлено отключённым, потому что вы его отключили: {0}</value>
   </data>
+  <data name="KeepUp_Undoing" xml:space="preserve">
+    <value>Последнее автоматическое обновление сейчас отменяется.</value>
+  </data>
+  <data name="KeepUp_Undone" xml:space="preserve">
+    <value>Отменено и не будет обновляться, пока список не изменится или приложение не перезапустится: {0}</value>
+  </data>
+  <data name="KeepUp_UndoReplaced" xml:space="preserve">
+    <value>После этого обновления список модов изменил ваши моды, поэтому возвращаться уже не к чему.</value>
+  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Не удалось, повтор при следующем подключении: {0}</value>
   </data>

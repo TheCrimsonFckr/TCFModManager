@@ -4396,6 +4396,15 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Bleibt deaktiviert, weil du es ausgeschaltet hast: {0}</value>
   </data>
+  <data name="KeepUp_Undoing" xml:space="preserve">
+    <value>Das letzte automatische Update wird gerade rückgängig gemacht.</value>
+  </data>
+  <data name="KeepUp_Undone" xml:space="preserve">
+    <value>Rückgängig gemacht und erst wieder aktualisiert, wenn sich die Liste ändert oder die App neu startet: {0}</value>
+  </data>
+  <data name="KeepUp_UndoReplaced" xml:space="preserve">
+    <value>Eine Modliste hat deine Mods seit diesem Update geändert, deshalb gibt es keinen alten Stand mehr.</value>
+  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Hat nicht geklappt, wird bei der nächsten Verbindung erneut versucht: {0}</value>
   </data>

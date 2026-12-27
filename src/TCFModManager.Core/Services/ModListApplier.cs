@@ -111,6 +111,8 @@ public sealed record ModListApplyResult
     // Derived rather than stored: the two cannot disagree, and a construction site cannot forget it.
     public bool Completed => Stopped is null;
 
+    public bool ReplacesUndoPoint => Snapshot is not null && (Completed || Fetched.Fetched.Count > 0);
+
     // Every move made, in the order it was made - hand straight to ModDisableService.Revert to undo.
     public IReadOnlyList<ModMove> Moves => [.. Enabled.Moved, .. Disabled.Moved];
 }

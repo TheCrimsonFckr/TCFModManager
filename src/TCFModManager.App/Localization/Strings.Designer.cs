@@ -448,6 +448,9 @@ internal static class Strings
     internal static string KeepUp_Dropped => LocalizationService.Get("KeepUp_Dropped");
     internal static string KeepUp_WaitingForSpt => LocalizationService.Get("KeepUp_WaitingForSpt");
     internal static string KeepUp_LeftDisabled => LocalizationService.Get("KeepUp_LeftDisabled");
+    internal static string KeepUp_Undoing => LocalizationService.Get("KeepUp_Undoing");
+    internal static string KeepUp_Undone => LocalizationService.Get("KeepUp_Undone");
+    internal static string KeepUp_UndoReplaced => LocalizationService.Get("KeepUp_UndoReplaced");
     internal static string KeepUp_Failed => LocalizationService.Get("KeepUp_Failed");
     internal static string KeepUp_Skipped => LocalizationService.Get("KeepUp_Skipped");
     internal static string KeepUp_PagesHeader => LocalizationService.Get("KeepUp_PagesHeader");

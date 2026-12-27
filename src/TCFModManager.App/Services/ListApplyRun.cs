@@ -190,7 +190,7 @@ internal static class ListApplyRun
         return message;
     }
 
-    private static string FailureDetail(ModListApplyResult result) =>
+    public static string FailureDetail(ModListApplyResult result) =>
         result.Fetched.Failed.Count == 0
             ? string.Empty
             : " " + string.Join(

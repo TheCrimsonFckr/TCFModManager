@@ -489,7 +489,7 @@ public sealed class ModListService
             },
             ct: ct);
 
-        if (result.Snapshot is not null) AppServices.ModLists.SetSnapshot(result.Snapshot);
+        if (result.ReplacesUndoPoint) AppServices.ModLists.SetSnapshot(result.Snapshot);
 
         if (result.Completed && !preview.AsPlayer)
         {
@@ -571,11 +571,7 @@ public sealed class ModListService
             },
             ct: ct);
 
-        if (result.Completed)
-        {
-            AppServices.ModLists.SetSnapshot(null);
-            AppServices.ModLists.SetActive(null);
-        }
+        if (result.Completed) AppServices.ModLists.FinishUndo(snapshot);
 
         return result;
     }

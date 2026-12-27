@@ -4396,6 +4396,15 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
   <data name="KeepUp_LeftDisabled" xml:space="preserve">
     <value>Lasciate disattivate perché le hai disattivate tu: {0}</value>
   </data>
+  <data name="KeepUp_Undoing" xml:space="preserve">
+    <value>Annullamento dell'ultimo aggiornamento automatico in corso.</value>
+  </data>
+  <data name="KeepUp_Undone" xml:space="preserve">
+    <value>Annullato, e non più aggiornato finché la lista non cambia o l'app non viene riavviata: {0}</value>
+  </data>
+  <data name="KeepUp_UndoReplaced" xml:space="preserve">
+    <value>Una lista di mod ha cambiato le tue mod dopo quell'aggiornamento, quindi non c'è più nulla a cui tornare.</value>
+  </data>
   <data name="KeepUp_Failed" xml:space="preserve">
     <value>Non riuscito, nuovo tentativo alla prossima connessione: {0}</value>
   </data>
