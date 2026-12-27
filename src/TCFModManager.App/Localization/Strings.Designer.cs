@@ -4191,6 +4191,8 @@ internal static class Strings
     internal static string ModLists_ConfigsFailedFormat => LocalizationService.Get("ModLists_ConfigsFailedFormat");
     internal static string ModLists_ConfigsRestoredFormat => LocalizationService.Get("ModLists_ConfigsRestoredFormat");
     internal static string ModLists_ConfigsRestoreFailedFormat => LocalizationService.Get("ModLists_ConfigsRestoreFailedFormat");
+    internal static string ModLists_ConfigsCopiedFormat => LocalizationService.Get("ModLists_ConfigsCopiedFormat");
+    internal static string ModLists_ConfigsOriginalsNoteFormat => LocalizationService.Get("ModLists_ConfigsOriginalsNoteFormat");
     internal static string ModLists_ConfigsStopTitle => LocalizationService.Get("ModLists_ConfigsStopTitle");
     internal static string ModLists_ConfigsStopLead => LocalizationService.Get("ModLists_ConfigsStopLead");
     internal static string ModLists_ConfigsStopKeep => LocalizationService.Get("ModLists_ConfigsStopKeep");

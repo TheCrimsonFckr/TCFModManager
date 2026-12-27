@@ -36,6 +36,9 @@ public class ListConfigApplierTests : IDisposable
         }
         """;
 
+    // Its own second, so the copies this class makes are only ever its own.
+    private static readonly DateTimeOffset At = new(2001, 2, 3, 4, 5, 6, TimeSpan.Zero);
+
     private const ModListEntryScope Player = ModListEntryScope.Client;
 
     private readonly string _root;
@@ -86,6 +89,10 @@ public class ListConfigApplierTests : IDisposable
     public void Dispose()
     {
         if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true);
+
+        if (!Directory.Exists(ModConfigStore.BackupDirectory)) return;
+        foreach (var copies in Directory.GetDirectories(ModConfigStore.BackupDirectory, $"{At.ToLocalTime():yyyyMMdd-HHmmss}*"))
+            Directory.Delete(copies, recursive: true);
     }
 
     private static ListConfigFile ChangedCfg(params (string Key, string Value)[] values) => new()
@@ -461,7 +468,7 @@ public class ListConfigApplierTests : IDisposable
             Target = "BepInEx/config/BepInEx.cfg", Original = "BepInEx/config/BepInEx.cfg",
         });
 
-        Assert.Single(ListConfigApplier.RestoreOriginals(_install, _state, _originals).Restored);
+        Assert.Single(ListConfigApplier.RestoreOriginals(_install, _state, _originals, At).Restored);
         Assert.Equal(LoaderCfg, File.ReadAllText(LoaderPath));
     }
 
@@ -493,7 +500,7 @@ public class ListConfigApplierTests : IDisposable
     {
         Run(List(null, ChangedCfg(("Enabled", "false"))));
 
-        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals);
+        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
 
         Assert.Equal(["BepInEx/config/com.test.plugin.cfg"], result.Restored);
         Assert.Equal(UserCfg, File.ReadAllText(_cfgPath));
@@ -501,12 +508,120 @@ public class ListConfigApplierTests : IDisposable
         Assert.Empty(_state.Files);
     }
 
+    // A file where the folder of copies should go, so no copy can be made.
+    private static IDisposable NoCopiesPossible()
+    {
+        var stamp = Path.Combine(ModConfigStore.BackupDirectory, $"{At.ToLocalTime():yyyyMMdd-HHmmss}");
+        if (Directory.Exists(stamp)) Directory.Delete(stamp, recursive: true);
+        Directory.CreateDirectory(ModConfigStore.BackupDirectory);
+        File.WriteAllText(stamp, "in the way");
+        return new Undo(() => File.Delete(stamp));
+    }
+
+    private sealed class Undo(Action undo) : IDisposable
+    {
+        public void Dispose() => undo();
+    }
+
+    [Fact]
+    public void EditsMadeSinceAreCopiedBeforeTheOriginalGoesBack()
+    {
+        Run(List(null, ChangedCfg(("Enabled", "false"))));
+        var edited = File.ReadAllText(_cfgPath) + "\n# mine " + _root;
+        File.WriteAllText(_cfgPath, edited);
+
+        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
+
+        Assert.Equal(UserCfg, File.ReadAllText(_cfgPath));
+        var copy = Assert.Single(result.Copies);
+        Assert.Equal(edited, File.ReadAllText(copy));
+        Assert.StartsWith(ModConfigStore.BackupDirectory, copy);
+        Assert.EndsWith(Path.Combine("BepInEx", "config", "com.test.plugin.cfg"), copy);
+    }
+
+    [Fact]
+    public void AFileTheListCreatedIsCopiedBeforeItIsRemoved()
+    {
+        var created = Path.Combine(_install, "BepInEx", "config", "com.test.other.cfg");
+        Run(List(null, WholeCfg(UserCfg, path: "com.test.other.cfg")));
+        File.WriteAllText(created, "mine " + _root);
+
+        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
+
+        Assert.False(File.Exists(created));
+        Assert.Equal("mine " + _root, File.ReadAllText(Assert.Single(result.Copies)));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WithNoCopyTheFileIsLeftAsItIs_AndCanBePutBackLater(bool createdByTheList)
+    {
+        var path = createdByTheList ? Path.Combine(_install, "BepInEx", "config", "com.test.other.cfg") : _cfgPath;
+        Run(createdByTheList
+            ? List(null, WholeCfg(UserCfg, path: "com.test.other.cfg"))
+            : List(null, ChangedCfg(("Enabled", "false"))));
+        File.WriteAllText(path, "mine");
+
+        using (NoCopiesPossible())
+        {
+            var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
+
+            Assert.Empty(result.Restored);
+            Assert.Single(result.Failed);
+            Assert.Equal("mine", File.ReadAllText(path));
+            Assert.Single(_state.Files);
+        }
+
+        Assert.Single(ListConfigApplier.RestoreOriginals(_install, _state, _originals, At).Restored);
+        Assert.Empty(_state.Files);
+    }
+
+    [Fact]
+    public void AFileThatIsAlreadyTheOriginalNeedsNoCopy()
+    {
+        Run(List(null, ChangedCfg(("Enabled", "false"))));
+        File.WriteAllText(_cfgPath, UserCfg);
+
+        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
+
+        Assert.Single(result.Restored);
+        Assert.Empty(result.Copies);
+        Assert.Empty(_state.Files);
+    }
+
+    [Fact]
+    public void AnOriginalWhoseFolderIsGoneIsNotPutInANewOne()
+    {
+        Run(List(null, ChangedJson(("a", "2"))));
+        Directory.Delete(Path.GetDirectoryName(_jsonPath)!, recursive: true);
+
+        var result = ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
+
+        Assert.Single(result.Failed);
+        Assert.False(Directory.Exists(Path.GetDirectoryName(_jsonPath)));
+        Assert.Single(_state.Files);
+    }
+
+    [Fact]
+    public void AListDoesNotChangeAFileItCouldNotCopyFirst()
+    {
+        using var blocked = NoCopiesPossible();
+
+        var result = ListConfigApplier.Apply(_install, Plan(List(null, ChangedCfg(("Enabled", "false")))), _state, _originals, At);
+
+        Assert.Empty(result.Written);
+        Assert.Equal(ListConfigWriteFailure.OriginalNotKept, Assert.Single(result.Failed).Failure);
+        Assert.Equal(UserCfg, File.ReadAllText(_cfgPath));
+        Assert.Empty(Assert.Single(_state.Files).LastApplied);
+    }
+
     [Fact]
     public void PuttingOneModsOriginalsBackStopsTakingForThatMod()
     {
         Run(List(null, ChangedCfg(("Enabled", "false"))));
 
-        ListConfigApplier.RestoreOriginals(_install, _state, _originals, ["mod/42"]);
+        ListConfigApplier.RestoreOriginals(_install, _state, _originals, At, ["mod/42"]);
 
         Assert.True(_state.Taking);
         Assert.Contains("mod/42", _state.NotTakingForMods);
@@ -520,7 +635,7 @@ public class ListConfigApplierTests : IDisposable
         Run(List(null, WholeCfg(UserCfg, path: "com.test.other.cfg")));
         Assert.True(File.Exists(created));
 
-        ListConfigApplier.RestoreOriginals(_install, _state, _originals);
+        ListConfigApplier.RestoreOriginals(_install, _state, _originals, At);
 
         Assert.False(File.Exists(created));
     }

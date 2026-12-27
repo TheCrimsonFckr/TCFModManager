@@ -12795,6 +12795,12 @@
   <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
     <value>Некоторые оригиналы не удалось вернуть: {0}. См. журнал.</value>
   </data>
+  <data name="ModLists_ConfigsCopiedFormat" xml:space="preserve">
+    <value>Копии заменённых файлов лежат в {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsNoteFormat" xml:space="preserve">
+    <value>Если вернуть оригиналы, отменятся и ваши более поздние изменения в этих файлах. Копия останется в {0}.</value>
+  </data>
   <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
     <value>Больше не брать конфиги</value>
   </data>

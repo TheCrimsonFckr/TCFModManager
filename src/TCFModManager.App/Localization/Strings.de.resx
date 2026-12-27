@@ -12337,6 +12337,12 @@ Klicken, um sie anzuzeigen.</value>
   <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
     <value>Einige Originale konnten nicht zurückgelegt werden: {0}. Siehe Log.</value>
   </data>
+  <data name="ModLists_ConfigsCopiedFormat" xml:space="preserve">
+    <value>Kopien der ersetzten Dateien liegen in {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsNoteFormat" xml:space="preserve">
+    <value>Wenn du deine Originale zurücklegst, wird auch rückgängig gemacht, was du seitdem an diesen Dateien geändert hast. Eine Kopie bleibt in {0}.</value>
+  </data>
   <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
     <value>Konfigurationen nicht mehr übernehmen</value>
   </data>

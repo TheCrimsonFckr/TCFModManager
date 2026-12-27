@@ -12337,6 +12337,12 @@ Fai clic per mostrarle.</value>
   <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
     <value>Alcuni originali non è stato possibile rimetterli: {0}. Vedi il log.</value>
   </data>
+  <data name="ModLists_ConfigsCopiedFormat" xml:space="preserve">
+    <value>Le copie dei file sostituiti sono in {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsNoteFormat" xml:space="preserve">
+    <value>Se rimetti gli originali, vengono annullate anche le modifiche che hai fatto da allora a quei file. Una copia resta in {0}.</value>
+  </data>
   <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
     <value>Smetti di prendere le configurazioni</value>
   </data>

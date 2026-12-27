@@ -15403,6 +15403,14 @@ Click to show them.</value>
   <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
     <value>Some originals couldn't be put back: {0}. See the log.</value>
   </data>
+  <data name="ModLists_ConfigsCopiedFormat" xml:space="preserve">
+    <value>Copies of the files they replaced are in {0}.</value>
+    <comment>Follows ModLists_ConfigsRestoredFormat or ModLists_ConfigsRestoreFailedFormat. {0} is a folder.</comment>
+  </data>
+  <data name="ModLists_ConfigsOriginalsNoteFormat" xml:space="preserve">
+    <value>If you put your originals back, changes you've made to those files since are undone too. A copy is kept in {0}.</value>
+    <comment>Small print under the question that offers ModLists_PutOriginalsBack. {0} is a folder.</comment>
+  </data>
   <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
     <value>Stop taking configs</value>
   </data>

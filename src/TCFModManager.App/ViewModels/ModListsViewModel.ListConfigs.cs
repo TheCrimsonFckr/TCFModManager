@@ -101,6 +101,7 @@ public partial class ModListsViewModel
                     Lead = Strings.ModLists_ConfigsStopLead,
                     First = Strings.ModLists_ConfigsStopKeep,
                     Second = Strings.ModLists_PutOriginalsBack,
+                    Footnote = OriginalsNote,
                     Default = AskChoice.First,
                 });
 
@@ -199,6 +200,7 @@ public partial class ModListsViewModel
                     Lead = Strings.ModLists_ConfigsStopLead,
                     First = Strings.ModLists_ConfigsStopKeep,
                     Second = Strings.ModLists_PutOriginalsBack,
+                    Footnote = OriginalsNote,
                     Default = AskChoice.First,
                 });
 
@@ -258,12 +260,15 @@ public partial class ModListsViewModel
         {
             Title = Strings.ModLists_ConfigsOriginalsAskTitle,
             Lead = Text(Strings.ModLists_ConfigsOriginalsAskLeadFormat, row.Name),
+            Footnote = OriginalsNote,
             First = Strings.ModLists_PutOriginalsBack,
             Default = AskChoice.Cancel,
         });
 
         if (answer == AskChoice.First) RestoreOriginals(null);
     }
+
+    private static string OriginalsNote => Text(Strings.ModLists_ConfigsOriginalsNoteFormat, ModConfigStore.BackupDisplayPath);
 
     private void RestoreOriginals(IReadOnlyCollection<string>? modKeys)
     {
@@ -279,14 +284,15 @@ public partial class ModListsViewModel
             return;
         }
 
-        var result = ListConfigApplier.RestoreOriginals(installPath, _configState, AppServices.ListConfigs.OriginalsDirectory(row.Id), modKeys);
+        var result = ListConfigApplier.RestoreOriginals(installPath, _configState, AppServices.ListConfigs.OriginalsDirectory(row.Id), DateTimeOffset.Now, modKeys);
         SaveConfigState();
 
-        AppLog.Info("ListConfigs", $"put back {result.Restored.Count} original(s) for \"{row.Name}\", {result.Failed.Count} failed");
+        AppLog.Info("ListConfigs", $"put back {result.Restored.Count} original(s) for \"{row.Name}\", {result.Failed.Count} failed, {result.Copies.Count} copied first");
 
         StatusMessage = result.Failed.Count > 0
             ? Text(Strings.ModLists_ConfigsRestoreFailedFormat, string.Join(Strings.Common_ListSeparator, result.Failed))
             : Text(Strings.ModLists_ConfigsRestoredFormat, result.Restored.Count);
+        if (result.Copies.Count > 0) StatusMessage += " " + Text(Strings.ModLists_ConfigsCopiedFormat, ModConfigStore.BackupDisplayPath);
 
         _ = RefreshListConfigsAsync();
     }

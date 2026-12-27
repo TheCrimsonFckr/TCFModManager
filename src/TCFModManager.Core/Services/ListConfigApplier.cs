@@ -48,7 +48,11 @@ public sealed record ListConfigApplyResult(
     IReadOnlyList<ListConfigFileAction> Written,
     IReadOnlyList<(ListConfigFileAction Action, ListConfigWriteFailure Failure)> Failed);
 
-public sealed record ListConfigRestoreResult(IReadOnlyList<string> Restored, IReadOnlyList<string> Failed);
+public sealed record ListConfigRestoreResult(IReadOnlyList<string> Restored, IReadOnlyList<string> Failed)
+{
+    // Where the files as they were went, for the ones that changed.
+    public IReadOnlyList<string> Copies { get; init; } = [];
+}
 
 public static class ListConfigApplier
 {
@@ -139,13 +143,12 @@ public static class ListConfigApplier
 
             if (action.Changes)
             {
-                if (!KeepOriginal(installPath, action.FullPath, fileState, originalsDirectory))
+                if (!KeepOriginal(installPath, action.FullPath, fileState, originalsDirectory)
+                    || !ModConfigStore.TryBackup(installPath, action.FullPath, timestamp, out _, out _))
                 {
                     failed.Add((action, ListConfigWriteFailure.OriginalNotKept));
                     continue;
                 }
-
-                ModConfigStore.Backup(installPath, action.FullPath, timestamp);
 
                 try
                 {
@@ -183,10 +186,12 @@ public static class ListConfigApplier
         string installPath,
         ListConfigListState state,
         string originalsDirectory,
+        DateTimeOffset timestamp,
         IReadOnlyCollection<string>? modKeys = null)
     {
         var restored = new List<string>();
         var failed = new List<string>();
+        var copies = new List<string>();
 
         foreach (var file in state.Files.ToList())
         {
@@ -202,11 +207,8 @@ public static class ListConfigApplier
 
             try
             {
-                if (file.HadNoOriginal)
-                {
-                    if (File.Exists(target)) File.Delete(target);
-                }
-                else if (file.Original is { } original)
+                byte[]? before = null;
+                if (file.Original is { } original && !file.HadNoOriginal)
                 {
                     var source = Path.Combine(originalsDirectory, original.Replace('/', Path.DirectorySeparatorChar));
                     if (!File.Exists(source))
@@ -215,7 +217,27 @@ public static class ListConfigApplier
                         continue;
                     }
 
-                    File.Copy(source, target, overwrite: true);
+                    before = File.ReadAllBytes(source);
+                }
+
+                var changes = before is null
+                    ? file.HadNoOriginal && File.Exists(target)
+                    : !File.Exists(target) || !File.ReadAllBytes(target).AsSpan().SequenceEqual(before);
+
+                if (changes)
+                {
+                    if (!Directory.Exists(Path.GetDirectoryName(target))
+                        || !ModConfigStore.TryBackup(installPath, target, timestamp, out var copy, out _))
+                    {
+                        AppLog.Warn("ListConfigs", $"left {clean} as it is: its folder is gone or it couldn't be copied first");
+                        failed.Add(clean);
+                        continue;
+                    }
+
+                    if (copy is not null) copies.Add(copy);
+
+                    if (before is null) File.Delete(target);
+                    else SafeFile.WriteBytes(target, before);
                 }
 
                 restored.Add(clean);
@@ -238,7 +260,7 @@ public static class ListConfigApplier
                 if (!state.NotTakingForMods.Contains(key, StringComparer.OrdinalIgnoreCase)) state.NotTakingForMods.Add(key);
         }
 
-        return new ListConfigRestoreResult(restored, failed);
+        return new ListConfigRestoreResult(restored, failed) { Copies = copies };
     }
 
     private enum LocateOutcome

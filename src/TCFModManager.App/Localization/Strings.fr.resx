@@ -12337,6 +12337,12 @@ Cliquez pour les afficher.</value>
   <data name="ModLists_ConfigsRestoreFailedFormat" xml:space="preserve">
     <value>Certains originaux n'ont pas pu être remis : {0}. Voir le journal.</value>
   </data>
+  <data name="ModLists_ConfigsCopiedFormat" xml:space="preserve">
+    <value>Des copies des fichiers remplacés sont dans {0}.</value>
+  </data>
+  <data name="ModLists_ConfigsOriginalsNoteFormat" xml:space="preserve">
+    <value>Si vous remettez vos originaux, vos modifications de ces fichiers depuis sont annulées aussi. Une copie est gardée dans {0}.</value>
+  </data>
   <data name="ModLists_ConfigsStopTitle" xml:space="preserve">
     <value>Ne plus prendre les configurations</value>
   </data>
