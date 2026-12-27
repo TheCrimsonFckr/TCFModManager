@@ -20,6 +20,7 @@ internal sealed partial class ProfileCleanOffer
     private ProfileCleanTargets? _targets;
     private IReadOnlyList<KeptMod>? _keep;
     private bool _now;
+    private IReadOnlyList<(int Id, bool IsAddon, IReadOnlyList<string> Folders)> _recorded = [];
 
     public IReadOnlyList<ProfileLoss> Losses { get; private init; } = [];
 
@@ -51,7 +52,11 @@ internal sealed partial class ProfileCleanOffer
                 .SelectMany(e => e.AllGuids)
                 .ToList()))
             .ToList();
-        return await BuildAsync(losses, mods, removing, skip);
+        var offer = await BuildAsync(losses, mods, removing, skip);
+        offer._recorded = [.. cards
+            .Where(c => c is { IsAppManaged: true, ModId: not null, SharedFolderName: null })
+            .Select(c => (c.ModId!.Value, c.IsAddon, (IReadOnlyList<string>)[.. c.Entries.Select(e => e.FolderPath)]))];
+        return offer;
     }
 
     public static async Task<ProfileCleanOffer> ForListAsync(string installPath, IReadOnlyList<ModListAction> disabling, IReadOnlySet<string>? skip = null)
@@ -257,7 +262,8 @@ internal sealed partial class ProfileCleanOffer
 
     //
     // After the mods have gone: cleans the ticked profiles, all or none, after a backup of all of
-    // them. The sentence to add to the status line, or null when nothing was ticked.
+    // them. What a mod that is still turned on has stays in. The sentence to add to the status line,
+    // or null when nothing was ticked or nothing is left to take out.
     //
     public async Task<string?> CleanAsync()
     {
@@ -266,9 +272,24 @@ internal sealed partial class ProfileCleanOffer
 
         var result = await Task.Run(() =>
         {
-            var keep = _keep is { } mods ? new ProfileKeep(mods, DateTimeOffset.UtcNow) : null;
-            return ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups, keep);
+            var keep = _keep;
+            if (!_now)
+            {
+                targets = WithoutWhatStays(installPath, targets);
+                keep = keep?.Select(m => m with
+                {
+                    Ids = m.Ids.Where(targets.Ids.Contains).ToHashSet(StringComparer.Ordinal),
+                    Skills = m.Skills.Where(targets.Skill).ToHashSet(StringComparer.Ordinal),
+                }).ToList();
+
+                var left = ProfileCleaner.Plan(installPath, targets).Select(p => p.ProfilePath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                chosen.RemoveAll(p => !left.Contains(p.ProfilePath));
+            }
+
+            return ProfileCleaner.Clean(installPath, chosen, targets, AppServices.ProfileBackups, keep is null ? null : new ProfileKeep(keep, DateTimeOffset.UtcNow));
         });
+
+        if (!_now && result is { Failure: null, Cleaned.Count: 0 }) return null;
 
         if (result.Failure is null && result.Cleaned.Count > 0) ShowReport(result.Cleaned);
 
@@ -278,6 +299,21 @@ internal sealed partial class ProfileCleanOffer
             ProfileCleanFailure.BackupFailed => Strings.ProfileClean_BackupFailed,
             _ => LocalizationService.Text(Strings.ProfileClean_FailedFormat, result.FailedProfile ?? string.Empty),
         };
+    }
+
+    private ProfileCleanTargets WithoutWhatStays(string installPath, ProfileCleanTargets targets)
+    {
+        var records = AppServices.InstallManifest.Snapshot().Mods;
+        var removed = _recorded
+            .Where(r => !records.Any(m => m.ModId == r.Id && m.IsAddon == r.IsAddon))
+            .SelectMany(r => r.Folders)
+            .ToList();
+        var turnedOn = InstalledScan.Run(installPath)
+            .Where(m => m.Target == InstalledModTarget.Server && !m.IsDisabled && !removed.Contains(m.FolderPath, StringComparer.OrdinalIgnoreCase))
+            .SelectMany(m => m.AllGuids)
+            .ToList();
+
+        return targets.WithoutWhatStays(installPath, turnedOn, removed, records.SelectMany(r => r.Files));
     }
 
     private static IReadOnlyList<KeptMod> KeptMods(

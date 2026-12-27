@@ -29,6 +29,23 @@ public sealed record ProfileCleanTargets(Func<string, bool> Skill, Func<string, 
     // Anything SPT itself doesn't have and no staying mod adds.
     public static ProfileCleanTargets Unknown(IReadOnlySet<string> knownSkills, IReadOnlySet<string> knownRoles) =>
         new(s => !knownSkills.Contains(s), r => !knownRoles.Contains(r), new HashSet<string>(StringComparer.Ordinal));
+
+    // OPEN-103 S10: the targets less anything a server mod still turned on carries or adds. turnedOn: the
+    // GUIDs of those mods. removed: folders of mods that went, which can still hold files left behind.
+    public ProfileCleanTargets WithoutWhatStays(
+        string installPath, IReadOnlyCollection<string> turnedOn, IReadOnlyCollection<string> removed, IEnumerable<string>? shippedFiles = null)
+    {
+        var carried = ProfileModItems.CarriedNow(installPath, Ids, removed, shippedFiles);
+        var on = turnedOn.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var added = ServerPrepatches.Values(installPath).Where(v => on.Contains(v.Guid)).ToList();
+        var skills = added.Where(v => v.EnumType == ProfileCleaner.SkillTypes).Select(v => v.Name).ToHashSet(StringComparer.Ordinal);
+        var roles = added.Where(v => v.EnumType == ProfileCleaner.WildSpawnType).Select(v => v.Name).ToHashSet(StringComparer.Ordinal);
+
+        return new(
+            s => Skill(s) && !skills.Contains(s),
+            r => BotRole(r) && !roles.Contains(r),
+            Ids.Where(id => !carried.Contains(id)).ToHashSet(StringComparer.Ordinal));
+    }
 }
 
 /// <summary>One profile file and what a clean would take out of it.</summary>

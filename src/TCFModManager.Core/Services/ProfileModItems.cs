@@ -135,6 +135,24 @@ public static class ProfileModItems
         return Named(Losses(profiles, mods, staying), leaving, language);
     }
 
+    // OPEN-103 S10: which of these ids a turned-on server mod carries now, the folders in left aside.
+    public static IReadOnlySet<string> CarriedNow(
+        string installPath, IReadOnlySet<string> ids, IReadOnlyCollection<string> left, IEnumerable<string>? shippedFiles = null)
+    {
+        var carried = new HashSet<string>(StringComparer.Ordinal);
+        if (ids.Count == 0) return carried;
+
+        var containers = DisabledModPaths.ServerContainers(installPath).Select(Full).ToList();
+        var shipped = Shipped(installPath, containers, shippedFiles);
+        var aside = left.Select(Full).ToList();
+
+        foreach (var entry in ServerModEntries(containers).Where(e => !aside.Any(a => Same(a, e) || Inside(e, a))))
+            carried.UnionWith(IdsOf(entry, containers, shipped).Where(ids.Contains));
+
+        SaveCache();
+        return carried;
+    }
+
     //
     // OPEN-97: what profiles hold that no SPT item, trader or turned-on server mod carries - left by
     // mods turned off or removed by hand. Filed under the turned-off mod (its folder name) whose files
