@@ -225,6 +225,7 @@ public sealed record ProblemReport
                 Value(text, "ExeName", update.ExeName, indent);
                 Value(text, "Folder", update.Folder, indent);
                 Value(text, "DriveName", update.DriveName, indent);
+                Value(text, "Outcome", update.Outcome, indent);
                 Value(text, "StagedExeBytes", update.StagedExeBytes, indent);
                 Value(text, "RequiredBytes", update.RequiredBytes, indent);
                 Value(text, "AvailableBytes", update.AvailableBytes, indent);

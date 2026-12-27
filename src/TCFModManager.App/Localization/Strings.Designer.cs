@@ -579,6 +579,7 @@ internal static class Strings
     internal static string AppUpdate_StagedTooSmallFormat => LocalizationService.Get("AppUpdate_StagedTooSmallFormat");
     internal static string AppUpdate_UpdaterWouldNotStartFormat => LocalizationService.Get("AppUpdate_UpdaterWouldNotStartFormat");
     internal static string AppUpdate_SwapFailedFormat => LocalizationService.Get("AppUpdate_SwapFailedFormat");
+    internal static string AppUpdate_NotFinishedFormat => LocalizationService.Get("AppUpdate_NotFinishedFormat");
     internal static string AppUpdate_RestartFailed => LocalizationService.Get("AppUpdate_RestartFailed");
     internal static string AppUpdate_FolderNotWritableFormat => LocalizationService.Get("AppUpdate_FolderNotWritableFormat");
     internal static string AppUpdate_NoSpaceSizedFormat => LocalizationService.Get("AppUpdate_NoSpaceSizedFormat");

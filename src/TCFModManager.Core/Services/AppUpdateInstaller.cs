@@ -49,6 +49,10 @@ public enum AppUpdateFailure
 
     // Under Wine: the new build is in place but wouldn't start. Carries Folder - the app folder.
     RestartFailed,
+
+    // Found at startup: the last update never went in, and this is still the old build. Carries Version,
+    // Folder - the staged payload, left for a copy by hand - and Outcome.
+    NotFinished,
 }
 
 //
@@ -70,12 +74,18 @@ public sealed class AppUpdateException(AppUpdateFailure reason, Exception? inner
 
     public string? DriveName { get; init; }
 
+    // What the apply script last said, null when it never got that far. For the log and a problem report.
+    public string? Outcome { get; init; }
+
     public long? StagedExeBytes { get; init; }
 
     public long? RequiredBytes { get; init; }
 
     public long? AvailableBytes { get; init; }
 }
+
+// IsNew is false once an earlier start has reported it.
+public sealed record UnfinishedAppUpdate(AppUpdateException Problem, bool IsNew);
 
 //
 // Downloads a published release of this app from sp-mod.com and swaps it in over the running copy.
@@ -85,10 +95,11 @@ public sealed class AppUpdateException(AppUpdateFailure reason, Exception? inner
 //   1. PrepareAsync downloads the release zip - the very same file the mod page's Download button
 //      serves - and extracts it into ".tcfmmUpdate\payload" next to the exe, checking that what
 //      came out actually looks like a TCF Mod Manager build before going any further.
-//   2. LaunchApplyScript writes a small PowerShell script into that folder and starts it, then the
+//   2. LaunchApplyScriptAsync writes a small PowerShell script into that folder and starts it, then the
 //      app shuts itself down normally.
-//   3. The script waits for this process to exit, copies the new files over the app folder, and
-//      starts the app again.
+//   3. The script waits for this process to exit, moves the files being replaced aside, copies the
+//      new ones into the app folder, and starts the app again. If any of that fails it puts the old
+//      files back and starts the old build, and the next SweepAfterStartup reports it.
 //
 // The copy is deliberately additive (robocopy /E, never /MIR): Data\ and Staging\ sit in the same
 // folder as the exe, and a mirror copy would delete the user's saved SPT path, install history,
@@ -99,9 +110,16 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     private const string ExeName = "TCFModManager.exe";
     private const string ScriptName = "apply-update.ps1";
     private const string LogName = "apply-update.log";
+    private const string PendingName = "pending.txt";
+    private const string OutcomeName = "outcome.txt";
+    private const string Applied = "applied";
+    private const string ReportedMark = "reported";
     private const string PayloadFolderName = "payload";
     private const string ReplacedFolderName = "replaced";
+    private const string ExtractedFolderName = "extracted";
     private const string AfterUpdateArgument = "--after-update";
+
+    private static readonly TimeSpan ScriptStartTimeout = TimeSpan.FromSeconds(30);
 
     // Hidden, and a sibling of Data\/Staging\ rather than a temp folder, so the swap never has to
     // cross a volume boundary and the whole app folder stays self-contained.
@@ -113,48 +131,95 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
 
     private static string ReplacedDirectory => Path.Combine(UpdateDirectory, ReplacedFolderName);
 
+    // The last update, when it never went in. Set by SweepAfterStartup.
+    public static UnfinishedAppUpdate? Unfinished { get; private set; }
+
     //
     // Called once at startup. Reports the outcome of a previous update attempt into the app's own
     // log - the apply script runs after this process is gone, so its log is the only record of what
-    // happened - and clears out the large leftovers.
+    // happened - and clears out the leftovers, except the staged build of an update that didn't go in.
     //
-    public static void SweepAfterStartup()
-    {
-        Sweep(UpdateDirectory);
-    }
+    public static void SweepAfterStartup() => Unfinished = Sweep(UpdateDirectory, AppVersion.Current);
 
-    private static void Sweep(string updateDirectory)
+    internal static UnfinishedAppUpdate? Sweep(string updateDirectory, string running)
     {
         try
         {
-            if (!Directory.Exists(updateDirectory)) return;
-
-            var scriptLog = Path.Combine(updateDirectory, LogName);
-            if (File.Exists(scriptLog))
-            {
-                foreach (var line in File.ReadAllLines(scriptLog))
-                    if (!string.IsNullOrWhiteSpace(line))
-                        AppLog.Info("AppUpdate", $"previous update: {line.Trim()}");
-
-                File.Delete(scriptLog);
-            }
+            if (!Directory.Exists(updateDirectory)) return null;
 
             var payload = Path.Combine(updateDirectory, PayloadFolderName);
-            var replaced = Path.Combine(updateDirectory, ReplacedFolderName);
-            if (Directory.Exists(payload)) Directory.Delete(payload, recursive: true);
-            if (Directory.Exists(replaced)) Directory.Delete(replaced, recursive: true);
+            var unfinished = Directory.Exists(payload) ? FindUnfinished(updateDirectory, payload, running) : null;
+
+            LogScript(updateDirectory, unfinished is null ? LogLevel.Info : LogLevel.Warn);
             foreach (var zip in Directory.EnumerateFiles(updateDirectory, "*.zip")) File.Delete(zip);
 
-            // The script itself is usually still locked by the PowerShell process that relaunched
-            // this app, so this only succeeds from the launch after that - which is fine, there's
-            // nothing left in here worth the noise of retrying.
-            if (Directory.EnumerateFileSystemEntries(updateDirectory).Any()) return;
-            Directory.Delete(updateDirectory);
+            if (unfinished is not null)
+            {
+                AppLog.Warn("AppUpdate", $"{unfinished.Problem.Version} was not applied ({unfinished.Problem.Outcome ?? "the script never finished"}), "
+                    + $"still {running}; the new build is kept in {payload}");
+                if (unfinished.IsNew) File.AppendAllLines(Path.Combine(updateDirectory, PendingName), [ReportedMark]);
+                return unfinished;
+            }
+
+            Clear(updateDirectory);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AppLog.Debug("AppUpdate", $"couldn't fully sweep {updateDirectory}: {ex.Message}");
         }
+
+        return null;
+    }
+
+    private static UnfinishedAppUpdate? FindUnfinished(string updateDirectory, string payload, string running)
+    {
+        var pendingPath = Path.Combine(updateDirectory, PendingName);
+        if (!File.Exists(pendingPath)) return null;
+
+        var pending = File.ReadAllLines(pendingPath);
+        if (pending.Length == 0 || pending[0].Trim() is not { Length: > 0 } version) return null;
+
+        var outcomePath = Path.Combine(updateDirectory, OutcomeName);
+        var outcome = File.Exists(outcomePath) ? File.ReadAllText(outcomePath).Trim() : null;
+        if (outcome == Applied || IsAtLeast(running, version)) return null;
+
+        return new UnfinishedAppUpdate(
+            new AppUpdateException(AppUpdateFailure.NotFinished) { Version = version, Folder = payload, Outcome = outcome },
+            IsNew: !pending.Contains(ReportedMark));
+    }
+
+    private static bool IsAtLeast(string running, string version) =>
+        SemanticVersion.TryParse(running, out var now) && SemanticVersion.TryParse(version, out var wanted)
+            ? now.Value.CompareTo(wanted.Value) >= 0
+            : string.Equals(running, version, StringComparison.OrdinalIgnoreCase);
+
+    private static void LogScript(string updateDirectory, LogLevel level)
+    {
+        var scriptLog = Path.Combine(updateDirectory, LogName);
+        if (!File.Exists(scriptLog)) return;
+
+        foreach (var line in File.ReadAllLines(scriptLog))
+            if (!string.IsNullOrWhiteSpace(line))
+                AppLog.Write(level, "AppUpdate", $"previous update: {line.Trim()}");
+
+        File.Delete(scriptLog);
+    }
+
+    private static void Clear(string updateDirectory)
+    {
+        foreach (var folder in new[] { PayloadFolderName, ReplacedFolderName, ExtractedFolderName })
+            if (Directory.Exists(Path.Combine(updateDirectory, folder))) Directory.Delete(Path.Combine(updateDirectory, folder), recursive: true);
+
+        foreach (var file in new[] { PendingName, OutcomeName, ScriptName }) File.Delete(Path.Combine(updateDirectory, file));
+
+        if (!Directory.EnumerateFileSystemEntries(updateDirectory).Any()) Directory.Delete(updateDirectory);
+    }
+
+    // Names the version about to go in, for the next start to check against.
+    internal static void MarkPending(string updateDirectory, string version)
+    {
+        File.Delete(Path.Combine(updateDirectory, OutcomeName));
+        File.WriteAllLines(Path.Combine(updateDirectory, PendingName), [version]);
     }
 
     //
@@ -180,7 +245,7 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
         Directory.CreateDirectory(UpdateDirectory);
 
         var zipPath = Path.Combine(UpdateDirectory, $"TCF-ModManager-{Sanitize(update.LatestVersion)}.zip");
-        var extractDirectory = Path.Combine(UpdateDirectory, "extracted");
+        var extractDirectory = Path.Combine(UpdateDirectory, ExtractedFolderName);
 
         AppLog.Info("AppUpdate", $"downloading {update.LatestVersion} from {update.DownloadUrl}");
         var downloadProgress = new Progress<double>(p => progress?.Report(p * 0.85));
@@ -231,12 +296,14 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     }
 
     //
-    // Writes the apply script and starts it. The caller must shut the app down straight after -
-    // the script is already waiting on this process to exit and will give up if it doesn't.
+    // Writes the apply script and starts it, returning once it is running. The caller must shut the
+    // app down straight after - the script is already waiting on this process to exit, and stops it
+    // after a minute.
     //
-    public static void LaunchApplyScript()
+    public static async Task LaunchApplyScriptAsync(string version)
     {
         VerifyPayload();
+        MarkPending(UpdateDirectory, version);
 
         var scriptPath = Path.Combine(UpdateDirectory, ScriptName);
         File.WriteAllText(scriptPath, ApplyScript, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
@@ -267,19 +334,42 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
         AppLog.Info("AppUpdate", $"starting {ScriptName} to swap in the staged build and restart");
         AppLog.Flush();
 
+        await StartScriptAsync(startInfo, Path.Combine(UpdateDirectory, LogName), PayloadDirectory, ScriptStartTimeout).ConfigureAwait(false);
+    }
+
+    // The script's first act is to write its log, so a log says it is running.
+    internal static async Task StartScriptAsync(ProcessStartInfo startInfo, string scriptLog, string payload, TimeSpan timeout)
+    {
         try
         {
-            Process.Start(startInfo);
+            File.Delete(scriptLog);
+
+            using var script = Process.Start(startInfo) ?? throw new InvalidOperationException("no process was started");
+            var waited = Stopwatch.StartNew();
+
+            while (!File.Exists(scriptLog))
+            {
+                if (script.HasExited) throw new InvalidOperationException($"{ScriptName} ended with exit code {script.ExitCode} before it began");
+
+                if (waited.Elapsed >= timeout)
+                {
+                    script.Kill(entireProcessTree: true);
+                    throw new TimeoutException($"{ScriptName} hadn't begun after {timeout.TotalSeconds:0}s");
+                }
+
+                await Task.Delay(100).ConfigureAwait(false);
+            }
         }
         catch (Exception ex)
         {
-            throw new AppUpdateException(AppUpdateFailure.UpdaterWouldNotStart, ex) { Folder = PayloadDirectory };
+            throw new AppUpdateException(AppUpdateFailure.UpdaterWouldNotStart, ex) { Folder = payload };
         }
     }
 
-    public static void ApplyInProcess()
+    public static void ApplyInProcess(string version)
     {
         VerifyPayload();
+        MarkPending(UpdateDirectory, version);
         LoadReferencedAssemblies();
 
         var placed = new List<string>();
@@ -420,8 +510,11 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
         {
             if (Directory.Exists(PayloadDirectory)) Directory.Delete(PayloadDirectory, recursive: true);
 
-            var extractDirectory = Path.Combine(UpdateDirectory, "extracted");
+            var extractDirectory = Path.Combine(UpdateDirectory, ExtractedFolderName);
             if (Directory.Exists(extractDirectory)) Directory.Delete(extractDirectory, recursive: true);
+
+            foreach (var name in new[] { PendingName, OutcomeName })
+                if (File.Exists(Path.Combine(UpdateDirectory, name))) File.Delete(Path.Combine(UpdateDirectory, name));
 
             if (Directory.Exists(UpdateDirectory))
                 foreach (var zip in Directory.EnumerateFiles(UpdateDirectory, "*.zip"))
@@ -516,61 +609,118 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
     // the app folder), which means the only thing passed in is a process id - nothing that could be
     // mangled by quoting on the way across.
     //
-    private const string ApplyScript = """
+    internal const string ApplyScript = """
         # TCF Mod Manager - applies a downloaded update once the app itself has exited.
         # Written and started by AppUpdateInstaller; not meant to be run by hand.
-        param([Parameter(Mandatory = $true)][int]$ProcessId)
+        param([Parameter(Mandatory = $true)][int]$ProcessId, [int]$WaitSeconds = 60)
+
+        # Before the log is written, which is what tells the app this script is running.
+        if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { exit 3 }
 
         $updateDir = $PSScriptRoot
-        $payloadDir = Join-Path $updateDir 'payload'
-        $appDir = Split-Path $updateDir -Parent
-        $exePath = Join-Path $appDir 'TCFModManager.exe'
-        $logPath = Join-Path $updateDir 'apply-update.log'
+        $payloadDir = [IO.Path]::Combine($updateDir, 'payload')
+        $replacedDir = [IO.Path]::Combine($updateDir, 'replaced')
+        $appDir = [IO.Path]::GetDirectoryName($updateDir)
+        $exePath = [IO.Path]::Combine($appDir, 'TCFModManager.exe')
+        $logPath = [IO.Path]::Combine($updateDir, 'apply-update.log')
+        $outcomePath = [IO.Path]::Combine($updateDir, 'outcome.txt')
 
         function Write-Log([string]$message) {
-            "$(Get-Date -Format 'HH:mm:ss') $message" | Out-File -FilePath $logPath -Append -Encoding utf8
+            try { [IO.File]::AppendAllText($logPath, "$(Get-Date -Format 'HH:mm:ss') $message`r`n") } catch { }
+        }
+
+        function Write-Outcome([string]$outcome) {
+            try { [IO.File]::WriteAllText($outcomePath, $outcome) } catch { Write-Log "couldn't write the outcome: $($_.Exception.Message)" }
         }
 
         function Start-App {
-            if (Test-Path -LiteralPath $exePath) {
-                Start-Process -FilePath $exePath -WorkingDirectory $appDir -WindowStyle Normal
+            $start = New-Object Diagnostics.ProcessStartInfo $exePath
+            $start.UseShellExecute = $true
+            $start.WorkingDirectory = $appDir
+            $null = [Diagnostics.Process]::Start($start)
+            Write-Log 'started the app'
+        }
+
+        function Move-File([string]$from, [string]$to) {
+            for ($try = 1; ; $try++) {
+                try { [IO.File]::Move($from, $to); return }
+                catch {
+                    if ($try -ge 6) { throw }
+                    Write-Log "$from is in use, trying again"
+                    Start-Sleep -Seconds 2
+                }
+            }
+        }
+
+        $aside = New-Object Collections.ArrayList
+        $added = New-Object Collections.ArrayList
+
+        function Restore-Previous {
+            foreach ($path in @($added) + @($aside | ForEach-Object { $_.Path })) {
+                try { [IO.File]::Delete($path) } catch { Write-Log "couldn't remove ${path}: $($_.Exception.Message)" }
+            }
+            foreach ($file in $aside) {
+                try { Move-File $file.Aside $file.Path } catch { Write-Log "couldn't put $($file.Path) back: $($_.Exception.Message)" }
+            }
+            if (-not [IO.File]::Exists($exePath)) {
+                try { [IO.File]::Copy([IO.Path]::Combine($payloadDir, 'TCFModManager.exe'), $exePath) }
+                catch { Write-Log "there is no $exePath to start: $($_.Exception.Message)" }
             }
         }
 
         Write-Log "waiting for TCF Mod Manager (PID $ProcessId) to exit"
-        $running = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
-        if ($running) { $null = $running.WaitForExit(60000) }
+        $step = 'still-running'
 
-        if (Get-Process -Id $ProcessId -ErrorAction SilentlyContinue) {
-            Write-Log "PID $ProcessId is still running after 60s - update NOT applied, existing version untouched"
-            exit 1
-        }
+        try {
+            $running = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
+            if ($running -and -not $running.WaitForExit($WaitSeconds * 1000)) {
+                Write-Log "PID $ProcessId is still running after ${WaitSeconds}s - stopping it"
+                $running.Kill()
+                if (-not $running.WaitForExit(10000)) { throw "PID $ProcessId couldn't be stopped" }
+            }
 
-        # The exe's file handle can outlive the process by a moment.
-        Start-Sleep -Milliseconds 750
+            # The exe's file handle can outlive the process by a moment.
+            Start-Sleep -Milliseconds 750
 
-        Write-Log "copying the new build into $appDir"
-        # /E and never /MIR: this lays the new build over the old one and leaves the rest of the
-        # folder alone. /MIR would delete Data\ and Staging\ - the saved SPT path, install history,
-        # kept mod configs and config backups all live alongside the exe.
-        $output = & robocopy $payloadDir $appDir /E /R:5 /W:2 /NFL /NDL /NJH /NJS /NC /NS 2>&1
-        $robocopyExit = $LASTEXITCODE
-        foreach ($line in $output) { if ("$line".Trim()) { Write-Log "robocopy: $line" } }
+            $step = 'copy-failed'
+            Write-Log 'moving the files being replaced aside'
+            if ([IO.Directory]::Exists($replacedDir)) { [IO.Directory]::Delete($replacedDir, $true) }
+            foreach ($source in [IO.Directory]::GetFiles($payloadDir, '*', [IO.SearchOption]::AllDirectories)) {
+                $relative = $source.Substring($payloadDir.Length + 1)
+                $target = [IO.Path]::Combine($appDir, $relative)
+                if (-not [IO.File]::Exists($target)) { $null = $added.Add($target); continue }
 
-        # Robocopy's exit code is a bitmask - 0-7 are all varieties of success, 8 and up is a real
-        # failure. Not the 0-is-ok convention everything else uses.
-        if ($robocopyExit -ge 8) {
-            Write-Log "robocopy failed (exit $robocopyExit) - restarting the existing version"
+                $kept = [IO.Path]::Combine($replacedDir, $relative)
+                $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($kept))
+                Move-File $target $kept
+                $null = $aside.Add([pscustomobject]@{ Path = $target; Aside = $kept })
+            }
+
+            Write-Log "copying the new build into $appDir"
+            # /E and never /MIR: this lays the new build over the old one and leaves the rest of the
+            # folder alone. /MIR would delete Data\ and Staging\ - the saved SPT path, install history,
+            # kept mod configs and config backups all live alongside the exe.
+            $output = & robocopy $payloadDir $appDir /E /R:5 /W:2 /NFL /NDL /NJH /NJS /NC /NS 2>&1
+            $robocopyExit = $LASTEXITCODE
+            foreach ($line in $output) { if ("$line".Trim()) { Write-Log "robocopy: $line" } }
+
+            # Robocopy's exit code is a bitmask - 0-7 are all varieties of success, 8 and up is a real
+            # failure. Not the 0-is-ok convention everything else uses.
+            if ($robocopyExit -ge 8) { throw "robocopy failed (exit $robocopyExit)" }
+
+            $step = 'start-failed'
+            Write-Log "update applied (robocopy exit $robocopyExit)"
+            Write-Outcome 'applied'
             Start-App
-            exit 1
+            exit 0
+        }
+        catch {
+            Write-Log "update NOT applied ($step): $($_.Exception.Message) - restarting the existing version"
         }
 
-        Write-Log "update applied (robocopy exit $robocopyExit)"
-        Remove-Item -LiteralPath $payloadDir -Recurse -Force -ErrorAction SilentlyContinue
-        Get-ChildItem -LiteralPath $updateDir -Filter '*.zip' -ErrorAction SilentlyContinue |
-            Remove-Item -Force -ErrorAction SilentlyContinue
-
-        Start-App
-        exit 0
+        Restore-Previous
+        Write-Outcome $step
+        try { Start-App } catch { Write-Log "couldn't start the app: $($_.Exception.Message)" }
+        exit 1
         """;
 }

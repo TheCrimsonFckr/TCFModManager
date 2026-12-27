@@ -162,6 +162,33 @@
                 IsOpen="{Binding IsOpen, Mode=TwoWay}"
                 Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
 
+            <!-- OPEN-103 S13: the last app update didn't go in. -->
+            <Grid
+                Margin="12,8,12,0"
+                DataContext="{x:Static app:AppServices.AppUpdate}"
+                Visibility="{Binding IsUnfinishedBarOpen, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ui:InfoBar
+                    Grid.Column="0"
+                    IsClosable="True"
+                    Severity="Error"
+                    Title="{loc:Str AppUpdate_NotAppliedTitle}"
+                    Message="{Binding UnfinishedMessage}"
+                    IsOpen="{Binding IsUnfinishedBarOpen, Mode=TwoWay}" />
+
+                <ui:Button
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="{loc:Str Nav_AppUpdate}"
+                    Icon="{ui:SymbolIcon ArrowCircleUp24}"
+                    Click="AppUpdateBanner_Click" />
+            </Grid>
+
             <!-- New version of this app published on sp-mod.com. The action button sits beside the
                  InfoBar rather than inside it: InfoBar's own template button is the close button. -->
             <Grid

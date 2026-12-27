@@ -87,6 +87,32 @@ public partial class AppUpdateViewModel : LocalizedViewModel
 
     private Exception? _installFailure;
 
+    // ---- An update that didn't go in before the app restarted (OPEN-103 S13) ---------------------
+
+    private UnfinishedAppUpdate? _unfinished;
+
+    public bool HasUnfinished => _unfinished is not null;
+
+    public string? UnfinishedMessage => _unfinished is { } unfinished ? AppUpdateProblems.Describe(unfinished.Problem) : null;
+
+    [ObservableProperty]
+    private bool _isUnfinishedBarOpen;
+
+    [RelayCommand]
+    private void ReportUnfinished()
+    {
+        if (_unfinished is { } unfinished)
+            ReportProblemWindow.Open(ProblemFacts.Context(ProblemSource.AppUpdate, unfinished.Problem, UnfinishedMessage));
+    }
+
+    private void SetUnfinished(UnfinishedAppUpdate? unfinished)
+    {
+        _unfinished = unfinished;
+        IsUnfinishedBarOpen = unfinished is { IsNew: true };
+        OnPropertyChanged(nameof(HasUnfinished));
+        OnPropertyChanged(nameof(UnfinishedMessage));
+    }
+
     public bool CanReportInstallFailure => _installFailure is not null && InstallError is not null;
 
     // Drives the banner in MainWindow. Two-way bound to the InfoBar, so the user closing it is a
@@ -201,6 +227,8 @@ public partial class AppUpdateViewModel : LocalizedViewModel
     //
     public async Task CheckOnStartupAsync()
     {
+        SetUnfinished(AppUpdateInstaller.Unfinished);
+
         // Lets the catalog fetch get its first requests away before adding two more. sp-mod.com
         // rate limits at the edge, and the catalog is what the user is actually waiting to see.
         await Task.Delay(TimeSpan.FromSeconds(3)).ConfigureAwait(true);
@@ -231,7 +259,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
             // A version the user has already closed the banner on stays closed until something
             // newer than it is published.
             var dismissed = _settings.Load().DismissedAppUpdateVersion;
-            if (UpdateAvailable && announce
+            if (UpdateAvailable && announce && !IsUnfinishedBarOpen
                 && !string.Equals(dismissed, Update!.LatestVersion, StringComparison.OrdinalIgnoreCase))
                 IsBannerOpen = true;
         }
@@ -323,25 +351,27 @@ public partial class AppUpdateViewModel : LocalizedViewModel
             var retrying = new Progress<DownloadRetry>(retry =>
                 InstallStatus = DownloadProblems.Waiting(retry) ?? Text(Strings.AppUpdate_DownloadingFormat, update.LatestVersion));
 
+            SetUnfinished(null);
             await _installer.PrepareAsync(update, progress, _installCts.Token, retrying).ConfigureAwait(true);
 
             await InstallExit.FinishAsync(waiting => InstallStatus = waiting, _installCts.Token);
+            if (!AppServices.BrokenModFinder.MayClose()) throw new OperationCanceledException();
 
             InstallStatus = Strings.AppUpdate_Restarting;
             if (WineHost.IsWine)
             {
-                AppUpdateInstaller.ApplyInProcess();
+                AppUpdateInstaller.ApplyInProcess(update.LatestVersion);
                 AppUpdateInstaller.StartUpdatedApp();
             }
             else
             {
-                AppUpdateInstaller.LaunchApplyScript();
+                await AppUpdateInstaller.LaunchApplyScriptAsync(update.LatestVersion).ConfigureAwait(true);
             }
 
             // The script is already waiting on this process. Shutdown (rather than Environment.Exit)
             // so App.OnExit still runs and the log is flushed before the swap happens. Through the
-            // tray's Quit, so the window closing isn't taken for a close to the tray.
-            AppTray.Quit(askAboutServer: false);
+            // tray's End, so the window closing isn't taken for a close to the tray.
+            AppTray.End();
         }
         catch (OperationCanceledException)
         {

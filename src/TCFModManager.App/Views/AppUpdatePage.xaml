@@ -85,6 +85,25 @@
                         TextWrapping="Wrap"
                         Text="{loc:Str AppUpdate_UpToDate}"
                         Visibility="{Binding ShowUpToDate, Converter={StaticResource BoolToVis}}" />
+
+                    <StackPanel Visibility="{Binding HasUnfinished, Converter={StaticResource BoolToVis}}">
+                        <ui:InfoBar
+                            Margin="0,12,0,0"
+                            IsOpen="True"
+                            IsClosable="False"
+                            Severity="Error"
+                            Title="{loc:Str AppUpdate_NotAppliedTitle}"
+                            Message="{Binding UnfinishedMessage}" />
+
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Left"
+                            Appearance="Secondary"
+                            Icon="{ui:SymbolIcon Bug24}"
+                            Content="{loc:Str Common_Details}"
+                            ToolTip="{loc:Str Common_DetailsToolTip}"
+                            Command="{Binding ReportUnfinishedCommand}" />
+                    </StackPanel>
                 </StackPanel>
             </ui:Card>
 

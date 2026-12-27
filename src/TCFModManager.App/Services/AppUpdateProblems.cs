@@ -60,6 +60,13 @@ public static class AppUpdateProblems
 
         AppUpdateFailure.RestartFailed => Strings.AppUpdate_RestartFailed,
 
+        AppUpdateFailure.NotFinished => string.Format(
+            CultureInfo.CurrentCulture,
+            Strings.AppUpdate_NotFinishedFormat,
+            Version(problem),
+            AppVersion.Current,
+            problem.Folder),
+
         AppUpdateFailure.AppFolderNotWritable => string.Format(
             CultureInfo.CurrentCulture,
             Strings.AppUpdate_FolderNotWritableFormat,
