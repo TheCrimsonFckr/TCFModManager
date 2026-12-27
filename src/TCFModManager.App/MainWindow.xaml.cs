@@ -203,7 +203,14 @@ public partial class MainWindow : FluentWindow
         Closing += (_, e) =>
         {
             if (e.Cancel || AppTray.IsQuitting) return;
-            if (!AppServices.BrokenModFinder.MayClose() || !UnsavedConfigEdits.AllowExit() || !ServerExitCheck.AllowExit()) e.Cancel = true;
+            if (InstallExit.IsFinishing
+                || !AppServices.BrokenModFinder.MayClose()
+                || !UnsavedConfigEdits.AllowExit()
+                || !ServerExitCheck.AllowExit()
+                || InstallExit.ClosesLater())
+            {
+                e.Cancel = true;
+            }
         };
 
         IsVisibleChanged += (_, _) =>

@@ -16477,4 +16477,16 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>A theme of yours</value>
     <comment>As DataFile_InstalledMods. One theme the user made.</comment>
   </data>
+  <data name="Closing_Title" xml:space="preserve">
+    <value>Closing</value>
+    <comment>Title of the small window shown while the app finishes a change to the install before it closes.</comment>
+  </data>
+  <data name="Closing_Then" xml:space="preserve">
+    <value>The app closes as soon as it's done.</value>
+    <comment>Under one of the InstallGate_Waiting sentences, such as "Waiting for the install of SAIN to finish".</comment>
+  </data>
+  <data name="Closing_DownloadsKept" xml:space="preserve">
+    <value>Your other downloads are kept for next time.</value>
+    <comment>Last line of the same window, when the download queue has more in it.</comment>
+  </data>
 </root>

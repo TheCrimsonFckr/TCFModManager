@@ -13519,4 +13519,13 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="DataFile_Theme" xml:space="preserve">
     <value>Ein eigenes Theme</value>
   </data>
+  <data name="Closing_Title" xml:space="preserve">
+    <value>Wird geschlossen</value>
+  </data>
+  <data name="Closing_Then" xml:space="preserve">
+    <value>Die App schließt sich, sobald das erledigt ist.</value>
+  </data>
+  <data name="Closing_DownloadsKept" xml:space="preserve">
+    <value>Deine übrigen Downloads werden für das nächste Mal aufgehoben.</value>
+  </data>
 </root>

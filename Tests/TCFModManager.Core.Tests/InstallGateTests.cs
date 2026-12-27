@@ -67,6 +67,120 @@ public class InstallGateTests
         Assert.True(await InstallGate.RunAsync(InstallWork.Install, "Next", () => Task.FromResult(true)));
     }
 
+    // --- OPEN-103 S11 (R6): the app closing ---------------------------------------------------------
+
+    [Fact]
+    public async Task ClosingWaitsForTheChangeUnderWay_AndLetsNoOtherStart()
+    {
+        var release = new TaskCompletionSource();
+        var secondRan = false;
+        try
+        {
+            var first = InstallGate.RunAsync(InstallWork.Install, "First", () => release.Task);
+            var second = InstallGate.RunAsync(InstallWork.Install, "Second", () => { secondRan = true; return Task.CompletedTask; });
+
+            var closed = InstallGate.CloseAsync();
+            var third = InstallGate.RunAsync(InstallWork.Remove, "Third", () => { secondRan = true; return Task.CompletedTask; });
+            await Task.Delay(50);
+            Assert.False(closed.IsCompleted);
+            Assert.True(InstallGate.IsClosing);
+
+            release.SetResult();
+            await first;
+            await closed.WaitAsync(TimeSpan.FromSeconds(5));
+            await Task.Delay(100);
+
+            Assert.False(secondRan);
+            Assert.False(second.IsCompleted);
+            Assert.Null(InstallGate.Holder);
+
+            InstallGate.Open();
+            await Task.WhenAll(second, third).WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.True(secondRan);
+        }
+        finally
+        {
+            release.TrySetResult();
+            InstallGate.Open();
+        }
+    }
+
+    [Fact]
+    public void ClosingWithNothingUnderWayIsAtOnce()
+    {
+        try
+        {
+            Assert.True(InstallGate.CloseAsync().IsCompleted);
+        }
+        finally
+        {
+            InstallGate.Open();
+        }
+
+        Assert.False(InstallGate.IsClosing);
+        Assert.True(InstallGate.Run(InstallWork.Remove, "Next", () => true));
+    }
+
+    [Fact]
+    public async Task TheChangeUnderWayCanStillDoItsOwnSteps()
+    {
+        try
+        {
+            var closed = Task.CompletedTask;
+            var ran = await InstallGate.RunAsync(InstallWork.Remove, "Outer", async () =>
+            {
+                closed = InstallGate.CloseAsync();
+                var inner = await Task.Run(() => InstallGate.Run(InstallWork.Remove, "Inner", () => true));
+                return inner && await InstallGate.RunAsync(InstallWork.Disable, "Inner", () => Task.FromResult(true));
+            }).WaitAsync(TimeSpan.FromSeconds(5));
+
+            Assert.True(ran);
+            await closed.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+        finally
+        {
+            InstallGate.Open();
+        }
+    }
+
+    [Fact]
+    public async Task ACancelledChangeStopsWaitingWhileTheAppCloses()
+    {
+        using var cancel = new CancellationTokenSource();
+        try
+        {
+            _ = InstallGate.CloseAsync();
+            var parked = InstallGate.RunAsync(InstallWork.Install, "Parked", () => Task.CompletedTask, ct: cancel.Token);
+            Assert.False(parked.IsCompleted);
+
+            cancel.Cancel();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => parked.WaitAsync(TimeSpan.FromSeconds(5)));
+        }
+        finally
+        {
+            InstallGate.Open();
+        }
+    }
+
+    [Fact]
+    public async Task AThreadTheAppWouldWaitForGivesUpInsteadOfKeepingItOpen()
+    {
+        try
+        {
+            _ = InstallGate.CloseAsync();
+            var ran = false;
+
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+                ForegroundTask.Run(() => InstallGate.Run(InstallWork.Remove, "Late", () => ran = true)).WaitAsync(TimeSpan.FromSeconds(5)));
+
+            Assert.False(ran);
+        }
+        finally
+        {
+            InstallGate.Open();
+        }
+    }
+
     [Theory]
     [InlineData(HttpStatusCode.BadGateway, 0, 5)]
     [InlineData(HttpStatusCode.GatewayTimeout, 2, 30)]

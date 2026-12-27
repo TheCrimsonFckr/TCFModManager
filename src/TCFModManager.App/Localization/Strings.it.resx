@@ -13519,4 +13519,13 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="DataFile_Theme" xml:space="preserve">
     <value>Un tuo tema</value>
   </data>
+  <data name="Closing_Title" xml:space="preserve">
+    <value>Chiusura</value>
+  </data>
+  <data name="Closing_Then" xml:space="preserve">
+    <value>L'app si chiude appena finito.</value>
+  </data>
+  <data name="Closing_DownloadsKept" xml:space="preserve">
+    <value>Gli altri download restano per la prossima volta.</value>
+  </data>
 </root>

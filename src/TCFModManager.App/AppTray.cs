@@ -45,12 +45,23 @@ internal static class AppTray
     // Ends the app, whatever the tray setting says.
     public static void Quit(bool askAboutServer = true)
     {
+        if (InstallExit.IsFinishing) return;
+
         // Asked here, before shutting down: once Shutdown has begun the window can't stop to ask.
         if (!AppServices.BrokenModFinder.MayClose()) return;
         if (askAboutServer && (!UnsavedConfigEdits.AllowExit() || !ServerExitCheck.AllowExit())) return;
 
+        if (InstallExit.ClosesLater()) return;
+
         IsQuitting = true;
         AsksAboutServer = askAboutServer;
+        Application.Current.Shutdown();
+    }
+
+    // Ends the app with nothing left to ask or wait for.
+    public static void End()
+    {
+        MarkQuitting();
         Application.Current.Shutdown();
     }
 

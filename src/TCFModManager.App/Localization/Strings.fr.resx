@@ -13519,4 +13519,13 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="DataFile_Theme" xml:space="preserve">
     <value>Un de vos thèmes</value>
   </data>
+  <data name="Closing_Title" xml:space="preserve">
+    <value>Fermeture</value>
+  </data>
+  <data name="Closing_Then" xml:space="preserve">
+    <value>L'application se ferme dès que c'est terminé.</value>
+  </data>
+  <data name="Closing_DownloadsKept" xml:space="preserve">
+    <value>Vos autres téléchargements sont conservés pour la prochaine fois.</value>
+  </data>
 </root>

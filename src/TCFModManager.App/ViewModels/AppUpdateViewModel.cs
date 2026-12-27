@@ -325,6 +325,8 @@ public partial class AppUpdateViewModel : LocalizedViewModel
 
             await _installer.PrepareAsync(update, progress, _installCts.Token, retrying).ConfigureAwait(true);
 
+            await InstallExit.FinishAsync(waiting => InstallStatus = waiting, _installCts.Token);
+
             InstallStatus = Strings.AppUpdate_Restarting;
             if (WineHost.IsWine)
             {
@@ -371,6 +373,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
         finally
         {
             IsInstalling = false;
+            if (!AppTray.IsQuitting && !InstallExit.IsFinishing) InstallGate.Open();
         }
     }
 

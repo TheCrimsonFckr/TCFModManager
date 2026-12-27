@@ -4480,4 +4480,7 @@ internal static class Strings
     internal static string DataFile_Settings => LocalizationService.Get("DataFile_Settings");
     internal static string DataFile_Downloads => LocalizationService.Get("DataFile_Downloads");
     internal static string DataFile_Theme => LocalizationService.Get("DataFile_Theme");
+    internal static string Closing_Title => LocalizationService.Get("Closing_Title");
+    internal static string Closing_Then => LocalizationService.Get("Closing_Then");
+    internal static string Closing_DownloadsKept => LocalizationService.Get("Closing_DownloadsKept");
 }

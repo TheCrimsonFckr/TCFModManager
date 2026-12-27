@@ -89,7 +89,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
     // Every unfinished item but one installing, kept for the next start; the queue is paused on the way out.
     public void Remember()
     {
-        var kept = Items.Where(i => !i.IsFinished && i.Status != DownloadQueueItemStatus.Installing).ToList();
+        var kept = Items.Where(i => !i.IsFinished && (i.Status != DownloadQueueItemStatus.Installing || InstallGate.IsClosing)).ToList();
         if (kept.Count == 0)
         {
             _remembered.Clear();
