@@ -1,63 +1,87 @@
 namespace TCFModManager.Core.Services;
 
-// 
-// Turns the SemVer range strings sp-mod.com puts on mod versions (spt_version_constraint) into
-// something readable by someone who doesn't know what "^" and "~" mean - e.g. "^4.0.13 &lt;4.1.0"
-// becomes "4.0.13 - 4.0.x". Returns null for anything it can't parse, so callers can fall back to
+public enum SptRangeShape
+{
+    // Every version.
+    Any,
+
+    // From alone: one release, or a whole line ("4.0.x").
+    Only,
+
+    // From and everything after it.
+    AndLater,
+
+    // Everything after From, not From itself.
+    NewerThan,
+
+    // Everything up to and including To.
+    UpTo,
+
+    // From to To, both included.
+    Between,
+
+    // After From, not From itself, up to and including To.
+    AfterUpTo,
+}
+
+// One stretch of versions, for the app to put into words (RangeWording).
+public sealed record SptRangePart(SptRangeShape Shape, string? From = null, string? To = null);
+
+//
+// Turns the SemVer range strings sp-mod.com puts on mod versions (spt_version_constraint) into the
+// first and last releases they allow, for someone who doesn't know what "^" and "~" mean -
+// "^4.0.13 <4.1.0" is 4.0.13 to 4.0.x. Null for anything it can't parse, so callers can fall back to
 // showing the raw constraint.
-// 
+//
 public static class SptVersionRangeFormatter
 {
-    // 
-    // Formats <paramref name="constraint"/> as a plain version range. Null when the constraint is
-    // missing or has no clause this understands.
-    // 
-    public static string? Format(string? constraint) =>
-        SptVersionRange.TryParse(constraint, out var bounds) ? Format(bounds) : null;
+    public static IReadOnlyList<SptRangePart>? Read(string? constraint) =>
+        SptVersionRange.TryParse(constraint, out var bounds) ? Read(bounds) : null;
 
-    // Formats an already-parsed window, for callers that combined several constraints.
-    public static string Format(SptVersionBounds bounds)
+    // For callers that combined several constraints.
+    public static IReadOnlyList<SptRangePart> Read(SptVersionBounds bounds) =>
+        bounds.Alternatives is { } alternatives
+            ? [.. alternatives.SelectMany(Read).Distinct()]
+            : [Part(bounds)];
+
+    private static SptRangePart Part(SptVersionBounds bounds)
     {
-        if (bounds.Alternatives is { } alternatives) return string.Join(", ", alternatives.Select(Format).Distinct());
-
         var (min, minExclusive, maxExclusive, exact) = bounds;
 
         if (exact is not null && min == exact && maxExclusive == SptVersionRange.NextPatch(exact))
-            return $"{exact.Major}.{exact.Minor}.{exact.Build}";
+            return new(SptRangeShape.Only, $"{exact.Major}.{exact.Minor}.{exact.Build}");
 
-        if (min is null) return $"up to {DescribeUpperBound(maxExclusive!)}";
+        if (min is null) return new(SptRangeShape.UpTo, To: LastAllowed(maxExclusive!));
 
-        // A bare "*" parses to "0.0.0 and up", which reads better as "any version".
-        if (maxExclusive is null && !minExclusive && min == new Version(0, 0, 0, 0)) return "any version";
+        // A bare "*" parses to "0.0.0 and up", which is every version.
+        if (maxExclusive is null && !minExclusive && min == new Version(0, 0, 0, 0)) return new(SptRangeShape.Any);
 
         if (maxExclusive is null)
-            return minExclusive ? $"newer than {FormatVersion(min)}" : $"{FormatVersion(min)}+";
+            return new(minExclusive ? SptRangeShape.NewerThan : SptRangeShape.AndLater, FormatVersion(min));
 
-        var upper = DescribeUpperBound(maxExclusive);
+        var upper = LastAllowed(maxExclusive);
 
         // "4.0.0 - 4.0.x" is just "4.0.x", and "4.0.0 - 4.x" is just "4.x".
         if (!minExclusive && min.Build == 0)
         {
-            if (maxExclusive == SptVersionRange.NextMinor(min)) return upper;
-            if (min.Minor == 0 && maxExclusive == SptVersionRange.NextMajor(min)) return upper;
+            if (maxExclusive == SptVersionRange.NextMinor(min)) return new(SptRangeShape.Only, upper);
+            if (min.Minor == 0 && maxExclusive == SptVersionRange.NextMajor(min)) return new(SptRangeShape.Only, upper);
         }
 
-        return minExclusive ? $"after {FormatVersion(min)}, up to {upper}" : $"{FormatVersion(min)} - {upper}";
+        return new(minExclusive ? SptRangeShape.AfterUpTo : SptRangeShape.Between, FormatVersion(min), upper);
     }
 
-    // Renders an exclusive upper bound as the highest release it actually allows -
-    // "&lt;4.1.0" becomes "4.0.x", "&lt;4.0.14" becomes "4.0.13", "&lt;5.0.0" becomes "4.x".
-    private static string DescribeUpperBound(Version maxExclusive)
+    // The highest release an exclusive upper bound still allows - "<4.1.0" is "4.0.x", "<4.0.14" is
+    // "4.0.13", "<5.0.0" is "4.x", "<1.2.0.5" is "1.2.0.4".
+    private static string LastAllowed(Version maxExclusive) => maxExclusive switch
     {
-        if (maxExclusive.Revision == 0)
-        {
-            if (maxExclusive.Build > 0) return $"{maxExclusive.Major}.{maxExclusive.Minor}.{maxExclusive.Build - 1}";
-            if (maxExclusive.Minor > 0) return $"{maxExclusive.Major}.{maxExclusive.Minor - 1}.x";
-            if (maxExclusive.Major > 0) return $"{maxExclusive.Major - 1}.x";
-        }
-
-        return $"below {FormatVersion(maxExclusive)}";
-    }
+        { Revision: > 1 } => $"{maxExclusive.Major}.{maxExclusive.Minor}.{maxExclusive.Build}.{maxExclusive.Revision - 1}",
+        { Revision: 1 } => $"{maxExclusive.Major}.{maxExclusive.Minor}.{maxExclusive.Build}",
+        { Build: > 0 } => $"{maxExclusive.Major}.{maxExclusive.Minor}.{maxExclusive.Build - 1}",
+        { Minor: > 0 } => $"{maxExclusive.Major}.{maxExclusive.Minor - 1}.x",
+        { Major: > 0 } => $"{maxExclusive.Major - 1}.x",
+        _ => "0.0.0",
+    };
 
     private static string FormatVersion(Version v) =>
         v.Build > 0 ? $"{v.Major}.{v.Minor}.{v.Build}" : $"{v.Major}.{v.Minor}";

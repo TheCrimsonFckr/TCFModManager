@@ -37,6 +37,8 @@ public static class ApiProblems
 
         DownloadHttpException download => DownloadProblems.Failed(download),
 
+        DownloadBrokenException broken => DownloadProblems.Broken(broken),
+
         HttpRequestException => string.Format(CultureInfo.CurrentCulture, Strings.Api_NetworkErrorFormat, ex.Message),
 
         _ => string.Format(CultureInfo.CurrentCulture, Strings.Api_UnreachableFormat, ex.Message),

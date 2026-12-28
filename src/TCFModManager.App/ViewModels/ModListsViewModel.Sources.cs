@@ -383,7 +383,7 @@ public partial class ModListsViewModel
 
         if (!read.Succeeded)
         {
-            StatusMessage = Text(Strings.ModLists_ImportReadFailedFormat, read.Error);
+            StatusMessage = Text(Strings.ModLists_ImportReadFailedFormat, ModListProblems.Reason(read.Failure));
             return;
         }
 

@@ -13564,4 +13564,61 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Closing_DownloadsKept" xml:space="preserve">
     <value>Gli altri download restano per la prossima volta.</value>
   </data>
+  <data name="Range_Any" xml:space="preserve">
+    <value>qualsiasi versione</value>
+  </data>
+  <data name="Range_UpToFormat" xml:space="preserve">
+    <value>fino a {0}</value>
+  </data>
+  <data name="Range_NewerThanFormat" xml:space="preserve">
+    <value>più recente di {0}</value>
+  </data>
+  <data name="Range_BetweenFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Range_AfterUpToFormat" xml:space="preserve">
+    <value>dopo {0}, fino a {1}</value>
+  </data>
+  <data name="Move_NoDestination" xml:space="preserve">
+    <value>l'app non è riuscita a capire dove spostarla</value>
+  </data>
+  <data name="Move_DestinationTakenFormat" xml:space="preserve">
+    <value>c'è già qualcosa in {0} - rimuovilo o rinominalo prima</value>
+  </data>
+  <data name="Move_ChangedSince" xml:space="preserve">
+    <value>nel frattempo è cambiata sul disco, quindi non è stata ripristinata</value>
+  </data>
+  <data name="ModListFile_Empty" xml:space="preserve">
+    <value>il file è vuoto</value>
+  </data>
+  <data name="ModListFile_NotReadableFormat" xml:space="preserve">
+    <value>non è un file di lista mod leggibile ({0})</value>
+  </data>
+  <data name="ModListFile_NoList" xml:space="preserve">
+    <value>non contiene una lista di mod</value>
+  </data>
+  <data name="ModListFile_NewerVersionFormat" xml:space="preserve">
+    <value>è stato scritto da una versione più recente di questa app (formato {0}, questa legge {1})</value>
+  </data>
+  <data name="ModListFile_NoId" xml:space="preserve">
+    <value>la lista non ha un ID</value>
+  </data>
+  <data name="ModListFile_NoName" xml:space="preserve">
+    <value>la lista non ha un nome</value>
+  </data>
+  <data name="ModListFile_CouldNotOpenFormat" xml:space="preserve">
+    <value>non è stato possibile aprirlo ({0})</value>
+  </data>
+  <data name="Configs_FaultEmpty" xml:space="preserve">
+    <value>Il file è vuoto.</value>
+  </data>
+  <data name="Configs_FaultAtFormat" xml:space="preserve">
+    <value>Riga {0}, posizione {1}: {2}</value>
+  </data>
+  <data name="Downloads_StalledFormat" xml:space="preserve">
+    <value>Il download si è fermato: non è arrivato nulla per {0:0} secondi. Riprova.</value>
+  </data>
+  <data name="Downloads_OnlyPartSent" xml:space="preserve">
+    <value>Il server ha inviato solo una parte del file. Riprova.</value>
+  </data>
 </root>

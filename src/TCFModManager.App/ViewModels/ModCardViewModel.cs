@@ -321,7 +321,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
             var perLine = selectedLines
                 .Select(line => SptVersionRange.UnionForLine(constraints, line.Major, line.Minor))
                 .Where(bounds => bounds is not null)
-                .Select(bounds => SptVersionRangeFormatter.Format(bounds!.Value))
+                .Select(bounds => RangeWording.InWords(bounds!.Value))
                 .Distinct()
                 .ToList();
 
@@ -331,7 +331,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
 
         if (string.IsNullOrWhiteSpace(pickedConstraint)) return Strings.Browse_SptVersionUnknown;
 
-        return Text(format, SptVersionRangeFormatter.Format(pickedConstraint) ?? pickedConstraint);
+        return Text(format, RangeWording.InWords(pickedConstraint) ?? pickedConstraint);
     }
 
     private static string BuildTooltip(
@@ -359,7 +359,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
         }
         else
         {
-            var range = SptVersionRangeFormatter.Format(shown.SptVersionConstraint);
+            var range = RangeWording.InWords(shown.SptVersionConstraint);
             lines.Add(range is null
                 ? Text(Strings.Browse_TooltipNoRequirementFormat, shown.Version)
                 : Text(Strings.Browse_TooltipNeedsFormat, shown.Version, range));
@@ -371,7 +371,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
 
         if (isOlder && newest is not null)
         {
-            var newestRange = SptVersionRangeFormatter.Format(newest.SptVersionConstraint) ?? newest.SptVersionConstraint;
+            var newestRange = RangeWording.InWords(newest.SptVersionConstraint) ?? newest.SptVersionConstraint;
             lines.Add(Text(
                 Strings.Browse_TooltipShowingOlderFormat, newest.Version, newestRange));
         }

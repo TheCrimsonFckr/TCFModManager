@@ -216,7 +216,7 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
     public string? SptFitNote => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (HasSptPills ? null : SptFitLine);
 
     public string? SptFitLine => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (SptFit is { Fits: true } fit
-        ? Text(Strings.Card_SptFitsFormat, SptVersionRangeFormatter.Format(fit.ForConstraint) ?? InstalledSptVersion)
+        ? Text(Strings.Card_SptFitsFormat, RangeWording.InWords(fit.ForConstraint) ?? InstalledSptVersion)
         : null);
 
     //
@@ -233,7 +233,7 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
             if (SptFit is { Fits: false } fit && !IsSptWarningDismissed && !(RefusedBySpt && fit.Source == SptFitSource.Files))
             {
                 parts.Add(fit.ForConstraint is { } range
-                    ? Text(Strings.Installed_SptNotForFormat, SptVersionRangeFormatter.Format(range) ?? range, InstalledSptVersion)
+                    ? Text(Strings.Installed_SptNotForFormat, RangeWording.InWords(range) ?? range, InstalledSptVersion)
                     : Text(Strings.Installed_SptNotForPlainFormat, InstalledSptVersion));
 
                 parts.Add(fit.FittingVersion is not { } fitting
@@ -244,7 +244,7 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
             }
 
             if (SptFit is { DeclaredDisagrees: true, DeclaredConstraint: { } declared })
-                parts.Add(Text(Strings.Installed_SptDeclaredDisagreesFormat, SptVersionRangeFormatter.Format(declared) ?? declared));
+                parts.Add(Text(Strings.Installed_SptDeclaredDisagreesFormat, RangeWording.InWords(declared) ?? declared));
 
             if (IsFikaIncompatible && !IsSptWarningDismissed) parts.Add(Text(Strings.Installed_FikaIncompatibleFormat, InstalledVersion));
 

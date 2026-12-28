@@ -70,8 +70,8 @@ public class SptVersionRangeTests
         // Task Search ships "4.0.*" and "~4.1" releases; each line describes itself.
         string[] constraints = ["4.0.*", "~4.1"];
 
-        Assert.Equal("4.0.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 4, 0)!.Value));
-        Assert.Equal("4.1.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 4, 1)!.Value));
+        Assert.Equal("4.0.x", RangeText.Of(SptVersionRange.UnionForLine(constraints, 4, 0)!.Value));
+        Assert.Equal("4.1.x", RangeText.Of(SptVersionRange.UnionForLine(constraints, 4, 1)!.Value));
     }
 
     [Fact]
@@ -93,7 +93,7 @@ public class SptVersionRangeTests
         var union = SptVersionRange.UnionForLine(constraints, 4, 0);
 
         Assert.NotNull(union);
-        Assert.Equal("4.0.x", SptVersionRangeFormatter.Format(union.Value));
+        Assert.Equal("4.0.x", RangeText.Of(union.Value));
     }
 
     [Fact]
@@ -170,9 +170,9 @@ public class SptVersionRangeTests
     {
         string[] constraints = ["~4.0.13 || ~5.0.0"];
 
-        Assert.Equal("4.0.13 - 4.0.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 4, 0)!.Value));
+        Assert.Equal("4.0.13 - 4.0.x", RangeText.Of(SptVersionRange.UnionForLine(constraints, 4, 0)!.Value));
         Assert.Null(SptVersionRange.UnionForLine(constraints, 4, 1));
-        Assert.Equal("5.0.x", SptVersionRangeFormatter.Format(SptVersionRange.UnionForLine(constraints, 5, 0)!.Value));
+        Assert.Equal("5.0.x", RangeText.Of(SptVersionRange.UnionForLine(constraints, 5, 0)!.Value));
     }
 
     [Fact]

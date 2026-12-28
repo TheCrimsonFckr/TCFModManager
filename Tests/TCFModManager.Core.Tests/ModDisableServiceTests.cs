@@ -123,7 +123,9 @@ public class ModDisableServiceTests : IDisposable
         var outcome = ModDisableService.Apply([Scanned(live, "SomeMod", false)], disable: true);
 
         Assert.Empty(outcome.Moved);
-        Assert.Equal("SomeMod", Assert.Single(outcome.Failed).ModName);
+        Assert.Equal(
+            new ModDisableFailure("SomeMod", ModMoveProblem.DestinationTaken, Path: DisabledModPaths.Counterpart(live)),
+            Assert.Single(outcome.Failed));
         Assert.True(Directory.Exists(live));
     }
 
@@ -190,7 +192,7 @@ public class ModDisableServiceTests : IDisposable
         var reverted = ModDisableService.Revert(outcome.Moved);
 
         Assert.Empty(reverted.Moved);
-        Assert.Single(reverted.Failed);
+        Assert.Equal(new ModDisableFailure("SomeMod", ModMoveProblem.ChangedSince), Assert.Single(reverted.Failed));
     }
 
     [Fact]

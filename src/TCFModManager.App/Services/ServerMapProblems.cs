@@ -116,7 +116,7 @@ public static class ServerMapProblems
 
         ServerMapProblem.LanOnly => Strings.ServerMap_LanOnly,
 
-        ServerMapProblem.ListUnreadable => Format(Strings.ServerMap_ListUnreadableFormat, result.ParseError),
+        ServerMapProblem.ListUnreadable => Format(Strings.ServerMap_ListUnreadableFormat, ModListProblems.Reason(result.ListFailure)),
 
         ServerMapProblem.TooLarge => Strings.ServerMap_ListTooLarge,
 

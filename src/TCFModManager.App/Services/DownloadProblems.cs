@@ -35,6 +35,10 @@ public static class DownloadProblems
         return Text(spMod ? spModFormat : hostFormat, (int)status, host);
     }
 
+    public static string Broken(DownloadBrokenException problem) => problem.Kind == DownloadBreak.Stalled
+        ? Text(Strings.Downloads_StalledFormat, problem.Idle?.TotalSeconds ?? 0)
+        : Strings.Downloads_OnlyPartSent;
+
     // Null once the wait is over: the line goes back to what the download was doing.
     public static string? Waiting(DownloadRetry retry)
     {

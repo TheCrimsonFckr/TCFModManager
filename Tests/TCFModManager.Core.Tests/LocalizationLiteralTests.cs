@@ -165,12 +165,96 @@ public class LocalizationLiteralTests
     }
 
     //
+    // Core has no words for the user at all (OPEN-103 S19): it reports a kind and the values behind
+    // it, and the app writes the sentence. The files here hold words of another kind.
+    //
+    private static readonly Dictionary<string, string> CoreFilesWithWords = new()
+    {
+        ["AppLog.cs"] = "the log",
+        ["AppUpdateInstaller.cs"] = "the updater script and the log it writes",
+        ["BepInExConfigFile.cs"] = "matched in BepInEx's own config comments",
+        ["CrashSigns.cs"] = "matched in Windows' event text",
+        ["FikaMessages.cs"] = "matched in Fika's own messages",
+        ["LinuxShortcut.cs"] = "a shell script; its sentences are handed in by the app",
+        ["LogDiagnoser.cs"] = "matched in SPT's and BepInEx's logs",
+        ["LogFiles.cs"] = "matched in SPT's log",
+        ["ModLoadShares.cs"] = "matched in SPT's log",
+        ["ProblemLog.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
+        ["ProblemReport.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
+        ["SpModListImport.cs"] = "matched in sp-mod's page",
+    };
+
+    private static readonly (string File, string Literal, string Why)[] CoreNotProse =
+    [
+        ("DownloadHttpException.cs", "Response status code does not indicate success: {(int)response.StatusCode}.",
+            ".NET's own wording, for the log; the app words the status"),
+        ("MachineRegistry.cs", "Unnamed machine",
+            "sent by the server for a report with no name, which this app never sends"),
+        ("ModConfigOptionsStore.cs", "[svm] server value modifier", "a mod's folder name"),
+        ("ModListFile.cs", "mod list", "a file name, for a list whose name has no usable characters"),
+        ("SelfMod.cs", "TCF Mod Manager", "this app's name"),
+        ("WineHost.cs", "Wine {version} on {host}", "product names, for the log and problem reports"),
+    ];
+
+    private static readonly Regex Word = new(@"(?:^|\s)[A-Za-z']{2,}(?=[\s.,:!?)]|$)", RegexOptions.Compiled);
+
+    // Text that never reaches a sentence: log calls, a thrown exception's own message, and patterns.
+    private static readonly Regex CoreExempt = new(@"\bAppLog\.\w+\s*\(|\bthrow new\b|\bRegex\b|\bGeneratedRegex\b", RegexOptions.Compiled);
+
+    [Fact]
+    public void No_core_literal_holds_a_sentence()
+    {
+        var found = new List<string>();
+
+        foreach (var file in AppSource.CoreFiles())
+        {
+            var name = Path.GetFileName(file);
+            if (CoreFilesWithWords.ContainsKey(name)) continue;
+
+            var lines = File.ReadAllLines(file);
+
+            for (var i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].TrimStart().StartsWith("//") || StatementMatches(lines, i, CoreExempt)) continue;
+
+                foreach (Match m in CSharpLiteral.Matches(lines[i]))
+                {
+                    var value = m.Groups[1].Value;
+
+                    if (Word.Matches(value).Count < 2) continue;
+                    if (CoreNotProse.Any(e => e.File == name && e.Literal == value)) continue;
+
+                    found.Add($"{name}:{i + 1}  \"{value}\"");
+                }
+            }
+        }
+
+        Assert.True(
+            found.Count == 0,
+            "English sitting in Core - report a kind and its values, and word it in the app:"
+            + Environment.NewLine + string.Join(Environment.NewLine, found));
+    }
+
+    [Fact]
+    public void Every_allowed_core_file_and_literal_is_still_there()
+    {
+        var sources = AppSource.CoreFiles()
+            .GroupBy(p => Path.GetFileName(p)!, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => string.Concat(g.Select(File.ReadAllText)), StringComparer.Ordinal);
+
+        Assert.Empty(CoreFilesWithWords.Keys.Where(f => !sources.ContainsKey(f)));
+        Assert.Empty(CoreNotProse.Where(e => !sources.TryGetValue(e.File, out var text) || !text.Contains(e.Literal, StringComparison.Ordinal)));
+    }
+
+    //
     // A log call's text is often several concatenated literals over several lines, and only the
     // first line carries the AppLog. part. Walking back to the start of the statement is what makes
     // the exclusion hold for the rest of them - it has to match AppLog as a CALL rather than as a
     // word, or "AppLog.CurrentFile" sitting in an argument excuses a line it should not.
     //
-    private static bool InLogCall(string[] lines, int index)
+    private static bool InLogCall(string[] lines, int index) => StatementMatches(lines, index, LogCall);
+
+    private static bool StatementMatches(string[] lines, int index, Regex call)
     {
         var start = index;
 
@@ -186,7 +270,7 @@ public class LocalizationLiteralTests
 
         for (var i = start; i <= index; i++)
         {
-            if (LogCall.IsMatch(lines[i])) return true;
+            if (call.IsMatch(lines[i])) return true;
         }
 
         return false;

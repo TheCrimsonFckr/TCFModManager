@@ -49,5 +49,17 @@ public static class ModListProblems
         _ => Strings.ModList_ReasonNoListing,
     };
 
+    // Why a list file, or the list a server sent, couldn't be read.
+    public static string Reason(ModListFileFailure? failure) => failure?.Problem switch
+    {
+        ModListFileProblem.Empty => Strings.ModListFile_Empty,
+        ModListFileProblem.NotReadable => Text(Strings.ModListFile_NotReadableFormat, failure.Detail),
+        ModListFileProblem.NewerVersion => Text(Strings.ModListFile_NewerVersionFormat, failure.SchemaVersion, ModListFile.SchemaVersion),
+        ModListFileProblem.NoId => Strings.ModListFile_NoId,
+        ModListFileProblem.NoName => Strings.ModListFile_NoName,
+        ModListFileProblem.CouldNotOpen => Text(Strings.ModListFile_CouldNotOpenFormat, failure.Detail),
+        _ => Strings.ModListFile_NoList,
+    };
+
     private static string Text(string format, params object?[] values) => LocalizationService.Text(format, values);
 }

@@ -254,6 +254,18 @@ public class SpModApiClientTests
         Assert.Equal("Resource not found.", exception.Message);
     }
 
+    [Theory]
+    [InlineData("<html>Bad gateway</html>")]
+    [InlineData("""{"success":false}""")]
+    public async Task AFailureWithNoMessageOfItsOwnIsNamedByItsStatusAlone(string body)
+    {
+        using var client = CreateClient(new FakeHttpMessageHandler(HttpStatusCode.BadGateway, body));
+
+        var exception = await Assert.ThrowsAsync<SpModApiException>(() => client.GetModAsync("1"));
+
+        Assert.Equal("HTTP 502", exception.Message);
+    }
+
     // ---- Fixtures, captured from live https://sp-mod.com responses on 2026-08-13 -----------------
 
     private const string ModsListFixture = """

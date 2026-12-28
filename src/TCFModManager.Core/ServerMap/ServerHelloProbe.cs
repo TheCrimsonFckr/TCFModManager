@@ -1,3 +1,5 @@
+using TCFModManager.Core.Services;
+
 namespace TCFModManager.Core.ServerMap;
 
 //
@@ -36,7 +38,7 @@ public enum ServerMapProblem
     //
     NoList,
 
-    // /list only: a list came back and could not be read. Carries ParseError, which names why.
+    // /list only: a list came back and could not be read. Carries ListFailure, which says why.
     ListUnreadable,
 
     //
@@ -114,7 +116,7 @@ public sealed record ServerMapListResult
     public ServerMapProblem Problem { get; init; }
 
     // Why the list would not parse, in ModListFile's own words. Set only for ListUnreadable.
-    public string? ParseError { get; init; }
+    public ModListFileFailure? ListFailure { get; init; }
 
     public int? StatusCode { get; init; }
 

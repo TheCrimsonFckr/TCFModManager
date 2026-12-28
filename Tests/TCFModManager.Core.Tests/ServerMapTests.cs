@@ -498,20 +498,20 @@ public class ServerMapListTests
         Assert.Equal(404, result.StatusCode);
     }
 
-    // A list this build cannot read is named as such, in the parser's own words, rather than coming
-    // back as a bare failure the user cannot act on.
+    // A list this build cannot read says why, rather than coming back as a bare failure the user
+    // cannot act on.
     [Theory]
-    [InlineData("")]
-    [InlineData("not json")]
-    [InlineData("""{ "schemaVersion": 1, "app": "x" }""")]
-    [InlineData("""{ "schemaVersion": 99, "list": { "id": "0f8fad5b-d9cb-469f-a165-70867728950e", "name": "x" } }""")]
-    public async Task AListThatWillNotParseSaysWhy(string body)
+    [InlineData("", ModListFileProblem.Empty)]
+    [InlineData("not json", ModListFileProblem.NotReadable)]
+    [InlineData("""{ "schemaVersion": 1, "app": "x" }""", ModListFileProblem.NoList)]
+    [InlineData("""{ "SchemaVersion": 99, "List": { "Id": "0f8fad5b-d9cb-469f-a165-70867728950e", "Name": "x", "CreatedAt": "2026-12-01T00:00:00Z" } }""", ModListFileProblem.NewerVersion)]
+    public async Task AListThatWillNotParseSaysWhy(string body, ModListFileProblem expected)
     {
         var result = await Fetch(HttpStatusCode.OK, body);
 
         Assert.False(result.Found);
         Assert.Equal(ServerMapProblem.ListUnreadable, result.Problem);
-        Assert.False(string.IsNullOrWhiteSpace(result.ParseError));
+        Assert.Equal(expected, result.ListFailure!.Problem);
     }
 
     [Fact]

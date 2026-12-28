@@ -29,12 +29,37 @@ public sealed class ModListDocument
     public ModList? List { get; set; }
 }
 
+// Why a mod list file couldn't be read.
+public enum ModListFileProblem
+{
+    Empty,
+
+    // Not the JSON a list is written in. Detail is the parser's message.
+    NotReadable,
+
+    // Readable, but there is no list in it.
+    NoList,
+
+    // Written by a newer version of this app. SchemaVersion is the file's.
+    NewerVersion,
+
+    NoId,
+    NoName,
+
+    // Detail is the operating system's message.
+    CouldNotOpen,
+}
+
+// What is known about a file that couldn't be read. Worded by the app's ModListProblems.
+public sealed record ModListFileFailure(ModListFileProblem Problem, string? Detail = null, int? SchemaVersion = null);
+
 // A parsed file: the list, or why it couldn't be read. Never throws at the caller.
-public sealed record ModListImport(ModList? List, string? Error)
+public sealed record ModListImport(ModList? List, ModListFileFailure? Failure)
 {
     public bool Succeeded => List is not null;
 
-    public static ModListImport Failed(string error) => new(null, error);
+    public static ModListImport Failed(ModListFileProblem problem, string? detail = null, int? schemaVersion = null) =>
+        new(null, new ModListFileFailure(problem, detail, schemaVersion));
 }
 
 //
@@ -195,7 +220,7 @@ public static class ModListFile
     public static ModListImport Read(string json, string? fallbackSource = null,
         ModListOrigin origin = ModListOrigin.Imported)
     {
-        if (string.IsNullOrWhiteSpace(json)) return ModListImport.Failed("the file is empty");
+        if (string.IsNullOrWhiteSpace(json)) return ModListImport.Failed(ModListFileProblem.Empty);
 
         ModListDocument? document;
 
@@ -205,19 +230,16 @@ public static class ModListFile
         }
         catch (JsonException ex)
         {
-            return ModListImport.Failed($"it isn't a readable mod list file ({ex.Message})");
+            return ModListImport.Failed(ModListFileProblem.NotReadable, ex.Message);
         }
 
-        if (document?.List is not { } list) return ModListImport.Failed("it doesn't contain a mod list");
+        if (document?.List is not { } list) return ModListImport.Failed(ModListFileProblem.NoList);
 
         if (document.SchemaVersion > SchemaVersion)
-        {
-            return ModListImport.Failed(
-                $"it was written by a newer version of this app (format {document.SchemaVersion}, this one reads {SchemaVersion})");
-        }
+            return ModListImport.Failed(ModListFileProblem.NewerVersion, schemaVersion: document.SchemaVersion);
 
-        if (list.Id == Guid.Empty) return ModListImport.Failed("the list has no id");
-        if (string.IsNullOrWhiteSpace(list.Name)) return ModListImport.Failed("the list has no name");
+        if (list.Id == Guid.Empty) return ModListImport.Failed(ModListFileProblem.NoId);
+        if (string.IsNullOrWhiteSpace(list.Name)) return ModListImport.Failed(ModListFileProblem.NoName);
 
         var imported = new ModList
         {
@@ -296,11 +318,11 @@ public static class ModListFile
         }
         catch (IOException ex)
         {
-            return ModListImport.Failed($"it couldn't be opened ({ex.Message})");
+            return ModListImport.Failed(ModListFileProblem.CouldNotOpen, ex.Message);
         }
         catch (UnauthorizedAccessException ex)
         {
-            return ModListImport.Failed($"it couldn't be opened ({ex.Message})");
+            return ModListImport.Failed(ModListFileProblem.CouldNotOpen, ex.Message);
         }
     }
 

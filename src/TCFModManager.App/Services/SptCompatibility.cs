@@ -30,7 +30,7 @@ public static class SptCompatibility
             Strings.Install_IncompatibleLineFormat,
             name,
             version,
-            SptVersionRangeFormatter.Format(constraint) ?? constraint);
+            RangeWording.InWords(constraint) ?? constraint);
 
     //
     // Asks whether to install one version that doesn't support the installed SPT anyway. Nothing to

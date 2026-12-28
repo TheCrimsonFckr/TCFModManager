@@ -974,7 +974,7 @@ public sealed partial class BrokenModFinder : LocalizedViewModel
     };
 
     private static string Failures(IReadOnlyList<ModDisableFailure> failed) =>
-        string.Join(" ", failed.Select(f => T(Strings.Search_MoveFailedFormat, f.ModName, f.Reason)));
+        string.Join(" ", failed.Select(f => T(Strings.Search_MoveFailedFormat, f.ModName, ModMoveProblems.Reason(f))));
 
     private static string Sentences(params string?[] parts) => string.Join(" ", parts.Where(p => !string.IsNullOrEmpty(p)));
 }

@@ -259,8 +259,11 @@ public class ModDownloadServiceTests : IDisposable
             var server = new Server(_file) { Stall = true };
             using var service = new ModDownloadService(new HttpClient(server));
 
-            var failure = await Assert.ThrowsAsync<HttpIOException>(() => service.DownloadAsync("http://x/mod.zip", Part, resume: true));
+            var failure = await Assert.ThrowsAsync<DownloadBrokenException>(() => service.DownloadAsync("http://x/mod.zip", Part, resume: true));
             Assert.Equal(HttpRequestError.ResponseEnded, failure.HttpRequestError);
+            Assert.Equal(DownloadBreak.Stalled, failure.Kind);
+            Assert.Equal(TimeSpan.FromMilliseconds(300), failure.Idle);
+            Assert.Equal(DownloadRetryCause.Connection, DownloadRetryPolicy.Classify(failure, default));
         }
         finally
         {

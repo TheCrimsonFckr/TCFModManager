@@ -49,7 +49,7 @@ public sealed class SpModApiClient : IDisposable
     {
         var query = new QueryParametersShim(fields, include);
         return await GetSingleAsync<Mod>($"/api/v0/mod/{Uri.EscapeDataString(modId)}", query, ct).ConfigureAwait(false)
-               ?? throw new SpModApiException(HttpStatusCode.OK, null, "Mod response had no data.");
+               ?? throw NoData("mod");
     }
 
     public Task<PagedResult<ModVersion>> GetModVersionsAsync(string modId, ModVersionsQuery? query = null, CancellationToken ct = default) =>
@@ -73,7 +73,7 @@ public sealed class SpModApiClient : IDisposable
     {
         var query = new KeyValuePair<string, string?>[] { new("mods", mods), new("spt_version", sptVersion) };
         return await GetSingleAsync<ModUpdateCheckResult>("/api/v0/mods/updates", query, ct).ConfigureAwait(false)
-               ?? throw new SpModApiException(HttpStatusCode.OK, null, "Update check response had no data.");
+               ?? throw NoData("mods/updates");
     }
 
     // Resolves the dependency tree for one or more mod versions, keyed by "identifier:version".
@@ -165,7 +165,7 @@ public sealed class SpModApiClient : IDisposable
     private async Task<T> GetSingleRequiredAsync<T>(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
         var data = await GetSingleAsync<T>(path, query, ct).ConfigureAwait(false);
-        return data ?? throw new SpModApiException(HttpStatusCode.OK, null, $"Response for {path} had no data.");
+        return data ?? throw NoData(path);
     }
 
     private Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
@@ -180,19 +180,25 @@ public sealed class SpModApiClient : IDisposable
         if (response.IsSuccessStatusCode) return body;
 
         string? code = null;
-        string message = $"sp-mod.com request to {url} failed with status {(int)response.StatusCode}.";
+        string? message = null;
         try
         {
             var error = JsonSerializer.Deserialize<ApiErrorResponse>(body, SpModJson.Options);
             if (error is not null)
             {
                 code = error.Code;
-                if (!string.IsNullOrWhiteSpace(error.Message)) message = error.Message!;
+                if (!string.IsNullOrWhiteSpace(error.Message)) message = error.Message;
             }
         }
         catch (JsonException)
         {
-            // Not a well-formed error envelope; use the generic message.
+            // Not a well-formed error envelope; the status is all there is.
+        }
+
+        if (message is null)
+        {
+            message = StatusText(response.StatusCode);
+            AppLog.Warn("SpModApi", $"{url} failed: {message}");
         }
 
         if (response.StatusCode == HttpStatusCode.TooManyRequests)
@@ -203,6 +209,15 @@ public sealed class SpModApiClient : IDisposable
         }
 
         throw new SpModApiException(response.StatusCode, code, message);
+    }
+
+    // For an answer with no message of its own: the status, which reads the same in every language.
+    private static string StatusText(HttpStatusCode status) => $"HTTP {(int)status}";
+
+    private static SpModApiException NoData(string what)
+    {
+        AppLog.Warn("SpModApi", $"the answer for {what} had no data");
+        return new SpModApiException(HttpStatusCode.OK, null, StatusText(HttpStatusCode.OK));
     }
 
     private static string BuildUrl(string path, IEnumerable<KeyValuePair<string, string?>>? query)

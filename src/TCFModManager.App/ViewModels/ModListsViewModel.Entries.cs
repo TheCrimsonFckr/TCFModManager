@@ -385,7 +385,7 @@ public partial class ModListsViewModel
         var version = versions.FirstOrDefault(v => entry.VersionId is { } id && v.Id == id)
             ?? versions.FirstOrDefault(v => string.Equals(v.Version, entry.Version, StringComparison.OrdinalIgnoreCase));
 
-        var range = SptVersionRangeFormatter.Format(version?.SptVersionConstraint);
+        var range = RangeWording.InWords(version?.SptVersionConstraint);
         return range is null ? null : Text(Strings.ModLists_EntrySptBadgeFormat, range);
     }
 

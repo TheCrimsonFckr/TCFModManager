@@ -226,7 +226,7 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
             {
                 var status = (int)response.StatusCode;
                 response.Dispose();
-                throw new HttpIOException(HttpRequestError.ResponseEnded, $"the server sent part of the file when all of it was asked for ({status})");
+                throw new DownloadBrokenException(DownloadBreak.OnlyPartSent, $"the server sent part of the file when all of it was asked for ({status})");
             }
         }
 
@@ -300,8 +300,8 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             // Stalled, not cancelled: a failure that may not happen again, retried as one.
-            throw new HttpIOException(HttpRequestError.ResponseEnded,
-                $"nothing arrived for {IdleTimeout.TotalSeconds:F0} seconds ({totalRead:N0} bytes in)");
+            throw new DownloadBrokenException(DownloadBreak.Stalled,
+                $"nothing arrived for {IdleTimeout.TotalSeconds:F0} seconds ({totalRead:N0} bytes in)", IdleTimeout);
         }
 
         //

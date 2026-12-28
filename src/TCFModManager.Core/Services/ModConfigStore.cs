@@ -27,11 +27,20 @@ public enum ModConfigSaveOutcome
 // a byte order mark, so a save can put back exactly the same shape of file.
 public sealed record ModConfigDocument(string Text, DateTime LastWriteUtc, bool HasByteOrderMark);
 
+// What makes a config's text unfit to write: Empty, or where it stopped being JSON (counted from 1,
+// null when the parser didn't say) and the parser's message. Worded by the app's ConfigProblems.
+public sealed record ModConfigFault(bool IsEmpty, long? Line = null, long? Position = null, string? Detail = null)
+{
+    public static ModConfigFault Empty { get; } = new(IsEmpty: true);
+}
+
+// Error is the operating system's message, for a save it refused.
 public sealed record ModConfigSaveResult(
     ModConfigSaveOutcome Outcome,
-    ModConfigDocument? Saved,
-    string? BackupPath,
-    string? Error)
+    ModConfigDocument? Saved = null,
+    string? BackupPath = null,
+    string? Error = null,
+    ModConfigFault? Fault = null)
 {
     public bool Succeeded => Outcome == ModConfigSaveOutcome.Saved;
 }
@@ -97,19 +106,13 @@ public static class ModConfigStore
         DateTimeOffset timestamp,
         bool overwriteChangesOnDisk = false)
     {
-        if (ValidateFor(path, text) is { } invalid)
-            return new ModConfigSaveResult(ModConfigSaveOutcome.Invalid, null, null, invalid);
+        if (ValidateFor(path, text) is { } fault)
+            return new ModConfigSaveResult(ModConfigSaveOutcome.Invalid, Fault: fault);
 
         try
         {
             if (!overwriteChangesOnDisk && File.Exists(path) && File.GetLastWriteTimeUtc(path) != loaded.LastWriteUtc)
-            {
-                return new ModConfigSaveResult(
-                    ModConfigSaveOutcome.ChangedOnDisk,
-                    null,
-                    null,
-                    "This file has changed on disk since it was opened here.");
-            }
+                return new ModConfigSaveResult(ModConfigSaveOutcome.ChangedOnDisk);
 
             //
             // No copy, no write: the backup is what makes a save undoable, so a save that can't make one
@@ -194,24 +197,24 @@ public static class ModConfigStore
     // JSON5 allows unquoted keys and single-quoted strings, which no JSON reader here accepts, so a
     // check would refuse every file the mod itself reads happily.
     //
-    public static string? ValidateFor(string path, string text) =>
+    public static ModConfigFault? ValidateFor(string path, string text) =>
         Path.GetExtension(path).ToLowerInvariant() switch
         {
             ".cfg" => null,
-            ".json5" => string.IsNullOrWhiteSpace(text) ? "The file is empty." : null,
+            ".json5" => string.IsNullOrWhiteSpace(text) ? ModConfigFault.Empty : null,
             _ => ValidateJson(text),
         };
 
     //
-    // Null when the text parses as JSON, otherwise a message naming where it stopped making sense.
+    // Null when the text parses as JSON, otherwise where it stopped making sense.
     //
     // Comments and trailing commas are accepted, because a large share of SPT server mods ship
     // JSON5/JSONC configs full of both - rejecting a file the mod itself reads happily would be this
     // editor being wrong about the file rather than the file being wrong.
     //
-    public static string? ValidateJson(string text)
+    public static ModConfigFault? ValidateJson(string text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return "The file is empty.";
+        if (string.IsNullOrWhiteSpace(text)) return ModConfigFault.Empty;
 
         try
         {
@@ -223,11 +226,11 @@ public static class ModConfigStore
         }
         catch (JsonException ex)
         {
-            var message = Shorten(ex.Message);
-
-            return ex.LineNumber is { } line
-                ? $"Line {line + 1}, position {(ex.BytePositionInLine ?? 0) + 1}: {message}"
-                : message;
+            return new ModConfigFault(
+                IsEmpty: false,
+                ex.LineNumber + 1,
+                ex.LineNumber is null ? null : (ex.BytePositionInLine ?? 0) + 1,
+                Shorten(ex.Message));
         }
     }
 

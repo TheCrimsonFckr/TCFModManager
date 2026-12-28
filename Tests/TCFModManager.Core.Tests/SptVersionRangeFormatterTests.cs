@@ -22,6 +22,9 @@ public class SptVersionRangeFormatterTests
     [InlineData(">=3.9.0", "3.9+")]
     [InlineData(">3.8.0", "newer than 3.8")]
     [InlineData("<4.0.0", "up to 3.x")]
+    [InlineData(">3.8.0 <4.0.0", "after 3.8, up to 3.x")]
+    [InlineData("*", "any version")]
+    [InlineData("<1.2.0.5", "up to 1.2.0.4")]
     // Bare version is an exact match.
     [InlineData("3.9.0", "3.9.0")]
     [InlineData("4.0.13", "4.0.13")]
@@ -29,7 +32,7 @@ public class SptVersionRangeFormatterTests
     [InlineData("~5.0.0 || ~4.1.6", "4.1.6 - 4.1.x, 5.0.x")]
     [InlineData("5.0.* || ~5.0.0", "5.0.x")]
     public void Format_RendersConstraintAsPlainRange(string constraint, string expected) =>
-        Assert.Equal(expected, SptVersionRangeFormatter.Format(constraint));
+        Assert.Equal(expected, RangeText.Of(constraint));
 
     [Theory]
     [InlineData(null)]
@@ -38,13 +41,13 @@ public class SptVersionRangeFormatterTests
     [InlineData("not a version")]
     [InlineData("^")]
     public void Format_ReturnsNullForUnparsableInput(string? constraint) =>
-        Assert.Null(SptVersionRangeFormatter.Format(constraint));
+        Assert.Null(RangeText.Of(constraint));
 
     [Fact]
     public void Format_UpperBoundNeverClaimsAVersionTheConstraintExcludes()
     {
         // "^3.11.0 <4.0.0" must not render as "3.11+", which would imply SPT 4 support.
-        var formatted = SptVersionRangeFormatter.Format("^3.11.0 <4.0.0");
+        var formatted = RangeText.Of("^3.11.0 <4.0.0");
 
         Assert.NotNull(formatted);
         Assert.DoesNotContain("+", formatted);
@@ -60,7 +63,7 @@ public class SptVersionRangeFormatterTests
     {
         // The displayed range and the compatibility colour come from different code paths; this
         // pins them to the same answer at the boundaries.
-        Assert.NotNull(SptVersionRangeFormatter.Format(constraint));
+        Assert.NotNull(RangeText.Of(constraint));
         Assert.Equal(satisfied, SptVersionMatcher.IsSatisfiedBy(constraint, version));
     }
 }

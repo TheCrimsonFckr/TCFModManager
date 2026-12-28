@@ -4495,4 +4495,23 @@ internal static class Strings
     internal static string Closing_Title => LocalizationService.Get("Closing_Title");
     internal static string Closing_Then => LocalizationService.Get("Closing_Then");
     internal static string Closing_DownloadsKept => LocalizationService.Get("Closing_DownloadsKept");
+    internal static string Range_Any => LocalizationService.Get("Range_Any");
+    internal static string Range_UpToFormat => LocalizationService.Get("Range_UpToFormat");
+    internal static string Range_NewerThanFormat => LocalizationService.Get("Range_NewerThanFormat");
+    internal static string Range_BetweenFormat => LocalizationService.Get("Range_BetweenFormat");
+    internal static string Range_AfterUpToFormat => LocalizationService.Get("Range_AfterUpToFormat");
+    internal static string Move_NoDestination => LocalizationService.Get("Move_NoDestination");
+    internal static string Move_DestinationTakenFormat => LocalizationService.Get("Move_DestinationTakenFormat");
+    internal static string Move_ChangedSince => LocalizationService.Get("Move_ChangedSince");
+    internal static string ModListFile_Empty => LocalizationService.Get("ModListFile_Empty");
+    internal static string ModListFile_NotReadableFormat => LocalizationService.Get("ModListFile_NotReadableFormat");
+    internal static string ModListFile_NoList => LocalizationService.Get("ModListFile_NoList");
+    internal static string ModListFile_NewerVersionFormat => LocalizationService.Get("ModListFile_NewerVersionFormat");
+    internal static string ModListFile_NoId => LocalizationService.Get("ModListFile_NoId");
+    internal static string ModListFile_NoName => LocalizationService.Get("ModListFile_NoName");
+    internal static string ModListFile_CouldNotOpenFormat => LocalizationService.Get("ModListFile_CouldNotOpenFormat");
+    internal static string Configs_FaultEmpty => LocalizationService.Get("Configs_FaultEmpty");
+    internal static string Configs_FaultAtFormat => LocalizationService.Get("Configs_FaultAtFormat");
+    internal static string Downloads_StalledFormat => LocalizationService.Get("Downloads_StalledFormat");
+    internal static string Downloads_OnlyPartSent => LocalizationService.Get("Downloads_OnlyPartSent");
 }

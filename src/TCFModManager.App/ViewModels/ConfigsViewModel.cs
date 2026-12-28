@@ -632,7 +632,7 @@ public sealed partial class ConfigsViewModel : LocalizedViewModel
                 break;
 
             case ModConfigSaveOutcome.Invalid:
-                EditorError = result.Error;
+                EditorError = ConfigProblems.Describe(result.Fault!);
                 break;
 
             case ModConfigSaveOutcome.ChangedOnDisk:

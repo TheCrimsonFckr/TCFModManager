@@ -14127,4 +14127,61 @@
   <data name="Closing_DownloadsKept" xml:space="preserve">
     <value>Остальные загрузки сохранятся до следующего запуска.</value>
   </data>
+  <data name="Range_Any" xml:space="preserve">
+    <value>любая версия</value>
+  </data>
+  <data name="Range_UpToFormat" xml:space="preserve">
+    <value>до {0}</value>
+  </data>
+  <data name="Range_NewerThanFormat" xml:space="preserve">
+    <value>новее {0}</value>
+  </data>
+  <data name="Range_BetweenFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Range_AfterUpToFormat" xml:space="preserve">
+    <value>после {0}, до {1}</value>
+  </data>
+  <data name="Move_NoDestination" xml:space="preserve">
+    <value>приложение не смогло определить, куда переместить</value>
+  </data>
+  <data name="Move_DestinationTakenFormat" xml:space="preserve">
+    <value>в {0} уже что-то есть - сначала удалите или переименуйте это</value>
+  </data>
+  <data name="Move_ChangedSince" xml:space="preserve">
+    <value>с тех пор файлы на диске изменились, поэтому ничего не возвращено</value>
+  </data>
+  <data name="ModListFile_Empty" xml:space="preserve">
+    <value>файл пуст</value>
+  </data>
+  <data name="ModListFile_NotReadableFormat" xml:space="preserve">
+    <value>это не читаемый файл списка модов ({0})</value>
+  </data>
+  <data name="ModListFile_NoList" xml:space="preserve">
+    <value>в нём нет списка модов</value>
+  </data>
+  <data name="ModListFile_NewerVersionFormat" xml:space="preserve">
+    <value>он создан более новой версией этого приложения (формат {0}, эта читает {1})</value>
+  </data>
+  <data name="ModListFile_NoId" xml:space="preserve">
+    <value>у списка нет идентификатора</value>
+  </data>
+  <data name="ModListFile_NoName" xml:space="preserve">
+    <value>у списка нет названия</value>
+  </data>
+  <data name="ModListFile_CouldNotOpenFormat" xml:space="preserve">
+    <value>его не удалось открыть ({0})</value>
+  </data>
+  <data name="Configs_FaultEmpty" xml:space="preserve">
+    <value>Файл пуст.</value>
+  </data>
+  <data name="Configs_FaultAtFormat" xml:space="preserve">
+    <value>Строка {0}, позиция {1}: {2}</value>
+  </data>
+  <data name="Downloads_StalledFormat" xml:space="preserve">
+    <value>Загрузка остановилась: ничего не поступало {0:0} сек. Попробуйте ещё раз.</value>
+  </data>
+  <data name="Downloads_OnlyPartSent" xml:space="preserve">
+    <value>Сервер отправил только часть файла. Попробуйте ещё раз.</value>
+  </data>
 </root>

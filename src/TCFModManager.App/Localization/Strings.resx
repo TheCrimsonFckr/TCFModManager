@@ -2214,7 +2214,7 @@ Expected it here? Check the address, and that the list reached the server's conf
   </data>
   <data name="ServerMap_ListUnreadableFormat" xml:space="preserve">
     <value>The server sent a list this app couldn't read - {0}.</value>
-    <comment>{0} is a parse error, which is not translated.</comment>
+    <comment>{0} is one of the ModListFile sentences, such as ModListFile_Empty.</comment>
   </data>
   <data name="ServerMap_ListFetchDropped" xml:space="preserve">
     <value>The server answered the first time and then stopped, so the list wasn't fetched.</value>
@@ -14502,7 +14502,7 @@ The profiles are copied first, and every mod is turned back on at the end. Don't
   </data>
   <data name="Search_MoveFailedFormat" xml:space="preserve">
     <value>{0} couldn't be moved: {1}.</value>
-    <comment>A mod folder the search couldn't move. {0}: the mod; {1}: why, in English.</comment>
+    <comment>A mod folder the search couldn't move. {0}: the mod; {1}: why, one of the Move sentences or the operating system's reason.</comment>
   </data>
   <data name="Search_InterruptedWhere" xml:space="preserve">
     <value>Diagnose logs turns them back on.</value>
@@ -16534,5 +16534,81 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   <data name="Closing_DownloadsKept" xml:space="preserve">
     <value>Your other downloads are kept for next time.</value>
     <comment>Last line of the same window, when the download queue has more in it.</comment>
+  </data>
+  <data name="Range_Any" xml:space="preserve">
+    <value>any version</value>
+    <comment>Where a version range would go, when every version is allowed. Follows words such as "For SPT".</comment>
+  </data>
+  <data name="Range_UpToFormat" xml:space="preserve">
+    <value>up to {0}</value>
+    <comment>A version range, used inside a sentence such as "For SPT up to 3.x". {0} is the last version allowed.</comment>
+  </data>
+  <data name="Range_NewerThanFormat" xml:space="preserve">
+    <value>newer than {0}</value>
+    <comment>A version range, used inside a sentence. {0} is a version that isn't allowed itself.</comment>
+  </data>
+  <data name="Range_BetweenFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+    <comment>A version range, used inside a sentence. {0} is the first version allowed and {1} the last.</comment>
+  </data>
+  <data name="Range_AfterUpToFormat" xml:space="preserve">
+    <value>after {0}, up to {1}</value>
+    <comment>A version range, used inside a sentence. {0} isn't allowed itself, {1} is the last version allowed.</comment>
+  </data>
+  <data name="Move_NoDestination" xml:space="preserve">
+    <value>the app couldn't work out where to move it to</value>
+    <comment>Why a mod couldn't be disabled, enabled or put back. Ends a sentence such as Installed_MoveFailedNamedFormat.</comment>
+  </data>
+  <data name="Move_DestinationTakenFormat" xml:space="preserve">
+    <value>something is already at {0} - remove or rename it first</value>
+    <comment>As Move_NoDestination. {0} is a full path.</comment>
+  </data>
+  <data name="Move_ChangedSince" xml:space="preserve">
+    <value>it has changed on disk since, so it wasn't put back</value>
+    <comment>As Move_NoDestination, when Undo leaves a mod alone.</comment>
+  </data>
+  <data name="ModListFile_Empty" xml:space="preserve">
+    <value>the file is empty</value>
+    <comment>Why a mod list couldn't be read. Ends ModLists_ImportReadFailedFormat and ServerMap_ListUnreadableFormat.</comment>
+  </data>
+  <data name="ModListFile_NotReadableFormat" xml:space="preserve">
+    <value>it isn't a readable mod list file ({0})</value>
+    <comment>As ModListFile_Empty. {0} is the parser's message, which arrives in English.</comment>
+  </data>
+  <data name="ModListFile_NoList" xml:space="preserve">
+    <value>there is no mod list in it</value>
+    <comment>As ModListFile_Empty.</comment>
+  </data>
+  <data name="ModListFile_NewerVersionFormat" xml:space="preserve">
+    <value>it was written by a newer version of this app (format {0}, this one reads {1})</value>
+    <comment>As ModListFile_Empty. {0} and {1} are format numbers.</comment>
+  </data>
+  <data name="ModListFile_NoId" xml:space="preserve">
+    <value>the list has no id</value>
+    <comment>As ModListFile_Empty.</comment>
+  </data>
+  <data name="ModListFile_NoName" xml:space="preserve">
+    <value>the list has no name</value>
+    <comment>As ModListFile_Empty.</comment>
+  </data>
+  <data name="ModListFile_CouldNotOpenFormat" xml:space="preserve">
+    <value>it couldn't be opened ({0})</value>
+    <comment>As ModListFile_Empty. {0} is the operating system's reason.</comment>
+  </data>
+  <data name="Configs_FaultEmpty" xml:space="preserve">
+    <value>The file is empty.</value>
+    <comment>Under the config editor, when Save is refused.</comment>
+  </data>
+  <data name="Configs_FaultAtFormat" xml:space="preserve">
+    <value>Line {0}, position {1}: {2}</value>
+    <comment>Under the config editor, when Save is refused. {2} is the parser's message, which arrives in English.</comment>
+  </data>
+  <data name="Downloads_StalledFormat" xml:space="preserve">
+    <value>The download stopped: nothing arrived for {0:0} seconds. Try again.</value>
+    <comment>On a download card.</comment>
+  </data>
+  <data name="Downloads_OnlyPartSent" xml:space="preserve">
+    <value>The server sent only part of the file. Try again.</value>
+    <comment>On a download card.</comment>
   </data>
 </root>

@@ -352,7 +352,7 @@ public sealed class ServerMapClient : IDisposable
                 {
                     Endpoint = _endpoint,
                     Problem = ServerMapProblem.ListUnreadable,
-                    ParseError = import.Error,
+                    ListFailure = import.Failure,
                     StatusCode = (int)response.StatusCode,
                 };
             }

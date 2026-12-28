@@ -13564,4 +13564,61 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Closing_DownloadsKept" xml:space="preserve">
     <value>Vos autres téléchargements sont conservés pour la prochaine fois.</value>
   </data>
+  <data name="Range_Any" xml:space="preserve">
+    <value>toutes les versions</value>
+  </data>
+  <data name="Range_UpToFormat" xml:space="preserve">
+    <value>jusqu'à {0}</value>
+  </data>
+  <data name="Range_NewerThanFormat" xml:space="preserve">
+    <value>plus récente que {0}</value>
+  </data>
+  <data name="Range_BetweenFormat" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="Range_AfterUpToFormat" xml:space="preserve">
+    <value>après {0}, jusqu'à {1}</value>
+  </data>
+  <data name="Move_NoDestination" xml:space="preserve">
+    <value>l'application n'a pas pu déterminer où le déplacer</value>
+  </data>
+  <data name="Move_DestinationTakenFormat" xml:space="preserve">
+    <value>il y a déjà quelque chose dans {0} - supprimez-le ou renommez-le d'abord</value>
+  </data>
+  <data name="Move_ChangedSince" xml:space="preserve">
+    <value>il a changé sur le disque depuis, il n'a donc pas été remis en place</value>
+  </data>
+  <data name="ModListFile_Empty" xml:space="preserve">
+    <value>le fichier est vide</value>
+  </data>
+  <data name="ModListFile_NotReadableFormat" xml:space="preserve">
+    <value>ce n'est pas un fichier de liste de mods lisible ({0})</value>
+  </data>
+  <data name="ModListFile_NoList" xml:space="preserve">
+    <value>il ne contient pas de liste de mods</value>
+  </data>
+  <data name="ModListFile_NewerVersionFormat" xml:space="preserve">
+    <value>il a été écrit par une version plus récente de cette application (format {0}, celle-ci lit {1})</value>
+  </data>
+  <data name="ModListFile_NoId" xml:space="preserve">
+    <value>la liste n'a pas d'identifiant</value>
+  </data>
+  <data name="ModListFile_NoName" xml:space="preserve">
+    <value>la liste n'a pas de nom</value>
+  </data>
+  <data name="ModListFile_CouldNotOpenFormat" xml:space="preserve">
+    <value>il n'a pas pu être ouvert ({0})</value>
+  </data>
+  <data name="Configs_FaultEmpty" xml:space="preserve">
+    <value>Le fichier est vide.</value>
+  </data>
+  <data name="Configs_FaultAtFormat" xml:space="preserve">
+    <value>Ligne {0}, position {1} : {2}</value>
+  </data>
+  <data name="Downloads_StalledFormat" xml:space="preserve">
+    <value>Le téléchargement s'est arrêté : rien n'est arrivé pendant {0:0} secondes. Réessayez.</value>
+  </data>
+  <data name="Downloads_OnlyPartSent" xml:space="preserve">
+    <value>Le serveur n'a envoyé qu'une partie du fichier. Réessayez.</value>
+  </data>
 </root>

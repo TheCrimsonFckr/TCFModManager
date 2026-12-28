@@ -446,13 +446,13 @@ public partial class InstalledViewModel
 
     private static string DescribeFailures(IReadOnlyList<ModDisableFailure> failures) =>
         failures.Count == 1
-            ? Text(Strings.Installed_MoveFailedNamedFormat, failures[0].ModName, failures[0].Reason)
+            ? Text(Strings.Installed_MoveFailedNamedFormat, failures[0].ModName, ModMoveProblems.Reason(failures[0]))
             : Text(
                 Strings.Installed_MoveFailedCountFormat,
                 failures.Count,
                 string.Join(
                     Strings.Common_ClauseSeparator,
-                    failures.Select(f => Text(Strings.Installed_MoveFailedItemFormat, f.ModName, f.Reason))));
+                    failures.Select(f => Text(Strings.Installed_MoveFailedItemFormat, f.ModName, ModMoveProblems.Reason(f)))));
 
     // Two complete sentences on one status line, rather than one sentence with the other dropped
     // into it - where the break goes is the translator's to decide.

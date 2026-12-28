@@ -681,7 +681,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
         await RefreshAsync();
         StatusMessage = outcome.Failed.Count == 0
             ? Text(Strings.Dependencies_DisabledFormat, card.DisplayTitle)
-            : Text(Strings.Dependencies_DisableFailedFormat, card.DisplayTitle, outcome.Failed[0].Reason);
+            : Text(Strings.Dependencies_DisableFailedFormat, card.DisplayTitle, ModMoveProblems.Reason(outcome.Failed[0]));
     }
 
     // Queues a missing or outdated dependency, behind the same read-the-mod-page gate Browse uses.

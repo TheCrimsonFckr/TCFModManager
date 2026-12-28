@@ -64,7 +64,7 @@ public class ModListFileTests
     {
         var read = ReadWithSource(address, origin);
 
-        Assert.True(read.Succeeded, read.Error);
+        Assert.True(read.Succeeded, read.Failure?.ToString());
         Assert.Null(read.List!.SpModSource);
         Assert.Equal(791, Assert.Single(read.List.Entries).ModId);
     }
@@ -200,15 +200,18 @@ public class ModListFileTests
         var read = ModListFile.Read(json);
 
         Assert.False(read.Succeeded);
-        Assert.Contains("newer version", read.Error);
+        Assert.Equal(new ModListFileFailure(ModListFileProblem.NewerVersion, SchemaVersion: 99), read.Failure);
     }
 
     [Fact]
     public void RubbishIsRefusedRatherThanThrown()
     {
-        Assert.Contains("readable", ModListFile.Read("{ not json").Error);
-        Assert.Contains("empty", ModListFile.Read("   ").Error);
-        Assert.Contains("doesn't contain", ModListFile.Read("{}").Error);
+        var rubbish = ModListFile.Read("{ not json").Failure!;
+        Assert.Equal(ModListFileProblem.NotReadable, rubbish.Problem);
+        Assert.False(string.IsNullOrWhiteSpace(rubbish.Detail));
+
+        Assert.Equal(ModListFileProblem.Empty, ModListFile.Read("   ").Failure!.Problem);
+        Assert.Equal(ModListFileProblem.NoList, ModListFile.Read("{}").Failure!.Problem);
     }
 
     [Fact]
@@ -216,7 +219,16 @@ public class ModListFileTests
     {
         var json = ModListFile.Write(List()).Replace("\"Name\": \"Fika night\"", "\"Name\": \"\"");
 
-        Assert.Contains("no name", ModListFile.Read(json).Error);
+        Assert.Equal(ModListFileProblem.NoName, ModListFile.Read(json).Failure!.Problem);
+    }
+
+    [Fact]
+    public void AListWithNoIdIsRefused()
+    {
+        var list = List();
+        var json = ModListFile.Write(list).Replace(list.Id.ToString(), Guid.Empty.ToString());
+
+        Assert.Equal(ModListFileProblem.NoId, ModListFile.Read(json).Failure!.Problem);
     }
 
     [Fact]
@@ -267,7 +279,8 @@ public class ModListFileTests
         var read = ModListFile.Load(Path.Combine(Path.GetTempPath(), $"nope_{Guid.NewGuid()}{ModListFile.Extension}"));
 
         Assert.False(read.Succeeded);
-        Assert.Contains("couldn't be opened", read.Error);
+        Assert.Equal(ModListFileProblem.CouldNotOpen, read.Failure!.Problem);
+        Assert.False(string.IsNullOrWhiteSpace(read.Failure.Detail));
     }
 
     // ---- OPEN-103 S19: the same mod on a list twice ----

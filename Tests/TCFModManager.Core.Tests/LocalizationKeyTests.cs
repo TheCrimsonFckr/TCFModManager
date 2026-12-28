@@ -29,9 +29,14 @@ public static class AppSource
     public static string PseudoResx =>
         Path.Combine(ProjectDir, "Localization", "Strings.qps-ploc.resx");
 
-    public static IEnumerable<string> Files(params string[] extensions)
+    public static IEnumerable<string> Files(params string[] extensions) => FilesIn(ProjectDir, extensions);
+
+    public static IEnumerable<string> CoreFiles() =>
+        FilesIn(Path.Combine(Root, "src", "TCFModManager.Core"), ".cs");
+
+    private static IEnumerable<string> FilesIn(string project, params string[] extensions)
     {
-        foreach (var path in Directory.EnumerateFiles(ProjectDir, "*", SearchOption.AllDirectories))
+        foreach (var path in Directory.EnumerateFiles(project, "*", SearchOption.AllDirectories))
         {
             if (path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
                 || path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))

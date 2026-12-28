@@ -9,8 +9,27 @@ public sealed record ModMove(string From, string To);
 // SPT, one not. Neither cleanly enabled nor cleanly disabled until one of them is set aside.
 public sealed record ModDuplicatePair(InstalledMod Enabled, InstalledMod Disabled);
 
-// A mod that couldn't be moved, and why - shown to the user rather than thrown.
-public sealed record ModDisableFailure(string ModName, string Reason);
+// Why a mod couldn't be moved.
+public enum ModMoveProblem
+{
+    // There is no other place it could go.
+    NoDestination,
+
+    // Something is already where it would go. Path is that place.
+    DestinationTaken,
+
+    // It isn't where the run being undone left it.
+    ChangedSince,
+
+    // Windows refused the move. Detail is the system's own message.
+    Refused,
+}
+
+// A mod that couldn't be moved, and why. Worded by the app's ModMoveProblems.
+public sealed record ModDisableFailure(string ModName, ModMoveProblem Problem, string? Path = null, string? Detail = null)
+{
+    internal string LogText => (Path ?? Detail) is { } more ? $"{Problem}: {more}" : Problem.ToString();
+}
 
 // What a disable/enable run actually did. Moved is the exact set to undo.
 public sealed record ModDisableOutcome(IReadOnlyList<ModMove> Moved, IReadOnlyList<ModDisableFailure> Failed)
@@ -64,7 +83,7 @@ public static class ModDisableService
 
             if (destination is null)
             {
-                failed.Add(new ModDisableFailure(mod.Name, "couldn't work out where to move it to"));
+                failed.Add(new ModDisableFailure(mod.Name, ModMoveProblem.NoDestination));
                 stuck.Add(mod);
                 continue;
             }
@@ -77,9 +96,7 @@ public static class ModDisableService
 
             if (Exists(destination))
             {
-                failed.Add(new ModDisableFailure(
-                    mod.Name,
-                    $"something is already at {destination} - remove or rename it first"));
+                failed.Add(new ModDisableFailure(mod.Name, ModMoveProblem.DestinationTaken, Path: destination));
                 stuck.Add(mod);
                 continue;
             }
@@ -122,7 +139,7 @@ public static class ModDisableService
 
             if (!Exists(move.To) || Exists(move.From))
             {
-                failed.Add(new ModDisableFailure(name, "it has changed on disk since - undo skipped"));
+                failed.Add(new ModDisableFailure(name, ModMoveProblem.ChangedSince));
                 continue;
             }
 
@@ -246,7 +263,7 @@ public static class ModDisableService
 
         if (moves.FirstOrDefault(m => Exists(m.To)) is { } clash)
         {
-            failed.Add(new ModDisableFailure(modName, $"something is already at {clash.To} - remove or rename it first"));
+            failed.Add(new ModDisableFailure(modName, ModMoveProblem.DestinationTaken, Path: clash.To));
             return new ModDisableOutcome(moved, failed);
         }
 
@@ -304,7 +321,7 @@ public static class ModDisableService
 
         if (moves.FirstOrDefault(m => Exists(m.To)) is { } clash)
         {
-            failed.Add(new ModDisableFailure(modName, $"something is already at {clash.To} - remove or rename it first"));
+            failed.Add(new ModDisableFailure(modName, ModMoveProblem.DestinationTaken, Path: clash.To));
             return new ModDisableOutcome(moved, failed);
         }
 
@@ -386,7 +403,7 @@ public static class ModDisableService
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AppLog.Warn("Disable", $"couldn't move {source}: {ex.Message}");
-            failed.Add(new ModDisableFailure(modName, ex.Message));
+            failed.Add(new ModDisableFailure(modName, ModMoveProblem.Refused, Detail: ex.Message));
             return false;
         }
     }
@@ -408,7 +425,7 @@ public static class ModDisableService
 
         if (files.FirstOrDefault(m => Exists(m.To)) is { } clash)
         {
-            failed.Add(new ModDisableFailure(mod.Name, $"something is already at {clash.To} - remove or rename it first"));
+            failed.Add(new ModDisableFailure(mod.Name, ModMoveProblem.DestinationTaken, Path: clash.To));
             return false;
         }
 

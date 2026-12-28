@@ -1,3 +1,4 @@
+using TCFModManager.App.Localization;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 
@@ -42,6 +43,26 @@ public static class RangeWording
         // the formatter gives ("3.0.3 - 3.0.x").
         if (Version.TryParse(range.Trim(), out _)) return (range.Trim(), RangeWordingKind.Plain);
 
-        return (SptVersionRangeFormatter.Format(range) ?? range, RangeWordingKind.Plain);
+        return (InWords(range) ?? range, RangeWordingKind.Plain);
     }
+
+    // A version range as "4.0.13 - 4.0.x" or "newer than 3.8". Null when it can't be read.
+    public static string? InWords(string? constraint) =>
+        SptVersionRangeFormatter.Read(constraint) is { } parts ? InWords(parts) : null;
+
+    public static string InWords(SptVersionBounds bounds) => InWords(SptVersionRangeFormatter.Read(bounds));
+
+    private static string InWords(IReadOnlyList<SptRangePart> parts) =>
+        string.Join(Strings.Common_ListSeparator, parts.Select(InWords));
+
+    private static string InWords(SptRangePart part) => part.Shape switch
+    {
+        SptRangeShape.Any => Strings.Range_Any,
+        SptRangeShape.AndLater => $"{part.From}+",
+        SptRangeShape.NewerThan => LocalizationService.Text(Strings.Range_NewerThanFormat, part.From),
+        SptRangeShape.UpTo => LocalizationService.Text(Strings.Range_UpToFormat, part.To),
+        SptRangeShape.Between => LocalizationService.Text(Strings.Range_BetweenFormat, part.From, part.To),
+        SptRangeShape.AfterUpTo => LocalizationService.Text(Strings.Range_AfterUpToFormat, part.From, part.To),
+        _ => part.From ?? string.Empty,
+    };
 }

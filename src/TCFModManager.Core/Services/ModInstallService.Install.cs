@@ -617,7 +617,7 @@ public sealed partial class ModInstallService
 
             AppLog.Warn("Install",
                 $"{target.Name} {version.Version}: couldn't bring back what was in .disabled before updating " +
-                $"({string.Join("; ", backFolders.Failed.Concat(backFiles.Failed).Select(f => f.Reason))}); updating without it");
+                $"({string.Join("; ", backFolders.Failed.Concat(backFiles.Failed).Select(f => f.LogText))}); updating without it");
             return BroughtBack.None;
         }
 
@@ -636,7 +636,7 @@ public sealed partial class ModInstallService
         if (folders.Failed.Count > 0 || files.Failed.Count > 0)
             AppLog.Warn("Install",
                 $"{target.Name} {version.Version}: couldn't set back aside what the update brought back " +
-                $"({string.Join("; ", folders.Failed.Concat(files.Failed).Select(f => f.Reason))}); it is live");
+                $"({string.Join("; ", folders.Failed.Concat(files.Failed).Select(f => f.LogText))}); it is live");
         else
             AppLog.Info("Install", $"{target.Name} {version.Version}: set back aside what the update brought back");
     }
@@ -678,7 +678,7 @@ public sealed partial class ModInstallService
 
         AppLog.Warn("Install",
             $"{target.Name} {version.Version}: was disabled, but couldn't set the update aside again " +
-            $"({string.Join("; ", asideFolders.Failed.Concat(asideFiles.Failed).Select(f => f.Reason))}); it is live");
+            $"({string.Join("; ", asideFolders.Failed.Concat(asideFiles.Failed).Select(f => f.LogText))}); it is live");
         return false;
     }
 

@@ -151,7 +151,7 @@ public class ModConfigStoreTests : IDisposable
 
         Assert.Equal(ModConfigSaveOutcome.Invalid, result.Outcome);
         Assert.Equal("{ \"a\": 1 }", File.ReadAllText(path));
-        Assert.NotNull(result.Error);
+        Assert.Equal(1, result.Fault!.Line);
     }
 
     [Fact]
@@ -192,19 +192,20 @@ public class ModConfigStoreTests : IDisposable
     [Fact]
     public void ValidateJson_NamesWhereTheTextStoppedMakingSense()
     {
-        var error = ModConfigStore.ValidateJson("{\n  \"a\": 1\n  \"b\": 2\n}");
+        var fault = ModConfigStore.ValidateJson("{\n  \"a\": 1\n  \"b\": 2\n}")!;
 
-        Assert.NotNull(error);
-        Assert.StartsWith("Line 3", error);
+        Assert.False(fault.IsEmpty);
+        Assert.Equal(3, fault.Line);
+        Assert.Equal(3, fault.Position);
 
-        // The position System.Text.Json appends to its own message is already being said more
-        // readably by the line above it.
-        Assert.DoesNotContain("LineNumber:", error);
+        // The position System.Text.Json appends to its own message is already in Line and Position.
+        Assert.False(string.IsNullOrWhiteSpace(fault.Detail));
+        Assert.DoesNotContain("LineNumber:", fault.Detail);
     }
 
     [Fact]
     public void ValidateJson_RejectsAnEmptyFile() =>
-        Assert.NotNull(ModConfigStore.ValidateJson("   "));
+        Assert.Same(ModConfigFault.Empty, ModConfigStore.ValidateJson("   "));
 
     [Fact]
     public void Backup_ReturnsNullForAFileThatIsNotThereYet() =>
