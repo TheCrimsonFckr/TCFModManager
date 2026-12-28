@@ -1,7 +1,5 @@
-using System.Net;
 using System.Reflection;
 using TCFModManager.Core.ServerMap;
-using TCFModManager.Core.SpModApi;
 using Xunit;
 
 namespace TCFModManager.Core.Tests;
@@ -108,7 +106,6 @@ public class ServerMapModVersionsTests : IDisposable
         Assert.Equal(ExpectedVersion, found.PayloadVersion);
         Assert.Equal(stub, found.StubPath);
         Assert.Equal(ExpectedVersion, found.StubVersion);
-        Assert.Equal(ServerMapSptLine.Spt41, found.StubLine);
         Assert.False(found.StubBehindPayload);
     }
 
@@ -122,7 +119,6 @@ public class ServerMapModVersionsTests : IDisposable
         var found = ServerMapModVersions.FindInstalled(sptInstallPath: _root, appDirectory: Path.Combine(_root, "elsewhere"))!;
 
         Assert.Equal(stub, found.StubPath);
-        Assert.Equal(ServerMapSptLine.Spt40, found.StubLine);
     }
 
     [Fact]
@@ -134,35 +130,7 @@ public class ServerMapModVersionsTests : IDisposable
 
         Assert.Null(found.StubPath);
         Assert.Null(found.StubVersion);
-        Assert.Null(found.StubLine);
         Assert.False(found.StubBehindPayload);
-    }
-
-    [Theory]
-    [InlineData(ServerMapSptLine.Spt40, "126", "https://sp-mod.com/addon/126/tcf-server-mapper")]
-    [InlineData(ServerMapSptLine.Spt41, "142", "https://sp-mod.com/addon/142/tcf-server-mapper-41")]
-    public void Each_line_has_its_own_addon(ServerMapSptLine line, string id, string url)
-    {
-        Assert.Equal(id, ServerMapAddon.AddonId(line));
-        Assert.Equal(url, ServerMapAddon.PageUrl(line));
-    }
-
-    [Theory]
-    [InlineData(ServerMapSptLine.Spt40)]
-    [InlineData(ServerMapSptLine.Spt41)]
-    public void The_stub_on_disk_decides_the_line(ServerMapSptLine line)
-    {
-        var installed = new InstalledServerMapMod { PayloadPath = "p", StubLine = line };
-
-        Assert.Equal(line, ServerMapModVersions.LineFor(installed, sptInstallPath: null));
-    }
-
-    // Nothing on disk says which line - no stub, no readable server exe - so the current one.
-    [Fact]
-    public void With_nothing_to_go_on_the_line_is_41()
-    {
-        Assert.Equal(ServerMapSptLine.Spt41, ServerMapModVersions.LineFor(null, sptInstallPath: null));
-        Assert.Equal(ServerMapSptLine.Spt41, ServerMapModVersions.LineFor(null, _root));
     }
 
     [Fact]
@@ -171,46 +139,5 @@ public class ServerMapModVersionsTests : IDisposable
         var mod = new InstalledServerMapMod { PayloadPath = "p", PayloadVersion = "0.2.0", StubPath = "s", StubVersion = "0.1.0" };
 
         Assert.True(mod.StubBehindPayload);
-    }
-
-    private const string VersionsFixture = """
-        {"success":true,"data":[
-          {"id":3,"version":"0.1.0","description":"<p>old</p>","link":"https://sp-mod.com/a/1","published_at":"2026-09-30T10:00:00.000000Z"},
-          {"id":2,"version":"0.2.0","description":"<p>The map.</p>","link":"https://sp-mod.com/a/2","published_at":"2026-09-29T10:00:00.000000Z"},
-          {"id":1,"version":"not-a-version","published_at":"2026-09-01T10:00:00.000000Z"}
-        ],"links":{},"meta":{}}
-        """;
-
-    [Fact]
-    public async Task The_newest_release_is_the_highest_version_not_the_latest_published()
-    {
-        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, VersionsFixture);
-        using var client = new SpModApiClient(new HttpClient(handler));
-
-        var latest = await new ServerMapModUpdateService(client).LatestAsync(ServerMapSptLine.Spt41);
-
-        Assert.Equal("0.2.0", latest!.LatestVersion);
-        Assert.Equal("<p>The map.</p>", latest.Changelog);
-        Assert.Contains("/api/v0/addon/142/versions", handler.LastRequestUri!.AbsolutePath);
-    }
-
-    [Fact]
-    public async Task The_40_line_asks_its_own_addon()
-    {
-        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, VersionsFixture);
-        using var client = new SpModApiClient(new HttpClient(handler));
-
-        await new ServerMapModUpdateService(client).LatestAsync(ServerMapSptLine.Spt40);
-
-        Assert.Contains("/api/v0/addon/126/versions", handler.LastRequestUri!.AbsolutePath);
-    }
-
-    [Fact]
-    public async Task A_listing_with_no_readable_version_is_null()
-    {
-        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, """{"success":true,"data":[],"links":{},"meta":{}}""");
-        using var client = new SpModApiClient(new HttpClient(handler));
-
-        Assert.Null(await new ServerMapModUpdateService(client).LatestAsync(ServerMapSptLine.Spt41));
     }
 }

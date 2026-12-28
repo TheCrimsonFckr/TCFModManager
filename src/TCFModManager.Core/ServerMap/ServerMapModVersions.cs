@@ -2,41 +2,11 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using TCFModManager.Core.Services;
-using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.Core.ServerMap;
 
-//
-// The SPT line a Server Map mod build is for. Each line has its own stub and, on sp-mod.com, its
-// own addon listing.
-//
-public enum ServerMapSptLine
-{
-    Spt40,
-    Spt41,
-}
-
-//
-// The Server Map mod's listings on sp-mod.com: addons of this app's mod page, one per SPT line.
-// One set of constants so the Options link, the update check and the file probe can never drift
-// apart.
-//
 public static class ServerMapAddon
 {
-    public const string Spt40AddonId = "126";
-
-    public const string Spt40PageUrl = "https://sp-mod.com/addon/126/tcf-server-mapper";
-
-    public const string Spt41AddonId = "142";
-
-    public const string Spt41PageUrl = "https://sp-mod.com/addon/142/tcf-server-mapper-41";
-
-    public static string AddonId(ServerMapSptLine line) =>
-        line == ServerMapSptLine.Spt40 ? Spt40AddonId : Spt41AddonId;
-
-    public static string PageUrl(ServerMapSptLine line) =>
-        line == ServerMapSptLine.Spt40 ? Spt40PageUrl : Spt41PageUrl;
-
     public const string PayloadFileName = "TCFMM.ServerMap.Payload.dll";
 
     public const string StubFolderName = "TCFMM.ServerMap";
@@ -59,25 +29,13 @@ public sealed record InstalledServerMapMod
 
     public string? StubVersion { get; init; }
 
-    // Which line the stub is for, from the server folder it sits in. Null when no stub was found or
-    // it sits in neither SPT_Runtime\ nor SPT\.
-    public ServerMapSptLine? StubLine { get; init; }
-
     //
     // The stub is older than the payload beside it. 0.2.0 is where this starts to matter: an older
     // stub never passes on the caller's address, so a LAN-only server refuses everyone.
     //
     public bool StubBehindPayload => ServerMapModVersions.IsBehind(StubVersion, PayloadVersion);
-}
 
-// The newest Server Map mod published on sp-mod.com.
-public sealed record ServerMapModRelease
-{
-    public required string LatestVersion { get; init; }
-
-    public DateTimeOffset? PublishedAt { get; init; }
-
-    public string? Changelog { get; init; }
+    public bool Runs => StubPath is not null;
 }
 
 public static class ServerMapModVersions
@@ -91,24 +49,6 @@ public static class ServerMapModVersions
         ["SPT", "user", "mods"],
         ["user", "mods"],
     ];
-
-    // The line whose addon to check and link. A stub on disk decides it; otherwise the configured
-    // install's SPT version does, which on a player's machine is also the line of the server they
-    // join. With neither, the current line.
-    public static ServerMapSptLine LineFor(InstalledServerMapMod? installed, string? sptInstallPath)
-    {
-        if (installed?.StubLine is { } stubLine) return stubLine;
-
-        var version = SptInstallationService.GetInstalledVersion(sptInstallPath).Version;
-        if (version is not null)
-        {
-            var parts = version.Split('.');
-            if (parts.Length >= 2 && int.TryParse(parts[0], out var major) && int.TryParse(parts[1], out var minor))
-                return major < 4 || (major == 4 && minor < 1) ? ServerMapSptLine.Spt40 : ServerMapSptLine.Spt41;
-        }
-
-        return ServerMapSptLine.Spt41;
-    }
 
     public static string? PublishedAs(string? version) => version?.Split('+')[0].Trim() switch
     {
@@ -146,7 +86,6 @@ public static class ServerMapModVersions
                 PayloadVersion = PublishedAs(VersionOf(payload)),
                 StubPath = stub,
                 StubVersion = stub is null ? null : PublishedAs(VersionOf(stub)),
-                StubLine = stub is null ? null : LineOfStub(stub),
             };
         }
 
@@ -182,16 +121,6 @@ public static class ServerMapModVersions
             if (File.Exists(candidate)) return candidate;
         }
 
-        return null;
-    }
-
-    // <server>\user\mods\TCFMM.ServerMap\x.dll -> the name of <server>.
-    private static ServerMapSptLine? LineOfStub(string stubPath)
-    {
-        var server = Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(stubPath)))));
-
-        if (string.Equals(server, "SPT_Runtime", StringComparison.OrdinalIgnoreCase)) return ServerMapSptLine.Spt41;
-        if (string.Equals(server, "SPT", StringComparison.OrdinalIgnoreCase)) return ServerMapSptLine.Spt40;
         return null;
     }
 
@@ -250,51 +179,5 @@ public static class ServerMapModVersions
         }
 
         return null;
-    }
-}
-
-//
-// Asks sp-mod.com for the newest Server Map mod for one SPT line, through the same public API the app's own update
-// check uses. The mod is installed by hand, so this only ever says what is out - it never downloads.
-//
-public sealed class ServerMapModUpdateService(SpModApiClient spModApi)
-{
-    private const int VersionsToInspect = 25;
-
-    // Null when the listing carries no parsable version. Failures surface as exceptions, as the
-    // app's own check does, so a caller can tell "nothing published" from "could not ask".
-    public async Task<ServerMapModRelease?> LatestAsync(ServerMapSptLine line, CancellationToken ct = default)
-    {
-        var addonId = ServerMapAddon.AddonId(line);
-
-        var versions = await spModApi
-            .GetAddonVersionsAsync(
-                addonId,
-                new AddonVersionsQuery { Sort = "-published_at", PerPage = VersionsToInspect },
-                ct)
-            .ConfigureAwait(false);
-
-        // By version number, not publish date, so a re-published older release cannot pose as newest.
-        var newest = versions.Data
-            .Select(v => (Version: v, Parsed: SemanticVersion.TryParse(v.Version, out var p) ? p : null))
-            .Where(x => x.Parsed is not null)
-            .OrderByDescending(x => x.Parsed!.Value)
-            .Select(x => x.Version)
-            .FirstOrDefault();
-
-        if (newest?.Version is null)
-        {
-            AppLog.Info("ServerMapMod", $"addon {addonId} returned no parsable version");
-            return null;
-        }
-
-        AppLog.Info("ServerMapMod", $"newest Server Map mod published for {line}: {newest.Version}");
-
-        return new ServerMapModRelease
-        {
-            LatestVersion = newest.Version,
-            PublishedAt = newest.PublishedAt,
-            Changelog = newest.Description,
-        };
     }
 }

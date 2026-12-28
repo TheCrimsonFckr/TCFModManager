@@ -85,7 +85,7 @@ public partial class ModListsViewModel
     private static bool OffersSharing(string? installPath)
     {
         var sharing = AppServices.Sharing;
-        if (sharing.IsOn || AppServices.Play.Server?.Exists != true || ServerMapModVersions.FindInstalled(installPath) is not null) return true;
+        if (sharing.IsOn || AppServices.Play.Server?.Exists != true || ServerMapModVersions.FindInstalled(installPath) is { Runs: true }) return true;
 
         var choice = AskWindow.Show(new AskRequest
         {

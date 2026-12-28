@@ -3838,12 +3838,6 @@
   <data name="Options_GenerateKeyToolTip" xml:space="preserve">
     <value>Заменяет ключ этого сервера новым. Все, кто пользуется старым ключом, перестанут видеть публикуемое этим сервером, пока вы не отправите им новый. Сервер подхватывает его без перезапуска.</value>
   </data>
-  <data name="Options_GetServerMapMod" xml:space="preserve">
-    <value>Получить мод Server Map</value>
-  </data>
-  <data name="Options_GetServerMapModToolTip" xml:space="preserve">
-    <value>Открывает страницу мода Server Map на sp-mod.com в вашем браузере.</value>
-  </data>
   <data name="Options_HeadlessFoundFormat" xml:space="preserve">
     <value>Найдено: {0}</value>
   </data>
@@ -3948,9 +3942,6 @@
   </data>
   <data name="Options_ServerMapHeader" xml:space="preserve">
     <value>Карта сервера</value>
-  </data>
-  <data name="Options_ServerMapModNotice" xml:space="preserve">
-    <value>Аддон Server Map для этого не нужен. Он пригодится, только если сервер работает без открытого TCF Mod Manager или нельзя пробросить второй порт.</value>
   </data>
   <data name="Options_ServerMapToolTip" xml:space="preserve">
     <value>Добавляет страницу, которая подключается к открытому для других SPT-серверу и показывает, что на нём запущено, чтобы вы могли сравнить это со своей установкой.</value>
@@ -5318,7 +5309,7 @@
     <value>Машины на этом сервере</value>
   </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
-    <value>Мод Server Map на этом сервере старше версии 0.2.0. Он может раздавать свой список модов, но не может показать, кто на нём. Попросите того, кто управляет сервером, обновить мод.</value>
+    <value>На этом сервере старый аддон Server Map. Он может раздавать свой список модов, но не может показать, кто на нём. Тот, кто управляет сервером, может удалить аддон и открыть доступ через TCF Mod Manager.</value>
   </data>
   <data name="ServerMap_MapUnavailable" xml:space="preserve">
     <value>Не удалось прочитать карту. Повторная попытка через минуту.</value>
@@ -5660,7 +5651,7 @@
     <value>Не удалось сохранить настройку — см. журнал.</value>
   </data>
   <data name="AppUpdate_ServerMapHeader" xml:space="preserve">
-    <value>Мод Server Map</value>
+    <value>Аддон Server Map</value>
   </data>
   <data name="AppUpdate_ServerMapLocalLabel" xml:space="preserve">
     <value>На этом компьютере:</value>
@@ -5668,29 +5659,23 @@
   <data name="AppUpdate_ServerMapConnectedLabel" xml:space="preserve">
     <value>На сервере, к которому вы подключаетесь:</value>
   </data>
-  <data name="AppUpdate_ServerMapBehindTitle" xml:space="preserve">
-    <value>Вышел более новый мод Server Map</value>
+  <data name="AppUpdate_AddonRetiredTitle" xml:space="preserve">
+    <value>Аддон Server Map больше не нужен</value>
   </data>
-  <data name="AppUpdate_ServerMapLocalBehindFormat" xml:space="preserve">
-    <value>Вышла версия {0}, а сервер на этом компьютере работает на {1}. Остановите сервер, замените payload и stub на те, что в новом архиве, и запустите его снова - шаги описаны в INSTALL.txt в архиве.</value>
+  <data name="AppUpdate_AddonRetiredHereFormat" xml:space="preserve">
+    <value>Теперь TCF Mod Manager сам открывает доступ к серверу, а аддон больше не обновляется. Когда у игроков будет TCF Mod Manager 2.0.0 или новее, удалите аддон на странице {0}, запустите сервер и включите {1} на странице {2}. Ключ и список останутся прежними.</value>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindTitle" xml:space="preserve">
-    <value>Stub старше, чем payload</value>
+  <data name="AppUpdate_AddonRetiredConnected" xml:space="preserve">
+    <value>Он ещё стоит на сервере, к которому вы подключаетесь. Он продолжает работать, но больше не обновляется. Тот, кто управляет сервером, может удалить его и открыть доступ через TCF Mod Manager.</value>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindFormat" xml:space="preserve">
-    <value>Stub в user\mods - версии {0}, а payload - {1}. Замените stub на тот, что из того же архива, что и payload, - до тех пор Отвечать только этой сети отказывает всем компьютерам.</value>
+  <data name="AppUpdate_AddonPartsTitle" xml:space="preserve">
+    <value>Две части аддона не совпадают</value>
   </data>
-  <data name="AppUpdate_ServerMapConnectedBehindFormat" xml:space="preserve">
-    <value>Сервер, к которому вы подключаетесь, работает на {0}, а вышла {1}. Обновить его может только тот, кто им управляет, - сообщите ему.</value>
+  <data name="AppUpdate_AddonPartsFormat" xml:space="preserve">
+    <value>Одна версии {0}, другая - {1}, поэтому {2} может отказывать всем компьютерам. Удаление аддона это исправит.</value>
   </data>
-  <data name="AppUpdate_ServerMapUpToDate" xml:space="preserve">
-    <value>Мод Server Map обновлён.</value>
-  </data>
-  <data name="AppUpdate_ServerMapCheckFailed" xml:space="preserve">
-    <value>Не удалось проверить на sp-mod.com, есть ли более новый мод Server Map. Проверить сейчас попробует снова.</value>
-  </data>
-  <data name="AppUpdate_ServerMapOpenPage" xml:space="preserve">
-    <value>Открыть страницу мода</value>
+  <data name="AppUpdate_AddonHowToRemove" xml:space="preserve">
+    <value>Как его удалить</value>
   </data>
   <data name="Nav_Help" xml:space="preserve">
     <value>Справка</value>
@@ -11662,10 +11647,10 @@
     <value>Сразу спрашивает sp-mod о новой версии.</value>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Title" xml:space="preserve">
-    <value>Мод Server Map</value>
+    <value>Аддон Server Map</value>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Body" xml:space="preserve">
-    <value>Если в этой установке есть мод Server Map, его версия тоже проверяется здесь.</value>
+    <value>Это видно, если на вашем сервере или на том, к которому вы подключаетесь, ещё стоит аддон Server Map. Он больше не нужен.</value>
   </data>
   <data name="Tour_Help_Search_Title" xml:space="preserve">
     <value>Поиск по справке</value>
@@ -13729,7 +13714,7 @@
     <value>Удалить {0}? Персонаж и прогресс исчезнут с подключённого сервера. Профиль находится на другой машине, поэтому копия здесь не сохраняется.</value>
   </data>
   <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
-    <value>Для денег и итогов рейдов нужен более новый мод Server Map на подключённом сервере. Попросите того, кто его ведёт, обновить мод.</value>
+    <value>На подключённом сервере старый аддон Server Map: он не умеет передавать деньги и итоги рейдов. Тот, кто им управляет, может удалить аддон и открыть доступ через TCF Mod Manager.</value>
   </data>
   <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
     <value>Сейчас не удалось прочитать деньги и итоги рейдов с подключённого сервера. Скоро попробуем снова.</value>

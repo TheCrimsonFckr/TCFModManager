@@ -79,7 +79,7 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 - **Web interface pages** for server mods that have one
 - **Stop the server when the game closes**, after a countdown you choose
 - **Configs** - edit client, server and BepInEx settings in the app, with your settings kept when a mod updates
-- **Server Map** (optional, with the Server Map mod on the server) - see what a server runs and get on the same list before you join
+- **Server Map** (optional) - share your server with your players from the app, or see what a server runs and get on the same list before you join
 
 **Safety**
 

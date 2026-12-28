@@ -1563,23 +1563,6 @@
                                 IsChecked="{Binding ServerProtectOtherProfiles, Mode=TwoWay}" />
                         </Grid>
                     </Border>
-
-                    <Border
-                        Style="{StaticResource SubSetting}"
-                        Visibility="{Binding HasAddonPage, Converter={StaticResource BoolToVisibility}}">
-                        <StackPanel>
-                            <TextBlock
-                                Style="{StaticResource SettingHint}"
-                                Margin="0,0,0,8"
-                                Text="{loc:Str Options_ServerMapModNotice}" />
-                            <ui:Button
-                                HorizontalAlignment="Left"
-                                Content="{loc:Str Options_GetServerMapMod}"
-                                Icon="{ui:SymbolIcon Open24}"
-                                ToolTip="{loc:Str Options_GetServerMapModToolTip}"
-                                Command="{Binding OpenAddonPageCommand}" />
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
             </StackPanel>
         </ui:CardExpander>

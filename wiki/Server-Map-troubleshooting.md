@@ -4,7 +4,7 @@
 - [This server's certificate has changed](#this-servers-certificate-has-changed)
 - [It says the key was rejected](#it-says-the-key-was-rejected)
 - [My headless installed a pile of player mods](#my-headless-installed-a-pile-of-player-mods)
-- [The map says the server mod needs updating](#the-map-says-the-server-mod-needs-updating)
+- [The map says the server uses an old Server Map addon](#the-map-says-the-server-uses-an-old-server-map-addon)
 - [My machine is not on the map](#my-machine-is-not-on-the-map)
 - [It says the server only answers its own network](#it-says-the-server-only-answers-its-own-network)
 - [It says the server is up but isn't shared](#it-says-the-server-is-up-but-isnt-shared)
@@ -52,9 +52,9 @@ If the headless runs from the server's own install, select the list you serve on
 and press **Apply on this headless**. A HUD mod left on can stop every raid from starting, with a
 `NullReferenceException` naming it in `BepInEx\LogOutput.log`.
 
-## The map says the server mod needs updating
+## The map says the server uses an old Server Map addon
 
-The server is running an old version of the Server Map addon, which publishes a list but has no map.
+That version of the addon publishes a list but has no map.
 Everything else - the list, the pre-launch check, Review and install - works as before. The addon
 isn't needed any more: the host can
 [remove it and share from the app](Server-Map-hosting#stop-using-the-server-map-addon).

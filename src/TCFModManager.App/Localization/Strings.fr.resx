@@ -3664,12 +3664,6 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   <data name="Options_GenerateKeyToolTip" xml:space="preserve">
     <value>Remplace la clé de ce serveur par une nouvelle. Tous ceux qui utilisent l'ancienne clé ne pourront plus voir ce que ce serveur publie tant que vous ne leur aurez pas envoyé la nouvelle. Le serveur la prend en compte sans être redémarré.</value>
   </data>
-  <data name="Options_GetServerMapMod" xml:space="preserve">
-    <value>Obtenir le mod Server Map</value>
-  </data>
-  <data name="Options_GetServerMapModToolTip" xml:space="preserve">
-    <value>Ouvre la page du mod Server Map sur sp-mod.com dans votre navigateur.</value>
-  </data>
   <data name="Options_HeadlessFoundFormat" xml:space="preserve">
     <value>Trouvé : {0}</value>
   </data>
@@ -3774,9 +3768,6 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
   </data>
   <data name="Options_ServerMapHeader" xml:space="preserve">
     <value>Carte du serveur</value>
-  </data>
-  <data name="Options_ServerMapModNotice" xml:space="preserve">
-    <value>L'addon Server Map n'est pas nécessaire pour cela. Prenez-le seulement pour un serveur qui tourne sans TCF Mod Manager ouvert, ou si vous ne pouvez pas rediriger un second port.</value>
   </data>
   <data name="Options_ServerMapToolTip" xml:space="preserve">
     <value>Ajoute une page qui se connecte à un serveur SPT partagé et montre ce qu'il exécute, pour que vous puissiez le comparer à votre propre installation.</value>
@@ -5105,7 +5096,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Machines sur ce serveur</value>
   </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
-    <value>Le mod Server Map de ce serveur est antérieur à la 0.2.0. Il peut servir sa liste de mods, mais pas montrer qui s'y trouve. Demandez à la personne qui gère le serveur de mettre le mod à jour.</value>
+    <value>Ce serveur utilise un ancien addon Server Map. Il peut servir sa liste de mods, mais pas montrer qui s'y trouve. La personne qui gère le serveur peut retirer l'addon et partager depuis TCF Mod Manager à la place.</value>
   </data>
   <data name="ServerMap_MapUnavailable" xml:space="preserve">
     <value>Impossible de lire la carte pour le moment. Nouvel essai dans une minute.</value>
@@ -5393,7 +5384,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Impossible d'enregistrer ce réglage - voir le journal.</value>
   </data>
   <data name="AppUpdate_ServerMapHeader" xml:space="preserve">
-    <value>Mod Server Map</value>
+    <value>Addon Server Map</value>
   </data>
   <data name="AppUpdate_ServerMapLocalLabel" xml:space="preserve">
     <value>Sur cette machine :</value>
@@ -5401,29 +5392,23 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="AppUpdate_ServerMapConnectedLabel" xml:space="preserve">
     <value>Sur le serveur auquel vous vous connectez :</value>
   </data>
-  <data name="AppUpdate_ServerMapBehindTitle" xml:space="preserve">
-    <value>Un mod Server Map plus récent est sorti</value>
+  <data name="AppUpdate_AddonRetiredTitle" xml:space="preserve">
+    <value>L'addon Server Map n'est plus nécessaire</value>
   </data>
-  <data name="AppUpdate_ServerMapLocalBehindFormat" xml:space="preserve">
-    <value>La version {0} est sortie et le serveur de cette machine tourne en {1}. Arrêtez le serveur, remplacez le payload et le stub par ceux du nouveau zip, puis relancez-le - INSTALL.txt dans le zip donne les étapes.</value>
+  <data name="AppUpdate_AddonRetiredHereFormat" xml:space="preserve">
+    <value>TCF Mod Manager partage maintenant le serveur lui-même, et l'addon ne reçoit plus de mises à jour. Une fois que vos joueurs ont TCF Mod Manager 2.0.0 ou plus récent, retirez-le dans {0}, démarrez le serveur et activez {1} dans {2}. Votre clé et votre liste restent les mêmes.</value>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindTitle" xml:space="preserve">
-    <value>Le stub est plus ancien que le payload</value>
+  <data name="AppUpdate_AddonRetiredConnected" xml:space="preserve">
+    <value>Le serveur auquel vous vous connectez l'a encore. Il fonctionne toujours, mais ne reçoit plus de mises à jour. La personne qui gère le serveur peut le retirer et partager depuis TCF Mod Manager à la place.</value>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindFormat" xml:space="preserve">
-    <value>Le stub dans user\mods est en {0} et le payload en {1}. Remplacez le stub par celui du même zip que le payload - d'ici là, Ne répondre qu'à ce réseau refuse toutes les machines.</value>
+  <data name="AppUpdate_AddonPartsTitle" xml:space="preserve">
+    <value>Les deux parties de l'addon ne correspondent pas</value>
   </data>
-  <data name="AppUpdate_ServerMapConnectedBehindFormat" xml:space="preserve">
-    <value>Le serveur auquel vous vous connectez tourne en {0}, et la {1} est sortie. Seule la personne qui gère ce serveur peut le mettre à jour - prévenez-la.</value>
+  <data name="AppUpdate_AddonPartsFormat" xml:space="preserve">
+    <value>L'une est en {0} et l'autre en {1}, donc {2} peut refuser toutes les machines. Retirer l'addon règle le problème.</value>
   </data>
-  <data name="AppUpdate_ServerMapUpToDate" xml:space="preserve">
-    <value>Le mod Server Map est à jour.</value>
-  </data>
-  <data name="AppUpdate_ServerMapCheckFailed" xml:space="preserve">
-    <value>Impossible de vérifier sur sp-mod.com s'il existe un mod Server Map plus récent. Vérifier maintenant réessaie.</value>
-  </data>
-  <data name="AppUpdate_ServerMapOpenPage" xml:space="preserve">
-    <value>Ouvrir la page du mod</value>
+  <data name="AppUpdate_AddonHowToRemove" xml:space="preserve">
+    <value>Comment le retirer</value>
   </data>
   <data name="Nav_Help" xml:space="preserve">
     <value>Aide</value>
@@ -11245,10 +11230,10 @@ Les détails sont dans le journal :
     <value>Demande tout de suite à sp-mod s'il y a une version plus récente.</value>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Title" xml:space="preserve">
-    <value>Mod Server Map</value>
+    <value>Addon Server Map</value>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Body" xml:space="preserve">
-    <value>Si cette installation a le mod Server Map, sa version est aussi vérifiée ici.</value>
+    <value>Ceci s'affiche quand votre serveur, ou celui auquel vous vous connectez, a encore l'addon Server Map. Il n'est plus nécessaire.</value>
   </data>
   <data name="Tour_Help_Search_Title" xml:space="preserve">
     <value>Chercher dans l'aide</value>
@@ -13178,7 +13163,7 @@ Cliquez pour les afficher.</value>
     <value>Supprimer {0} ? Son personnage et sa progression disparaissent du serveur connecté. Le profil est sur une autre machine, donc aucune copie n'est conservée ici.</value>
   </data>
   <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
-    <value>L'argent et le bilan des raids nécessitent un mod Server Map plus récent sur le serveur connecté. Demandez à qui le gère de le mettre à jour.</value>
+    <value>Le serveur connecté utilise un ancien addon Server Map, qui ne peut pas envoyer l'argent et le bilan des raids. La personne qui le gère peut retirer l'addon et partager depuis TCF Mod Manager à la place.</value>
   </data>
   <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
     <value>L'argent et le bilan des raids n'ont pas pu être lus sur le serveur connecté pour l'instant. Nouvel essai sous peu.</value>

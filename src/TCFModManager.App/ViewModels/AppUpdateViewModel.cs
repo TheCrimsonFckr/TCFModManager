@@ -197,9 +197,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
         _ => InfoBarSeverity.Informational,
     };
 
-    // The app's own update decides the colour when there is one; a Server Map mod that is behind
-    // on its own is Caution - something to act on, on another machine or by hand.
-    public InfoBadgeSeverity BadgeSeverity => !UpdateAvailable && ServerMapModBehind
+    public InfoBadgeSeverity BadgeSeverity => !UpdateAvailable && AddonPartsDiffer
         ? InfoBadgeSeverity.Caution
         : Update?.ChangeKind switch
         {
@@ -291,7 +289,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
             if (CheckError is not null) AppLog.Warn("AppUpdate", CheckError);
         }
 
-        await CheckServerMapModAsync().ConfigureAwait(true);
+        RefreshServerMapInstall();
     }
 
     // ---- Acting on it ---------------------------------------------------------------------------

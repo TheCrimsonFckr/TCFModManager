@@ -432,8 +432,8 @@
                 </ui:NavigationViewItem>
                 <!-- The badge only appears when there's actually an update, and its colour matches
                      the banner's: informational for a bug fix, success for a feature release,
-                     attention for a major one - or caution when only the Server Map mod is behind. DataContext is set explicitly because an InfoBadge
-                     assigned to this property doesn't inherit one from the nav item. -->
+                     attention for a major one - or caution when the Server Map addon's two parts don't
+                     match. DataContext is set explicitly because an InfoBadge assigned to this property doesn't inherit one from the nav item. -->
                 <ui:NavigationViewItem
                     Content="{loc:Str Nav_AppUpdate}"
                     Icon="{ui:SymbolIcon ArrowCircleUp24}"

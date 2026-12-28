@@ -26,6 +26,8 @@ public static class SelfMod
     // The full guide. The wiki is the one place it is kept; the sp-mod page only covers installing.
     public const string WikiUrl = "https://github.com/TheCrimsonFckr/TCFModManager/wiki";
 
+    public const string RemoveAddonUrl = WikiUrl + "/Server-Map-hosting#stop-using-the-server-map-addon";
+
     public const string CodePasteUrl = "https://codepaste.sp-mod.com/";
 
     // The SPT Discord server, from the title bar's Discord button (OPEN-76 R4).

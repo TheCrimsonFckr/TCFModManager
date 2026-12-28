@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Localization;
@@ -177,39 +176,6 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     public bool IsServerOwner => LocalKey is not null;
 
     public bool HasKeyNotice => !string.IsNullOrWhiteSpace(KeyNotice);
-
-    //
-    // The Server Map mod's page on sp-mod.com, an addon of TCF Mod Manager - the one for this
-    // machine's SPT line, since each line has its own. Blank hides the button; the ids live in Core
-    // so the App update page's check links the same page.
-    //
-    public string AddonPageUrl
-    {
-        get
-        {
-            var installPath = _settings.Load().SptInstallPath;
-            return ServerMapAddon.PageUrl(
-                ServerMapModVersions.LineFor(ServerMapModVersions.FindInstalled(installPath), installPath));
-        }
-    }
-
-    public bool HasAddonPage => !string.IsNullOrWhiteSpace(AddonPageUrl);
-
-    //
-    // Opens the mod's page in the default browser.
-    //
-    // The server half is distributed as an addon rather than bundled with the app, because it is
-    // installed on a different machine from this one by a different person - an operator sets up a
-    // server once, and every player joining it needs nothing but this page switched on.
-    //
-    [RelayCommand(CanExecute = nameof(HasAddonPage))]
-    private void OpenAddonPage()
-    {
-        var url = AddonPageUrl;
-        if (string.IsNullOrWhiteSpace(url)) return;
-
-        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-    }
 
     public bool CanUseLocalKey =>
         LocalKey is not null && !string.Equals(LocalKey, KeyInput?.Trim(), StringComparison.Ordinal);

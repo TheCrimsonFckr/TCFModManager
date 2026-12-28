@@ -227,11 +227,13 @@ of the way.
 
 Once your players have TCF Mod Manager v2.0.0 or later:
 
-1. **Stop the server.**
-2. Delete the `TCFModManager\ServerMap\payload\` folder, and `TCFMM.ServerMap\` in the server's
-   `user\mods`.
-3. Start the server, and switch on [Share this server with other PCs](#share-my-server-with-other-pcs)
-   in the app.
+1. On **Installed**, on the server's PC, remove the Server Map addon - its folder is
+   `TCFMM.ServerMap`. If the server is running, the app offers to stop it first.
+2. Start the server.
+3. Switch on [Share this server with other PCs](#share-my-server-with-other-pcs) in **Options**.
+
+That leaves `TCFModManager\ServerMap\payload\` behind. It does nothing without the mod, so delete it
+if you like.
 
 **Keep `TCFModManager\data\ServerMap\`.** Your key, your list, the machines on the map and who owns
 which profile are there, and they all carry over.

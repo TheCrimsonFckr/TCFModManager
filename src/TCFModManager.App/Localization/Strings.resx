@@ -885,15 +885,6 @@ A mod list records which mods to install and enable. Applying one downloads what
     <value>Adds a page that connects to a shared SPT server, so you can see what it runs and compare it against what you have installed. The host shares it from their TCF Mod Manager. Use the same address and port you put in the SPT launcher; connecting sends nothing about your install, it only asks the server who it is.</value>
     <comment>Server Map is the mod's name and stays as it is.</comment>
   </data>
-  <data name="Options_ServerMapModNotice" xml:space="preserve">
-    <value>The Server Map addon isn't needed for this. Get it only for a server that runs without TCF Mod Manager open, or when you can't forward a second port.</value>
-  </data>
-  <data name="Options_GetServerMapMod" xml:space="preserve">
-    <value>Get the Server Map mod</value>
-  </data>
-  <data name="Options_GetServerMapModToolTip" xml:space="preserve">
-    <value>Opens the Server Map mod's page on sp-mod.com in your browser.</value>
-  </data>
   <data name="Options_ServerAddressPlaceholder" xml:space="preserve">
     <value>Server address (e.g. 127.0.0.1)</value>
     <comment>127.0.0.1 is an address and stays as it is.</comment>
@@ -6402,7 +6393,7 @@ The details are in the log:
     <value>Machines on this server</value>
   </data>
   <data name="ServerMap_MapUnsupported" xml:space="preserve">
-    <value>This server's Server Map mod is older than 0.2.0. It can serve its mod list, but it cannot show who is on it. Ask whoever runs the server to update the mod.</value>
+    <value>This server uses an old Server Map addon. It can serve its mod list, but it can't show who is on it. Whoever runs the server can remove the addon and share from TCF Mod Manager instead.</value>
   </data>
   <data name="ServerMap_MapUnavailable" xml:space="preserve">
     <value>Couldn't read the map just now. It is tried again in a minute.</value>
@@ -6728,48 +6719,38 @@ The details are in the log:
     <value>Couldn't save that setting - see the log.</value>
   </data>
   <data name="AppUpdate_ServerMapHeader" xml:space="preserve">
-    <value>Server Map mod</value>
-    <comment>Header of the App update page card about the Server Map server mod.</comment>
+    <value>Server Map addon</value>
+    <comment>Header of the App update page card about the retired Server Map addon.</comment>
   </data>
   <data name="AppUpdate_ServerMapLocalLabel" xml:space="preserve">
     <value>On this machine:</value>
-    <comment>Label left of the Server Map mod version installed on this machine's server.</comment>
+    <comment>Label left of the Server Map addon version on this machine's server.</comment>
   </data>
   <data name="AppUpdate_ServerMapConnectedLabel" xml:space="preserve">
     <value>On the server you connect to:</value>
-    <comment>Label left of the Server Map mod version the connected server reports.</comment>
+    <comment>Label left of the Server Map addon version the connected server reports.</comment>
   </data>
-  <data name="AppUpdate_ServerMapBehindTitle" xml:space="preserve">
-    <value>A newer Server Map mod is out</value>
-    <comment>Title of the warning when the Server Map mod is older than the newest on sp-mod.com.</comment>
+  <data name="AppUpdate_AddonRetiredTitle" xml:space="preserve">
+    <value>The Server Map addon isn't needed any more</value>
+    <comment>Title of the notice on the Server Map addon card.</comment>
   </data>
-  <data name="AppUpdate_ServerMapLocalBehindFormat" xml:space="preserve">
-    <value>Version {0} is out and this machine's server runs {1}. Stop the server, replace the payload and the stub with the ones in the new zip, then start it again - INSTALL.txt in the zip has the steps.</value>
-    <comment>{0} newest version on sp-mod.com, {1} version installed here. The mod is installed by hand; the app cannot update it.</comment>
+  <data name="AppUpdate_AddonRetiredHereFormat" xml:space="preserve">
+    <value>TCF Mod Manager now shares the server by itself, and the addon gets no more updates. Once your players have TCF Mod Manager 2.0.0 or later, remove it on {0}, start the server, and switch on {1} in {2}. Your key and list stay the same.</value>
+    <comment>{0} is the Installed page, {1} the Options switch Sharing_Title, {2} the Options page.</comment>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindTitle" xml:space="preserve">
-    <value>The stub is older than the payload</value>
-    <comment>Title of the warning when the Server Map stub in user\mods is older than its payload.</comment>
+  <data name="AppUpdate_AddonRetiredConnected" xml:space="preserve">
+    <value>The server you connect to still has it. It keeps working, but gets no more updates. Whoever runs the server can remove it and share from TCF Mod Manager instead.</value>
   </data>
-  <data name="AppUpdate_ServerMapStubBehindFormat" xml:space="preserve">
-    <value>The stub in user\mods is {0} and the payload is {1}. Replace the stub with the one from the same zip as the payload - until you do, Only answer this network refuses every machine.</value>
-    <comment>{0} stub version, {1} payload version. 'Only answer this network' is the Options switch Options_ServerMapLanOnly; use its translation.</comment>
+  <data name="AppUpdate_AddonPartsTitle" xml:space="preserve">
+    <value>The addon's two parts don't match</value>
   </data>
-  <data name="AppUpdate_ServerMapConnectedBehindFormat" xml:space="preserve">
-    <value>The server you connect to runs {0}, and {1} is out. Only whoever runs that server can update it - let them know.</value>
-    <comment>{0} version the connected server reports, {1} newest version on sp-mod.com.</comment>
+  <data name="AppUpdate_AddonPartsFormat" xml:space="preserve">
+    <value>One is {0} and the other {1}, so {2} may refuse every machine. Removing the addon fixes that.</value>
+    <comment>{0} and {1} are the versions of the addon's two parts, {2} the Options switch Options_ServerMapLanOnly.</comment>
   </data>
-  <data name="AppUpdate_ServerMapUpToDate" xml:space="preserve">
-    <value>The Server Map mod is up to date.</value>
-    <comment>Shown on the Server Map mod card when nothing is behind.</comment>
-  </data>
-  <data name="AppUpdate_ServerMapCheckFailed" xml:space="preserve">
-    <value>Couldn't check sp-mod.com for a newer Server Map mod. Check now tries again.</value>
-    <comment>'Check now' is AppUpdate_CheckNow; use its translation.</comment>
-  </data>
-  <data name="AppUpdate_ServerMapOpenPage" xml:space="preserve">
-    <value>Open the mod page</value>
-    <comment>Button opening the Server Map mod's page on sp-mod.com.</comment>
+  <data name="AppUpdate_AddonHowToRemove" xml:space="preserve">
+    <value>How to remove it</value>
+    <comment>Button; opens the wiki's steps in the browser.</comment>
   </data>
   <data name="Nav_Help" xml:space="preserve">
     <value>Help</value>
@@ -11001,7 +10982,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>This profile's file couldn't be read.</value>
   </data>
   <data name="Profile_RemoteStatsOldMod" xml:space="preserve">
-    <value>Money and raid record need a newer Server Map mod on the connected server. Ask whoever runs it to update.</value>
+    <value>The connected server uses an old Server Map addon, which can't send money and raid record. Whoever runs it can remove the addon and share from TCF Mod Manager instead.</value>
   </data>
   <data name="Profile_RemoteStatsUnavailable" xml:space="preserve">
     <value>Money and raid record couldn't be read from the connected server just now. Trying again shortly.</value>
@@ -14015,12 +13996,12 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Feature tour, App update: the Check now button.</comment>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Title" xml:space="preserve">
-    <value>Server Map mod</value>
-    <comment>Feature tour, App update: the Server Map mod card: step title.</comment>
+    <value>Server Map addon</value>
+    <comment>Feature tour, App update: the Server Map addon card: step title.</comment>
   </data>
   <data name="Tour_AppUpdate_ServerMap_Body" xml:space="preserve">
-    <value>When this install has the Server Map mod, its version is checked here too.</value>
-    <comment>Feature tour, App update: the Server Map mod card.</comment>
+    <value>This shows when your server, or the one you connect to, still has the Server Map addon. It isn't needed any more.</value>
+    <comment>Feature tour, App update: the Server Map addon card.</comment>
   </data>
   <data name="Tour_Help_Search_Title" xml:space="preserve">
     <value>Search Help</value>
