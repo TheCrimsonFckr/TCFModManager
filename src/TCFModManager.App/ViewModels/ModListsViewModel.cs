@@ -754,7 +754,9 @@ public partial class ModListsViewModel : LocalizedViewModel
     public void Refresh(Guid? select = null)
     {
         var data = AppServices.ModLists.Load();
-        var keep = select ?? Selected?.Id;
+        var shown = Selected?.Id;
+        var keep = select ?? shown;
+        var outcome = ShownOutcome;
 
         Lists.Clear();
 
@@ -785,6 +787,7 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         var active = Lists.FirstOrDefault(l => l.IsActive);
         if (active is not null && Selected?.Id == active.Id) StatusMessage = Text(Strings.ModLists_FollowingFormat, active.Name);
+        if (outcome is not null && Selected?.Id == shown) ShowOutcome(outcome);
         RefreshListProfiles();
     }
 

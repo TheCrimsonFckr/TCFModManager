@@ -189,8 +189,18 @@ public partial class ModListsViewModel
 
         if (Selected?.Id != listId || !PreviewCommand.CanExecute(null)) return;
 
-        await PreviewCommand.ExecuteAsync(null);
+        _planKeepsOutcome = true;
+        try
+        {
+            await PreviewCommand.ExecuteAsync(null);
+        }
+        finally
+        {
+            _planKeepsOutcome = false;
+        }
     }
+
+    private bool _planKeepsOutcome;
 
     //
     // Works out what applying the selected list would do. Nothing moves and nothing downloads.
@@ -266,7 +276,7 @@ public partial class ModListsViewModel
         SetBehind(plan);
         SetApplyBlockers(ApplyBlockers(preview));
         NotifyPlanWording();
-        StatusMessage = PlanStatus(preview);
+        if (!_planKeepsOutcome || ShownOutcome is null) StatusMessage = PlanStatus(preview);
         UpdateBlockerWatch();
     }
 

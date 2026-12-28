@@ -31,8 +31,8 @@ public partial class ModListsViewModel
 
         ClearPlan();
         await AppServices.ServerAutoUpdate.RunNowAsync(list);
-        StatusMessage = AppServices.ServerAutoUpdate.Summary ?? string.Empty;
         Refresh(list.Id);
+        if (AppServices.ServerAutoUpdate is { IsRunning: false, IsUndoing: false, Summary: { } summary }) ShowOutcome(summary);
     }
 
     private void HookKeepUp() =>

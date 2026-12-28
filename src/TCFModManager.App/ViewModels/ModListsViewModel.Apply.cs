@@ -79,23 +79,20 @@ public partial class ModListsViewModel
                     return;
 
                 case ListApplyEnd.Completed:
-                    StatusMessage = outcome.Message;
                     ClearPlan();
                     Refresh(preview.List.Id);
+                    ShowOutcome(outcome.Message);
                     AfterListApplied(preview.List, activeBefore);
                     return;
 
                 case ListApplyEnd.NothingFetched:
-                    StatusMessage = outcome.Message;
-                    RefusedNotice = outcome.Refused;
-                    SetStoppedApply(outcome.Result);
+                    ShowOutcome(outcome.Message, outcome.Result, outcome.Refused);
                     return;
 
                 default:
-                    StatusMessage = outcome.Message;
                     ClearPlan();
                     Refresh(preview.List.Id);
-                    if (outcome.Result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused) SetStoppedApply(outcome.Result);
+                    ShowOutcome(outcome.Message, outcome.Result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused ? outcome.Result : null);
                     return;
             }
         });
@@ -163,6 +160,24 @@ public partial class ModListsViewModel
 
     private bool CanStopServerAndApply => !IsBusy && _preview is not null && !HasUnsavedChanges && CanStopServerToApply;
 
+    private sealed record ApplyOutcome(string Message, ModListApplyResult? Stopped, string? Refused);
+
+    // What the last apply or undo said, kept through a refresh of the same list.
+    private ApplyOutcome? _outcome;
+
+    private ApplyOutcome? ShownOutcome => _outcome is { } outcome && outcome.Message == StatusMessage ? outcome : null;
+
+    private void ShowOutcome(string message, ModListApplyResult? stopped = null, string? refused = null) =>
+        ShowOutcome(new ApplyOutcome(message, stopped, refused));
+
+    private void ShowOutcome(ApplyOutcome outcome)
+    {
+        _outcome = outcome;
+        StatusMessage = outcome.Message;
+        RefusedNotice = outcome.Refused;
+        SetStoppedApply(outcome.Stopped);
+    }
+
     private ModListApplyResult? _stoppedApply;
 
     // OPEN-44 R11: each mod an apply couldn't fetch and why, when it fetched none of them.
@@ -208,27 +223,30 @@ public partial class ModListsViewModel
 
             if (outcome.Result is not { } result)
             {
-                StatusMessage = Strings.ModLists_NothingToUndo;
                 Refresh();
+                ShowOutcome(Strings.ModLists_NothingToUndo);
                 return;
             }
 
+            string message;
+
             if (result.Completed)
             {
-                StatusMessage = Text(
+                message = Text(
                     Strings.ModLists_UndoneFormat,
                     result.Enabled.Moved.Count,
                     result.Disabled.Moved.Count);
-                if (outcome.Profiles is { } profiles) StatusMessage += " " + profiles;
+                if (outcome.Profiles is { } profiles) message += " " + profiles;
             }
             else
             {
                 if (result.Moves.Count > 0) await ListApplyRun.RevertMovesAsync(result.Moves, WaitingForInstall);
-                StatusMessage = Text(Strings.ModLists_UndoFailedFormat, ModListProblems.Describe(result));
+                message = Text(Strings.ModLists_UndoFailedFormat, ModListProblems.Describe(result));
             }
 
             ClearPlan();
             Refresh();
+            ShowOutcome(message);
         });
     }
 }
