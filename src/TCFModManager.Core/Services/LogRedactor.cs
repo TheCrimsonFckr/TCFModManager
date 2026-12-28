@@ -15,7 +15,7 @@ namespace TCFModManager.Core.Services;
 //   - an IPv4 address with a port becomes <ip>:<port>, except this machine's own (127.0.0.1, 0.0.0.0).
 //     Without a port a dotted number is left alone - "1.8.0.0" is far more often a version.
 //
-// With RedactionValues, also:
+// And, when RedactionValues names them:
 //
 //   - the computer's name becomes <machine>;
 //   - the Server Map host, with or without a port, becomes <server> (the port kept);
@@ -31,9 +31,6 @@ public static partial class LogRedactor
 
     [GeneratedRegex(@"(?<![\d.])(?<ip>\d{1,3}(?:\.\d{1,3}){3}):(?<port>\d{2,5})\b")]
     private static partial Regex Address();
-
-    public static string Redact(string text, string? userProfile, string? userName) =>
-        Redact(text, new RedactionValues { UserProfile = userProfile, UserName = userName });
 
     public static string Redact(string text, RedactionValues values)
     {

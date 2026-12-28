@@ -60,7 +60,6 @@ public class BepInExConfigFileTests
         Assert.True(setting.IsBoolean);
         Assert.Equal("true", setting.DefaultValue);
         Assert.Equal("false", setting.Value);
-        Assert.False(setting.IsAtDefault);
     }
 
     [Fact]
@@ -230,7 +229,6 @@ public class BepInExConfigFileTests
         setting.ResetToDefault();
 
         Assert.Equal("true", setting.Value);
-        Assert.True(setting.IsAtDefault);
     }
 
     [Fact]

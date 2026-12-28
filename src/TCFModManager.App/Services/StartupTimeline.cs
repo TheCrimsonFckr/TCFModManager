@@ -61,14 +61,6 @@ public static class StartupTimeline
 
     public static double NowMs => Offset + Clock.Elapsed.TotalMilliseconds;
 
-    public static bool IsStartPageReady
-    {
-        get
-        {
-            lock (Gate) return _readyAt is not null;
-        }
-    }
-
     public static void Mark(StartupPoint point)
     {
         var at = NowMs;

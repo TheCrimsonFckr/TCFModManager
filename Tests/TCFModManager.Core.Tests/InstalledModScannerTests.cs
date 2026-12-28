@@ -385,7 +385,7 @@ public class InstalledModScannerTests : IDisposable
         var result = InstalledModScanner.Scan(_installRoot);
 
         Assert.Equal(2, result.Count);
-        Assert.Equal("Split", Assert.Single(ModDisableService.DuplicatedNames(result)));
+        Assert.Equal("Split", Assert.Single(ModDisableService.DuplicatePairs(result)).Enabled.Name);
     }
 
     [Fact]

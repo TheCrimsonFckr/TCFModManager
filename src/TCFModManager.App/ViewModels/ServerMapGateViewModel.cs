@@ -48,7 +48,6 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     private string _appPortInput = "";
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]
     [NotifyCanExecuteChangedFor(nameof(ReconnectCommand))]
     private bool _isBusy;
 
@@ -433,7 +432,6 @@ public sealed partial class ServerMapGateViewModel : LocalizedViewModel
     // Public so the pre-launch check can ask for a fresh handshake rather than reading whatever the
     // last one said - the point of that check is that it is current at the moment of launching.
     //
-    [RelayCommand(CanExecute = nameof(CanConnect))]
     public async Task ConnectAsync()
     {
         IsBusy = true;

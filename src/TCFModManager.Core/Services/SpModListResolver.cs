@@ -292,8 +292,6 @@ public sealed record SpModDependencies(
     string? Detail = null)
 {
     public bool Succeeded => Failure is null;
-
-    public IEnumerable<SpModDependency> Addable => Missing.Where(d => d.HasVersion);
 }
 
 public readonly record struct SpModResolveProgress(int Done, int Total);

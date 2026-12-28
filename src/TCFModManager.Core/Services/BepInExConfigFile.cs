@@ -373,8 +373,6 @@ public sealed class BepInExConfigSetting
 
     public bool HasDefault => DefaultValue is not null;
 
-    public bool IsAtDefault => DefaultValue is not null && string.Equals(Value, DefaultValue, StringComparison.Ordinal);
-
     // True when the setting is a fixed choice - an enum, whose acceptable values the file lists.
     public bool HasChoices => AcceptableValues.Count > 0;
 

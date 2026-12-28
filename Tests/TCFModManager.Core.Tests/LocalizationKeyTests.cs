@@ -26,8 +26,8 @@ public static class AppSource
 
     public static string Resx => Path.Combine(ProjectDir, "Localization", "Strings.resx");
 
-    public static string PseudoResx =>
-        Path.Combine(ProjectDir, "Localization", "Strings.qps-ploc.resx");
+    // Generated from Strings.resx by this project's build, into its own output.
+    public static string PseudoResx => Path.Combine(AppContext.BaseDirectory, "Strings.qps-ploc.resx");
 
     public static IEnumerable<string> Files(params string[] extensions) => FilesIn(ProjectDir, extensions);
 
@@ -225,17 +225,19 @@ public class LocalizationKeyTests
 
         Assert.True(
             missing.Count == 0,
-            "Named in Meta_ShippedLanguages with no Strings.<tag>.resx beside it (the pseudo-locale "
-            + "is generated, so build TCFModManager.App if that is the one listed):"
+            "Named in Meta_ShippedLanguages with no Strings.<tag>.resx beside it:"
             + Environment.NewLine + string.Join(Environment.NewLine, missing));
     }
 
     // English is the neutral file rather than a language of its own - it is what the others are
     // translations OF, and the end of the fallback chain.
     private static string ResxFor(string tag) =>
-        tag == "en"
-            ? AppSource.Resx
-            : Path.Combine(AppSource.ProjectDir, "Localization", $"Strings.{tag}.resx");
+        tag switch
+        {
+            "en" => AppSource.Resx,
+            "qps-ploc" => AppSource.PseudoResx,
+            _ => Path.Combine(AppSource.ProjectDir, "Localization", $"Strings.{tag}.resx"),
+        };
 
     private static string[] Shipped() =>
         XDocument.Load(AppSource.Resx).Root!.Elements("data")

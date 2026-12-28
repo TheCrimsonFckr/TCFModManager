@@ -371,7 +371,7 @@ public class SpModListResolverTests
 
         Assert.Equal(2, result.Missing.Count);
         Assert.False(Assert.Single(result.Missing, d => d.ModId == 50).HasVersion);
-        Assert.Equal([51], result.Addable.Select(d => d.ModId));
+        Assert.True(Assert.Single(result.Missing, d => d.ModId == 51).HasVersion);
     }
 
     // OPEN-44 R10: the headless takes Stance Overhaul Fika Sync; the list keeps Stance Overhaul on the

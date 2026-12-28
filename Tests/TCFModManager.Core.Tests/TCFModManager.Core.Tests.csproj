@@ -20,4 +20,22 @@
     <ProjectReference Include="..\..\src\TCFModManager.Core\TCFModManager.Core.csproj" />
   </ItemGroup>
 
+  <!--
+    The tests' own copy of the pseudo-locale, made by the app project's target without building the
+    app. In obj\ rather than beside Strings.resx, so it can't clash with an app build next to it.
+  -->
+  <ItemGroup>
+    <UpToDateCheckInput Include="..\..\src\TCFModManager.App\Localization\Strings.resx" />
+  </ItemGroup>
+
+  <Target Name="GeneratePseudoLocale" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <PseudoLocaleCopy>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'Strings.qps-ploc.resx'))</PseudoLocaleCopy>
+    </PropertyGroup>
+    <MSBuild Projects="..\..\src\TCFModManager.App\TCFModManager.App.csproj" Targets="GeneratePseudoLocale" Properties="PseudoResx=$(PseudoLocaleCopy)" />
+    <ItemGroup>
+      <None Include="$(PseudoLocaleCopy)" TargetPath="Strings.qps-ploc.resx" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
 </Project>

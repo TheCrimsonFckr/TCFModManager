@@ -47,8 +47,8 @@ public sealed record ModListAction
     // this action belongs to.
     public bool IsAddon { get; init; }
 
-    // The version id to fetch. Null when the list couldn't pin one, which is what
-    // NeedsVersionLookup reports.
+    // The version id to fetch. Null when the list couldn't pin one: the apply step then asks sp-mod
+    // for the mod's versions and finds TargetVersion among them.
     public int? VersionId { get; init; }
 
     // The version string the list names.
@@ -86,13 +86,9 @@ public sealed record ModListAction
 
     public IReadOnlyList<string> NeededBy { get; init; } = [];
 
-    // True for anything this action will fetch from The Forge.
+    // True for anything this action will fetch from sp-mod.
     public bool IsFetch =>
         Kind is ModListActionKind.Install or ModListActionKind.Update || NeedsUpdateAfterEnable;
-
-    // A fetch that has no version id to fetch, so the apply step has to ask The Forge for the
-    // mod's versions and either find TargetVersion or fall back with the user's say-so.
-    public bool NeedsVersionLookup => IsFetch && VersionId is null;
 }
 
 //
@@ -116,22 +112,12 @@ public sealed class ModListPlan
     public IEnumerable<ModListAction> Pinned => Of(ModListActionKind.Pinned);
     public IEnumerable<ModListAction> Behind => Actions.Where(a => a.ListIsBehind);
 
-    // Fetches that couldn't be pinned to a version id and need a live lookup first.
-    public IEnumerable<ModListAction> NeedingVersionLookup => Actions.Where(a => a.NeedsVersionLookup);
-
     // Nothing to fetch and nothing to move - the install already matches the list, give or take
     // whatever the user has to fetch by hand.
     public bool IsNoOp =>
         Actions.All(a => a.Kind is ModListActionKind.Keep or ModListActionKind.Pinned or ModListActionKind.Manual);
 
     public bool RequiresDownloads => Actions.Any(a => a.IsFetch);
-
-    //
-    // BepInEx holds open handles on loaded plugin DLLs, so moving a mod into its .disabled
-    // container fails while the game is running. Enabling doesn't hit that - nothing has the
-    // disabled copy open - it just doesn't take effect until the client restarts.
-    //
-    public bool RequiresGameClosed => Disable.Any();
 
     private IEnumerable<ModListAction> Of(ModListActionKind kind) => Actions.Where(a => a.Kind == kind);
 }

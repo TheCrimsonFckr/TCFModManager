@@ -25,7 +25,6 @@ public sealed class ModDependencyGraph
 
     private readonly Dictionary<InstalledMod, List<ModDependencyLink>> _dependents = [];
     private readonly Dictionary<InstalledMod, List<ModDependencyLink>> _dependencies = [];
-    private readonly Dictionary<InstalledMod, List<string>> _unresolved = [];
 
     private ModDependencyGraph() { }
 
@@ -64,7 +63,6 @@ public sealed class ModDependencyGraph
 
                 if (!byIdentifier.TryGetValue(declared.Identifier, out var matches))
                 {
-                    graph.AddUnresolved(mod, declared.Identifier);
                     if (mayBeMissing) graph.AddMissing(mod, new ModMissingDependency(declared.Identifier, null));
                     continue;
                 }
@@ -76,7 +74,6 @@ public sealed class ModDependencyGraph
                 var sameSide = matches.Where(m => m.Target == mod.Target).ToList();
                 if (sameSide.Count == 0)
                 {
-                    graph.AddUnresolved(mod, declared.Identifier);
                     if (mayBeMissing) graph.AddMissing(mod, new ModMissingDependency(declared.Identifier, null));
                     continue;
                 }
@@ -152,10 +149,6 @@ public sealed class ModDependencyGraph
             .Select(link => owner.TryGetValue(link.Dependency, out var j) ? j : -1)
             .Where(j => j >= 0));
     }
-
-    // Identifiers a mod declares that nothing installed provides.
-    public IReadOnlyList<string> UnresolvedOf(InstalledMod mod) =>
-        _unresolved.TryGetValue(mod, out var identifiers) ? identifiers : [];
 
     public IReadOnlyList<ModMissingDependency> MissingOf(InstalledMod mod) =>
         _missing.TryGetValue(mod, out var missing) ? missing : [];
@@ -258,11 +251,5 @@ public sealed class ModDependencyGraph
     {
         if (!_missing.TryGetValue(mod, out var list)) _missing[mod] = list = [];
         if (!list.Any(m => string.Equals(m.Identifier, missing.Identifier, StringComparison.OrdinalIgnoreCase))) list.Add(missing);
-    }
-
-    private void AddUnresolved(InstalledMod mod, string identifier)
-    {
-        if (!_unresolved.TryGetValue(mod, out var list)) _unresolved[mod] = list = [];
-        if (!list.Contains(identifier, StringComparer.OrdinalIgnoreCase)) list.Add(identifier);
     }
 }

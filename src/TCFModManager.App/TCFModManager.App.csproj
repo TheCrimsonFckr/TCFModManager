@@ -104,6 +104,7 @@
   -->
   <PropertyGroup>
     <StringsResx>$(MSBuildProjectDirectory)\Localization\Strings.resx</StringsResx>
+    <PseudoResx Condition="'$(PseudoResx)' == ''">$(MSBuildProjectDirectory)\Localization\Strings.qps-ploc.resx</PseudoResx>
     <StringsAccessor>$(MSBuildProjectDirectory)\Localization\Strings.Designer.cs</StringsAccessor>
   </PropertyGroup>
 
@@ -387,20 +388,21 @@
     Written on EVERY build, embedded only under the property.
 
     Generating it always is what keeps it honest: the file is a pure function of Strings.resx, so a
-    build regenerates it the moment a key is added, and D7's test can assert it has a form for every
-    key without anyone having had to remember the flag. Embedding is the part that must stay behind
+    build regenerates it the moment a key is added, and nobody has to remember the flag. The tests
+    run this target for a copy of their own (PseudoResx), so they don't need this project built.
+    Embedding is the part that must stay behind
     the flag, because a shipped pseudo-locale would show up in the Options dropdown.
   -->
   <Target Name="GeneratePseudoLocale"
           BeforeTargets="AssignTargetPaths"
           Inputs="$(StringsResx)"
-          Outputs="$(MSBuildProjectDirectory)\Localization\Strings.qps-ploc.resx">
-    <WritePseudoLocale Source="$(StringsResx)" Destination="$(MSBuildProjectDirectory)\Localization\Strings.qps-ploc.resx" />
+          Outputs="$(PseudoResx)">
+    <WritePseudoLocale Source="$(StringsResx)" Destination="$(PseudoResx)" />
   </Target>
 
   <Target Name="EmbedPseudoLocale" BeforeTargets="AssignTargetPaths" DependsOnTargets="GeneratePseudoLocale" Condition="'$(PseudoLocale)' == 'true'">
     <ItemGroup>
-      <EmbeddedResource Include="$(MSBuildProjectDirectory)\Localization\Strings.qps-ploc.resx" />
+      <EmbeddedResource Include="$(PseudoResx)" />
     </ItemGroup>
   </Target>
 

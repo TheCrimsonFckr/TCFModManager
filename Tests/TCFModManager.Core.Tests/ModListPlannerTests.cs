@@ -77,7 +77,6 @@ public class ModListPlannerTests
         Assert.Equal("SAIN", action.Name);
         Assert.Equal(2426, action.ModId);
         Assert.Equal(55, action.VersionId);
-        Assert.False(action.NeedsVersionLookup);
         Assert.True(plan.RequiresDownloads);
         Assert.False(plan.IsNoOp);
     }
@@ -100,9 +99,9 @@ public class ModListPlannerTests
         var plan = ModListPlanner.Build(Exclusive(Entry("SAIN", 2426, version: "3.2.0")), []);
 
         var action = Only(plan, ModListActionKind.Install);
-        Assert.True(action.NeedsVersionLookup);
+        Assert.True(action.IsFetch);
+        Assert.Null(action.VersionId);
         Assert.Equal("3.2.0", action.TargetVersion);
-        Assert.Same(action, Assert.Single(plan.NeedingVersionLookup));
     }
 
     [Fact]
@@ -114,7 +113,6 @@ public class ModListPlannerTests
 
         Assert.Equal("SAIN", Only(plan, ModListActionKind.Keep).Name);
         Assert.True(plan.IsNoOp);
-        Assert.False(plan.RequiresGameClosed);
     }
 
     [Fact]
@@ -268,7 +266,6 @@ public class ModListPlannerTests
 
         Assert.Equal("SAIN", Only(plan, ModListActionKind.Enable).Name);
         Assert.False(plan.RequiresDownloads);
-        Assert.False(plan.RequiresGameClosed);
     }
 
     [Fact]
@@ -307,7 +304,6 @@ public class ModListPlannerTests
         var action = Only(plan, ModListActionKind.Enable);
         Assert.False(action.NeedsUpdateAfterEnable);
         Assert.False(action.IsFetch);
-        Assert.False(action.NeedsVersionLookup);
         Assert.False(plan.RequiresDownloads);
     }
 
@@ -319,8 +315,8 @@ public class ModListPlannerTests
             [Installed("SAIN", 2426, "3.1.0", disabled: true)]);
 
         var action = Only(plan, ModListActionKind.Enable);
-        Assert.True(action.NeedsVersionLookup);
-        Assert.Same(action, Assert.Single(plan.NeedingVersionLookup));
+        Assert.True(action.IsFetch);
+        Assert.Null(action.VersionId);
     }
 
     [Fact]
@@ -346,7 +342,6 @@ public class ModListPlannerTests
         Assert.Equal("Realism", action.Name);
         Assert.Equal(1263, action.ModId);
         Assert.Null(action.Entry);
-        Assert.True(plan.RequiresGameClosed);
     }
 
     [Fact]
@@ -357,7 +352,6 @@ public class ModListPlannerTests
             [Installed("SAIN", 2426, "3.2.0"), Installed("Realism", 1263, "1.4.2")]);
 
         Assert.Empty(plan.Disable);
-        Assert.False(plan.RequiresGameClosed);
     }
 
     [Fact]
@@ -392,7 +386,6 @@ public class ModListPlannerTests
 
         Assert.Equal("SVM", Only(plan, ModListActionKind.Pinned).Name);
         Assert.True(plan.IsNoOp);
-        Assert.False(plan.RequiresGameClosed);
     }
 
     [Fact]
@@ -504,7 +497,6 @@ public class ModListPlannerTests
         Assert.Equal("Looting Bots", Only(plan, ModListActionKind.Disable).Name);
         Assert.Empty(plan.Keep);
         Assert.True(plan.RequiresDownloads);
-        Assert.True(plan.RequiresGameClosed);
         Assert.False(plan.IsNoOp);
     }
 }

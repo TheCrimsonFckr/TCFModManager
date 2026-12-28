@@ -288,7 +288,7 @@ public sealed class LogDiagnosisTests : IDisposable
             "Failed to load profile with ID '6ab93267b208402e592581aa'. 6ab93267b208402e592581aa again",
             "client 192.168.1.20:25565 joined; server https://127.0.0.1:6969; plugin 1.8.0.0");
 
-        var redacted = LogRedactor.Redact(text, @"C:\Users\jdoe", "jdoe");
+        var redacted = LogRedactor.Redact(text, new RedactionValues { UserProfile = @"C:\Users\jdoe", UserName = "jdoe" });
 
         Assert.DoesNotContain("jdoe", redacted, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(@"%USERPROFILE%\SPT\user\patchers", redacted);

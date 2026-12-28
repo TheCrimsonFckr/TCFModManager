@@ -149,12 +149,6 @@ public static class ThemeMath
         };
     }
 
-    public static ThemeColor CardColor(ThemeColors resolved)
-    {
-        var page = CompositeOver(resolved.Page!.Value, resolved.Background!.Value);
-        return CompositeOver(resolved.Surface!.Value, page);
-    }
-
     private static byte Lerp(byte from, byte to, double amount) =>
         (byte)Math.Round(from + (to - from) * amount);
 

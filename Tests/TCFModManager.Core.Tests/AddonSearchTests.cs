@@ -58,11 +58,10 @@ public class AddonSearchTests
         Assert.Empty(AddonSearch.Match(All, query, titleOnly: false));
 
     [Fact]
-    public void ADetachedAddon_Matches_ButBringsNoParent()
+    public void ADetachedAddon_Matches()
     {
         var matches = AddonSearch.Match(All, "scribble", titleOnly: false);
 
         Assert.Equal([Scribbles, Orphan], matches);
-        Assert.Equal([CamoId], AddonSearch.ParentIds(matches));
     }
 }

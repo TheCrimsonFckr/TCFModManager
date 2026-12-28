@@ -331,16 +331,13 @@ public class ServerMapReportingTests
     }
 
     [Fact]
-    public void ADeclineIsRememberedAndCanBeForgotten()
+    public void ADeclineIsRemembered()
     {
         var settings = new ServerMapSettings();
         var server = Pinned("AABB");
 
         ServerMapReporting.SetConsent(settings, server, allowed: false);
         Assert.Equal(ReportConsentState.Declined, ServerMapReporting.ConsentFor(settings, server));
-
-        ServerMapReporting.ForgetConsent(settings, server);
-        Assert.Equal(ReportConsentState.Unanswered, ServerMapReporting.ConsentFor(settings, server));
     }
 
     [Fact]

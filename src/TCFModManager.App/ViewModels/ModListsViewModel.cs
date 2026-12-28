@@ -246,8 +246,6 @@ public sealed record ModListEntryRowViewModel(ModListEntry Entry, string Name, s
     // OPEN-44 S2: the most severe "Where it goes" finding, its line, and the rest in the tooltip.
     public PlacementFinding? Placement { get; init; }
 
-    public bool HasPlacement => Placement is not null;
-
     public bool PlacementIsWarning => Placement?.Severity == PlacementSeverity.Warning;
 
     public string? PlacementLine { get; init; }
@@ -810,7 +808,6 @@ public partial class ModListsViewModel : LocalizedViewModel
     }
 
     // Saves what's installed right now as a new list.
-    [RelayCommand]
     private async Task CaptureAsync()
     {
         var name = NewListName.Trim();

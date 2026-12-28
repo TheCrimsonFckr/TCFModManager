@@ -65,7 +65,7 @@ public class InstallClientHalfAsideTests : IDisposable
     {
         var first = await InstallAsync("1.0.0");
 
-        var aside = ModDisableService.MoveFiles(_install, first.Files.Where(ModDisableService.IsClientFile), disable: true, "Dynamic Maps");
+        var aside = ModDisableService.MoveFiles(_install, first.Files.Where(f => f.StartsWith("BepInEx/", StringComparison.Ordinal)), disable: true, "Dynamic Maps");
         Assert.Single(aside.Moved);
 
         var second = await InstallAsync("1.1.0");
@@ -84,14 +84,6 @@ public class InstallClientHalfAsideTests : IDisposable
 
         Assert.Equal("client 1.1.0", File.ReadAllText(LiveClient));
         Assert.False(File.Exists(AsideClient));
-    }
-
-    [Fact]
-    public void ClientFilesArePluginsAndPatchers()
-    {
-        Assert.True(ModDisableService.IsClientFile("BepInEx/patchers/X.dll"));
-        Assert.False(ModDisableService.IsClientFile("SPT/user/mods/DynamicMaps/server.dll"));
-        Assert.False(ModDisableService.IsClientFile("BepInEx/config/x.cfg"));
     }
 
     [Fact]

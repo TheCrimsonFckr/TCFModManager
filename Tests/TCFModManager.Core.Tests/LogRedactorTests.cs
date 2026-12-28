@@ -69,16 +69,6 @@ public sealed class LogRedactorTests
     }
 
     [Fact]
-    public void The_two_argument_overload_is_unchanged()
-    {
-        var text = @"C:\Users\jdoe\SPT and jdoe on 6ab93267b208402e592581aa from 192.168.1.20:25565";
-
-        Assert.Equal(
-            LogRedactor.Redact(text, new RedactionValues { UserProfile = @"C:\Users\jdoe", UserName = "jdoe" }),
-            LogRedactor.Redact(text, @"C:\Users\jdoe", "jdoe"));
-    }
-
-    [Fact]
     public void The_server_host_is_taken_out_before_the_address_rule_sees_it()
     {
         var redacted = LogRedactor.Redact(

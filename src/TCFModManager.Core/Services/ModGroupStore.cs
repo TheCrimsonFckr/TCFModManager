@@ -169,18 +169,4 @@ public sealed class ModGroupStore
         Merge(data, from, into);
         Save(data);
     }
-
-    // Assigns modName to groupId, or clears its assignment (back to Ungrouped) when groupId is null.
-    public void AssignMod(string modName, Guid? groupId)
-    {
-        var data = Load();
-        var key = KeyFor(modName);
-
-        if (groupId is null)
-            data.Assignments.Remove(key);
-        else
-            data.Assignments[key] = groupId.Value;
-
-        Save(data);
-    }
 }

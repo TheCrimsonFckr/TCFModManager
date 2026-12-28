@@ -40,8 +40,6 @@ internal static class Motion
 
     private static bool _enabled = Read();
 
-    public static AnimationPreference Preference => _preference;
-
     public static void SetPreference(AnimationPreference preference)
     {
         _preference = preference;

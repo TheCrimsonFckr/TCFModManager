@@ -305,17 +305,4 @@ public class ModDisableServiceTests : IDisposable
         var root = Path.Combine(_installRoot, ".tcfmm-duplicates");
         return Directory.Exists(root) ? Directory.GetDirectories(root) : [];
     }
-
-    [Fact]
-    public void DuplicatedNames_FindsModsPresentInBothStates()
-    {
-        var mods = new[]
-        {
-            Scanned(Path.Combine("a", "SomeMod"), "SomeMod", false),
-            Scanned(Path.Combine("b", "SomeMod"), "SomeMod", true),
-            Scanned(Path.Combine("c", "Clean"), "Clean", false),
-        };
-
-        Assert.Equal("SomeMod", Assert.Single(ModDisableService.DuplicatedNames(mods)));
-    }
 }

@@ -242,8 +242,8 @@ public class LocalizationLiteralTests
             .GroupBy(p => Path.GetFileName(p)!, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => string.Concat(g.Select(File.ReadAllText)), StringComparer.Ordinal);
 
-        Assert.Empty(CoreFilesWithWords.Keys.Where(f => !sources.ContainsKey(f)));
-        Assert.Empty(CoreNotProse.Where(e => !sources.TryGetValue(e.File, out var text) || !text.Contains(e.Literal, StringComparison.Ordinal)));
+        Assert.DoesNotContain(CoreFilesWithWords.Keys, f => !sources.ContainsKey(f));
+        Assert.DoesNotContain(CoreNotProse, e => !sources.TryGetValue(e.File, out var text) || !text.Contains(e.Literal, StringComparison.Ordinal));
     }
 
     //

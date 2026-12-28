@@ -135,9 +135,6 @@ public static partial class ServerTrial
         return lengths;
     }
 
-    public static IReadOnlyList<LogEntry> ErrorsSince(string installPath, IReadOnlyDictionary<string, long> before) =>
-        [.. LinesSince(installPath, before).Where(e => e.IsError)];
-
     public static IReadOnlyList<LogEntry> LinesSince(string installPath, IReadOnlyDictionary<string, long> before)
     {
         var lines = new List<LogEntry>();

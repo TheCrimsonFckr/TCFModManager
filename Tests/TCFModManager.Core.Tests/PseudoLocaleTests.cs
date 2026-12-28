@@ -9,8 +9,8 @@ namespace TCFModManager.Core.Tests;
 // half-keyed app.
 //
 // That cost a round of screenshots on 2026-09-21: the pseudo build was stale, every key added since
-// fell back to English, and the app read as though S4 had never happened. A build now regenerates
-// the file whether or not the flag is set, and this asserts it kept up.
+// fell back to English, and the app read as though S4 had never happened. Every build now
+// regenerates the file, this project's too, and this asserts it kept up.
 //
 public class PseudoLocaleTests
 {
@@ -21,11 +21,6 @@ public class PseudoLocaleTests
     [Fact]
     public void The_pseudo_locale_has_a_form_for_every_key()
     {
-        Assert.True(
-            File.Exists(AppSource.PseudoResx),
-            $"No pseudo-locale resx at {AppSource.PseudoResx}. It is generated on every build of "
-            + "TCFModManager.App, so build the app before running this.");
-
         var english = AppSource.Keys(AppSource.Resx).Where(k => k != NotTranslated).ToList();
         var pseudo = AppSource.Keys(AppSource.PseudoResx).ToHashSet(StringComparer.Ordinal);
 
@@ -33,8 +28,8 @@ public class PseudoLocaleTests
 
         Assert.True(
             missing.Count == 0,
-            $"The pseudo-locale is behind Strings.resx by {missing.Count} keys - rebuild "
-            + "TCFModManager.App:" + Environment.NewLine + string.Join(Environment.NewLine, missing.Take(20)));
+            $"The pseudo-locale is behind Strings.resx by {missing.Count} keys - rebuild this "
+            + "project:" + Environment.NewLine + string.Join(Environment.NewLine, missing.Take(20)));
     }
 
     //
@@ -44,8 +39,6 @@ public class PseudoLocaleTests
     [Fact]
     public void The_pseudo_locale_holds_nothing_english_has_dropped()
     {
-        if (!File.Exists(AppSource.PseudoResx)) return;
-
         var english = AppSource.Keys(AppSource.Resx).ToHashSet(StringComparer.Ordinal);
         var extra = AppSource.Keys(AppSource.PseudoResx).Where(k => !english.Contains(k)).Order().ToList();
 
@@ -64,8 +57,6 @@ public class PseudoLocaleTests
     [Fact]
     public void Every_pseudo_form_differs_from_its_english_value()
     {
-        if (!File.Exists(AppSource.PseudoResx)) return;
-
         var english = Values(AppSource.Resx);
         var pseudo = Values(AppSource.PseudoResx);
 

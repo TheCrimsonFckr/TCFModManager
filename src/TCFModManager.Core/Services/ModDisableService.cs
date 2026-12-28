@@ -287,12 +287,6 @@ public static class ModDisableService
         return new ModDisableOutcome(moved, failed);
     }
 
-    // True for an install-relative path in a live client container - BepInEx\plugins or BepInEx\patchers.
-    public static bool IsClientFile(string relativePath) =>
-        DisabledModPaths.TryFindRelativeContainer(relativePath, out var container, out var disabled)
-        && !disabled
-        && !container.EndsWith("user/mods", StringComparison.OrdinalIgnoreCase);
-
     //
     // Moves install-relative files, given in their live form, into their ".disabled" place or back,
     // all or nothing: a file already at a destination refuses the lot, and a move that fails part
@@ -377,16 +371,6 @@ public static class ModDisableService
             // A visible folder is only untidy, not broken.
         }
     }
-
-    //
-    // Mod names present both in a live container and in its ".disabled" sibling - what a
-    // half-completed move or a hand-edited install leaves behind.
-    //
-    public static IReadOnlyList<string> DuplicatedNames(IEnumerable<InstalledMod> mods) =>
-        mods.GroupBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
-            .Where(g => g.Any(m => m.IsDisabled) && g.Any(m => !m.IsDisabled))
-            .Select(g => g.Key)
-            .ToList();
 
     private static bool TryMove(string source, string destination, string modName, List<ModDisableFailure> failed)
     {

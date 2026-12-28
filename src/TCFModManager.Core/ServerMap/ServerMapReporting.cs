@@ -70,12 +70,6 @@ public static class ServerMapReporting
         });
     }
 
-    public static void ForgetConsent(ServerMapSettings settings, ServerMapEndpoint endpoint)
-    {
-        var key = ServerKey(endpoint);
-        settings.ReportConsent.RemoveAll(c => string.Equals(c.Server, key, StringComparison.OrdinalIgnoreCase));
-    }
-
     //
     // True when this install runs the Server Map server mod: the mod writes its key into the
     // install's Data\ServerMap\ the first time it starts, and nothing else does.

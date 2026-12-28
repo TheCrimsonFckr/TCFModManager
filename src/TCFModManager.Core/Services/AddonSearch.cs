@@ -43,10 +43,6 @@ public static class AddonSearch
         return Contains(addon.Name, text) || Contains(addon.Slug, text) || (!titleOnly && Contains(addon.Teaser, text));
     }
 
-    // The mods the matched addons belong to (D1). A detached addon has none.
-    public static HashSet<int> ParentIds(IEnumerable<Addon> matches) =>
-        [.. matches.Where(a => a.IsDetached != true && a.ModId is not null).Select(a => a.ModId!.Value)];
-
     private static bool Contains(string? haystack, string needle) =>
         haystack?.Contains(needle, StringComparison.OrdinalIgnoreCase) ?? false;
 }

@@ -471,7 +471,7 @@ public class BrokenModSearchTests : IDisposable
             "[2026-11-11 11:00:01.000][Error][BadMod] \u001b[31mcould not load 3 items\u001b[0m\n" +
             "   at BadMod.Load()\n");
 
-        var error = Assert.Single(ServerTrial.ErrorsSince(install, before));
+        var error = Assert.Single(ServerTrial.LinesSince(install, before), e => e.IsError);
         Assert.Equal("BadMod", error.Source);
         Assert.Equal("could not load 3 items", error.Message);
         Assert.Equal("BadMod|could not load # items", ServerTrial.Signature(error));

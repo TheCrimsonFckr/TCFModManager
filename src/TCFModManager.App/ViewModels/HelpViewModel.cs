@@ -121,9 +121,6 @@ public partial class HelpViewModel : LocalizedViewModel
     }
 
     [RelayCommand]
-    private void ClearSearch() => SearchText = string.Empty;
-
-    [RelayCommand]
     private void OpenGuide() => OpenUrl(SelfMod.WikiUrl);
 
     private static void OpenUrl(string url)

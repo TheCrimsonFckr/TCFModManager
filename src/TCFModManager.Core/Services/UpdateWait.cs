@@ -2,8 +2,6 @@ namespace TCFModManager.Core.Services;
 
 public static class UpdateWait
 {
-    public static readonly int[] DayChoices = [0, 1, 2, 3, 7];
-
     public static T? NewestOldEnough<T>(
         IEnumerable<T> versions,
         Func<T, string?> version,

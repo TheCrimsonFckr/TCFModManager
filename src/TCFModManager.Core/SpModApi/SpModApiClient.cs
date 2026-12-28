@@ -114,16 +114,6 @@ public sealed class SpModApiClient : IDisposable
                ?? [];
     }
 
-    // ---- Mod categories -------------------------------------------------------------------------
-
-    public Task<PagedResult<ModCategory>> GetModCategoriesAsync(ModCategoriesQuery? query = null, CancellationToken ct = default) =>
-        GetPagedAsync<ModCategory>("/api/v0/mod-categories", query, ct);
-
-    public Task<ModCategory> GetModCategoryAsync(string idOrSlug, string? fields = null, CancellationToken ct = default) =>
-        GetSingleRequiredAsync<ModCategory>(
-            $"/api/v0/mod-categories/{Uri.EscapeDataString(idOrSlug)}",
-            fields is null ? null : new KeyValuePair<string, string?>[] { new("fields", fields) }, ct);
-
     // ---- SPT versions ---------------------------------------------------------------------------
 
     public Task<PagedResult<SptVersion>> GetSptVersionsAsync(SptVersionsQuery? query = null, CancellationToken ct = default) =>

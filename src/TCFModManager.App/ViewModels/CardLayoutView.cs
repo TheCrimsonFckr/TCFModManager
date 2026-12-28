@@ -99,8 +99,6 @@ public sealed class CardLayoutView
 
     public bool DetailsInWindow => Page == CardLayoutPage.Installed && Layout.DetailsInWindow;
 
-    public bool DetailsInDropdown => !DetailsInWindow;
-
     // OPEN-77: an Installed card's buttons down its left side, or (the default) in a row along its bottom.
     public bool ButtonsAtSide => Page == CardLayoutPage.Installed && Layout.Buttons == CardButtons.Side;
 

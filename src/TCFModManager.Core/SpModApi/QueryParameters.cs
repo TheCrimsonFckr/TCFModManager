@@ -155,21 +155,6 @@ public sealed class AddonVersionsQuery : QueryParameters
     }
 }
 
-public sealed class ModCategoriesQuery : QueryParameters
-{
-    public string? FilterId { get; set; }
-    public string? FilterSlug { get; set; }
-    public string? FilterTitle { get; set; }
-
-    public override IEnumerable<KeyValuePair<string, string?>> ToParameters()
-    {
-        if (FilterId is not null) yield return new("filter[id]", FilterId);
-        if (FilterSlug is not null) yield return new("filter[slug]", FilterSlug);
-        if (FilterTitle is not null) yield return new("filter[title]", FilterTitle);
-        foreach (var kv in base.ToParameters()) yield return kv;
-    }
-}
-
 public sealed class SptVersionsQuery : QueryParameters
 {
     public string? FilterId { get; set; }

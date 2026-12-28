@@ -63,7 +63,7 @@ public class ModDependencyGraphTests
         var graph = ModDependencyGraph.Build([library, consumer]);
 
         Assert.Same(consumer, Assert.Single(graph.DependentsOf(library)).Dependent);
-        Assert.Empty(graph.UnresolvedOf(consumer));
+        Assert.Empty(graph.MissingOf(consumer));
     }
 
     [Fact]
@@ -79,13 +79,13 @@ public class ModDependencyGraphTests
     }
 
     [Fact]
-    public void UnresolvedOf_ListsDependenciesNothingInstalledProvides()
+    public void MissingOf_ListsDependenciesNothingInstalledProvides()
     {
         var consumer = Client("Consumer", "com.author.consumer", false, new ModDependencyRef("com.someone.missing", IsSoft: false));
 
         var graph = ModDependencyGraph.Build([consumer]);
 
-        Assert.Equal("com.someone.missing", Assert.Single(graph.UnresolvedOf(consumer)));
+        Assert.Equal("com.someone.missing", Assert.Single(graph.MissingOf(consumer)).Identifier);
         Assert.Empty(graph.DependenciesOf(consumer));
     }
 
@@ -199,7 +199,7 @@ public class ModDependencyGraphTests
         var graph = ModDependencyGraph.Build([library, consumer]);
 
         Assert.Same(consumer, Assert.Single(graph.DependentsOf(library)).Dependent);
-        Assert.Empty(graph.UnresolvedOf(consumer));
+        Assert.Empty(graph.MissingOf(consumer));
     }
 
     // SPT 4.x mods commonly give both halves one GUID. A server mod's dependency is on the other
@@ -234,7 +234,6 @@ public class ModDependencyGraphTests
 
         Assert.Empty(graph.DependenciesOf(clientConsumer));
         Assert.Empty(graph.DependentsOf(serverOnly));
-        Assert.Equal(["com.tyfon.uifixes"], graph.UnresolvedOf(clientConsumer));
     }
 
     [Fact]
