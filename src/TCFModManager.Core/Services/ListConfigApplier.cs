@@ -343,7 +343,9 @@ public static class ListConfigApplier
         }
 
         var hostValues = file.Offer == ListConfigOffer.Changed
-            ? (file.Values ?? []).ToDictionary(ListConfigListState.ValueKey, v => v.Value, StringComparer.Ordinal)
+            ? (file.Values ?? [])
+                .GroupBy(ListConfigListState.ValueKey, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.Ordinal)
             : ValuesOf(isCfg, file.Content ?? string.Empty);
 
         var fileState = state.FileFor(file);

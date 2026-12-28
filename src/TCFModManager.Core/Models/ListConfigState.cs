@@ -60,6 +60,11 @@ public sealed class ListConfigListState
     public static string ModKeyFor(ModListEntry entry) =>
         SpModListSource.RefFor(entry) ?? entry.Name.Trim().ToLowerInvariant();
 
+    // Each mod's name by its key; for a mod on the list twice, the first entry's.
+    public static Dictionary<string, string> NamesOf(IEnumerable<ModListEntry> entries) =>
+        entries.DistinctBy(ModKeyFor, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(ModKeyFor, e => e.Name, StringComparer.OrdinalIgnoreCase);
+
     public static string ValueKey(ListConfigValue value) =>
         value.Section is null ? value.Key : $"[{value.Section}]{value.Key}";
 }

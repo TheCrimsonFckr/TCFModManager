@@ -269,4 +269,34 @@ public class ModListFileTests
         Assert.False(read.Succeeded);
         Assert.Contains("couldn't be opened", read.Error);
     }
+
+    // ---- OPEN-103 S19: the same mod on a list twice ----
+
+    [Theory]
+    [InlineData(ModListOrigin.Imported)]
+    [InlineData(ModListOrigin.Server)]
+    public void AModOnTheListTwiceIsReadOnce_TheFirstOne(ModListOrigin origin)
+    {
+        var list = List(entries:
+        [
+            Entry("SAIN", 791, version: "1.0.0"),
+            Entry("Big Brain", 902),
+            Entry("SAIN again", 791, version: "2.0.0"),
+            Entry(" hand made "),
+            Entry("Hand Made"),
+        ]);
+
+        var read = ModListFile.Read(ModListFile.Write(list), "x", origin).List!;
+
+        Assert.Equal(["SAIN", "Big Brain", " hand made "], read.Entries.Select(e => e.Name));
+        Assert.Equal("1.0.0", read.Entries[0].Version);
+    }
+
+    [Fact]
+    public void AnAddonAndAModWithTheSameNumberAreBothRead()
+    {
+        var list = List(entries: [Entry("A mod", 116), new ModListEntry { Name = "An addon", ModId = 116, IsAddon = true }]);
+
+        Assert.Equal(2, ModListFile.Read(ModListFile.Write(list), "x").List!.Entries.Count);
+    }
 }

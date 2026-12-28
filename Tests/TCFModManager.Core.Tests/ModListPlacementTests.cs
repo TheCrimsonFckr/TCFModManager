@@ -64,6 +64,19 @@ public class ModListPlacementTests
         Addon(40, 2383, "Essential Texture Pack", "Textures"),
     ];
 
+    [Fact]
+    public void AModOrAddonOnTheListTwice_IsCheckedOnce()
+    {
+        var facts = new PlacementFacts
+        {
+            Entries = [SkillsExtended, Mod(2383, "Skills Extended again", null), StanceOverhaulSync, AddonEntry(163, "Again", ClientAndHeadless, "x")],
+            Addons = Cache,
+        };
+
+        var finding = Assert.Single(ModListPlacement.Check(facts), f => f.Rule == PlacementRule.SyncAddonAvailable);
+        Assert.Same(SkillsExtended, finding.Entry);
+    }
+
     private static PlacementFacts Facts() => new()
     {
         Entries = Entries,

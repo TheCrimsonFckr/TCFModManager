@@ -750,4 +750,26 @@ public class ListConfigApplierTests : IDisposable
         var bytes = File.ReadAllBytes(_cfgPath);
         Assert.Equal([0xEF, 0xBB, 0xBF], bytes[..3]);
     }
+
+    [Fact]
+    public void AValueCarriedTwice_TheLastOneIsWritten()
+    {
+        Run(List(null, ChangedCfg(("Count", "60"), ("Count", "70"))));
+
+        Assert.Equal("70", CfgValues(_cfgPath)["Count"]);
+    }
+
+    [Fact]
+    public void NamesOf_AListWithTheSameModTwice_GivesTheFirstName()
+    {
+        var names = ListConfigListState.NamesOf(
+        [
+            new ModListEntry { Name = "SAIN", ModId = 791 },
+            new ModListEntry { Name = "SAIN again", ModId = 791 },
+            new ModListEntry { Name = "Hand made" },
+            new ModListEntry { Name = "hand made" },
+        ]);
+
+        Assert.Equal(["Hand made", "SAIN"], names.Values.Order());
+    }
 }

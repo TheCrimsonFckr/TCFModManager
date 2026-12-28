@@ -182,8 +182,8 @@ public static partial class ModListPlacement
         var findings = new List<PlacementFinding>();
         var entries = facts.Entries;
 
-        var mods = entries.Where(e => !e.IsAddon && e.ModId is not null).ToDictionary(e => e.ModId!.Value);
-        var addonsOnList = entries.Where(e => e.IsAddon && e.ModId is not null).ToDictionary(e => e.ModId!.Value);
+        var mods = entries.Where(e => !e.IsAddon && e.ModId is not null).DistinctBy(e => e.ModId).ToDictionary(e => e.ModId!.Value);
+        var addonsOnList = entries.Where(e => e.IsAddon && e.ModId is not null).DistinctBy(e => e.ModId).ToDictionary(e => e.ModId!.Value);
         var cached = facts.Addons.Where(a => a.ModId is not null).ToList();
 
         OnlyTheSync(facts, mods, addonsOnList, cached, findings);

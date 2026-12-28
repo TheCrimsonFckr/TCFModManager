@@ -59,7 +59,7 @@ public sealed partial class ServerAutoUpdater
         AppLog.Info("ListConfigs", $"keep up: \"{list.Name}\" wrote {result.Written.Count} config file(s), {result.Failed.Count} failed, {plan.HeldCount} held");
         foreach (var (action, failure) in result.Failed) AppLog.Warn("ListConfigs", $"keep up: {action.FullPath}: {failure}");
 
-        var names = list.Entries.ToDictionary(ListConfigListState.ModKeyFor, e => e.Name, StringComparer.OrdinalIgnoreCase);
+        var names = ListConfigListState.NamesOf(list.Entries);
         string NameOf(string modKey) => names.TryGetValue(modKey, out var name) ? name : modKey;
 
         var asks = new List<KeepUpAsk>();

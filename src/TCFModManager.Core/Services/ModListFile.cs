@@ -249,6 +249,7 @@ public static class ModListFile
         // carried through as blanks. Scope travels with them - it is the file's, not the reader's.
         imported.Entries.AddRange(list.Entries
             .Where(e => !string.IsNullOrWhiteSpace(e.Name))
+            .DistinctBy(ListConfigListState.ModKeyFor, StringComparer.OrdinalIgnoreCase)
             .Select(e => WidenForHeadless(e, document.SchemaVersion)));
 
         return new ModListImport(imported, null);
