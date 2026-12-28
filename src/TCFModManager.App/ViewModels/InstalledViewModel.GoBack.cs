@@ -77,9 +77,13 @@ public partial class InstalledViewModel
 
             StatusMessage = !result.Ran
                 ? Strings.Installed_UndoNothing
+                : result.NotSwapped.Count > 0
+                    ? Text(Strings.Installed_WentBackPartlyFormat, title, old.Version)
                 : result.Blocked.Count == 0
                     ? Text(Strings.Installed_WentBackFormat, title, old.Version)
                     : Text(Strings.Installed_WentBackBlockedFormat, title, old.Version, held.Folder);
+            if (result.NotSwapped.Count > 0 && result.Blocked.Count > 0)
+                StatusMessage = Sentences(StatusMessage, Text(Strings.Installed_WentBackCopiesFormat, held.Folder));
             if (result.ChangedLeft.Count > 0)
                 StatusMessage = Sentences(StatusMessage, Strings.Installed_RemovedKeptChanged(result.ChangedLeft.Count, result.ChangedLeft.Count));
 

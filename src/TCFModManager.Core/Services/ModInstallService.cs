@@ -278,6 +278,9 @@ public sealed record UndoResult(bool Ran, int PutBack, List<string> Blocked)
 
     // Going back only: files changed since install that the older version doesn't have, left where they are.
     public IReadOnlyList<string> ChangedLeft { get; init; } = [];
+
+    // Going back only: files that aren't the older version's. The mod is recorded as partly installed.
+    public IReadOnlyList<string> NotSwapped { get; init; } = [];
 }
 
 // What to do with a mod's own config and user-data files when its files are being removed.

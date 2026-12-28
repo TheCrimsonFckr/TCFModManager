@@ -13,6 +13,7 @@ public class UpdateOldVersionTests : IDisposable
     private const string Notes = "BepInEx/plugins/Mod/notes.txt";
     private const string Config = "SPT/user/mods/Mod/config/old.json";
     private const string ServerDll = "SPT/user/mods/Mod/mod.dll";
+    private const string Newer = "BepInEx/plugins/Mod/newer/n.dll";
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), "tcfmm-oldversion-" + Guid.NewGuid().ToString("N"));
     private readonly string _install;
@@ -120,6 +121,234 @@ public class UpdateOldVersionTests : IDisposable
         Assert.Equal(("a1", "b1"), (Read(A), Read(B)));
         Assert.Equal(("1.0.0", false), (Record.Version, Record.Incomplete));
         Assert.All(Record.Files, f => Assert.True(Record.FingerprintFor(f)!.Matches(Full(f)), f));
+    }
+
+    // ---- Going back with a file stuck, then or now ----
+
+    private UndoResult GoBack() =>
+        Service().RevertUpdate(_install, Record, RemovedMods.LatestReplaced(_install, _mod.Id, false, Record.Version)!.Value.Folder);
+
+    private void DropCopiesOfFilesThatStayed()
+    {
+        foreach (var (folder, log) in Held)
+        {
+            foreach (var entry in log.Entries.Where(e => e.Outcome == RemovalOutcome.Failed))
+                File.Delete(Path.Combine(folder, RemovedMods.FilesFolder, entry.Path));
+        }
+    }
+
+    private void AssertWhole(string version)
+    {
+        Assert.Equal((version, false), (Record.Version, Record.Incomplete));
+        Assert.All(Record.Files, f => Assert.True(Record.FingerprintFor(f)!.Matches(Full(f)), f));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task GoingBackAfterARetriedUpdate_BringsBackTheFileThatWasStuck(int failures)
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"), (B, "b1"));
+        using (new Stuck(Full(B)))
+        {
+            for (var i = 0; i < failures; i++)
+                await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", (A, "a2"), (B, "b2")));
+        }
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (A, "a2"), (B, "b2"));
+
+        var back = GoBack();
+
+        Assert.Empty(back.Blocked);
+        Assert.Empty(back.NotSwapped);
+        Assert.Equal(("a1", "b1"), (Read(A), Read(B)));
+        AssertWhole("1.0.0");
+    }
+
+    [Fact]
+    public async Task GoingBack_NeverTakesAnotherVersionsFileForTheStuckOne()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await FailedUpdate();
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (A, "a2"), (B, "b2"));
+        var stuck = Path.Combine(Held.Single(h => h.Log.Record!.Version == "2.0.0").Folder, RemovedMods.FilesFolder, B);
+        File.Copy(Full(B), stuck, overwrite: true);
+        File.SetLastWriteTimeUtc(stuck, new DateTime(Held.Single(h => h.Log.Record!.Version == "1.0.0").Log.Record!.FingerprintFor(B)!.WrittenUtcTicks!.Value, DateTimeKind.Utc));
+
+        Assert.Equal([B], GoBack().NotSwapped);
+
+        Assert.False(File.Exists(Full(B)));
+        Assert.True(Record.Incomplete);
+    }
+
+    [Fact]
+    public async Task GoingBackAfterARetriedUpdate_BringsBackAStuckFileTheNewVersionDropped()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"), (B, "b1"));
+        using (new Stuck(Full(B))) await Install("2.0.0", (A, "a2"));
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (A, "a2"));
+
+        Assert.Empty(GoBack().NotSwapped);
+
+        Assert.Equal(("a1", "b1"), (Read(A), Read(B)));
+        AssertWhole("1.0.0");
+    }
+
+    [Fact]
+    public async Task GoingBackAndForwardTwice_KeepsAConfigBothVersionsShare()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        const string same = """{ "a": 1 }""";
+        await Install("1.0.0", (ServerDll, "s1"), (Config, same));
+        using (new Stuck(Full(Config)))
+            await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", (ServerDll, "s2"), (Config, same)));
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (ServerDll, "s2"), (Config, same));
+
+        foreach (var (version, dll) in new[] { ("1.0.0", "s1"), ("2.0.0", "s2"), ("1.0.0", "s1") })
+        {
+            var back = GoBack();
+
+            Assert.Empty(back.Blocked.Concat(back.NotSwapped));
+            Assert.Equal((dll, same), (Read(ServerDll), Read(Config)));
+            AssertWhole(version);
+        }
+    }
+
+    [Fact]
+    public async Task GoingBack_NeverPutsAStuckConfigOverASettingChangedSince()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (ServerDll, "s1"), (Config, """{ "a": 1 }"""));
+        using (new Stuck(Full(Config)))
+            await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", (ServerDll, "s2"), (Config, """{ "a": 1, "b": 2 }""")));
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (ServerDll, "s2"), (Config, """{ "a": 1, "b": 2 }"""));
+        Write(Config, """{ "a": 7, "b": 2 }""");
+
+        var back = GoBack();
+
+        Assert.Empty(back.Blocked.Concat(back.NotSwapped));
+        Assert.Equal(("s1", """{ "a": 7, "b": 2 }"""), (Read(ServerDll), Read(Config)));
+        Assert.False(Record.Incomplete);
+    }
+
+    [Fact]
+    public async Task GoingBack_SwapsAOnceStuckFileEvenIfItWasChangedSince()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (ServerDll, "s1"), (Notes, "n1"));
+        using (new Stuck(Full(Notes)))
+            await Assert.ThrowsAsync<ModInstallException>(() => Install("2.0.0", (ServerDll, "s2"), (Notes, "n2")));
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (ServerDll, "s2"), (Notes, "n2"));
+        Write(Notes, "patched by hand");
+
+        var back = GoBack();
+
+        Assert.Empty(back.Blocked.Concat(back.NotSwapped));
+        Assert.Equal(("s1", "n1"), (Read(ServerDll), Read(Notes)));
+        AssertWhole("1.0.0");
+        Assert.Contains(Held, h => File.Exists(Path.Combine(h.Folder, RemovedMods.FilesFolder, Notes))
+            && File.ReadAllText(Path.Combine(h.Folder, RemovedMods.FilesFolder, Notes)) == "patched by hand");
+    }
+
+    [Fact]
+    public async Task GoingBack_DoesntMissAConfigTheUserDeleted()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (ServerDll, "s1"), (Config, """{ "a": 1 }"""));
+        await Install("2.0.0", (ServerDll, "s2"), (Config, """{ "a": 1, "b": 2 }"""));
+        Write(Config, """{ "a": 7 }""");
+        GoBack();
+        File.Delete(Full(Config));
+
+        Assert.Empty(GoBack().NotSwapped);
+        Assert.Equal(("2.0.0", false), (Record.Version, Record.Incomplete));
+    }
+
+    [Fact]
+    public async Task GoingBackWithoutTheStuckFilesCopy_SaysSo_AndReadsAsPartlyInstalled()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await FailedUpdate();
+        DropCopiesOfFilesThatStayed();
+        await Install("2.0.0", (A, "a2"), (B, "b2"));
+        RemovedMods.DeleteHeld(_install, Held.Single(h => h.Log.Record!.Version == "2.0.0").Folder);
+
+        Assert.Equal([B], GoBack().NotSwapped);
+
+        Assert.Equal("a1", Read(A));
+        Assert.False(File.Exists(Full(B)));
+        Assert.Equal(("1.0.0", true), (Record.Version, Record.Incomplete));
+    }
+
+    [Fact]
+    public async Task GoingBackPastAStuckFileOnlyTheNewerVersionHas_SaysSo_AndItIsStillTheMods()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"));
+        await Install("2.0.0", (A, "a2"), (Newer, "n2"));
+
+        using (new Stuck(Full(Newer))) Assert.Equal([Newer], GoBack().NotSwapped);
+
+        Assert.Equal(("1.0.0", true), (Record.Version, Record.Incomplete));
+        Assert.Equal([A, Newer], Record.Files.Order());
+        Assert.True(Record.FingerprintFor(Newer)!.Matches(Full(Newer)));
+
+        await Install("1.0.0", (A, "a1"));
+
+        Assert.False(File.Exists(Full(Newer)));
+        AssertWhole("1.0.0");
+    }
+
+    [Theory]
+    [InlineData(RemovedModsRetention.DeleteStraightAway)]
+    [InlineData(RemovedModsRetention.OneDay)]
+    public async Task GoingBackPastAStuckFileBothHave_ReadsAsPartlyInstalled_AndKeepsTheOldCopy(RemovedModsRetention retention)
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"), (B, "b1"));
+        await Install("2.0.0", (A, "a2"), (B, "b2"));
+
+        UndoResult back;
+        using (new Stuck(Full(B))) back = GoBack();
+
+        Assert.Equal([B], back.NotSwapped);
+        Assert.Equal([B], back.Blocked);
+        Assert.Equal(("a1", "b2"), (Read(A), Read(B)));
+        Assert.Equal(("1.0.0", true), (Record.Version, Record.Incomplete));
+        Assert.True(Record.FingerprintFor(B)!.Matches(Full(B)));
+
+        _retention = retention;
+        var later = DateTimeOffset.Now.AddDays(3);
+        Service().PruneRemoved(_install, later);
+        Assert.Contains(Held, h => File.Exists(Path.Combine(h.Folder, RemovedMods.FilesFolder, B)));
+
+        await Install("1.0.0", (A, "a1"), (B, "b1"));
+        AssertWhole("1.0.0");
+        Service().PruneRemoved(_install, later);
+        Assert.Empty(Held);
+    }
+
+    [Fact]
+    public async Task GoingBackPastAPathTakenSince_ReadsAsPartlyInstalled()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"), (B, "b1"));
+        await Install("2.0.0", (A, "a2"));
+        Write(B, "the user's own");
+
+        var back = GoBack();
+
+        Assert.Equal([B], back.Blocked);
+        Assert.Empty(back.NotSwapped);
+        Assert.Equal("the user's own", Read(B));
+        Assert.True(Record.Incomplete);
     }
 
     [Fact]

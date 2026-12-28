@@ -3457,6 +3457,8 @@ internal static class Strings
     internal static string Installed_GoBack => LocalizationService.Get("Installed_GoBack");
     internal static string Installed_WentBackFormat => LocalizationService.Get("Installed_WentBackFormat");
     internal static string Installed_WentBackBlockedFormat => LocalizationService.Get("Installed_WentBackBlockedFormat");
+    internal static string Installed_WentBackPartlyFormat => LocalizationService.Get("Installed_WentBackPartlyFormat");
+    internal static string Installed_WentBackCopiesFormat => LocalizationService.Get("Installed_WentBackCopiesFormat");
     internal static string ModLink_Menu => LocalizationService.Get("ModLink_Menu");
     internal static string ModLink_HeaderFormat => LocalizationService.Get("ModLink_HeaderFormat");
     internal static string ModLink_Description => LocalizationService.Get("ModLink_Description");

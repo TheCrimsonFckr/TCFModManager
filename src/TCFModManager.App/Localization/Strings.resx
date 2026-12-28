@@ -12596,6 +12596,14 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>{0} is back to {1}, but something has taken the place of some of its files since. Those were not written over and stay in {2}.</value>
     <comment>Status line after going back when some paths were taken. {2} is a folder.</comment>
   </data>
+  <data name="Installed_WentBackPartlyFormat" xml:space="preserve">
+    <value>{0} is back to {1}, but some of its files couldn't be swapped, so it's only partly installed. Close anything that's using them, then reinstall it from Details and versions.</value>
+    <comment>Status line after going back when some files stayed or were missing. {0} is the mod, {1} the version. Details and versions is the button named by Installed_DetailsAndVersions - translate both the same way.</comment>
+  </data>
+  <data name="Installed_WentBackCopiesFormat" xml:space="preserve">
+    <value>The old copies are in {0}.</value>
+    <comment>Follows Installed_WentBackPartlyFormat. {0} is a folder.</comment>
+  </data>
   <data name="ModLink_Menu" xml:space="preserve">
     <value>Link to its sp-mod page...</value>
     <comment>Right-click menu on an installed mod or addon nothing on sp-mod matched.</comment>

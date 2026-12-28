@@ -10248,6 +10248,12 @@ Die Details stehen im Log:
   <data name="Installed_WentBackBlockedFormat" xml:space="preserve">
     <value>{0} ist wieder auf {1}, aber einige seiner Dateien wurden inzwischen durch etwas anderes ersetzt. Diese wurden nicht überschrieben und bleiben in {2}.</value>
   </data>
+  <data name="Installed_WentBackPartlyFormat" xml:space="preserve">
+    <value>{0} ist wieder auf {1}, aber einige seiner Dateien konnten nicht getauscht werden, daher ist der Mod nur teilweise installiert. Schließ alles, was sie benutzt, und installier ihn dann über Details und Versionen neu.</value>
+  </data>
+  <data name="Installed_WentBackCopiesFormat" xml:space="preserve">
+    <value>Die alten Kopien liegen in {0}.</value>
+  </data>
   <data name="ModLink_Menu" xml:space="preserve">
     <value>Mit seiner sp-mod-Seite verknüpfen...</value>
   </data>

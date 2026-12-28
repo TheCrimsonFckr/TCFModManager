@@ -10647,6 +10647,12 @@
   <data name="Installed_WentBackBlockedFormat" xml:space="preserve">
     <value>{0} возвращён к {1}, но место некоторых его файлов с тех пор заняло что-то другое. Они не перезаписаны и остаются в {2}.</value>
   </data>
+  <data name="Installed_WentBackPartlyFormat" xml:space="preserve">
+    <value>{0} возвращён к {1}, но часть его файлов заменить не удалось, поэтому он установлен лишь частично. Закройте всё, что их использует, затем переустановите его через «Сведения и версии».</value>
+  </data>
+  <data name="Installed_WentBackCopiesFormat" xml:space="preserve">
+    <value>Старые копии лежат в {0}.</value>
+  </data>
   <data name="ModLink_Menu" xml:space="preserve">
     <value>Связать со страницей на sp-mod...</value>
   </data>

@@ -10248,6 +10248,12 @@ I dettagli sono nel log:
   <data name="Installed_WentBackBlockedFormat" xml:space="preserve">
     <value>{0} è tornata a {1}, ma nel frattempo qualcosa ha preso il posto di alcuni suoi file. Non sono stati sovrascritti e restano in {2}.</value>
   </data>
+  <data name="Installed_WentBackPartlyFormat" xml:space="preserve">
+    <value>{0} è tornata a {1}, ma non è stato possibile sostituire alcuni suoi file, quindi è installata solo in parte. Chiudi tutto ciò che li sta usando, poi reinstallala da Dettagli e versioni.</value>
+  </data>
+  <data name="Installed_WentBackCopiesFormat" xml:space="preserve">
+    <value>Le vecchie copie si trovano in {0}.</value>
+  </data>
   <data name="ModLink_Menu" xml:space="preserve">
     <value>Collega alla sua pagina sp-mod...</value>
   </data>

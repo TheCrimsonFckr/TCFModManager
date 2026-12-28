@@ -47,7 +47,7 @@ public sealed class InstalledModRecord
     // stopped. The record is written anyway so those files stay app-managed - a reinstall replaces
     // them, a removal cleans them up - rather than being left orphaned in the install.
     //
-    public bool Incomplete { get; init; }
+    public bool Incomplete { get; set; }
 
     //
     // True when this app placed Files itself, so Remove/uninstall can delete exactly those files.
