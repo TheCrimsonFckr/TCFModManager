@@ -97,19 +97,21 @@ public sealed partial class ModInstallService
         string extractDir,
         IProgress<ModInstallProgress>? status,
         CancellationToken ct,
-        List<string>? folderEntries = null)
+        List<string>? folderEntries = null,
+        long? maxBytes = null)
     {
         Directory.CreateDirectory(extractDir);
         var extractRoot = Path.GetFullPath(extractDir) + Path.DirectorySeparatorChar;
         var folders = new FolderEntries(extractDir, extractRoot, folderEntries);
+        var budget = new UnpackBudget(maxBytes ?? UnpackBudget.For(new FileInfo(archivePath).Length));
 
         if (ArchiveLayout.IsZipArchive(archivePath))
         {
-            await ExtractZipAsync(archivePath, extractDir, extractRoot, status, folders, ct).ConfigureAwait(false);
+            await ExtractZipAsync(archivePath, extractDir, extractRoot, status, folders, budget, ct).ConfigureAwait(false);
             return;
         }
 
-        ExtractWithSharpCompress(archivePath, extractDir, extractRoot, status, folders, ct);
+        ExtractWithSharpCompress(archivePath, extractDir, extractRoot, status, folders, budget, ct);
     }
 
     //
@@ -133,6 +135,7 @@ public sealed partial class ModInstallService
         string extractRoot,
         IProgress<ModInstallProgress>? status,
         FolderEntries folders,
+        UnpackBudget budget,
         CancellationToken ct)
     {
         await using var file = new FileStream(
@@ -143,18 +146,25 @@ public sealed partial class ModInstallService
 
         var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
         var extracted = 0;
+        var buffer = new byte[CopyBufferSize];
         var reportClock = Stopwatch.StartNew();
 
         foreach (var entry in entries)
         {
             ct.ThrowIfCancellationRequested();
 
+            budget.Begin(entry.Length);
             var destination = ResolveEntryDestination(entry.FullName, extractDir, extractRoot);
 
             await using var source = entry.Open();
             await using var target = new FileStream(
                 destination, FileMode.Create, FileAccess.Write, FileShare.None, CopyBufferSize, useAsync: true);
-            await source.CopyToAsync(target, CopyBufferSize, ct).ConfigureAwait(false);
+            int read;
+            while ((read = await source.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+            {
+                budget.Add(read);
+                await target.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
+            }
 
             extracted++;
             if (reportClock.Elapsed >= ProgressInterval)
@@ -181,6 +191,7 @@ public sealed partial class ModInstallService
         string extractRoot,
         IProgress<ModInstallProgress>? status,
         FolderEntries folders,
+        UnpackBudget budget,
         CancellationToken ct)
     {
         IArchive archive;
@@ -190,7 +201,7 @@ public sealed partial class ModInstallService
         }
         catch (ArchiveOperationException)
         {
-            ExtractWithStreamReader(archivePath, extractDir, extractRoot, status, folders, ct);
+            ExtractWithStreamReader(archivePath, extractDir, extractRoot, status, folders, budget, ct);
             return;
         }
 
@@ -202,7 +213,7 @@ public sealed partial class ModInstallService
             if (archive.IsSolid || archive.Type == ArchiveType.SevenZip)
             {
                 using var reader = archive.ExtractAllEntries();
-                ExtractFromReader(reader, extractDir, extractRoot, progress, folders, ct);
+                ExtractFromReader(reader, extractDir, extractRoot, progress, folders, budget, ct);
                 return;
             }
 
@@ -218,8 +229,10 @@ public sealed partial class ModInstallService
 
                 if (entry.Key is not { Length: > 0 } key) continue;
 
+                budget.Begin(entry.Size);
                 var destination = ResolveEntryDestination(key, extractDir, extractRoot);
                 entry.WriteToFile(destination, new ExtractionOptions { Overwrite = true });
+                budget.Add(WrittenTo(destination));
                 progress.Step();
             }
         }
@@ -231,15 +244,17 @@ public sealed partial class ModInstallService
         string extractRoot,
         IProgress<ModInstallProgress>? status,
         FolderEntries folders,
+        UnpackBudget budget,
         CancellationToken ct)
     {
         using var file = File.OpenRead(archivePath);
         using var reader = ReaderFactory.OpenReader(file);
-        ExtractFromReader(reader, extractDir, extractRoot, new ExtractProgress(status, 0), folders, ct);
+        ExtractFromReader(reader, extractDir, extractRoot, new ExtractProgress(status, 0), folders, budget, ct);
     }
 
     private static void ExtractFromReader(
-        IReader reader, string extractDir, string extractRoot, ExtractProgress progress, FolderEntries folders, CancellationToken ct)
+        IReader reader, string extractDir, string extractRoot, ExtractProgress progress, FolderEntries folders,
+        UnpackBudget budget, CancellationToken ct)
     {
         while (reader.MoveToNextEntry())
         {
@@ -253,11 +268,16 @@ public sealed partial class ModInstallService
 
             if (reader.Entry.Key is not { Length: > 0 } key) continue;
 
+            budget.Begin(reader.Entry.Size);
             var destination = ResolveEntryDestination(key, extractDir, extractRoot);
             reader.WriteEntryToFile(destination, new ExtractionOptions { Overwrite = true });
+            budget.Add(WrittenTo(destination));
             progress.Step();
         }
     }
+
+    // 0 for an entry that wrote no file, which a link doesn't.
+    private static long WrittenTo(string destination) => new FileInfo(destination) is { Exists: true } file ? file.Length : 0;
 
     // Reports extraction progress at most once per ProgressInterval.
     private sealed class ExtractProgress(IProgress<ModInstallProgress>? status, int total)

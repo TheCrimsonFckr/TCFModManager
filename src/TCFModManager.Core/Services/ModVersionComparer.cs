@@ -42,6 +42,16 @@ public static class ModVersionComparer
 
     private static readonly string[] PostReleaseWords = ["hotfix", "fix", "patch", "hf", "post"];
 
+    // True when both are the same version written differently ("v1.2" and "1.2.0.0"). False when either
+    // has a part this class would otherwise read as 0 or leave out.
+    public static bool IsSame(string? a, string? b) => IsPlain(a) && IsPlain(b) && Compare(a, b) == 0;
+
+    private static bool IsPlain(string? raw)
+    {
+        var parts = (raw ?? "").Trim().TrimStart('v', 'V').Split('+', 2)[0].Split('-', 2)[0].Split('.');
+        return parts.Length <= 4 && parts.All(p => int.TryParse(p, out _));
+    }
+
     // -1 below the plain release, 0 the release itself, 1 a fix after it.
     private static int Rank(string[] label) =>
         label.Length == 0 ? 0

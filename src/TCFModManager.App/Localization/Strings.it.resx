@@ -967,6 +967,9 @@
   <data name="Dependencies_NoneDeclared" xml:space="preserve">
     <value>Nessuno dei tuoi mod installati dichiara dipendenze.</value>
   </data>
+  <data name="Dependencies_VersionsUnchecked" xml:space="preserve">
+    <value>I conflitti di versione non sono stati verificati del tutto, perché sp-mod non ha risposto.</value>
+  </data>
   <data name="Dependencies_NoneMatched" xml:space="preserve">
     <value>Nessuno dei tuoi mod installati è stato trovato su sp-mod.com.</value>
   </data>
@@ -1953,6 +1956,12 @@ Vedi Dipendenze e conflitti.</value>
   <data name="Installed_CatalogUnavailable" xml:space="preserve">
     <value>sp-mod non era raggiungibile e non c'è ancora una copia salvata del catalogo, quindi sono elencate senza aggiornamenti, nomi del catalogo o dipendenze - premi "Ripeti scansione" quando sei online.</value>
   </data>
+  <data name="Installed_ChecksWaiting" xml:space="preserve">
+    <value>sp-mod è occupato, quindi gli aggiornamenti trattenuti e le dipendenze non sono ancora verificati. L'app riproverà.</value>
+  </data>
+  <data name="Installed_ChecksFailed" xml:space="preserve">
+    <value>Impossibile verificare con sp-mod gli aggiornamenti trattenuti e le dipendenze. Premi "Ripeti scansione" per riprovare.</value>
+  </data>
   <data name="Installed_NothingSelected" xml:space="preserve">
     <value>Nessuna selezione.</value>
   </data>
@@ -2300,6 +2309,9 @@ Vedi Dipendenze e conflitti.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>La voce "{0}" dell'archivio verrebbe estratta fuori dalla cartella di destinazione - estrazione rifiutata.</value>
+  </data>
+  <data name="ModInstall_UnpacksTooLargeFormat" xml:space="preserve">
+    <value>Questo archivio estratto supera {0}, molto più di quanto la sua dimensione faccia prevedere, quindi non è stato installato. Segnalalo all'autore della mod.</value>
   </data>
   <data name="ModInstall_ArchiveContainsLinkFormat" xml:space="preserve">
     <value>{0} {1} non è stato installato: il suo archivio contiene un collegamento ("{2}"). Gli archivi con collegamenti vengono rifiutati, così niente al di fuori della mod può essere toccato.</value>

@@ -967,6 +967,9 @@
   <data name="Dependencies_NoneDeclared" xml:space="preserve">
     <value>Aucun de vos mods installés ne déclare de dépendances.</value>
   </data>
+  <data name="Dependencies_VersionsUnchecked" xml:space="preserve">
+    <value>Les conflits de version n'ont pas pu être entièrement vérifiés, car sp-mod n'a pas répondu.</value>
+  </data>
   <data name="Dependencies_NoneMatched" xml:space="preserve">
     <value>Aucun de vos mods installés n'a pu être associé à sp-mod.com.</value>
   </data>
@@ -1953,6 +1956,12 @@ Voir Dépendances et conflits.</value>
   <data name="Installed_CatalogUnavailable" xml:space="preserve">
     <value>sp-mod était injoignable et aucune copie de son catalogue n'est encore enregistrée : ils sont donc listés sans mises à jour, noms du catalogue ni dépendances - cliquez sur « Réanalyser » une fois en ligne.</value>
   </data>
+  <data name="Installed_ChecksWaiting" xml:space="preserve">
+    <value>sp-mod est occupé : les mises à jour retenues et les dépendances ne sont pas encore vérifiées. L'application va réessayer.</value>
+  </data>
+  <data name="Installed_ChecksFailed" xml:space="preserve">
+    <value>Impossible de vérifier les mises à jour retenues et les dépendances auprès de sp-mod. Cliquez sur « Réanalyser » pour réessayer.</value>
+  </data>
   <data name="Installed_NothingSelected" xml:space="preserve">
     <value>Aucune sélection.</value>
   </data>
@@ -2300,6 +2309,9 @@ Voir Dépendances et conflits.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>L'entrée d'archive « {0} » s'extrairait hors du dossier cible - extraction refusée.</value>
+  </data>
+  <data name="ModInstall_UnpacksTooLargeFormat" xml:space="preserve">
+    <value>Cette archive dépasse {0} une fois extraite, bien plus que sa taille ne le laisse prévoir : elle n'a donc pas été installée. Signalez-le à l'auteur du mod.</value>
   </data>
   <data name="ModInstall_ArchiveContainsLinkFormat" xml:space="preserve">
     <value>{0} {1} n'a pas été installé : son archive contient un lien (« {2} »). Les archives contenant des liens sont refusées, afin que rien en dehors du mod ne puisse être modifié.</value>

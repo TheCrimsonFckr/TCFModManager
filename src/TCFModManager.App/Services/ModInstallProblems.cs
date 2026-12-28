@@ -73,6 +73,11 @@ public static class ModInstallProblems
             Strings.ModInstall_UnsafeArchiveEntryFormat,
             problem.ArchiveEntry),
 
+        ModInstallFailure.UnpacksTooLarge => string.Format(
+            CultureInfo.CurrentCulture,
+            Strings.ModInstall_UnpacksTooLargeFormat,
+            Size(problem.ExpectedBytes)),
+
         ModInstallFailure.DownloadFolderMissing => string.Format(
             CultureInfo.CurrentCulture,
             Strings.ModInstall_DownloadFolderMissingFormat,

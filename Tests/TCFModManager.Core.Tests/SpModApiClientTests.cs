@@ -179,14 +179,28 @@ public class SpModApiClientTests
     }
 
     [Fact]
-    public async Task FindModVersionAsync_FallsBackToTheFirstResult()
+    public async Task FindModVersionAsync_FallsBackToTheSameVersionWrittenAnotherWay()
     {
-        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, VersionsPage("1.2.0.0", "1.2.1"));
+        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, VersionsPage("1.2.1", "1.2.0.0"));
         using var client = CreateClient(handler);
 
         var found = await client.FindModVersionAsync("31", "1.2.0");
 
         Assert.Equal("1.2.0.0", found?.Version);
+    }
+
+    [Theory]
+    [InlineData("1.2.1")]
+    [InlineData("1.2.0-beta")]
+    [InlineData("1.2.0.1")]
+    [InlineData("1.2.0a")]
+    [InlineData("1.2.0.0.1")]
+    public async Task FindModVersionAsync_NeverGivesAnotherVersion(string published)
+    {
+        var handler = new FakeHttpMessageHandler(HttpStatusCode.OK, VersionsPage(published));
+        using var client = CreateClient(handler);
+
+        Assert.Null(await client.FindModVersionAsync("31", "1.2.0"));
     }
 
     [Fact]

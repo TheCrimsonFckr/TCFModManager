@@ -395,27 +395,46 @@ public partial class InstalledViewModel
 
         // Asked after the cards are on screen, so the page never waits on sp-mod. A changed answer
         // rescans (the Changed subscription above); the same answer does nothing.
-        _ = UntilAnsweredAsync(RefreshHeldBackAsync);
-        _ = UntilAnsweredAsync(RefreshListedDependenciesAsync);
+        _ = UntilAnsweredAsync(0, RefreshHeldBackAsync);
+        _ = UntilAnsweredAsync(1, RefreshListedDependenciesAsync);
         _ = RefreshLeftoversAsync();
     }
 
     private int _scanNumber;
 
     // Asks sp-mod again after each wait it asked for, until it answers or a newer scan asks instead.
-    private async Task UntilAnsweredAsync(Func<Task<TimeSpan?>> ask)
+    private async Task UntilAnsweredAsync(int which, Func<Task<SpModCheck>> ask)
     {
         var scan = _scanNumber;
 
-        for (var asked = 1; await ask() is { } wait && asked <= SpModRateLimit.MaxRetries; asked++)
+        for (var asked = 1; ; asked++)
         {
+            var check = await ask();
+            if (scan != _scanNumber) return;
+
+            var again = asked <= SpModRateLimit.MaxRetries ? check.Wait : null;
+            _checks[which] = !check.Failed ? CheckState.Answered : again is null ? CheckState.Failed : CheckState.Waiting;
+            OnPropertyChanged(nameof(ChecksNotice));
+
+            if (again is not { } wait) return;
             await Task.Delay(wait);
             if (scan != _scanNumber) return;
         }
     }
 
+    private enum CheckState { Answered, Waiting, Failed }
+
+    // What sp-mod holds back, and the dependencies it lists.
+    private readonly CheckState[] _checks = new CheckState[2];
+
+    // Says that sp-mod hasn't answered one of those; null while both are answered.
+    public string? ChecksNotice =>
+        _checks.Contains(CheckState.Waiting) ? Strings.Installed_ChecksWaiting
+        : _checks.Contains(CheckState.Failed) ? Strings.Installed_ChecksFailed
+        : null;
+
     // OPEN-12 F11: which of the installed mods' updates sp-mod holds back - see HeldBackUpdates.
-    private Task<TimeSpan?> RefreshHeldBackAsync()
+    private Task<SpModCheck> RefreshHeldBackAsync()
     {
         var installed = _all
             .Where(c => c is { IsAddon: false, ModId: > 0 } && !string.IsNullOrWhiteSpace(c.InstalledVersion))

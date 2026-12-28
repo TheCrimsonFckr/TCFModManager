@@ -967,6 +967,9 @@
   <data name="Dependencies_NoneDeclared" xml:space="preserve">
     <value>Keiner deiner installierten Mods nennt Abhängigkeiten.</value>
   </data>
+  <data name="Dependencies_VersionsUnchecked" xml:space="preserve">
+    <value>Versionskonflikte konnten nicht vollständig geprüft werden, weil sp-mod nicht geantwortet hat.</value>
+  </data>
   <data name="Dependencies_NoneMatched" xml:space="preserve">
     <value>Keiner deiner installierten Mods ließ sich sp-mod.com zuordnen.</value>
   </data>
@@ -1953,6 +1956,12 @@ Siehe Abhängigkeiten und Konflikte.</value>
   <data name="Installed_CatalogUnavailable" xml:space="preserve">
     <value>sp-mod war nicht erreichbar und es gibt noch keine gespeicherte Kopie des Katalogs, daher werden diese ohne Updates, Katalognamen oder Abhängigkeiten aufgelistet - drücke „Neu einlesen“, sobald du online bist.</value>
   </data>
+  <data name="Installed_ChecksWaiting" xml:space="preserve">
+    <value>sp-mod ist ausgelastet, daher sind zurückgehaltene Updates und Abhängigkeiten noch nicht geprüft. Die App versucht es erneut.</value>
+  </data>
+  <data name="Installed_ChecksFailed" xml:space="preserve">
+    <value>Zurückgehaltene Updates und Abhängigkeiten konnten nicht bei sp-mod geprüft werden. Drücke „Neu einlesen“, um es erneut zu versuchen.</value>
+  </data>
   <data name="Installed_NothingSelected" xml:space="preserve">
     <value>Nichts ausgewählt.</value>
   </data>
@@ -2300,6 +2309,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Der Archiveintrag "{0}" würde außerhalb des Zielordners entpackt - das wird abgelehnt.</value>
+  </data>
+  <data name="ModInstall_UnpacksTooLargeFormat" xml:space="preserve">
+    <value>Dieses Archiv entpackt sich auf mehr als {0}, weit mehr als seine Größe erwarten lässt, daher wurde es nicht installiert. Melde es dem Autor der Mod.</value>
   </data>
   <data name="ModInstall_ArchiveContainsLinkFormat" xml:space="preserve">
     <value>{0} {1} wurde nicht installiert: Das Archiv enthält eine Verknüpfung ("{2}"). Archive mit Verknüpfungen werden abgelehnt, damit nichts außerhalb des Mods verändert werden kann.</value>

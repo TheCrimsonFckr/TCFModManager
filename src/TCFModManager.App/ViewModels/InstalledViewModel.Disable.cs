@@ -296,12 +296,12 @@ public partial class InstalledViewModel
     }
 
     // OPEN-91: reads any sp-mod dependency lists not cached yet, and rebuilds the graph when one arrived.
-    private async Task<TimeSpan?> RefreshListedDependenciesAsync()
+    private async Task<SpModCheck> RefreshListedDependenciesAsync()
     {
-        if (_all.Count == 0) return null;
+        if (_all.Count == 0) return SpModCheck.Answered;
 
-        var (learned, limited) = await AppServices.ListedDependencies.RefreshAsync([.. _all.SelectMany(c => c.Entries)]);
-        if (!learned || _all.Count == 0) return limited;
+        var (learned, check) = await AppServices.ListedDependencies.RefreshAsync([.. _all.SelectMany(c => c.Entries)]);
+        if (!learned || _all.Count == 0) return check;
 
         var entries = _all.SelectMany(c => c.Entries).ToList();
         _dependencies = ModDependencyGraph.Build(entries, AppServices.ListedDependencies.For(entries));
@@ -310,7 +310,7 @@ public partial class InstalledViewModel
             card.HasDependencies = card.Entries.Any(e => _dependencies.DependenciesOf(e).Count > 0);
 
         ApplyRelations(_all, _dependencies);
-        return limited;
+        return check;
     }
 
     //

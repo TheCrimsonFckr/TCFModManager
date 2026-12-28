@@ -988,6 +988,9 @@
   <data name="Dependencies_NoneDeclared" xml:space="preserve">
     <value>Ни один из установленных модов не объявляет зависимостей.</value>
   </data>
+  <data name="Dependencies_VersionsUnchecked" xml:space="preserve">
+    <value>Конфликты версий проверены не полностью, потому что sp-mod не ответил.</value>
+  </data>
   <data name="Dependencies_NoneMatched" xml:space="preserve">
     <value>Ни один из установленных модов не удалось сопоставить с sp-mod.com.</value>
   </data>
@@ -2052,6 +2055,12 @@
   <data name="Installed_CatalogUnavailable" xml:space="preserve">
     <value>sp-mod недоступен, а сохранённой копии каталога ещё нет, поэтому моды показаны без обновлений, названий из каталога и зависимостей - нажмите «Пересканировать», когда будет сеть.</value>
   </data>
+  <data name="Installed_ChecksWaiting" xml:space="preserve">
+    <value>sp-mod занят, поэтому задержанные обновления и зависимости ещё не проверены. Приложение попробует снова.</value>
+  </data>
+  <data name="Installed_ChecksFailed" xml:space="preserve">
+    <value>Не удалось проверить на sp-mod задержанные обновления и зависимости. Нажмите «Пересканировать», чтобы попробовать снова.</value>
+  </data>
   <data name="Installed_NothingSelected" xml:space="preserve">
     <value>Ничего не выбрано.</value>
   </data>
@@ -2420,6 +2429,9 @@
   </data>
   <data name="ModInstall_UnsafeArchiveEntryFormat" xml:space="preserve">
     <value>Элемент архива «{0}» распаковался бы за пределы целевой папки - распаковка отменена.</value>
+  </data>
+  <data name="ModInstall_UnpacksTooLargeFormat" xml:space="preserve">
+    <value>Этот архив распаковывается более чем в {0}, намного больше, чем позволяет его размер, поэтому он не установлен. Сообщите об этом автору мода.</value>
   </data>
   <data name="ModInstall_ArchiveContainsLinkFormat" xml:space="preserve">
     <value>{0} {1} не установлен: архив содержит ссылку («{2}»). Архивы со ссылками отклоняются, чтобы ничего за пределами мода не было затронуто.</value>

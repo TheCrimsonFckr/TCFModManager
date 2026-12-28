@@ -582,6 +582,13 @@
                 <TextBlock
                     FontSize="12"
                     TextTrimming="CharacterEllipsis"
+                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Text="{Binding ChecksNotice}"
+                    ToolTip="{Binding ChecksNotice}"
+                    Visibility="{Binding ChecksNotice, Converter={StaticResource NullToCollapsed}}" />
+                <TextBlock
+                    FontSize="12"
+                    TextTrimming="CharacterEllipsis"
                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                     Text="{Binding LastReadLabel, Source={x:Static app:AppServices.ModCache}}"
                     ToolTip="{Binding LastReadLabel, Source={x:Static app:AppServices.ModCache}}"

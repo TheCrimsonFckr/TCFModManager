@@ -4,6 +4,7 @@ using Xunit;
 
 namespace TCFModManager.Core.Tests;
 
+[Collection(ConfigBackupFolder.Name)]
 public class ListConfigApplierTests : IDisposable
 {
     private const string UserCfg = """

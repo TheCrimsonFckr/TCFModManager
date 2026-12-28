@@ -56,6 +56,93 @@ public sealed class ArchiveExtractionTests : IDisposable
         Assert.Equal(Expected.OrderBy(p => p.Key), actual.OrderBy(p => p.Key));
     }
 
+    // ---- OPEN-103 S19: an archive that unpacks to far more than it should ----
+
+    private string Zip(params (string Name, int Length)[] files)
+    {
+        Directory.CreateDirectory(_base);
+        var path = Path.Combine(_base, "bomb.zip");
+        using var archive = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create);
+        foreach (var (name, length) in files)
+        {
+            using var entry = archive.CreateEntry(name).Open();
+            entry.Write(new byte[length]);
+        }
+
+        return path;
+    }
+
+    private long Written() =>
+        Directory.Exists(_root) ? Directory.EnumerateFiles(_root, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
+
+    private async Task<ModInstallException> Refused(string archive, long max)
+    {
+        var ex = await Assert.ThrowsAsync<ModInstallException>(() =>
+            ModInstallService.ExtractArchiveAsync(archive, _root, status: null, CancellationToken.None, maxBytes: max));
+        Assert.Equal(ModInstallFailure.UnpacksTooLarge, ex.Reason);
+        Assert.Equal(max, ex.ExpectedBytes);
+        return ex;
+    }
+
+    [Theory]
+    [InlineData("solid.7z")]
+    [InlineData("nonsolid.7z")]
+    [InlineData("solid.rar")]
+    [InlineData("nonsolid.rar")]
+    [InlineData("mod.tar")]
+    [InlineData("mod.tar.gz")]
+    public async Task Every_format_stops_at_the_limit(string fixture)
+    {
+        await Refused(Fixture(fixture), 3 * UnpackBudget.PerFile);
+        Assert.True(Written() <= 3 * UnpackBudget.PerFile);
+    }
+
+    [Fact]
+    public async Task A_zip_stops_part_way_through_the_file_that_goes_over()
+    {
+        await Refused(Zip(("BepInEx/plugins/A/a.dll", 1000), ("BepInEx/plugins/A/big.bin", 50_000_000)), 1_000_000);
+        Assert.InRange(Written(), 1, 1_000_000);
+    }
+
+    [Fact]
+    public async Task A_zip_that_says_a_file_is_small_is_still_stopped()
+    {
+        var path = Zip(("BepInEx/plugins/A/big.bin", 50_000_000));
+        var bytes = File.ReadAllBytes(path);
+        var size = BitConverter.GetBytes(50_000_000);
+        for (var i = 0; i + 4 <= bytes.Length; i++)
+            if (bytes.AsSpan(i, 4).SequenceEqual(size)) BitConverter.GetBytes(10).CopyTo(bytes, i);
+        File.WriteAllBytes(path, bytes);
+
+        await Record.ExceptionAsync(() =>
+            ModInstallService.ExtractArchiveAsync(path, _root, status: null, CancellationToken.None, maxBytes: 1_000_000));
+        Assert.InRange(Written(), 0, 1_000_000);
+    }
+
+    [Fact]
+    public async Task An_archive_of_countless_empty_files_is_stopped()
+    {
+        var files = Enumerable.Range(0, 500).Select(i => ($"BepInEx/plugins/A/{i}.txt", 0)).ToArray();
+
+        await Refused(Zip(files), 100 * UnpackBudget.PerFile);
+        Assert.InRange(Directory.EnumerateFiles(_root, "*", SearchOption.AllDirectories).Count(), 1, 100);
+    }
+
+    [Fact]
+    public async Task Under_the_limit_everything_comes_out()
+    {
+        await ModInstallService.ExtractArchiveAsync(Zip(("BepInEx/plugins/A/a.dll", 50_000_000)), _root, null, CancellationToken.None, maxBytes: 60_000_000);
+
+        Assert.Equal(50_000_000, Written());
+    }
+
+    [Theory]
+    [InlineData(0, UnpackBudget.Least)]
+    [InlineData(20L * 1024 * 1024, UnpackBudget.Least)]
+    [InlineData(500L * 1024 * 1024, 50_000L * 1024 * 1024)]
+    [InlineData(long.MaxValue, long.MaxValue)]
+    public void The_limit_grows_with_the_archive(long archive, long expected) => Assert.Equal(expected, UnpackBudget.For(archive));
+
     [Theory]
     [InlineData("solid.7z")]
     [InlineData("nonsolid.7z")]

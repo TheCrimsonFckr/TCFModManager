@@ -547,6 +547,7 @@ internal static class Strings
     internal static string ModInstall_RemovalStoppedFormat => LocalizationService.Get("ModInstall_RemovalStoppedFormat");
     internal static string ModInstall_DownloadIncompleteFormat => LocalizationService.Get("ModInstall_DownloadIncompleteFormat");
     internal static string ModInstall_UnsafeArchiveEntryFormat => LocalizationService.Get("ModInstall_UnsafeArchiveEntryFormat");
+    internal static string ModInstall_UnpacksTooLargeFormat => LocalizationService.Get("ModInstall_UnpacksTooLargeFormat");
     internal static string ModInstall_ArchiveContainsLinkFormat => LocalizationService.Get("ModInstall_ArchiveContainsLinkFormat");
     internal static string ModInstall_InstallThroughLinkFormat => LocalizationService.Get("ModInstall_InstallThroughLinkFormat");
     internal static string ModInstall_OriginalNotKeptFormat => LocalizationService.Get("ModInstall_OriginalNotKeptFormat");
@@ -984,6 +985,8 @@ internal static class Strings
     internal static string Installed_UnpinnedFormat => LocalizationService.Get("Installed_UnpinnedFormat");
     internal static string Installed_NoModsFoundFormat => LocalizationService.Get("Installed_NoModsFoundFormat");
     internal static string Installed_CatalogUnavailable => LocalizationService.Get("Installed_CatalogUnavailable");
+    internal static string Installed_ChecksWaiting => LocalizationService.Get("Installed_ChecksWaiting");
+    internal static string Installed_ChecksFailed => LocalizationService.Get("Installed_ChecksFailed");
     internal static string Installed_CountFound(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_CountFound", count, values);
     internal static string Installed_CountShown(int count, params object?[] values) =>
@@ -1456,6 +1459,7 @@ internal static class Strings
     internal static string Dependencies_Resolving(int count, params object?[] values) =>
         LocalizationService.Plural("Dependencies_Resolving", count, values);
     internal static string Dependencies_NoneDeclared => LocalizationService.Get("Dependencies_NoneDeclared");
+    internal static string Dependencies_VersionsUnchecked => LocalizationService.Get("Dependencies_VersionsUnchecked");
     internal static string Dependencies_AllSatisfied(int count, params object?[] values) =>
         LocalizationService.Plural("Dependencies_AllSatisfied", count, values);
     internal static string Dependencies_Attention(int count, params object?[] values) =>

@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.Services;
 using TCFModManager.Core.Serialization;
 
 namespace TCFModManager.Core.SpModApi;
@@ -62,7 +63,7 @@ public sealed class SpModApiClient : IDisposable
 
         return page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.Ordinal))
                ?? page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.OrdinalIgnoreCase))
-               ?? page.Data.FirstOrDefault();
+               ?? page.Data.FirstOrDefault(v => ModVersionComparer.IsSame(v.Version, version));
     }
 
     // Checks a set of installed mods for updates against a target SPT version.

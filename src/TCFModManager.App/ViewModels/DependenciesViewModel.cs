@@ -326,7 +326,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
 
             // OPEN-23 S0: sp-mod's held-back answer is the only place it gives a dependency's range,
             // so ask for it fresh rather than trusting whatever the Installed page last saw.
-            await AppServices.HeldBack.RefreshAsync(
+            var heldBack = await AppServices.HeldBack.RefreshAsync(
                 installed
                     .Where(c => c is { IsAddon: false, ModId: > 0 } && !string.IsNullOrWhiteSpace(c.InstalledVersion))
                     .Select(c => (c.ModId!.Value, c.InstalledVersion!))
@@ -418,6 +418,8 @@ public partial class DependenciesViewModel : LocalizedViewModel
                 : attention == 0
                     ? Strings.Dependencies_AllSatisfied(Trees.Count)
                     : Strings.Dependencies_Attention(Trees.Count, Trees.Count, attention);
+            if (heldBack.Failed)
+                StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Strings.Dependencies_VersionsUnchecked);
         }
         catch (SpModApiRateLimitedException ex)
         {

@@ -64,6 +64,10 @@ public enum ModInstallFailure
     // traversal. Carries ArchiveEntry.
     UnsafeArchiveEntry,
 
+    // The archive unpacks to far more than its own size could be (UnpackBudget). Carries ExpectedBytes,
+    // the most that was accepted.
+    UnpacksTooLarge,
+
     // The download ended before all of the bytes the server promised had arrived. Carries
     // ExpectedBytes and ReceivedBytes.
     DownloadIncomplete,
