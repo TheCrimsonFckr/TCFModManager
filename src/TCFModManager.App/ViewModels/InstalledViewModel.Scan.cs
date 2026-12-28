@@ -164,7 +164,36 @@ public partial class InstalledViewModel
             }
         }
 
+        _keepsMessage = false;
         await ScanCommand.ExecuteAsync(null);
+    }
+
+    // The counts last shown on the status line.
+    private string? _counts;
+
+    private bool _keepsMessage;
+
+    private void ShowCounts(string text)
+    {
+        var showsMessage = _keepsMessage && StatusMessage is not null && StatusMessage != _counts;
+        _counts = text;
+        if (!showsMessage) StatusMessage = text;
+    }
+
+    // A rescan nobody asked for: it leaves what the last action said on the status line.
+    private async Task RescanKeepingMessageAsync()
+    {
+        if (!_hasScanned || ScanCommand.IsRunning || _rescanReading) return;
+
+        _keepsMessage = true;
+        try
+        {
+            await ScanCommand.ExecuteAsync(null);
+        }
+        finally
+        {
+            _keepsMessage = false;
+        }
     }
 
     [RelayCommand]
@@ -180,7 +209,7 @@ public partial class InstalledViewModel
             _all = [];
             _fingerprint = null;
             RefreshResults();
-            StatusMessage = AppMessages.NoSptInstallFolder;
+            ShowCounts(AppMessages.NoSptInstallFolder);
             if (firstScan)
             {
                 AppServices.Startup.InstalledSkipped();
@@ -377,12 +406,13 @@ public partial class InstalledViewModel
                 AppServices.Startup.InstalledFound(_all.Count, _all.Count(m => m.UpdateAvailable == true && !m.IsDisabled));
             }
 
-            StatusMessage = _all.Count == 0
+            var counts = _all.Count == 0
                 ? Text(Strings.Installed_NoModsFoundFormat, installPath)
                 : DescribeCounts();
 
-            if (catalogUnavailable)
-                StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Strings.Installed_CatalogUnavailable);
+            ShowCounts(catalogUnavailable
+                ? string.Join(Strings.Common_SentenceSeparator, counts, Strings.Installed_CatalogUnavailable)
+                : counts);
         }
         finally
         {

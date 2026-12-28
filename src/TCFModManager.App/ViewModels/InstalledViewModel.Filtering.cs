@@ -105,7 +105,7 @@ public partial class InstalledViewModel
 
         // Keeps the status line up to date as soon as a filter/search control changes; skipped when
         // _all is empty since ScanAsync's own "No mods found under ..." message is more useful there.
-        if (_all.Count > 0) StatusMessage = DescribeCounts();
+        if (_all.Count > 0) ShowCounts(DescribeCounts());
     }
 
     private void UntickHidden()

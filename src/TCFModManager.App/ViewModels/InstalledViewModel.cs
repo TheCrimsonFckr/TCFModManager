@@ -167,11 +167,7 @@ public partial class InstalledViewModel : LocalizedViewModel
         // The update watcher patched the catalog, so the arrows on screen are out of date. Only once
         // the page has scanned - before that, its first scan reads the patched catalog anyway.
         //
-        AppServices.UpdateWatcher.UpdatesFound += async (_, _) =>
-        {
-            if (!_hasScanned || ScanCommand.IsRunning || _rescanReading) return;
-            await ScanCommand.ExecuteAsync(null);
-        };
+        AppServices.UpdateWatcher.UpdatesFound += async (_, _) => await RescanKeepingMessageAsync();
 
         // OPEN-87 Part D: following an author or a mod changes what the two follow filters match.
         AppServices.Followed.Changed += (_, _) =>
@@ -185,28 +181,16 @@ public partial class InstalledViewModel : LocalizedViewModel
             if (IsOn(ModAttributeFilter.FollowedMods)) RefreshResults();
         };
 
-        AppServices.ModCache.CatalogChanged += async (_, _) =>
-        {
-            if (!_hasScanned || ScanCommand.IsRunning) return;
-            await ScanCommand.ExecuteAsync(null);
-        };
+        AppServices.ModCache.CatalogChanged += async (_, _) => await RescanKeepingMessageAsync();
 
         // A queued install or update finished (Chris, 2026-10-07): the cards were built before it.
         AppServices.DownloadQueue.ItemInstalled += async (_, _) => await RescanAfterInstallAsync();
 
         // sp-mod's answer on held-back updates changed (OPEN-12 F11): the cards are built with it.
-        AppServices.HeldBack.Changed += async (_, _) =>
-        {
-            if (!_hasScanned || ScanCommand.IsRunning) return;
-            await ScanCommand.ExecuteAsync(null);
-        };
+        AppServices.HeldBack.Changed += async (_, _) => await RescanKeepingMessageAsync();
 
         // OPEN-64: the update wait or a mod's exception from it changed.
-        AppServices.UpdateWait.Changed += async (_, _) =>
-        {
-            if (!_hasScanned || ScanCommand.IsRunning) return;
-            await ScanCommand.ExecuteAsync(null);
-        };
+        AppServices.UpdateWait.Changed += async (_, _) => await RescanKeepingMessageAsync();
 
         // Last, so every filter the dropdown labels read is in place.
         FilterPins = new PinnedFilterSections<InstalledFilterSection>(
