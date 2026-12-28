@@ -6,7 +6,7 @@ It also keeps **mod lists** - save the set you run, switch between sets, send on
 
 Rather install mods yourself? **Monitor mode** has the app download each mod for you to install by hand, and still keep track of what you have. And with **update notifications** on, it tells you when a mod you have gets a new release - even from the tray, with its window closed.
 
-**Sign in to sp-mod** with the person button at the top of the window to have your downloads count on your account and to endorse and react to mods from their cards - see [Signing in to sp-mod](Signing-in-to-sp-mod). The Discord button beside it opens the [SPT Discord](https://discord.com/invite/Xn9msqQZan).
+**Sign in to sp-mod** with the person button at the top of the window to have your downloads count on your account and to endorse and react to mods from their cards - see [Signing in to sp-mod](Signing-in-to-sp-mod). The Discord button beside it opens the [SPT Discord](https://discord.com/channels/875684761291599922/1585234985684566046).
 
 **Stuck on something?** The app has its own **Help** page in the sidebar: short step-by-step answers for every page, in your language. Press **?** in the title bar or **F1** to open it at the page you're on. This wiki is the full reference.
 

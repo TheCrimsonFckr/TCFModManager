@@ -30,6 +30,6 @@ public static class SelfMod
 
     public const string CodePasteUrl = "https://codepaste.sp-mod.com/";
 
-    // The SPT Discord server, from the title bar's Discord button (OPEN-76 R4).
-    public const string DiscordUrl = "https://discord.com/invite/Xn9msqQZan";
+    // A channel in the SPT Discord, from the title bar's Discord button (OPEN-76 R4).
+    public const string DiscordUrl = "https://discord.com/channels/875684761291599922/1585234985684566046";
 }
