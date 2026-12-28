@@ -25,6 +25,7 @@ public sealed partial class ModInstallService
             EnsureRecordBelongsHere(record, installPath);
             EnsureNotOnDiskTwice(record, installPath);
             RecoverInterruptedInstalls(installPath);
+            if (manifestService.Load().Find(record.ModId, record.IsAddon) is { } settled) record = settled;
 
             // The SPT profiles as they were before the removal (OPEN-12 F4).
             profileBackups?.BackupIfChanged(installPath, ProfileBackups.BeforeRemove, record.Name);
@@ -40,9 +41,9 @@ public sealed partial class ModInstallService
 
     //
     // Installs this app was stopped in the middle of, settled so every file they placed is owned by a
-    // record (OPEN-12 F1, see InstallJournal), and removals it was stopped in (SettleRemovals). Run
-    // before every change to the install, and by the App once at start. Returns the names of the mods
-    // now marked partly installed.
+    // record (OPEN-12 F1, see InstallJournal), and removals and Go backs it was stopped in
+    // (SettleRemovals). Run before every change to the install, and by the App once at start. Returns
+    // the names of the mods now marked partly installed.
     //
     public IReadOnlyList<string> RecoverInterruptedInstalls(string installPath)
     {
@@ -123,7 +124,8 @@ public sealed partial class ModInstallService
         IReadOnlySet<string>? incoming,
         RemovalKind kind,
         CancellationToken ct,
-        RemovalBatch? batch = null)
+        RemovalBatch? batch = null,
+        bool keepRecord = false)
     {
         var failed = new List<string>();
         var failedRecorded = new List<string>();
@@ -275,11 +277,14 @@ public sealed partial class ModInstallService
         var foldersLeft = TidyAfterRemoval(installPath, record, session, records, onDiskOf);
 
         var leftBehind = kind == RemovalKind.AppInstalled && failedRecorded.Count > 0 ? LeftBehind(record, failedRecorded) : null;
-        manifestService.Change(manifest =>
+        if (!keepRecord)
         {
-            manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
-            if (leftBehind is not null) manifest.Mods.Add(leftBehind);
-        });
+            manifestService.Change(manifest =>
+            {
+                manifest.Mods.RemoveAll(m => m.ModId == record.ModId && m.IsAddon == record.IsAddon);
+                if (leftBehind is not null) manifest.Mods.Add(leftBehind);
+            });
+        }
 
         if (leftBehind is not null)
             AppLog.Warn("Remove", $"{record.Name}: {failedRecorded.Count} file(s) couldn't be moved; kept a partly-installed record for them");

@@ -448,7 +448,7 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
                     : IncompatibleAnswer.SkipThese;
             });
 
-        var result = await AppServices.ModListWorkflow.ApplyAsync(preview with { Plan = plan }, prompts);
+        var result = await AppServices.ModListWorkflow.ApplyAsync(preview with { Plan = plan }, prompts, carryOn: false);
 
         var failed = result.Fetched.Failed
             .Where(f => !askedNames.Contains(f.ModName)
@@ -467,7 +467,8 @@ public sealed partial class ServerAutoUpdater : LocalizedViewModel
             var second = await AppServices.ModListWorkflow.ApplyAsync(
                 preview with { Plan = Only(plan, kind => kind == ModListActionKind.Disable) },
                 ModListPrompts.Reject,
-                takeSnapshot: undoPoint is null);
+                takeSnapshot: undoPoint is null,
+                carryOn: false);
 
             if (second.ReplacesUndoPoint) undoPoint = second.Snapshot;
 

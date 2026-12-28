@@ -54,7 +54,7 @@ public class ModListUndoTests : IDisposable
     // Applies the list to what is installed and gives back the undo point, through the store and off the disk again.
     private async Task<ModList> UndoPointAfter(
         ModList list, IReadOnlyList<ModListCandidate> installed, Func<IReadOnlyList<ModListAction>, ModListFetchOutcome>? fetch = null,
-        IReadOnlyList<ModListDependencyPick>? dependencies = null)
+        IReadOnlyList<ModListDependencyPick>? dependencies = null, bool carryOn = true)
     {
         var result = await ModListApplier.ApplyAsync(
             ModListPlanner.Build(list, installed, dependencies: dependencies),
@@ -63,9 +63,13 @@ public class ModListUndoTests : IDisposable
             new ModListApplyOptions { SnapshotName = list.Name, InstallPath = _root },
             At);
 
-        new ModListStore(Path.Combine(_root, "modLists.json")).SetSnapshot(result.Snapshot);
+        new ModListStore(Path.Combine(_root, "modLists.json")).SetSnapshot(result.Snapshot, carryOn);
         return new ModListStore(Path.Combine(_root, "modLists.json")).GetSnapshot()!;
     }
+
+    // Every version the plan asks for arrives, except the ones named.
+    private static Func<IReadOnlyList<ModListAction>, ModListFetchOutcome> AllBut(params string[] failing) => fetches =>
+        new([.. fetches.Where(f => !failing.Contains(f.Name))], [.. fetches.Where(f => failing.Contains(f.Name)).Select(f => new ModListFetchFailure(f.Name, "HTTP 502"))], false);
 
     private static string[] Names(IEnumerable<ModListAction> actions) => [.. actions.Select(a => a.Name).Order()];
 
@@ -160,6 +164,108 @@ public class ModListUndoTests : IDisposable
         var plan = ModListPlanner.Build(undo, [Mod("Arrived", 5), Mod("Failed", 6), Mod("WasOff", 7)]);
 
         Assert.Equal(["Arrived"], Names(plan.Disable));
+    }
+
+    // ---- Applying a list again after it stopped ----
+
+    [Theory]
+    [InlineData(ModListPolicy.Additive)]
+    [InlineData(ModListPolicy.Exclusive)]
+    public async Task AfterAListStoppedAndWasAppliedAgain_UndoTurnsOffWhatBothAdded(ModListPolicy policy)
+    {
+        var list = List(policy, ModListOrigin.Local, Entry("A", 1), Entry("B", 2), Entry("C", 3));
+        await UndoPointAfter(list, [Mod("Had", 9)], AllBut("C"));
+
+        var undo = await UndoPointAfter(list, [Mod("Had", 9), Mod("A", 1), Mod("B", 2)]);
+        var plan = ModListPlanner.Build(undo, [Mod("Had", 9, disabled: policy == ModListPolicy.Exclusive), Mod("A", 1), Mod("B", 2), Mod("C", 3), Mod("Mine", 10)]);
+
+        Assert.Equal(["A", "B", "C"], Names(plan.Disable));
+        Assert.Equal(policy == ModListPolicy.Exclusive ? ["Had"] : [], Names(plan.Enable));
+    }
+
+    [Fact]
+    public async Task ThreeRuns_AreUndoneAsOne()
+    {
+        var list = Additive(Entry("A", 1), Entry("B", 2), Entry("C", 3));
+        await UndoPointAfter(list, [], AllBut("B", "C"));
+        await UndoPointAfter(list, [Mod("A", 1)], AllBut("C"));
+
+        var undo = await UndoPointAfter(list, [Mod("A", 1), Mod("B", 2)]);
+
+        Assert.Equal(["A", "B", "C"], Names(ModListPlanner.Build(undo, [Mod("A", 1), Mod("B", 2), Mod("C", 3)]).Disable));
+    }
+
+    [Fact]
+    public async Task AModTheFirstRunUpdatedGoesBackToTheVersionItHad_AndOneTheUserUpdatedInBetweenStays()
+    {
+        var list = Additive(Entry("Listed", 1, "2.0.0"), Entry("C", 3));
+        await UndoPointAfter(list, [Mod("Listed", 1), Mod("Mine", 9)], AllBut("C"));
+
+        var undo = await UndoPointAfter(list, [Mod("Listed", 1, version: "2.0.0"), Mod("Mine", 9, version: "1.5.0")]);
+        var plan = ModListPlanner.Build(undo, [Mod("Listed", 1, version: "2.0.0"), Mod("Mine", 9, version: "1.5.0"), Mod("C", 3)]);
+
+        var back = Assert.Single(plan.Update);
+        Assert.Equal(("Listed", "1.0.0"), (back.Name, back.TargetVersion));
+        Assert.Equal(["C"], Names(plan.Disable));
+    }
+
+    [Fact]
+    public async Task ThreeRuns_AModTheFirstUpdatedStillGoesBackToTheVersionItHad()
+    {
+        var list = Additive(Entry("Listed", 1, "2.0.0"), Entry("B", 2), Entry("C", 3));
+        await UndoPointAfter(list, [Mod("Listed", 1)], AllBut("B", "C"));
+        await UndoPointAfter(list, [Mod("Listed", 1, version: "2.0.0")], AllBut("C"));
+
+        var undo = await UndoPointAfter(list, [Mod("Listed", 1, version: "2.0.0"), Mod("B", 2)]);
+
+        Assert.Equal("1.0.0", Assert.Single(ModListPlanner.Build(undo, [Mod("Listed", 1, version: "2.0.0"), Mod("B", 2), Mod("C", 3)]).Update).TargetVersion);
+    }
+
+    [Fact]
+    public async Task AModTheUserTurnedOffInBetweenStaysOff()
+    {
+        var list = Additive(Entry("A", 1), Entry("C", 3));
+        await UndoPointAfter(list, [Mod("Mine", 9)], AllBut("C"));
+
+        var undo = await UndoPointAfter(list, [Mod("A", 1), Mod("Mine", 9, disabled: true)]);
+
+        Assert.Empty(ModListPlanner.Build(undo, [Mod("A", 1), Mod("C", 3), Mod("Mine", 9, disabled: true)]).Enable);
+    }
+
+    [Fact]
+    public async Task AListThatRanToItsEnd_IsUndoneOnItsOwn()
+    {
+        var list = Additive(Entry("A", 1));
+        await UndoPointAfter(list, []);
+        list.Entries.Add(Entry("Added", 2));
+
+        var undo = await UndoPointAfter(list, [Mod("A", 1)]);
+
+        Assert.Equal(["Added"], Names(ModListPlanner.Build(undo, [Mod("A", 1), Mod("Added", 2)]).Disable));
+    }
+
+    [Fact]
+    public async Task AnotherListIsUndoneOnItsOwn()
+    {
+        await UndoPointAfter(Additive(Entry("A", 1), Entry("C", 3)), [], AllBut("C"));
+
+        var undo = await UndoPointAfter(Additive(Entry("Other", 4)), [Mod("A", 1)]);
+
+        Assert.Equal(["Other"], Names(ModListPlanner.Build(undo, [Mod("A", 1), Mod("Other", 4)]).Disable));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public async Task AKeepUpRunIsUndoneOnItsOwn(bool firstCarriesOn, bool secondCarriesOn)
+    {
+        var list = Additive(Entry("A", 1), Entry("C", 3));
+        await UndoPointAfter(list, [], AllBut("C"), carryOn: firstCarriesOn);
+
+        var undo = await UndoPointAfter(list, [Mod("A", 1)], carryOn: secondCarriesOn);
+
+        Assert.Equal(["C"], Names(ModListPlanner.Build(undo, [Mod("A", 1), Mod("C", 3)]).Disable));
     }
 
     [Fact]

@@ -463,7 +463,8 @@ public sealed class ModListService
         bool takeSnapshot = true,
         CancellationToken ct = default,
         IProgress<ModListCheckProgress>? checking = null,
-        Action<InstallGateHolder>? waiting = null)
+        Action<InstallGateHolder>? waiting = null,
+        bool carryOn = true)
     {
         prompts ??= ModListPrompts.Reject;
 
@@ -489,7 +490,7 @@ public sealed class ModListService
             },
             ct: ct);
 
-        if (result.ReplacesUndoPoint) AppServices.ModLists.SetSnapshot(result.Snapshot);
+        if (result.ReplacesUndoPoint) AppServices.ModLists.SetSnapshot(result.Snapshot, carryOn);
 
         if (result.Completed && !preview.AsPlayer)
         {

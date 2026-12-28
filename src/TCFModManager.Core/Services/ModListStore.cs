@@ -243,14 +243,40 @@ public sealed class ModListStore
         ];
     }
 
+    //
     // Replaces the one undo point. Null clears it - what reverting does, since you cannot revert
-    // a revert.
-    public ModList? SetSnapshot(ModList? snapshot)
+    // a revert. An apply that carries on from one of the same list that stopped early takes in what
+    // that one changed. Keep up's runs are each undone on their own, so they pass carryOn false.
+    //
+    public ModList? SetSnapshot(ModList? snapshot, bool carryOn = true)
     {
         var data = Load();
+        if (snapshot?.Added is { } added)
+        {
+            if (!carryOn) added.Stopped = false;
+            else if (data.Snapshot is { Added: { Stopped: true } first } earlier && first.ListId == added.ListId) CarryOn(earlier, first, snapshot, added);
+        }
+
         data.Snapshot = snapshot;
         Save(data);
         return snapshot;
+    }
+
+    private static void CarryOn(ModList earlier, ModListAdditions first, ModList snapshot, ModListAdditions added)
+    {
+        static bool Same(ModListEntry a, ModListEntry b) => a.ModId is not null && a.ModId == b.ModId && a.IsAddon == b.IsAddon;
+
+        snapshot.Entries.RemoveAll(e => first.Entries.Any(f => Same(e, f)));
+        added.Entries.AddRange(first.Entries.Where(f => !added.Entries.Any(e => Same(e, f))).ToList());
+
+        foreach (var moved in first.Updated ?? [])
+        {
+            var here = snapshot.Entries.FindIndex(e => Same(e, moved));
+            if (here >= 0 && earlier.Entries.Find(e => Same(e, moved)) is { } before) snapshot.Entries[here] = before;
+
+            added.Updated ??= [];
+            if (!added.Updated.Any(e => Same(e, moved))) added.Updated.Add(moved);
+        }
     }
 
     public ModList? GetSnapshot() => Load().Snapshot;

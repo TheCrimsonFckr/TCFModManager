@@ -7,8 +7,9 @@ public sealed partial class ModInstallService
     //
     // OPEN-103 S14: removals this app was stopped in the middle of, settled from what their holding
     // folders hold. One that had moved everything is finished; one that hadn't keeps a partly installed
-    // record of the files still in the install. Either way Undo can put it back. Returns the names of
-    // the mods now marked partly installed. Left for later while SPT runs from the install.
+    // record of the files still in the install. Either way Undo can put it back. A Go back is carried
+    // on to its end, after the removals. Returns the names of the mods now marked partly installed.
+    // Left for later while SPT runs from the install.
     //
     private List<string> SettleRemovals(string installPath)
     {
@@ -16,15 +17,15 @@ public sealed partial class ModInstallService
         var interrupted = RemovedMods.Interrupted(installPath);
         if (interrupted.Count == 0 || RunningBlockers(installPath).Count > 0) return partly;
 
-        foreach (var (folder, log) in interrupted)
+        foreach (var (folder, log) in interrupted.OrderBy(i => i.Log.GoingBack is not null))
         {
             try
             {
-                if (SettleRemoval(installPath, folder, log)) partly.Add(log.ModName);
+                if (log.GoingBack is null ? SettleRemoval(installPath, folder, log) : CarryOnGoingBack(installPath, folder, log)) partly.Add(log.ModName);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                AppLog.Warn("Remove", $"{log.ModName}: couldn't settle its interrupted removal: {ex.Message}");
+                AppLog.Warn("Remove", $"{log.ModName}: couldn't settle its interrupted {(log.GoingBack is null ? "removal" : "Go back")}: {ex.Message}");
             }
         }
 

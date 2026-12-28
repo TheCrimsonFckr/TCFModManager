@@ -107,6 +107,11 @@ public sealed class RemovalLog
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? Planned { get; set; }
 
+    // Set, with InProgress, while the version held here is being gone back to. Found at the next start,
+    // that was cut off.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GoingBack? GoingBack { get; set; }
+
     // True once Undo has put this removal back.
     public bool Undone { get; set; }
 
@@ -119,6 +124,9 @@ public sealed class RemovalLog
     [JsonIgnore]
     public bool IsBatchLead => BatchId is not null && string.Equals(BatchLead, ModName, StringComparison.Ordinal);
 }
+
+// The version a Go back is leaving, as its record was before: which install of the mod, and whether it was partly installed.
+public sealed record GoingBack(DateTimeOffset InstalledAt, bool Incomplete);
 
 // Removals made together and undone together: a mod and the addons removed with it (OPEN-31 R2).
 public sealed record RemovalBatch(string Id, string Lead)
@@ -318,9 +326,9 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
     //
     // The newest update of this mod in this install whose replaced version is still held, not yet
     // gone back to, and not the version now installed - what "Go back to" puts back
-    // (ModInstallService.RevertUpdate). Asked each time a mod's right-click menu opens, so it goes by
-    // a few facts per held removal, remembered while its log is unchanged, and reads the whole log
-    // only for the match.
+    // (ModInstallService.RevertUpdate). A version that was only partly installed comes after every
+    // whole one. Asked each time a mod's right-click menu opens, so it goes by a few facts per held
+    // removal, remembered while its log is unchanged, and reads the whole log only for the match.
     //
     public static (string Folder, RemovalLog Log)? LatestReplaced(string installPath, int modId, bool isAddon, string currentVersion)
     {
@@ -333,13 +341,14 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
                 && id == modId && b.IsAddon == isAddon
                 && !string.Equals(b.Version, currentVersion, StringComparison.OrdinalIgnoreCase)
                 && InstallStamp.Matches(b.Stamp, installPath))
-            .OrderByDescending(h => h.Brief!.RemovedAt)
+            .OrderBy(h => h.Brief!.Incomplete)
+            .ThenByDescending(h => h.Brief!.RemovedAt)
             .FirstOrDefault();
 
         return match.Folder is not null && ReadLog(match.Folder) is { } log ? (match.Folder, log) : null;
     }
 
-    private sealed record Brief(RemovalKind Kind, bool Undone, bool InProgress, int? ModId, bool IsAddon, string? Version, string? Stamp, DateTimeOffset RemovedAt);
+    private sealed record Brief(RemovalKind Kind, bool Undone, bool InProgress, int? ModId, bool IsAddon, string? Version, bool Incomplete, string? Stamp, DateTimeOffset RemovedAt);
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (DateTime Written, long Length, Brief? Brief)> Briefs =
         new(StringComparer.OrdinalIgnoreCase);
@@ -355,7 +364,7 @@ public sealed class RemovedMods(Func<RemovedModsRetention>? retention = null)
                 return known.Brief;
 
             var brief = ReadLog(folder) is { } log
-                ? new Brief(log.Kind, log.Undone, log.InProgress, log.Record?.ModId, log.Record?.IsAddon ?? false, log.Record?.Version,
+                ? new Brief(log.Kind, log.Undone, log.InProgress, log.Record?.ModId, log.Record?.IsAddon ?? false, log.Record?.Version, log.Record?.Incomplete ?? false,
                     StampOrNull(log.InstallPath), log.RemovedAt)
                 : null;
             Briefs[path] = (info.LastWriteTimeUtc, info.Length, brief);

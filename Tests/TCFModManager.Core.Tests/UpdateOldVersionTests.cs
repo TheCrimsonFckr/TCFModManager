@@ -123,6 +123,46 @@ public class UpdateOldVersionTests : IDisposable
         Assert.All(Record.Files, f => Assert.True(Record.FingerprintFor(f)!.Matches(Full(f)), f));
     }
 
+    // ---- Which version is offered ----
+
+    [Fact]
+    public async Task AfterAFailedUpdateAndALaterOne_TheLastWholeVersionIsOffered()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await FailedUpdate();
+        DropCopiesOfFilesThatStayed();
+        await Install("3.0.0", (A, "a3"), (B, "b3"));
+
+        Assert.Equal("1.0.0", RemovedMods.LatestReplaced(_install, _mod.Id, false, "3.0.0")!.Value.Log.Record!.Version);
+        var back = GoBack();
+
+        Assert.Empty(back.Blocked.Concat(back.NotSwapped));
+        Assert.Equal(("a1", "b1"), (Read(A), Read(B)));
+        AssertWhole("1.0.0");
+    }
+
+    [Fact]
+    public async Task OfTwoWholeVersions_TheNewestIsOffered()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"));
+        await Install("2.0.0", (A, "a2"));
+        await Install("3.0.0", (A, "a3"));
+
+        Assert.Equal("2.0.0", RemovedMods.LatestReplaced(_install, _mod.Id, false, "3.0.0")!.Value.Log.Record!.Version);
+    }
+
+    [Fact]
+    public async Task WithNoWholeVersionHeld_ThePartlyInstalledOneIsStillOffered()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await FailedUpdate();
+        await Install("3.0.0", (A, "a3"), (B, "b3"));
+        foreach (var held in Held.Where(h => h.Log.Record!.Version == "1.0.0")) Directory.Delete(held.Folder, recursive: true);
+
+        Assert.Equal("2.0.0", RemovedMods.LatestReplaced(_install, _mod.Id, false, "3.0.0")!.Value.Log.Record!.Version);
+    }
+
     // ---- Going back with a file stuck, then or now ----
 
     private UndoResult GoBack() =>
@@ -255,6 +295,22 @@ public class UpdateOldVersionTests : IDisposable
         AssertWhole("1.0.0");
         Assert.Contains(Held, h => File.Exists(Path.Combine(h.Folder, RemovedMods.FilesFolder, Notes))
             && File.ReadAllText(Path.Combine(h.Folder, RemovedMods.FilesFolder, Notes)) == "patched by hand");
+    }
+
+    [Fact]
+    public async Task GoingBack_LeavesOutAFileTheUserHadDeleted_ThoughANewerVersionHadTheSameOne()
+    {
+        _retention = RemovedModsRetention.UntilCleared;
+        await Install("1.0.0", (A, "a1"), (B, "same"));
+        File.Delete(Full(B));
+        await Install("2.0.0", (A, "a2"), (B, "same"));
+        var one = Held.Single().Folder;
+        await Install("3.0.0", (A, "a3"));
+
+        Service().RevertUpdate(_install, Record, one);
+
+        Assert.Equal("a1", Read(A));
+        Assert.False(File.Exists(Full(B)));
     }
 
     [Fact]

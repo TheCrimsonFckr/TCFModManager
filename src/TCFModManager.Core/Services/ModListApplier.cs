@@ -205,6 +205,16 @@ public static class ModListApplier
             .Select(a => a.Entry?.WithConfigs(null))
             .OfType<ModListEntry>());
 
+        List<ModListEntry> updated =
+        [
+            .. fetched.Fetched
+                .Where(a => a.Kind != ModListActionKind.Install)
+                .Select(a => a.Entry?.WithConfigs(null))
+                .OfType<ModListEntry>(),
+        ];
+        added.Updated = updated.Count == 0 ? null : updated;
+        added.Stopped = true;
+
         if (!fetched.Succeeded)
         {
             return new ModListApplyResult
@@ -248,6 +258,8 @@ public static class ModListApplier
                 };
             }
         }
+
+        added.Stopped = false;
 
         // Only once the apply has run to its end: one that stops has its enables put back by the caller.
         added.Entries.AddRange(enables

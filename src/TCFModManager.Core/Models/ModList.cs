@@ -310,6 +310,14 @@ public sealed class ModListAdditions
     public Guid ListId { get; init; }
 
     public List<ModListEntry> Entries { get; init; } = [];
+
+    // The mods it moved to another version.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ModListEntry>? Updated { get; set; }
+
+    // The apply stopped early: applying the same list again carries on from it, and one undo covers both.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Stopped { get; set; }
 }
 
 // Every list this install holds, plus which one is currently applied.
