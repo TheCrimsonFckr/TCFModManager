@@ -54,9 +54,10 @@ and press **Apply on this headless**. A HUD mod left on can stop every raid from
 
 ## The map says the server mod needs updating
 
-The server is running Server Map 0.1.0, which publishes a list but has no map. Everything else -
-the list, the pre-launch check, Review and install - works as before. The operator needs the 0.2.0
-zip.
+The server is running an old version of the Server Map addon, which publishes a list but has no map.
+Everything else - the list, the pre-launch check, Review and install - works as before. The addon
+isn't needed any more: the host can
+[remove it and share from the app](Server-Map-hosting#stop-using-the-server-map-addon).
 
 ## My machine is not on the map
 
@@ -74,9 +75,9 @@ Work through these:
 The operator has turned on **Only answer this network**, and your machine is outside it. Either
 ask them to turn it off, or join their network - Tailscale is the usual way.
 
-If you **are** on the same network and still see it, and the server uses the addon, its stub is older than its payload:
-replace `user\mods\TCFMM.ServerMap\` with the stub from the same zip. Without it the server cannot
-see who is asking, so it refuses everyone.
+If you **are** on the same network and still see it, the server may have an old Server Map addon that
+can't see who is asking and refuses everyone. The host can
+[remove it and share from the app](Server-Map-hosting#stop-using-the-server-map-addon).
 
 ## It says the server is up but isn't shared
 
@@ -92,7 +93,6 @@ SPT's server answered, and nothing is sharing it. On the host's PC:
 
 Work outwards:
 
-1. Can you join the server in SPT at all? If not, this was never going to work - it uses the same
-   port.
+1. Can you join the server in SPT at all? If not, sort that out first.
 2. Is the address the one you use in the SPT launcher, and not `0.0.0.0`?
-3. With the addon: did the server log the `Ready - serving /tcfservermap` line on startup?
+3. Is the server running, and is TCF Mod Manager open on the host's PC?

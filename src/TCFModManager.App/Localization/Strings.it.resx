@@ -3326,7 +3326,7 @@ Una lista mod registra quali mod installare e attivare. Applicarne una scarica d
     <value>L'installazione è stata rimessa com'era prima dell'ultima applicazione. {0} attivati, {1} disattivati.</value>
   </data>
   <data name="ModLists_UndoToolTip" xml:space="preserve">
-    <value>Ripristina tutti i mod com'erano prima che quella lista venisse applicata. Di solito si limita a spostare i mod - non c'è niente da scaricare.</value>
+    <value>Annulla ciò che l'applicazione di quella lista ha cambiato. I mod installati da allora restano attivi. Di solito si limita a spostare i mod - non c'è niente da scaricare.</value>
   </data>
   <data name="ModLists_UnpinnedFormat" xml:space="preserve">
     <value>"{0}" non è più fissato.</value>
@@ -5702,7 +5702,7 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>In {0}, premi {1}.</value>
   </data>
   <data name="Help_ModLists_Undo_Step2" xml:space="preserve">
-    <value>Ogni mod torna com'era prima dell'ultima applicazione. Applicare un'altra lista sostituisce questo annullamento.</value>
+    <value>Ciò che l'ultima applicazione ha cambiato viene annullato. I mod installati da allora restano attivi. Applicare un'altra lista sostituisce questo annullamento.</value>
   </data>
   <data name="Help_TitleBarToolTip" xml:space="preserve">
     <value>Guida per questa pagina (F1)</value>
@@ -8214,7 +8214,7 @@ Vedi Dipendenze e conflitti.</value>
     <value>Copia un report per chiedere aiuto</value>
   </data>
   <data name="Diagnose_CopyReportToolTip" xml:space="preserve">
-    <value>Copia ciò che è stato trovato e le righe di log relative. Il tuo nome utente e la tua cartella di Windows, gli id di profili e oggetti e gli indirizzi degli altri giocatori vengono rimossi.</value>
+    <value>Copia ciò che è stato trovato e le righe di log relative. Il tuo nome utente e la tua cartella di Windows, il nome del tuo PC, l'indirizzo e la chiave del server a cui ti connetti, gli id di profili e oggetti e gli indirizzi degli altri giocatori vengono rimossi.</value>
   </data>
   <data name="Diagnose_Refresh" xml:space="preserve">
     <value>Rileggi i log</value>

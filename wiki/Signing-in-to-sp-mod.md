@@ -9,7 +9,7 @@ Signing in needs Microsoft's WebView2 Runtime, which Windows 10 and 11 normally 
 
 ## What it changes
 - **Downloads count.** Every download the app makes while you're signed in counts on your sp-mod account, so a mod's page shows the version you have and when you downloaded it, as it would after downloading from the site.
-- **Endorse and react.** A 👍 button appears on [Browse](Browse) and [Installed](Installed) cards. It opens a pop-up with the mod's card from sp-mod: **Subscribe**, **Endorse**, **Add to list** and its reactions. The pop-up grows to fit the reactions picker. Press its **✕** or Esc, or click anywhere outside it, to close it; that click only closes it and doesn't press what's underneath. The 👍 is a field in [card layouts](Installed#card-layouts), so you can take it off the cards.
+- **Endorse and react.** A 👍 button appears on [Browse](Browse) and [Installed](Installed) cards, addons' included, and in an addon's window. It opens a pop-up with the mod's card from sp-mod: **Subscribe**, **Endorse**, **Add to list** and its reactions (an addon has no **Subscribe**). The pop-up grows to fit the reactions picker. Press its **✕** or Esc, or click anywhere outside it, to close it; that click only closes it and doesn't press what's underneath. The 👍 is a field in [card layouts](Installed#card-layouts), so you can take it off the cards.
 - **Endorse the app.** The 👍 at the top of the window, next to the Discord button, does the same for TCFModManager itself.
 - **Comments.** The **Comments** tab in a mod's details uses the same sign-in.
 

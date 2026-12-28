@@ -1,9 +1,16 @@
 Some mods have **addons** - extra content published against the mod itself rather than against an SPT release. A voice-command pack for a companion mod, a Linux build of a GUI, an overlay for a web tool.
 
-Addons aren't listed separately, because an addon is no use without its parent. Open a mod - from Browse or from Installed - and its addons are listed at the bottom of the dialog, each with its own version picker and Install button.
+Open a mod - from Browse or from Installed - and its addons are listed at the bottom of the dialog, each with its own version picker and Install button.
+
+### Addon cards
+On Browse every addon has a card of its own among the mods, with *Addon for: Satellite* under its name - click the mod's name to open the mod. Click the card for a small window with the addon's versions, notes and **Install**; the card's own install button installs the newest version that fits your mod, and says *Install Satellite first* when the mod isn't installed. An addon sp-mod no longer ties to a mod says *Detached addon* and opens its sp-mod page. Right-click a card to follow, ignore or copy its link.
+
+**Show only** in the filters panel starts with **Mods and addons** (the default), **Mods only** and **Addons only**, on Browse and on Installed. It goes into filter presets and **Save as default** like any other filter. On Installed's Groups view, **Addons only** shows only the groups that hold an addon.
+
+On Browse an addon goes by its own name, dates, downloads, ads and install, and by its mod's SPT version, category and Fika - so a filter that hides a mod hides its addons too. **Featured only**, **Has addons** and **Has dependencies** hide addon cards altogether, and **Most endorsed** and **Most favourited** put them last, as sp-mod doesn't yet give their counts. Card layouts have an **Addon for** field.
 
 ### Finding an addon
-Search on Browse finds addons as well as mods, by name, teaser or `@author`. The mod an addon belongs to is listed in the results with the addon named on its card, and the matching addons are in an **Addons** bar above the results (collapsed until you open it; the **Addon matches** switch beside the search box turns it off). Clicking one opens a small window for just that addon - its versions, notes and **Install**, and a button to open its mod. A mod that your filters hide keeps its addons hidden too, and an addon sp-mod no longer ties to a mod opens its sp-mod page.
+Search on Browse finds addons as well as mods, by name, teaser or `@author`: the addon shows as its own card, and the mod it belongs to is listed with the addon named on its card. Under **Mods only**, the matching addons are in an **Addons** bar above the results instead (collapsed until you open it; the **Addon matches** switch beside the search box turns it off).
 
 The thing that makes an addon different from a mod is what it's measured against:
 

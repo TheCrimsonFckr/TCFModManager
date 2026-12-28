@@ -9,8 +9,6 @@ Both halves are in TCF Mod Manager:
 
 **The Server Map page** > for anyone joining that server.
 
-The **Server Map addon** does the host's half for a server that runs without TCF Mod Manager open. Most hosts don't need it.
-
 ## Three things it does not do
 - It never sends mod files. The server publishes a *list*; mods still only ever download from
   sp-mod.com. There is no route for a server to push you a file.
@@ -21,7 +19,7 @@ The **Server Map addon** does the host's half for a server that runs without TCF
   buttons working.
 
 Client and server must be on the same SPT line a 4.1 client cannot join a 4.0.13 server, and that
-is SPT's rule, not this mod's. So a published list only ever reaches people already on your version.
+is SPT's rule, not this app's. So a published list only ever reaches people already on your version.
 
 ## What it does not do yet
 
@@ -30,8 +28,8 @@ Worth knowing so you are not looking for it:
 - **Machines that do not run TCF Mod Manager never appear on the map.** Someone who installs mods
   by hand is invisible to it.
 - **One server per install.** The app connects to one server at a time.
-- **Nothing is applied automatically.** A server can never change your install; every fetch, apply
-  and download is something you press.
+- **A server can't change your install by itself.** Applying its list is something you press, unless you
+  switch on [Keep up with the server automatically](Server-Map-joining#keep-up-with-the-server-automatically).
 
 ## Pages
 
@@ -39,4 +37,4 @@ Worth knowing so you are not looking for it:
 - [If you are joining a server](Server-Map-joining)
 - [When something is wrong](Server-Map-troubleshooting)
 
-The Server Map mod is published as an addon on [the app's sp-mod page](https://sp-mod.com/mod/2945/tcf-mod-manager).
+The **Server Map addon** isn't needed any more. If your server still has it, see [Stop using the Server Map addon?](Server-Map-hosting#stop-using-the-server-map-addon)

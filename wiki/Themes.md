@@ -23,7 +23,7 @@ Click **Customise** beside the dropdown.
 - **Start from** - Dark or Light, a built-in theme, or one of yours. Starting from a built-in theme makes a copy, and the original stays as it is.
 - **Name** - what the dropdown shows.
 - **Base** - Light or Dark. This decides every colour you don't set.
-- **Colours** - accent, surfaces (window, page, cards, inner cards, menus and tooltips, borders, dividers), text, status colours and the Mod footprint badges. Click a swatch to pick from a palette, or type a hex code: `#RRGGBB`, or `#AARRGGBB` to make it see-through. The reset button beside a row goes back to the base colour. Leave the accent empty to keep the Windows accent.
+- **Colours** - accent, surfaces (window, page, cards, inner cards, menus and tooltips, borders, dividers), text, status colours, the Mod footprint badges and **Icons** - status icons (OK, warning, problem, information, neutral), highlight icons such as pins, and the follow star and followed-author icon, each separate from the colour it shared before. An icon colour left empty shows *Same as ...* and follows that colour. Click a swatch to pick from a palette, or type a hex code: `#RRGGBB`, or `#AARRGGBB` to make it see-through. The reset button beside a row goes back to the base colour. Leave the accent empty to keep the Windows accent.
 - **Corners** - Default, Square or Round.
 - **Font** - any font installed on your PC.
 

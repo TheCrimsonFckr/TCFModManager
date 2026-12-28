@@ -3326,7 +3326,7 @@ Une liste de mods enregistre les mods à installer et à activer. En appliquer u
     <value>Installation remise dans l'état d'avant la dernière application. {0} activés, {1} désactivés.</value>
   </data>
   <data name="ModLists_UndoToolTip" xml:space="preserve">
-    <value>Remet chaque mod dans l'état où il était avant que cette liste ne soit appliquée. En général, cela ne fait que déplacer des mods - rien à télécharger.</value>
+    <value>Annule ce que l'application de cette liste a changé. Les mods installés depuis restent activés. En général, cela ne fait que déplacer des mods - rien à télécharger.</value>
   </data>
   <data name="ModLists_UnpinnedFormat" xml:space="preserve">
     <value>« {0} » désépinglé.</value>
@@ -5702,7 +5702,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Dans {0}, cliquez sur {1}.</value>
   </data>
   <data name="Help_ModLists_Undo_Step2" xml:space="preserve">
-    <value>Chaque mod revient à son état d'avant la dernière application. Appliquer une autre liste remplace cette annulation.</value>
+    <value>Ce que la dernière application a changé est annulé. Les mods installés depuis restent activés. Appliquer une autre liste remplace cette annulation.</value>
   </data>
   <data name="Help_TitleBarToolTip" xml:space="preserve">
     <value>Aide sur cette page (F1)</value>
@@ -8214,7 +8214,7 @@ Voir Dépendances et conflits.</value>
     <value>Copier un rapport pour de l'aide</value>
   </data>
   <data name="Diagnose_CopyReportToolTip" xml:space="preserve">
-    <value>Copie ce qui a été trouvé et les lignes de journal correspondantes. Votre nom d'utilisateur et votre dossier Windows, les identifiants de profils et d'objets et les adresses des autres joueurs sont retirés.</value>
+    <value>Copie ce qui a été trouvé et les lignes de journal correspondantes. Votre nom d'utilisateur et votre dossier Windows, le nom de votre PC, l'adresse et la clé du serveur auquel vous vous connectez, les identifiants de profils et d'objets et les adresses des autres joueurs sont retirés.</value>
   </data>
   <data name="Diagnose_Refresh" xml:space="preserve">
     <value>Relire les journaux</value>

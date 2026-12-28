@@ -10,6 +10,8 @@ Rather install mods yourself? **Monitor mode** has the app download each mod for
 
 **Stuck on something?** The app has its own **Help** page in the sidebar: short step-by-step answers for every page, in your language. Press **?** in the title bar or **F1** to open it at the page you're on. This wiki is the full reference.
 
+**Opening.** As the app opens, a small window shows what it is doing - settings, SPT versions, the mod catalog, addons, your installed mods, mod lists, the Server map and app updates - with a line on what each one found, and the main window opens once its first page is ready. Lines marked **In the background** don't hold the start up; their results show on the Server map and App update pages as usual. The first start reads every mod on sp-mod once and takes a while; later starts use the saved copy. **Refresh cache** on Browse shows the same screen while it reads the catalog again.
+
 **Shortcuts.** Ctrl+F goes to the page's search box and F5 does what its Rescan or Refresh button does. With a sp-mod link copied, Ctrl+V outside a text box opens that mod or addon in the app, and a Mod List link opens the list import; dragging a link from your browser onto the window does the same.
 
 **Back and Forward.** The two arrows at the top of the sidebar go back and forward through the pages you've opened, as a browser does, and right-clicking either lists the pages that way. Alt+Left and Alt+Right, or your mouse's side buttons, do the same.

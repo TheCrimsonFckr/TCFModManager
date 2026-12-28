@@ -1,6 +1,6 @@
 An optional page - **off by default**, turned on in Options - that connects to a **shared SPT server** and shows what that server runs, so you can be ready before you launch rather than after a raid fails to load.
 
-- **The host shares the server** from their own TCF Mod Manager: **Options - Fika and servers - Share this server with other PCs**. A player joining needs only this page. The Server Map addon does the same for a server that runs without the app open.
+- **The host shares the server** from their own TCF Mod Manager: **Options - Fika and servers - Share this server with other PCs**. A player joining needs only this page.
 - **Nothing about your install is sent without asking.** Connecting asks the server who it is. The page asks once whether to **Share** this machine on the server's map; say no and nothing is sent. **Options - Server map connection** has the same answer as a switch, and the name the machine shows.
 - **The server serves a list, never files.** Mods are still only ever downloaded from sp-mod.com. A server that could push files at you would break the one rule this app is built on, so there is no route for it to do so.
 - **Certificates are pinned on first use.** SPT serves a self-signed certificate, so the app remembers the exact one your server presented and tells you if it ever changes - which is what a machine-in-the-middle would look like. Trust the new one or refuse it.
@@ -14,7 +14,7 @@ Saving is not applying. From there it is an ordinary list - **Open in Mod lists*
 **The map** lists every machine that shares itself with the server: yours first, marked *This machine*, then the server, then whoever is in game or has the app open. Each card has one status line - up to date, or how many mods need something - and lists what needs doing one mod per row, with the same badges as the Mod lists preview. **All mods** groups the rest into on the list and not on the list. Right-click a card to copy its mod list or what's missing. When your own card is behind, **Review and install** takes you to the fix. Only machines running this app appear.
 
 ## If you run the server
-[If you run the server](Server-Map-hosting) carries the operator guide - sharing, the key, the ports, and when you'd want the addon. The mod list half - capturing, pruning, publishing, and the one thing not to apply on the machine that hosts - is on [Mod lists](Mod-lists).
+[If you run the server](Server-Map-hosting) carries the operator guide - sharing, the key and the ports. The mod list half - capturing, pruning, publishing, and the one thing not to apply on the machine that hosts - is on [Mod lists](Mod-lists).
 
 > [!WARNING]
 > Client and server must be on the same SPT line: a 4.1 client cannot join a 4.0.13 server, and that is SPT's rule rather than this app's. A published list only ever reaches people already on your version.

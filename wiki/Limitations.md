@@ -11,8 +11,8 @@
 - **Everything in the archive gets installed** - except read-me files, licences and pictures sitting at the top of it, which would otherwise land in your SPT folder. Mods that ship optional variants in separate folders get all of them copied in, unless each folder is a complete package of its own - then you're asked which edition to install (see [Downloads](Downloads)). Other choose-your-variant mods are worth installing by hand.
 - **If two mods ship the same file, the second one installed wins.** Removing either one leaves the file for the other.
 - **Mods installed before v1.19.0 are only fully protected after their next update or reinstall.** Until then their record has no fingerprints: removing one also takes a file you changed since (into `.tcfmm-removed\`, so it can be got back), and leaves its files in the install root or `EscapeFromTarkov_Data\Managed` in place.
-- **You need roughly twice the archive's size free** on the SPT drive - the download and extraction are staged there before anything is placed.
-- **Very large mods on a slow connection can time out** and have to be started again; downloads don't resume.
+- **You need about three times the download's size free** on the SPT drive, plus 500 MB - the download and what's in it are both kept there before anything is placed.
+- **A download can't always carry on where it stopped.** Some file hosts don't allow it, and that file then starts again from the beginning.
 
 ## Groups and disabling
 - **Groups follow folder names.** Renaming a mod's folder drops it out of its group - and out of anything you then disable by group. Drag it back into the group to fix it.
@@ -29,10 +29,10 @@
 - **"Installed" dates** come from the folder's creation date, so a mod updated in place still shows when you first installed it.
 
 ## Mod lists
-- **A list records mods and versions, never files.** Anything it names has to be gettable from sp-mod for the receiver to install it; mods that aren't are listed by name so they can be fetched by hand.
+- **A list never carries mods themselves**, only which ones and which versions - and, if you add them, [your configs](Mod-lists#configs-in-a-list). Anything it names has to be gettable from sp-mod for the receiver to install it; mods that aren't are listed by name so they can be fetched by hand.
 - **Scope only narrows a list a server served you.** Your own lists apply whole on the machine that owns them - which is why a server box wants its own list as well as the one it publishes.
-- **There is one undo point**, replaced by each apply and cleared by using it. It puts mods back where they were; it is not a history.
-- **An addon is only recognised if this app installed it.** Addons have no ID of their own in their files, so one copied in by hand is shown as part of its mod's folder, or as a folder nothing matched, rather than as an addon.
+- **There is one undo point**, replaced by each apply and cleared by using it. It takes back what the last apply did; it is not a history.
+- **An addon you copied in by hand isn't recognised by itself.** Addons have no ID of their own in their files, so it's shown as part of its mod's folder, or as a folder nothing matched, until you [link it to its sp-mod page](Installed#mods-you-installed-by-hand).
 - **A list you edited but never applied exports under its old revision number**, since a revision counts an apply. Apply before sharing if you want the receiver's copy to read as newer.
 - **An sp-mod list is read from its web page**, because sp-mod has no API for lists yet. If sp-mod changes that page, the import says the list may be incomplete rather than guessing.
 - **An sp-mod list's versions are the ones its page showed on the day you imported it.** Refresh from sp-mod picks up newer ones.
@@ -57,14 +57,14 @@
 
 ## Server map
 - **Client and server must be on the same SPT line**, which is SPT's rule rather than this app's.
-- **The server publishes a list, not files.** The page reports this machine to the server's map only after you say **Share**, and only to that server.
+- **The server publishes a list, never mod files.** The page reports this machine to the server's map only after you say **Share**, and only to that server.
 - **Only machines running this app appear on the map.** A player who installs by hand is invisible to it.
 - **A server's certificate is pinned on first connect.** If it changes you are asked before anything else happens, because that is also what an interception would look like.
 
 ## Linux
-- **Under Wine or Proton, update notifications and the tray aren't available**, the Comments tab opens sp-mod instead, and a native Linux SPT server isn't seen. See [Linux](Linux).
+- **Under Wine or Proton, update notifications and the tray aren't available**, the Comments tab opens sp-mod instead, and the app can't start or stop SPT's Linux server itself. See [Linux](Linux).
 
 ## Scope
 - **One SPT install at a time.** The record of what's installed belongs to the app, not to the install it points at, so pointing Options at a second SPT folder will carry the first one's records across. Use a separate copy of the app per install.
 - **The catalog refreshes once per session** in the background. Mods published while the app is open won't appear until you press Refresh cache or restart - except the mods you have installed, which update notifications re-read on every check while they're on.
-- **It won't run while SPT does.** Installing or removing anything with T***** or the server open is refused, because those lock the files being replaced.
+- **Most changes wait until SPT is closed.** T***** and the server lock the files being replaced, so an install waits for them, and removing or disabling asks first. An update the server doesn't read can go in while it runs - see [Downloads](Downloads#updating-while-the-server-runs).

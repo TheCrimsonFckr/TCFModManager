@@ -545,7 +545,7 @@
     <value>This install doesn't match it yet</value>
   </data>
   <data name="ModLists_UndoToolTip" xml:space="preserve">
-    <value>Puts every mod back the way it was before that list was applied. Usually just moves mods - nothing to download.</value>
+    <value>Takes back what applying that list did. Mods you've installed since stay on. Usually just moves mods - nothing to download.</value>
   </data>
   <data name="ModLists_EmptyState" xml:space="preserve">
     <value>Pick a list on the left, or capture what you have installed now.
@@ -7126,7 +7126,7 @@ The details are in the log:
     <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_ModLists_Undo_Step2" xml:space="preserve">
-    <value>Every mod goes back to how it was before the last apply. Applying another list replaces this undo.</value>
+    <value>What the last apply did is taken back. Mods you've installed since stay on. Applying another list replaces this undo.</value>
   </data>
   <data name="Help_TitleBarToolTip" xml:space="preserve">
     <value>Help for this page (F1)</value>
@@ -10369,7 +10369,7 @@ See Dependencies and Conflicts.</value>
     <comment>Button: copies the findings, with personal details taken out, to the clipboard.</comment>
   </data>
   <data name="Diagnose_CopyReportToolTip" xml:space="preserve">
-    <value>Copies what was found and the log lines behind it. Your Windows user name and folder, profile and item ids, and other players' addresses are taken out.</value>
+    <value>Copies what was found and the log lines behind it. Your Windows user name and folder, your PC's name, the address and key of the server you connect to, profile and item ids, and other players' addresses are taken out.</value>
     <comment>Tooltip.</comment>
   </data>
   <data name="Diagnose_Refresh" xml:space="preserve">

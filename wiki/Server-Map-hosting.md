@@ -10,12 +10,7 @@
 - [Let people connect from outside my network?](#let-people-connect-from-outside-my-network)
 - [Keep it to my own network?](#keep-it-to-my-own-network)
 - [See who is on my server?](#see-who-is-on-my-server)
-- [Tell whether I need the Server Map addon?](#tell-whether-i-need-the-server-map-addon)
-- [Get the addon?](#get-the-addon)
-- [Install the addon?](#install-the-addon)
-- [Know when the addon is loaded?](#know-when-the-addon-is-loaded)
-- [Update the addon?](#update-the-addon)
-- [Remove the addon?](#remove-the-addon)
+- [Stop using the Server Map addon?](#stop-using-the-server-map-addon)
 
 ## Share my server with other PCs?
 
@@ -24,90 +19,17 @@ On the PC the server runs on, **Options** → **Fika and servers** → switch on
 - **The first time, Windows asks** whether to allow TCF Mod Manager on your network. Allow it. If you said no, put it right in Windows Security → **Firewall & network protection** → **Allow an app through firewall**.
 - **It shares while the app is open**, the tray included, and while this install's server is running. The line under the switch says which of those it's waiting for.
 - **Send your players three things:** the server's address, its port, and the key shown in the same place. The address and port are the ones they already use in the SPT launcher; their app finds the sharing port by itself.
-- **Players need TCF Mod Manager v2.0.0 or later.** Older versions only find a server that has the addon.
+- **Players need TCF Mod Manager v2.0.0 or later.** Older versions can't find a server shared this way.
 
 The app shares on SPT's port plus one, 6970 unless you changed SPT's. If something else uses that port, type another under **Sharing port** and tell your players: they enter it in the third box of **Server map connection**.
 
 A server shared for the first time starts with **Only answer this network** on. Switch it off for friends over the internet.
 
-## Tell whether I need the Server Map addon?
-
-Most hosts don't. It's for a server that runs without TCF Mod Manager open on it, or when you can't forward a second port for friends over the internet: the addon answers on SPT's own port.
-
-If the addon is on the server, it does the sharing and the app stays out of the way. Once your players have v2.0.0, stop the server, [remove the addon](#remove-the-addon) and switch sharing on in the app: the key, the list, the machines and who owns which profile all carry over.
-
-## Get the addon?
-
-It is a separate download, published as an addon on the app's mod page at sp-mod.com. In the app:
-**Options** → **Fika and servers** → **Share this server with other PCs** → **Get the Server Map mod**
-opens its page in your browser.
-
-**There is one zip per SPT line** - `...-SPT4.1.zip` and `...-SPT4.0.13.zip`. Take the one that
-matches your server. The payload inside is the same build either way; only the stub differs.
-
-If you take the wrong one, SPT refuses to load the stub and says so - it will not half-work.
-
-## Install the addon?
-
-The zip is laid out exactly as it installs, so installing it is one extraction.
-
-1. **Stop the server.** The payload DLL is locked while it runs, and a copy over a locked file
-   fails silently you will then spend an hour debugging the previous build.
-2. **Extract the zip into your SPT root** - the folder that holds `SPT_Runtime\` (4.1) or `SPT\`
-   (4.0), and `TCFModManager\`. The **stub** lands in `user\mods\TCFMM.ServerMap\`, where SPT
-   looks for mods; the **payload** lands in `TCFModManager\ServerMap\payload\`, outside it, so
-   removing the feature later is one folder deletion.
-3. **Start the server.**
-
-### Where exactly does the payload folder go?
-
-The stub starts in its own folder and walks **up** the tree looking for
-`TCFModManager\ServerMap\payload\`, so it does not care which SPT layout you have. Two real
-examples:
-
-```
-SPT 4.0.13
-  \SPT\user\mods\TCFMM.ServerMap\   <- stub
-  \TCFModManager\ServerMap\payload\ <- payload
-  \TCFModManager\data\ServerMap\    <- key and published list
-
-SPT 4.1.x
-  \SPT_Runtime\user\mods\TCFMM.ServerMap\ <- stub
-  \TCFModManager\ServerMap\payload\       <- payload
-  \TCFModManager\data\ServerMap\          <- key and published list
-```
-
-If TCF Mod Manager is already installed on that machine, it lives in that same `TCFModManager`
-folder so `ServerMap\payload\` goes right next to the app.
-
-**`data\` is the folder to keep.** Your key and your published list live there, with the app's
-settings and install history. Replacing `TCFModManager\` wholesale when you deploy takes all of it
-with you lay a new build over the old one instead, the way the app's own updater does.
-
-## Know when the addon is loaded?
-
-Watch the server's console on startup:
-
-```
-[TCFMM ServerMap] Ready - serving /tcfservermap from <path>
-```
-
-That is the only line you need. Two others tell you what went wrong:
-
-- `No payload found, so this mod does nothing. Looked for TCFMM.ServerMap.Payload.dll in: …` the
-  stub loaded but cannot find the payload. The message lists every folder it checked; put the
-  payload in one of them. **The server starts normally**, which is the point: deleting the payload
-  folder is the supported way to switch the feature off.
-- `Found <path> but could not load it: …` the payload is there but broken. If it complains about
-  casting `IServerMapPayload` to `IServerMapPayload`, there is a stray copy of
-  `TCFMM.ServerMap.Shared.dll` in the payload folder. There should not be one; delete it.
-
 ## Find my server's key?
 
 Every route except the handshake needs a shared key, so a stranger who finds your port cannot read
 your list. It's shown on the server's PC in **Options** → **Fika and servers** → **Share this server
-with other PCs**, and made the first time you switch sharing on (or the first time the server starts
-with the addon).
+with other PCs**, and made the first time you switch sharing on.
 
 It is in a text file in the app's data folder:
 
@@ -168,8 +90,8 @@ box as well? Keep it as a second list of your own - a list is a manifest, so it 
 
 Mark it **Server only**.
 
-The problem: your server needs `fika-server`, the Server Map mod itself, and anything else living
-in `user\mods`. None of those are on sp-mod, and none of them belong on a player's machine. But
+The problem: your server needs `fika-server` and other mods living in `user\mods`, and they don't
+belong on a player's machine. But
 if you leave them off your list entirely, applying your own list on the server switches them off.
 
 So every entry on a list has a **scope**, named after the machines that get the mod. What is in the
@@ -183,7 +105,7 @@ name gets it; what is not, does not.
 | **Client + Headless** | every machine running the game. A plugin, by default |
 | **Client only** | players only. HUD tweaks, sound packs, anything drawn at a person |
 | **Headless only** | the headless box alone |
-| **Server only** | the server's own mods. `fika-server`, the Server Map mod, SVM |
+| **Server only** | the server's own mods. `fika-server`, SVM |
 
 A **Server only** entry is not fetched by a player, not counted as missing, and never appears in
 their "you are behind" list.
@@ -251,9 +173,6 @@ which asks again whether or not the revision has moved.
 2. Forward the **sharing port** (TCP **6970** unless you changed it) to the server's PC, as you did
    for SPT's own port.
 
-With the addon there's no second port: it answers on SPT's, so if people can already join your
-server, they can already reach it.
-
 If you are setting up SPT's port from scratch, in `SPT_Data/configs/http.json`:
 
 - `ip` → `0.0.0.0`
@@ -283,7 +202,7 @@ It only covers Server Map. Whether people can join the SPT server itself is stil
 your router.
 
 The switch writes `TCFModManager\data\ServerMap\servermap.json`; `{ "lanOnly": true }` there by
-hand does the same.
+hand does the same. If that file can't be read, every switch in it counts as on until it's put right.
 
 ## See who is on my server?
 
@@ -291,8 +210,8 @@ The **Server map** page on any machine connected to your server - yours included
 machine that reports to it, with that machine first and your server next. 
 
 Your server's own row comes from **TCF Mod Manager on the server machine**: connect it to your own
-server and press **Share** like anyone else. The mod never scans your install - the row shows what
-the app installed and keeps a record of.
+server and press **Share** like anyone else. The row shows what the app installed and keeps
+a record of.
 
 Each machine is asked once before it reports anything, so a player who says no simply is not on the
 map. Machines that do not run TCF Mod Manager never appear.
@@ -300,28 +219,23 @@ map. Machines that do not run TCF Mod Manager never appear.
 The list lives in `TCFModManager\data\ServerMap\clients.json`. A machine not heard from for 30 days
 is forgotten on its own.
 
-## Update the addon?
+## Stop using the Server Map addon?
 
-**TCF Mod Manager tells you when to.** Its **App update** page has a **Server Map mod** card on the
-machine that runs the server: the version installed, the newest on sp-mod.com, and a warning - with
-a coloured dot on the sidebar item - when a newer one is out. It also warns when the stub in
-`user\mods` is older than the payload, which is easy to miss and stops LAN-only letting anyone in.
-Players connected to your server see the same card for your server's version, telling them to ask
-you.
+The Server Map addon did the host's half before the app could, and it isn't updated any more. Players
+can still connect to a server that has it. While it's there it does the sharing, and the app stays out
+of the way.
+
+Once your players have TCF Mod Manager v2.0.0 or later:
 
 1. **Stop the server.**
-2. Extract the new zip for your SPT line into your SPT root, over the old files.
-3. Start the server.
+2. Delete the `TCFModManager\ServerMap\payload\` folder, and `TCFMM.ServerMap\` in the server's
+   `user\mods`.
+3. Start the server, and switch on [Share this server with other PCs](#share-my-server-with-other-pcs)
+   in the app.
 
-**Leave `TCFModManager\data\ServerMap\` alone.** Your key, your published list and the map's
-`clients.json` are there, and none of them are in the zip.
+**Keep `TCFModManager\data\ServerMap\`.** Your key, your list, the machines on the map and who owns
+which profile are there, and they all carry over.
 
-The app never updates the mod itself - it is installed by hand, on the server machine - so the card
-only says it is behind and links the mod's page.
-
-## Remove the addon?
-
-Stop the server first. Delete the `TCFModManager\ServerMap\payload\` folder. The server starts normally, the stub logs one
-line and does nothing. Delete `user\mods\TCFMM.ServerMap\` too if you want it gone entirely.
-**Keep `TCFModManager\data\ServerMap\`** if you share from the app: it holds your key, your list and
-the map.
+If friends join over the internet, forward the sharing port as well as SPT's - see
+[Let people connect from outside my network?](#let-people-connect-from-outside-my-network) The addon
+answered on SPT's own port.

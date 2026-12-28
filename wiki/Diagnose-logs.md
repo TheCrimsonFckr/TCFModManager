@@ -2,7 +2,7 @@
 
 - Each card names the problem, the mod when the log points at one, how often it was seen, and the log line it was read from. **Show in Installed** finds that mod; **Open its folder** and **Open the log** go to the files.
 - Things it knows include a profile SPT won't load (and why wiping it doesn't help), raid results that weren't saved, a server that couldn't start because its port is taken, a server that gave up while starting (and the mod it points at - one made for a newer SPT, or one missing something it needs), Fika refusing to let the game join (below), plugins BepInEx didn't load (missing or too-old dependencies, incompatible or duplicate mods), server mods that aren't running, and bundle problems.
-- **Copy a report for help** puts what was found, and the errors it didn't recognise, on the clipboard - with your Windows user name, folders, profile and item ids and other players' addresses taken out. Paste it where you ask for help.
+- **Copy a report for help** puts what was found, and the errors it didn't recognise, on the clipboard - with your Windows user name, folders and PC's name, the address and key of the server you connect to, profile and item ids and other players' addresses taken out. Paste it where you ask for help.
 - The logs only describe the last run. After changing something, start the server or the game again, then **Read the logs again**.
 - **Purge logs** sends the server logs, the game's `Logs` folders and the BepInEx logs to the Recycle Bin, so the next problem starts from clean logs. It shows how many files there are and their size first, and offers to stop the server if it's running. The launcher's, installers' and patcher's logs are left.
 

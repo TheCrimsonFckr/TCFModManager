@@ -3326,7 +3326,7 @@ Eine Modliste hält fest, welche Mods installiert und aktiviert werden sollen. W
     <value>Die Installation ist wieder so wie vor dem letzten Anwenden. {0} aktiviert, {1} deaktiviert.</value>
   </data>
   <data name="ModLists_UndoToolTip" xml:space="preserve">
-    <value>Setzt jeden Mod so zurück, wie er vor dem Anwenden dieser Liste war. Meist werden nur Mods verschoben - nichts muss heruntergeladen werden.</value>
+    <value>Macht rückgängig, was das Anwenden dieser Liste geändert hat. Mods, die du seitdem installiert hast, bleiben an. Meist werden nur Mods verschoben - nichts muss heruntergeladen werden.</value>
   </data>
   <data name="ModLists_UnpinnedFormat" xml:space="preserve">
     <value>"{0}" nicht mehr angeheftet.</value>
@@ -5702,7 +5702,7 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Klicke unter {0} auf {1}.</value>
   </data>
   <data name="Help_ModLists_Undo_Step2" xml:space="preserve">
-    <value>Jeder Mod kommt zurück in den Zustand vor dem letzten Anwenden. Wendest du eine andere Liste an, ersetzt das dieses Rückgängig.</value>
+    <value>Was das letzte Anwenden geändert hat, wird rückgängig gemacht. Mods, die du seitdem installiert hast, bleiben an. Wendest du eine andere Liste an, ersetzt das dieses Rückgängig.</value>
   </data>
   <data name="Help_TitleBarToolTip" xml:space="preserve">
     <value>Hilfe zu dieser Seite (F1)</value>
@@ -8214,7 +8214,7 @@ Siehe Abhängigkeiten und Konflikte.</value>
     <value>Bericht für Hilfe kopieren</value>
   </data>
   <data name="Diagnose_CopyReportToolTip" xml:space="preserve">
-    <value>Kopiert, was gefunden wurde, und die Log-Zeilen dahinter. Dein Windows-Benutzername und -Ordner, Profil- und Gegenstands-IDs sowie die Adressen anderer Spieler werden entfernt.</value>
+    <value>Kopiert, was gefunden wurde, und die Log-Zeilen dahinter. Dein Windows-Benutzername und -Ordner, der Name deines PCs, Adresse und Schlüssel des Servers, mit dem du dich verbindest, Profil- und Gegenstands-IDs sowie die Adressen anderer Spieler werden entfernt.</value>
   </data>
   <data name="Diagnose_Refresh" xml:space="preserve">
     <value>Logs neu lesen</value>
