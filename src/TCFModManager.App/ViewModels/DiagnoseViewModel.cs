@@ -482,11 +482,6 @@ public sealed partial class DiagnoseViewModel : LocalizedViewModel
             }
         }
 
-        var redacted = LogRedactor.Redact(
-            text.ToString(),
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            Environment.UserName);
-
-        return redacted;
+        return LogRedactor.Redact(text.ToString(), ProblemFacts.Redaction(new SettingsService().Load()));
     }
 }

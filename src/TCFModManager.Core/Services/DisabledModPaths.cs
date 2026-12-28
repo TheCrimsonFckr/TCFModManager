@@ -229,7 +229,7 @@ public static class DisabledModPaths
     public static bool IsOnDiskTwice(string installPath, string relativePath) =>
         ExistsUnder(installPath, ToRelative(relativePath)) && CounterpartOnDisk(installPath, relativePath);
 
-    private static bool ExistsUnder(string installPath, string relativePath)
+    internal static bool ExistsUnder(string installPath, string relativePath)
     {
         var full = Path.Combine(installPath, relativePath.Replace('/', Path.DirectorySeparatorChar));
         return File.Exists(full) || Directory.Exists(full);

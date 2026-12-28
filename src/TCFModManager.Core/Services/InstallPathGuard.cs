@@ -218,6 +218,14 @@ public static class InstallPathGuard
         return null;
     }
 
+    // Where a mod with this folder name would sit while enabled: as a folder or a loose DLL, in every
+    // mod container.
+    internal static IEnumerable<string> PlacesFor(string folderName) =>
+        ModContainers
+            .Where(c => !DisabledModPaths.IsDisabled(c[^1]))
+            .Select(c => string.Join('/', c) + "/" + folderName)
+            .SelectMany(p => new[] { p, p + ".dll" });
+
     //
     // Whether an empty folder left behind by a removal may itself be removed: only a mod's own folder
     // or something below it (D14), or a mod's prepatch folder in user\patchers. A container, anything

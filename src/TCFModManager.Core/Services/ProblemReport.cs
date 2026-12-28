@@ -46,7 +46,7 @@ public sealed record ProblemSetup
     public bool ServerMapConnected { get; init; }
 }
 
-public sealed record ProblemMod(string Name, string? Version, string? ModId, bool Disabled, bool IsAddon = false);
+public sealed record ProblemMod(string Name, string? Version, string? ModId, bool Disabled, bool IsAddon = false, bool OnDisk = true);
 
 public sealed record ProblemContext
 {
@@ -270,21 +270,29 @@ public sealed record ProblemReport
 
         if (context.InstalledMods is { } mods)
         {
-            text.Append("Installed mods (").Append(mods.Count).Append(")\n");
-            foreach (var mod in mods)
-            {
-                text.Append("  ").Append(mod.Name);
-                if (mod.Version is { Length: > 0 }) text.Append(' ').Append(mod.Version);
-                if (mod.ModId is { Length: > 0 }) text.Append(mod.IsAddon ? " (sp-mod addon " : " (sp-mod ").Append(mod.ModId).Append(')');
-                if (mod.Disabled) text.Append(" disabled");
-                text.Append('\n');
-            }
+            var gone = mods.Where(m => !m.OnDisk).ToList();
+
+            ModLines(text, "Installed mods", [.. mods.Where(m => m.OnDisk)]);
+            if (gone.Count > 0) ModLines(text, "Recorded, but not on disk", gone);
         }
 
         if (context.Log is { Length: > 0 } log)
             text.Append("Log\n").Append(Normalise(log).TrimEnd('\n')).Append('\n');
 
         return text.ToString();
+    }
+
+    private static void ModLines(StringBuilder text, string heading, IReadOnlyList<ProblemMod> mods)
+    {
+        text.Append(heading).Append(" (").Append(mods.Count).Append(")\n");
+        foreach (var mod in mods)
+        {
+            text.Append("  ").Append(mod.Name);
+            if (mod.Version is { Length: > 0 }) text.Append(' ').Append(mod.Version);
+            if (mod.ModId is { Length: > 0 }) text.Append(mod.IsAddon ? " (sp-mod addon " : " (sp-mod ").Append(mod.ModId).Append(')');
+            if (mod.Disabled) text.Append(" disabled");
+            text.Append('\n');
+        }
     }
 
     private static string WindowsText(Version version) => version.ToString(version.Build >= 0 ? 3 : 2);

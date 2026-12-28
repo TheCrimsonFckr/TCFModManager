@@ -1,4 +1,3 @@
-using System.IO;
 using System.Reflection;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
@@ -60,7 +59,7 @@ public static class ProblemFacts
         };
     }
 
-    private static RedactionValues Redaction(AppSettings settings) => new()
+    public static RedactionValues Redaction(AppSettings settings) => new()
     {
         UserProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         UserName = Environment.UserName,
@@ -96,34 +95,18 @@ public static class ProblemFacts
             .Where(r => r.InstallPath is not { } stamped || string.IsNullOrWhiteSpace(install)
                 || InstallStamp.Matches(stamped, install))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
-            .Select(r => new ProblemMod(
-                r.Name,
-                r.Version,
-                r.ModId.ToString(),
-                IsDisabled(r, install),
-                r.IsAddon))
+            .Select(r =>
+            {
+                var state = string.IsNullOrWhiteSpace(install) ? RecordState.Enabled : InstalledRecordState.Of(install, r);
+                return new ProblemMod(
+                    r.Name,
+                    r.Version,
+                    r.ModId.ToString(),
+                    state == RecordState.Disabled,
+                    r.IsAddon,
+                    state != RecordState.NotOnDisk);
+            })
             .ToList();
-    }
-
-    private static bool IsDisabled(InstalledModRecord record, string? install)
-    {
-        if (record.DisabledWithParent || record.DisabledForFit) return true;
-        if (string.IsNullOrWhiteSpace(install)) return false;
-
-        var probe = record.Folders.FirstOrDefault() ?? record.Files.FirstOrDefault();
-        if (probe is null) return false;
-
-        if (Exists(install, probe)) return DisabledModPaths.IsRelativePathDisabled(probe);
-
-        return DisabledModPaths.TryGetRelativeCounterpart(probe, out var other)
-            && Exists(install, other)
-            && DisabledModPaths.IsRelativePathDisabled(other);
-    }
-
-    private static bool Exists(string install, string relative)
-    {
-        var path = Path.Combine(install, relative.Replace('/', Path.DirectorySeparatorChar));
-        return Directory.Exists(path) || File.Exists(path);
     }
 
     private static T Try<T>(string what, Func<T> read, T fallback)

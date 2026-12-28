@@ -260,6 +260,20 @@ public sealed class ProblemReportTests
     }
 
     [Fact]
+    public void Mods_with_no_files_left_are_listed_apart_and_not_counted()
+    {
+        string Logs(params ProblemMod[] mods) =>
+            ProblemReport.Build(new ProblemContext { Source = ProblemSource.Help, Setup = Setup, InstalledMods = mods }).LogsText;
+
+        var gone = new ProblemMod("Bar", "2.0.0", "13", false, OnDisk: false);
+
+        Assert.EndsWith(
+            "Installed mods (1)\n  Foo 1.0.0 (sp-mod 12)\nRecorded, but not on disk (1)\n  Bar 2.0.0 (sp-mod 13)\n",
+            Logs(new ProblemMod("Foo", "1.0.0", "12", false), gone));
+        Assert.DoesNotContain("not on disk", Logs(new ProblemMod("Foo", "1.0.0", "12", false)));
+    }
+
+    [Fact]
     public void A_fence_is_always_longer_than_any_backtick_run_inside_it()
     {
         Assert.StartsWith("```text\n", ProblemReport.Fenced("no backticks"));
