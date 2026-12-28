@@ -115,6 +115,7 @@ public class HostListenerTests : IAsyncLifetime
     public async Task AHostWhoPickedAnotherPortIsFoundThere()
     {
         var other = FreePair();
+        while (other == _sptPort + 1) other = FreePair();
         await ShareAsync(other);
 
         Assert.Equal(ServerMapProblem.NotServerMap, (await With(Endpoint(), c => c.HelloAsync())).Problem);
