@@ -81,7 +81,7 @@ public partial class ModListsViewModel
                 case ListApplyEnd.Completed:
                     ClearPlan();
                     Refresh(preview.List.Id);
-                    ShowOutcome(outcome.Message);
+                    ShowOutcome(WithDropped(outcome.Message), finished: true);
                     AfterListApplied(preview.List, activeBefore);
                     return;
 
@@ -92,7 +92,7 @@ public partial class ModListsViewModel
                 default:
                     ClearPlan();
                     Refresh(preview.List.Id);
-                    ShowOutcome(outcome.Message, outcome.Result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused ? outcome.Result : null);
+                    ShowOutcome(WithDropped(outcome.Message), outcome.Result.Stopped is ModListStop.FetchFailed or ModListStop.MovesRefused ? outcome.Result : null);
                     return;
             }
         });
@@ -160,15 +160,17 @@ public partial class ModListsViewModel
 
     private bool CanStopServerAndApply => !IsBusy && _preview is not null && !HasUnsavedChanges && CanStopServerToApply;
 
-    private sealed record ApplyOutcome(string Message, ModListApplyResult? Stopped, string? Refused);
+    // Finished: nothing was left undone. Returned: the page has been refreshed since it was said.
+    private sealed record ApplyOutcome(
+        string Message, ModListApplyResult? Stopped, string? Refused, bool Finished, bool Returned = false);
 
     // What the last apply or undo said, kept through a refresh of the same list.
     private ApplyOutcome? _outcome;
 
     private ApplyOutcome? ShownOutcome => _outcome is { } outcome && outcome.Message == StatusMessage ? outcome : null;
 
-    private void ShowOutcome(string message, ModListApplyResult? stopped = null, string? refused = null) =>
-        ShowOutcome(new ApplyOutcome(message, stopped, refused));
+    private void ShowOutcome(string message, ModListApplyResult? stopped = null, string? refused = null, bool finished = false) =>
+        ShowOutcome(new ApplyOutcome(message, stopped, refused, finished));
 
     private void ShowOutcome(ApplyOutcome outcome)
     {
@@ -224,7 +226,7 @@ public partial class ModListsViewModel
             if (outcome.Result is not { } result)
             {
                 Refresh();
-                ShowOutcome(Strings.ModLists_NothingToUndo);
+                ShowOutcome(Strings.ModLists_NothingToUndo, finished: true);
                 return;
             }
 
@@ -246,7 +248,7 @@ public partial class ModListsViewModel
 
             ClearPlan();
             Refresh();
-            ShowOutcome(message);
+            ShowOutcome(message, finished: result.Completed);
         });
     }
 }

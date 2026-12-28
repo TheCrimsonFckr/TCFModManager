@@ -269,11 +269,11 @@ public partial class ModListsViewModel
         var stored = AppServices.ModLists.Add(update.List);
         Refresh(stored.Id);
 
-        StatusMessage = update.IsNew
+        StatusMessage = WithDropped(update.IsNew
             ? Strings.ModLists_SpModImported(stored.Entries.Count, stored.Entries.Count, stored.Name)
             : update.HasChanges
                 ? Text(Strings.ModLists_SpModUpdatedFormat, stored.Name, update.Previous!.Revision, stored.Revision)
-                : Text(Strings.ModLists_SpModUnchangedFormat, stored.Name);
+                : Text(Strings.ModLists_SpModUnchangedFormat, stored.Name));
     }
 
     //
@@ -393,9 +393,9 @@ public partial class ModListsViewModel
         AppServices.ModLists.Add(list);
         Refresh(list.Id);
 
-        StatusMessage = existing is null
+        StatusMessage = WithDropped(existing is null
             ? Text(Strings.ModLists_ImportedFormat, list.Name)
-            : Text(Strings.ModLists_ImportUpdatedFormat, list.Name, existing.Revision, list.Revision);
+            : Text(Strings.ModLists_ImportUpdatedFormat, list.Name, existing.Revision, list.Revision));
     }
 
     private async Task RunAsync(Func<Task> work)

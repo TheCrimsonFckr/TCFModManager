@@ -715,7 +715,9 @@ public partial class ModListsViewModel : LocalizedViewModel
     {
         base.RefreshText();
 
+        var edits = TakeEdits();
         ShowEntries();
+        PutBackEdits(edits);
 
         if (_preview is { } preview) ShowPlan(preview);
         if (UpToDate is not null) UpToDate = Strings.ModLists_PlanNoOp;
@@ -751,7 +753,9 @@ public partial class ModListsViewModel : LocalizedViewModel
     }
 
     [RelayCommand]
-    public void Refresh(Guid? select = null)
+    public void Refresh(Guid? select = null) => RefreshWith(TakeEdits(), select);
+
+    private void RefreshWith(UnsavedEdits? edits, Guid? select = null)
     {
         var data = AppServices.ModLists.Load();
         var shown = Selected?.Id;
@@ -787,7 +791,12 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         var active = Lists.FirstOrDefault(l => l.IsActive);
         if (active is not null && Selected?.Id == active.Id) StatusMessage = Text(Strings.ModLists_FollowingFormat, active.Name);
-        if (outcome is not null && Selected?.Id == shown) ShowOutcome(outcome);
+        if (outcome is not null && Selected?.Id == shown) ShowOutcome(outcome with { Returned = true });
+
+        PutBackEdits(edits);
+        _dropped = edits is not null && Selected?.Id != edits.ListId ? edits.Count : 0;
+        if (_dropped > 0) StatusMessage = Strings.ModLists_Dropped(_dropped);
+
         RefreshListProfiles();
     }
 
@@ -798,7 +807,7 @@ public partial class ModListsViewModel : LocalizedViewModel
 
         var list = _service.CreateEmpty(name);
         Refresh(list.Id);
-        StatusMessage = Text(Strings.ModLists_CreatedEmptyFormat, list.Name);
+        StatusMessage = WithDropped(Text(Strings.ModLists_CreatedEmptyFormat, list.Name));
     }
 
     [RelayCommand]
@@ -833,8 +842,8 @@ public partial class ModListsViewModel : LocalizedViewModel
             NewListName = string.Empty;
             _announceAdviceFor = captured.Id;
             Refresh(captured.Id);
-            StatusMessage = Strings.ModLists_Captured(
-                captured.Entries.Count, captured.Entries.Count, captured.Name);
+            StatusMessage = WithDropped(Strings.ModLists_Captured(
+                captured.Entries.Count, captured.Entries.Count, captured.Name));
             _announceAfter = StatusMessage;
         });
     }

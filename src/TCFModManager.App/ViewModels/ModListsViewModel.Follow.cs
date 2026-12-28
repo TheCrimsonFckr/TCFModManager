@@ -20,25 +20,19 @@ public partial class ModListsViewModel
     {
         var shown = Selected is { } row ? e.Lists.FirstOrDefault(l => l.Id == row.Id) : null;
 
-        if (HasUnsavedChanges)
+        var edits = TakeEdits();
+
+        if (shown is not null && edits is not null)
         {
-            var buffer = Entries.Select(x => x.Entry).ToList();
-            var unsaved = UnsavedCount;
-
-            Refresh();
-
-            if (shown is not null) buffer = [.. ModListFollow.Apply(buffer, e.Moves, DateTimeOffset.UtcNow).Entries];
-
-            Entries.Clear();
-            foreach (var entry in buffer) Entries.Add(Row(entry));
-            UnsavedCount = unsaved;
-            Notify();
-            UpdatePlacement();
+            var now = DateTimeOffset.UtcNow;
+            edits = edits with
+            {
+                Before = ModListFollow.Apply(edits.Before, e.Moves, now).Entries,
+                Edited = ModListFollow.Apply(edits.Edited, e.Moves, now).Entries,
+            };
         }
-        else
-        {
-            Refresh();
-        }
+
+        RefreshWith(edits);
 
         if (shown is null) return;
 

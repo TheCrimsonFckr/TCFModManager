@@ -177,6 +177,7 @@ public partial class ModListsViewModel
         if (Selected?.Id != listId || !PreviewCommand.CanExecute(null)) return;
 
         await PreviewCommand.ExecuteAsync(null);
+        StatusMessage = WithDropped(StatusMessage);
     }
 
     //
@@ -276,7 +277,7 @@ public partial class ModListsViewModel
         SetBehind(plan);
         SetApplyBlockers(ApplyBlockers(preview));
         NotifyPlanWording();
-        if (!_planKeepsOutcome || ShownOutcome is null) StatusMessage = PlanStatus(preview);
+        if (!_planKeepsOutcome || ShownOutcome is null or { Finished: true, Returned: true }) StatusMessage = PlanStatus(preview);
         UpdateBlockerWatch();
     }
 

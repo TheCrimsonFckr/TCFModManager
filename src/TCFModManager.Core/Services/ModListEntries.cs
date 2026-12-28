@@ -1,3 +1,4 @@
+using System.Text.Json;
 using TCFModManager.Core.Models;
 
 namespace TCFModManager.Core.Services;
@@ -29,6 +30,35 @@ public static class ModListEntries
 
     public static bool Contains(IEnumerable<ModListEntry> entries, ModListEntry entry) =>
         entries.Any(e => SameMod(e, entry));
+
+    //
+    // Edits made to a list and not saved, made again on the list as it is now. `before` is what the
+    // edits were made to. An entry changed in both places takes the edit; one gone from `now` stays gone.
+    //
+    public static List<ModListEntry> Reapply(
+        IReadOnlyCollection<ModListEntry> before, IReadOnlyCollection<ModListEntry> edited, IReadOnlyCollection<ModListEntry> now)
+    {
+        var result = new List<ModListEntry>();
+
+        foreach (var entry in now)
+        {
+            var was = before.FirstOrDefault(e => SameMod(e, entry));
+            var mine = edited.FirstOrDefault(e => SameMod(e, entry));
+
+            if (mine is null && was is not null) continue;
+            result.Add(mine is null || was is null || Same(was, mine) ? entry : mine);
+        }
+
+        result.AddRange(edited.Where(e => !Contains(before, e) && !Contains(now, e)));
+        return result;
+    }
+
+    // Whether two sets of entries say the same thing, in any order.
+    public static bool SameContents(IReadOnlyCollection<ModListEntry> a, IReadOnlyCollection<ModListEntry> b) =>
+        a.Count == b.Count && a.All(entry => b.FirstOrDefault(e => SameMod(e, entry)) is { } other && Same(entry, other));
+
+    private static bool Same(ModListEntry a, ModListEntry b) =>
+        ReferenceEquals(a, b) || JsonSerializer.Serialize(a) == JsonSerializer.Serialize(b);
 
     // The order a list holds its entries in - by name, the same order capture writes them.
     public static List<ModListEntry> Sorted(IEnumerable<ModListEntry> entries) =>

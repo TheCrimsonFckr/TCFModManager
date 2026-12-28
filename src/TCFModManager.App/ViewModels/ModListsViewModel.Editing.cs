@@ -9,6 +9,34 @@ namespace TCFModManager.App.ViewModels;
 
 public partial class ModListsViewModel
 {
+    // The edits in the panel that Save hasn't written, and the entries they were made to.
+    private sealed record UnsavedEdits(Guid ListId, IReadOnlyList<ModListEntry> Before, IReadOnlyList<ModListEntry> Edited, int Count);
+
+    private UnsavedEdits? TakeEdits() => HasUnsavedChanges && Selected is { } row
+        ? new UnsavedEdits(row.Id, row.List.Entries, [.. Entries.Select(e => e.Entry)], UnsavedCount)
+        : null;
+
+    private void PutBackEdits(UnsavedEdits? edits)
+    {
+        if (edits is null || Selected is not { } row || row.Id != edits.ListId) return;
+
+        var entries = ModListEntries.Reapply(edits.Before, edits.Edited, row.List.Entries);
+        if (ModListEntries.SameContents(entries, row.List.Entries)) return;
+
+        Entries.Clear();
+        foreach (var entry in ModListEntries.Sorted(entries)) Entries.Add(Row(entry));
+
+        UnsavedCount = edits.Count;
+        Notify();
+        UpdatePlacement();
+    }
+
+    // How many edits the last refresh left behind by showing another list.
+    private int _dropped;
+
+    private string WithDropped(string message) =>
+        _dropped > 0 ? message + " " + Strings.ModLists_Dropped(_dropped) : message;
+
     //
     // Adds mods to the selected list by hand, from what is installed and from the catalog.
     //
