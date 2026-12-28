@@ -64,7 +64,7 @@ public sealed partial class ModInstallService
 
         if (allMoved)
         {
-            FinishOriginals(installPath, record, session);
+            FinishOriginals(installPath, record, FreedOriginals(record, left), session);
             TidyAfterRemoval(installPath, record, session, manifestService.Load().Mods, path => DisabledModPaths.WhereNow(installPath, path));
         }
 
@@ -102,12 +102,12 @@ public sealed partial class ModInstallService
     }
 
     // What the mod had replaced: notes what already went back, then puts back the rest.
-    private static void FinishOriginals(string installPath, InstalledModRecord record, RemovalSession session)
+    private static void FinishOriginals(string installPath, InstalledModRecord record, List<OverwrittenFile> originals, RemovalSession session)
     {
         var disabledFolders = DisabledFoldersOf(session.Log);
         var rest = new List<OverwrittenFile>();
 
-        foreach (var original in record.Overwrote)
+        foreach (var original in originals)
         {
             var place = SideOf(original.Path, disabledFolders);
             var inData = File.Exists(Path.Combine(AppPaths.DataDirectory, original.BackupPath.Replace('/', Path.DirectorySeparatorChar)));

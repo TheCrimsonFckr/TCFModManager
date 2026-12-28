@@ -270,7 +270,7 @@ public sealed partial class ModInstallService
         // On a real removal, what this mod replaced comes back - on the side its mod folder sat on.
         // An update carries them forward instead.
         if (kind == RemovalKind.AppInstalled)
-            restored = RestoreOriginals(installPath, record, record.Overwrote, session, path => SideOf(path, disabledFolders));
+            restored = RestoreOriginals(installPath, record, FreedOriginals(record, failedRecorded), session, path => SideOf(path, disabledFolders));
 
         var foldersLeft = TidyAfterRemoval(installPath, record, session, records, onDiskOf);
 
@@ -341,6 +341,9 @@ public sealed partial class ModInstallService
         return left;
     }
 
+    private static List<OverwrittenFile> FreedOriginals(InstalledModRecord record, List<string> stuck) =>
+        [.. record.Overwrote.Where(o => !stuck.Contains(o.Path, StringComparer.OrdinalIgnoreCase))];
+
     // stillOwes: the files that went are only part of it, so what the mod replaced is still to go back.
     private static InstalledModRecord LeftBehind(InstalledModRecord record, List<string> files, bool stillOwes = false)
     {
@@ -353,7 +356,8 @@ public sealed partial class ModInstallService
             System.Text.Json.JsonSerializer.SerializeToNode(record.Fingerprints.Where(p => keep.Contains(p.Path)).ToList());
         if (!stillOwes)
         {
-            node[nameof(InstalledModRecord.Overwrote)] = new System.Text.Json.Nodes.JsonArray();
+            node[nameof(InstalledModRecord.Overwrote)] =
+                System.Text.Json.JsonSerializer.SerializeToNode(record.Overwrote.Where(o => keep.Contains(o.Path)).ToList());
             node[nameof(InstalledModRecord.EmptyFolders)] = new System.Text.Json.Nodes.JsonArray();
         }
         node[nameof(InstalledModRecord.Incomplete)] = true;
