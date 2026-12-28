@@ -36,7 +36,6 @@ public static class DamagedFiles
 
     public static T? Recover<T>(string path, Reader<T> read) where T : class
     {
-        DamagedFile found;
         T? value;
         var putBack = false;
 
@@ -59,13 +58,14 @@ public static class DamagedFiles
                 AppLog.Warn("Data", $"{name}: loaded the backup {Path.GetFileName(backup)}{(putBack ? "" : ", but couldn't put it in the file's place")}");
             }
 
-            found = new DamagedFile(Path.GetFullPath(path), taken, copy);
-        }
+            var found = new DamagedFile(Path.GetFullPath(path), taken, copy);
 
-        lock (WaitingGate)
-        {
-            if (!putBack && !Told.Add((found.Path, found.Copy))) return value;
-            Waiting.Add(found);
+            lock (WaitingGate)
+            {
+                var told = putBack ? Told.Remove((found.Path, found.Copy)) : !Told.Add((found.Path, found.Copy));
+                if (told) return value;
+                Waiting.Add(found);
+            }
         }
 
         Found?.Invoke();

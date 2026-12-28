@@ -204,6 +204,54 @@ public class DamagedDataFileTests : IDisposable
         Assert.Single(Mine());
     }
 
+    private sealed class CannotBeReplaced : IDisposable
+    {
+        private readonly FileStream? _open;
+        private readonly string _folder;
+
+        public CannotBeReplaced(string file)
+        {
+            _folder = Path.GetDirectoryName(file)!;
+            if (OperatingSystem.IsWindows()) _open = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+            else File.SetUnixFileMode(_folder, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+        }
+
+        public void Dispose()
+        {
+            _open?.Dispose();
+            if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(_folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AFilePutBackAtTheSecondTryIsToldOnce(bool takenInBetween)
+    {
+        var file = P("modNotes.json");
+        Backup("modNotes.json", DateTime.Now.AddDays(-1), "{ \"a\": \"note\" }");
+        File.WriteAllText(file, "{ cut");
+        SafeFile.PreserveDamaged(file);
+        string Read() => new JsonFile<Dictionary<string, string>>(file, keepBackups: true).Read()!["a"];
+
+        using (new CannotBeReplaced(file))
+        {
+            Assert.Equal("note", Read());
+            Assert.Equal("note", Read());
+        }
+
+        Assert.Equal("{ cut", File.ReadAllText(file));
+        if (takenInBetween) Assert.Single(Mine());
+
+        Assert.Equal("note", Read());
+        Assert.Equal("{ \"a\": \"note\" }", File.ReadAllText(file));
+        Assert.Equal(takenInBetween ? 0 : 1, Mine().Count);
+
+        File.WriteAllText(file, "{ cut");
+        Assert.Equal("note", Read());
+        Assert.Single(Mine());
+    }
+
     [Fact]
     public void ReadersAtTheSameMomentPutItBackOnce()
     {
