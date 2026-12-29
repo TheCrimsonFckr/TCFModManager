@@ -174,6 +174,7 @@ public class LocalizationLiteralTests
         ["AppUpdateInstaller.cs"] = "the updater script and the log it writes",
         ["BepInExConfigFile.cs"] = "matched in BepInEx's own config comments",
         ["CrashSigns.cs"] = "matched in Windows' event text",
+        ["DebugModeState.cs"] = "the log lines Debug mode writes when it is turned on",
         ["FikaMessages.cs"] = "matched in Fika's own messages",
         ["LinuxShortcut.cs"] = "a shell script; its sentences are handed in by the app",
         ["LogDiagnoser.cs"] = "matched in SPT's and BepInEx's logs",

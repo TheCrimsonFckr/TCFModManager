@@ -124,6 +124,26 @@ public sealed class SpModRequestLogTests : IDisposable
     }
 
     [Fact]
+    public async Task TurningDebugModeOnAsksDuringAPauseOnceAMinute()
+    {
+        var spMod = new PausingSpMod(() => PausingSpMod.Blocked(3600));
+        await Assert.ThrowsAsync<SpModApiRateLimitedException>(() => spMod.Client.PingAsync());
+
+        Task TurnOn() => Assert.ThrowsAsync<SpModApiRateLimitedException>(() =>
+            SpModTraffic.AskAnywayAsync(() => spMod.Client.GetModAsync(SelfMod.ModId)));
+
+        await TurnOn();
+        await TurnOn();
+        spMod.Clock.Now += TimeSpan.FromMinutes(1);
+        await TurnOn();
+
+        Assert.Collection(Http().Skip(1),
+            l => Assert.StartsWith("GET /api/v0/mod/2945 -> 429 in ", l.Message),
+            l => Assert.StartsWith("GET /api/v0/mod/2945 -> not sent, paused until ", l.Message),
+            l => Assert.StartsWith("GET /api/v0/mod/2945 -> 429 in ", l.Message));
+    }
+
+    [Fact]
     public async Task ATimeoutACancelAndNoConnectionReadDifferently()
     {
         static async Task<HttpResponseMessage> Never(HttpRequestMessage _, CancellationToken ct)

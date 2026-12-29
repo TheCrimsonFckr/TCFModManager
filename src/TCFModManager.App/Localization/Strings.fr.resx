@@ -5104,6 +5104,18 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="Options_DataFilesHint" xml:space="preserve">
     <value>Afficher ou modifier à la main les fichiers JSON sous data\.</value>
   </data>
+  <data name="Options_DebugModeHeader" xml:space="preserve">
+    <value>Mode débogage</value>
+  </data>
+  <data name="Options_DebugModeHint" xml:space="preserve">
+    <value>Écrit plus de détails dans le journal de l'application, pour aider à trouver un problème.</value>
+  </data>
+  <data name="Options_DebugModeDescription" xml:space="preserve">
+    <value>Activez-le, reproduisez le problème, puis appuyez sur Signaler un problème sur la page Aide. Le journal reste sur ce PC jusqu'à ce que vous l'envoyiez.</value>
+  </data>
+  <data name="Options_DebugModeFromFile" xml:space="preserve">
+    <value>Activé à cause d'un fichier nommé verbose, à côté de TCFModManager.exe ou dans data\logs. Supprimez-le et redémarrez l'application pour utiliser cet interrupteur.</value>
+  </data>
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Machines sur ce serveur</value>
   </data>

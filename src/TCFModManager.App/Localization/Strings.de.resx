@@ -5104,6 +5104,18 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="Options_DataFilesHint" xml:space="preserve">
     <value>JSON-Dateien unter data\ ansehen oder von Hand bearbeiten.</value>
   </data>
+  <data name="Options_DebugModeHeader" xml:space="preserve">
+    <value>Debug-Modus</value>
+  </data>
+  <data name="Options_DebugModeHint" xml:space="preserve">
+    <value>Schreibt mehr Details ins Log der App, um ein Problem leichter zu finden.</value>
+  </data>
+  <data name="Options_DebugModeDescription" xml:space="preserve">
+    <value>Schalte ihn ein, lass das Problem noch einmal auftreten und drücke dann auf der Seite Hilfe auf „Problem melden“. Das Log bleibt auf diesem PC, bis du es schickst.</value>
+  </data>
+  <data name="Options_DebugModeFromFile" xml:space="preserve">
+    <value>An, weil es eine Datei namens verbose neben TCFModManager.exe oder in data\logs gibt. Lösche sie und starte die App neu, um diesen Schalter zu benutzen.</value>
+  </data>
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Maschinen auf diesem Server</value>
   </data>

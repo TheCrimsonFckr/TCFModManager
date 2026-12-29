@@ -1782,6 +1782,10 @@ internal static class Strings
     internal static string Options_RoleSummaryHeadless => LocalizationService.Get("Options_RoleSummaryHeadless");
     internal static string Options_RoleSummaryNeither => LocalizationService.Get("Options_RoleSummaryNeither");
     internal static string Options_DataFilesHint => LocalizationService.Get("Options_DataFilesHint");
+    internal static string Options_DebugModeHeader => LocalizationService.Get("Options_DebugModeHeader");
+    internal static string Options_DebugModeHint => LocalizationService.Get("Options_DebugModeHint");
+    internal static string Options_DebugModeDescription => LocalizationService.Get("Options_DebugModeDescription");
+    internal static string Options_DebugModeFromFile => LocalizationService.Get("Options_DebugModeFromFile");
     internal static string ServerMap_MachinesHeader => LocalizationService.Get("ServerMap_MachinesHeader");
     internal static string ServerMap_MapUnsupported => LocalizationService.Get("ServerMap_MapUnsupported");
     internal static string ServerMap_MapUnavailable => LocalizationService.Get("ServerMap_MapUnavailable");

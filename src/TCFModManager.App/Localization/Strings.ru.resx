@@ -5317,6 +5317,18 @@
   <data name="Options_DataFilesHint" xml:space="preserve">
     <value>Просмотр и ручное редактирование JSON-файлов в data\.</value>
   </data>
+  <data name="Options_DebugModeHeader" xml:space="preserve">
+    <value>Режим отладки</value>
+  </data>
+  <data name="Options_DebugModeHint" xml:space="preserve">
+    <value>Записывает в журнал приложения больше подробностей, чтобы помочь найти проблему.</value>
+  </data>
+  <data name="Options_DebugModeDescription" xml:space="preserve">
+    <value>Включите его, повторите проблему, затем нажмите «Сообщить о проблеме» на странице «Справка». Журнал остаётся на этом ПК, пока вы его не отправите.</value>
+  </data>
+  <data name="Options_DebugModeFromFile" xml:space="preserve">
+    <value>Включён из-за файла с именем verbose рядом с TCFModManager.exe или в data\logs. Удалите его и перезапустите приложение, чтобы пользоваться этим переключателем.</value>
+  </data>
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Машины на этом сервере</value>
   </data>

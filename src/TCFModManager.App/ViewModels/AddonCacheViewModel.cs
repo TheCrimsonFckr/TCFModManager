@@ -18,6 +18,8 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     private readonly AddonCacheService _cacheService = new(AppServices.SpModApi);
     private readonly AddonCacheStore _store = new();
     private Task? _loadTask;
+    private Task? _backgroundRead;
+    private bool _refreshing;
 
     private readonly Lock _merging = new();
     private readonly Lock _saving = new();
@@ -31,6 +33,11 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     public IReadOnlyList<Addon> AllAddons { get; private set; } = [];
 
     public bool IsLoaded => _loadTask?.IsCompletedSuccessfully == true;
+
+    // Any read running now, the ones with nothing on screen included.
+    public bool IsReading => _refreshing || _loadTask is { IsCompleted: false } || _backgroundRead is { IsCompleted: false };
+
+    public DateTimeOffset? ReadAt => _readAt;
 
     // Loads the addon catalog (from disk if cached, otherwise a live fetch) on first call; later calls await the same task.
     //
@@ -63,10 +70,18 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     public async Task RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
         var readAt = DateTimeOffset.UtcNow;
-        if (AllAddons.Count > 0 && _readAt is { } since)
-            Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), readAt, (held, read) => CatalogMerge.Changes(held, read.Listings));
-        else
-            Take(await _cacheService.FetchAllAsync(null, ct, waiting), readAt, CatalogMerge.Whole);
+        _refreshing = true;
+        try
+        {
+            if (AllAddons.Count > 0 && _readAt is { } since)
+                Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), readAt, (held, read) => CatalogMerge.Changes(held, read.Listings));
+            else
+                Take(await _cacheService.FetchAllAsync(null, ct, waiting), readAt, CatalogMerge.Whole);
+        }
+        finally
+        {
+            _refreshing = false;
+        }
     }
 
     private void Take(
@@ -135,7 +150,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             }
 
             RaiseAddonsChanged();
-            _ = RefreshInBackgroundAsync(ct);
+            _backgroundRead = RefreshInBackgroundAsync(ct);
             return;
         }
 

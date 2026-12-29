@@ -5104,6 +5104,18 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="Options_DataFilesHint" xml:space="preserve">
     <value>Visualizza o modifica a mano i file JSON in data\.</value>
   </data>
+  <data name="Options_DebugModeHeader" xml:space="preserve">
+    <value>Modalità debug</value>
+  </data>
+  <data name="Options_DebugModeHint" xml:space="preserve">
+    <value>Scrive più dettagli nel log dell'app, per aiutare a trovare un problema.</value>
+  </data>
+  <data name="Options_DebugModeDescription" xml:space="preserve">
+    <value>Attivala, fai ricomparire il problema, poi premi Segnala un problema nella pagina Guida. Il log resta su questo PC finché non lo invii.</value>
+  </data>
+  <data name="Options_DebugModeFromFile" xml:space="preserve">
+    <value>Attiva per via di un file chiamato verbose, accanto a TCFModManager.exe o in data\logs. Eliminalo e riavvia l'app per usare questo interruttore.</value>
+  </data>
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Macchine su questo server</value>
   </data>

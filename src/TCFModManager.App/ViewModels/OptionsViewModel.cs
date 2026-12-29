@@ -419,6 +419,7 @@ public partial class OptionsViewModel : LocalizedViewModel
         _directLaunch = settings.DirectLaunch;
         _minimizeWhilePlaying = settings.MinimizeWhilePlaying;
         _showFeatureTours = settings.ShowFeatureTours;
+        _debugMode = settings.DebugMode || IsDebugModeFromFile;
         _selectedUpdateWait = UpdateWaitOptions.FirstOrDefault(o => o.Days == AppServices.UpdateWait.Days) ?? UpdateWaitOptions[0];
         _selectedServerRunning = ServerRunningOptions.FirstOrDefault(o => o.Value == settings.WhenServerRunning) ?? ServerRunningOptions[0];
 

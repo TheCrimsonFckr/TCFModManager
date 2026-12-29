@@ -6406,6 +6406,22 @@ The details are in the log:
   <data name="Options_DataFilesHint" xml:space="preserve">
     <value>View or hand-edit the JSON files under data\.</value>
   </data>
+  <data name="Options_DebugModeHeader" xml:space="preserve">
+    <value>Debug mode</value>
+    <comment>OPEN-104: Options switch title, under Advanced.</comment>
+  </data>
+  <data name="Options_DebugModeHint" xml:space="preserve">
+    <value>Writes more detail to the app's log, to help find a problem.</value>
+    <comment>OPEN-104: under the Debug mode title.</comment>
+  </data>
+  <data name="Options_DebugModeDescription" xml:space="preserve">
+    <value>Turn it on, make the problem happen again, then press Report a problem on the Help page. The log stays on this PC until you send it.</value>
+    <comment>OPEN-104: tooltip on the Debug mode row. Report a problem is Help_ReportProblem and Help is Nav_Help - use the same words.</comment>
+  </data>
+  <data name="Options_DebugModeFromFile" xml:space="preserve">
+    <value>On because of a file named verbose, next to TCFModManager.exe or in data\logs. Delete it and restart the app to use this switch.</value>
+    <comment>OPEN-104: under the Debug mode switch while it is on and greyed out. verbose, TCFModManager.exe and data\logs are literal - leave them as they are.</comment>
+  </data>
   <data name="ServerMap_MachinesHeader" xml:space="preserve">
     <value>Machines on this server</value>
   </data>

@@ -1764,6 +1764,26 @@
 
         <ui:CardControl
             Style="{StaticResource SettingRow}"
+            Icon="{ui:SymbolIcon Bug24}"
+            ToolTip="{loc:Str Options_DebugModeDescription}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_DebugModeHeader}" />
+                    <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_DebugModeHint}" />
+                    <TextBlock
+                        Style="{StaticResource SettingNote}"
+                        Margin="0,4,0,0"
+                        Text="{loc:Str Options_DebugModeFromFile}"
+                        Visibility="{Binding IsDebugModeFromFile, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <tcf:SettingSwitch
+                IsChecked="{Binding DebugMode}"
+                IsEnabled="{Binding CanSetDebugMode}" />
+        </ui:CardControl>
+
+        <ui:CardControl
+            Style="{StaticResource SettingRow}"
             Icon="{ui:SymbolIcon DocumentData24}"
             ToolTip="{loc:Str Options_DataFilesDescription}">
             <ui:CardControl.Header>

@@ -136,7 +136,7 @@ internal sealed class SpModRequestLog
         _ => "none",
     };
 
-    private static string Counts(SpModRecentRequests recent) =>
+    internal static string Counts(SpModRecentRequests recent) =>
         $"sent {recent.InTenSeconds} in 10 s, {recent.InSixtySeconds} in 60 s"
         + (recent.ByEndpoint.Count == 0 ? "" : $" ({string.Join(", ", recent.ByEndpoint.Select(e => $"{e.Key} {e.Value}"))})");
 

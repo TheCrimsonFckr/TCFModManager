@@ -36,6 +36,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     private DateTimeOffset _lastBackgroundStart;
     private Task? _backgroundRead;
+    private bool _refreshing;
 
     [ObservableProperty]
     private bool _isLoading;
@@ -74,6 +75,11 @@ public partial class ModCacheViewModel : LocalizedViewModel
     public IReadOnlyList<Mod> AllMods { get; private set; } = [];
 
     public bool IsLoaded => _loadTask?.IsCompletedSuccessfully == true;
+
+    // Any read running now, the ones with nothing on screen included.
+    public bool IsReading => IsLoading || _refreshing || _backgroundRead is { IsCompleted: false };
+
+    public DateTimeOffset? ReadAt => _catalogReadAt == default ? null : _catalogReadAt;
 
     // Loads the catalog (from disk if cached, otherwise a live fetch) on first call; later calls await the same task.
     //
@@ -114,9 +120,17 @@ public partial class ModCacheViewModel : LocalizedViewModel
         var since = _catalogReadAt.AddDays(-1);
         if (_completeTo - Overlap is { } known && known > since) since = known;
 
-        var read = await _cacheService.FetchNewestAsync(since, ct, waiting);
-        var merged = Take(read, (held, news) => CatalogMerge.Changes(held, news.Listings), readAt);
-        return (merged.Changed, read.Newest);
+        _refreshing = true;
+        try
+        {
+            var read = await _cacheService.FetchNewestAsync(since, ct, waiting);
+            var merged = Take(read, (held, news) => CatalogMerge.Changes(held, news.Listings), readAt);
+            return (merged.Changed, read.Newest);
+        }
+        finally
+        {
+            _refreshing = false;
+        }
     }
 
     // Reads the whole catalog, driving IsLoading/LoadedCount/TotalCount for the loading overlay.

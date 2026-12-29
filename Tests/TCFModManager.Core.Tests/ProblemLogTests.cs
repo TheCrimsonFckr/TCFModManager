@@ -22,7 +22,7 @@ public sealed class ProblemLogTests : IDisposable
         $"TCF Mod Manager 1.28.0-beta started {started}",
         "OS Microsoft Windows NT 10.0.26100.0 / .NET 9.0.10 / x64",
         @"Data folder: G:\SPT\TCFModManager\Data",
-        "Log level: Info (create a file named \"verbose\" here for Debug)",
+        "Log level: Info",
         Ruler,
     ];
 

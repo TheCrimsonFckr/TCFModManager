@@ -230,6 +230,9 @@ public sealed class AppSettings
     // OPEN-70: whether the Web pages page appears in the sidebar while the server runs.
     public bool ShowWebPagesPage { get; set; } = true;
 
+    // OPEN-104: Debug lines in the log. The file named verbose turns them on too, whatever this says.
+    public bool DebugMode { get; set; }
+
     // OPEN-72: sidebar items switched off in Options (NavItemsViewModel keys). Empty shows them all.
     public List<string> HiddenNavItems { get; set; } = [];
 

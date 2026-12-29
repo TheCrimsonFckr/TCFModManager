@@ -14,9 +14,8 @@ public enum LogLevel
 
 // 
 // Timestamped file log under &lt;app folder&gt;\Data\logs, written on a background queue so logging
-// never blocks the UI. One file per day, older files pruned. Debug is off unless a file named
-// "verbose" exists next to the exe or in the log folder, so the chatty per-item lines can be switched
-// on to chase a bug without a rebuild.
+// never blocks the UI. One file per day, older files pruned. Debug is off unless Debug mode is on in
+// Options, or a file named "verbose" exists next to the exe or in the log folder at start.
 // 
 public static class AppLog
 {
@@ -35,8 +34,11 @@ public static class AppLog
     // The file today's entries go to.
     public static string CurrentFile => Path.Combine(Directory, $"tcfmm-{DateTime.Now:yyyyMMdd}.log");
 
-    // Entries below this are dropped. Debug is enabled by the "verbose" marker file.
+    // Entries below this are dropped.
     public static LogLevel MinimumLevel { get; set; } = LogLevel.Info;
+
+    // Whether the "verbose" marker file was there at start. Debug then stays on until the next start.
+    public static bool DebugFromFile { get; private set; }
 
     internal static event Action<LogLevel, string, string>? Written;
 
@@ -51,9 +53,9 @@ public static class AppLog
 
     // 
     // Prepares the log folder, prunes old files and records a session header. Called once at
-    // startup; later calls are ignored.
+    // startup; later calls are ignored. debugMode is the switch in Options.
     // 
-    public static void Start(string? extraContext = null)
+    public static void Start(string? extraContext = null, bool debugMode = false)
     {
         lock (StartupGate)
         {
@@ -61,15 +63,13 @@ public static class AppLog
             _started = true;
         }
 
+        DebugFromFile = File.Exists(Path.Combine(Directory, "verbose"))
+            || File.Exists(Path.Combine(AppContext.BaseDirectory, "verbose"));
+        SetDebug(debugMode);
+
         try
         {
             System.IO.Directory.CreateDirectory(Directory);
-            // The Help page tells users to put it next to TCFModManager.exe; the log folder works too.
-            if (File.Exists(Path.Combine(Directory, "verbose"))
-                || File.Exists(Path.Combine(AppContext.BaseDirectory, "verbose")))
-            {
-                MinimumLevel = LogLevel.Debug;
-            }
             PruneOldFiles(Directory, DateTime.Now);
             _prunedOnDay = DayNumber(DateTime.Now);
         }
@@ -87,7 +87,7 @@ public static class AppLog
             .AppendLine($"TCF Mod Manager {version} started {DateTime.Now:yyyy-MM-dd HH:mm:ss}")
             .AppendLine($"OS {Environment.OSVersion} / .NET {Environment.Version} / {(Environment.Is64BitProcess ? "x64" : "x86")}")
             .AppendLine($"Data folder: {AppPaths.DataDirectory}")
-            .AppendLine($"Log level: {MinimumLevel} (create a file named \"verbose\" here for Debug)");
+            .AppendLine($"Log level: {LevelText(debugMode, DebugFromFile)}");
 
         if (WineHost.Description is { } wine) header.AppendLine(wine);
 
@@ -98,6 +98,15 @@ public static class AppLog
         Queue.Enqueue(header.ToString());
         Drain();
     }
+
+    // The switch in Options, at once.
+    public static void SetDebug(bool on) => MinimumLevel = LevelFor(on, DebugFromFile);
+
+    internal static LogLevel LevelFor(bool debugMode, bool fromFile) =>
+        debugMode || fromFile ? LogLevel.Debug : LogLevel.Info;
+
+    internal static string LevelText(bool debugMode, bool fromFile) =>
+        fromFile ? "Debug (a file named verbose)" : debugMode ? "Debug (Debug mode in Options)" : "Info";
 
     // Writes anything still queued, for use on shutdown.
     public static void Flush()

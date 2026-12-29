@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -599,6 +600,8 @@ public static partial class SptLaunchService
         }
     }
 
+    private static readonly ConcurrentDictionary<int, bool> UnreadableLogged = new();
+
     //
     // Unlike the in-use check in ModInstallService, an unreadable path here reads as NOT ours.
     //
@@ -610,7 +613,8 @@ public static partial class SptLaunchService
     private static bool IsThisInstall(Process process, SptLaunchTargetInfo info)
     {
         var ours = RunsFrom(process, info.ExePath, info.InstallPath);
-        if (ours is null) AppLog.Debug("Launch", $"could not read the path of {process.ProcessName}; leaving it alone");
+        if (ours is null && AppLog.MinimumLevel <= LogLevel.Debug && UnreadableLogged.TryAdd(process.Id, true))
+            AppLog.Debug("Launch", $"could not read the path of {process.ProcessName} (pid {process.Id}); leaving it alone");
 
         return ours == true;
     }
