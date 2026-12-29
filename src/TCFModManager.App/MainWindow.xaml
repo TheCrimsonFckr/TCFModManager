@@ -131,19 +131,21 @@
                         </ui:Button>
                     </StackPanel>
 
-                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8 and Q10). Under the caption buttons. -->
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8 and Q10). Under the caption buttons, the text ending where the close button's X and the pages do: 17 from the window's edge. -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"
                         Grid.Row="1"
                         Height="24"
-                        Margin="0,1,10,0"
+                        Margin="0,0,7,0"
                         Padding="10,0"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         VerticalContentAlignment="Center"
                         CornerRadius="4"
+                        Appearance="Transparent"
                         BorderThickness="0"
+                        Focusable="False"
                         DataContext="{x:Static app:AppServices.SpModUsage}"
                         ToolTip="{Binding ToolTip}"
                         Click="SpModUsageButton_Click">
