@@ -2391,6 +2391,7 @@ internal static class Strings
     internal static string SpModImport_FallbackNameFormat => LocalizationService.Get("SpModImport_FallbackNameFormat");
     internal static string SpModImport_FailedNetworkFormat => LocalizationService.Get("SpModImport_FailedNetworkFormat");
     internal static string SpModImport_FailedNotFound => LocalizationService.Get("SpModImport_FailedNotFound");
+    internal static string SpModImport_FailedNotPublic => LocalizationService.Get("SpModImport_FailedNotPublic");
     internal static string SpModImport_FailedStatusFormat => LocalizationService.Get("SpModImport_FailedStatusFormat");
     internal static string SpModImport_FailedBlocked => LocalizationService.Get("SpModImport_FailedBlocked");
     internal static string SpModImport_FailedNotAListPage => LocalizationService.Get("SpModImport_FailedNotAListPage");

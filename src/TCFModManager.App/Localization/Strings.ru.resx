@@ -7155,7 +7155,10 @@
     <value>Не удалось связаться с sp-mod ({0}).</value>
   </data>
   <data name="SpModImport_FailedNotFound" xml:space="preserve">
-    <value>На sp-mod нет списка по этому адресу, или он закрытый. Закрытый список можно импортировать по ссылке для общего доступа.</value>
+    <value>На sp-mod нет списка по этому адресу.</value>
+  </data>
+  <data name="SpModImport_FailedNotPublic" xml:space="preserve">
+    <value>Этот список не публичный. Если он скрытый, вставьте последнюю ссылку для общего доступа от его владельца. Закрытый список нельзя импортировать, пока владелец не переключит его на «Hidden» или «Public».</value>
   </data>
   <data name="SpModImport_FailedStatusFormat" xml:space="preserve">
     <value>sp-mod ответил ошибкой ({0}). Попробуйте ещё раз чуть позже.</value>

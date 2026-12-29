@@ -56,6 +56,10 @@ public class SpModListImportTests
     [InlineData("http://www.sp-mod.com/list/126308", "https://sp-mod.com/list/126308")]
     [InlineData("sp-mod.com/list/126308/addons", "https://sp-mod.com/list/126308/addons")]
     [InlineData("https://SP-MOD.com/list/126308/addons?share=abc123", "https://sp-mod.com/list/126308/addons?share=abc123")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    [InlineData(" www.sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC/ ", "https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    [InlineData("https://sp-mod.com/index.php/list/126308/addons", "https://sp-mod.com/list/126308/addons")]
+    [InlineData("https://sp-mod.com/index.php/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
     public void ListAddressesAreAcceptedAndCanonicalised(string text, string expected)
     {
         Assert.True(SpModListImport.TryParseListUrl(text, out var id, out var url));
@@ -72,6 +76,11 @@ public class SpModListImportTests
     [InlineData("https://sp-mod.com/list/0/zero")]
     [InlineData("https://sp-mod.com/list/abc/slug")]
     [InlineData("https://sp-mod.com/list/126308/addons/extra")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0z")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zCD")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0z-")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC/extra")]
+    [InlineData("https://evil.example/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
     [InlineData("https://evil.example/list/126308/addons")]
     [InlineData("https://sp-mod.com.evil.example/list/126308")]
     [InlineData("ftp://sp-mod.com/list/126308")]
@@ -79,6 +88,16 @@ public class SpModListImportTests
     {
         Assert.False(SpModListImport.TryParseListUrl(text, out _, out _));
     }
+
+    [Theory]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/126308/addons")]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC?a=b", "https://sp-mod.com/list/126308/addons")]
+    [InlineData("https://sp-mod.com/list/126308/addons?share_token=aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/126308/addons")]
+    [InlineData("https://sp-mod.com/list/126308/addons", "https://sp-mod.com/list/126308/addons")]
+    [InlineData("https://sp-mod.com/list/126308/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/126308/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    [InlineData("https://sp-mod.com/list/126308", "https://sp-mod.com/list/126308")]
+    public void TheShareTokenComesOffAnAddress(string address, string expected) =>
+        Assert.Equal(expected, SpModListImport.WithoutShareToken(new Uri(address)));
 
     [Fact]
     public void TheListIdIsStableAndDistinctPerSpModList()
@@ -458,6 +477,19 @@ public class SpModListImportTests
         Assert.Equal("https://sp-mod.com/list/126308/addons?share=abc", handler.Last!.RequestUri!.ToString());
         Assert.Equal("TCFModManager/test", handler.Last.Headers.UserAgent.ToString());
         Assert.Null(handler.Last.Headers.Referrer);
+    }
+
+    [Fact]
+    public async Task AHiddenListIsAskedForWithItsShareToken()
+    {
+        const string address = "https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC";
+        var handler = new Handler(_ => Html(HttpStatusCode.OK, Fixture("list-126308.html")));
+        using var http = new HttpClient(handler);
+
+        var read = await SpModListImport.ReadAsync(address, http, "ua");
+
+        Assert.Equal(address, handler.Last!.RequestUri!.ToString());
+        Assert.Equal(address, read.Page!.ToModList("x", DateTimeOffset.UnixEpoch).SpModSource!.Url);
     }
 
     [Fact]

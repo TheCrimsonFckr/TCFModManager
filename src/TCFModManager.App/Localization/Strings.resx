@@ -8640,7 +8640,11 @@ See Dependencies and Conflicts.</value>
     <comment>{0} the connection error.</comment>
   </data>
   <data name="SpModImport_FailedNotFound" xml:space="preserve">
-    <value>sp-mod has no list at that address, or it's private. A private list can be imported with its share link.</value>
+    <value>sp-mod has no list at that address.</value>
+  </data>
+  <data name="SpModImport_FailedNotPublic" xml:space="preserve">
+    <value>That list isn't public. If it's hidden, paste the latest share link from its owner. A private list can't be imported until its owner sets it to "Hidden" or "Public".</value>
+    <comment>"Hidden" and "Public" are sp-mod's own names for the settings. Its site is in English, so keep them as they are.</comment>
   </data>
   <data name="SpModImport_FailedStatusFormat" xml:space="preserve">
     <value>sp-mod answered with an error ({0}). Try again in a moment.</value>

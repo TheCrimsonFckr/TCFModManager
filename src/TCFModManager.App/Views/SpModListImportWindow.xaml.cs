@@ -454,6 +454,7 @@ public partial class SpModListImportWindow : FluentWindow
         SpModListFailure.NotAListUrl => Strings.SpModImport_NotAListUrl,
         SpModListFailure.Network => Text(Strings.SpModImport_FailedNetworkFormat, read.Detail),
         SpModListFailure.HttpStatus when read.Status == System.Net.HttpStatusCode.NotFound => Strings.SpModImport_FailedNotFound,
+        SpModListFailure.HttpStatus when read.Status == System.Net.HttpStatusCode.Forbidden => Strings.SpModImport_FailedNotPublic,
         SpModListFailure.HttpStatus => Text(Strings.SpModImport_FailedStatusFormat, (int?)read.Status),
         SpModListFailure.Blocked => Strings.SpModImport_FailedBlocked,
         _ => Strings.SpModImport_FailedNotAListPage,

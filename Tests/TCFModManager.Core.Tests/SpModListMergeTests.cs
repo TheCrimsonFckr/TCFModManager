@@ -247,14 +247,16 @@ public class SpModListMergeTests : IDisposable
         Assert.Equal([1], stored.Entries.Select(e => e.ModId));
     }
 
-    [Fact]
-    public void AnExportDropsTheShareTokenButKeepsTheSource()
+    [Theory]
+    [InlineData("https://sp-mod.com/list/4242/fika-night?share=s3cret", "s3cret")]
+    [InlineData("https://sp-mod.com/list/4242/fika-night/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    public void AnExportDropsTheShareTokenButKeepsTheSource(string address, string token)
     {
         var page = Page(items: Base);
         var list = new SpModListPage
         {
             ListId = page.ListId,
-            Source = new Uri("https://sp-mod.com/list/4242/fika-night?share=s3cret"),
+            Source = new Uri(address),
             Name = page.Name,
             Pass = page.Pass,
             Items = page.Items,
@@ -264,10 +266,10 @@ public class SpModListMergeTests : IDisposable
         var json = ModListFile.Write(list);
         var back = ModListFile.Read(json).List!;
 
-        Assert.DoesNotContain("s3cret", json);
+        Assert.DoesNotContain(token, json);
         Assert.Equal("https://sp-mod.com/list/4242/fika-night", back.SpModSource!.Url);
         Assert.Equal(4242, back.SpModSource.ListId);
-        Assert.Equal("https://sp-mod.com/list/4242/fika-night?share=s3cret", list.SpModSource!.Url);
+        Assert.Equal(address, list.SpModSource!.Url);
     }
 
     [Fact]

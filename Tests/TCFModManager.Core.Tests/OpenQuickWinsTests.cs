@@ -27,6 +27,7 @@ public class OpenQuickWinsTests
     [InlineData("sp-mod.com/mod/791", SpModLinkKind.Mod, 791)]
     [InlineData("  https://www.sp-mod.com/addon/98/some-addon?tab=versions  ", SpModLinkKind.Addon, 98)]
     [InlineData("https://sp-mod.com/list/12/my-list", SpModLinkKind.List, 12)]
+    [InlineData("https://sp-mod.com/list/12/my-list/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", SpModLinkKind.List, 12)]
     [InlineData("https://sp-mod.com/index.php/addon/177/sain-personality-mixer", SpModLinkKind.Addon, 177)]
     [InlineData("https://sp-mod.com/index.php/mod/791/sain", SpModLinkKind.Mod, 791)]
     [InlineData("https://sp-mod.com/index.php/list/12/my-list", SpModLinkKind.List, 12)]
@@ -49,6 +50,7 @@ public class OpenQuickWinsTests
 
     [Theory]
     [InlineData("https://sp-mod.com/list/12/my-list?share=s3cret", "https://sp-mod.com/list/12/my-list?share=s3cret")]
+    [InlineData("https://sp-mod.com/list/12/my-list/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", "https://sp-mod.com/list/12/my-list/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
     [InlineData("http://www.sp-mod.com/list/12", "https://sp-mod.com/list/12")]
     [InlineData("https://someone@sp-mod.com/list/12/my-list", "https://sp-mod.com/list/12/my-list")]
     [InlineData("https://sp-mod.com/mod/791/sain", null)]

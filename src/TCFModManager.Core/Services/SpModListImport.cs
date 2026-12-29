@@ -106,7 +106,7 @@ public sealed class SpModListPage
 {
     public required int ListId { get; init; }
 
-    // The address it was read from, query string (share token) included.
+    // The address it was read from, share token included.
     public required Uri Source { get; init; }
 
     // Null when neither the page title nor the heading could be read.
@@ -271,7 +271,7 @@ public enum SpModListFailure
     // The request never got an answer: offline, DNS, TLS, timeout.
     Network,
 
-    // sp-mod answered with an error status (404 for a missing or private list).
+    // sp-mod answered with an error status (404 for a missing list, 403 for one that isn't public).
     HttpStatus,
 
     // A bot check or challenge page came back instead of the list.
@@ -309,7 +309,7 @@ public static partial class SpModListImport
     // A fixed namespace for the v5 ids below. Changing it would orphan every imported list.
     private static readonly Guid IdNamespace = new("6f1c8e3a-2b7d-5c49-9a0e-4d3b1f8a7c26");
 
-    [GeneratedRegex(@"^(?:/index\.php)?/list/(\d{1,9})(?:/[^/?#]*)?/?$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^(?:/index\.php)?/list/(\d{1,9})(?:/([^/?#]+)(?:/([A-Za-z0-9]{32}))?)?/?$", RegexOptions.CultureInvariant)]
     private static partial Regex ListPath();
 
     [GeneratedRegex(@"/(mod|addon)/(\d{1,9})(?:[/?#]|$)", RegexOptions.CultureInvariant)]
@@ -334,9 +334,9 @@ public static partial class SpModListImport
     private static partial Regex DownloadsTitle();
 
     //
-    // Accepts https://sp-mod.com/list/<id>[/<slug>][?query], with or without the scheme or www,
-    // surrounding whitespace allowed. The query is kept because a private list's share link
-    // carries its token there.
+    // Accepts https://sp-mod.com/list/<id>[/<slug>[/<token>]][?query], with or without the scheme or
+    // www, surrounding whitespace allowed. The token is a hidden list's share token, 32 letters and
+    // digits; sp-mod also takes it as ?share_token=, so the query is kept too.
     //
     public static bool TryParseListUrl(string? text, out int listId, out Uri url)
     {
@@ -360,16 +360,21 @@ public static partial class SpModListImport
         listId = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
         if (listId <= 0) return false;
 
-        url = CanonicalUrl(listId, parsed);
+        var path = $"/list/{listId}";
+        if (match.Groups[2].Success) path += "/" + match.Groups[2].Value;
+        if (match.Groups[3].Success) path += "/" + match.Groups[3].Value;
+
+        url = new UriBuilder(Uri.UriSchemeHttps, Host) { Path = path, Query = parsed.Query.TrimStart('?') }.Uri;
         return true;
     }
 
-    internal static Uri CanonicalUrl(int listId, Uri source)
+    // An address with nothing in it that opens a hidden list, for the log and for a shared copy.
+    public static string WithoutShareToken(Uri url)
     {
-        var slug = source.AbsolutePath.TrimEnd('/').Split('/').Skip(3).FirstOrDefault();
-        var path = string.IsNullOrEmpty(slug) ? $"/list/{listId}" : $"/list/{listId}/{slug}";
+        var address = url.GetLeftPart(UriPartial.Path);
+        var token = ListPath().Match(url.AbsolutePath).Groups[3];
 
-        return new UriBuilder(Uri.UriSchemeHttps, Host) { Path = path, Query = source.Query.TrimStart('?') }.Uri;
+        return token.Success ? address.TrimEnd('/')[..^(token.Length + 1)] : address;
     }
 
     // RFC 4122 version 5 (SHA-1, name-based) over "sp-mod.com/list/<id>".
@@ -398,6 +403,8 @@ public static partial class SpModListImport
     {
         if (!TryParseListUrl(text, out _, out var url)) return SpModListRead.Failed(SpModListFailure.NotAListUrl);
 
+        var logged = WithoutShareToken(url);
+
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         request.Headers.UserAgent.ParseAdd(userAgent);
         request.Headers.Accept.ParseAdd("text/html");
@@ -413,12 +420,12 @@ public static partial class SpModListImport
         }
         catch (HttpRequestException ex)
         {
-            AppLog.Warn(Area, $"{url} - no response: {ex.Message}");
+            AppLog.Warn(Area, $"{logged} - no response: {ex.Message}");
             return SpModListRead.Failed(SpModListFailure.Network, detail: ex.Message);
         }
         catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
         {
-            AppLog.Warn(Area, $"{url} - timed out");
+            AppLog.Warn(Area, $"{logged} - timed out");
             return SpModListRead.Failed(SpModListFailure.Network, detail: ex.Message);
         }
 
@@ -427,7 +434,7 @@ public static partial class SpModListImport
             if (!response.IsSuccessStatusCode)
             {
                 var blocked = LooksLikeChallenge(body);
-                AppLog.Warn(Area, $"{url} - HTTP {(int)response.StatusCode}{(blocked ? " (challenge page)" : "")}");
+                AppLog.Warn(Area, $"{logged} - HTTP {(int)response.StatusCode}{(blocked ? " (challenge page)" : "")}");
 
                 return blocked
                     ? SpModListRead.Failed(SpModListFailure.Blocked, response.StatusCode)
@@ -440,13 +447,13 @@ public static partial class SpModListImport
         if (read.Page is { } page)
         {
             AppLog.Info(Area,
-                $"{url} - {page.Pass}: {page.Mods.Count()}/{page.ExpectedMods?.ToString() ?? "?"} mods, " +
+                $"{logged} - {page.Pass}: {page.Mods.Count()}/{page.ExpectedMods?.ToString() ?? "?"} mods, " +
                 $"{page.Addons.Count()}/{page.ExpectedAddons?.ToString() ?? "?"} addons, SPT {page.SptVersion ?? "none"}" +
                 (page.Notices.Count == 0 ? "" : $", notices: {string.Join(", ", page.Notices.Select(n => n.Kind).Distinct())}"));
         }
         else
         {
-            AppLog.Warn(Area, $"{url} - {read.Failure}");
+            AppLog.Warn(Area, $"{logged} - {read.Failure}");
         }
 
         return read;

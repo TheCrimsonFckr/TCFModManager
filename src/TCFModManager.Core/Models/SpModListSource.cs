@@ -12,9 +12,9 @@ public sealed class SpModListSource
     public required int ListId { get; init; }
 
     //
-    // The address the list was read from. Kept with its query string in this install's store,
-    // since a private list's share token lives there and a refresh needs it. ModListFile strips the
-    // query on export, so the token never travels with a shared file.
+    // The address the list was read from. Kept whole in this install's store, since a hidden list's
+    // share token is in it and a refresh needs it. ModListFile strips the token on export, so it
+    // never travels with a shared file.
     //
     public required string Url { get; init; }
 

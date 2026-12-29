@@ -183,14 +183,14 @@ public static class ModListFile
         }
 
         //
-        // A private sp-mod list's share token is in its address. It is this install's to use for a
-        // refresh, and no one else's, so the query string is dropped from the shared copy.
+        // A hidden sp-mod list's share token is in its address. It is this install's to use for a
+        // refresh, and no one else's, so it is dropped from the shared copy.
         //
         if (list.SpModSource is { } spMod
             && document[nameof(ModListDocument.List)]?[nameof(ModList.SpModSource)] is JsonObject source
             && Uri.TryCreate(spMod.Url, UriKind.Absolute, out var url))
         {
-            source[nameof(SpModListSource.Url)] = url.GetLeftPart(UriPartial.Path);
+            source[nameof(SpModListSource.Url)] = SpModListImport.WithoutShareToken(url);
         }
 
         return document.ToJsonString(Options);

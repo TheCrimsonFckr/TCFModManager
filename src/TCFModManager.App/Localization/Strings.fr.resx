@@ -6846,7 +6846,10 @@ Voir Dépendances et conflits.</value>
     <value>Impossible de joindre sp-mod ({0}).</value>
   </data>
   <data name="SpModImport_FailedNotFound" xml:space="preserve">
-    <value>sp-mod n'a pas de liste à cette adresse, ou elle est privée. Une liste privée peut être importée avec son lien de partage.</value>
+    <value>sp-mod n'a pas de liste à cette adresse.</value>
+  </data>
+  <data name="SpModImport_FailedNotPublic" xml:space="preserve">
+    <value>Cette liste n'est pas publique. Si elle est masquée, collez le dernier lien de partage donné par son propriétaire. Une liste privée ne peut pas être importée tant que son propriétaire ne l'a pas passée en « Hidden » ou « Public ».</value>
   </data>
   <data name="SpModImport_FailedStatusFormat" xml:space="preserve">
     <value>sp-mod a répondu par une erreur ({0}). Réessayez dans un instant.</value>
