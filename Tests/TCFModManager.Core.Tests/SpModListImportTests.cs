@@ -99,6 +99,26 @@ public class SpModListImportTests
     public void TheShareTokenComesOffAnAddress(string address, string expected) =>
         Assert.Equal(expected, SpModListImport.WithoutShareToken(new Uri(address)));
 
+    [Theory]
+    [InlineData("https://sp-mod.com/list/126308/addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    [InlineData("https://sp-mod.com/list/126308/addons?share_token=aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    [InlineData("https://sp-mod.com/list/126308/my addons/aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC")]
+    public void TheShareTokenComesOffEveryCopyInALogLine(string address)
+    {
+        var line = SpModListImport.WithoutShareToken(
+            $"could not open {address}: An error occurred trying to start process '{address}'.", address);
+
+        Assert.DoesNotContain("aB3dE6gH9jK2mN5pQ8rS1tU4vW7xY0zC", line);
+        Assert.Equal(2, line.Split("https://sp-mod.com/list/126308/").Length - 1);
+        Assert.EndsWith("'.", line);
+    }
+
+    [Theory]
+    [InlineData("https://www.youtube.com/watch?v=abc")]
+    [InlineData("https://sp-mod.com/mod/2706/orbit-20?tab=versions")]
+    public void AnAddressThatIsNotAListStaysWholeInALogLine(string address) =>
+        Assert.Equal($"could not open {address}: no", SpModListImport.WithoutShareToken($"could not open {address}: no", address));
+
     [Fact]
     public void TheListIdIsStableAndDistinctPerSpModList()
     {

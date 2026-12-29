@@ -31,7 +31,7 @@ public static partial class MarkupActions
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            AppLog.Warn("Links", $"could not open {url}: {ex.Message}");
+            AppLog.Warn("Links", SpModListImport.WithoutShareToken($"could not open {url}: {ex.Message}", url));
         }
     }
 

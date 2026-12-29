@@ -377,6 +377,11 @@ public static partial class SpModListImport
         return token.Success ? address.TrimEnd('/')[..^(token.Length + 1)] : address;
     }
 
+    public static string WithoutShareToken(string text, string address) =>
+        TryParseListUrl(address, out _, out var url)
+            ? text.Replace(address, WithoutShareToken(url), StringComparison.Ordinal)
+            : text;
+
     // RFC 4122 version 5 (SHA-1, name-based) over "sp-mod.com/list/<id>".
     //
     // The sp-mod page of a mod or addon. sp-mod needs some slug after the id and redirects any slug

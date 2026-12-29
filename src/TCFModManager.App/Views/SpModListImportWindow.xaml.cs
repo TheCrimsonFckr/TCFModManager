@@ -329,7 +329,7 @@ public partial class SpModListImportWindow : FluentWindow
         }
         catch (Exception ex)
         {
-            AppLog.Warn("SpModListImport", $"couldn't open {url}: {ex.Message}");
+            AppLog.Warn("SpModListImport", SpModListImport.WithoutShareToken($"couldn't open {url}: {ex.Message}", url));
         }
     }
 
