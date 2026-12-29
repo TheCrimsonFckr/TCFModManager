@@ -82,8 +82,6 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
 
     public bool ShowsSptText => !HasSptPills;
 
-    public bool HasSptAllPills => SptAllPills.Count > 1;
-
     // The release number of the version this card represents, e.g. "1.4.2".
     public string? DisplayReleaseVersion { get; private init; }
 
@@ -307,8 +305,7 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
 
             if (named.Count > 0)
             {
-                var more = SptReleases.Supported(constraints, releases)
-                    .Count(release => lines.Contains((release.Major, release.Minor))) - named.Count;
+                var more = SptReleases.Supported(constraints, releases).Count - named.Count;
 
                 var text = Text(format, string.Join(Strings.Common_ListSeparator, named));
                 return more > 0 ? string.Join(' ', text, Text(Strings.Browse_SptMoreFormat, more)) : text;
@@ -349,13 +346,15 @@ public sealed partial class ModCardViewModel : BrowseCardViewModel
         var supported = releases is { Count: > 0 } ? SptReleases.Supported([shown.SptVersionConstraint], releases) : [];
         if (supported.Count > 0)
         {
-            lines.Add(supported.Count == 1
-                ? Text(Strings.Browse_TooltipRunsOnSingleFormat, shown.Version, supported[0].Label)
+            var runs = SptReleases.Runs(supported, releases!);
+            lines.Add(runs is [var only] && only.Oldest != only.Newest
+                ? Text(Strings.Browse_TooltipRunsOnRangeFormat, shown.Version, only.Oldest.Label, only.Newest.Label)
                 : Text(
-                    Strings.Browse_TooltipRunsOnRangeFormat,
+                    Strings.Browse_TooltipRunsOnSingleFormat,
                     shown.Version,
-                    supported[^1].Label,
-                    supported[0].Label));
+                    string.Join(Strings.Common_ListSeparator, runs.Select(run => run.Oldest == run.Newest
+                        ? run.Oldest.Label
+                        : Text(Strings.Range_BetweenFormat, run.Oldest.Label, run.Newest.Label)))));
         }
         else
         {

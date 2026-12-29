@@ -153,6 +153,30 @@ public class SptReleasesTests
     }
 
     [Theory]
+    [InlineData("5.0.1 || 4.1.7", "4.1.7|5.0.1")]
+    [InlineData("4.1.*", "4.1.6-4.1.7")]
+    [InlineData("4.1.6", "4.1.6")]
+    [InlineData("~4.1.6 || ~5.0.0", "4.1.6-5.0.1")]
+    [InlineData("4.0.14 || ~4.1.7 || ~5.0.0", "4.0.14|4.1.7-5.0.1")]
+    [InlineData("~3.11.0", "")]
+    public void Runs_SplitsAtReleasesAModSkips(string constraint, string expected)
+    {
+        var releases = SptReleases.FromApi(
+        [
+            new SptVersion { Version = "5.0.1" },
+            new SptVersion { Version = "5.0.0" },
+            new SptVersion { Version = "4.1.7" },
+            new SptVersion { Version = "4.1.6" },
+            new SptVersion { Version = "4.0.14" },
+        ]);
+
+        var runs = SptReleases.Runs(SptReleases.Supported([constraint], releases), releases)
+            .Select(run => run.Oldest == run.Newest ? run.Oldest.Label : $"{run.Oldest.Label}-{run.Newest.Label}");
+
+        Assert.Equal(expected, string.Join("|", runs));
+    }
+
+    [Theory]
     [InlineData("5.0.0", "blue", "4.1.7", SptReleaseColour.Blue)]
     [InlineData("5.0.0", "blue", "5.0.0", SptReleaseColour.Blue)]
     [InlineData("5.0.0", "blue", null, SptReleaseColour.Blue)]

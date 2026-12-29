@@ -11,10 +11,17 @@
     <SolidColorBrush x:Key="SptPillBlue" Color="#1447E6" />
     <SolidColorBrush x:Key="SptPillRed" Color="#C42B1C" />
 
+    <Thickness x:Key="SptPillPadding">6,1</Thickness>
+    <Thickness x:Key="SptPillEdge">0</Thickness>
+    <Thickness x:Key="SptPillMargin">0,0,4,2</Thickness>
+
     <Style x:Key="SptPill" TargetType="Border">
-        <Setter Property="Padding" Value="6,1" />
-        <Setter Property="Margin" Value="0,0,4,2" />
+        <Setter Property="Padding" Value="{DynamicResource SptPillPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource SptPillMargin}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource SptPillEdge}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
         <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </Style>
@@ -32,12 +39,15 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="SptPillText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{DynamicResource CardChipFontSize}" />
+        <Setter Property="Foreground" Value="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}" />
+        <Setter Property="LineHeight" Value="Auto" />
+    </Style>
+
     <DataTemplate x:Key="SptPillItem">
         <Border Style="{StaticResource SptPillRelease}">
-            <TextBlock
-                FontSize="{DynamicResource CardChipFontSize}"
-                Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}"
-                Text="{Binding Text}" />
+            <TextBlock Style="{StaticResource SptPillText}" Text="{Binding Text}" />
         </Border>
     </DataTemplate>
 
@@ -45,30 +55,28 @@
         <WrapPanel />
     </ItemsPanelTemplate>
 
-    <DataTemplate x:Key="SptPillRow">
-        <WrapPanel Visibility="{Binding HasSptPills, Converter={StaticResource SptPillBoolToVis}}">
-            <WrapPanel.ToolTip>
-                <ToolTip MaxWidth="380">
-                    <StackPanel>
-                        <TextBlock
-                            Margin="0,0,0,4"
-                            FontWeight="SemiBold"
-                            Text="{loc:Str Browse_TooltipAllVersions}"
-                            Visibility="{Binding HasSptAllPills, Converter={StaticResource SptPillBoolToVis}}" />
-                        <ItemsControl
-                            Margin="0,0,0,6"
-                            ItemsSource="{Binding SptAllPills}"
-                            ItemsPanel="{StaticResource SptPillPanel}"
-                            ItemTemplate="{StaticResource SptPillItem}"
-                            Visibility="{Binding HasSptAllPills, Converter={StaticResource SptPillBoolToVis}}" />
-                        <TextBlock
-                            TextWrapping="Wrap"
-                            Text="{Binding SptVersionTooltip}"
-                            Visibility="{Binding SptVersionTooltip, Converter={StaticResource SptPillNullToCollapsed}}" />
-                    </StackPanel>
-                </ToolTip>
-            </WrapPanel.ToolTip>
+    <DataTemplate x:Key="SptPillHover">
+        <StackPanel>
+            <TextBlock
+                Margin="0,0,0,4"
+                FontWeight="SemiBold"
+                Text="{loc:Str Browse_TooltipAllVersions}"
+                Visibility="{Binding HasSptPills, Converter={StaticResource SptPillBoolToVis}}" />
+            <ItemsControl
+                Margin="0,0,0,6"
+                ItemsSource="{Binding SptAllPills}"
+                ItemsPanel="{StaticResource SptPillPanel}"
+                ItemTemplate="{StaticResource SptPillItem}"
+                Visibility="{Binding HasSptPills, Converter={StaticResource SptPillBoolToVis}}" />
+            <TextBlock
+                TextWrapping="Wrap"
+                Text="{Binding SptVersionTooltip}"
+                Visibility="{Binding SptVersionTooltip, Converter={StaticResource SptPillNullToCollapsed}}" />
+        </StackPanel>
+    </DataTemplate>
 
+    <DataTemplate x:Key="SptPillRow">
+        <WrapPanel>
             <ItemsControl
                 ItemsSource="{Binding SptLatestPills}"
                 ItemsPanel="{StaticResource SptPillPanel}"
@@ -76,10 +84,7 @@
             <Border
                 Style="{StaticResource SptPill}"
                 Visibility="{Binding SptMorePill, Converter={StaticResource SptPillNullToCollapsed}}">
-                <TextBlock
-                    FontSize="{DynamicResource CardChipFontSize}"
-                    Foreground="{Binding (TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Border}}}"
-                    Text="{Binding SptMorePill}" />
+                <TextBlock Style="{StaticResource SptPillText}" Text="{Binding SptMorePill}" />
             </Border>
         </WrapPanel>
     </DataTemplate>

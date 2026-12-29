@@ -124,6 +124,26 @@ public static class SptReleases
             .ToList();
     }
 
+    // The supported releases as unbroken stretches of the published list, oldest first.
+    public static List<(SptRelease Oldest, SptRelease Newest)> Runs(
+        IReadOnlyCollection<SptRelease> supported,
+        IReadOnlyList<SptRelease> releases)
+    {
+        var runs = new List<(SptRelease Oldest, SptRelease Newest)>();
+        var unbroken = false;
+
+        foreach (var release in releases.OrderBy(r => r.Value))
+        {
+            var runsOnIt = supported.Contains(release);
+            if (runsOnIt && unbroken) runs[^1] = (runs[^1].Oldest, release);
+            else if (runsOnIt) runs.Add((release, release));
+
+            unbroken = runsOnIt;
+        }
+
+        return runs;
+    }
+
     // 
     // Whether any constraint reaches a release at or above <see cref="Floor"/>. Used to keep
     // long-dead mods out of the catalog without needing the published release list, so it still

@@ -35,10 +35,7 @@ public sealed record SptPillSet(IReadOnlyList<SptPill> Latest, string? More, IRe
             .Select(release => Pill(release!.Value))
             .ToList();
 
-        var all = supported
-            .Where(release => lines.Contains((release.Major, release.Minor)))
-            .Select(Pill)
-            .ToList();
+        var all = supported.Select(Pill).ToList();
 
         var more = all.Count - latest.Count;
         return new SptPillSet(latest, more > 0 ? LocalizationService.Text(Strings.Browse_SptMoreFormat, more) : null, all);

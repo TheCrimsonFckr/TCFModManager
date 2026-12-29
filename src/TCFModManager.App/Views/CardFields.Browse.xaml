@@ -110,29 +110,47 @@
     </DataTemplate>
 
     <DataTemplate x:Key="CardField.Browse.SptVersion" DataType="{x:Type viewmodels:ModCardViewModel}">
-        <Grid>
+        <WrapPanel HorizontalAlignment="Left" Background="Transparent">
+            <WrapPanel.Resources>
+                <Thickness x:Key="SptPillPadding">4</Thickness>
+                <Thickness x:Key="SptPillEdge">1</Thickness>
+                <Thickness x:Key="SptPillMargin">0,4,6,0</Thickness>
+            </WrapPanel.Resources>
+            <WrapPanel.Style>
+                <Style TargetType="WrapPanel">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding SptVersionTooltip}" Value="{x:Null}">
+                            <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </WrapPanel.Style>
+            <WrapPanel.ToolTip>
+                <ToolTip MaxWidth="380" Content="{Binding}" ContentTemplate="{StaticResource SptPillHover}" />
+            </WrapPanel.ToolTip>
+
             <TextBlock
+                Margin="0,4,6,0"
+                VerticalAlignment="Center"
                 FontSize="{DynamicResource CardLineFontSize}"
                 TextTrimming="CharacterEllipsis"
-                ToolTip="{Binding SptVersionTooltip}"
                 Visibility="{Binding ShowsSptText, Converter={StaticResource BrowseCardBoolToVis}}">
                 <Run
                     Text="{Binding SptVersionDisplay, Mode=OneWay}"
                     Style="{StaticResource CompatibilityText}" />
-                <Run Text=" • " Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <Run Text="{Binding DisplayReleaseVersion, Mode=OneWay, StringFormat='v{0}'}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
             </TextBlock>
-
-            <WrapPanel Visibility="{Binding HasSptPills, Converter={StaticResource BrowseCardBoolToVis}}">
-                <ContentControl ContentTemplate="{StaticResource SptPillRow}" Content="{Binding}" />
+            <ContentControl
+                ContentTemplate="{StaticResource SptPillRow}"
+                Content="{Binding}"
+                Visibility="{Binding HasSptPills, Converter={StaticResource BrowseCardBoolToVis}}" />
+            <Border
+                Style="{StaticResource SptPill}"
+                Visibility="{Binding DisplayReleaseVersion, Converter={StaticResource BrowseCardNullToCollapsed}}">
                 <TextBlock
-                    Margin="2,0,0,2"
-                    VerticalAlignment="Center"
-                    FontSize="{DynamicResource CardLineFontSize}"
-                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource SptPillText}"
                     Text="{Binding DisplayReleaseVersion, Mode=OneWay, StringFormat='v{0}'}" />
-            </WrapPanel>
-        </Grid>
+            </Border>
+        </WrapPanel>
     </DataTemplate>
 
     <DataTemplate x:Key="CardField.Browse.AlternateNote" DataType="{x:Type viewmodels:ModCardViewModel}">

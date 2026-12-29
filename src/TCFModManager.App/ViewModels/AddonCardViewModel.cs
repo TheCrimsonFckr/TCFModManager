@@ -48,7 +48,7 @@ public sealed class AddonCardViewModel : BrowseCardViewModel
     public string? SptVersionDisplay => null;
     public string? SptVersionTooltip => null;
     public bool HasSptPills => false;
-    public bool ShowsSptText => true;
+    public bool ShowsSptText => false;
     public string? DisplayReleaseVersion => Row.Versions.FirstOrDefault()?.VersionText;
     public string? AlternateCompatibleVersionNote => null;
     public bool IsPinned => false;

@@ -209,8 +209,6 @@ public sealed partial class InstalledModCardViewModel : LocalizedViewModel
 
     public bool HasSptPills => SptLatestPills.Count > 0;
 
-    public bool HasSptAllPills => SptAllPills.Count > 1;
-
     public string? SptVersionTooltip => SptFitLine;
 
     public string? SptFitNote => RefusedBySptNote ?? SptNote ?? SptDismissedNote ?? (HasSptPills ? null : SptFitLine);

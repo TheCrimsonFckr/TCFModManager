@@ -164,7 +164,11 @@
             <ContentControl
                 ContentTemplate="{StaticResource SptPillRow}"
                 Content="{Binding}"
-                Visibility="{Binding HasSptPills, Converter={StaticResource CardBoolToVis}}" />
+                Visibility="{Binding HasSptPills, Converter={StaticResource CardBoolToVis}}">
+                <ContentControl.ToolTip>
+                    <ToolTip MaxWidth="380" Content="{Binding}" ContentTemplate="{StaticResource SptPillHover}" />
+                </ContentControl.ToolTip>
+            </ContentControl>
             <TextBlock
                 FontSize="{DynamicResource CardLineFontSize}"
                 TextWrapping="Wrap"
