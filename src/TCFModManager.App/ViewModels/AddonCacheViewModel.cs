@@ -17,7 +17,13 @@ public partial class AddonCacheViewModel : LocalizedViewModel
 {
     private readonly AddonCacheService _cacheService = new(AppServices.SpModApi);
     private readonly AddonCacheStore _store = new();
-    private Task<List<Addon>>? _loadTask;
+    private Task? _loadTask;
+
+    private readonly Lock _merging = new();
+    private readonly Lock _saving = new();
+
+    // The moment, by sp-mod's clock, up to which the reads so far have left nothing out.
+    private DateTimeOffset? _completeTo;
 
     // Addon ids grouped by the mod they attach to, rebuilt whenever AllAddons is replaced.
     private IReadOnlyDictionary<int, List<Addon>> _byParent = new Dictionary<int, List<Addon>>();
@@ -53,14 +59,42 @@ public partial class AddonCacheViewModel : LocalizedViewModel
 
     public Addon? ById(int addonId) => AllAddons.FirstOrDefault(a => a.Id == addonId);
 
-    // Forces a fresh live fetch, replacing both the in-memory set and the disk cache.
-    public async Task RefreshAsync(CancellationToken ct = default)
+    // Asks sp-mod for the addons that changed since the last read (OPEN-102 Q11), or for all of them when it isn't known when that was.
+    public async Task RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
-        var addons = await _cacheService.FetchAllAsync(null, ct);
-        Publish(addons);
-        _ = Task.Run(() => _store.Save(addons), CancellationToken.None);
-        _loadTask = Task.FromResult(addons);
+        if (AllAddons.Count > 0 && _completeTo is { } since)
+            Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), (held, read) => CatalogMerge.Changes(held, read.Listings));
+        else
+            Take(await _cacheService.FetchAllAsync(null, ct, waiting), CatalogMerge.Whole);
     }
+
+    private void Take(CatalogRead<Addon> read, Func<IReadOnlyList<Addon>, CatalogRead<Addon>, CatalogMerge.Result<Addon>> merge)
+    {
+        List<Addon> addons;
+        lock (_merging)
+        {
+            addons = merge(AllAddons, read).Listings;
+            Hold(addons);
+            _loadTask = Task.CompletedTask;
+            if (read.CompleteTo is { } to && (_completeTo is null || to > _completeTo)) _completeTo = to;
+        }
+
+        RaiseAddonsChanged();
+        Save();
+    }
+
+    // Off the UI thread, and always the addons as they are by then: two saves can run in either order.
+    private void Save() => _ = Task.Run(() =>
+    {
+        lock (_saving)
+        {
+            IReadOnlyList<Addon> addons;
+            DateTimeOffset? completeTo;
+            lock (_merging) (addons, completeTo) = (AllAddons, _completeTo);
+
+            _store.Save(addons, completeTo);
+        }
+    });
 
     //
     // Swaps in fresh listings for the installed addons, found by the update watcher (D3). Same
@@ -74,57 +108,45 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     {
         if (fresh.Count == 0 || AllAddons.Count == 0) return false;
 
-        var byId = fresh.GroupBy(a => a.Id).ToDictionary(g => g.Key, g => g.Last());
-        var replaced = 0;
+        lock (_merging)
+        {
+            var merged = CatalogMerge.Known(AllAddons, fresh);
+            if (merged.Replaced == 0) return false;
+            Hold(merged.Listings);
+        }
 
-        var patched = AllAddons
-            .Select(a =>
-            {
-                if (!byId.TryGetValue(a.Id, out var listing) || ReleasesOf(listing) == ReleasesOf(a)) return a;
-                replaced++;
-                return listing;
-            })
-            .ToList();
-
-        if (replaced == 0) return false;
-
-        Publish(patched);
-        _loadTask = Task.FromResult(patched);
-        _ = Task.Run(() => _store.Save(patched), CancellationToken.None);
+        RaiseAddonsChanged();
+        Save();
         return true;
     }
 
-    private static string ReleasesOf(Addon addon) =>
-        string.Join(',', (addon.Versions ?? []).Select(v => $"{v.Id}:{v.Version}"));
-
-    private async Task<List<Addon>> LoadAsync(CancellationToken ct)
+    private async Task LoadAsync(CancellationToken ct)
     {
         var cached = await Task.Run(_store.Load, ct);
         if (cached is not null)
         {
             AppLog.Debug("Addons", $"disk cache hit, {cached.Addons.Count} addons");
-            Publish(cached.Addons);
+            lock (_merging)
+            {
+                Hold(cached.Addons);
+                _completeTo = cached.CompleteTo;
+            }
+
+            RaiseAddonsChanged();
             _ = RefreshInBackgroundAsync(ct);
-            return cached.Addons;
+            return;
         }
 
         AppLog.Debug("Addons", "disk cache miss, starting live fetch");
-        var addons = await _cacheService.FetchAllAsync(null, ct);
-        Publish(addons);
-        _ = Task.Run(() => _store.Save(addons), CancellationToken.None);
-        return addons;
+        Take(await _cacheService.FetchAllAsync(null, ct), CatalogMerge.Whole);
     }
 
     private async Task RefreshInBackgroundAsync(CancellationToken ct)
     {
         try
         {
-            var fresh = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
-            Publish(fresh);
-            _loadTask = Task.FromResult(fresh);
-            _store.Save(fresh);
-
-            AppLog.Info("Addons", $"background refresh: {fresh.Count} addons");
+            Take(await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false), CatalogMerge.Whole);
+            AppLog.Info("Addons", $"background refresh: {AllAddons.Count} addons");
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -135,7 +157,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
         }
     }
 
-    private void Publish(List<Addon> addons)
+    private void Hold(List<Addon> addons)
     {
         AllAddons = addons;
         _byParent = addons
@@ -144,7 +166,10 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             .ToDictionary(
                 g => g.Key,
                 g => g.OrderByDescending(a => a.Downloads ?? 0).ToList());
+    }
 
+    private void RaiseAddonsChanged()
+    {
         if (AddonsChanged is null) return;
 
         // The background refresh raises this off the UI thread, and every subscriber redraws

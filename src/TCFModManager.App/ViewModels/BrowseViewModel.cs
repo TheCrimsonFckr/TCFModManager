@@ -246,7 +246,17 @@ public partial class BrowseViewModel : LocalizedViewModel
         if (IsStartingUp) StartupTimeline.Mark(point);
     }
 
-    /// <summary>Forces a fresh fetch of the whole sp-mod.com catalog, bypassing any cache, then re-applies the current filters.</summary>
+    private static readonly TimeSpan RefreshAsksAfter = TimeSpan.FromMinutes(1);
+
+    private long? _refreshedAt;
+
+    // What the status line says after the number of mods found, until the filters change.
+    private string? _refreshNote;
+
+    //
+    // Asks sp-mod for what's new and re-applies the current filters. sp-mod hands out a saved copy of
+    // its list, so asking again within a minute gives the same answer: that press only says how old it is.
+    //
     [RelayCommand]
     private async Task RefreshCacheAsync()
     {
@@ -254,12 +264,24 @@ public partial class BrowseViewModel : LocalizedViewModel
         IsBusy = true;
         try
         {
-            await AppServices.ModCache.RefreshAsync();
-            await AppServices.Addons.RefreshAsync();
+            string? problem = null;
+            if (_refreshedAt is { } at && TimeProvider.System.GetElapsedTime(at) is var since && since < RefreshAsksAfter)
+                AppLog.Info("Browse", $"refresh: sp-mod asked {since.TotalSeconds:F0}s ago, not asking again");
+            else
+            {
+                StatusMessage = Strings.Browse_AskingSpMod;
+                problem = await SpModTraffic.AskAnywayAsync(AskWhatsNewAsync);
+                _refreshedAt = problem is null ? TimeProvider.System.GetTimestamp() : null;
+            }
+
             await RefreshInstalledIndexAsync();
             AppLog.Debug("Browse", "RefreshCacheAsync: ModCache refreshed, applying filter");
             ApplyFilter();
             HasLoadedResults = true;
+
+            var from = AppServices.ModCache.ListFrom is { } time ? Text(Strings.Browse_ListFromFormat, time) : null;
+            _refreshNote = string.Join(Strings.Common_SentenceSeparator, new[] { from, problem }.OfType<string>());
+            AddRefreshNote();
         }
         catch (SpModApiException ex)
         {
@@ -282,5 +304,34 @@ public partial class BrowseViewModel : LocalizedViewModel
             IsBusy = false;
             AppLog.Debug("Browse", "RefreshCacheAsync: end");
         }
+    }
+
+    // The catalog, the addons, then the installed mods. Returns what went wrong after the catalog was
+    // read, which leaves what it brought standing; a catalog that can't be read throws.
+    private async Task<string?> AskWhatsNewAsync()
+    {
+        var waiting = new Progress<TimeSpan>(wait => StatusMessage = DownloadProblems.SpModWait(wait));
+        var changed = await AppServices.ModCache.RefreshAsync(waiting);
+
+        try
+        {
+            await AppServices.Addons.RefreshAsync(waiting);
+        }
+        catch (Exception ex) when (ex is SpModApiException or HttpRequestException or OperationCanceledException)
+        {
+            AppLog.Warn("Browse", $"refresh: the addons couldn't be read: {ex.Message}");
+            if (changed) AppServices.ModCache.RaiseCatalogChanged();
+            return ex is OperationCanceledException ? Strings.Browse_TimedOutRefreshing : ApiProblems.Describe(ex);
+        }
+
+        var check = await AppServices.UpdateWatcher.CheckAfterRefreshAsync(changed);
+        if (changed && check.Result != UpdateCheckResult.Checked) AppServices.ModCache.RaiseCatalogChanged();
+        return check.Result == UpdateCheckResult.RateLimited ? UpdateCheckWording.Describe(check) : null;
+    }
+
+    private void AddRefreshNote()
+    {
+        if (!string.IsNullOrEmpty(_refreshNote))
+            StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, _refreshNote);
     }
 }

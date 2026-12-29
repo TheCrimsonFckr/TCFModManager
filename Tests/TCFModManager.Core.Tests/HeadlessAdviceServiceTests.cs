@@ -180,7 +180,7 @@ public class HeadlessAdviceServiceTests
                     {
                         Content = new StringContent("{\"success\":false,\"code\":\"RATE_LIMITED\",\"message\":\"slow down\"}", Encoding.UTF8, "application/json"),
                     };
-                    limited.Headers.Add("Retry-After", "0");
+                    limited.Headers.Add("Retry-After", "1");
                     return limited;
                 }
 

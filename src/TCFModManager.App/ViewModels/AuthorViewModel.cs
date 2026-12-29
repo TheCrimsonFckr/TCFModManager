@@ -124,7 +124,7 @@ public sealed partial class AuthorViewModel : LocalizedViewModel
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
         {
             AppLog.Warn("Authors", $"couldn't load the catalog for author {authorId}: {ex.Message}");
-            StatusMessage = Strings.Author_CatalogFailed;
+            StatusMessage = ApiProblems.Paused ?? Strings.Author_CatalogFailed;
         }
 
         if (AuthorId != authorId) return;

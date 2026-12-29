@@ -85,7 +85,8 @@ internal sealed class UpdateWatcher
     // now" (§8a, step 5). Counts exactly like a timer tick: a baseline check announces nothing, and
     // what it announces isn't announced again. The timer keeps its own schedule.
     //
-    public Task<UpdateCheckOutcome> CheckNowAsync() => CheckAsync(_loop?.Token ?? CancellationToken.None);
+    public Task<UpdateCheckOutcome> CheckNowAsync() =>
+        SpModTraffic.AskAnywayAsync(() => CheckAsync(_loop?.Token ?? CancellationToken.None));
 
     public static readonly TimeSpan RescanReadsAfter = TimeSpan.FromMinutes(1);
 
@@ -109,9 +110,16 @@ internal sealed class UpdateWatcher
         AppLog.Info("Updates", lastRead is null
             ? "rescan: catalog never read this session, asking sp-mod about installed mods"
             : $"rescan: sp-mod last asked {(int)(DateTimeOffset.UtcNow - lastRead.Value).TotalSeconds}s ago, asking about installed mods");
-        var outcome = await CheckAsync(ct, announce: false);
+        var outcome = await SpModTraffic.AskAnywayAsync(() => CheckAsync(ct, announce: false));
         return outcome.Result == UpdateCheckResult.Checked;
     }
+
+    //
+    // The installed mods' half of Browse's Refresh, straight after the catalog and the addons were
+    // read. catalogChanged: that brought something new, which the pages are told of here.
+    //
+    public Task<UpdateCheckOutcome> CheckAfterRefreshAsync(bool catalogChanged) =>
+        CheckAsync(CancellationToken.None, announce: false, refreshed: catalogChanged);
 
     private async Task RunAsync(TimeSpan interval, CancellationToken ct)
     {
@@ -128,7 +136,7 @@ internal sealed class UpdateWatcher
         }
     }
 
-    private async Task<UpdateCheckOutcome> CheckAsync(CancellationToken ct, bool announce = true)
+    private async Task<UpdateCheckOutcome> CheckAsync(CancellationToken ct, bool announce = true, bool? refreshed = null)
     {
         // A tick that lands while the previous check is still going is skipped, not queued (§5).
         if (_checking) return new UpdateCheckOutcome(UpdateCheckResult.AlreadyChecking);
@@ -136,7 +144,7 @@ internal sealed class UpdateWatcher
 
         try
         {
-            return await CheckCoreAsync(ct, announce);
+            return await CheckCoreAsync(ct, announce, refreshed);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -166,7 +174,7 @@ internal sealed class UpdateWatcher
         }
     }
 
-    private async Task<UpdateCheckOutcome> CheckCoreAsync(CancellationToken ct, bool announce)
+    private async Task<UpdateCheckOutcome> CheckCoreAsync(CancellationToken ct, bool announce, bool? refreshed)
     {
         var installPath = AppServices.SptEnvironment.InstallPath;
         var sptVersion = AppServices.SptEnvironment.InstalledVersion;
@@ -219,12 +227,12 @@ internal sealed class UpdateWatcher
 
         var patched = false;
         if (refetch.Count > 0) patched |= AppServices.ModCache.Patch(await _checker.FetchModsAsync(refetch, ct));
-        if (addonIds.Count > 0) patched |= AppServices.Addons.Patch(await _checker.FetchAddonsAsync(addonIds, ct));
+        if (addonIds.Count > 0 && refreshed is null) patched |= AppServices.Addons.Patch(await _checker.FetchAddonsAsync(addonIds, ct));
 
         if (!announce)
         {
             AppLog.Info("Updates", $"rescan check: {mods.Count} mods and {addonIds.Count} addons, {answer?.Updated.Count ?? 0} moved on sp-mod, {(patched ? "catalog patched" : "nothing new")}");
-            if (patched || heldChanged) UpdatesFound?.Invoke(this, EventArgs.Empty);
+            if (patched || heldChanged || refreshed == true) UpdatesFound?.Invoke(this, EventArgs.Empty);
             return new UpdateCheckOutcome(UpdateCheckResult.Checked);
         }
 

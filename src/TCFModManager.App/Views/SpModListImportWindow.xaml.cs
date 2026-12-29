@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Behaviors;
 using TCFModManager.App.Localization;
+using TCFModManager.App.Services;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
 using TCFModManager.Core.SpModApi;
@@ -537,7 +538,7 @@ public partial class SpModListImportWindow : FluentWindow
         {
             lines.Add(deps.Failure == SpModResolveFailure.UnknownSptVersion
                 ? Text(Strings.SpModImport_DependenciesUnknownSptFormat, deps.SptVersion)
-                : Text(Strings.SpModImport_DependenciesFailedFormat, deps.Detail));
+                : ApiProblems.Paused ?? Text(Strings.SpModImport_DependenciesFailedFormat, deps.Detail));
         }
 
         return string.Join(Environment.NewLine, lines);
@@ -562,7 +563,7 @@ public partial class SpModListImportWindow : FluentWindow
 
         if (review.Retarget is { Succeeded: false } failed)
         {
-            message += Environment.NewLine + Text(Strings.SpModImport_RetargetFailedFormat, install, failed.Detail);
+            message += Environment.NewLine + (ApiProblems.Paused ?? Text(Strings.SpModImport_RetargetFailedFormat, install, failed.Detail));
             SptBar.Severity = InfoBarSeverity.Warning;
         }
         else

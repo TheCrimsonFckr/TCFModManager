@@ -215,6 +215,12 @@ public sealed partial class StartupViewModel : LocalizedViewModel
             return;
         }
 
+        if (cache.IsLoading && e.PropertyName == nameof(ModCacheViewModel.WaitingFor) && cache.WaitingFor is { } wait)
+        {
+            catalog.ShowFact(() => DownloadProblems.SpModWait(wait));
+            return;
+        }
+
         if (!cache.IsLoading || e.PropertyName is not (nameof(ModCacheViewModel.LoadedCount) or nameof(ModCacheViewModel.TotalCount))) return;
 
         var loaded = cache.LoadedCount;

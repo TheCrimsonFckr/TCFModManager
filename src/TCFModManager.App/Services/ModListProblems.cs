@@ -45,7 +45,7 @@ public static class ModListProblems
         ModListUnavailableReason.NoVersionForSpt => Text(Strings.ModList_ReasonNoVersionForSptFormat, unavailable.Version),
         ModListUnavailableReason.NoVersionForParent => Text(Strings.ModList_ReasonNoVersionForParentFormat, unavailable.Version),
         ModListUnavailableReason.VersionGone => Text(Strings.ModList_ReasonVersionGoneFormat, unavailable.Version),
-        ModListUnavailableReason.SpModFailed => Text(Strings.ModList_ReasonApiFailedFormat, unavailable.Detail),
+        ModListUnavailableReason.SpModFailed => ApiProblems.Paused ?? Text(Strings.ModList_ReasonApiFailedFormat, unavailable.Detail),
         _ => Strings.ModList_ReasonNoListing,
     };
 

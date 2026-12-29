@@ -97,6 +97,12 @@ public sealed partial class StartupStepViewModel(StartupStep step, bool runsInBa
         OnPropertyChanged(nameof(HasProgress));
     }
 
+    public void ShowFact(Func<string?> fact)
+    {
+        _fact = fact;
+        OnPropertyChanged(nameof(Fact));
+    }
+
     public void ShowProgress(int done, int total, Func<string?> fact)
     {
         _fact = fact;

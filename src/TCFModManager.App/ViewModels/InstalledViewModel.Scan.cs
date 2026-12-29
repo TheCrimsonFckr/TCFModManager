@@ -444,6 +444,7 @@ public partial class InstalledViewModel
 
             var again = asked <= SpModRateLimit.MaxRetries ? check.Wait : null;
             _checks[which] = !check.Failed ? CheckState.Answered : again is null ? CheckState.Failed : CheckState.Waiting;
+            if (check.Failed) _checksPausedUntil = check.PausedUntil;
             OnPropertyChanged(nameof(ChecksNotice));
 
             if (again is not { } wait) return;
@@ -457,9 +458,12 @@ public partial class InstalledViewModel
     // What sp-mod holds back, and the dependencies it lists.
     private readonly CheckState[] _checks = new CheckState[2];
 
+    private DateTimeOffset? _checksPausedUntil;
+
     // Says that sp-mod hasn't answered one of those; null while both are answered.
     public string? ChecksNotice =>
-        _checks.Contains(CheckState.Waiting) ? Strings.Installed_ChecksWaiting
+        _checks.Contains(CheckState.Waiting)
+            ? _checksPausedUntil is { } until ? Text(Strings.Installed_ChecksPausedFormat, ApiProblems.Clock(until)) : Strings.Installed_ChecksWaiting
         : _checks.Contains(CheckState.Failed) ? Strings.Installed_ChecksFailed
         : null;
 

@@ -193,7 +193,7 @@ public partial class BrowseViewModel
 
         var chosenVersion = chosen.Version;
         AppServices.DownloadQueue.Enqueue(
-            InstallTarget.For(mod), chosenVersion, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), chosenVersion),
+            InstallTarget.For(mod), chosenVersion, installPath, (waiting, ct) => _spModApi.FindModVersionAsync(mod.Id.ToString(), chosenVersion, ct, waiting),
             downloadOnly: downloadOnly,
             attended: true);
         StatusMessage = Text(Strings.Browse_QueuedFormat, mod.Name, chosenVersion);
@@ -236,7 +236,7 @@ public partial class BrowseViewModel
         }
         catch (SpModApiException ex)
         {
-            StatusMessage = Text(Strings.Browse_DetailsFailedFormat, mod.Name, ex.Message);
+            StatusMessage = Text(Strings.Browse_DetailsFailedFormat, mod.Name, ex is SpModApiRateLimitedException ? ApiProblems.Describe(ex) : ex.Message);
         }
         catch (HttpRequestException ex)
         {

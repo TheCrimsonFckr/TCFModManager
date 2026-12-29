@@ -403,13 +403,13 @@ public sealed class ModListService
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
         {
             AppLog.Warn("ModLists", $"dependency check for '{list.Name}' failed: {ex.Message}");
-            return ModListDependencyCheck.Failed(Strings.ModLists_DepsUnreachable);
+            return ModListDependencyCheck.Failed(ApiProblems.AndPaused(Strings.ModLists_DepsUnreachable));
         }
 
         if (!answer.Succeeded)
         {
             AppLog.Warn("ModLists", $"dependency check for '{list.Name}' failed: {answer.Failure} {answer.Detail}");
-            return ModListDependencyCheck.Failed(Strings.ModLists_DepsUnreachable);
+            return ModListDependencyCheck.Failed(ApiProblems.AndPaused(Strings.ModLists_DepsUnreachable));
         }
 
         if (list.Origin == ModListOrigin.Server && answer.Missing.Count > 0)
@@ -687,7 +687,7 @@ public sealed class ModListService
                 download.Target,
                 version.Version ?? download.Action.TargetVersion ?? "latest",
                 installPath,
-                () => Task.FromResult<ModVersion?>(version),
+                (_, _) => Task.FromResult<ModVersion?>(version),
                 version.ContentLength,
                 mode);
 
@@ -816,7 +816,7 @@ public sealed class ModListService
         InstallTarget target,
         string versionLabel,
         string installPath,
-        Func<Task<ModVersion?>> resolveVersion,
+        VersionLookup resolveVersion,
         long? totalBytes,
         ModListDownloadMode mode)
     {

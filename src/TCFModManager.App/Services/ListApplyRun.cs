@@ -155,7 +155,7 @@ internal static class ListApplyRun
 
     private static string CheckStatus(ModListCheckProgress progress, string shown) =>
         progress.Wait is { } wait
-            ? Text(Strings.ModLists_SpModWaitFormat, Text(Strings.Downloads_TimeSecondsFormat, Math.Ceiling(wait.TotalSeconds)))
+            ? DownloadProblems.SpModWait(wait)
             : progress.Done < progress.Total
                 ? Text(Strings.ModLists_CheckingVersionsFormat, progress.Done, progress.Total)
                 : shown;

@@ -19,6 +19,10 @@ public sealed class AddonCacheStore
     {
         public int SchemaVersion { get; set; }
         public DateTimeOffset FetchedAt { get; set; }
+
+        // The moment, by sp-mod's clock, up to which its reads have left nothing out.
+        public DateTimeOffset? CompleteTo { get; set; }
+
         public List<Addon> Addons { get; set; } = [];
     }
 
@@ -30,7 +34,7 @@ public sealed class AddonCacheStore
         return data;
     }
 
-    public void Save(IReadOnlyList<Addon> addons)
+    public void Save(IReadOnlyList<Addon> addons, DateTimeOffset? completeTo = null)
     {
         try
         {
@@ -38,6 +42,7 @@ public sealed class AddonCacheStore
             {
                 SchemaVersion = SchemaVersion,
                 FetchedAt = DateTimeOffset.UtcNow,
+                CompleteTo = completeTo,
                 Addons = addons.ToList(),
             };
 

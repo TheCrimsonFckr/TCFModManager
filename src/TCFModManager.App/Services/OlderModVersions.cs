@@ -102,6 +102,12 @@ public sealed class OlderModVersions
                 if (fitting.Count > 0) found++;
                 if (asked % SaveEvery == 0) await SaveAsync(spt);
             }
+            catch (SpModApiRateLimitedException ex) when (SpModRateLimit.WaitFor(ex) is null)
+            {
+                _waiting.Enqueue(mod);
+                AppLog.Info("Catalog", $"older releases: {_waiting.Count} left to ask once sp-mod takes requests again ({ex.Message})");
+                await SaveAsync(spt);
+            }
             catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)
             {
                 AppLog.Warn("Catalog", $"couldn't ask for older releases of {mod.Name}: {ex.Message}");

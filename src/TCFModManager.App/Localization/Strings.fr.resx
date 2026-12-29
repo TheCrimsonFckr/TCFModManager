@@ -148,6 +148,9 @@
   <data name="Api_RateLimitedFormat" xml:space="preserve">
     <value>Limite de requêtes atteinte sur sp-mod.com - réessayez dans {0:N0} s.</value>
   </data>
+  <data name="Api_PausedUntilFormat" xml:space="preserve">
+    <value>sp-mod a suspendu les requêtes de votre connexion jusqu'à {0}.</value>
+  </data>
   <data name="Api_UnreachableFormat" xml:space="preserve">
     <value>Impossible de joindre sp-mod.com : {0}</value>
   </data>
@@ -258,9 +261,6 @@
   </data>
   <data name="AppUpdate_PublishedFormat" xml:space="preserve">
     <value>Publié le {0:d MMMM yyyy}</value>
-  </data>
-  <data name="AppUpdate_RateLimited" xml:space="preserve">
-    <value>sp-mod.com limite les requêtes en ce moment. Réessayez dans une minute.</value>
   </data>
   <data name="AppUpdate_ReleaseMissingExeFormat" xml:space="preserve">
     <value>La version {0} ne contient pas {1} là où cette application l'attend. Téléchargez-la depuis la page du mod et copiez-la à la main à la place.</value>
@@ -393,6 +393,15 @@
   </data>
   <data name="Browse_RefreshCache" xml:space="preserve">
     <value>Actualiser le cache</value>
+  </data>
+  <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
+    <value>Récupère les nouveautés de sp-mod. Une mise à jour peut mettre 15 minutes ou plus à apparaître ici après sa publication.</value>
+  </data>
+  <data name="Browse_ListFromFormat" xml:space="preserve">
+    <value>La liste de sp-mod date de {0}. Les mises à jour plus récentes peuvent mettre 15 minutes ou plus à apparaître.</value>
+  </data>
+  <data name="Browse_AskingSpMod" xml:space="preserve">
+    <value>Recherche des nouveautés sur sp-mod...</value>
   </data>
   <data name="Browse_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Ouvre cette page avec les filtres, le tri et le nombre par page tels qu'ils sont réglés en ce moment, cases de version SPT comprises. Le champ de recherche n'est pas inclus. Les Options permettent de le réinitialiser.</value>
@@ -1958,6 +1967,9 @@ Voir Dépendances et conflits.</value>
   </data>
   <data name="Installed_ChecksWaiting" xml:space="preserve">
     <value>sp-mod est occupé : les mises à jour retenues et les dépendances ne sont pas encore vérifiées. L'application va réessayer.</value>
+  </data>
+  <data name="Installed_ChecksPausedFormat" xml:space="preserve">
+    <value>sp-mod a suspendu les requêtes de votre connexion jusqu'à {0}. Les mises à jour retenues et les dépendances seront vérifiées ensuite.</value>
   </data>
   <data name="Installed_ChecksFailed" xml:space="preserve">
     <value>Impossible de vérifier les mises à jour retenues et les dépendances auprès de sp-mod. Cliquez sur « Réanalyser » pour réessayer.</value>

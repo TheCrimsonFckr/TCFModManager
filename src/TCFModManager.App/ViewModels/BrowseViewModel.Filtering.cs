@@ -132,6 +132,9 @@ public partial class BrowseViewModel
                 StatusMessage,
                 Strings.Browse_DependencyNote);
         }
+
+        if (keepPlace) AddRefreshNote();
+        else _refreshNote = null;
     }
 
     /// <summary>True if any of the mod's cached versions actually runs on one of the selected SPT

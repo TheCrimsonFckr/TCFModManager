@@ -419,7 +419,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
                     ? Strings.Dependencies_AllSatisfied(Trees.Count)
                     : Strings.Dependencies_Attention(Trees.Count, Trees.Count, attention);
             if (heldBack.Failed)
-                StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, Strings.Dependencies_VersionsUnchecked);
+                StatusMessage = string.Join(Strings.Common_SentenceSeparator, StatusMessage, ApiProblems.AndPaused(Strings.Dependencies_VersionsUnchecked));
         }
         catch (SpModApiRateLimitedException ex)
         {
@@ -538,7 +538,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
         }
 
         AppServices.DownloadQueue.Enqueue(
-            InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
+            InstallTarget.For(mod), version, installPath, (waiting, ct) => _spModApi.FindModVersionAsync(mod.Id.ToString(), version, ct, waiting),
             downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false),
             attended: true);
 
@@ -590,7 +590,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
         }
 
         AppServices.DownloadQueue.Enqueue(
-            InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
+            InstallTarget.For(mod), version, installPath, (waiting, ct) => _spModApi.FindModVersionAsync(mod.Id.ToString(), version, ct, waiting),
             downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(false),
             attended: true);
 
@@ -714,7 +714,7 @@ public partial class DependenciesViewModel : LocalizedViewModel
 
         // checkDependencies stays on: a dependency can have dependencies of its own.
         AppServices.DownloadQueue.Enqueue(
-            InstallTarget.For(mod), version, installPath, () => _spModApi.FindModVersionAsync(mod.Id.ToString(), version),
+            InstallTarget.For(mod), version, installPath, (waiting, ct) => _spModApi.FindModVersionAsync(mod.Id.ToString(), version, ct, waiting),
             downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate),
             attended: true);
 

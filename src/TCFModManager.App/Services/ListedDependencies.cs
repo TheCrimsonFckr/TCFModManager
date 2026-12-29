@@ -86,7 +86,7 @@ public sealed class ListedDependencies
                 catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
                 {
                     AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists for {batch.Length} mod(s): {ex.Message}");
-                    check = new SpModCheck(true, ex is SpModApiRateLimitedException rate ? SpModRateLimit.WaitFor(rate) : null);
+                    check = SpModCheck.FailedWith(ex);
                     break;
                 }
 
@@ -124,7 +124,7 @@ public sealed class ListedDependencies
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or SpModApiException)
         {
             AppLog.Warn("Dependencies", $"couldn't read sp-mod's dependency lists: {ex.Message}");
-            return (false, new SpModCheck(true, null));
+            return (false, SpModCheck.FailedWith(ex));
         }
         finally
         {

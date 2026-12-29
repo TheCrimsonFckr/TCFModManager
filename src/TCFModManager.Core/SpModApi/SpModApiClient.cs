@@ -55,11 +55,12 @@ public sealed class SpModApiClient : IDisposable
     public Task<PagedResult<ModVersion>> GetModVersionsAsync(string modId, ModVersionsQuery? query = null, CancellationToken ct = default) =>
         GetPagedAsync<ModVersion>($"/api/v0/mod/{Uri.EscapeDataString(modId)}/versions", query, ct);
 
-    public async Task<ModVersion?> FindModVersionAsync(string modId, string version, CancellationToken ct = default)
+    public async Task<ModVersion?> FindModVersionAsync(
+        string modId, string version, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null)
     {
         var page = await SpModRateLimit.RetryingAsync(
             () => GetModVersionsAsync(modId, new ModVersionsQuery { FilterVersion = version, PerPage = 5 }, ct),
-            "FindModVersion", ct).ConfigureAwait(false);
+            "FindModVersion", ct, waiting, Traffic.Clock).ConfigureAwait(false);
 
         return page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.Ordinal))
                ?? page.Data.FirstOrDefault(v => string.Equals(v.Version, version, StringComparison.OrdinalIgnoreCase))
@@ -140,14 +141,16 @@ public sealed class SpModApiClient : IDisposable
 
     private async Task<PagedResult<T>> GetPagedAsync<T>(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
-        var json = await SendAsync(path, query, ct).ConfigureAwait(false);
-        return JsonSerializer.Deserialize<PagedResult<T>>(json, SpModJson.Options)
-               ?? new PagedResult<T>();
+        var (json, copy) = await SendAsync(path, query, ct).ConfigureAwait(false);
+        var page = JsonSerializer.Deserialize<PagedResult<T>>(json, SpModJson.Options)
+                   ?? new PagedResult<T>();
+        page.Copy = copy;
+        return page;
     }
 
     private async Task<T?> GetSingleAsync<T>(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
-        var json = await SendAsync(path, query, ct).ConfigureAwait(false);
+        var (json, _) = await SendAsync(path, query, ct).ConfigureAwait(false);
         var envelope = JsonSerializer.Deserialize<ApiResponse<T>>(json, SpModJson.Options);
         return envelope is null ? default : envelope.Data;
     }
@@ -158,16 +161,16 @@ public sealed class SpModApiClient : IDisposable
         return data ?? throw NoData(path);
     }
 
-    private Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
+    private Task<(string Body, SpModCopy? Copy)> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
         Traffic.TrackAsync(() => SendNowAsync(path, query, ct));
 
-    private async Task<string> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
+    private async Task<(string Body, SpModCopy? Copy)> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
         var url = BuildUrl(path, query);
         using var response = await _http.GetAsync(url, ct).ConfigureAwait(false);
         var body = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
 
-        if (response.IsSuccessStatusCode) return body;
+        if (response.IsSuccessStatusCode) return (body, SpModCopy.Of(response));
 
         string? code = null;
         string? message = null;
@@ -185,17 +188,22 @@ public sealed class SpModApiClient : IDisposable
             // Not a well-formed error envelope; the status is all there is.
         }
 
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            var now = Traffic.Clock.GetUtcNow();
+            TimeSpan? retryAfter = response.Headers.RetryAfter?.Delta
+                ?? (response.Headers.RetryAfter?.Date is { } date ? date - (response.Headers.Date ?? now) : null);
+            AppLog.Warn("SpModApi", SpModRateLimit.LogLine(path, response));
+            throw new SpModApiRateLimitedException(code, message ?? StatusText(response.StatusCode), retryAfter)
+            {
+                Until = now + SpModRateLimit.PauseFor(retryAfter),
+            };
+        }
+
         if (message is null)
         {
             message = StatusText(response.StatusCode);
             AppLog.Warn("SpModApi", $"{url} failed: {message}");
-        }
-
-        if (response.StatusCode == HttpStatusCode.TooManyRequests)
-        {
-            TimeSpan? retryAfter = response.Headers.RetryAfter?.Delta
-                ?? (response.Headers.RetryAfter?.Date is { } date ? date - DateTimeOffset.UtcNow : null);
-            throw new SpModApiRateLimitedException(code, message, retryAfter);
         }
 
         throw new SpModApiException(response.StatusCode, code, message);

@@ -148,6 +148,9 @@
   <data name="Api_RateLimitedFormat" xml:space="preserve">
     <value>Von sp-mod.com ausgebremst - versuch es in {0:N0}s erneut.</value>
   </data>
+  <data name="Api_PausedUntilFormat" xml:space="preserve">
+    <value>sp-mod nimmt bis {0} keine Anfragen von deiner Verbindung an.</value>
+  </data>
   <data name="Api_UnreachableFormat" xml:space="preserve">
     <value>sp-mod.com nicht erreichbar: {0}</value>
   </data>
@@ -258,9 +261,6 @@
   </data>
   <data name="AppUpdate_PublishedFormat" xml:space="preserve">
     <value>Veröffentlicht am {0:d. MMMM yyyy}</value>
-  </data>
-  <data name="AppUpdate_RateLimited" xml:space="preserve">
-    <value>sp-mod.com drosselt gerade die Anfragen. Versuch es in einer Minute erneut.</value>
   </data>
   <data name="AppUpdate_ReleaseMissingExeFormat" xml:space="preserve">
     <value>Das Release {0} enthält {1} nicht an der Stelle, an der diese App es erwartet. Lade es von der Mod-Seite herunter und kopiere es stattdessen von Hand hinüber.</value>
@@ -393,6 +393,15 @@
   </data>
   <data name="Browse_RefreshCache" xml:space="preserve">
     <value>Cache neu laden</value>
+  </data>
+  <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
+    <value>Holt Neues von sp-mod. Ein Update kann nach der Veröffentlichung 15 Minuten oder länger brauchen, bis es hier erscheint.</value>
+  </data>
+  <data name="Browse_ListFromFormat" xml:space="preserve">
+    <value>Die Liste von sp-mod ist von {0}. Neuere Updates können 15 Minuten oder länger brauchen, bis sie hier erscheinen.</value>
+  </data>
+  <data name="Browse_AskingSpMod" xml:space="preserve">
+    <value>sp-mod wird nach Neuem gefragt...</value>
   </data>
   <data name="Browse_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Öffnet diese Seite mit den Filtern, der Sortierung und der Anzahl pro Seite, die gerade eingestellt sind, samt der SPT-Versionshaken. Das Suchfeld gehört nicht dazu. Unter Optionen lässt sich das wieder zurücksetzen.</value>
@@ -1958,6 +1967,9 @@ Siehe Abhängigkeiten und Konflikte.</value>
   </data>
   <data name="Installed_ChecksWaiting" xml:space="preserve">
     <value>sp-mod ist ausgelastet, daher sind zurückgehaltene Updates und Abhängigkeiten noch nicht geprüft. Die App versucht es erneut.</value>
+  </data>
+  <data name="Installed_ChecksPausedFormat" xml:space="preserve">
+    <value>sp-mod nimmt bis {0} keine Anfragen von deiner Verbindung an. Zurückgehaltene Updates und Abhängigkeiten werden danach geprüft.</value>
   </data>
   <data name="Installed_ChecksFailed" xml:space="preserve">
     <value>Zurückgehaltene Updates und Abhängigkeiten konnten nicht bei sp-mod geprüft werden. Drücke „Neu einlesen“, um es erneut zu versuchen.</value>

@@ -43,6 +43,9 @@ internal static class Strings
     internal static string Dependencies_Empty => LocalizationService.Get("Dependencies_Empty");
     internal static string Browse_SaveAsDefaultToolTip => LocalizationService.Get("Browse_SaveAsDefaultToolTip");
     internal static string Browse_RefreshCache => LocalizationService.Get("Browse_RefreshCache");
+    internal static string Browse_RefreshCacheToolTip => LocalizationService.Get("Browse_RefreshCacheToolTip");
+    internal static string Browse_ListFromFormat => LocalizationService.Get("Browse_ListFromFormat");
+    internal static string Browse_AskingSpMod => LocalizationService.Get("Browse_AskingSpMod");
     internal static string Browse_SptVersionFilterToolTip => LocalizationService.Get("Browse_SptVersionFilterToolTip");
     internal static string Browse_SptVersionItemFormat => LocalizationService.Get("Browse_SptVersionItemFormat");
     internal static string Browse_CategoryFilterToolTip => LocalizationService.Get("Browse_CategoryFilterToolTip");
@@ -509,6 +512,7 @@ internal static class Strings
     internal static string ModListFile_TypeName => LocalizationService.Get("ModListFile_TypeName");
     internal static string ModListFile_AllFiles => LocalizationService.Get("ModListFile_AllFiles");
     internal static string Api_RateLimitedFormat => LocalizationService.Get("Api_RateLimitedFormat");
+    internal static string Api_PausedUntilFormat => LocalizationService.Get("Api_PausedUntilFormat");
     internal static string Api_ErrorFormat => LocalizationService.Get("Api_ErrorFormat");
     internal static string Api_NetworkErrorFormat => LocalizationService.Get("Api_NetworkErrorFormat");
     internal static string Api_UnreachableFormat => LocalizationService.Get("Api_UnreachableFormat");
@@ -983,6 +987,7 @@ internal static class Strings
     internal static string Installed_NoModsFoundFormat => LocalizationService.Get("Installed_NoModsFoundFormat");
     internal static string Installed_CatalogUnavailable => LocalizationService.Get("Installed_CatalogUnavailable");
     internal static string Installed_ChecksWaiting => LocalizationService.Get("Installed_ChecksWaiting");
+    internal static string Installed_ChecksPausedFormat => LocalizationService.Get("Installed_ChecksPausedFormat");
     internal static string Installed_ChecksFailed => LocalizationService.Get("Installed_ChecksFailed");
     internal static string Installed_CountFound(int count, params object?[] values) =>
         LocalizationService.Plural("Installed_CountFound", count, values);
@@ -1399,7 +1404,6 @@ internal static class Strings
     internal static string AppUpdate_BannerTitleFormat => LocalizationService.Get("AppUpdate_BannerTitleFormat");
     internal static string AppUpdate_DownloadSizeFormat => LocalizationService.Get("AppUpdate_DownloadSizeFormat");
     internal static string AppUpdate_PublishedFormat => LocalizationService.Get("AppUpdate_PublishedFormat");
-    internal static string AppUpdate_RateLimited => LocalizationService.Get("AppUpdate_RateLimited");
     internal static string AppUpdate_UnreachableFormat => LocalizationService.Get("AppUpdate_UnreachableFormat");
     internal static string AppUpdate_TimedOut => LocalizationService.Get("AppUpdate_TimedOut");
     internal static string AppUpdate_CheckUnexpectedFormat => LocalizationService.Get("AppUpdate_CheckUnexpectedFormat");

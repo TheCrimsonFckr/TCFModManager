@@ -298,7 +298,7 @@ public sealed partial class AddonRowViewModel : LocalizedViewModel
             target,
             selected.VersionText,
             installPath,
-            () => Task.FromResult<ModVersion?>(version),
+            (_, _) => Task.FromResult<ModVersion?>(version),
             totalBytes: selected.Raw.ContentLength,
             downloadOnly: AppServices.ModPageGate.DownloadOnlyFor(alternate),
             attended: true);

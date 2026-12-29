@@ -251,7 +251,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
 
         try
         {
-            Update = await _updates.CheckAsync().ConfigureAwait(true);
+            Update = await (announce ? _updates.CheckAsync() : SpModTraffic.AskAnywayAsync(() => _updates.CheckAsync())).ConfigureAwait(true);
             HasChecked = true;
 
             // A version the user has already closed the banner on stays closed until something
@@ -260,10 +260,6 @@ public partial class AppUpdateViewModel : LocalizedViewModel
             if (UpdateAvailable && announce && !IsUnfinishedBarOpen
                 && !string.Equals(dismissed, Update!.LatestVersion, StringComparison.OrdinalIgnoreCase))
                 IsBannerOpen = true;
-        }
-        catch (SpModApiRateLimitedException)
-        {
-            CheckError = Strings.AppUpdate_RateLimited;
         }
         catch (SpModApiException ex)
         {

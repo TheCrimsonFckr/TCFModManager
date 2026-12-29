@@ -10,8 +10,6 @@ public sealed class HeadlessAdviceService
 {
     public static readonly TimeSpan UnkeyedMaxAge = TimeSpan.FromDays(7);
 
-    private const int RateLimitRetries = 3;
-
     private readonly SpModApiClient _spModApi;
     private readonly HeadlessAdviceStore _store;
     private readonly TimeSpan _pause;
@@ -81,7 +79,18 @@ public sealed class HeadlessAdviceService
                     if (i > 0 && _pause > TimeSpan.Zero) await Task.Delay(_pause, ct).ConfigureAwait(false);
 
                     var subject = stale[i];
-                    if (await FetchAsync(subject, ct).ConfigureAwait(false) is not { } fetched) continue;
+                    HeadlessAdviceStore.Cached? fetched;
+                    try
+                    {
+                        fetched = await FetchAsync(subject, ct).ConfigureAwait(false);
+                    }
+                    catch (SpModApiRateLimitedException ex)
+                    {
+                        AppLog.Warn("HeadlessAdvice", $"stopped with {stale.Count - i} description(s) left to read: {ex.Message}");
+                        break;
+                    }
+
+                    if (fetched is null) continue;
 
                     lock (_cacheLock) Cache()[subject.Key] = fetched;
                     changed = true;
@@ -123,38 +132,32 @@ public sealed class HeadlessAdviceService
 
     private async Task<HeadlessAdviceStore.Cached?> FetchAsync(HeadlessSubject subject, CancellationToken ct)
     {
-        for (var attempt = 0; ; attempt++)
+        try
         {
-            try
-            {
-                var (description, updatedAt) = await DescriptionAsync(subject, ct).ConfigureAwait(false);
-                var advice = HeadlessAdviceReader.Read(description);
+            var (description, updatedAt) = await SpModRateLimit.RetryingAsync(
+                () => DescriptionAsync(subject, ct), "HeadlessAdvice", ct, clock: _spModApi.Traffic.Clock).ConfigureAwait(false);
+            var advice = HeadlessAdviceReader.Read(description);
 
-                return new HeadlessAdviceStore.Cached
-                {
-                    ReaderVersion = HeadlessAdviceReader.Version,
-                    UpdatedAt = updatedAt,
-                    CheckedAt = _now(),
-                    Verdict = advice.Verdict,
-                    Quotes = [.. advice.Quotes],
-                    OnlyThis = advice.OnlyThis,
-                };
-            }
-            catch (SpModApiRateLimitedException ex) when (attempt < RateLimitRetries)
+            return new HeadlessAdviceStore.Cached
             {
-                await Task.Delay(ex.RetryAfter ?? TimeSpan.FromSeconds(5), ct).ConfigureAwait(false);
-            }
-            catch (SpModApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
-            {
-                AppLog.Debug("HeadlessAdvice", $"{subject.Key} is not listed on sp-mod");
-                return null;
-            }
-            catch (Exception ex) when (ex is SpModApiException or HttpRequestException
-                                           || (ex is TaskCanceledException && !ct.IsCancellationRequested))
-            {
-                AppLog.Warn("HeadlessAdvice", $"couldn't read the description of {subject.Key}: {ex.Message}");
-                return null;
-            }
+                ReaderVersion = HeadlessAdviceReader.Version,
+                UpdatedAt = updatedAt,
+                CheckedAt = _now(),
+                Verdict = advice.Verdict,
+                Quotes = [.. advice.Quotes],
+                OnlyThis = advice.OnlyThis,
+            };
+        }
+        catch (SpModApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+        {
+            AppLog.Debug("HeadlessAdvice", $"{subject.Key} is not listed on sp-mod");
+            return null;
+        }
+        catch (Exception ex) when (ex is (SpModApiException and not SpModApiRateLimitedException) or HttpRequestException
+                                       || (ex is TaskCanceledException && !ct.IsCancellationRequested))
+        {
+            AppLog.Warn("HeadlessAdvice", $"couldn't read the description of {subject.Key}: {ex.Message}");
+            return null;
         }
     }
 

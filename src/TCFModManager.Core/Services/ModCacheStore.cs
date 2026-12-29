@@ -27,6 +27,9 @@ public sealed class ModCacheStore
         // When the whole catalog was last read; FetchedAt can be a changes-only read since (OPEN-88 O8).
         public DateTimeOffset? FullReadAt { get; set; }
 
+        // The moment, by sp-mod's clock, up to which its reads have left nothing out.
+        public DateTimeOffset? CompleteTo { get; set; }
+
         public List<Mod> Mods { get; set; } = [];
     }
 
@@ -38,7 +41,7 @@ public sealed class ModCacheStore
         return data;
     }
 
-    public void Save(IReadOnlyList<Mod> mods, DateTimeOffset fetchedAt, DateTimeOffset fullReadAt)
+    public void Save(IReadOnlyList<Mod> mods, DateTimeOffset fetchedAt, DateTimeOffset fullReadAt, DateTimeOffset? completeTo)
     {
         try
         {
@@ -47,6 +50,7 @@ public sealed class ModCacheStore
                 SchemaVersion = SchemaVersion,
                 FetchedAt = fetchedAt,
                 FullReadAt = fullReadAt,
+                CompleteTo = completeTo,
                 Mods = mods.ToList(),
             };
             _file.Write(data);

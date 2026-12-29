@@ -13,14 +13,27 @@ public partial class ModCacheViewModel : LocalizedViewModel
 {
     private readonly ModCacheService _cacheService = new(AppServices.SpModApi);
     private readonly ModCacheStore _store = new();
-    private Task<List<Mod>>? _loadTask;
+    private Task? _loadTask;
 
     private static readonly TimeSpan ReadAgainAfter = TimeSpan.FromMinutes(20);
 
     private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(1);
 
+    // How long Refresh goes on asking only for what's new before it reads everything again.
+    private static readonly TimeSpan RefreshReadsAllAfter = TimeSpan.FromDays(7);
+
+    // How far back past the last read Refresh looks, for a listing sp-mod was slow to show.
+    private static readonly TimeSpan Overlap = TimeSpan.FromMinutes(15);
+
+    private readonly Lock _merging = new();
+    private readonly Lock _saving = new();
+
     private DateTimeOffset _catalogReadAt;
     private DateTimeOffset _fullReadAt;
+
+    // The moment, by sp-mod's clock, up to which the reads so far have left nothing out.
+    private DateTimeOffset? _completeTo;
+
     private DateTimeOffset _lastBackgroundStart;
     private Task? _backgroundRead;
 
@@ -33,6 +46,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
     [ObservableProperty]
     private int _totalCount;
 
+    // How long sp-mod asked a read to wait before its next page, until that page arrives.
+    [ObservableProperty]
+    private TimeSpan? _waitingFor;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LastReadLabel))]
     private DateTimeOffset? _lastReadAt;
@@ -43,6 +60,9 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     private static string When(DateTimeOffset at) =>
         at.Date == DateTimeOffset.Now.Date ? ClockText.Time(at) : ClockText.DateAndTime(at);
+
+    // When sp-mod made the list the last read was answered with; null when it didn't say.
+    public string? ListFrom { get; private set; }
 
     public void MarkRead() => SetLastRead(DateTimeOffset.UtcNow);
 
@@ -83,37 +103,97 @@ public partial class ModCacheViewModel : LocalizedViewModel
         _backgroundRead = RefreshInBackgroundAsync(CancellationToken.None);
     }
 
-    // Forces a fresh live fetch of the catalog, driving IsLoading/LoadedCount/TotalCount for the loading overlay.
-    public async Task RefreshAsync(CancellationToken ct = default)
+    //
+    // Asks sp-mod for what changed since the last read (OPEN-102 Q11), or for everything when there is
+    // no catalog yet or it was last read whole a week ago. Returns whether it brought anything new.
+    // The caller tells the pages, with RaiseCatalogChanged.
+    //
+    public async Task<bool> RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
-        AppLog.Debug("Catalog", "RefreshAsync: start");
+        var readAt = DateTimeOffset.UtcNow;
+        if (AllMods.Count == 0 || readAt - _fullReadAt >= RefreshReadsAllAfter) return await ReadAllAsync(ct);
+
+        var since = _completeTo - Overlap ?? _catalogReadAt.AddDays(-1);
+        var read = await _cacheService.FetchNewestAsync(since, ct, waiting);
+        var merged = Take(read, (held, news) => CatalogMerge.Changes(held, news.Listings), readAt);
+        return merged.Changed;
+    }
+
+    // Reads the whole catalog, driving IsLoading/LoadedCount/TotalCount for the loading overlay.
+    private async Task<bool> ReadAllAsync(CancellationToken ct)
+    {
+        AppLog.Debug("Catalog", "ReadAllAsync: start");
         IsLoading = true;
         LoadedCount = 0;
         TotalCount = 0;
         try
         {
-            var progress = new Progress<(int Loaded, int? Total)>(p =>
-            {
-                LoadedCount = p.Loaded;
-                TotalCount = p.Total ?? 0;
-            });
-
-            var mods = await _cacheService.FetchAllAsync(progress, ct);
-            AppLog.Debug("Catalog", $"RefreshAsync: live fetch done, {mods.Count} mods");
-            AllMods = mods;
-            MarkRead();
-            var readAt = _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
-            _ = Task.Run(() => _store.Save(mods, readAt, readAt), CancellationToken.None);
-
-            // Replace the memoized task so future EnsureLoadedAsync calls see this fresh fetch.
-            _loadTask = Task.FromResult(mods);
+            var read = await _cacheService.FetchAllAsync(ShowProgress(), ct, ShowWait());
+            var merged = Take(read, CatalogMerge.Whole, DateTimeOffset.UtcNow, whole: true);
+            return merged.Changed;
         }
         finally
         {
+            WaitingFor = null;
             IsLoading = false;
-            AppLog.Debug("Catalog", "RefreshAsync: end (IsLoading = false)");
+            AppLog.Debug("Catalog", "ReadAllAsync: end (IsLoading = false)");
         }
     }
+
+    //
+    // Merges a read into the catalog and saves it. The background reads and Refresh can finish in
+    // either order, so each merges into the catalog as it is by then.
+    //
+    private CatalogMerge.Result<Mod> Take(
+        CatalogRead<Mod> read,
+        Func<IReadOnlyList<Mod>, CatalogRead<Mod>, CatalogMerge.Result<Mod>> merge,
+        DateTimeOffset readAt,
+        bool whole = false)
+    {
+        CatalogMerge.Result<Mod> merged;
+        lock (_merging)
+        {
+            merged = merge(AllMods, read);
+            AllMods = merged.Listings;
+            _loadTask = Task.CompletedTask;
+            _catalogReadAt = readAt;
+            if (whole) _fullReadAt = readAt;
+            if (read.CompleteTo is { } to && (_completeTo is null || to > _completeTo)) _completeTo = to;
+        }
+
+        ListFrom = read.Age is { } age ? When(DateTimeOffset.Now - age) : null;
+        MarkRead();
+        Save();
+
+        AppLog.Info("Catalog",
+            $"merged into {merged.Listings.Count} mods: {merged.Replaced} replaced ({merged.Released} with new releases), {merged.Added} added, "
+            + $"{merged.Dropped} dropped, {merged.Older} left as sp-mod's copy was older");
+        return merged;
+    }
+
+    // Off the UI thread, and always the catalog as it is by then: two saves can run in either order.
+    private void Save() => _ = Task.Run(() =>
+    {
+        lock (_saving)
+        {
+            IReadOnlyList<Mod> mods;
+            DateTimeOffset readAt, fullAt;
+            DateTimeOffset? completeTo;
+            lock (_merging) (mods, readAt, fullAt, completeTo) = (AllMods, _catalogReadAt, _fullReadAt, _completeTo);
+
+            _store.Save(mods, readAt, fullAt, completeTo);
+        }
+    });
+
+    private Progress<(int Loaded, int? Total)> ShowProgress() => new(p =>
+    {
+        AppLog.Debug("Catalog", $"read {p.Loaded}/{p.Total}");
+        WaitingFor = null;
+        LoadedCount = p.Loaded;
+        TotalCount = p.Total ?? 0;
+    });
+
+    private Progress<TimeSpan> ShowWait() => new(wait => WaitingFor = wait);
 
     //
     // Swaps in fresh listings for a handful of mods, found by the update watcher, without a whole
@@ -132,26 +212,18 @@ public partial class ModCacheViewModel : LocalizedViewModel
     {
         if (fresh.Count == 0 || AllMods.Count == 0) return false;
 
-        var byId = fresh.GroupBy(m => m.Id).ToDictionary(g => g.Key, g => g.Last());
-        var replaced = 0;
+        CatalogMerge.Result<Mod> merged;
+        lock (_merging)
+        {
+            merged = CatalogMerge.Known(AllMods, fresh);
+            if (merged.Replaced == 0) return false;
 
-        var patched = AllMods
-            .Select(m =>
-            {
-                if (!byId.TryGetValue(m.Id, out var listing) || ReleasesOf(listing) == ReleasesOf(m)) return m;
-                replaced++;
-                return listing;
-            })
-            .ToList();
+            AllMods = merged.Listings;
+            _loadTask = Task.CompletedTask;
+        }
 
-        if (replaced == 0) return false;
-
-        AllMods = patched;
-        _loadTask = Task.FromResult(patched);
-        var (readAt, fullAt) = (_catalogReadAt, _fullReadAt);
-        _ = Task.Run(() => _store.Save(patched, readAt, fullAt));
-
-        AppLog.Debug("Catalog", $"Patch: replaced {replaced} of {fresh.Count} fetched listings");
+        Save();
+        AppLog.Debug("Catalog", $"Patch: replaced {merged.Replaced} of {fresh.Count} fetched listings");
         return true;
     }
 
@@ -164,24 +236,24 @@ public partial class ModCacheViewModel : LocalizedViewModel
     {
         if (fresh.Count == 0 || AllMods.Count == 0) return false;
 
-        var known = AllMods.Select(m => m.Id).ToHashSet();
-        var added = fresh.Where(m => known.Add(m.Id)).ToList();
-        if (added.Count == 0) return false;
+        List<Mod> added;
+        lock (_merging)
+        {
+            var known = AllMods.Select(m => m.Id).ToHashSet();
+            added = fresh.Where(m => known.Add(m.Id)).ToList();
+            if (added.Count == 0) return false;
 
-        var grown = AllMods.Concat(added).ToList();
-        AllMods = grown;
-        _loadTask = Task.FromResult(grown);
-        var (readAt, fullAt) = (_catalogReadAt, _fullReadAt);
-        _ = Task.Run(() => _store.Save(grown, readAt, fullAt));
+            var grown = AllMods.Concat(added).ToList();
+            AllMods = grown;
+            _loadTask = Task.CompletedTask;
+        }
 
+        Save();
         AppLog.Debug("Catalog", $"AddNew: added {added.Count} new listings");
         return true;
     }
 
-    private static string ReleasesOf(Mod mod) =>
-        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{v.Builds?.Count}"));
-
-    private async Task<List<Mod>> LoadAsync(CancellationToken ct)
+    private async Task LoadAsync(CancellationToken ct)
     {
         AppLog.Debug("Catalog", "LoadAsync: start");
 
@@ -196,64 +268,39 @@ public partial class ModCacheViewModel : LocalizedViewModel
             SetLastRead(cached.FetchedAt);
             _catalogReadAt = cached.FetchedAt;
             _fullReadAt = cached.FullReadAt ?? cached.FetchedAt;
+            _completeTo = cached.CompleteTo;
             _backgroundRead = RefreshInBackgroundAsync(ct);
-            return cached.Mods;
+            return;
         }
 
         AppLog.Debug("Catalog", "LoadAsync: disk cache miss, starting live fetch");
-        IsLoading = true;
-        LoadedCount = 0;
-        TotalCount = 0;
-        try
-        {
-            var progress = new Progress<(int Loaded, int? Total)>(p =>
-            {
-                AppLog.Debug("Catalog", $"LoadAsync: progress {p.Loaded}/{p.Total}");
-                LoadedCount = p.Loaded;
-                TotalCount = p.Total ?? 0;
-            });
-
-            // Stays on the UI thread since IsLoading below is a WPF-bound property.
-            var mods = await _cacheService.FetchAllAsync(progress, ct);
-            AppLog.Debug("Catalog", $"LoadAsync: live fetch done, {mods.Count} mods");
-            AllMods = mods;
-            MarkRead();
-            var readAt = _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
-
-            // Save off the UI thread.
-            _ = Task.Run(() => _store.Save(mods, readAt, readAt), CancellationToken.None);
-
-            return mods;
-        }
-        finally
-        {
-            IsLoading = false;
-            AppLog.Debug("Catalog", "LoadAsync: end (IsLoading = false)");
-        }
+        await ReadAllAsync(ct);
     }
 
     private async Task RefreshInBackgroundAsync(CancellationToken ct)
     {
-        _lastBackgroundStart = DateTimeOffset.UtcNow;
+        var readAt = _lastBackgroundStart = DateTimeOffset.UtcNow;
 
         try
         {
-            if (AllMods.Count > 0 && DateTimeOffset.UtcNow - _fullReadAt < FullReadEvery)
+            CatalogMerge.Result<Mod> merged;
+            if (AllMods.Count > 0 && readAt - _fullReadAt < FullReadEvery)
             {
-                await ReadChangesAsync(ct).ConfigureAwait(false);
-                return;
+                //
+                // OPEN-88 O8: between the daily full reads, only the listings updated since the last
+                // read are fetched and merged in. Deleted listings and download counts catch up at the
+                // next full read.
+                //
+                var changes = await _cacheService.FetchChangedSinceAsync(_catalogReadAt, ct).ConfigureAwait(false);
+                merged = Take(changes, (held, read) => CatalogMerge.Changes(held, read.Listings), readAt);
+            }
+            else
+            {
+                var all = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
+                merged = Take(all, CatalogMerge.Whole, DateTimeOffset.UtcNow, whole: true);
             }
 
-            var fresh = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
-            var changed = !SameListings(AllMods, fresh);
-            AllMods = fresh;
-            MarkRead();
-            _loadTask = Task.FromResult(fresh);
-            _catalogReadAt = _fullReadAt = DateTimeOffset.UtcNow;
-            _store.Save(fresh, _catalogReadAt, _fullReadAt);
-
-            AppLog.Info("Catalog", $"background refresh: {fresh.Count} mods, {(changed ? "changed since the disk cache" : "unchanged")}");
-            if (changed) RaiseCatalogChanged();
+            if (merged.Changed) RaiseCatalogChanged();
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -264,59 +311,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
         }
     }
 
-    //
-    // OPEN-88 O8: between the daily full reads, only the listings updated since the last read are
-    // fetched and merged in - replaced where the catalog has them, added where it doesn't, and taken
-    // out where they no longer reach the SPT floor. Deleted listings and download counts catch up at
-    // the next full read.
-    //
-    private async Task ReadChangesAsync(CancellationToken ct)
-    {
-        var since = _catalogReadAt;
-        var readAt = DateTimeOffset.UtcNow;
-        var fresh = await _cacheService.FetchChangedSinceAsync(since, ct).ConfigureAwait(false);
-
-        var byId = fresh.GroupBy(m => m.Id).ToDictionary(g => g.Key, g => g.Last());
-        int replaced = 0, dropped = 0, releases = 0;
-        var merged = new List<Mod>(AllMods.Count + fresh.Count);
-
-        foreach (var mod in AllMods)
-        {
-            if (!byId.Remove(mod.Id, out var listing))
-            {
-                merged.Add(mod);
-                continue;
-            }
-
-            if (!ModCacheService.StillRunsOnASupportedRelease(listing))
-            {
-                dropped++;
-                continue;
-            }
-
-            if (ReleasesOf(listing) != ReleasesOf(mod)) releases++;
-            replaced++;
-            merged.Add(listing);
-        }
-
-        var added = byId.Values.Where(ModCacheService.StillRunsOnASupportedRelease).ToList();
-        merged.AddRange(added);
-
-        AllMods = merged;
-        MarkRead();
-        _loadTask = Task.FromResult(merged);
-        _catalogReadAt = readAt;
-        _store.Save(merged, readAt, _fullReadAt);
-
-        AppLog.Info("Catalog", $"background refresh, changes only: {fresh.Count} listing(s) read, {replaced} replaced ({releases} with new releases), {added.Count} added, {dropped} dropped below SPT {SptReleases.Floor}");
-        if (releases + added.Count + dropped > 0) RaiseCatalogChanged();
-    }
-
-    private static bool SameListings(IReadOnlyList<Mod> current, IReadOnlyList<Mod> fresh) =>
-        current.Count == fresh.Count
-        && current.Zip(fresh).All(p => p.First.Id == p.Second.Id && ReleasesOf(p.First) == ReleasesOf(p.Second));
-
-    private void RaiseCatalogChanged()
+    public void RaiseCatalogChanged()
     {
         if (CatalogChanged is null) return;
 
@@ -325,6 +320,6 @@ public partial class ModCacheViewModel : LocalizedViewModel
         else dispatcher.BeginInvoke(() => CatalogChanged?.Invoke(this, EventArgs.Empty));
     }
 
-    // Raised on the UI thread when a background read replaces the catalog with a different one.
+    // Raised on the UI thread when a read brings something new.
     public event EventHandler? CatalogChanged;
 }

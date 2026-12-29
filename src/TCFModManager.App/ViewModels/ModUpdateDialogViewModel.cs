@@ -186,7 +186,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
         }
 
         AppServices.DownloadQueue.Enqueue(
-            target with { ChangeEdition = true }, installed.VersionText, installPath, () => Task.FromResult<ModVersion?>(installed.Raw),
+            target with { ChangeEdition = true }, installed.VersionText, installPath, (_, _) => Task.FromResult<ModVersion?>(installed.Raw),
             checkDependencies: false,
             totalBytes: installed.Raw.ContentLength,
             attended: true);
@@ -682,7 +682,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
         if (!downloadOnly) AppServices.AddonFollowUps.DisableAfterUpdate(addonsWithNoFit, disableOverridden);
 
         var item = AppServices.DownloadQueue.Enqueue(
-            target, selectedVersion.VersionText, installPath, () => Task.FromResult<ModVersion?>(selectedVersion.Raw),
+            target, selectedVersion.VersionText, installPath, (_, _) => Task.FromResult<ModVersion?>(selectedVersion.Raw),
             totalBytes: selectedVersion.Raw.ContentLength,
             downloadOnly: downloadOnly,
             attended: true);
@@ -693,7 +693,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
             if (change.Addon.Listing is not { } listing || AddonImpactCheck.Download(change) is not { } download) continue;
 
             AppServices.DownloadQueue.Enqueue(
-                InstallTarget.For(listing), download.Version ?? string.Empty, installPath, () => Task.FromResult<ModVersion?>(download),
+                InstallTarget.For(listing), download.Version ?? string.Empty, installPath, (_, _) => Task.FromResult<ModVersion?>(download),
                 dependencyOf: item,
                 totalBytes: download.ContentLength);
             queuedAddons.Add(Text(Strings.AddonImpact_QueuedItemFormat, change.Addon.Name, download.Version));
@@ -704,7 +704,7 @@ public partial class ModUpdateDialogViewModel : LocalizedViewModel
         {
             together.Add(AppServices.DownloadQueue.Enqueue(
                 InstallTarget.For(mod), partner.Version, installPath,
-                () => AppServices.SpModApi.FindModVersionAsync(mod.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), partner.Version),
+                (waiting, ct) => AppServices.SpModApi.FindModVersionAsync(mod.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), partner.Version, ct, waiting),
                 downloadOnly: downloadOnly,
                 attended: true));
         }

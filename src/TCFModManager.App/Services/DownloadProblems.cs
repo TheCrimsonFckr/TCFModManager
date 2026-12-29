@@ -61,6 +61,10 @@ public static class DownloadProblems
         return Text(format, retry.Wait.TotalSeconds, retry.Host);
     }
 
+    // While the app waits out sp-mod's own short pause (429) and carries on by itself.
+    public static string SpModWait(TimeSpan wait) =>
+        Text(Strings.ModLists_SpModWaitFormat, Text(Strings.Downloads_TimeSecondsFormat, Math.Ceiling(wait.TotalSeconds)));
+
     private static string Text(string format, params object?[] values) =>
         string.Format(CultureInfo.CurrentCulture, format, values);
 }

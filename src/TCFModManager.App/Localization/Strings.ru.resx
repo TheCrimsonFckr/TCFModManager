@@ -148,6 +148,9 @@
   <data name="Api_RateLimitedFormat" xml:space="preserve">
     <value>sp-mod.com ограничил частоту запросов - повторите через {0:N0} с.</value>
   </data>
+  <data name="Api_PausedUntilFormat" xml:space="preserve">
+    <value>sp-mod приостановил запросы с вашего подключения до {0}.</value>
+  </data>
   <data name="Api_UnreachableFormat" xml:space="preserve">
     <value>Не удалось связаться с sp-mod.com: {0}</value>
   </data>
@@ -258,9 +261,6 @@
   </data>
   <data name="AppUpdate_PublishedFormat" xml:space="preserve">
     <value>Опубликовано {0:d MMMM yyyy}</value>
-  </data>
-  <data name="AppUpdate_RateLimited" xml:space="preserve">
-    <value>sp-mod.com сейчас ограничивает частоту запросов. Попробуйте через минуту.</value>
   </data>
   <data name="AppUpdate_ReleaseMissingExeFormat" xml:space="preserve">
     <value>Релиз {0} не содержит {1} там, где приложение его ожидает. Скачайте его со страницы мода и скопируйте вручную.</value>
@@ -399,6 +399,15 @@
   </data>
   <data name="Browse_RefreshCache" xml:space="preserve">
     <value>Перезагрузить кэш</value>
+  </data>
+  <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
+    <value>Загружает новое с sp-mod. После публикации на сайте обновление может появиться здесь через 15 минут или позже.</value>
+  </data>
+  <data name="Browse_ListFromFormat" xml:space="preserve">
+    <value>Список sp-mod составлен в {0}. Более новые обновления могут появиться через 15 минут или позже.</value>
+  </data>
+  <data name="Browse_AskingSpMod" xml:space="preserve">
+    <value>Запрашиваем новое у sp-mod...</value>
   </data>
   <data name="Browse_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Страница будет открываться с теми фильтрами, сортировкой и числом карточек на страницу, что выбраны сейчас, включая отметки версий SPT. Поле поиска в это не входит. Сбросить это можно на странице Параметры.</value>
@@ -2057,6 +2066,9 @@
   </data>
   <data name="Installed_ChecksWaiting" xml:space="preserve">
     <value>sp-mod занят, поэтому задержанные обновления и зависимости ещё не проверены. Приложение попробует снова.</value>
+  </data>
+  <data name="Installed_ChecksPausedFormat" xml:space="preserve">
+    <value>sp-mod приостановил запросы с вашего подключения до {0}. Задержанные обновления и зависимости будут проверены после этого.</value>
   </data>
   <data name="Installed_ChecksFailed" xml:space="preserve">
     <value>Не удалось проверить на sp-mod задержанные обновления и зависимости. Нажмите «Пересканировать», чтобы попробовать снова.</value>

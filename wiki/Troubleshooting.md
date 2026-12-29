@@ -14,7 +14,9 @@ The versions you have were made for the SPT you had. Installed now says so per m
 The mod has no version published for your SPT release line. That's a statement about the mod page, not about your install - check the mod's own versions list.
 
 ## Downloads suddenly stall or fail
-The sp-mod API is rate limited at the edge (roughly 40 requests per 10 seconds, 200 per minute). Heavy browsing can hit it. Give it a minute and retry; nothing is cached as a wrong answer in the meantime.
+sp-mod limits how much one connection can ask for: 40 requests in 10 seconds, and 200 in a minute. After a burst it can turn the app away for up to an hour. The app then stops asking and says when that ends: *sp-mod has paused requests from your connection until 20:49.*
+
+Restarting the app or retrying won't end it sooner. If you've changed connection since, press **Refresh cache** or **Check now** and the app asks once more. Other PCs on the same connection count towards the limit too. Downloading in your browser still works meanwhile.
 
 ## A download fails with 502, 503 or 504
 That's the server, not your connection: sp-mod, or the site the mod's file is hosted on (often github.com), didn't answer in time or turned the request away. The card says which. The app has already tried again for about a minute before showing it. Give it a few minutes, then **Retry** - or **Retry failed** for a whole list. If it keeps happening for one mod only, try the download button on its sp-mod page: if that fails too, it's the file host.

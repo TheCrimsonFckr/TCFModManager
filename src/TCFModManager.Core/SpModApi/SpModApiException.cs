@@ -23,6 +23,12 @@ public sealed class SpModApiRateLimitedException : SpModApiException
 {
     public TimeSpan? RetryAfter { get; }
 
+    // When sp-mod takes requests again.
+    public DateTimeOffset? Until { get; init; }
+
+    // Not a reply from sp-mod: the app kept to a pause it was already asked for.
+    public bool NotSent { get; init; }
+
     public SpModApiRateLimitedException(string? code, string message, TimeSpan? retryAfter)
         : base(HttpStatusCode.TooManyRequests, code, message)
     {

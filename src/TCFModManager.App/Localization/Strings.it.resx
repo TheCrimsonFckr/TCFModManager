@@ -148,6 +148,9 @@
   <data name="Api_RateLimitedFormat" xml:space="preserve">
     <value>Troppe richieste a sp-mod.com - riprova tra {0:N0} s.</value>
   </data>
+  <data name="Api_PausedUntilFormat" xml:space="preserve">
+    <value>sp-mod ha sospeso le richieste dalla tua connessione fino alle {0}.</value>
+  </data>
   <data name="Api_UnreachableFormat" xml:space="preserve">
     <value>Impossibile raggiungere sp-mod.com: {0}</value>
   </data>
@@ -258,9 +261,6 @@
   </data>
   <data name="AppUpdate_PublishedFormat" xml:space="preserve">
     <value>Pubblicato il {0:d MMMM yyyy}</value>
-  </data>
-  <data name="AppUpdate_RateLimited" xml:space="preserve">
-    <value>sp-mod.com sta limitando le richieste in questo momento. Riprova tra un minuto.</value>
   </data>
   <data name="AppUpdate_ReleaseMissingExeFormat" xml:space="preserve">
     <value>La release {0} non contiene {1} dove quest'app se lo aspetta. Scaricala dalla pagina del mod e copiala a mano.</value>
@@ -393,6 +393,15 @@
   </data>
   <data name="Browse_RefreshCache" xml:space="preserve">
     <value>Ricarica cache</value>
+  </data>
+  <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
+    <value>Recupera le novità da sp-mod. Un aggiornamento può impiegare 15 minuti o più per comparire qui dopo la pubblicazione.</value>
+  </data>
+  <data name="Browse_ListFromFormat" xml:space="preserve">
+    <value>L'elenco di sp-mod risale alle {0}. Gli aggiornamenti più recenti possono impiegare 15 minuti o più per comparire.</value>
+  </data>
+  <data name="Browse_AskingSpMod" xml:space="preserve">
+    <value>Ricerca delle novità su sp-mod...</value>
   </data>
   <data name="Browse_SaveAsDefaultToolTip" xml:space="preserve">
     <value>Apre questa pagina con i filtri, l'ordinamento e gli elementi per pagina impostati adesso, comprese le spunte della versione SPT. La casella di ricerca non è inclusa. Da Opzioni puoi azzerarlo.</value>
@@ -1958,6 +1967,9 @@ Vedi Dipendenze e conflitti.</value>
   </data>
   <data name="Installed_ChecksWaiting" xml:space="preserve">
     <value>sp-mod è occupato, quindi gli aggiornamenti trattenuti e le dipendenze non sono ancora verificati. L'app riproverà.</value>
+  </data>
+  <data name="Installed_ChecksPausedFormat" xml:space="preserve">
+    <value>sp-mod ha sospeso le richieste dalla tua connessione fino alle {0}. Gli aggiornamenti trattenuti e le dipendenze verranno verificati dopo.</value>
   </data>
   <data name="Installed_ChecksFailed" xml:space="preserve">
     <value>Impossibile verificare con sp-mod gli aggiornamenti trattenuti e le dipendenze. Premi "Ripeti scansione" per riprovare.</value>

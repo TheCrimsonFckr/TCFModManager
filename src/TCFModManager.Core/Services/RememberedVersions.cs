@@ -7,7 +7,11 @@ namespace TCFModManager.Core.Services;
 public static class RememberedVersions
 {
     // The remembered version as sp-mod has it now: by id once it was resolved, else by its exact version string. Null when it is gone.
-    public static async Task<ModVersion?> ResolveAsync(SpModApiClient api, RememberedDownload download, CancellationToken ct = default)
+    public static Task<ModVersion?> ResolveAsync(
+        SpModApiClient api, RememberedDownload download, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null) =>
+        SpModRateLimit.RetryingAsync(() => AskAsync(api, download, ct), "RememberedVersions", ct, waiting, api.Traffic.Clock);
+
+    private static async Task<ModVersion?> AskAsync(SpModApiClient api, RememberedDownload download, CancellationToken ct)
     {
         var id = download.Target.Id.ToString(CultureInfo.InvariantCulture);
         var versionId = download.VersionId?.ToString(CultureInfo.InvariantCulture);

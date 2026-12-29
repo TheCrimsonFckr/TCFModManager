@@ -46,7 +46,7 @@ public partial class InstalledViewModel
         InstallTarget Target,
         string Version,
         string? DetailUrl,
-        Func<Task<ModVersion?>> Resolve,
+        VersionLookup Resolve,
         long? TotalBytes = null,
         int? QueueBehindModId = null);
 
@@ -134,7 +134,7 @@ public partial class InstalledViewModel
                 InstallTarget.For(r.Mod),
                 r.Version,
                 r.Mod.DetailUrl,
-                () => AppServices.SpModApi.FindModVersionAsync(r.Mod.Id.ToString(), r.Version)))
+                (waiting, ct) => AppServices.SpModApi.FindModVersionAsync(r.Mod.Id.ToString(), r.Version, ct, waiting)))
             .ToList();
 
         //
@@ -180,7 +180,7 @@ public partial class InstalledViewModel
                 InstallTarget.For(addon),
                 version.Version!,
                 addon.DetailUrl,
-                () => Task.FromResult<ModVersion?>(download),
+                (_, _) => Task.FromResult<ModVersion?>(download),
                 version.ContentLength,
                 withMod ? card.ParentModId : null));
         }
@@ -227,7 +227,7 @@ public partial class InstalledViewModel
                         InstallTarget.For(listing),
                         download.Version ?? string.Empty,
                         listing.DetailUrl,
-                        () => Task.FromResult<ModVersion?>(download),
+                        (_, _) => Task.FromResult<ModVersion?>(download),
                         download.ContentLength,
                         impact.ModId));
                 }

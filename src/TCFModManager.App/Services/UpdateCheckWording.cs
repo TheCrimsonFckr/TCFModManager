@@ -21,7 +21,7 @@ internal static class UpdateCheckWording
         UpdateCheckResult.NoInstall => Strings.Options_UpdateCheckNoInstall,
         UpdateCheckResult.QueueBusy => Strings.Options_UpdateCheckQueueBusy,
         UpdateCheckResult.Offline => Strings.Options_UpdateCheckOffline,
-        UpdateCheckResult.RateLimited => Strings.Options_UpdateCheckRateLimited,
+        UpdateCheckResult.RateLimited => ApiProblems.Paused ?? Strings.Options_UpdateCheckRateLimited,
         _ => Strings.Options_UpdateCheckFailed,
     };
 }

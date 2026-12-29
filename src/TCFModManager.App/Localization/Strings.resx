@@ -197,6 +197,18 @@
     <value>Refresh cache</value>
     <comment>Button label - re-fetches the mod catalog from sp-mod.com.</comment>
   </data>
+  <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
+    <value>Gets what's new on sp-mod. An update can take 15 minutes or more to show here after it's on the site.</value>
+    <comment>Tooltip on Refresh cache.</comment>
+  </data>
+  <data name="Browse_ListFromFormat" xml:space="preserve">
+    <value>sp-mod's list is from {0}. Newer updates can take 15 minutes or more to show.</value>
+    <comment>Browse's status line after Refresh cache, following the number of mods found. sp-mod hands out a saved copy of its list for a while. {0} is a time today (21:31), or a date and time.</comment>
+  </data>
+  <data name="Browse_AskingSpMod" xml:space="preserve">
+    <value>Asking sp-mod what's new...</value>
+    <comment>Browse's status line while Refresh cache asks sp-mod.</comment>
+  </data>
   <data name="Browse_SptVersionFilterToolTip" xml:space="preserve">
     <value>Filter by the SPT releases a mod supports</value>
   </data>
@@ -1772,6 +1784,10 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="Api_RateLimitedFormat" xml:space="preserve">
     <value>Rate limited by sp-mod.com - try again in {0:N0}s.</value>
     <comment>{0} is a number of seconds. The s is the unit - shorten or expand it as your language does.</comment>
+  </data>
+  <data name="Api_PausedUntilFormat" xml:space="preserve">
+    <value>sp-mod has paused requests from your connection until {0}.</value>
+    <comment>sp-mod blocks a connection for up to an hour after many requests, and the app stops asking until then. {0} is a time today (20:49), or a date and time.</comment>
   </data>
   <data name="Api_ErrorFormat" xml:space="preserve">
     <value>sp-mod.com error: {0}</value>
@@ -3368,6 +3384,10 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="Installed_ChecksWaiting" xml:space="preserve">
     <value>sp-mod is busy, so held-back updates and dependencies aren't checked yet. The app will try again.</value>
     <comment>Under the status line while sp-mod is rate limiting.</comment>
+  </data>
+  <data name="Installed_ChecksPausedFormat" xml:space="preserve">
+    <value>sp-mod has paused requests from your connection until {0}. Held-back updates and dependencies will be checked after that.</value>
+    <comment>As Installed_ChecksWaiting, when sp-mod has paused requests for longer (Api_PausedUntilFormat). {0} is a time today (20:49), or a date and time.</comment>
   </data>
   <data name="Installed_ChecksFailed" xml:space="preserve">
     <value>Held-back updates and dependencies couldn't be checked with sp-mod. Press Rescan to try again.</value>
@@ -4966,9 +4986,6 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="AppUpdate_PublishedFormat" xml:space="preserve">
     <value>Published {0:d MMMM yyyy}</value>
     <comment>When the update was published. Replace d MMMM yyyy with the date pattern your language uses - d is the day, MMMM the month's name, yyyy the year.</comment>
-  </data>
-  <data name="AppUpdate_RateLimited" xml:space="preserve">
-    <value>sp-mod.com is rate limiting right now. Try again in a minute.</value>
   </data>
   <data name="AppUpdate_UnreachableFormat" xml:space="preserve">
     <value>Couldn't reach sp-mod.com: {0}</value>

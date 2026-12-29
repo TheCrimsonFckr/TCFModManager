@@ -437,13 +437,13 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     private readonly List<DownloadQueueItemViewModel> _dependencies = [];
 
     // Resolves the full ModVersion (with its download Link) for this item.
-    private readonly Func<Task<ModVersion?>> _resolveVersion;
+    private readonly VersionLookup _resolveVersion;
 
     internal DownloadQueueItemViewModel(
         InstallTarget target,
         string versionLabel,
         string installPath,
-        Func<Task<ModVersion?>> resolveVersion,
+        VersionLookup resolveVersion,
         bool checkDependencies,
         long? totalBytes = null,
         bool downloadOnly = false,
@@ -480,7 +480,13 @@ public sealed partial class DownloadQueueItemViewModel : LocalizedViewModel
     private void Details() =>
         ReportProblemWindow.Open(ProblemFacts.Context(ProblemSource.Download, Failure, StatusMessage));
 
-    internal Task<ModVersion?> ResolveVersionAsync() => _resolveVersion();
+    internal Task<ModVersion?> ResolveVersionAsync(CancellationToken ct) => _resolveVersion(ShowsWaits(ct), ct);
+
+    // Puts a wait sp-mod asked for on the card, while it is still on the attempt token belongs to.
+    internal IProgress<TimeSpan> ShowsWaits(CancellationToken token) => new Progress<TimeSpan>(wait =>
+    {
+        if (token == Token && !IsFinished) StatusMessage = DownloadProblems.SpModWait(wait);
+    });
 
     internal void AddDependency(DownloadQueueItemViewModel item)
     {

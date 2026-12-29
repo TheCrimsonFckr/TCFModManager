@@ -167,7 +167,7 @@ public class SptBuildsTests
             """;
         using var client = new SpModApiClient(new HttpClient(new FakeHttpMessageHandler(HttpStatusCode.OK, mods)));
 
-        var versions = (await new ModCacheService(client).FetchAllAsync()).Single().Versions!;
+        var versions = (await new ModCacheService(client).FetchAllAsync()).Listings.Single().Versions!;
 
         Assert.Equal([33738, 33739], versions[0].Builds!.Select(b => b.Id));
         Assert.Null(versions[1].Builds);

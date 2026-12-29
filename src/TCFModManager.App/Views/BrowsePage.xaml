@@ -178,6 +178,7 @@
                     DockPanel.Dock="Right"
                     VerticalAlignment="Top"
                     Content="{loc:Str Browse_RefreshCache}"
+                    ToolTip="{loc:Str Browse_RefreshCacheToolTip}"
                     behaviors:PageKeys.Role="Refresh"
                     Command="{Binding RefreshCacheCommand}" />
 

@@ -119,7 +119,7 @@ public sealed class HeldBackUpdates
         {
             AppLog.Warn("Updates", $"couldn't ask sp-mod which updates it holds back: {ex.Message}");
             if (request != _request) return SpModCheck.Answered;
-            return new SpModCheck(true, ex is SpModApiRateLimitedException limited ? SpModRateLimit.WaitFor(limited) : null);
+            return SpModCheck.FailedWith(ex);
         }
 
         return SpModCheck.Answered;

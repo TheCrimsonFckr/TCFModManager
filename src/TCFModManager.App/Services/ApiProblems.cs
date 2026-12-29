@@ -28,6 +28,9 @@ public static class ApiProblems
     //
     public static string Describe(Exception ex) => ex switch
     {
+        SpModApiRateLimitedException { Until: { } until } limited when SpModRateLimit.WaitFor(limited) is null =>
+            string.Format(CultureInfo.CurrentCulture, Strings.Api_PausedUntilFormat, Clock(until)),
+
         SpModApiRateLimitedException limited => string.Format(
             CultureInfo.CurrentCulture,
             Strings.Api_RateLimitedFormat,
@@ -43,4 +46,20 @@ public static class ApiProblems
 
         _ => string.Format(CultureInfo.CurrentCulture, Strings.Api_UnreachableFormat, ex.Message),
     };
+
+    // The same sentence for a failure that arrives without its exception; null when sp-mod isn't pausing requests.
+    public static string? Paused => AppServices.SpModApi.Traffic.PausedUntil is { } until
+        ? string.Format(CultureInfo.CurrentCulture, Strings.Api_PausedUntilFormat, Clock(until))
+        : null;
+
+    // What failed, and the pause when that is why.
+    public static string AndPaused(string failed) =>
+        Paused is { } paused ? string.Join(Strings.Common_SentenceSeparator, failed, paused) : failed;
+
+    // Rounded up to the minute, so the time shown is never one sp-mod still refuses at.
+    public static string Clock(DateTimeOffset until)
+    {
+        var minute = until.AddMinutes(1).AddTicks(-1);
+        return minute - DateTimeOffset.Now < TimeSpan.FromHours(12) ? ClockText.Time(minute) : ClockText.DateAndTime(minute);
+    }
 }

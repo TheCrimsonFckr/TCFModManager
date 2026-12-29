@@ -9,95 +9,79 @@ namespace TCFModManager.Core.Services;
 // 
 public sealed class ModCacheService(SpModApiClient spModApi)
 {
-    private const int PageSize = 50; // sp-mod.com API's per_page max.
-
-    public Task<List<Mod>> FetchAllAsync(
+    public async Task<CatalogRead<Mod>> FetchAllAsync(
         IProgress<(int Loaded, int? Total)>? progress = null,
-        CancellationToken ct = default) =>
-        FetchAsync(null, progress, ct);
+        CancellationToken ct = default,
+        IProgress<TimeSpan>? waiting = null)
+    {
+        var dropped = 0;
+        var pages = Pages(page => Query(page), ct, fresh =>
+        {
+            var kept = fresh.Where(StillRunsOnASupportedRelease).ToList();
+            dropped += fresh.Count - kept.Count;
+            return kept;
+        });
+
+        var read = await pages.ReadAsync(progress, waiting, ct).ConfigureAwait(false);
+        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        return read;
+    }
 
     //
     // OPEN-88 O8: only the listings sp-mod says changed since the day before since - publishing a
     // version moves a listing's updated_at. Below-floor listings are kept in the answer, so a caller
     // merging them can take out a listing that no longer reaches the floor.
     //
-    public Task<List<Mod>> FetchChangedSinceAsync(DateTimeOffset since, CancellationToken ct = default)
+    public async Task<CatalogRead<Mod>> FetchChangedSinceAsync(DateTimeOffset since, CancellationToken ct = default)
     {
-        var from = since.UtcDateTime.AddDays(-1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
-        var to = DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
-        return FetchAsync($"{from},{to}", null, ct);
+        var days = CatalogPages<Mod>.DaysFrom(since);
+        var read = await Pages(page => Query(page, updatedBetween: days), ct, moves: true).ReadAsync(null, null, ct).ConfigureAwait(false);
+        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s) updated {days}; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        return read;
     }
 
-    private async Task<List<Mod>> FetchAsync(
-        string? updatedBetween,
-        IProgress<(int Loaded, int? Total)>? progress,
-        CancellationToken ct)
+    //
+    // OPEN-102 Q11: the newest listings, a page at a time, down to the first one last updated before
+    // since. since is by sp-mod's clock. Below-floor listings are kept in the answer here too.
+    //
+    public async Task<CatalogRead<Mod>> FetchNewestAsync(
+        DateTimeOffset since, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null)
     {
-        var all = new List<Mod>();
-        var seen = new HashSet<int>();
-        var page = 1;
-        var failures = 0;
-        var dropped = 0;
+        var pages = Pages(page => Query(page, sort: "-updated_at"), ct, moves: true, isEnough: page => page.Any(m => m.UpdatedAt < since));
+        var read = await pages.ReadAsync(null, waiting, ct).ConfigureAwait(false);
+        AppLog.Info("Catalog", $"fetched the {read.Listings.Count} mod(s) updated last, back past {since:yyyy-MM-dd HH:mm}Z; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        return read;
+    }
 
-        while (true)
+    private static ModsQuery Query(int page, string sort = "created_at", string? updatedBetween = null) => new()
+    {
+        // "versions" ensures each cached mod carries its latest version's SPT
+        // constraint/release number, used by Browse cards and the version filter.
+        Include = "category,versions",
+        Sort = sort,
+        Page = page,
+        PerPage = CatalogPages<Mod>.PageSize,
+        FilterUpdatedBetween = updatedBetween,
+    };
+
+    private CatalogPages<Mod> Pages(
+        Func<int, ModsQuery> query,
+        CancellationToken ct,
+        Func<List<Mod>, IEnumerable<Mod>>? keep = null,
+        bool moves = false,
+        Func<List<Mod>, bool>? isEnough = null) =>
+        new(spModApi, "Catalog", page => spModApi.GetModsAsync(query(page), ct), m => m.Id)
         {
-            ct.ThrowIfCancellationRequested();
-
-            PagedResult<Mod> result;
-            try
+            Moves = moves,
+            IsEnough = isEnough,
+            Keep = fresh =>
             {
-                result = await spModApi.GetModsAsync(
-                    new ModsQuery
-                    {
-                        // "versions" ensures each cached mod carries its latest version's SPT
-                        // constraint/release number, used by Browse cards and the version filter.
-                        Include = "category,versions",
-                        Sort = "created_at",
-                        Page = page,
-                        PerPage = PageSize,
-                        FilterUpdatedBetween = updatedBetween,
-                    },
-                    ct).ConfigureAwait(false);
-            }
-            catch (SpModApiRateLimitedException ex)
-            {
-                // Back off as long as the API asks, then retry the same page.
-                await Task.Delay(ex.RetryAfter ?? TimeSpan.FromSeconds(5), ct).ConfigureAwait(false);
-                continue;
-            }
-            catch (Exception ex) when (DownloadRetryPolicy.Default.PageDelay(ex, failures, ct) is { } wait)
-            {
-                failures++;
-                AppLog.Warn("Catalog", $"page {page} failed ({ex.Message}); asking again in {wait.TotalSeconds:F0}s");
-                await Task.Delay(wait, ct).ConfigureAwait(false);
-                continue;
-            }
+                foreach (var version in fresh.SelectMany(m => m.Versions ?? []))
+                    if (version.Builds is not { Count: > 1 }) version.Builds = null;
 
-            failures = 0;
-
-            var fresh = result.Data.Where(m => seen.Add(m.Id)).ToList();
-            foreach (var version in fresh.SelectMany(m => m.Versions ?? []))
-                if (version.Builds is not { Count: > 1 }) version.Builds = null;
-
-            var kept = updatedBetween is null ? fresh.Where(StillRunsOnASupportedRelease).ToList() : fresh;
-            dropped += fresh.Count - kept.Count;
-            all.AddRange(kept);
-            progress?.Report((all.Count, result.Meta?.Total));
-
-            var isLastPage = result.Data.Count < PageSize
-                || (result.Meta is { } meta && meta.LastPage > 0 && page >= meta.LastPage);
-            if (isLastPage) break;
-
-            page++;
-
-            // Small pause between pages to stay under the API's rate limit.
-            await Task.Delay(150, ct).ConfigureAwait(false);
-        }
-
-        if (updatedBetween is null) AppLog.Info("Catalog", $"fetched {all.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}");
-        else AppLog.Info("Catalog", $"fetched {all.Count} mod(s) updated {updatedBetween}");
-        return all;
-    }
+                return keep is null ? fresh : keep(fresh);
+            },
+        };
 
     // 
     // Whether any of a mod's cached versions targets an SPT release at or above

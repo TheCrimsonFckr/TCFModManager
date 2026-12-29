@@ -139,7 +139,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
                 entry.Target,
                 entry.VersionLabel,
                 entry.InstallPath,
-                () => RememberedVersions.ResolveAsync(AppServices.SpModApi, entry),
+                (waiting, ct) => RememberedVersions.ResolveAsync(AppServices.SpModApi, entry, ct, waiting),
                 checkDependencies: entry.CheckDependencies,
                 dependencyOf: entry.DependencyOf is { } parent && parent < restored.Count ? restored[parent] : null,
                 totalBytes: entry.TotalBytes,
@@ -278,7 +278,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         InstallTarget target,
         string versionLabel,
         string installPath,
-        Func<Task<ModVersion?>> resolveVersion,
+        VersionLookup resolveVersion,
         bool checkDependencies = true,
         DownloadQueueItemViewModel? dependencyOf = null,
         long? totalBytes = null,
@@ -758,7 +758,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
             item.Status = DownloadQueueItemStatus.Downloading;
             item.StatusMessage = Strings.Downloads_ResolvingLink;
 
-            var version = await item.ResolveVersionAsync();
+            var version = await item.ResolveVersionAsync(token);
 
             // Retried since: the new attempt is the one that goes on.
             if (token != item.Token) return;
@@ -1441,7 +1441,7 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
                 InstallTarget.For(depMod),
                 depVersion.Version ?? Strings.Common_Unknown,
                 installPath,
-                () => Task.FromResult<ModVersion?>(depVersion),
+                (_, _) => Task.FromResult<ModVersion?>(depVersion),
                 checkDependencies: false,
                 dependencyOf: item);
             dependency.InstallsBefore = item;
@@ -1464,17 +1464,11 @@ public sealed partial class DownloadQueueViewModel : LocalizedViewModel
         DownloadQueueItemViewModel item, DependencyQuestion wanted, CancellationToken token, Func<ISpModListApi, Task<T>> ask)
         where T : class
     {
-        var waiting = new Progress<TimeSpan>(wait =>
-        {
-            if (token == item.Token && !item.IsFinished)
-                item.StatusMessage = Text(Strings.ModLists_SpModWaitFormat, Text(Strings.Downloads_TimeSecondsFormat, Math.Ceiling(wait.TotalSeconds)));
-        });
-
         for (var failures = 0; ; failures++)
         {
             try
             {
-                return await ask(new SpModListApi(AppServices.SpModApi, waiting));
+                return await ask(new SpModListApi(AppServices.SpModApi, item.ShowsWaits(token)));
             }
             catch (Exception ex) when (!token.IsCancellationRequested)
             {

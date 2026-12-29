@@ -66,5 +66,5 @@
 
 ## Scope
 - **One SPT install at a time.** The record of what's installed belongs to the app, not to the install it points at, so pointing Options at a second SPT folder will carry the first one's records across. Use a separate copy of the app per install.
-- **The catalog refreshes once per session** in the background. Mods published while the app is open won't appear until you press Refresh cache or restart - except the mods you have installed, which update notifications re-read on every check while they're on.
+- **New listings can lag behind the site.** The app asks sp-mod what's new about every 20 minutes while you use it, and when you press Refresh cache, but sp-mod hands out saved copies of its list that can be 15 minutes old or more. Updates for the mods you have installed are asked for separately and can show sooner. Listings removed from sp-mod go at the next full read, once a day.
 - **Most changes wait until SPT is closed.** T***** and the server lock the files being replaced, so an install waits for them, and removing or disabling asks first. An update the server doesn't read can go in while it runs - see [Downloads](Downloads#updating-while-the-server-runs).
