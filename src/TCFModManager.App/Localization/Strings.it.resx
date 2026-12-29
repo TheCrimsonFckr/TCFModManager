@@ -13762,8 +13762,20 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Questo PC: {0:N0}. Altri PC su questa rete: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Richieste a sp-mod nell'ultimo minuto e nelle ultime 24 ore. Fai clic per vedere come funziona.</value>
+  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
+    <value>Ultimo minuto, questa app: {0} / {1}</value>
+  </data>
+  <data name="Usage_HourFormat" xml:space="preserve">
+    <value>Ultima ora, il tuo indirizzo IP: {0:N0}</value>
+  </data>
+  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
+    <value>Ultime 24 ore, il tuo indirizzo IP: {0:N0} / {1:N0}</value>
+  </data>
+  <data name="Usage_ToolTipSharing" xml:space="preserve">
+    <value>La condivisione è attiva e conta nei totali per IP</value>
+  </data>
+  <data name="Usage_ToolTipClick" xml:space="preserve">
+    <value>Fai clic per vedere come funziona.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
     <value>{0} / {1} al min</value>

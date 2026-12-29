@@ -13762,8 +13762,20 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Ce PC : {0:N0}. Autres PC sur ce réseau : {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Requêtes à sp-mod au cours de la dernière minute et des dernières 24 heures. Cliquez pour savoir comment ça marche.</value>
+  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
+    <value>Dernière minute, cette application : {0} / {1}</value>
+  </data>
+  <data name="Usage_HourFormat" xml:space="preserve">
+    <value>Dernière heure, votre adresse IP : {0:N0}</value>
+  </data>
+  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
+    <value>Dernières 24 heures, votre adresse IP : {0:N0} / {1:N0}</value>
+  </data>
+  <data name="Usage_ToolTipSharing" xml:space="preserve">
+    <value>Le partage est activé et compte dans les totaux par IP</value>
+  </data>
+  <data name="Usage_ToolTipClick" xml:space="preserve">
+    <value>Cliquez pour savoir comment ça marche.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
     <value>{0} / {1} par min</value>

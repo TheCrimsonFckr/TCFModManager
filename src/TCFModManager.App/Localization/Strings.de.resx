@@ -13762,8 +13762,20 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Dieser PC: {0:N0}. Andere PCs in diesem Netzwerk: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Anfragen an sp-mod in der letzten Minute und den letzten 24 Stunden. Klicke, um zu sehen, wie es funktioniert.</value>
+  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
+    <value>Letzte Minute, diese App: {0} / {1}</value>
+  </data>
+  <data name="Usage_HourFormat" xml:space="preserve">
+    <value>Letzte Stunde, deine IP-Adresse: {0:N0}</value>
+  </data>
+  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
+    <value>Letzte 24 Stunden, deine IP-Adresse: {0:N0} / {1:N0}</value>
+  </data>
+  <data name="Usage_ToolTipSharing" xml:space="preserve">
+    <value>Teilen ist an und zählt zu den IP-Summen</value>
+  </data>
+  <data name="Usage_ToolTipClick" xml:space="preserve">
+    <value>Klicke, um zu sehen, wie es funktioniert.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
     <value>{0} / {1} pro Min.</value>

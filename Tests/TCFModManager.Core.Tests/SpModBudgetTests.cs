@@ -250,6 +250,63 @@ public sealed class SpModBudgetTests : IDisposable
     }
 
     [Fact]
+    public void TheLastHourGoesOverTheClocksHour()
+    {
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 18, 50, 0, TimeSpan.Zero) };
+        var usage = new SpModUsage(_folder.FullName, "here", clock);
+        usage.Sent();
+        clock.Now = new(2026, 12, 29, 19, 5, 0, TimeSpan.Zero);
+        usage.Sent();
+        usage.Save();
+        Assert.Equal(2, usage.LastHour);
+        Assert.Equal(2, new SpModUsage(_folder.FullName, "here", clock).LastHour);
+
+        clock.Now = new(2026, 12, 29, 19, 50, 0, TimeSpan.Zero);
+        Assert.Equal(2, usage.LastHour);
+        clock.Now = new(2026, 12, 29, 19, 55, 0, TimeSpan.Zero);
+        Assert.Equal(1, usage.LastHour);
+        clock.Now = new(2026, 12, 29, 20, 10, 0, TimeSpan.Zero);
+        Assert.Equal((0, 2), (usage.LastHour, usage.Total));
+    }
+
+    [Fact]
+    public void TheLastHourIsEveryCopys()
+    {
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 18, 59, 0, TimeSpan.Zero) };
+        var here = new SpModUsage(_folder.FullName, "here", clock) { CountsNetwork = true };
+        var beside = new SpModUsage(_folder.FullName, "beside", clock);
+        var there = new SpModUsage(clock: clock);
+        here.Sent();
+        beside.Sent();
+        beside.Sent();
+        beside.Save();
+        for (var i = 0; i < 4; i++) there.Sent();
+        clock.Now = new(2026, 12, 29, 19, 4, 0, TimeSpan.Zero);
+        Tell(here, there);
+        Tell(here, there);
+
+        Assert.Equal(7, here.LastHour);
+        here.CountsNetwork = false;
+        Assert.Equal(3, here.LastHour);
+    }
+
+    [Fact]
+    public void ACopyThatDoesNotSayItsLastHourCountsForTheClocksHour()
+    {
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 19, 30, 0, TimeSpan.Zero) };
+        var hour = clock.Now.ToUnixTimeSeconds() / 3600;
+        var here = new SpModUsage(clock: clock) { CountsNetwork = true };
+
+        here.Heard(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new
+        {
+            V = 1,
+            Copies = new Dictionary<string, object> { ["older"] = new Dictionary<string, int> { [$"{hour - 1}"] = 50, [$"{hour}"] = 6 } },
+        })));
+
+        Assert.Equal((6, 56), (here.LastHour, here.Total));
+    }
+
+    [Fact]
     public void ItDropsBelowALimitWhenEnoughHoursHaveLeft()
     {
         var clock = new SkippingClock { Now = new(2026, 12, 29, 9, 30, 0, TimeSpan.Zero) };
@@ -398,7 +455,13 @@ public sealed class SpModBudgetTests : IDisposable
             for (var i = 0; i < 100; i++) usage.Sent();
         }
 
-        Assert.Equal(2500, usage.Total);
+        for (var minute = 5; minute < 60; minute += 5)
+        {
+            clock.Now = start.AddHours(25).AddMinutes(minute);
+            usage.Sent();
+        }
+
+        Assert.InRange(usage.Total, 2411, 2511);
         Assert.InRange(Encoding.UTF8.GetByteCount(usage.ToMessage()), 1, 1400);
     }
 

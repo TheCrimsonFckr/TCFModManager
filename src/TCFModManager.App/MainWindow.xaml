@@ -76,7 +76,7 @@
                         Appearance="Transparent"
                         BorderThickness="0"
                         DataContext="{x:Static app:AppServices.SpModUsage}"
-                        ToolTip="{loc:Str Usage_ToolTip}"
+                        ToolTip="{Binding ToolTip}"
                         Click="SpModUsageButton_Click">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock FontSize="12" Text="{Binding MinuteTicker}">

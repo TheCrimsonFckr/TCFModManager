@@ -32,6 +32,10 @@ public sealed class SpModUsage
     // Hours kept: the current one and every one that is still partly inside the window.
     private const int HoursKept = 25;
 
+    // The last hour is kept in stretches of five minutes: the current one and every one still partly inside it.
+    private const int StretchSeconds = 300;
+    private const int StretchesKept = 13;
+
     private const int MostAnHour = 20_000;
     private const int MostCopies = 32;
 
@@ -48,6 +52,9 @@ public sealed class SpModUsage
     private readonly Dictionary<string, Dictionary<long, int>> _onThisPc = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Dictionary<long, int>> _onTheNetwork = new(StringComparer.Ordinal);
 
+    // By copy, this one included. A copy from before v2.1.1 doesn't say.
+    private readonly Dictionary<string, Dictionary<long, int>> _lastHour = new(StringComparer.Ordinal);
+
     private DateTimeOffset _othersReadAt;
     private DateTimeOffset? _refusedUntil;
     private bool _countsNetwork;
@@ -58,6 +65,7 @@ public sealed class SpModUsage
     {
         public string Id { get; set; } = "";
         public Dictionary<string, int> Hours { get; set; } = [];
+        public Dictionary<string, int> LastHour { get; set; } = [];
         public Dictionary<string, Dictionary<string, int>> Network { get; set; } = [];
         public DateTimeOffset? RefusedUntil { get; set; }
     }
@@ -127,6 +135,27 @@ public sealed class SpModUsage
         get { lock (_lock) return _countsNetwork ? _onTheNetwork.Values.Sum(Sum) : 0; }
     }
 
+    // The part of the total sent in the last hour, to within five minutes.
+    public int LastHour
+    {
+        get
+        {
+            ReadOthersOnThisPc();
+            lock (_lock)
+            {
+                var copies = _onThisPc.Append(KeyValuePair.Create(Id, _mine));
+                return (_countsNetwork ? copies.Concat(_onTheNetwork) : copies).Sum(copy => LastHourOf(copy.Key, copy.Value));
+            }
+        }
+    }
+
+    // The clock's own hour, for a copy that doesn't say.
+    private int LastHourOf(string id, Dictionary<long, int> hours)
+    {
+        var stretches = _lastHour.GetValueOrDefault(id)?.Where(s => IsInLastHour(s.Key)).ToList();
+        return stretches is { Count: > 0 } ? stretches.Sum(s => s.Value) : hours.GetValueOrDefault(HourNow());
+    }
+
     // How many copies on the network have sent something in the last 24 hours.
     public int NetworkCopies
     {
@@ -139,6 +168,10 @@ public sealed class SpModUsage
         {
             var hour = HourNow();
             _mine[hour] = _mine.GetValueOrDefault(hour) + 1;
+
+            if (!_lastHour.TryGetValue(Id, out var stretches)) _lastHour[Id] = stretches = [];
+            var stretch = StretchNow();
+            stretches[stretch] = stretches.GetValueOrDefault(stretch) + 1;
             _dirty = true;
         }
 
@@ -182,7 +215,8 @@ public sealed class SpModUsage
         {
             var copies = new Dictionary<string, Dictionary<string, int>> { [Id] = Written(_mine) };
             foreach (var (id, hours) in _onThisPc) copies[id] = Written(hours);
-            return JsonSerializer.Serialize(new Message { V = 1, Copies = copies });
+            var lastHour = copies.Keys.Where(_lastHour.ContainsKey).ToDictionary(id => id, id => Written(_lastHour[id], IsInLastHour));
+            return JsonSerializer.Serialize(new Message { V = 1, Copies = copies, LastHour = lastHour });
         }
     }
 
@@ -190,6 +224,7 @@ public sealed class SpModUsage
     {
         public int V { get; set; }
         public Dictionary<string, Dictionary<string, int>> Copies { get; set; } = [];
+        public Dictionary<string, Dictionary<string, int>>? LastHour { get; set; }
     }
 
     // Takes in what another copy sent. Returns whether it names a copy not heard of before, or null when it can't be read.
@@ -230,6 +265,12 @@ public sealed class SpModUsage
                     known[hour] = count;
                     changed = true;
                 }
+
+                if (said.LastHour?.GetValueOrDefault(id) is not { } lately) continue;
+                if (!_lastHour.TryGetValue(id, out var stretches)) _lastHour[id] = stretches = [];
+                foreach (var stretch in stretches.Keys.Where(s => !IsInLastHour(s)).ToList()) stretches.Remove(stretch);
+                foreach (var (stretch, count) in Read(lately, IsInLastHour))
+                    stretches[stretch] = Math.Max(count, stretches.GetValueOrDefault(stretch));
             }
 
             if (changed) _dirty = true;
@@ -253,6 +294,7 @@ public sealed class SpModUsage
         if (saved.Id.Length > 0) Id = saved.Id;
         _refusedUntil = saved.RefusedUntil;
         foreach (var (hour, count) in Read(saved.Hours)) _mine[hour] = count;
+        _lastHour[Id] = Read(saved.LastHour, IsInLastHour);
         foreach (var (id, hours) in saved.Network.Take(MostCopies)) _onTheNetwork[id] = Read(hours);
     }
 
@@ -276,6 +318,7 @@ public sealed class SpModUsage
                     if (ReadFile(file) is not { Id.Length: > 0 } saved || saved.Id == Id) continue;
 
                     _onThisPc[saved.Id] = Read(saved.Hours);
+                    _lastHour[saved.Id] = Read(saved.LastHour, IsInLastHour);
                     _onTheNetwork.Remove(saved.Id);
                 }
             }
@@ -331,12 +374,15 @@ public sealed class SpModUsage
                 if (!_dirty) return;
                 _dirty = false;
                 Forget(_mine);
+                if (_lastHour.TryGetValue(Id, out var stretches))
+                    foreach (var stretch in stretches.Keys.Where(s => !IsInLastHour(s)).ToList()) stretches.Remove(stretch);
                 foreach (var hours in _onTheNetwork.Values) Forget(hours);
 
                 saved = new Saved
                 {
                     Id = Id,
                     Hours = Written(_mine),
+                    LastHour = stretches is null ? [] : Written(stretches, IsInLastHour),
                     Network = _onTheNetwork.Where(c => c.Value.Count > 0).ToDictionary(c => c.Key, c => Written(c.Value)),
                     RefusedUntil = _refusedUntil,
                 };
@@ -361,6 +407,10 @@ public sealed class SpModUsage
 
     private long HourNow() => _clock.GetUtcNow().ToUnixTimeSeconds() / 3600;
 
+    private long StretchNow() => _clock.GetUtcNow().ToUnixTimeSeconds() / StretchSeconds;
+
+    private bool IsInLastHour(long stretch) => StretchNow() - stretch is >= 0 and < StretchesKept;
+
     private bool IsKept(long hour) => HourNow() - hour is >= 0 and < HoursKept;
 
     // When an hour's requests are all more than 24 hours old.
@@ -373,14 +423,18 @@ public sealed class SpModUsage
         foreach (var hour in hours.Keys.Where(h => !IsKept(h)).ToList()) hours.Remove(hour);
     }
 
-    private Dictionary<string, int> Written(Dictionary<long, int> hours) =>
-        hours.Where(h => IsKept(h.Key)).ToDictionary(h => h.Key.ToString(CultureInfo.InvariantCulture), h => h.Value);
+    private Dictionary<string, int> Written(Dictionary<long, int> hours) => Written(hours, IsKept);
 
-    private Dictionary<long, int> Read(Dictionary<string, int> hours)
+    private static Dictionary<string, int> Written(Dictionary<long, int> counts, Func<long, bool> isKept) =>
+        counts.Where(h => isKept(h.Key)).ToDictionary(h => h.Key.ToString(CultureInfo.InvariantCulture), h => h.Value);
+
+    private Dictionary<long, int> Read(Dictionary<string, int> hours) => Read(hours, IsKept);
+
+    private static Dictionary<long, int> Read(Dictionary<string, int> hours, Func<long, bool> isKept)
     {
         var read = new Dictionary<long, int>();
         foreach (var (key, count) in hours)
-            if (long.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var hour) && IsKept(hour) && count > 0)
+            if (long.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var hour) && isKept(hour) && count > 0)
                 read[hour] = Math.Min(count, MostAnHour);
         return read;
     }

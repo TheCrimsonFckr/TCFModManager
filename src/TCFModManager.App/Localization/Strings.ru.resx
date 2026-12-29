@@ -14325,8 +14325,20 @@
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Этот ПК: {0:N0}. Другие ПК в этой сети: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Запросы к sp-mod за последнюю минуту и за последние 24 часа. Нажмите, чтобы узнать, как это работает.</value>
+  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
+    <value>Последняя минута, это приложение: {0} / {1}</value>
+  </data>
+  <data name="Usage_HourFormat" xml:space="preserve">
+    <value>Последний час, ваш IP-адрес: {0:N0}</value>
+  </data>
+  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
+    <value>Последние 24 часа, ваш IP-адрес: {0:N0} / {1:N0}</value>
+  </data>
+  <data name="Usage_ToolTipSharing" xml:space="preserve">
+    <value>Обмен включён и учитывается в итогах по IP</value>
+  </data>
+  <data name="Usage_ToolTipClick" xml:space="preserve">
+    <value>Нажмите, чтобы узнать, как это работает.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
     <value>{0} / {1} в мин</value>
