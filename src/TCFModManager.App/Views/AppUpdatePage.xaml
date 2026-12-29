@@ -83,7 +83,7 @@
                         Margin="0,12,0,0"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         TextWrapping="Wrap"
-                        Text="{loc:Str AppUpdate_UpToDate}"
+                        Text="{loc:Str AppUpdate_NewestInList}"
                         Visibility="{Binding ShowUpToDate, Converter={StaticResource BoolToVis}}" />
 
                     <StackPanel Visibility="{Binding HasUnfinished, Converter={StaticResource BoolToVis}}">

@@ -361,8 +361,8 @@
   <data name="AppUpdate_RestartFailed" xml:space="preserve">
     <value>Die neue Version ist installiert, ließ sich aber nicht starten. Schließe die App und starte sie neu.</value>
   </data>
-  <data name="AppUpdate_UpToDate" xml:space="preserve">
-    <value>Du hast die neueste auf sp-mod.com veröffentlichte Version.</value>
+  <data name="AppUpdate_NewestInList" xml:space="preserve">
+    <value>Das ist die neueste Version in der Liste von sp-mod. Eine neue Version kann 15 Minuten oder länger brauchen, bis sie hier erscheint.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>SO LIEST DU DIE VERSIONSNUMMER</value>

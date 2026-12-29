@@ -361,8 +361,8 @@
   <data name="AppUpdate_RestartFailed" xml:space="preserve">
     <value>Новая версия установлена, но не запустилась. Закройте приложение и запустите его снова.</value>
   </data>
-  <data name="AppUpdate_UpToDate" xml:space="preserve">
-    <value>У вас самая новая версия из опубликованных на sp-mod.com.</value>
+  <data name="AppUpdate_NewestInList" xml:space="preserve">
+    <value>Это самая новая версия в списке sp-mod. Новая версия может появиться здесь через 15 минут или позже.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>КАК ЧИТАТЬ НОМЕР ВЕРСИИ</value>

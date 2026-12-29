@@ -1273,8 +1273,8 @@ A mod list records which mods to install and enable. Applying one downloads what
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Couldn't check for updates</value>
   </data>
-  <data name="AppUpdate_UpToDate" xml:space="preserve">
-    <value>You're on the newest version published on sp-mod.com.</value>
+  <data name="AppUpdate_NewestInList" xml:space="preserve">
+    <value>This is the newest version in sp-mod's list. A new release can take 15 minutes or more to show.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>HOW TO READ THE VERSION NUMBER</value>

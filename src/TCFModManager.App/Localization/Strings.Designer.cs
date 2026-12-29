@@ -365,7 +365,7 @@ internal static class Strings
     internal static string AppUpdate_LatestLabel => LocalizationService.Get("AppUpdate_LatestLabel");
     internal static string AppUpdate_CheckNow => LocalizationService.Get("AppUpdate_CheckNow");
     internal static string AppUpdate_CheckFailedTitle => LocalizationService.Get("AppUpdate_CheckFailedTitle");
-    internal static string AppUpdate_UpToDate => LocalizationService.Get("AppUpdate_UpToDate");
+    internal static string AppUpdate_NewestInList => LocalizationService.Get("AppUpdate_NewestInList");
     internal static string AppUpdate_VersionGuideHeader => LocalizationService.Get("AppUpdate_VersionGuideHeader");
     internal static string AppUpdate_PatternPatch => LocalizationService.Get("AppUpdate_PatternPatch");
     internal static string AppUpdate_PatchNote => LocalizationService.Get("AppUpdate_PatchNote");
