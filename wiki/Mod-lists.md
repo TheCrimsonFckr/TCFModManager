@@ -65,7 +65,7 @@ On a list someone else made, imported or served to you, **Configs from this list
 - Your own file is copied aside the first time a list changes it. **Put my originals back** restores it and stops taking the list's configs. That also undoes changes you've made to the file since, so a copy of it goes in `data\configBackups\` first.
 
 ## Importing a list from sp-mod
-sp-mod has Mod Lists of its own, and **New list → Import from sp-mod** brings one in by its address. Paste the link - a private list's share link works too - press **Read list**, and see everything on it before anything is saved. **Find lists on sp-mod** opens the site's lists page, where you can search and filter by SPT version; copy a list's address, come back, and the box fills itself.
+sp-mod has Mod Lists of its own, and **New list → Import from sp-mod** brings one in by its address. Paste the link - a hidden list's share link works too - press **Read list**, and see everything on it before anything is saved. **Find lists on sp-mod** opens the site's lists page, where you can search and filter by SPT version; copy a list's address, come back, and the box fills itself.
 
 The review sorts the list into what each entry is, with a tick on every row:
 

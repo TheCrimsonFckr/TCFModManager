@@ -117,7 +117,7 @@ The [Planning page](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Plannin
 
 ## Issues
 ### I will not respond to issues raised in the comments.
-Use the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues) - bugs, wording, translations, feature requests or questions. The easiest way is **Help - Report a problem** in the app (or **Details** beside a failure): it builds the report with the log attached for you. Otherwise attach `data\logs\tcfmm-<date>.log`, ideally after adding the `verbose` marker file and reproducing the problem. The [wiki](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Troubleshooting) covers the common ones first.
+Use the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues) - bugs, wording, translations, feature requests or questions. The easiest way is **Help - Report a problem** in the app (or **Details** beside a failure): it builds the report with the log attached for you. Otherwise attach `data\logs\tcfmm-<date>.log`, ideally after turning on **Debug mode** in **Options > Advanced** and making the problem happen again. The [wiki](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Troubleshooting) covers the common ones first.
 
 
 ## Disclaimer

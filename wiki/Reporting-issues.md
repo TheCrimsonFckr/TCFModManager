@@ -3,7 +3,7 @@
 Issues go on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues) of the app's sp-mod page - bugs, wording, translations, feature requests or questions. The tab is in English.
 
 ## Report a problem
-The app builds the report for you: the error, your app, SPT and Windows versions, a few settings and the app's log, with personal details taken out. You see the exact text first. Nothing is sent until you press **Open Issues tab**.
+The app builds the report for you: the error, your app, SPT and Windows versions, a few settings and the app's log, with personal details taken out. You see the exact text first. Nothing is sent until you press **Open Issues tab**. A long log is cut to its newest 5,000 lines, plus up to 500 earlier lines of warnings and errors.
 
 It opens from:
 - **Help - Report a problem**, for anything. It holds your setup and the log.
@@ -33,4 +33,8 @@ The SPT install folder stays, minus your user folder - which drive and layout yo
 **Open Issues tab** uploads the log part to [codepaste.sp-mod.com](https://codepaste.sp-mod.com/). It is encrypted in the app before it leaves, and the key is only in the link. Anyone with the link can read it. It is deleted after 3 months. If the upload fails, the log goes into the copied report instead and the window says why.
 
 ## A more detailed log
-For a problem that is hard to pin down, put an empty file named `verbose` (no extension) in `data\logs` or next to `TCFModManager.exe`, restart the app and make it happen again before reporting.
+For a problem that is hard to pin down, turn on **Debug mode** in **Options - Advanced**, make the problem happen again, then report it. It works straight away and stays on until you turn it off.
+
+The log then says how each request to sp-mod went. Turning it on also logs what the app is doing at that moment, and asks sp-mod one question to test the connection. Your sp-mod sign-in and a hidden list's share token are never written.
+
+If the app closes before you can get to Options, put an empty file named `verbose` (no extension) in `data\logs` or next to `TCFModManager.exe`, then start the app. The switch shows On and is greyed out until you delete the file and restart.

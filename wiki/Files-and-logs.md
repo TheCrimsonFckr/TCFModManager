@@ -50,4 +50,8 @@ Three more folders are created inside your **SPT install**, all hidden: `.tcfmm-
 `data\installedMods.json` - not folder names, not DLL file versions - is the authority on what's installed and at what version.
 
 ## Logging
-Info level by default, rotated daily as `tcfmm-<yyyyMMdd>.log`. To get Debug-level output in the same log, drop an empty file named `verbose` - no extension - next to the exe or in `data\logs`, then restart the app.
+Info level by default, one file a day as `tcfmm-<yyyyMMdd>.log`. Files over 7 days old are cleared at start and when the day changes.
+
+**Debug mode** in **Options - Advanced** adds Debug lines to the same log, straight away and until you turn it off. An empty file named `verbose` - no extension - next to the exe or in `data\logs` does the same from the next start, for when the app closes before you can get to Options.
+
+`[Http]` lines are the app's requests to sp-mod: the address, the answer, how long it took and whether it was a saved copy. Most need Debug mode. A 429, sp-mod asking the app to slow down, is always logged, and so is a count of the requests, once an hour and when the app closes.
