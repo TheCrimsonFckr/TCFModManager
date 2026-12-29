@@ -812,6 +812,67 @@
             <tcf:SettingSwitch IsChecked="{Binding ListsFollowUpdates}" />
         </ui:CardControl>
 
+        <!-- OPEN-102 S5: how much of sp-mod's daily limit this connection has used. -->
+        <ui:CardExpander
+            x:Name="SpModUsageCard"
+            Style="{StaticResource SettingExpander}"
+            Icon="{ui:SymbolIcon CloudSync24}"
+            DataContext="{x:Static app:AppServices.SpModUsage}">
+            <ui:CardExpander.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_UsageHeader}" />
+                        <TextBlock Style="{StaticResource SettingHint}" Text="{Binding OptionsHint}" />
+                    </StackPanel>
+                    <TextBlock
+                        Grid.Column="1"
+                        Style="{StaticResource SettingTitle}"
+                        Margin="14,0,12,0"
+                        VerticalAlignment="Center"
+                        Text="{Binding Ticker}" />
+                </Grid>
+            </ui:CardExpander.Header>
+
+            <StackPanel>
+                <Border Style="{StaticResource FirstSubSetting}">
+                    <StackPanel>
+                        <TextBlock
+                            Style="{StaticResource SettingHint}"
+                            Text="{Binding SplitLine}"
+                            Visibility="{Binding SplitLine, Converter={StaticResource NullToCollapsed}}" />
+                        <TextBlock Style="{StaticResource SettingHint}" Text="{Binding LimitsLine}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SubSetting}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_UsageNetworkTitle}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_UsageNetworkHint}" />
+                            <TextBlock
+                                Style="{StaticResource SettingNote}"
+                                Margin="0,4,0,0"
+                                Text="{Binding NetworkLine}"
+                                Visibility="{Binding NetworkLine, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                        <tcf:SettingSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding AddsNetwork}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ui:CardExpander>
+
         <!-- Apart from Monitor mode (R3): it works the same whichever mode the install buttons are in. -->
         <ui:CardExpander
             Style="{StaticResource SettingExpander}"

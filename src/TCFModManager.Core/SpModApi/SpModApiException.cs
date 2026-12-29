@@ -18,10 +18,28 @@ public class SpModApiException : Exception
     }
 }
 
-// Thrown for HTTP 429 responses. Callers should back off for RetryAfter before retrying.
+// Why a request to sp-mod got no answer that a later one would get.
+public enum SpModHold
+{
+    // sp-mod's 429: too many requests at once.
+    RateLimit,
+
+    // sp-mod refuses everything from this connection (403).
+    Refused,
+
+    // The app's own limits on the requests of a day, see SpModBudget: an automatic request, one the
+    // user chose not to send, and any at all.
+    AutomaticLimit,
+    NotCarriedOn,
+    DayLimit,
+}
+
+// Thrown when sp-mod, or the app's own limit, holds requests back. Callers should back off for RetryAfter before retrying.
 public sealed class SpModApiRateLimitedException : SpModApiException
 {
     public TimeSpan? RetryAfter { get; }
+
+    public SpModHold Why { get; init; } = SpModHold.RateLimit;
 
     // When sp-mod takes requests again.
     public DateTimeOffset? Until { get; init; }

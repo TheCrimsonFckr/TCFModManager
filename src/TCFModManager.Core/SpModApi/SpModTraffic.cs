@@ -2,24 +2,46 @@ namespace TCFModManager.Core.SpModApi;
 
 //
 // What the app is asking sp-mod, so a background lookup can wait until nothing else is, and the pause
-// sp-mod last asked for (429), which everything keeps to: until it ends a request fails at once
-// without being sent.
+// sp-mod last asked for (429, or a 403 for everything), which everything keeps to: until it ends a
+// request fails at once without being sent. The app's own limits on a day's requests hold them back
+// the same way, see SpModBudget.
 //
-public sealed class SpModTraffic(TimeProvider? clock = null)
+public sealed class SpModTraffic
 {
     private static readonly AsyncLocal<bool> InBackground = new();
+    private static readonly AsyncLocal<bool> Automatic = new();
     private static readonly AsyncLocal<Pass?> Press = new();
 
-    private readonly TimeProvider _clock = clock ?? TimeProvider.System;
+    private readonly TimeProvider _clock;
     private readonly object _lock = new();
 
     private int _asking;
     private DateTimeOffset _busyUntil;
     private DateTimeOffset _pausedUntil;
+    private SpModHold _pausedFor;
     private DateTimeOffset _lastLetThrough;
+
+    private bool _carriesOn;
+    private DateTimeOffset _declinedUntil;
+    private Task<bool>? _askingUser;
 
     // How often a press may ask during a pause.
     private static readonly TimeSpan LetThroughEvery = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan LetThroughEveryWhenRefused = TimeSpan.FromHours(1);
+
+    // How long a No to carrying on stands for the other requests of the same press.
+    private static readonly TimeSpan DeclinedFor = TimeSpan.FromSeconds(30);
+
+    public SpModTraffic(TimeProvider? clock = null, SpModUsage? usage = null)
+    {
+        _clock = clock ?? TimeProvider.System;
+        Usage = usage ?? new SpModUsage(clock: _clock);
+        Requests = new SpModRequestCount(_clock);
+
+        if (Usage.RefusedUntil is not { } until) return;
+        _pausedUntil = until;
+        _pausedFor = SpModHold.Refused;
+    }
 
     private sealed class Pass
     {
@@ -30,7 +52,12 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
 
     internal TimeProvider Clock => _clock;
 
-    public SpModRequestCount Requests { get; } = new(clock ?? TimeProvider.System);
+    public SpModRequestCount Requests { get; }
+
+    public SpModUsage Usage { get; }
+
+    // Asks the user whether to go on sending from SpModBudget.AsksFrom, given the count. Without it they are sent.
+    public Func<int, Task<bool>>? AskToCarryOn { get; set; }
 
     // When sp-mod takes requests again, or null when it isn't pausing them.
     public DateTimeOffset? PausedUntil
@@ -41,12 +68,40 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
         }
     }
 
-    // Marks what it asks as a background lookup, which nothing waits for.
+    // What holds back a request the user makes, and until when; null when nothing does.
+    public (SpModHold Why, DateTimeOffset Until)? Held
+    {
+        get
+        {
+            lock (_lock)
+                if (_pausedUntil > _clock.GetUtcNow()) return (_pausedFor, _pausedUntil);
+
+            return Usage.Total >= SpModBudget.Stops ? (SpModHold.DayLimit, Usage.DropsBelow(SpModBudget.Stops)) : null;
+        }
+    }
+
+    // Marks what it asks as a background lookup, which nothing waits for. Automatic too.
     public static async Task<T> BackgroundAsync<T>(Func<Task<T>> ask)
     {
         InBackground.Value = true;
+        Automatic.Value = true;
         return await ask().ConfigureAwait(false);
     }
+
+    // Marks what it asks as nobody's press: the first to stop when a day's requests run high.
+    public static async Task<T> AutomaticAsync<T>(Func<Task<T>> ask)
+    {
+        Automatic.Value = true;
+        return await ask();
+    }
+
+    public static async Task AutomaticAsync(Func<Task> ask)
+    {
+        Automatic.Value = true;
+        await ask();
+    }
+
+    public static bool IsAutomatic => Automatic.Value;
 
     //
     // For a button that asks sp-mod: the first request of it goes out even during a pause, as the
@@ -57,6 +112,7 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
     {
         var pass = new Pass();
         Press.Value = pass;
+        Automatic.Value = false;
         try
         {
             return await ask();
@@ -88,16 +144,18 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
 
     internal async Task<T> TrackAsync<T>(Func<Task<T>> ask)
     {
-        var pause = PausedUntil;
-        if (pause is { } until && !LetsThrough())
+        DateTimeOffset? pause;
+        SpModHold pausedFor;
+        lock (_lock)
         {
-            var left = Math.Max(1, Math.Ceiling((until - _clock.GetUtcNow()).TotalSeconds));
-            throw new SpModApiRateLimitedException(null, $"not asked, sp-mod paused requests until {until.ToLocalTime():HH:mm:ss}", TimeSpan.FromSeconds(left))
-            {
-                Until = until,
-                NotSent = true,
-            };
+            pause = _pausedUntil > _clock.GetUtcNow() ? _pausedUntil : null;
+            pausedFor = _pausedFor;
         }
+
+        if (pause is { } until && !LetsThrough(pausedFor))
+            throw NotSent(pausedFor, until);
+
+        await KeepToTheDaysLimitsAsync().ConfigureAwait(false);
 
         var counts = !InBackground.Value;
         if (counts) lock (_lock) _asking++;
@@ -109,8 +167,7 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
         }
         catch (SpModApiRateLimitedException ex) when (ex.Until is { } next)
         {
-            lock (_lock)
-                if (pause is not null || next > _pausedUntil) _pausedUntil = next;
+            Pause(ex.Why, next, evenIfShorter: pause is not null);
             throw;
         }
         finally
@@ -126,14 +183,86 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
         }
     }
 
-    private bool LetsThrough()
+    private void Pause(SpModHold why, DateTimeOffset until, bool evenIfShorter)
+    {
+        lock (_lock)
+        {
+            if (!evenIfShorter && until <= _pausedUntil) return;
+            _pausedUntil = until;
+            _pausedFor = why;
+        }
+
+        Usage.RefusedUntil = why == SpModHold.Refused ? until : null;
+    }
+
+    private SpModApiRateLimitedException NotSent(SpModHold why, DateTimeOffset until)
+    {
+        var left = Math.Max(1, Math.Ceiling((until - _clock.GetUtcNow()).TotalSeconds));
+        return new SpModApiRateLimitedException(null, $"{why}, {until.ToLocalTime():HH:mm:ss}", TimeSpan.FromSeconds(left))
+        {
+            Why = why,
+            Until = until,
+            NotSent = true,
+        };
+    }
+
+    private async Task KeepToTheDaysLimitsAsync()
+    {
+        var sent = Usage.Total;
+        if (sent < SpModBudget.AsksFrom)
+            lock (_lock) _carriesOn = false;
+
+        if (sent < SpModBudget.AutomaticStops) return;
+
+        SpModApiRateLimitedException Over(SpModHold why, int limit) => NotSent(why, Usage.DropsBelow(limit));
+
+        if (Automatic.Value) throw Over(SpModHold.AutomaticLimit, SpModBudget.AutomaticStops);
+        if (sent >= SpModBudget.Stops) throw Over(SpModHold.DayLimit, SpModBudget.Stops);
+        if (sent < SpModBudget.AsksFrom || AskToCarryOn is not { } ask) return;
+        if (!await CarriesOnAsync(ask, sent).ConfigureAwait(false)) throw Over(SpModHold.NotCarriedOn, SpModBudget.AsksFrom);
+    }
+
+    // One question for all the requests waiting on it.
+    private async Task<bool> CarriesOnAsync(Func<int, Task<bool>> ask, int sent)
+    {
+        Task<bool> answer;
+        lock (_lock)
+        {
+            if (_carriesOn) return true;
+            if (_clock.GetUtcNow() < _declinedUntil) return false;
+            answer = _askingUser ??= ask(sent);
+        }
+
+        var yes = false;
+        try
+        {
+            yes = await answer.ConfigureAwait(false);
+        }
+        finally
+        {
+            lock (_lock)
+            {
+                if (_askingUser == answer)
+                {
+                    _askingUser = null;
+                    _carriesOn = yes;
+                    if (!yes) _declinedUntil = _clock.GetUtcNow() + DeclinedFor;
+                }
+            }
+        }
+
+        return yes;
+    }
+
+    private bool LetsThrough(SpModHold pausedFor)
     {
         if (Press.Value is not { } pass) return false;
 
         lock (_lock)
         {
             var now = _clock.GetUtcNow();
-            if (now - _lastLetThrough < LetThroughEvery || !pass.Use()) return false;
+            var every = pausedFor == SpModHold.Refused ? LetThroughEveryWhenRefused : LetThroughEvery;
+            if (now - _lastLetThrough < every || !pass.Use()) return false;
             _lastLetThrough = now;
             return true;
         }
@@ -142,6 +271,11 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
     private void EndPause(DateTimeOffset pause)
     {
         lock (_lock)
-            if (_pausedUntil == pause) _pausedUntil = default;
+        {
+            if (_pausedUntil != pause) return;
+            _pausedUntil = default;
+        }
+
+        Usage.RefusedUntil = null;
     }
 }

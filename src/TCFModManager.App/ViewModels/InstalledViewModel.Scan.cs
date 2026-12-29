@@ -439,12 +439,12 @@ public partial class InstalledViewModel
 
         for (var asked = 1; ; asked++)
         {
-            var check = await ask();
+            var check = await SpModTraffic.AutomaticAsync(ask);
             if (scan != _scanNumber) return;
 
             var again = asked <= SpModRateLimit.MaxRetries ? check.Wait : null;
             _checks[which] = !check.Failed ? CheckState.Answered : again is null ? CheckState.Failed : CheckState.Waiting;
-            if (check.Failed) _checksPausedUntil = check.PausedUntil;
+            if (check.Failed) (_checksPausedUntil, _checksHeldBy) = (check.PausedUntil, check.Why);
             OnPropertyChanged(nameof(ChecksNotice));
 
             if (again is not { } wait) return;
@@ -460,10 +460,14 @@ public partial class InstalledViewModel
 
     private DateTimeOffset? _checksPausedUntil;
 
+    private SpModHold _checksHeldBy;
+
     // Says that sp-mod hasn't answered one of those; null while both are answered.
     public string? ChecksNotice =>
         _checks.Contains(CheckState.Waiting)
-            ? _checksPausedUntil is { } until ? Text(Strings.Installed_ChecksPausedFormat, ApiProblems.Clock(until)) : Strings.Installed_ChecksWaiting
+            ? _checksPausedUntil is { } until
+                ? Text(_checksHeldBy is SpModHold.RateLimit or SpModHold.Refused ? Strings.Installed_ChecksPausedFormat : Strings.Installed_ChecksLimitFormat, ApiProblems.Clock(until))
+                : Strings.Installed_ChecksWaiting
         : _checks.Contains(CheckState.Failed) ? Strings.Installed_ChecksFailed
         : null;
 

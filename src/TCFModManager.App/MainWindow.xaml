@@ -64,6 +64,37 @@
                     Orientation="Horizontal"
                     VerticalAlignment="Top"
                     DataContext="{x:Static app:AppServices.SpModAccount}">
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,500 it allows. -->
+                    <ui:Button
+                        x:Name="SpModUsageButton"
+                        behaviors:TourTarget.Key="titlebar.usage"
+                        Height="30"
+                        Padding="10,0"
+                        VerticalAlignment="Top"
+                        VerticalContentAlignment="Center"
+                        CornerRadius="0"
+                        Appearance="Transparent"
+                        BorderThickness="0"
+                        DataContext="{x:Static app:AppServices.SpModUsage}"
+                        ToolTip="{Binding ToolTip}"
+                        ToolTipService.ShowDuration="30000"
+                        Click="SpModUsageButton_Click">
+                        <TextBlock FontSize="12" Text="{Binding Ticker}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsVeryHigh}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </ui:Button>
                     <ui:Button
                         x:Name="AppEndorseButton"
                         behaviors:TourTarget.Key="titlebar.endorse"

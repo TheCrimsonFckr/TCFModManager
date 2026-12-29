@@ -7,7 +7,7 @@ namespace TCFModManager.App.Services;
 
 //
 // OPEN-86 M13: a mod's releases that run on the installed SPT from further back than the ten the
-// catalog embeds, asked of sp-mod one mod at a time in the background and kept for three days.
+// catalog embeds, asked of sp-mod in the background and kept for three days (see OlderReleaseLookup).
 // OPEN-100 P6: only while nothing else in the app is asking sp-mod.
 //
 public sealed class OlderModVersions
@@ -16,9 +16,7 @@ public sealed class OlderModVersions
 
     private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(3);
 
-    private const int SaveEvery = 25;
-
-    private const int PerPage = 50;
+    private static readonly TimeSpan AskAgainAfter = TimeSpan.FromHours(1);
 
     private readonly OlderModVersionsStore _store = new();
     private readonly Queue<Mod> _waiting = new();
@@ -72,54 +70,88 @@ public sealed class OlderModVersions
 
     private async Task AskAsync(string spt)
     {
-        AppLog.Info("Catalog", $"asking sp-mod for older releases of {_waiting.Count} mod(s) that show none for SPT {spt}");
+        AppLog.Info("Catalog", $"asking sp-mod which of {_waiting.Count} mod(s) that show no release for SPT {spt} have an older one");
 
+        var lookup = new OlderReleaseLookup(AppServices.SpModApi);
         var asked = 0;
         var found = 0;
 
         while (_waiting.Count > 0 && string.Equals(spt, _spt, StringComparison.OrdinalIgnoreCase))
         {
-            var mod = _waiting.Dequeue();
+            var batch = new List<Mod>();
+            while (batch.Count < OlderReleaseLookup.BatchSize && _waiting.TryDequeue(out var next)) batch.Add(next);
 
+            DateTimeOffset? heldUntil = null;
             try
             {
-                var page = await SpModRateLimit.RetryingAsync(
-                    async () =>
-                    {
-                        await AppServices.SpModApi.Traffic.WhenQuietAsync(Quiet);
-                        return await SpModTraffic.BackgroundAsync(() =>
-                            AppServices.SpModApi.GetModVersionsAsync(mod.Id.ToString(), new ModVersionsQuery { Sort = "-version", PerPage = PerPage }));
-                    },
-                    "OlderModVersions",
-                    CancellationToken.None);
+                var filter = OlderReleaseLookup.FilterFor(spt, AppServices.SptCatalog.Releases);
+                var having = await QuietlyAsync(() => lookup.HavingOneAsync([.. batch.Select(m => m.Id)], filter));
 
-                var fitting = OlderModVersionsStore.Fitting(page.Data, spt);
-                _known = new Dictionary<int, OlderModVersionsStore.Entry>(_known)
+                asked += Learn(batch.Where(m => !having.Contains(m.Id)).ToDictionary(m => m.Id, _ => new List<ModVersionSummary>()));
+                batch.RemoveAll(m => !having.Contains(m.Id));
+
+                while (batch.Count > 0)
                 {
-                    [mod.Id] = new() { CheckedAt = DateTimeOffset.UtcNow, Fitting = fitting },
-                };
-                asked++;
-                if (fitting.Count > 0) found++;
-                if (asked % SaveEvery == 0) await SaveAsync(spt);
+                    var mod = batch[0];
+                    await Task.Delay(Gap);
+                    try
+                    {
+                        var fitting = await QuietlyAsync(() => lookup.FittingAsync(mod.Id, spt));
+                        asked += Learn(new() { [mod.Id] = fitting });
+                        if (fitting.Count > 0) found++;
+                    }
+                    catch (Exception ex) when (IsFailure(ex) && ex is not SpModApiRateLimitedException)
+                    {
+                        AppLog.Warn("Catalog", $"couldn't ask for older releases of {mod.Name}: {ex.Message}");
+                    }
+
+                    batch.RemoveAt(0);
+                }
             }
-            catch (SpModApiRateLimitedException ex) when (SpModRateLimit.WaitFor(ex) is null)
+            catch (SpModApiRateLimitedException ex)
             {
-                _waiting.Enqueue(mod);
-                AppLog.Info("Catalog", $"older releases: {_waiting.Count} left to ask once sp-mod takes requests again ({ex.Message})");
-                await SaveAsync(spt);
+                foreach (var mod in batch) _waiting.Enqueue(mod);
+                heldUntil = ex.Until ?? DateTimeOffset.UtcNow + AskAgainAfter;
+                AppLog.Info("Catalog", $"older releases: {_waiting.Count} left to ask ({ex.Message})");
             }
-            catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)
+            catch (Exception ex) when (IsFailure(ex))
             {
-                AppLog.Warn("Catalog", $"couldn't ask for older releases of {mod.Name}: {ex.Message}");
+                AppLog.Warn("Catalog", $"couldn't ask for older releases of {batch.Count} mod(s): {ex.Message}");
             }
 
-            await Task.Delay(Gap);
+            await SaveAsync(spt);
+            if (heldUntil is { } until) await WaitUntilAsync(until);
+            else await Task.Delay(Gap);
         }
 
-        await SaveAsync(spt);
-
-        AppLog.Info("Catalog", $"older releases: asked {asked} mod(s), {found} have one for SPT {spt}");
+        AppLog.Info("Catalog", $"older releases: asked about {asked} mod(s), {found} have one for SPT {spt}");
         if (found > 0) Found?.Invoke(this, EventArgs.Empty);
+
+        int Learn(Dictionary<int, List<ModVersionSummary>> answers)
+        {
+            var known = new Dictionary<int, OlderModVersionsStore.Entry>(_known);
+            foreach (var (id, fitting) in answers) known[id] = new() { CheckedAt = DateTimeOffset.UtcNow, Fitting = fitting };
+            _known = known;
+            return answers.Count;
+        }
+    }
+
+    private static bool IsFailure(Exception ex) => ex is SpModApiException or HttpRequestException or TaskCanceledException;
+
+    private static Task<T> QuietlyAsync<T>(Func<Task<T>> ask) => SpModRateLimit.RetryingAsync(
+        async () =>
+        {
+            await AppServices.SpModApi.Traffic.WhenQuietAsync(Quiet);
+            return await SpModTraffic.BackgroundAsync(ask);
+        },
+        "OlderModVersions",
+        CancellationToken.None);
+
+    // An hour at a time, as a press can end a pause early.
+    private static Task WaitUntilAsync(DateTimeOffset until)
+    {
+        var left = until - DateTimeOffset.UtcNow;
+        return Task.Delay(left < Gap ? Gap : left > AskAgainAfter ? AskAgainAfter : left);
     }
 
     private Task SaveAsync(string spt)

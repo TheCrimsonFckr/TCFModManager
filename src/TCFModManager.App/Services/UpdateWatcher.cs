@@ -128,7 +128,7 @@ internal sealed class UpdateWatcher
         try
         {
             while (await timer.WaitForNextTickAsync(ct))
-                await CheckAsync(ct);
+                await SpModTraffic.AutomaticAsync(() => CheckAsync(ct));
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -154,7 +154,7 @@ internal sealed class UpdateWatcher
         {
             // Nothing is retried within the tick; the next one tries again (§5).
             AppLog.Warn("Updates", $"check skipped: sp-mod is rate limiting ({ex.Message}), trying again next time");
-            return new UpdateCheckOutcome(UpdateCheckResult.RateLimited);
+            return new UpdateCheckOutcome(UpdateCheckResult.RateLimited, HeldUp: ex);
         }
         catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)
         {
@@ -221,7 +221,7 @@ internal sealed class UpdateWatcher
 
         // An update that would break another installed mod is no update (OPEN-12 F11): set before the
         // cards are rebuilt below, so no toast announces one.
-        var heldChanged = AppServices.HeldBack.Set(answer?.HeldBack ?? [], sptVersion, answer?.NotForSpt, answer?.UpToDate);
+        var heldChanged = AppServices.HeldBack.Set(answer?.HeldBack ?? [], sptVersion, answer?.NotForSpt, answer?.UpToDate, answeredFor: mods);
 
         if (answer is not null) AppServices.ModCache.MarkRead();
 
@@ -372,4 +372,4 @@ public enum UpdateCheckResult
 
 // What one check came to. The counts are only meaningful when Result is Checked.
 internal sealed record UpdateCheckOutcome(
-    UpdateCheckResult Result, int Available = 0, int Announced = 0, bool WasBaseline = false);
+    UpdateCheckResult Result, int Available = 0, int Announced = 0, bool WasBaseline = false, SpModApiRateLimitedException? HeldUp = null);

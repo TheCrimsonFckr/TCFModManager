@@ -28,6 +28,8 @@ public static class ApiProblems
     //
     public static string Describe(Exception ex) => ex switch
     {
+        SpModApiRateLimitedException { Why: not SpModHold.RateLimit, Until: { } until } held => HeldUp(held.Why, until),
+
         SpModApiRateLimitedException { Until: { } until } limited when SpModRateLimit.WaitFor(limited) is null =>
             string.Format(CultureInfo.CurrentCulture, Strings.Api_PausedUntilFormat, Clock(until)),
 
@@ -48,9 +50,20 @@ public static class ApiProblems
     };
 
     // The same sentence for a failure that arrives without its exception; null when sp-mod isn't pausing requests.
-    public static string? Paused => AppServices.SpModApi.Traffic.PausedUntil is { } until
-        ? string.Format(CultureInfo.CurrentCulture, Strings.Api_PausedUntilFormat, Clock(until))
-        : null;
+    public static string? Paused => AppServices.SpModApi.Traffic.Held is { } held ? HeldUp(held.Why, held.Until) : null;
+
+    private static string HeldUp(SpModHold why, DateTimeOffset until)
+    {
+        var sent = AppServices.SpModApi.Traffic.Usage.Total;
+        return why switch
+        {
+            SpModHold.Refused => LocalizationService.Text(Strings.Api_RefusedUntilFormat, Clock(until)),
+            SpModHold.DayLimit => LocalizationService.Text(Strings.Api_DayLimitFormat, sent, Clock(until), SpModBudget.Ceiling),
+            SpModHold.AutomaticLimit => LocalizationService.Text(Strings.Api_AutomaticLimitFormat, sent, Clock(until)),
+            SpModHold.NotCarriedOn => Strings.Api_NotCarriedOn,
+            _ => LocalizationService.Text(Strings.Api_PausedUntilFormat, Clock(until)),
+        };
+    }
 
     // What failed, and the pause when that is why.
     public static string AndPaused(string failed) =>

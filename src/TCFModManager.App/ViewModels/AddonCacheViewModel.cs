@@ -27,6 +27,11 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     // When sp-mod was last asked for the addons, or for those that changed.
     private DateTimeOffset? _readAt;
 
+    private DateTimeOffset? _fullReadAt;
+
+    // How long only the changed addons are asked for before all of them are read again (OPEN-102 Q5).
+    private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(1);
+
     // Addon ids grouped by the mod they attach to, rebuilt whenever AllAddons is replaced.
     private IReadOnlyDictionary<int, List<Addon>> _byParent = new Dictionary<int, List<Addon>>();
 
@@ -76,7 +81,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             if (AllAddons.Count > 0 && _readAt is { } since)
                 Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), readAt, (held, read) => CatalogMerge.Changes(held, read.Listings));
             else
-                Take(await _cacheService.FetchAllAsync(null, ct, waiting), readAt, CatalogMerge.Whole);
+                Take(await _cacheService.FetchAllAsync(null, ct, waiting), readAt, CatalogMerge.Whole, whole: true);
         }
         finally
         {
@@ -85,7 +90,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     }
 
     private void Take(
-        CatalogRead<Addon> read, DateTimeOffset readAt, Func<IReadOnlyList<Addon>, CatalogRead<Addon>, CatalogMerge.Result<Addon>> merge)
+        CatalogRead<Addon> read, DateTimeOffset readAt, Func<IReadOnlyList<Addon>, CatalogRead<Addon>, CatalogMerge.Result<Addon>> merge, bool whole = false)
     {
         List<Addon> addons;
         lock (_merging)
@@ -94,6 +99,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             Hold(addons);
             _loadTask = Task.CompletedTask;
             _readAt = readAt;
+            if (whole) _fullReadAt = readAt;
         }
 
         RaiseAddonsChanged();
@@ -106,10 +112,10 @@ public partial class AddonCacheViewModel : LocalizedViewModel
         lock (_saving)
         {
             IReadOnlyList<Addon> addons;
-            DateTimeOffset? readAt;
-            lock (_merging) (addons, readAt) = (AllAddons, _readAt);
+            DateTimeOffset? readAt, fullReadAt;
+            lock (_merging) (addons, readAt, fullReadAt) = (AllAddons, _readAt, _fullReadAt);
 
-            _store.Save(addons, readAt);
+            _store.Save(addons, readAt, fullReadAt);
         }
     });
 
@@ -147,6 +153,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             {
                 Hold(cached.Addons);
                 _readAt = cached.ReadAt;
+                _fullReadAt = cached.FullReadAt;
             }
 
             RaiseAddonsChanged();
@@ -156,7 +163,13 @@ public partial class AddonCacheViewModel : LocalizedViewModel
 
         AppLog.Debug("Addons", "disk cache miss, starting live fetch");
         var readAt = DateTimeOffset.UtcNow;
-        Take(await _cacheService.FetchAllAsync(null, ct), readAt, CatalogMerge.Whole);
+        Take(await _cacheService.FetchAllAsync(null, ct), readAt, CatalogMerge.Whole, whole: true);
+    }
+
+    // With the catalog, when that is read again.
+    public void ReadAgain()
+    {
+        if (IsLoaded && !IsReading) _backgroundRead = RefreshInBackgroundAsync(CancellationToken.None);
     }
 
     private async Task RefreshInBackgroundAsync(CancellationToken ct)
@@ -164,7 +177,11 @@ public partial class AddonCacheViewModel : LocalizedViewModel
         try
         {
             var readAt = DateTimeOffset.UtcNow;
-            Take(await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false), readAt, CatalogMerge.Whole);
+            var whole = AllAddons.Count == 0 || _readAt is null || _fullReadAt is not { } full || readAt - full >= FullReadEvery;
+            var read = await SpModTraffic.AutomaticAsync(() => whole
+                ? _cacheService.FetchAllAsync(null, ct)
+                : _cacheService.FetchChangedSinceAsync(_readAt!.Value, ct)).ConfigureAwait(false);
+            Take(read, readAt, whole ? CatalogMerge.Whole : (held, changed) => CatalogMerge.Changes(held, changed.Listings), whole);
             AppLog.Info("Addons", $"background refresh: {AllAddons.Count} addons");
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)

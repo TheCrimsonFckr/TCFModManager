@@ -304,6 +304,7 @@ public partial class MainWindow : FluentWindow
     {
         var away = !IsVisible || WindowState == WindowState.Minimized;
         AppServices.Play.SetWindowAway(away);
+        AppServices.ModCache.SetWindowAway(away);
         Services.MemoryLog.SetAway(away);
         Services.LetGoWhenAway.SetAway(away);
     }
@@ -333,6 +334,8 @@ public partial class MainWindow : FluentWindow
     }
 
     private void RootTitleBar_HelpClicked(TitleBar sender, RoutedEventArgs e) => ShowHelp();
+
+    private void SpModUsageButton_Click(object sender, RoutedEventArgs e) => AppNavigation.ShowSpModUsage();
 
     private void DiscordButton_Click(object sender, RoutedEventArgs e) => MarkupActions.OpenInBrowser(SelfMod.DiscordUrl);
 

@@ -33,7 +33,7 @@ public sealed class SpModApiClient : IDisposable
 
     public async Task<bool> PingAsync(CancellationToken ct = default)
     {
-        var data = await GetSingleAsync<PingResponse>("/api/v0/ping", null, ct).ConfigureAwait(false);
+        var data = await GetSingleAsync<PingResponse>(PingPath, null, ct).ConfigureAwait(false);
         return data?.Message == "pong";
     }
 
@@ -168,14 +168,64 @@ public sealed class SpModApiClient : IDisposable
         }
         catch (SpModApiRateLimitedException ex) when (ex.NotSent)
         {
-            SpModRequestLog.Api(url).NotSent(ex.Until);
+            SpModRequestLog.Api(url).NotSent(ex.Until, ex.Why, Traffic.Usage.Total);
             throw;
         }
     }
 
-    private async Task<string> SendNowAsync(string path, string url, CancellationToken ct)
+    private const string PingPath = "/api/v0/ping";
+
+    // How long an answered ping says that a 403 is only for the one address.
+    private static readonly TimeSpan TakenForOpen = TimeSpan.FromMinutes(10);
+
+    private static readonly TimeSpan RefusedFor = TimeSpan.FromHours(24);
+
+    private readonly SemaphoreSlim _pinging = new(1, 1);
+    private DateTimeOffset _openAt;
+
+    // Whether a 403 is for everything this connection asks: the plainest request there is gets one too.
+    private async Task<bool> IsConnectionRefusedAsync(string path, CancellationToken ct)
+    {
+        if (path == PingPath) return true;
+
+        await _pinging.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            if (Traffic.Clock.GetUtcNow() - _openAt < TakenForOpen) return false;
+            if (Traffic.Held is { Why: SpModHold.Refused }) return true;
+
+            Count(PingPath);
+            var asked = SpModRequestLog.Api(PingPath);
+            try
+            {
+                using var response = await _http.GetAsync(PingPath, ct).ConfigureAwait(false);
+                await response.Content.LoadIntoBufferAsync(ct).ConfigureAwait(false);
+                asked.Answered(response, Traffic.Requests);
+                if (response.StatusCode == HttpStatusCode.Forbidden) return true;
+                if (response.IsSuccessStatusCode) _openAt = Traffic.Clock.GetUtcNow();
+                return false;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+            {
+                asked.Failed(ex);
+                return false;
+            }
+        }
+        finally
+        {
+            _pinging.Release();
+        }
+    }
+
+    private void Count(string path)
     {
         SpModRequestLog.Write(Traffic.Requests.Sent(path));
+        Traffic.Usage.Sent();
+    }
+
+    private async Task<string> SendNowAsync(string path, string url, CancellationToken ct)
+    {
+        Count(path);
         var asked = SpModRequestLog.Api(url);
 
         HttpResponseMessage? answer = null;
@@ -222,6 +272,15 @@ public sealed class SpModApiClient : IDisposable
             throw new SpModApiRateLimitedException(code, message ?? StatusText(response.StatusCode), retryAfter)
             {
                 Until = now + SpModRateLimit.PauseFor(retryAfter),
+            };
+        }
+
+        if (response.StatusCode == HttpStatusCode.Forbidden && await IsConnectionRefusedAsync(path, ct).ConfigureAwait(false))
+        {
+            throw new SpModApiRateLimitedException(code, message ?? StatusText(response.StatusCode), RefusedFor)
+            {
+                Why = SpModHold.Refused,
+                Until = Traffic.Clock.GetUtcNow() + RefusedFor,
             };
         }
 

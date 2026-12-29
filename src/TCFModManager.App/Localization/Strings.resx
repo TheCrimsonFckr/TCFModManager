@@ -16649,4 +16649,88 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>The server sent only part of the file. Try again.</value>
     <comment>On a download card.</comment>
   </data>
+  <data name="Api_RefusedUntilFormat" xml:space="preserve">
+    <value>sp-mod is refusing every request from your connection. The app tries again at {0}.</value>
+    <comment>OPEN-102 S5: sp-mod answers 403 to everything from this connection. {0} is a clock time.</comment>
+  </data>
+  <data name="Api_DayLimitFormat" xml:space="preserve">
+    <value>{0:N0} requests went to sp-mod from this connection in 24 hours. The app sends no more until {1}, as sp-mod bans connections that pass {2:N0}.</value>
+    <comment>OPEN-102 S5: the app's own stop. {0} is the requests in 24 hours, {1} a clock time, {2} is 2,500.</comment>
+  </data>
+  <data name="Api_AutomaticLimitFormat" xml:space="preserve">
+    <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection in 24 hours.</value>
+    <comment>OPEN-102 S5: only the app's own checks have stopped. {0} is the requests in 24 hours, {1} a clock time.</comment>
+  </data>
+  <data name="Api_NotCarriedOn" xml:space="preserve">
+    <value>Nothing was sent to sp-mod, to stay under its daily limit.</value>
+    <comment>OPEN-102 S5: after answering no to Usage_AskTitle.</comment>
+  </data>
+  <data name="Installed_ChecksLimitFormat" xml:space="preserve">
+    <value>Held-back updates and dependencies will be checked after {0}, to stay under sp-mod's daily limit.</value>
+    <comment>OPEN-102 S5: the Installed page's note while the app's own daily limit holds its checks back. {0} is a clock time.</comment>
+  </data>
+  <data name="Usage_UsedFormat" xml:space="preserve">
+    <value>{0:N0} of the {1:N0} requests sp-mod allows in 24 hours</value>
+    <comment>OPEN-102 S5: tooltip of the count in the title bar. {0} used, {1} is 2,500.</comment>
+  </data>
+  <data name="Usage_SplitFormat" xml:space="preserve">
+    <value>This PC: {0:N0}. Other PCs on this network: {1:N0}.</value>
+    <comment>OPEN-102 S5: {0} requests from this PC, {1} from other PCs on the network.</comment>
+  </data>
+  <data name="Usage_LimitsFormat" xml:space="preserve">
+    <value>Automatic checks stop at {0:N0}. The app asks you before going past {1:N0}, and stops at {2:N0}.</value>
+    <comment>OPEN-102 S5: the app's own limits, 750, 1,200 and 2,000.</comment>
+  </data>
+  <data name="Usage_AskTitle" xml:space="preserve">
+    <value>Carry on asking sp-mod?</value>
+    <comment>OPEN-102 S5: title of the question at 1,200 requests in 24 hours.</comment>
+  </data>
+  <data name="Usage_AskLeadFormat" xml:space="preserve">
+    <value>This connection has sent sp-mod {0:N0} requests in the last 24 hours. sp-mod bans connections that pass {1:N0}.</value>
+    <comment>OPEN-102 S5: {0} requests in 24 hours, {1} is 2,500.</comment>
+  </data>
+  <data name="Usage_AskOthersFormat" xml:space="preserve">
+    <value>{0:N0} of them came from other PCs on your network.</value>
+    <comment>OPEN-102 S5: {0} of the requests in Usage_AskLeadFormat came from other PCs.</comment>
+  </data>
+  <data name="Usage_AskOthersUnseen" xml:space="preserve">
+    <value>Other PCs on your connection count too, and none of theirs are in this number.</value>
+    <comment>OPEN-102 S5: shown when no other PC's requests are in the count.</comment>
+  </data>
+  <data name="Usage_AskStopsFormat" xml:space="preserve">
+    <value>The app stops by itself at {0:N0}.</value>
+    <comment>OPEN-102 S5: {0} is 2,000.</comment>
+  </data>
+  <data name="Usage_AskCarryOn" xml:space="preserve">
+    <value>Carry on</value>
+    <comment>OPEN-102 S5: button that goes on sending requests.</comment>
+  </data>
+  <data name="Options_UsageHeader" xml:space="preserve">
+    <value>Requests to sp-mod</value>
+    <comment>OPEN-102 S5: Options, title of the card with the count of requests.</comment>
+  </data>
+  <data name="Options_UsageHintFormat" xml:space="preserve">
+    <value>sp-mod bans connections that send more than {0:N0} in 24 hours. The app keeps count and stops before that.</value>
+    <comment>OPEN-102 S5: {0} is 2,500.</comment>
+  </data>
+  <data name="Options_UsageNetworkTitle" xml:space="preserve">
+    <value>Add other PCs on this network</value>
+    <comment>OPEN-102 S5: Options, switch.</comment>
+  </data>
+  <data name="Options_UsageNetworkHint" xml:space="preserve">
+    <value>The app on each PC tells the others how many requests it has sent, and nothing else. Turn it on on every PC. Windows may ask you to let the app through its firewall.</value>
+    <comment>OPEN-102 S5: under Options_UsageNetworkTitle.</comment>
+  </data>
+  <data name="Options_UsageNetworkNone" xml:space="preserve">
+    <value>No other PC heard from yet.</value>
+    <comment>OPEN-102 S5: no other copy has been heard on the network.</comment>
+  </data>
+  <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
+    <value>Copies of the app heard on this network: {0}. Their requests in 24 hours: {1:N0}.</value>
+    <comment>OPEN-102 S5: {0} copies of the app on the network, {1} their requests in 24 hours.</comment>
+  </data>
+  <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
+    <value>The app couldn't open UDP port {0}, so other PCs aren't counted.</value>
+    <comment>OPEN-102 S5: {0} is a port number.</comment>
+  </data>
 </root>

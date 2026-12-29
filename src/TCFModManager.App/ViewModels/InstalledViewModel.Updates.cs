@@ -4,6 +4,7 @@ using TCFModManager.App.Services;
 using TCFModManager.App.Views;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -128,13 +129,15 @@ public partial class InstalledViewModel
 
         resolved = [.. _dependencies.DependencyOrder(resolved, r => r.Card.Entries)];
 
+        var versions = new VersionsTogether(AppServices.SpModApi, resolved.Select(r => r.Mod.Id));
+
         var updates = resolved
             .Select(r => new UpdateTarget(
                 r.Card,
                 InstallTarget.For(r.Mod),
                 r.Version,
                 r.Mod.DetailUrl,
-                (waiting, ct) => AppServices.SpModApi.FindModVersionAsync(r.Mod.Id.ToString(), r.Version, ct, waiting)))
+                (waiting, ct) => versions.FindAsync(r.Mod.Id, r.Version, waiting, ct)))
             .ToList();
 
         //

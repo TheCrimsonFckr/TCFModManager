@@ -34,7 +34,7 @@ public class HeadlessAdviceServiceTests
         public void Addon(int id, string description, DateTimeOffset updatedAt) =>
             ByPath[$"/api/v0/addon/{id}"] = () => Ok(new { id, description, updated_at = updatedAt });
 
-        private static HttpResponseMessage Ok(object data) =>
+        public static HttpResponseMessage Ok(object data) =>
             new(HttpStatusCode.OK) { Content = Body(new { success = true, data }) };
 
         private static StringContent Body(object value) =>
@@ -72,6 +72,37 @@ public class HeadlessAdviceServiceTests
 
             Assert.Equal(HeadlessVerdict.Avoid, second[subject].Verdict);
             Assert.Single(routes.Seen);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public async Task SeveralModsAreReadWithOneRequest_AndOneItLeavesOutByItself()
+    {
+        var (service, routes, path) = Make();
+        try
+        {
+            routes.ByPath["/api/v0/mods"] = () => Routes.Ok(new[]
+            {
+                new { id = 1, description = VramCleaner, updated_at = Edited },
+                new { id = 2, description = "<p>A mod.</p>", updated_at = Edited },
+            });
+            routes.Mod(3, VramCleaner, Edited);
+            routes.Addon(4, VramCleaner, Edited);
+            HeadlessSubject[] subjects =
+                [HeadlessSubject.ForMod(1, Edited), HeadlessSubject.ForMod(2, Edited), HeadlessSubject.ForMod(3, Edited), HeadlessSubject.ForAddon(4, Edited)];
+
+            var resolved = await service.ResolveAsync(subjects);
+
+            Assert.Equal(["/api/v0/mods", "/api/v0/mod/3", "/api/v0/addon/4"], routes.Seen);
+            Assert.Equal(4, resolved.Count);
+            Assert.Equal(HeadlessVerdict.Avoid, resolved[subjects[0]].Verdict);
+
+            await service.ResolveAsync(subjects);
+            Assert.Equal(3, routes.Seen.Count);
         }
         finally
         {

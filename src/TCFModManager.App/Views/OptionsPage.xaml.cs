@@ -3,6 +3,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Threading;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -28,6 +29,21 @@ public partial class OptionsPage : Page
 
         // Leaving the page drops the search, as Help does, so the next visit opens unfiltered.
         Unloaded += (_, _) => SettingsSearch.Text = string.Empty;
+
+        AppNavigation.SpModUsageRequested += (_, _) =>
+        {
+            if (IsLoaded) ShowSpModUsageIfAsked();
+        };
+    }
+
+    // Opened from the count in the title bar.
+    private void ShowSpModUsageIfAsked()
+    {
+        if (!AppNavigation.TakeShowSpModUsage()) return;
+
+        SettingsSearch.Text = string.Empty;
+        SpModUsageCard.IsExpanded = true;
+        Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => SpModUsageCard.BringIntoView());
     }
 
     // Same reason as ServerMapPage: the key file can appear or change while this app is open, and
@@ -39,6 +55,7 @@ public partial class OptionsPage : Page
         ViewModel.RefreshRemovedModsSize();
         ViewModel.Profiles.Refresh();
         ViewModel.Followed.Refresh();
+        ShowSpModUsageIfAsked();
     }
 
     private void DataFiles_Click(object sender, RoutedEventArgs e) =>

@@ -74,8 +74,15 @@ public sealed class HeldBackUpdates
     // held back, and raises Changed when it did.
     //
     public bool Set(IEnumerable<HeldBackUpdate> heldBack, string sptVersion,
-        IEnumerable<int>? notForSpt = null, IEnumerable<int>? upToDate = null)
+        IEnumerable<int>? notForSpt = null, IEnumerable<int>? upToDate = null,
+        IEnumerable<(int ModId, string Version)>? answeredFor = null)
     {
+        if (answeredFor is not null)
+        {
+            _answeredFor = QuestionOf(answeredFor, sptVersion);
+            _answeredAt = TimeProvider.System.GetTimestamp();
+        }
+
         var next = heldBack.GroupBy(h => h.ModId).ToDictionary(g => g.Key, g => g.First());
         var nextNotFor = (notForSpt ?? []).ToHashSet();
         var nextUpToDate = (upToDate ?? []).ToHashSet();
@@ -101,10 +108,25 @@ public sealed class HeldBackUpdates
         return true;
     }
 
+    // How long an answer stands while the installed mods, their versions and the SPT stay the same (OPEN-102 Q6).
+    private static readonly TimeSpan AnswerStands = TimeSpan.FromMinutes(5);
+
+    private string? _answeredFor;
+    private long _answeredAt;
+
+    private static string QuestionOf(IEnumerable<(int ModId, string Version)> installed, string sptVersion) =>
+        string.Join('|', installed.Select(m => string.Concat(m.ModId, ":", m.Version)).Order(StringComparer.Ordinal).Prepend(sptVersion));
+
     // Asks sp-mod about these installed mods (id and installed version) on this SPT.
     public async Task<SpModCheck> RefreshAsync(IReadOnlyList<(int ModId, string Version)> installed, string? sptVersion)
     {
         if (string.IsNullOrWhiteSpace(sptVersion)) return SpModCheck.Answered;
+
+        if (_answeredFor == QuestionOf(installed, sptVersion) && TimeProvider.System.GetElapsedTime(_answeredAt) < AnswerStands)
+        {
+            AppLog.Debug("Updates", "held-back updates: the last answer still stands, not asking again");
+            return SpModCheck.Answered;
+        }
 
         var request = ++_request;
 
@@ -113,7 +135,7 @@ public sealed class HeldBackUpdates
             var answer = installed.Count == 0 ? null : await _checker.FindUpdatedModsAsync(installed, sptVersion);
             if (request != _request) return SpModCheck.Answered;
 
-            Set(answer?.HeldBack ?? [], sptVersion, answer?.NotForSpt, answer?.UpToDate);
+            Set(answer?.HeldBack ?? [], sptVersion, answer?.NotForSpt, answer?.UpToDate, answeredFor: installed);
         }
         catch (Exception ex)
         {

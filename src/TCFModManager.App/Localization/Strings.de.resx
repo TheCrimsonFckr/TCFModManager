@@ -13648,4 +13648,67 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Downloads_OnlyPartSent" xml:space="preserve">
     <value>Der Server hat nur einen Teil der Datei gesendet. Versuche es erneut.</value>
   </data>
+  <data name="Api_RefusedUntilFormat" xml:space="preserve">
+    <value>sp-mod lehnt jede Anfrage von deiner Verbindung ab. Die App versucht es um {0} erneut.</value>
+  </data>
+  <data name="Api_DayLimitFormat" xml:space="preserve">
+    <value>In 24 Stunden gingen {0:N0} Anfragen von dieser Verbindung an sp-mod. Bis {1} sendet die App keine mehr, denn sp-mod sperrt Verbindungen, die {2:N0} überschreiten.</value>
+  </data>
+  <data name="Api_AutomaticLimitFormat" xml:space="preserve">
+    <value>Automatische Prüfungen pausieren bis {1}: In 24 Stunden gingen {0:N0} Anfragen von dieser Verbindung an sp-mod.</value>
+  </data>
+  <data name="Api_NotCarriedOn" xml:space="preserve">
+    <value>Es wurde nichts an sp-mod gesendet, um unter dem Tageslimit zu bleiben.</value>
+  </data>
+  <data name="Installed_ChecksLimitFormat" xml:space="preserve">
+    <value>Zurückgehaltene Updates und Abhängigkeiten werden nach {0} geprüft, um unter dem Tageslimit von sp-mod zu bleiben.</value>
+  </data>
+  <data name="Usage_UsedFormat" xml:space="preserve">
+    <value>{0:N0} der {1:N0} Anfragen, die sp-mod in 24 Stunden erlaubt</value>
+  </data>
+  <data name="Usage_SplitFormat" xml:space="preserve">
+    <value>Dieser PC: {0:N0}. Andere PCs in diesem Netzwerk: {1:N0}.</value>
+  </data>
+  <data name="Usage_LimitsFormat" xml:space="preserve">
+    <value>Automatische Prüfungen stoppen bei {0:N0}. Über {1:N0} hinaus fragt dich die App, und bei {2:N0} hört sie auf.</value>
+  </data>
+  <data name="Usage_AskTitle" xml:space="preserve">
+    <value>Weiter bei sp-mod anfragen?</value>
+  </data>
+  <data name="Usage_AskLeadFormat" xml:space="preserve">
+    <value>Diese Verbindung hat in den letzten 24 Stunden {0:N0} Anfragen an sp-mod gesendet. sp-mod sperrt Verbindungen, die {1:N0} überschreiten.</value>
+  </data>
+  <data name="Usage_AskOthersFormat" xml:space="preserve">
+    <value>{0:N0} davon kamen von anderen PCs in deinem Netzwerk.</value>
+  </data>
+  <data name="Usage_AskOthersUnseen" xml:space="preserve">
+    <value>Andere PCs an deiner Verbindung zählen mit, sind in dieser Zahl aber nicht enthalten.</value>
+  </data>
+  <data name="Usage_AskStopsFormat" xml:space="preserve">
+    <value>Die App hört bei {0:N0} von selbst auf.</value>
+  </data>
+  <data name="Usage_AskCarryOn" xml:space="preserve">
+    <value>Weitermachen</value>
+  </data>
+  <data name="Options_UsageHeader" xml:space="preserve">
+    <value>Anfragen an sp-mod</value>
+  </data>
+  <data name="Options_UsageHintFormat" xml:space="preserve">
+    <value>sp-mod sperrt Verbindungen, die in 24 Stunden mehr als {0:N0} senden. Die App zählt mit und hört vorher auf.</value>
+  </data>
+  <data name="Options_UsageNetworkTitle" xml:space="preserve">
+    <value>Andere PCs in diesem Netzwerk mitzählen</value>
+  </data>
+  <data name="Options_UsageNetworkHint" xml:space="preserve">
+    <value>Die App auf jedem PC teilt den anderen mit, wie viele Anfragen sie gesendet hat, sonst nichts. Schalte es auf jedem PC ein. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
+  </data>
+  <data name="Options_UsageNetworkNone" xml:space="preserve">
+    <value>Noch von keinem anderen PC gehört.</value>
+  </data>
+  <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
+    <value>In diesem Netzwerk gefundene Kopien der App: {0}. Ihre Anfragen in 24 Stunden: {1:N0}.</value>
+  </data>
+  <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
+    <value>Die App konnte UDP-Port {0} nicht öffnen, daher werden andere PCs nicht mitgezählt.</value>
+  </data>
 </root>

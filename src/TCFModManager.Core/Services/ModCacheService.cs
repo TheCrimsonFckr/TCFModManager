@@ -32,25 +32,40 @@ public sealed class ModCacheService(SpModApiClient spModApi)
     // version moves a listing's updated_at. Below-floor listings are kept in the answer, so a caller
     // merging them can take out a listing that no longer reaches the floor.
     //
-    public async Task<CatalogRead<Mod>> FetchChangedSinceAsync(DateTimeOffset since, CancellationToken ct = default)
+    public async Task<CatalogRead<Mod>> FetchChangedSinceAsync(
+        DateTimeOffset since, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null)
     {
         var days = CatalogPages<Mod>.DaysFrom(since);
-        var read = await Pages(page => Query(page, updatedBetween: days), ct).ReadAsync(null, null, ct).ConfigureAwait(false);
+        var read = await Pages(page => Query(page, updatedBetween: days), ct).ReadAsync(null, waiting, ct).ConfigureAwait(false);
         AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s) updated {days}; newest update {read.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
         return read;
     }
 
     //
-    // OPEN-102 Q11: the newest listings, a page at a time, down to the first one last updated before
-    // since. since is by sp-mod's clock. Below-floor listings are kept in the answer here too.
+    // OPEN-102 Q3 and Q11: what changed since, by sp-mod's clock. The 50 listings updated last are
+    // enough when they go back past it. When they don't, the days since are read as well: page after
+    // page of the newest can be different saved copies, with a listing missing in between. Below-floor
+    // listings are kept in the answer here too.
     //
     public async Task<CatalogRead<Mod>> FetchNewestAsync(
         DateTimeOffset since, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null)
     {
-        var pages = Pages(page => Query(page, sort: "-updated_at"), ct, isEnough: page => page.Any(m => m.UpdatedAt < since));
-        var read = await pages.ReadAsync(null, waiting, ct).ConfigureAwait(false);
-        AppLog.Info("Catalog", $"fetched the {read.Listings.Count} mod(s) updated last, back past {since:yyyy-MM-dd HH:mm}Z; newest update {read.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
-        return read;
+        var reaches = false;
+        var newest = await Pages(page => Query(page, sort: "-updated_at"), ct, isEnough: page =>
+        {
+            reaches = page.Any(m => m.UpdatedAt < since);
+            return true;
+        }).ReadAsync(null, waiting, ct).ConfigureAwait(false);
+
+        reaches |= newest.Listings.Count < CatalogPages<Mod>.PageSize;
+        AppLog.Info("Catalog", $"fetched the {newest.Listings.Count} mod(s) updated last, {(reaches ? "back" : "not back")} past {since:yyyy-MM-dd HH:mm}Z; newest update {newest.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
+        if (reaches) return newest;
+
+        var days = await FetchChangedSinceAsync(since, ct, waiting).ConfigureAwait(false);
+        return new CatalogRead<Mod>(
+            [.. newest.Listings.Concat(days.Listings).GroupBy(m => m.Id).Select(g => g.MaxBy(m => m.UpdatedAt ?? DateTimeOffset.MaxValue)!)],
+            days.CompleteTo,
+            newest.Newest > days.Newest || days.Newest is null ? newest.Newest : days.Newest);
     }
 
     private static ModsQuery Query(int page, string sort = "created_at", string? updatedBetween = null) => new()

@@ -4523,4 +4523,25 @@ internal static class Strings
     internal static string Configs_FaultAtFormat => LocalizationService.Get("Configs_FaultAtFormat");
     internal static string Downloads_StalledFormat => LocalizationService.Get("Downloads_StalledFormat");
     internal static string Downloads_OnlyPartSent => LocalizationService.Get("Downloads_OnlyPartSent");
+    internal static string Api_RefusedUntilFormat => LocalizationService.Get("Api_RefusedUntilFormat");
+    internal static string Api_DayLimitFormat => LocalizationService.Get("Api_DayLimitFormat");
+    internal static string Api_AutomaticLimitFormat => LocalizationService.Get("Api_AutomaticLimitFormat");
+    internal static string Api_NotCarriedOn => LocalizationService.Get("Api_NotCarriedOn");
+    internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
+    internal static string Usage_UsedFormat => LocalizationService.Get("Usage_UsedFormat");
+    internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
+    internal static string Usage_LimitsFormat => LocalizationService.Get("Usage_LimitsFormat");
+    internal static string Usage_AskTitle => LocalizationService.Get("Usage_AskTitle");
+    internal static string Usage_AskLeadFormat => LocalizationService.Get("Usage_AskLeadFormat");
+    internal static string Usage_AskOthersFormat => LocalizationService.Get("Usage_AskOthersFormat");
+    internal static string Usage_AskOthersUnseen => LocalizationService.Get("Usage_AskOthersUnseen");
+    internal static string Usage_AskStopsFormat => LocalizationService.Get("Usage_AskStopsFormat");
+    internal static string Usage_AskCarryOn => LocalizationService.Get("Usage_AskCarryOn");
+    internal static string Options_UsageHeader => LocalizationService.Get("Options_UsageHeader");
+    internal static string Options_UsageHintFormat => LocalizationService.Get("Options_UsageHintFormat");
+    internal static string Options_UsageNetworkTitle => LocalizationService.Get("Options_UsageNetworkTitle");
+    internal static string Options_UsageNetworkHint => LocalizationService.Get("Options_UsageNetworkHint");
+    internal static string Options_UsageNetworkNone => LocalizationService.Get("Options_UsageNetworkNone");
+    internal static string Options_UsageNetworkHeardFormat => LocalizationService.Get("Options_UsageNetworkHeardFormat");
+    internal static string Options_UsageNetworkFailedFormat => LocalizationService.Get("Options_UsageNetworkFailedFormat");
 }

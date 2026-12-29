@@ -251,7 +251,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
 
         try
         {
-            Update = await (announce ? _updates.CheckAsync() : SpModTraffic.AskAnywayAsync(() => _updates.CheckAsync())).ConfigureAwait(true);
+            Update = await (announce ? SpModTraffic.AutomaticAsync(() => _updates.CheckAsync()) : SpModTraffic.AskAnywayAsync(() => _updates.CheckAsync())).ConfigureAwait(true);
             HasChecked = true;
 
             // A version the user has already closed the banner on stays closed until something

@@ -12,7 +12,10 @@ namespace TCFModManager.App;
 // 
 internal static class AppServices
 {
-    public static SpModApiClient SpModApi { get; } = new();
+    public static SpModApiClient SpModApi { get; } = new(traffic: new SpModTraffic(usage: SpModUsageViewModel.OnThisPc()));
+
+    // The requests to sp-mod in the last 24 hours, and the limits on them (OPEN-102 S5).
+    public static SpModUsageViewModel SpModUsage { get; } = new();
 
     // The SPT release list sp-mod.com publishes, used to resolve mod version constraints
     // to releases that actually shipped rather than the boundaries constraints are written with.

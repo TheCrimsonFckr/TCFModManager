@@ -17,12 +17,10 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     private static readonly TimeSpan ReadAgainAfter = TimeSpan.FromMinutes(20);
 
-    private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(1);
+    // How long the catalog goes on asking only for what's new before it is read whole again (OPEN-102 Q3).
+    private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(7);
 
-    // How long Refresh goes on asking only for what's new before it reads everything again.
-    private static readonly TimeSpan RefreshReadsAllAfter = TimeSpan.FromDays(7);
-
-    // How far back past the last read Refresh looks, for a listing sp-mod was slow to show.
+    // How far back past the last read it looks, for a listing sp-mod was slow to show.
     private static readonly TimeSpan Overlap = TimeSpan.FromMinutes(15);
 
     private readonly Lock _merging = new();
@@ -92,19 +90,37 @@ public partial class ModCacheViewModel : LocalizedViewModel
     {
         if (_loadTask is { IsFaulted: true } or { IsCanceled: true }) _loadTask = null;
         _loadTask ??= LoadAsync(CancellationToken.None);
-        if (IsLoaded) ReadAgainIfOld();
+        if (!SpModTraffic.IsAutomatic) ReadAgainIfOld();
         return ct.CanBeCanceled ? _loadTask.WaitAsync(ct) : _loadTask;
+    }
+
+    private bool _isAway;
+
+    // Whether the window is minimised or in the tray, where nothing reads the catalog again (OPEN-102 Q4).
+    public void SetWindowAway(bool away)
+    {
+        if (_isAway == away) return;
+        _isAway = away;
+        ReadAgainIfOld();
     }
 
     private void ReadAgainIfOld()
     {
-        if (IsLoading || _backgroundRead is { IsCompleted: false }) return;
+        if (_isAway || !IsLoaded || IsLoading || _backgroundRead is { IsCompleted: false }) return;
 
         var now = DateTimeOffset.UtcNow;
         if (now - _catalogReadAt < ReadAgainAfter || now - _lastBackgroundStart < ReadAgainAfter) return;
 
         AppLog.Info("Catalog", $"catalog read {(int)(now - _catalogReadAt).TotalMinutes} min ago; reading it again in the background");
         _backgroundRead = RefreshInBackgroundAsync(CancellationToken.None);
+        AppServices.Addons.ReadAgain();
+    }
+
+    // How far back a read of what's new has to go.
+    private DateTimeOffset ReadBackTo()
+    {
+        var since = _catalogReadAt.AddDays(-1);
+        return _completeTo - Overlap is { } known && known > since ? known : since;
     }
 
     //
@@ -115,15 +131,12 @@ public partial class ModCacheViewModel : LocalizedViewModel
     public async Task<(bool Changed, DateTimeOffset? Newest)> RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
         var readAt = DateTimeOffset.UtcNow;
-        if (AllMods.Count == 0 || readAt - _fullReadAt >= RefreshReadsAllAfter) return await ReadAllAsync(ct);
-
-        var since = _catalogReadAt.AddDays(-1);
-        if (_completeTo - Overlap is { } known && known > since) since = known;
+        if (AllMods.Count == 0 || readAt - _fullReadAt >= FullReadEvery) return await ReadAllAsync(ct);
 
         _refreshing = true;
         try
         {
-            var read = await _cacheService.FetchNewestAsync(since, ct, waiting);
+            var read = await _cacheService.FetchNewestAsync(ReadBackTo(), ct, waiting);
             var merged = Take(read, (held, news) => CatalogMerge.Changes(held, news.Listings), readAt);
             return (merged.Changed, read.Newest);
         }
@@ -300,16 +313,16 @@ public partial class ModCacheViewModel : LocalizedViewModel
             if (AllMods.Count > 0 && readAt - _fullReadAt < FullReadEvery)
             {
                 //
-                // OPEN-88 O8: between the daily full reads, only the listings updated since the last
+                // OPEN-88 O8: between the weekly full reads, only the listings updated since the last
                 // read are fetched and merged in. Deleted listings and download counts catch up at the
                 // next full read.
                 //
-                var changes = await _cacheService.FetchChangedSinceAsync(_catalogReadAt, ct).ConfigureAwait(false);
+                var changes = await SpModTraffic.AutomaticAsync(() => _cacheService.FetchNewestAsync(ReadBackTo(), ct)).ConfigureAwait(false);
                 merged = Take(changes, (held, read) => CatalogMerge.Changes(held, read.Listings), readAt);
             }
             else
             {
-                var all = await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false);
+                var all = await SpModTraffic.AutomaticAsync(() => _cacheService.FetchAllAsync(null, ct)).ConfigureAwait(false);
                 merged = Take(all, CatalogMerge.Whole, DateTimeOffset.UtcNow, whole: true);
             }
 

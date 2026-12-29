@@ -43,16 +43,34 @@ public class CatalogRefreshTests
 
     // ---- asking for what's new ----
 
-    [Fact]
-    public async Task ItStopsAtThePageThatReachesWhatIsAlreadyKnown()
+    // Listings 1 to 60 by their number, for a read of whole days. Listing 1 is newer here than on the newest-first page.
+    private static HttpResponseMessage Days(int page) => Json(JsonSerializer.Serialize(new
     {
-        var spMod = new PausingSpMod((_, i) => Newest(i + 1, Now));
+        success = true,
+        data = Enumerable.Range((page - 1) * 50 + 1, page == 1 ? 50 : 10).Select(id => new
+        {
+            id,
+            updated_at = id == 1 ? Now.AddMinutes(5) : Now.AddHours(1 - id),
+            versions = new[] { new { id, version = "1.0.0", spt_version_constraint = "~4.1.0" } },
+        }),
+        meta = new { current_page = page, last_page = 2 },
+    }));
 
-        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-70));
+    [Fact]
+    public async Task WhenThePageOfNewestIsNotEnoughTheDaysSinceAreReadToo()
+    {
+        var spMod = new PausingSpMod((_, i) => i == 0 ? Newest(1, Now) : Days(i));
 
-        Assert.Equal(2, spMod.Asked.Count);
-        Assert.All(spMod.Asked, a => Assert.Contains("sort=-updated_at", a));
-        Assert.Equal(100, read.Listings.Count);
+        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-55));
+
+        Assert.Collection(spMod.Asked,
+            a => Assert.Contains("sort=-updated_at", a),
+            a => Assert.Contains("filter[updated_between]=2026-12-25,", a),
+            a => Assert.Contains("page=2", a));
+        Assert.Equal(Enumerable.Range(1, 60), read.Listings.Select(m => m.Id).Order());
+        Assert.Equal(Now.AddMinutes(5), read.Listings.Single(m => m.Id == 1).UpdatedAt);
+        Assert.Equal(Now.AddMinutes(5), read.Newest);
+        Assert.Equal(Now.AddHours(-50), read.CompleteTo);
     }
 
     [Fact]
@@ -104,18 +122,6 @@ public class CatalogRefreshTests
 
         Assert.Equal(Now.AddMinutes(-89), read.Newest);
         Assert.Equal(Now.AddMinutes(-89), read.CompleteTo);
-    }
-
-    // Each page can be another copy, so a listing pushed from the first to the second in between can be on neither.
-    [Fact]
-    public async Task NewestListingsOverSeveralPagesDoNotSayHowFarTheyAreComplete()
-    {
-        var spMod = new PausingSpMod((_, i) => Newest(i + 1, Now));
-
-        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-70));
-
-        Assert.Equal(Now, read.Newest);
-        Assert.Null(read.CompleteTo);
     }
 
     [Theory]

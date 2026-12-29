@@ -133,6 +133,25 @@ internal static class AppNavigation
         return pending;
     }
 
+    // OPEN-102 S5: Options, at the requests to sp-mod. Held the same way as ShowServer.
+    private static bool _showSpModUsagePending;
+
+    public static event EventHandler? SpModUsageRequested;
+
+    public static void ShowSpModUsage()
+    {
+        _showSpModUsagePending = true;
+        SpModUsageRequested?.Invoke(null, EventArgs.Empty);
+        _navigation?.Navigate(typeof(OptionsPage));
+    }
+
+    public static bool TakeShowSpModUsage()
+    {
+        var pending = _showSpModUsagePending;
+        _showSpModUsagePending = false;
+        return pending;
+    }
+
     //
     // OPEN-43: a quick play that failed away from the Profile page - Profile, at the card that says why.
     // Held the same way as ShowServer.

@@ -1,6 +1,7 @@
 using System.IO;
 using TCFModManager.Core.ServerMap;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Services;
 
@@ -74,7 +75,8 @@ internal sealed class ServerMapReporter
         }
 
         _loop = new CancellationTokenSource();
-        _ = RunAsync(_loop, _loop.Token);
+        var loop = _loop;
+        _ = SpModTraffic.AutomaticAsync(() => RunAsync(loop, loop.Token));
 
         AppLog.Info("ServerMap", $"reporting to {endpoint.Host}:{endpoint.Port}");
     }

@@ -189,6 +189,7 @@ public partial class App : Application
         // A no-op unless the page is on and the user agreed to report to this server (D9).
         AppServices.ServerMapReporter.Start();
         AppServices.Sharing.Start();
+        AppServices.SpModUsage.Start();
         StartupTimeline.Mark(StartupPoint.OnStartupDone);
     }
 
@@ -257,6 +258,7 @@ public partial class App : Application
         DependencyBadgeLoader.Flush();
         ModInstallService.RemoveWorkFolderIfEmpty(AppServices.SptEnvironment.InstallPath);
         AppServices.SpModApi.LogRequestCount();
+        AppServices.SpModUsage.Stop();
         AppLog.Info("App", "Shutting down");
         AppLog.Flush();
         base.OnExit(e);

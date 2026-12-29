@@ -72,7 +72,7 @@ public sealed class SptReleaseCatalog(SpModApiClient api, Func<string?>? install
 
         try
         {
-            var fetched = await FetchAllAsync(ct).ConfigureAwait(false);
+            var fetched = await (cached is null ? FetchAllAsync(ct) : SpModTraffic.AutomaticAsync(() => FetchAllAsync(ct))).ConfigureAwait(false);
             if (fetched.Count == 0) return;
 
             Apply(fetched);

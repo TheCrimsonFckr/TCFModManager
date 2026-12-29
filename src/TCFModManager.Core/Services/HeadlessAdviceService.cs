@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.SpModApi;
@@ -73,16 +74,25 @@ public sealed class HeadlessAdviceService
             var changed = false;
             try
             {
+                var (together, heldUp) = await ReadTogetherAsync(stale, ct).ConfigureAwait(false);
+                if (heldUp is not null)
+                {
+                    var left = stale.RemoveAll(s => !together.ContainsKey(s.Key));
+                    AppLog.Warn("HeadlessAdvice", $"stopped with {left} description(s) left to read: {heldUp.Message}");
+                }
+
                 for (var i = 0; i < stale.Count; i++)
                 {
                     ct.ThrowIfCancellationRequested();
-                    if (i > 0 && _pause > TimeSpan.Zero) await Task.Delay(_pause, ct).ConfigureAwait(false);
 
                     var subject = stale[i];
+                    var isRead = together.TryGetValue(subject.Key, out var text);
+                    if (!isRead && i > 0 && _pause > TimeSpan.Zero) await Task.Delay(_pause, ct).ConfigureAwait(false);
+
                     HeadlessAdviceStore.Cached? fetched;
                     try
                     {
-                        fetched = await FetchAsync(subject, ct).ConfigureAwait(false);
+                        fetched = isRead ? Cached(text.Description, text.UpdatedAt) : await FetchAsync(subject, ct).ConfigureAwait(false);
                     }
                     catch (SpModApiRateLimitedException ex)
                     {
@@ -130,23 +140,69 @@ public sealed class HeadlessAdviceService
             : _now() - cached.CheckedAt < UnkeyedMaxAge;
     }
 
+    private const int BatchSize = 25;
+
+    // The descriptions of several mods with one request for each batch. What it leaves out is read by itself.
+    private async Task<(Dictionary<string, (string? Description, DateTimeOffset? UpdatedAt)> Read, Exception? HeldUp)> ReadTogetherAsync(
+        IReadOnlyList<HeadlessSubject> subjects, CancellationToken ct)
+    {
+        var read = new Dictionary<string, (string? Description, DateTimeOffset? UpdatedAt)>(StringComparer.OrdinalIgnoreCase);
+        var mods = subjects.Where(s => s.Kind == HeadlessSubjectKind.Mod).ToList();
+        if (mods.Count < 2) return (read, null);
+
+        foreach (var batch in mods.Chunk(BatchSize))
+        {
+            if (read.Count > 0 && _pause > TimeSpan.Zero) await Task.Delay(_pause, ct).ConfigureAwait(false);
+
+            try
+            {
+                var page = await SpModRateLimit.RetryingAsync(() => _spModApi.GetModsAsync(new ModsQuery
+                {
+                    FilterId = string.Join(',', batch.Select(s => s.Id.ToString(CultureInfo.InvariantCulture))),
+                    FilterIncludeLegacy = true,
+                    Fields = DescriptionFields,
+                    PerPage = BatchSize,
+                }, ct), "HeadlessAdvice", ct, clock: _spModApi.Traffic.Clock).ConfigureAwait(false);
+
+                foreach (var mod in page.Data) read[HeadlessSubject.ForMod(mod.Id).Key] = (mod.Description, mod.UpdatedAt);
+            }
+            catch (SpModApiRateLimitedException ex)
+            {
+                return (read, ex);
+            }
+            catch (Exception ex) when (ex is SpModApiException or HttpRequestException
+                                           || (ex is TaskCanceledException && !ct.IsCancellationRequested))
+            {
+                AppLog.Warn("HeadlessAdvice", $"couldn't read {batch.Length} descriptions together: {ex.Message}");
+                break;
+            }
+        }
+
+        return (read, null);
+    }
+
+    private HeadlessAdviceStore.Cached Cached(string? description, DateTimeOffset? updatedAt)
+    {
+        var advice = HeadlessAdviceReader.Read(description);
+
+        return new HeadlessAdviceStore.Cached
+        {
+            ReaderVersion = HeadlessAdviceReader.Version,
+            UpdatedAt = updatedAt,
+            CheckedAt = _now(),
+            Verdict = advice.Verdict,
+            Quotes = [.. advice.Quotes],
+            OnlyThis = advice.OnlyThis,
+        };
+    }
+
     private async Task<HeadlessAdviceStore.Cached?> FetchAsync(HeadlessSubject subject, CancellationToken ct)
     {
         try
         {
             var (description, updatedAt) = await SpModRateLimit.RetryingAsync(
                 () => DescriptionAsync(subject, ct), "HeadlessAdvice", ct, clock: _spModApi.Traffic.Clock).ConfigureAwait(false);
-            var advice = HeadlessAdviceReader.Read(description);
-
-            return new HeadlessAdviceStore.Cached
-            {
-                ReaderVersion = HeadlessAdviceReader.Version,
-                UpdatedAt = updatedAt,
-                CheckedAt = _now(),
-                Verdict = advice.Verdict,
-                Quotes = [.. advice.Quotes],
-                OnlyThis = advice.OnlyThis,
-            };
+            return Cached(description, updatedAt);
         }
         catch (SpModApiException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
@@ -161,9 +217,11 @@ public sealed class HeadlessAdviceService
         }
     }
 
+    private const string DescriptionFields = "id,description,updated_at";
+
     private async Task<(string? Description, DateTimeOffset? UpdatedAt)> DescriptionAsync(HeadlessSubject subject, CancellationToken ct)
     {
-        const string fields = "id,description,updated_at";
+        const string fields = DescriptionFields;
 
         if (subject.Kind == HeadlessSubjectKind.Addon)
         {

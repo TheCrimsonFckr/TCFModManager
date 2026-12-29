@@ -1,4 +1,5 @@
 using TCFModManager.App.Localization;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Services;
 
@@ -21,7 +22,8 @@ internal static class UpdateCheckWording
         UpdateCheckResult.NoInstall => Strings.Options_UpdateCheckNoInstall,
         UpdateCheckResult.QueueBusy => Strings.Options_UpdateCheckQueueBusy,
         UpdateCheckResult.Offline => Strings.Options_UpdateCheckOffline,
-        UpdateCheckResult.RateLimited => ApiProblems.Paused ?? Strings.Options_UpdateCheckRateLimited,
+        UpdateCheckResult.RateLimited when outcome.HeldUp is { } held && (held.Why != SpModHold.RateLimit || SpModRateLimit.WaitFor(held) is null) => ApiProblems.Describe(held),
+        UpdateCheckResult.RateLimited => Strings.Options_UpdateCheckRateLimited,
         _ => Strings.Options_UpdateCheckFailed,
     };
 }

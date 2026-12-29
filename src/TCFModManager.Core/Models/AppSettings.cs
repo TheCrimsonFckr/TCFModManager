@@ -342,6 +342,10 @@ public sealed class AppSettings
         set => _updateNotifications = value ?? new UpdateNotificationSettings();
     }
 
+    // Whether the copies of the app on this network add up their requests to sp-mod (OPEN-102 S5).
+    // Null until the user chooses: on where a server is shared or connected to.
+    public bool? AddNetworkRequests { get; set; }
+
     private ServerMapSettings _serverMap = new();
 
     private WindowSettings _window = new();

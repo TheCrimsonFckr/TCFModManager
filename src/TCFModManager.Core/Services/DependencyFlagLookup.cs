@@ -161,7 +161,8 @@ public sealed class DependencyFlagLookup(SpModApiClient api, Func<Task<string?>>
             await Task.Delay(rest, clock).ConfigureAwait(false);
 
         _lastAsked = clock.GetTimestamp();
-        return await SpModRateLimit.RetryingAsync(ask, "Dependencies", CancellationToken.None, clock: clock).ConfigureAwait(false);
+        return await SpModTraffic.AutomaticAsync(() =>
+            SpModRateLimit.RetryingAsync(ask, "Dependencies", CancellationToken.None, clock: clock)).ConfigureAwait(false);
     }
 
     // The first answer stands.

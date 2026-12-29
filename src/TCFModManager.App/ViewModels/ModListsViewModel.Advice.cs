@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Localization;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.ViewModels;
 
@@ -55,7 +56,7 @@ public partial class ModListsViewModel
         IReadOnlyDictionary<HeadlessSubject, HeadlessAdvice> resolved;
         try
         {
-            resolved = await AppServices.HeadlessAdvice.ResolveAsync(subjects, progress, cancel.Token);
+            resolved = await SpModTraffic.AutomaticAsync(() => AppServices.HeadlessAdvice.ResolveAsync(subjects, progress, cancel.Token));
         }
         catch (OperationCanceledException)
         {

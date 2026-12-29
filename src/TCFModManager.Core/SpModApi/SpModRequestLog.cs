@@ -8,7 +8,7 @@ namespace TCFModManager.Core.SpModApi;
 
 //
 // The log line for one request to sp-mod: its address, the answer and how long it took. Debug, apart
-// from a 429 from the API, which is always written and says how many requests went out before it.
+// from a 429 or 403 from the API, which is always written and says how many requests went out before it.
 //
 // Never in it: request headers, a reply's body or cookies, the query of a download, a hidden list's
 // share token.
@@ -41,19 +41,20 @@ internal sealed class SpModRequestLog
     public static SpModRequestLog List(Uri url) =>
         new(() => new Uri(SpModListImport.WithoutShareToken(url)).AbsolutePath);
 
-    // The whole reply is in. With sent, a 429 is written whatever the level.
+    // The whole reply is in. With sent, a 429 or 403 is written whatever the level.
     public void Answered(HttpResponseMessage response, SpModRequestCount? sent = null)
     {
-        var limited = sent is not null && response.StatusCode == HttpStatusCode.TooManyRequests;
+        var limited = sent is not null && response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.Forbidden;
         if (!limited && !DebugIsOn) return;
 
         var line = $"{(int)response.StatusCode} in {Elapsed} ms";
 
-        if (limited) line += $", Retry-After {RetryAfter(response.Headers)}";
+        if (limited && response.StatusCode == HttpStatusCode.TooManyRequests) line += $", Retry-After {RetryAfter(response.Headers)}";
         else if (response.Content.Headers.ContentLength is { } bytes) line += $", {Size(bytes)}";
 
         line += Cache(response.Headers);
         if (!response.IsSuccessStatusCode) line += $", ray {First(response.Headers, "CF-RAY") ?? "none"}";
+        if (First(response.Headers, "cf-mitigated") is { } mitigated) line += $", cf-mitigated {mitigated}";
         if (limited) line += $", {Counts(sent!.Recent())}";
 
         AppLog.Write(limited ? LogLevel.Warn : LogLevel.Debug, Area, Line(line));
@@ -86,11 +87,17 @@ internal sealed class SpModRequestLog
         }));
     }
 
-    public void NotSent(DateTimeOffset? until)
+    public void NotSent(DateTimeOffset? until, SpModHold why, int sentInADay)
     {
         if (!DebugIsOn) return;
 
-        AppLog.Debug(Area, Line(until is { } end ? $"not sent, paused until {Clock(end, "HH:mm:ss")}" : "not sent, paused"));
+        var end = until is { } at ? $" until {Clock(at, "HH:mm:ss")}" : "";
+        AppLog.Debug(Area, Line(why switch
+        {
+            SpModHold.RateLimit => $"not sent, paused{end}",
+            SpModHold.Refused => $"not sent, connection refused{end}",
+            _ => $"not sent, {why}{end}, {sentInADay} in 24 hours",
+        }));
     }
 
     public static void Write(SpModRequestSummary? summary)

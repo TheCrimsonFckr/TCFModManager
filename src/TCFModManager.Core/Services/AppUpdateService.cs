@@ -63,7 +63,7 @@ public sealed class AppUpdateService(SpModApiClient spModApi)
             LatestVersion = newest.Version ?? "unknown",
             ChangeKind = changeKind,
             DownloadUrl = newest.Link,
-            ModPageUrl = await ResolveModPageUrlAsync(ct).ConfigureAwait(false),
+            ModPageUrl = SelfMod.ModPageUrl,
             Changelog = newest.Description,
             DownloadSizeBytes = newest.ContentLength,
             PublishedAt = newest.PublishedAt,
@@ -81,21 +81,4 @@ public sealed class AppUpdateService(SpModApiClient spModApi)
             .ThenByDescending(v => v.PublishedAt)
             .Select(v => new AppRelease(v.Version!, v.PublishedAt, string.IsNullOrWhiteSpace(v.Description) ? null : v.Description)),
     ];
-
-    // The mod page the user is sent to before an update installs. Asked for live so a slug change
-    // on sp-mod.com doesn't leave the app pointing at a dead link, but a failure here must not fail
-    // the whole check - the hardcoded fallback is the same page.
-    private async Task<string> ResolveModPageUrlAsync(CancellationToken ct)
-    {
-        try
-        {
-            var mod = await spModApi.GetModAsync(SelfMod.ModId, fields: "id,detail_url", ct: ct).ConfigureAwait(false);
-            return string.IsNullOrWhiteSpace(mod.DetailUrl) ? SelfMod.ModPageUrl : mod.DetailUrl;
-        }
-        catch (Exception ex) when (ex is SpModApiException or HttpRequestException or OperationCanceledException)
-        {
-            AppLog.Debug("AppUpdate", $"couldn't resolve the live mod page URL ({ex.Message}); using the built-in one");
-            return SelfMod.ModPageUrl;
-        }
-    }
 }
