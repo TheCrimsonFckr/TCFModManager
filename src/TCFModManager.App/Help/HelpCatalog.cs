@@ -888,6 +888,8 @@ internal static class HelpCatalog
                 Step(() => Strings.Help_Options_Requests_Step2, () => SpModBudget.AutomaticStops.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step3,
                     () => SpModBudget.AsksFrom.ToString("N0"), () => SpModBudget.Stops.ToString("N0")),
+                Step(() => Strings.Help_Options_Requests_Minute,
+                    () => SpModMinute.AutomaticWaits.ToString("N0"), () => SpModMinute.Waits.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step4,
                     () => Strings.Nav_Options, () => Strings.Options_UsageHeader, () => Strings.Options_UsageNetworkTitle,
                     () => SpModBudget.Overflow.ToString("N0")))

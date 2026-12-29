@@ -11509,16 +11509,19 @@ Die Details stehen im Log:
     <value>Seiten ausblenden, Seitenleiste, Menü, aufräumen, Zurück, Vor, Schnellstart</value>
   </data>
   <data name="Help_Options_Requests_Title" xml:space="preserve">
-    <value>Das Tageslimit für Anfragen an sp-mod</value>
+    <value>Die Limits für Anfragen an sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Die Zahl oben im Fenster zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat. Die App beschränkt sich auf {0}, um die Seite zu schonen. Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
+    <value>Die zweite Zahl oben im Fenster zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat. Die App beschränkt sich auf {0}, um die Seite zu schonen. Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>Bei {0} wird sie gelb, und die App stoppt ihre automatischen Prüfungen. Durchsuchen, Installieren und Aktualisieren gehen weiter.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
     <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zahl wieder sinkt. Deine Mods funktionieren weiter.</value>
+  </data>
+  <data name="Help_Options_Requests_Minute" xml:space="preserve">
+    <value>Die erste Zahl zeigt die Anfragen der letzten Minute, nur von dieser Kopie der App. Bei {0} warten ihre automatischen Prüfungen, und bei {1} wartet alles, bis die Zahl wieder sinkt.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>PCs an derselben Verbindung teilen sich das Limit. Weitere {3} bleiben als Reserve für PCs, die die App nicht sieht. Um alle mitzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
@@ -11527,7 +11530,7 @@ Die Details stehen im Log:
     <value>Die PCs teilen einander nur mit, wie viele Anfragen sie gesendet haben. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>Anfragen, Tageslimit, 2000, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
+    <value>Anfragen, Tageslimit, pro Minute, 2000, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Mod-Sets speichern, teilen und anwenden.</value>
@@ -13466,7 +13469,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Neu: Ein Tageslimit für Anfragen an sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>So viele Anfragen hat die App in den letzten 24 Stunden an sp-mod gesendet, von {0:N0}, die sie sich erlaubt, um die Seite zu schonen.</value>
+    <value>Die zweite Zahl zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat, von {0:N0}, die sie sich erlaubt, um die Seite zu schonen.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Was passiert, wenn die Zahl steigt</value>
@@ -13760,7 +13763,13 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Dieser PC: {0:N0}. Andere PCs in diesem Netzwerk: {1:N0}.</value>
   </data>
   <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Heutige Anfragen an sp-mod. Klicke, um zu sehen, wie es funktioniert.</value>
+    <value>Anfragen an sp-mod in der letzten Minute und den letzten 24 Stunden. Klicke, um zu sehen, wie es funktioniert.</value>
+  </data>
+  <data name="Usage_MinuteTickerFormat" xml:space="preserve">
+    <value>{0} / {1} pro Min.</value>
+  </data>
+  <data name="Usage_MinuteLineFormat" xml:space="preserve">
+    <value>{0} in der letzten Minute. Bei {1} wartet die App, bevor sie mehr sendet.</value>
   </data>
   <data name="Usage_DropsOut" xml:space="preserve">
     <value>Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>

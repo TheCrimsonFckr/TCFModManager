@@ -11509,16 +11509,19 @@ Les détails sont dans le journal :
     <value>masquer pages, barre latérale, menu, épurer, précédent, suivant, jeu rapide</value>
   </data>
   <data name="Help_Options_Requests_Title" xml:space="preserve">
-    <value>La limite quotidienne de requêtes à sp-mod</value>
+    <value>Les limites de requêtes à sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Le nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures. L'application se limite à {0} pour ménager le site. Les requêtes de plus de 24 heures sortent du compte.</value>
+    <value>Le deuxième nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures. L'application se limite à {0} pour ménager le site. Les requêtes de plus de 24 heures sortent du compte.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>À {0}, il devient orange et l'application arrête ses vérifications automatiques. Parcourir, installer et mettre à jour fonctionnent toujours.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
     <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien tant que le nombre n'a pas baissé. Vos mods continuent de fonctionner.</value>
+  </data>
+  <data name="Help_Options_Requests_Minute" xml:space="preserve">
+    <value>Le premier nombre indique les requêtes de la dernière minute, de cette copie de l'application seulement. À {0}, ses vérifications automatiques attendent, et à {1}, tout attend que le nombre baisse.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>Les PC sur la même connexion partagent la limite. {3} de plus restent en réserve pour les PC que l'application ne voit pas. Pour tous les compter, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
@@ -11527,7 +11530,7 @@ Les détails sont dans le journal :
     <value>Les PC s'indiquent seulement combien de requêtes ils ont envoyées. Windows peut vous demander d'autoriser l'application dans son pare-feu.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>requêtes, limite quotidienne, 2000, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
+    <value>requêtes, limite quotidienne, par minute, 2000, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Enregistrer, partager et appliquer des ensembles de mods.</value>
@@ -13466,7 +13469,7 @@ Cliquez pour les afficher.</value>
     <value>Nouveau : une limite quotidienne de requêtes à sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Voici combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures, sur les {0:N0} qu'elle s'autorise pour ménager le site.</value>
+    <value>Le deuxième nombre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures, sur les {0:N0} qu'elle s'autorise pour ménager le site.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Ce qui se passe quand il monte</value>
@@ -13760,7 +13763,13 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Ce PC : {0:N0}. Autres PC sur ce réseau : {1:N0}.</value>
   </data>
   <data name="Usage_ToolTip" xml:space="preserve">
-    <value>Requêtes à sp-mod aujourd'hui. Cliquez pour savoir comment ça marche.</value>
+    <value>Requêtes à sp-mod au cours de la dernière minute et des dernières 24 heures. Cliquez pour savoir comment ça marche.</value>
+  </data>
+  <data name="Usage_MinuteTickerFormat" xml:space="preserve">
+    <value>{0} / {1} par min</value>
+  </data>
+  <data name="Usage_MinuteLineFormat" xml:space="preserve">
+    <value>{0} au cours de la dernière minute. À {1}, l'application attend avant d'en envoyer d'autres.</value>
   </data>
   <data name="Usage_DropsOut" xml:space="preserve">
     <value>Les requêtes de plus de 24 heures sortent du compte.</value>

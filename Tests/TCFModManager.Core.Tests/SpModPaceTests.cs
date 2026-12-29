@@ -180,6 +180,21 @@ public class SpModPaceTests
     }
 
     [Fact]
+    public async Task TheMinutesCountDropsByItself()
+    {
+        var spMod = new PausingSpMod(() => Json(Pong));
+        await Ping(spMod, 3);
+        spMod.Clock.Now += TimeSpan.FromSeconds(30);
+        await Ping(spMod, 2);
+        Assert.Equal(5, spMod.Client.Traffic.SentThisMinute);
+
+        spMod.Clock.Now += TimeSpan.FromSeconds(30);
+        Assert.Equal(2, spMod.Client.Traffic.SentThisMinute);
+        spMod.Clock.Now += TimeSpan.FromSeconds(30);
+        Assert.Equal(0, spMod.Client.Traffic.SentThisMinute);
+    }
+
+    [Fact]
     public async Task AClockPutBackDoesNotHoldRequestsUp()
     {
         var spMod = new PausingSpMod(() => Json(Pong));

@@ -3918,6 +3918,7 @@ internal static class Strings
     internal static string Help_Options_Requests_Step1 => LocalizationService.Get("Help_Options_Requests_Step1");
     internal static string Help_Options_Requests_Step2 => LocalizationService.Get("Help_Options_Requests_Step2");
     internal static string Help_Options_Requests_Step3 => LocalizationService.Get("Help_Options_Requests_Step3");
+    internal static string Help_Options_Requests_Minute => LocalizationService.Get("Help_Options_Requests_Minute");
     internal static string Help_Options_Requests_Step4 => LocalizationService.Get("Help_Options_Requests_Step4");
     internal static string Help_Options_Requests_Note => LocalizationService.Get("Help_Options_Requests_Note");
     internal static string Help_Options_Requests_Keywords => LocalizationService.Get("Help_Options_Requests_Keywords");
@@ -4561,6 +4562,8 @@ internal static class Strings
     internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
     internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
     internal static string Usage_ToolTip => LocalizationService.Get("Usage_ToolTip");
+    internal static string Usage_MinuteTickerFormat => LocalizationService.Get("Usage_MinuteTickerFormat");
+    internal static string Usage_MinuteLineFormat => LocalizationService.Get("Usage_MinuteLineFormat");
     internal static string Usage_DropsOut => LocalizationService.Get("Usage_DropsOut");
     internal static string Usage_HowItWorks => LocalizationService.Get("Usage_HowItWorks");
     internal static string Usage_AskTitle => LocalizationService.Get("Usage_AskTitle");

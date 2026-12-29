@@ -846,6 +846,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Usage_DropsOut}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{Binding MinuteLine}" />
                             <TextBlock
                                 Style="{StaticResource SettingHint}"
                                 Text="{Binding SplitLine}"

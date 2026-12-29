@@ -64,7 +64,7 @@
                     Orientation="Horizontal"
                     VerticalAlignment="Top"
                     DataContext="{x:Static app:AppServices.SpModAccount}">
-                    <!-- OPEN-102 S5: the requests to sp-mod today, of the 2,000 the app keeps to. -->
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8). -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"
@@ -78,21 +78,38 @@
                         DataContext="{x:Static app:AppServices.SpModUsage}"
                         ToolTip="{loc:Str Usage_ToolTip}"
                         Click="SpModUsageButton_Click">
-                        <TextBlock FontSize="12" Text="{Binding Ticker}">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsHigh}" Value="True">
-                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding IsVeryHigh}" Value="True">
-                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontSize="12" Text="{Binding MinuteTicker}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMinuteHigh}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsMinuteFull}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Margin="16,0,0,0" FontSize="12" Text="{Binding Ticker}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsVeryHigh}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
                     </ui:Button>
                     <ui:Button
                         x:Name="AppEndorseButton"

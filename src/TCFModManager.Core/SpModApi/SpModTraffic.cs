@@ -61,6 +61,9 @@ public sealed class SpModTraffic
 
     public SpModUsage Usage { get; }
 
+    // The requests this copy of the app sent in the last 60 seconds, which SpModMinute goes by.
+    public int SentThisMinute => _pace.Count;
+
     // Asks the user whether to go on sending from SpModBudget.AsksFrom, given the count. Without it they are sent.
     public Func<int, Task<bool>>? AskToCarryOn { get; set; }
 

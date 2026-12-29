@@ -36,6 +36,18 @@ internal sealed class SpModPace(TimeProvider clock)
         }
     }
 
+    public int Count
+    {
+        get
+        {
+            lock (_lock)
+            {
+                Forget();
+                return _sent.Count;
+            }
+        }
+    }
+
     // Counts a request that can't wait.
     public void Add()
     {

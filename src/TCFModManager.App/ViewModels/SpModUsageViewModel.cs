@@ -11,8 +11,8 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.ViewModels;
 
 //
-// OPEN-102 S5: the requests this connection has sent to sp-mod in the last 24 hours, in the title bar
-// and on Options, and the question asked before going on past SpModBudget.AsksFrom.
+// OPEN-102 S5: the requests this connection has sent to sp-mod in the last 24 hours, and this copy of
+// the app in the last minute (OPEN-107 Q8), in the title bar and on Options, and the question asked before going on past SpModBudget.AsksFrom.
 //
 public sealed partial class SpModUsageViewModel : LocalizedViewModel
 {
@@ -22,6 +22,9 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     private readonly SettingsService _settings = new();
     private readonly DispatcherTimer _every = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(30) };
+
+    // Runs while there are requests in the last minute, as they leave it without anything else happening.
+    private readonly DispatcherTimer _everySecond = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
     private readonly bool _loaded;
 
     private SpModNeighbours? _neighbours;
@@ -58,6 +61,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         Usage.Changed += (_, _) => RefreshSoon();
         _every.Tick += (_, _) => Refresh();
         _every.Start();
+        _everySecond.Tick += (_, _) => RefreshMinute();
         ShareOnTheNetwork();
         Refresh();
         AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod in the last 24 hours, {Usage.ThisPc} from this PC");
@@ -66,6 +70,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     public void Stop()
     {
         _every.Stop();
+        _everySecond.Stop();
         _neighbours?.Dispose();
         Usage.Save();
     }
@@ -77,6 +82,17 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     public bool IsHigh => Sent is >= SpModBudget.AutomaticStops and < SpModBudget.AsksFrom;
 
     public bool IsVeryHigh => Sent >= SpModBudget.AsksFrom;
+
+    public int SentThisMinute { get; private set; }
+
+    public string MinuteTicker => Text(Strings.Usage_MinuteTickerFormat, SentThisMinute, SpModMinute.Waits);
+
+    public string MinuteLine => Text(Strings.Usage_MinuteLineFormat, SentThisMinute, SpModMinute.Waits);
+
+    // Whether the app's automatic requests wait, and whether all of them do.
+    public bool IsMinuteHigh => SentThisMinute is >= SpModMinute.AutomaticWaits and < SpModMinute.Waits;
+
+    public bool IsMinuteFull => SentThisMinute >= SpModMinute.Waits;
 
     public string? SplitLine => AddsNetwork && Usage.NetworkCopies > 0
         ? Text(Strings.Usage_SplitFormat, Usage.ThisPc, Usage.Network)
@@ -127,7 +143,31 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         });
     }
 
-    private void Refresh() => OnPropertyChanged(string.Empty);
+    private void Refresh()
+    {
+        CountTheMinute();
+        OnPropertyChanged(string.Empty);
+    }
+
+    private void RefreshMinute()
+    {
+        if (!CountTheMinute()) return;
+
+        OnPropertyChanged(nameof(SentThisMinute));
+        OnPropertyChanged(nameof(MinuteTicker));
+        OnPropertyChanged(nameof(MinuteLine));
+        OnPropertyChanged(nameof(IsMinuteHigh));
+        OnPropertyChanged(nameof(IsMinuteFull));
+    }
+
+    // Returns whether it is another number than before.
+    private bool CountTheMinute()
+    {
+        var before = SentThisMinute;
+        SentThisMinute = AppServices.SpModApi.Traffic.SentThisMinute;
+        _everySecond.IsEnabled = SentThisMinute > 0;
+        return SentThisMinute != before;
+    }
 
     private static async Task<bool> AskToCarryOnAsync(int sent)
     {
