@@ -397,8 +397,8 @@
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
     <value>Récupère les nouveautés de sp-mod. Une mise à jour peut mettre 15 minutes ou plus à apparaître ici après sa publication.</value>
   </data>
-  <data name="Browse_ListFromFormat" xml:space="preserve">
-    <value>La liste de sp-mod date de {0}. Les mises à jour plus récentes peuvent mettre 15 minutes ou plus à apparaître.</value>
+  <data name="Browse_NewestUpdateFormat" xml:space="preserve">
+    <value>La mise à jour la plus récente de la liste de sp-mod date de {0}. Les suivantes peuvent mettre 15 minutes ou plus à apparaître.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>Recherche des nouveautés sur sp-mod...</value>

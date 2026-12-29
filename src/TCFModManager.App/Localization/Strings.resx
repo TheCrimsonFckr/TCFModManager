@@ -201,8 +201,8 @@
     <value>Gets what's new on sp-mod. An update can take 15 minutes or more to show here after it's on the site.</value>
     <comment>Tooltip on Refresh cache.</comment>
   </data>
-  <data name="Browse_ListFromFormat" xml:space="preserve">
-    <value>sp-mod's list is from {0}. Newer updates can take 15 minutes or more to show.</value>
+  <data name="Browse_NewestUpdateFormat" xml:space="preserve">
+    <value>The newest update in sp-mod's list is from {0}. Newer ones can take 15 minutes or more to show.</value>
     <comment>Browse's status line after Refresh cache, following the number of mods found. sp-mod hands out a saved copy of its list for a while. {0} is a time today (21:31), or a date and time.</comment>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">

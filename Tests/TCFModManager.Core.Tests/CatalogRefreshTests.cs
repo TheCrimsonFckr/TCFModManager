@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using System.Text.Json;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
@@ -8,7 +7,7 @@ using static TCFModManager.Core.Tests.PausingSpMod;
 
 namespace TCFModManager.Core.Tests;
 
-// OPEN-102 Q11: Refresh asks for what's new, says how old sp-mod's list is, and never puts an older listing over a newer one.
+// OPEN-102 Q11: Refresh asks for what's new, says how far sp-mod's list reaches, and never puts an older listing over a newer one.
 public class CatalogRefreshTests
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 28, 21, 42, 0, TimeSpan.Zero);
@@ -30,7 +29,7 @@ public class CatalogRefreshTests
     };
 
     // fifty listings to a page, an hour between each, starting at newest
-    private static HttpResponseMessage Newest(int page, DateTimeOffset newest, TimeSpan? age = null, string status = "HIT")
+    private static HttpResponseMessage Newest(int page, DateTimeOffset newest)
     {
         var response = Json(JsonSerializer.Serialize(new
         {
@@ -39,8 +38,6 @@ public class CatalogRefreshTests
             meta = new { current_page = page, last_page = 51, per_page = 50, total = 2525 },
         }));
         response.Headers.Date = Now;
-        response.Headers.TryAddWithoutValidation("cf-cache-status", age is null ? "MISS" : status);
-        if (age is not null) response.Headers.Age = age;
         return response;
     }
 
@@ -89,65 +86,72 @@ public class CatalogRefreshTests
         Assert.Contains("filter[updated_between]=2026-12-27,", Assert.Single(spMod.Asked));
     }
 
-    // ---- how old the answer is ----
+    // ---- how far the answer reaches ----
 
+    // As Cloudflare sent it on 29 Dec 2026: a saved copy over an hour old, dated and saved this second, with no Age.
     [Fact]
-    public async Task ASavedCopySaysWhenItWasMade()
+    public async Task ACopyIsOnlyAsNewAsTheNewestUpdateInItWhateverItsHeadersSay()
     {
-        var spMod = new PausingSpMod(() => Newest(1, Now, age: TimeSpan.FromMinutes(11)));
+        var spMod = new PausingSpMod(() =>
+        {
+            var answer = Newest(1, Now.AddMinutes(-89));
+            answer.Headers.TryAddWithoutValidation("cf-cache-status", "HIT");
+            answer.Content.Headers.LastModified = Now;
+            return answer;
+        });
 
         var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-10));
 
-        Assert.Equal(TimeSpan.FromMinutes(11), read.Age);
-        Assert.Equal(Now.AddMinutes(-11), read.CompleteTo);
+        Assert.Equal(Now.AddMinutes(-89), read.Newest);
+        Assert.Equal(Now.AddMinutes(-89), read.CompleteTo);
     }
 
+    // Each page can be another copy, so a listing pushed from the first to the second in between can be on neither.
     [Fact]
-    public async Task AFreshAnswerIsAsOfNow()
+    public async Task NewestListingsOverSeveralPagesDoNotSayHowFarTheyAreComplete()
     {
-        var spMod = new PausingSpMod(() => Newest(1, Now));
+        var spMod = new PausingSpMod((_, i) => Newest(i + 1, Now));
 
-        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-10));
+        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-70));
 
-        Assert.Equal(TimeSpan.Zero, read.Age);
-        Assert.Equal(Now, read.CompleteTo);
+        Assert.Equal(Now, read.Newest);
+        Assert.Null(read.CompleteTo);
     }
 
     [Theory]
-    [InlineData("HIT", 5, 5)]
-    [InlineData("MISS", 5, 0)]
-    [InlineData("HIT", null, null)]
-    public void ACopyWithNoAgeGoesByWhenCloudflareSavedIt(string status, int? savedMinutesAgo, int? ageMinutes)
+    [InlineData("changes")]
+    [InlineData("whole")]
+    public async Task ReadInAnotherOrderItIsOnlyCompleteToItsLeastRecentPage(string what)
     {
-        var response = Json("{}");
-        response.Headers.Date = Now;
-        response.Headers.TryAddWithoutValidation("cf-cache-status", status);
-        if (savedMinutesAgo is { } saved) response.Content.Headers.LastModified = Now.AddMinutes(-saved);
+        var spMod = new PausingSpMod((_, i) => Json(JsonSerializer.Serialize(new
+        {
+            success = true,
+            data = Enumerable.Range(i * 50, 50).Select(n => new
+            {
+                id = n + 1,
+                updated_at = (i == 1 ? Now.AddHours(-3) : Now).AddMinutes(-n),
+                versions = new[] { new { id = n, version = "1.0.0", spt_version_constraint = "~4.1.0" } },
+            }),
+            meta = new { last_page = 3 },
+        })));
+        var service = new ModCacheService(spMod.Client);
 
-        Assert.Equal(ageMinutes is { } age ? TimeSpan.FromMinutes(age) : null, SpModCopy.Of(response)?.Age);
+        var read = await (what == "whole" ? service.FetchAllAsync() : service.FetchChangedSinceAsync(Now));
+
+        Assert.Equal(150, read.Listings.Count);
+        Assert.Equal(Now, read.Newest);
+        Assert.Equal(Now.AddHours(-3).AddMinutes(-50), read.CompleteTo);
     }
 
     [Fact]
-    public async Task AReadIsOnlyAsNewAsItsOldestPage()
+    public async Task AnAnswerWithNothingInItSaysNothing()
     {
-        var spMod = new PausingSpMod((_, i) => Newest(i + 1, Now, age: TimeSpan.FromMinutes(i == 0 ? 11 : 4)));
+        var spMod = new PausingSpMod(() => Page(1, 1, count: 0));
 
-        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-70));
+        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-10));
 
-        Assert.Equal(TimeSpan.FromMinutes(11), read.Age);
-        Assert.Equal(Now.AddMinutes(-11), read.CompleteTo);
-    }
-
-    // Page 2 saved before page 1: a listing pushed from the first page to the second in between is on neither.
-    [Fact]
-    public async Task APageOlderThanTheOneBeforeItMayHaveLeftAGap()
-    {
-        var spMod = new PausingSpMod((_, i) => Newest(i + 1, Now, age: TimeSpan.FromMinutes(i == 0 ? 0 : 11)));
-
-        var read = await new ModCacheService(spMod.Client).FetchNewestAsync(Now.AddHours(-70));
-
+        Assert.Null(read.Newest);
         Assert.Null(read.CompleteTo);
-        Assert.Equal(TimeSpan.FromMinutes(11), read.Age);
     }
 
     // ---- never an older listing over a newer one (F14) ----
@@ -168,7 +172,7 @@ public class CatalogRefreshTests
     public void AWholeReadKeepsTheNewerListingToo()
     {
         var held = Listing(1, Now, "2.0.0");
-        var read = new CatalogRead<Mod>([Listing(1, Now.AddMinutes(-5), "1.0.0"), Listing(2, Now.AddDays(-1))], Now.AddMinutes(-11), TimeSpan.FromMinutes(11));
+        var read = new CatalogRead<Mod>([Listing(1, Now.AddMinutes(-5), "1.0.0"), Listing(2, Now.AddDays(-1))], null, Now.AddMinutes(-5));
 
         var merged = CatalogMerge.Whole([held, Listing(2, Now.AddDays(-1))], read);
 
@@ -177,11 +181,11 @@ public class CatalogRefreshTests
     }
 
     [Fact]
-    public void AListingPublishedAfterTheCopyWasMadeStaysAndADeletedOneGoes()
+    public void AListingTheCopyIsTooOldToHaveStaysAndADeletedOneGoes()
     {
         var published = Listing(3, Now.AddMinutes(-2));
         var deleted = Listing(4, Now.AddDays(-30));
-        var read = new CatalogRead<Mod>([Listing(1, Now.AddDays(-1))], Now.AddMinutes(-11), TimeSpan.FromMinutes(11));
+        var read = new CatalogRead<Mod>([Listing(1, Now.AddMinutes(-89))], null, Now.AddMinutes(-89));
 
         var merged = CatalogMerge.Whole([Listing(1, Now.AddDays(-1)), published, deleted], read);
 
@@ -222,7 +226,7 @@ public class CatalogRefreshTests
 
         Assert.Equal(["2.0.0", "1.1.0", "1.0.0"], merged.Listings.Select(a => a.Versions![0].Version));
 
-        var whole = CatalogMerge.Whole(merged.Listings, new CatalogRead<Addon>([AddonListing(2, Now.AddDays(-1))], Now.AddDays(1), TimeSpan.Zero));
+        var whole = CatalogMerge.Whole(merged.Listings, new CatalogRead<Addon>([AddonListing(2, Now.AddDays(-1))], null, Now.AddDays(3)));
         Assert.Equal("1.1.0", Assert.Single(whole.Listings).Versions![0].Version);
     }
 
@@ -236,6 +240,20 @@ public class CatalogRefreshTests
         Assert.Equal((1, 1, 0), (merged.Replaced, merged.Older, merged.Added));
         Assert.Same(held[0], merged.Listings[0]);
         Assert.Equal(["1.0.0", "1.1.0", "2.0.0"], merged.Listings.Select(m => m.Versions![0].Version));
+    }
+
+    // The catalog drops the only file of a one-file release; the update check's own read keeps it.
+    [Fact]
+    public void AnUpdateCheckDoesNotSwapInAListingForItsOneFile()
+    {
+        var held = Listing(1, Now);
+        var fresh = Listing(1, Now);
+        fresh.Versions![0].Builds = [new ModVersionBuild()];
+
+        Assert.Equal(0, CatalogMerge.Known([held], [fresh]).Replaced);
+
+        fresh.Versions[0].Builds = [new ModVersionBuild(), new ModVersionBuild()];
+        Assert.Equal(1, CatalogMerge.Known([held], [fresh]).Replaced);
     }
 
     // ---- kept between launches ----

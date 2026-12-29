@@ -22,8 +22,8 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     private readonly Lock _merging = new();
     private readonly Lock _saving = new();
 
-    // The moment, by sp-mod's clock, up to which the reads so far have left nothing out.
-    private DateTimeOffset? _completeTo;
+    // When sp-mod was last asked for the addons, or for those that changed.
+    private DateTimeOffset? _readAt;
 
     // Addon ids grouped by the mod they attach to, rebuilt whenever AllAddons is replaced.
     private IReadOnlyDictionary<int, List<Addon>> _byParent = new Dictionary<int, List<Addon>>();
@@ -62,13 +62,15 @@ public partial class AddonCacheViewModel : LocalizedViewModel
     // Asks sp-mod for the addons that changed since the last read (OPEN-102 Q11), or for all of them when it isn't known when that was.
     public async Task RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
-        if (AllAddons.Count > 0 && _completeTo is { } since)
-            Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), (held, read) => CatalogMerge.Changes(held, read.Listings));
+        var readAt = DateTimeOffset.UtcNow;
+        if (AllAddons.Count > 0 && _readAt is { } since)
+            Take(await _cacheService.FetchChangedSinceAsync(since, ct, waiting), readAt, (held, read) => CatalogMerge.Changes(held, read.Listings));
         else
-            Take(await _cacheService.FetchAllAsync(null, ct, waiting), CatalogMerge.Whole);
+            Take(await _cacheService.FetchAllAsync(null, ct, waiting), readAt, CatalogMerge.Whole);
     }
 
-    private void Take(CatalogRead<Addon> read, Func<IReadOnlyList<Addon>, CatalogRead<Addon>, CatalogMerge.Result<Addon>> merge)
+    private void Take(
+        CatalogRead<Addon> read, DateTimeOffset readAt, Func<IReadOnlyList<Addon>, CatalogRead<Addon>, CatalogMerge.Result<Addon>> merge)
     {
         List<Addon> addons;
         lock (_merging)
@@ -76,7 +78,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             addons = merge(AllAddons, read).Listings;
             Hold(addons);
             _loadTask = Task.CompletedTask;
-            if (read.CompleteTo is { } to && (_completeTo is null || to > _completeTo)) _completeTo = to;
+            _readAt = readAt;
         }
 
         RaiseAddonsChanged();
@@ -89,10 +91,10 @@ public partial class AddonCacheViewModel : LocalizedViewModel
         lock (_saving)
         {
             IReadOnlyList<Addon> addons;
-            DateTimeOffset? completeTo;
-            lock (_merging) (addons, completeTo) = (AllAddons, _completeTo);
+            DateTimeOffset? readAt;
+            lock (_merging) (addons, readAt) = (AllAddons, _readAt);
 
-            _store.Save(addons, completeTo);
+            _store.Save(addons, readAt);
         }
     });
 
@@ -129,7 +131,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             lock (_merging)
             {
                 Hold(cached.Addons);
-                _completeTo = cached.CompleteTo;
+                _readAt = cached.ReadAt;
             }
 
             RaiseAddonsChanged();
@@ -138,14 +140,16 @@ public partial class AddonCacheViewModel : LocalizedViewModel
         }
 
         AppLog.Debug("Addons", "disk cache miss, starting live fetch");
-        Take(await _cacheService.FetchAllAsync(null, ct), CatalogMerge.Whole);
+        var readAt = DateTimeOffset.UtcNow;
+        Take(await _cacheService.FetchAllAsync(null, ct), readAt, CatalogMerge.Whole);
     }
 
     private async Task RefreshInBackgroundAsync(CancellationToken ct)
     {
         try
         {
-            Take(await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false), CatalogMerge.Whole);
+            var readAt = DateTimeOffset.UtcNow;
+            Take(await _cacheService.FetchAllAsync(null, ct).ConfigureAwait(false), readAt, CatalogMerge.Whole);
             AppLog.Info("Addons", $"background refresh: {AllAddons.Count} addons");
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)

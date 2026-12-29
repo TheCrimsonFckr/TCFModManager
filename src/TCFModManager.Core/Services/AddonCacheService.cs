@@ -46,8 +46,6 @@ public sealed class AddonCacheService(SpModApiClient spModApi)
                     FilterUpdatedBetween = updatedBetween,
                 },
                 ct),
-            a => a.Id)
-        {
-            Moves = updatedBetween is not null,
-        };
+            a => a.Id,
+            a => a.UpdatedAt);
 }

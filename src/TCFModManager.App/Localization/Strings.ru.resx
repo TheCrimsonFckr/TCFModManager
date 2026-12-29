@@ -403,8 +403,8 @@
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
     <value>Загружает новое с sp-mod. После публикации на сайте обновление может появиться здесь через 15 минут или позже.</value>
   </data>
-  <data name="Browse_ListFromFormat" xml:space="preserve">
-    <value>Список sp-mod составлен в {0}. Более новые обновления могут появиться через 15 минут или позже.</value>
+  <data name="Browse_NewestUpdateFormat" xml:space="preserve">
+    <value>Самое новое обновление в списке sp-mod - от {0}. Более новые могут появиться через 15 минут или позже.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>Запрашиваем новое у sp-mod...</value>

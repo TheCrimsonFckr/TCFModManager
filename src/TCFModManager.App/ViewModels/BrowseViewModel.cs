@@ -250,12 +250,15 @@ public partial class BrowseViewModel : LocalizedViewModel
 
     private long? _refreshedAt;
 
+    // The newest update in the list the last Refresh was answered with.
+    private DateTimeOffset? _newestOnSpMod;
+
     // What the status line says after the number of mods found, until the filters change.
     private string? _refreshNote;
 
     //
     // Asks sp-mod for what's new and re-applies the current filters. sp-mod hands out a saved copy of
-    // its list, so asking again within a minute gives the same answer: that press only says how old it is.
+    // its list, so asking again within a minute gives the same answer: that press only says how far it reaches.
     //
     [RelayCommand]
     private async Task RefreshCacheAsync()
@@ -279,8 +282,8 @@ public partial class BrowseViewModel : LocalizedViewModel
             ApplyFilter();
             HasLoadedResults = true;
 
-            var from = AppServices.ModCache.ListFrom is { } time ? Text(Strings.Browse_ListFromFormat, time) : null;
-            _refreshNote = string.Join(Strings.Common_SentenceSeparator, new[] { from, problem }.OfType<string>());
+            var newest = _newestOnSpMod is { } update ? Text(Strings.Browse_NewestUpdateFormat, ModCacheViewModel.When(update.ToLocalTime())) : null;
+            _refreshNote = string.Join(Strings.Common_SentenceSeparator, new[] { newest, problem }.OfType<string>());
             AddRefreshNote();
         }
         catch (SpModApiException ex)
@@ -311,7 +314,7 @@ public partial class BrowseViewModel : LocalizedViewModel
     private async Task<string?> AskWhatsNewAsync()
     {
         var waiting = new Progress<TimeSpan>(wait => StatusMessage = DownloadProblems.SpModWait(wait));
-        var changed = await AppServices.ModCache.RefreshAsync(waiting);
+        (var changed, _newestOnSpMod) = await AppServices.ModCache.RefreshAsync(waiting);
 
         try
         {

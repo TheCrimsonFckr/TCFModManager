@@ -141,16 +141,14 @@ public sealed class SpModApiClient : IDisposable
 
     private async Task<PagedResult<T>> GetPagedAsync<T>(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
-        var (json, copy) = await SendAsync(path, query, ct).ConfigureAwait(false);
-        var page = JsonSerializer.Deserialize<PagedResult<T>>(json, SpModJson.Options)
-                   ?? new PagedResult<T>();
-        page.Copy = copy;
-        return page;
+        var json = await SendAsync(path, query, ct).ConfigureAwait(false);
+        return JsonSerializer.Deserialize<PagedResult<T>>(json, SpModJson.Options)
+               ?? new PagedResult<T>();
     }
 
     private async Task<T?> GetSingleAsync<T>(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
-        var (json, _) = await SendAsync(path, query, ct).ConfigureAwait(false);
+        var json = await SendAsync(path, query, ct).ConfigureAwait(false);
         var envelope = JsonSerializer.Deserialize<ApiResponse<T>>(json, SpModJson.Options);
         return envelope is null ? default : envelope.Data;
     }
@@ -161,16 +159,16 @@ public sealed class SpModApiClient : IDisposable
         return data ?? throw NoData(path);
     }
 
-    private Task<(string Body, SpModCopy? Copy)> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
+    private Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
         Traffic.TrackAsync(() => SendNowAsync(path, query, ct));
 
-    private async Task<(string Body, SpModCopy? Copy)> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
+    private async Task<string> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
         var url = BuildUrl(path, query);
         using var response = await _http.GetAsync(url, ct).ConfigureAwait(false);
         var body = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
 
-        if (response.IsSuccessStatusCode) return (body, SpModCopy.Of(response));
+        if (response.IsSuccessStatusCode) return body;
 
         string? code = null;
         string? message = null;

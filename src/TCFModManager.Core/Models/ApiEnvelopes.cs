@@ -1,6 +1,3 @@
-using System.Text.Json.Serialization;
-using TCFModManager.Core.SpModApi;
-
 namespace TCFModManager.Core.Models;
 
 // Envelope for single-resource endpoints: <c>{ "success": true, "data": {...} }</c>.
@@ -17,10 +14,6 @@ public sealed class PagedResult<T>
     public List<T> Data { get; set; } = [];
     public PageLinks? Links { get; set; }
     public PageMeta? Meta { get; set; }
-
-    // From the answer's headers rather than its body.
-    [JsonIgnore]
-    public SpModCopy? Copy { get; set; }
 }
 
 public sealed class PageLinks

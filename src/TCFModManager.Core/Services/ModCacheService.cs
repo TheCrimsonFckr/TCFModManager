@@ -23,7 +23,7 @@ public sealed class ModCacheService(SpModApiClient spModApi)
         });
 
         var read = await pages.ReadAsync(progress, waiting, ct).ConfigureAwait(false);
-        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s); dropped {dropped} below SPT {SptReleases.Floor}; newest update {read.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
         return read;
     }
 
@@ -35,8 +35,8 @@ public sealed class ModCacheService(SpModApiClient spModApi)
     public async Task<CatalogRead<Mod>> FetchChangedSinceAsync(DateTimeOffset since, CancellationToken ct = default)
     {
         var days = CatalogPages<Mod>.DaysFrom(since);
-        var read = await Pages(page => Query(page, updatedBetween: days), ct, moves: true).ReadAsync(null, null, ct).ConfigureAwait(false);
-        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s) updated {days}; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        var read = await Pages(page => Query(page, updatedBetween: days), ct).ReadAsync(null, null, ct).ConfigureAwait(false);
+        AppLog.Info("Catalog", $"fetched {read.Listings.Count} mod(s) updated {days}; newest update {read.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
         return read;
     }
 
@@ -47,9 +47,9 @@ public sealed class ModCacheService(SpModApiClient spModApi)
     public async Task<CatalogRead<Mod>> FetchNewestAsync(
         DateTimeOffset since, CancellationToken ct = default, IProgress<TimeSpan>? waiting = null)
     {
-        var pages = Pages(page => Query(page, sort: "-updated_at"), ct, moves: true, isEnough: page => page.Any(m => m.UpdatedAt < since));
+        var pages = Pages(page => Query(page, sort: "-updated_at"), ct, isEnough: page => page.Any(m => m.UpdatedAt < since));
         var read = await pages.ReadAsync(null, waiting, ct).ConfigureAwait(false);
-        AppLog.Info("Catalog", $"fetched the {read.Listings.Count} mod(s) updated last, back past {since:yyyy-MM-dd HH:mm}Z; sp-mod's copy was {read.Age?.TotalSeconds:F0}s old");
+        AppLog.Info("Catalog", $"fetched the {read.Listings.Count} mod(s) updated last, back past {since:yyyy-MM-dd HH:mm}Z; newest update {read.Newest?.UtcDateTime:yyyy-MM-dd HH:mm}Z");
         return read;
     }
 
@@ -68,11 +68,9 @@ public sealed class ModCacheService(SpModApiClient spModApi)
         Func<int, ModsQuery> query,
         CancellationToken ct,
         Func<List<Mod>, IEnumerable<Mod>>? keep = null,
-        bool moves = false,
         Func<List<Mod>, bool>? isEnough = null) =>
-        new(spModApi, "Catalog", page => spModApi.GetModsAsync(query(page), ct), m => m.Id)
+        new(spModApi, "Catalog", page => spModApi.GetModsAsync(query(page), ct), m => m.Id, m => m.UpdatedAt)
         {
-            Moves = moves,
             IsEnough = isEnough,
             Keep = fresh =>
             {

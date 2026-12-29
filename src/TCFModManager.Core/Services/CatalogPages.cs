@@ -8,7 +8,8 @@ namespace TCFModManager.Core.Services;
 // Reads an sp-mod listing page by page, for the mod and addon catalogs. A page sp-mod refuses (429)
 // or fails to send is asked for again a few times, then the whole read gives up.
 //
-internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int, Task<PagedResult<T>>> ask, Func<T, int> id)
+internal sealed class CatalogPages<T>(
+    SpModApiClient api, string area, Func<int, Task<PagedResult<T>>> ask, Func<T, int> id, Func<T, DateTimeOffset?> updatedAt)
 {
     public const int PageSize = 50; // sp-mod.com API's per_page max.
 
@@ -22,15 +23,9 @@ internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int,
     // Picks the listings of a page that go in the answer. Every one, when left out.
     public Func<List<T>, IEnumerable<T>>? Keep { get; init; }
 
-    // Whether a page goes back far enough to stop there. Every page is read, when left out.
+    // For listings asked for by when they were updated, newest first: whether a page goes back far
+    // enough to stop there. Every page is read, when left out.
     public Func<List<T>, bool>? IsEnough { get; init; }
-
-    // The listings move from page to page as they change, so a page from an older copy than the one
-    // before it can leave some out.
-    public bool Moves { get; init; }
-
-    // Two copies made in the same moment can be a second apart by their headers.
-    private static readonly TimeSpan SameMoment = TimeSpan.FromSeconds(2);
 
     public async Task<CatalogRead<T>> ReadAsync(
         IProgress<(int Loaded, int? Total)>? progress, IProgress<TimeSpan>? waiting, CancellationToken ct)
@@ -38,7 +33,7 @@ internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int,
         var clock = api.Traffic.Clock;
         var all = new List<T>();
         var seen = new HashSet<int>();
-        var copies = new List<SpModCopy?>();
+        var newest = new List<DateTimeOffset?>();
         var page = 1;
         var failures = 0;
 
@@ -61,7 +56,7 @@ internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int,
             }
 
             failures = 0;
-            copies.Add(result.Copy);
+            newest.Add(result.Data.Max(updatedAt));
 
             var fresh = result.Data.Where(x => seen.Add(id(x))).ToList();
             all.AddRange(Keep is null ? fresh : Keep(fresh));
@@ -69,7 +64,7 @@ internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int,
 
             var isLastPage = result.Data.Count < PageSize
                 || (result.Meta is { } meta && meta.LastPage > 0 && page >= meta.LastPage);
-            if (isLastPage || IsEnough?.Invoke(result.Data) == true) return new CatalogRead<T>(all, CompleteTo(copies), AgeOf(copies));
+            if (isLastPage || IsEnough?.Invoke(result.Data) == true) return new CatalogRead<T>(all, CompleteTo(newest), newest.Max());
 
             page++;
             var rest = Spacing - clock.GetElapsedTime(started);
@@ -77,12 +72,15 @@ internal sealed class CatalogPages<T>(SpModApiClient api, string area, Func<int,
         }
     }
 
-    private DateTimeOffset? CompleteTo(List<SpModCopy?> copies)
+    //
+    // A page has everything of its own up to the newest update on it at least. Each can be another
+    // copy: read by when they were updated, a listing can move from a page to the next in between and
+    // be on neither, so only one page is sure. In any other order it is complete to the page that
+    // reaches least far.
+    //
+    private DateTimeOffset? CompleteTo(List<DateTimeOffset?> newest)
     {
-        if (copies.Contains(null)) return null;
-        if (Moves && copies.Zip(copies.Skip(1)).Any(p => p.Second!.MadeAt < p.First!.MadeAt - SameMoment)) return null;
-        return copies.Min(c => c!.MadeAt);
+        if (IsEnough is not null) return newest.Count == 1 ? newest[0] : null;
+        return newest.Contains(null) ? null : newest.Min();
     }
-
-    private static TimeSpan? AgeOf(List<SpModCopy?> copies) => copies.Contains(null) ? null : copies.Max(c => c!.Age);
 }

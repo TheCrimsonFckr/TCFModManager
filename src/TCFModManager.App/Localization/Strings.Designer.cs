@@ -44,7 +44,7 @@ internal static class Strings
     internal static string Browse_SaveAsDefaultToolTip => LocalizationService.Get("Browse_SaveAsDefaultToolTip");
     internal static string Browse_RefreshCache => LocalizationService.Get("Browse_RefreshCache");
     internal static string Browse_RefreshCacheToolTip => LocalizationService.Get("Browse_RefreshCacheToolTip");
-    internal static string Browse_ListFromFormat => LocalizationService.Get("Browse_ListFromFormat");
+    internal static string Browse_NewestUpdateFormat => LocalizationService.Get("Browse_NewestUpdateFormat");
     internal static string Browse_AskingSpMod => LocalizationService.Get("Browse_AskingSpMod");
     internal static string Browse_SptVersionFilterToolTip => LocalizationService.Get("Browse_SptVersionFilterToolTip");
     internal static string Browse_SptVersionItemFormat => LocalizationService.Get("Browse_SptVersionItemFormat");

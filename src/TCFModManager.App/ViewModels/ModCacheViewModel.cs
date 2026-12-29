@@ -58,11 +58,9 @@ public partial class ModCacheViewModel : LocalizedViewModel
         ? LocalizationService.Text(Strings.Installed_LastReadFormat, When(at.ToLocalTime()))
         : null;
 
-    private static string When(DateTimeOffset at) =>
+    // The time alone for today, with the date for any other day.
+    public static string When(DateTimeOffset at) =>
         at.Date == DateTimeOffset.Now.Date ? ClockText.Time(at) : ClockText.DateAndTime(at);
-
-    // When sp-mod made the list the last read was answered with; null when it didn't say.
-    public string? ListFrom { get; private set; }
 
     public void MarkRead() => SetLastRead(DateTimeOffset.UtcNow);
 
@@ -105,22 +103,24 @@ public partial class ModCacheViewModel : LocalizedViewModel
 
     //
     // Asks sp-mod for what changed since the last read (OPEN-102 Q11), or for everything when there is
-    // no catalog yet or it was last read whole a week ago. Returns whether it brought anything new.
-    // The caller tells the pages, with RaiseCatalogChanged.
+    // no catalog yet or it was last read whole a week ago. Returns whether it brought anything new,
+    // and the newest update in sp-mod's answer. The caller tells the pages, with RaiseCatalogChanged.
     //
-    public async Task<bool> RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
+    public async Task<(bool Changed, DateTimeOffset? Newest)> RefreshAsync(IProgress<TimeSpan>? waiting = null, CancellationToken ct = default)
     {
         var readAt = DateTimeOffset.UtcNow;
         if (AllMods.Count == 0 || readAt - _fullReadAt >= RefreshReadsAllAfter) return await ReadAllAsync(ct);
 
-        var since = _completeTo - Overlap ?? _catalogReadAt.AddDays(-1);
+        var since = _catalogReadAt.AddDays(-1);
+        if (_completeTo - Overlap is { } known && known > since) since = known;
+
         var read = await _cacheService.FetchNewestAsync(since, ct, waiting);
         var merged = Take(read, (held, news) => CatalogMerge.Changes(held, news.Listings), readAt);
-        return merged.Changed;
+        return (merged.Changed, read.Newest);
     }
 
     // Reads the whole catalog, driving IsLoading/LoadedCount/TotalCount for the loading overlay.
-    private async Task<bool> ReadAllAsync(CancellationToken ct)
+    private async Task<(bool Changed, DateTimeOffset? Newest)> ReadAllAsync(CancellationToken ct)
     {
         AppLog.Debug("Catalog", "ReadAllAsync: start");
         IsLoading = true;
@@ -130,7 +130,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
         {
             var read = await _cacheService.FetchAllAsync(ShowProgress(), ct, ShowWait());
             var merged = Take(read, CatalogMerge.Whole, DateTimeOffset.UtcNow, whole: true);
-            return merged.Changed;
+            return (merged.Changed, read.Newest);
         }
         finally
         {
@@ -161,7 +161,6 @@ public partial class ModCacheViewModel : LocalizedViewModel
             if (read.CompleteTo is { } to && (_completeTo is null || to > _completeTo)) _completeTo = to;
         }
 
-        ListFrom = read.Age is { } age ? When(DateTimeOffset.Now - age) : null;
         MarkRead();
         Save();
 

@@ -24,7 +24,10 @@ public static class CatalogMerge
     private static readonly Kind<Addon> Addons = new(a => a.Id, a => a.UpdatedAt, ReleasesOf, _ => true);
 
     public static string ReleasesOf(Mod mod) =>
-        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{v.Builds?.Count}"));
+        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{Builds(v)}"));
+
+    // A listing read by itself has the one file of a one-file release; the catalog leaves that out.
+    private static int Builds(ModVersionSummary version) => version.Builds is { Count: > 1 } builds ? builds.Count : 0;
 
     public static string ReleasesOf(Addon addon) =>
         string.Join(',', (addon.Versions ?? []).Select(v => $"{v.Id}:{v.Version}"));
@@ -35,7 +38,11 @@ public static class CatalogMerge
 
     public static Result<Addon> Changes(IReadOnlyList<Addon> held, IReadOnlyList<Addon> read) => Merge(Addons, held, read, _ => true);
 
-    // Everything sp-mod lists. A held listing it doesn't have is gone, unless it changed after the copy was made.
+    // How far behind the site a saved copy may be.
+    private static readonly TimeSpan MayLag = TimeSpan.FromDays(1);
+
+    // Everything sp-mod lists. A held listing it doesn't have is gone, unless it changed so lately that
+    // the copy may be too old to have it.
     public static Result<Mod> Whole(IReadOnlyList<Mod> held, CatalogRead<Mod> read) => Whole(Mods, held, read);
 
     public static Result<Addon> Whole(IReadOnlyList<Addon> held, CatalogRead<Addon> read) => Whole(Addons, held, read);
@@ -46,7 +53,7 @@ public static class CatalogMerge
     public static Result<Addon> Known(IReadOnlyList<Addon> held, IReadOnlyList<Addon> read) => Known(Addons, held, read);
 
     private static Result<T> Whole<T>(Kind<T> kind, IReadOnlyList<T> held, CatalogRead<T> read) =>
-        Merge(kind, held, read.Listings, listing => read.CompleteTo is { } to && kind.UpdatedAt(listing) > to);
+        Merge(kind, held, read.Listings, listing => read.Newest is { } newest && kind.UpdatedAt(listing) > newest - MayLag);
 
     private static Result<T> Known<T>(Kind<T> kind, IReadOnlyList<T> held, IReadOnlyList<T> read)
     {
