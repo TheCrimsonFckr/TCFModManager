@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.SpModApi;
 
@@ -21,6 +22,9 @@ public sealed class DependencyFlagLookup(SpModApiClient api, Func<Task<string?>>
     private readonly Lock _lock = new();
     private readonly Queue<Question> _waiting = new();
     private readonly Dictionary<(int ModId, string? Version), Question> _asked = [];
+
+    // Mods in the catalog that are no longer on sp-mod.
+    private readonly HashSet<(int ModId, string? Version)> _gone = [];
 
     private bool _running;
 
@@ -46,6 +50,7 @@ public sealed class DependencyFlagLookup(SpModApiClient api, Func<Task<string?>>
         lock (_lock)
         {
             var question = new Question(mod.Id, mod.Versions?[0].Version);
+            if (_gone.Contains(question.Key)) return Task.FromResult<bool?>(null);
             if (!_asked.TryAdd(question.Key, question)) return _asked[question.Key].Answer.Task;
 
             _waiting.Enqueue(question);
@@ -96,11 +101,11 @@ public sealed class DependencyFlagLookup(SpModApiClient api, Func<Task<string?>>
                     _waiting.Clear();
                 }
 
-                AppLog.Write(ex.NotSent ? LogLevel.Debug : LogLevel.Warn, "Dependencies", $"{batch.Count} badge(s) not checked: {ex.Message}");
+                AppLog.Write(ex.NotSent ? LogLevel.Debug : LogLevel.Warn, "Dependencies", $"{Unanswered(batch)} badge(s) not checked: {ex.Message}");
             }
             catch (Exception ex)
             {
-                AppLog.Warn("Dependencies", $"{batch.Count} badge(s) not checked: {ex.GetType().Name}: {ex.Message}");
+                AppLog.Warn("Dependencies", $"{Unanswered(batch)} badge(s) not checked: {ex.GetType().Name}: {ex.Message}");
             }
 
             foreach (var question in batch) Settle(question, null);
@@ -126,16 +131,28 @@ public sealed class DependencyFlagLookup(SpModApiClient api, Func<Task<string?>>
             AppLog.Info("Dependencies", $"asked about {pairs.Count} badge(s), {answer.Values.Count(d => d.Count > 0)} with dependencies, {alone.Count} to ask alone");
         }
 
-        // sp-mod leaves out of a batch a version it can't place, such as 1.0.0+310.
+        // sp-mod leaves out of a batch a version it can't place, such as 1.0.0+310, and a mod it no longer has.
         foreach (var question in alone)
         {
-            var versions = await PacedAsync(() => api.GetModVersionsAsync(
-                question.ModId.ToString(CultureInfo.InvariantCulture),
-                new ModVersionsQuery { Include = "dependencies", Sort = "-version", PerPage = 1 })).ConfigureAwait(false);
+            try
+            {
+                var versions = await PacedAsync(() => api.GetModVersionsAsync(
+                    question.ModId.ToString(CultureInfo.InvariantCulture),
+                    new ModVersionsQuery { Include = "dependencies", Sort = "-version", PerPage = 1 })).ConfigureAwait(false);
 
-            Settle(question, versions.Data.FirstOrDefault()?.Dependencies?.Count > 0);
+                Settle(question, versions.Data.FirstOrDefault()?.Dependencies?.Count > 0);
+            }
+            catch (SpModApiException ex) when (ex is not SpModApiRateLimitedException)
+            {
+                if (ex.StatusCode == HttpStatusCode.NotFound) lock (_lock) _gone.Add(question.Key);
+
+                AppLog.Warn("Dependencies", $"badge for mod {question.ModId} not checked: {ex.Message}");
+                Settle(question, null);
+            }
         }
     }
+
+    private static int Unanswered(List<Question> batch) => batch.Count(q => !q.Answer.Task.IsCompleted);
 
     private async Task<T> PacedAsync<T>(Func<Task<T>> ask)
     {

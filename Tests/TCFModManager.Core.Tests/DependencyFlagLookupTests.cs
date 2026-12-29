@@ -130,6 +130,45 @@ public class DependencyFlagLookupTests
         Assert.Contains("sort=-version", spMod.Asked[1]);
     }
 
+    // A mod taken off sp-mod stays in the catalog until the next full read. Seen on 2026-12-29.
+    [Fact]
+    public async Task ARemovedModIsAskedAboutOnceAndTheOthersStillGetTheirs()
+    {
+        var spMod = new PausingSpMod((request, _) => request.RequestUri!.AbsolutePath switch
+        {
+            var path when path.EndsWith("/dependencies") => Batch(request, p => p == "3:1.0.0"),
+            var path when path.Contains("/mod/5/") => new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent("""{"success":false,"code":"NOT_FOUND","message":"Resource not found."}"""),
+            },
+            _ => Json("""{"success":true,"data":[{"id":60,"version":"1.0.0+310","dependencies":[{"id":1}]}],"meta":{"last_page":1}}"""),
+        });
+        var lookup = Lookup(spMod);
+
+        Assert.Equal([null, true, true], await AskAll(spMod, [Listing(5, "1.0.0"), Listing(6, "1.0.0+310"), Listing(3, "1.0.0")], lookup));
+        Assert.Equal(3, spMod.Asked.Count);
+
+        Assert.Null(await lookup.AskAsync(Listing(5, "1.0.0")).WaitAsync(Limit));
+        Assert.Equal(3, spMod.Asked.Count);
+
+        await lookup.AskAsync(Listing(5, "1.1.0", "1.0.0")).WaitAsync(Limit);
+        Assert.Equal(["5:1.1.0"], Pairs(spMod.Asked[3]));
+    }
+
+    // Any other refusal is asked about again the next time its card shows.
+    [Fact]
+    public async Task AModSpModFailsOnIsAskedAboutAgain()
+    {
+        var spMod = new PausingSpMod((request, i) => request.RequestUri!.AbsolutePath.EndsWith("/dependencies")
+            ? Batch(request, _ => false)
+            : i == 1 ? new HttpResponseMessage(HttpStatusCode.InternalServerError) { Content = new StringContent("") }
+            : Json("""{"success":true,"data":[{"id":60,"version":"1.0.0","dependencies":[{"id":1}]}],"meta":{"last_page":1}}"""));
+        var lookup = Lookup(spMod);
+
+        Assert.Equal([null, true], await AskAll(spMod, [Listing(5, "1.0.0"), Listing(6, "1.0.0")], lookup));
+        Assert.True(await lookup.AskAsync(Listing(5, "1.0.0")).WaitAsync(Limit));
+    }
+
     [Fact]
     public async Task WithNoSptVersionToAskForEachIsAskedAboutAlone()
     {
@@ -215,12 +254,14 @@ public class DependencyFlagLookupTests
         Assert.True(await lookup.AskAsync(Listing(3, "1.0.0")).WaitAsync(Limit));
     }
 
-    [Fact]
-    public async Task ShortPausesThatKeepComingEndItForEveryCard()
+    [Theory]
+    [InlineData("4.1.7")]
+    [InlineData(null)]
+    public async Task ShortPausesThatKeepComingEndItForEveryCard(string? spt)
     {
         var spMod = new PausingSpMod(() => Blocked(10));
 
-        Assert.All(await AskAll(spMod, Enumerable.Range(1, 200).Select(i => Listing(i, "1.0.0"))), Assert.Null);
+        Assert.All(await AskAll(spMod, Enumerable.Range(1, 200).Select(i => Listing(i, "1.0.0")), Lookup(spMod, spt)), Assert.Null);
 
         Assert.All(spMod.Asked, a => Assert.Equal(spMod.Asked[0], a));
     }
