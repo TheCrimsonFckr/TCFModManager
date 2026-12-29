@@ -11512,7 +11512,7 @@ Die Details stehen im Log:
     <value>Die Limits für Anfragen an sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Die zweite Zahl oben im Fenster zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat. Die App beschränkt sich auf {0}, um die Seite zu schonen. Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
+    <value>Die letzte Zahl oben im Fenster zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat. Die App beschränkt sich auf {0}, um die Seite zu schonen. Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>Bei {0} wird sie gelb, und die App stoppt ihre automatischen Prüfungen. Durchsuchen, Installieren und Aktualisieren gehen weiter.</value>
@@ -11521,7 +11521,7 @@ Die Details stehen im Log:
     <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zahl wieder sinkt. Deine Mods funktionieren weiter.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Die erste Zahl zeigt die Anfragen der letzten Minute, nur von dieser Kopie der App. Bei {0} warten ihre automatischen Prüfungen, und bei {1} wartet alles, bis die Zahl wieder sinkt.</value>
+    <value>Die erste Zahl zeigt die Anfragen der letzten Minute, nur von dieser Kopie der App. Bei {0} warten ihre automatischen Prüfungen, und bei {1} wartet alles, bis die Zahl wieder sinkt. Die mittlere Zahl ist die letzte Stunde, für die es kein eigenes Limit gibt.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>PCs an derselben Verbindung teilen sich das Limit. Weitere {3} bleiben als Reserve für PCs, die die App nicht sieht. Um alle mitzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
@@ -13469,7 +13469,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Neu: Ein Tageslimit für Anfragen an sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Die zweite Zahl zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat, von {0:N0}, die sie sich erlaubt, um die Seite zu schonen.</value>
+    <value>Die letzte Zahl zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat, von {0:N0}, die sie sich erlaubt, um die Seite zu schonen.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Was passiert, wenn die Zahl steigt</value>
@@ -13781,7 +13781,13 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Klicke, um zu sehen, wie es funktioniert.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} pro Min.</value>
+    <value>{0} / {1} pro Min. (App)</value>
+  </data>
+  <data name="Usage_HourTickerFormat" xml:space="preserve">
+    <value>{0:N0} pro Std. (IP)</value>
+  </data>
+  <data name="Usage_DayTickerFormat" xml:space="preserve">
+    <value>{0:N0} / {1:N0} pro 24 Std. (IP)</value>
   </data>
   <data name="Usage_MinuteLineFormat" xml:space="preserve">
     <value>{0} in der letzten Minute. Bei {1} wartet die App, bevor sie mehr sendet.</value>

@@ -11512,7 +11512,7 @@ I dettagli sono nel log:
     <value>I limiti di richieste a sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Il secondo numero in cima alla finestra indica quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore. L'app si limita a {0} per non sovraccaricare il sito. Le richieste più vecchie di 24 ore escono dal conteggio.</value>
+    <value>L'ultimo numero in cima alla finestra indica quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore. L'app si limita a {0} per non sovraccaricare il sito. Le richieste più vecchie di 24 ore escono dal conteggio.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>A {0} diventa giallo e l'app ferma i controlli automatici. Sfogliare, installare e aggiornare funzionano ancora.</value>
@@ -11521,7 +11521,7 @@ I dettagli sono nel log:
     <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il numero non scende. I mod che hai continuano a funzionare.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Il primo numero indica le richieste dell'ultimo minuto, solo di questa copia dell'app. A {0} i controlli automatici aspettano, e a {1} tutto aspetta che il numero scenda.</value>
+    <value>Il primo numero indica le richieste dell'ultimo minuto, solo di questa copia dell'app. A {0} i controlli automatici aspettano, e a {1} tutto aspetta che il numero scenda. Il numero al centro è l'ultima ora, che non ha un limite proprio.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>I PC sulla stessa connessione condividono il limite. Altre {3} restano di riserva per i PC che l'app non vede. Per contarli tutti, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
@@ -13469,7 +13469,7 @@ Fai clic per mostrarle.</value>
     <value>Novità: un limite giornaliero di richieste a sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Il secondo numero indica quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore, sulle {0:N0} che si concede per non sovraccaricare il sito.</value>
+    <value>L'ultimo numero indica quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore, sulle {0:N0} che si concede per non sovraccaricare il sito.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Cosa succede quando sale</value>
@@ -13781,7 +13781,13 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Fai clic per vedere come funziona.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} al min</value>
+    <value>{0} / {1} al min (app)</value>
+  </data>
+  <data name="Usage_HourTickerFormat" xml:space="preserve">
+    <value>{0:N0} all'ora (IP)</value>
+  </data>
+  <data name="Usage_DayTickerFormat" xml:space="preserve">
+    <value>{0:N0} / {1:N0} in 24 ore (IP)</value>
   </data>
   <data name="Usage_MinuteLineFormat" xml:space="preserve">
     <value>{0} nell'ultimo minuto. A {1} l'app aspetta prima di inviarne altre.</value>

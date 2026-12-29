@@ -11512,7 +11512,7 @@ Les détails sont dans le journal :
     <value>Les limites de requêtes à sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Le deuxième nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures. L'application se limite à {0} pour ménager le site. Les requêtes de plus de 24 heures sortent du compte.</value>
+    <value>Le dernier nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures. L'application se limite à {0} pour ménager le site. Les requêtes de plus de 24 heures sortent du compte.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>À {0}, il devient orange et l'application arrête ses vérifications automatiques. Parcourir, installer et mettre à jour fonctionnent toujours.</value>
@@ -11521,7 +11521,7 @@ Les détails sont dans le journal :
     <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien tant que le nombre n'a pas baissé. Vos mods continuent de fonctionner.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Le premier nombre indique les requêtes de la dernière minute, de cette copie de l'application seulement. À {0}, ses vérifications automatiques attendent, et à {1}, tout attend que le nombre baisse.</value>
+    <value>Le premier nombre indique les requêtes de la dernière minute, de cette copie de l'application seulement. À {0}, ses vérifications automatiques attendent, et à {1}, tout attend que le nombre baisse. Le nombre du milieu est la dernière heure, qui n'a pas de limite propre.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>Les PC sur la même connexion partagent la limite. {3} de plus restent en réserve pour les PC que l'application ne voit pas. Pour tous les compter, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
@@ -13469,7 +13469,7 @@ Cliquez pour les afficher.</value>
     <value>Nouveau : une limite quotidienne de requêtes à sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Le deuxième nombre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures, sur les {0:N0} qu'elle s'autorise pour ménager le site.</value>
+    <value>Le dernier nombre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures, sur les {0:N0} qu'elle s'autorise pour ménager le site.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Ce qui se passe quand il monte</value>
@@ -13781,7 +13781,13 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Cliquez pour savoir comment ça marche.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} par min</value>
+    <value>{0} / {1} par min (app)</value>
+  </data>
+  <data name="Usage_HourTickerFormat" xml:space="preserve">
+    <value>{0:N0} par h (IP)</value>
+  </data>
+  <data name="Usage_DayTickerFormat" xml:space="preserve">
+    <value>{0:N0} / {1:N0} par 24 h (IP)</value>
   </data>
   <data name="Usage_MinuteLineFormat" xml:space="preserve">
     <value>{0} au cours de la dernière minute. À {1}, l'application attend avant d'en envoyer d'autres.</value>

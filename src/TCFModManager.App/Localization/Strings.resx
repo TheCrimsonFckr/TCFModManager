@@ -14363,7 +14363,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>The limits on requests to sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>The second number at the top of the window is how many requests the app has sent sp-mod in the last 24 hours. The app keeps to {0}, to go easy on the site. Requests older than 24 hours drop out of the count.</value>
+    <value>The last number at the top of the window is how many requests the app has sent sp-mod in the last 24 hours. The app keeps to {0}, to go easy on the site. Requests older than 24 hours drop out of the count.</value>
     <comment>{0} is a number of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
@@ -14375,7 +14375,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>{0} and {1} are numbers of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>The first number is the requests in the last minute, from this copy of the app only. At {0} its automatic checks wait, and at {1} everything waits until it drops.</value>
+    <value>The first number is the requests in the last minute, from this copy of the app only. At {0} its automatic checks wait, and at {1} everything waits until it drops. The number in the middle is the last hour, which has no limit of its own.</value>
     <comment>{0} and {1} are numbers of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
@@ -15342,7 +15342,7 @@ Click to show them.</value>
     <value>New: A daily limit on requests to sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>The second number is how many requests the app has sent sp-mod in the last 24 hours, out of the {0:N0} it allows itself, to go easy on the site.</value>
+    <value>The last number is how many requests the app has sent sp-mod in the last 24 hours, out of the {0:N0} it allows itself, to go easy on the site.</value>
     <comment>{0} is the limit for 24 hours.</comment>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
@@ -16808,8 +16808,16 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-107: last line of that tooltip.</comment>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} per min</value>
+    <value>{0} / {1} per min (app)</value>
     <comment>OPEN-107: title bar, keep it short. {0} is the requests in the last minute, {1} is 80.</comment>
+  </data>
+  <data name="Usage_HourTickerFormat" xml:space="preserve">
+    <value>{0:N0} per hr (IP)</value>
+    <comment>OPEN-107: title bar, keep it short. {0} is the requests counted for the IP address in the last hour.</comment>
+  </data>
+  <data name="Usage_DayTickerFormat" xml:space="preserve">
+    <value>{0:N0} / {1:N0} per 24 hr (IP)</value>
+    <comment>OPEN-107: title bar, keep it short. {0} is the requests counted for the IP address in 24 hours, {1} is 2,000.</comment>
   </data>
   <data name="Usage_MinuteLineFormat" xml:space="preserve">
     <value>{0} in the last minute. At {1} the app waits before it sends more.</value>

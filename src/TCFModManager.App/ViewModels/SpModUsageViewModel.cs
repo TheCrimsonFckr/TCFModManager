@@ -87,6 +87,10 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     public string MinuteTicker => Text(Strings.Usage_MinuteTickerFormat, SentThisMinute, SpModMinute.Waits);
 
+    public string HourTicker => Text(Strings.Usage_HourTickerFormat, Usage.LastHour);
+
+    public string DayTicker => Text(Strings.Usage_DayTickerFormat, Sent, SpModBudget.Stops);
+
     public string MinuteLine => Text(Strings.Usage_MinuteLineFormat, SentThisMinute, SpModMinute.Waits);
 
     // Whether the app's automatic requests wait, and whether all of them do.

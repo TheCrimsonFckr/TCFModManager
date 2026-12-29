@@ -4568,6 +4568,8 @@ internal static class Strings
     internal static string Usage_ToolTipSharing => LocalizationService.Get("Usage_ToolTipSharing");
     internal static string Usage_ToolTipClick => LocalizationService.Get("Usage_ToolTipClick");
     internal static string Usage_MinuteTickerFormat => LocalizationService.Get("Usage_MinuteTickerFormat");
+    internal static string Usage_HourTickerFormat => LocalizationService.Get("Usage_HourTickerFormat");
+    internal static string Usage_DayTickerFormat => LocalizationService.Get("Usage_DayTickerFormat");
     internal static string Usage_MinuteLineFormat => LocalizationService.Get("Usage_MinuteLineFormat");
     internal static string Usage_DropsOut => LocalizationService.Get("Usage_DropsOut");
     internal static string Usage_HowItWorks => LocalizationService.Get("Usage_HowItWorks");
