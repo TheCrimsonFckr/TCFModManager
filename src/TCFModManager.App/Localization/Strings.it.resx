@@ -6263,13 +6263,16 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>Segnalare un problema</value>
   </data>
   <data name="Help_Problems_Report_Step1" xml:space="preserve">
-    <value>Premi {0} in cima a questa pagina. Apre la scheda delle segnalazioni sulla pagina sp-mod.com di questa app.</value>
+    <value>Premi {0} in cima a questa pagina. L'app prepara un report con le tue versioni e il suo log, senza i tuoi dati personali.</value>
   </data>
   <data name="Help_Problems_Report_Step2" xml:space="preserve">
-    <value>Scrivi cosa hai fatto e cosa è successo, e allega il log di oggi da data\logs - il file che si chiama tcfmm- seguito dalla data.</value>
+    <value>Controlla il testo, poi premi {0}. L'app carica il log, copia il report e apre la scheda Issues sulla pagina sp-mod di questa app. La scheda è in inglese.</value>
   </data>
   <data name="Help_Problems_Report_Step3" xml:space="preserve">
-    <value>Per più dettagli, metti un file vuoto chiamato verbose, senza estensione, accanto a TCFModManager.exe, rifallo e invia il nuovo log.</value>
+    <value>Compila il modulo seguendo i passaggi indicati nella finestra.</value>
+  </data>
+  <data name="Help_Problems_Report_Step4" xml:space="preserve">
+    <value>Per avere più dettagli nel log, attiva {0} in {1}, fai ricomparire il problema e poi segnalalo.</value>
   </data>
   <data name="Help_Problems_Report_Note" xml:space="preserve">
     <value>Anche una traduzione sbagliata merita una segnalazione: quale lingua, cosa dice e cosa dovrebbe dire.</value>
@@ -6572,7 +6575,7 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
     <value>aggiornamento fallito, non aggiornato, errore</value>
   </data>
   <data name="Help_Problems_Report_Keywords" xml:space="preserve">
-    <value>bug, problema, crash, errore, segnalare, log</value>
+    <value>bug, problema, crash, errore, segnalare, log, debug, verbose</value>
   </data>
   <data name="Installed_RemovedUndoHint" xml:space="preserve">
     <value>Usa Annulla per rimetterla.</value>

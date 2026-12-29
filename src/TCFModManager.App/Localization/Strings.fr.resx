@@ -6263,13 +6263,16 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>Signaler un problème</value>
   </data>
   <data name="Help_Problems_Report_Step1" xml:space="preserve">
-    <value>Cliquez sur {0} en haut de cette page. Cela ouvre l'onglet des tickets sur la page sp-mod.com de cette application.</value>
+    <value>Cliquez sur {0} en haut de cette page. L'application prépare un rapport avec vos versions et son journal, sans vos informations personnelles.</value>
   </data>
   <data name="Help_Problems_Report_Step2" xml:space="preserve">
-    <value>Dites ce que vous avez fait et ce qui s'est passé, et joignez le journal du jour depuis data\logs - le fichier nommé tcfmm- suivi de la date.</value>
+    <value>Vérifiez le texte, puis cliquez sur {0}. L'application envoie le journal, copie le rapport et ouvre l'onglet Issues de la page sp-mod de cette application. Cet onglet est en anglais.</value>
   </data>
   <data name="Help_Problems_Report_Step3" xml:space="preserve">
-    <value>Pour plus de détails, placez un fichier vide nommé verbose, sans extension, à côté de TCFModManager.exe, recommencez et envoyez le nouveau journal.</value>
+    <value>Remplissez le formulaire en suivant les étapes affichées dans la fenêtre.</value>
+  </data>
+  <data name="Help_Problems_Report_Step4" xml:space="preserve">
+    <value>Pour avoir plus de détails dans le journal, activez {0} dans {1}, reproduisez le problème, puis signalez-le.</value>
   </data>
   <data name="Help_Problems_Report_Note" xml:space="preserve">
     <value>Une traduction fausse mérite aussi d'être signalée : quelle langue, ce qui est écrit et ce qui devrait l'être.</value>
@@ -6572,7 +6575,7 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
     <value>échec de mise à jour, pas mis à jour, erreur</value>
   </data>
   <data name="Help_Problems_Report_Keywords" xml:space="preserve">
-    <value>bug, problème, plantage, erreur, signaler, journal, log</value>
+    <value>bug, problème, plantage, erreur, signaler, journal, log, débogage, debug, verbose</value>
   </data>
   <data name="Installed_RemovedUndoHint" xml:space="preserve">
     <value>Utilisez Annuler pour le remettre.</value>

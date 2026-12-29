@@ -6263,13 +6263,16 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Ein Problem melden</value>
   </data>
   <data name="Help_Problems_Report_Step1" xml:space="preserve">
-    <value>Klicke oben auf dieser Seite auf {0}. Es öffnet den Issues-Tab auf der sp-mod.com-Seite dieser App.</value>
+    <value>Klicke oben auf dieser Seite auf {0}. Die App erstellt einen Bericht mit deinen Versionen und ihrem Log, ohne persönliche Angaben.</value>
   </data>
   <data name="Help_Problems_Report_Step2" xml:space="preserve">
-    <value>Schreib, was du getan hast und was passiert ist, und häng das heutige Protokoll aus data\logs an - die Datei, die mit tcfmm- und dem Datum heißt.</value>
+    <value>Prüfe den Text und klicke dann auf {0}. Die App lädt das Log hoch, kopiert den Bericht und öffnet den Issues-Tab auf der sp-mod-Seite dieser App. Der Tab ist auf Englisch.</value>
   </data>
   <data name="Help_Problems_Report_Step3" xml:space="preserve">
-    <value>Für mehr Details leg eine leere Datei namens verbose, ohne Endung, neben TCFModManager.exe, mach es noch einmal und schick das neue Protokoll.</value>
+    <value>Füll das Formular aus, wie es die Schritte im Fenster beschreiben.</value>
+  </data>
+  <data name="Help_Problems_Report_Step4" xml:space="preserve">
+    <value>Damit mehr im Log steht, schalte {0} in {1} ein, lass das Problem noch einmal auftreten und melde es dann.</value>
   </data>
   <data name="Help_Problems_Report_Note" xml:space="preserve">
     <value>Auch eine falsche Übersetzung lohnt sich zu melden: welche Sprache, was dort steht und was dort stehen sollte.</value>
@@ -6572,7 +6575,7 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
     <value>Update fehlgeschlagen, nicht aktualisiert, Fehler</value>
   </data>
   <data name="Help_Problems_Report_Keywords" xml:space="preserve">
-    <value>Fehler, Bug, Absturz, melden, Feedback, Protokoll, Log</value>
+    <value>Fehler, Bug, Absturz, melden, Feedback, Protokoll, Log, Debug, verbose</value>
   </data>
   <data name="Installed_RemovedUndoHint" xml:space="preserve">
     <value>Mit Rückgängig holst du ihn zurück.</value>

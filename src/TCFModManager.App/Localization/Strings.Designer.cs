@@ -2183,6 +2183,7 @@ internal static class Strings
     internal static string Help_Problems_Report_Step1 => LocalizationService.Get("Help_Problems_Report_Step1");
     internal static string Help_Problems_Report_Step2 => LocalizationService.Get("Help_Problems_Report_Step2");
     internal static string Help_Problems_Report_Step3 => LocalizationService.Get("Help_Problems_Report_Step3");
+    internal static string Help_Problems_Report_Step4 => LocalizationService.Get("Help_Problems_Report_Step4");
     internal static string Help_Problems_Report_Note => LocalizationService.Get("Help_Problems_Report_Note");
     internal static string Help_Start_Setup_Keywords => LocalizationService.Get("Help_Start_Setup_Keywords");
     internal static string Help_Start_Version_Keywords => LocalizationService.Get("Help_Start_Version_Keywords");

@@ -7843,16 +7843,20 @@ The details are in the log:
     <comment>How-to title.</comment>
   </data>
   <data name="Help_Problems_Report_Step1" xml:space="preserve">
-    <value>Press {0} at the top of this page. It opens the issues tab on this app's sp-mod.com page.</value>
-    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+    <value>Press {0} at the top of this page. The app builds a report with your versions and its log, with personal details taken out.</value>
+    <comment>{0} is the Report a problem button, shown in bold. The app is this app.</comment>
   </data>
   <data name="Help_Problems_Report_Step2" xml:space="preserve">
-    <value>Say what you did and what happened, and attach today's log from data\logs - the file named tcfmm- and the date.</value>
-    <comment>data\logs and tcfmm- are literal.</comment>
+    <value>Check the text, then press {0}. The app uploads the log, copies the report and opens the Issues tab on this app's sp-mod page. That tab is in English.</value>
+    <comment>{0} is the Open Issues tab button, shown in bold. Issues is the name of the tab on sp-mod - keep it in English.</comment>
   </data>
   <data name="Help_Problems_Report_Step3" xml:space="preserve">
-    <value>For more detail, put an empty file named verbose, with no extension, next to TCFModManager.exe, do it again and send the new log.</value>
-    <comment>verbose and TCFModManager.exe are literal - don't translate them.</comment>
+    <value>Fill in the form by following the steps in the window.</value>
+    <comment>The window is the one that opens in step 1. It has three numbered steps for sp-mod's form.</comment>
+  </data>
+  <data name="Help_Problems_Report_Step4" xml:space="preserve">
+    <value>To get more detail in the log, turn on {0} in {1}, make the problem happen again, then report it.</value>
+    <comment>{0} is the Debug mode switch and {1} is the Options page, both shown in bold.</comment>
   </data>
   <data name="Help_Problems_Report_Note" xml:space="preserve">
     <value>A wrong translation is worth reporting too: say which language, what it says, and what it should say.</value>
@@ -8216,7 +8220,7 @@ The details are in the log:
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
   <data name="Help_Problems_Report_Keywords" xml:space="preserve">
-    <value>bug, issue, crash, error, report, feedback, log</value>
+    <value>bug, issue, crash, error, report, feedback, log, debug, verbose</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
   <data name="Installed_RemovedUndoHint" xml:space="preserve">

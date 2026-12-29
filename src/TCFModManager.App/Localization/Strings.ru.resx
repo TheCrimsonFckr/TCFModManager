@@ -6530,13 +6530,16 @@
     <value>Сообщить о проблеме</value>
   </data>
   <data name="Help_Problems_Report_Step1" xml:space="preserve">
-    <value>Нажмите {0} вверху этой страницы. Откроется вкладка обращений на странице этого приложения на sp-mod.com.</value>
+    <value>Нажмите {0} вверху этой страницы. Приложение соберёт отчёт с вашими версиями и своим журналом, без личных данных.</value>
   </data>
   <data name="Help_Problems_Report_Step2" xml:space="preserve">
-    <value>Опишите, что вы делали и что произошло, и приложите сегодняшний журнал из data\logs - файл, названный tcfmm- и датой.</value>
+    <value>Проверьте текст и нажмите {0}. Приложение загрузит журнал, скопирует отчёт и откроет вкладку Issues на странице этого приложения на sp-mod. Вкладка на английском.</value>
   </data>
   <data name="Help_Problems_Report_Step3" xml:space="preserve">
-    <value>Для подробностей положите рядом с TCFModManager.exe пустой файл с именем verbose без расширения, повторите действия и пришлите новый журнал.</value>
+    <value>Заполните форму, следуя шагам в окне.</value>
+  </data>
+  <data name="Help_Problems_Report_Step4" xml:space="preserve">
+    <value>Чтобы в журнале было больше подробностей, включите {0} в разделе {1}, повторите проблему и сообщите о ней.</value>
   </data>
   <data name="Help_Problems_Report_Note" xml:space="preserve">
     <value>Об ошибке в переводе тоже стоит сообщить: какой язык, что написано и как должно быть.</value>
@@ -6839,7 +6842,7 @@
     <value>обновление не удалось, не обновилось, ошибка</value>
   </data>
   <data name="Help_Problems_Report_Keywords" xml:space="preserve">
-    <value>баг, проблема, вылет, ошибка, сообщить, журнал, лог</value>
+    <value>баг, проблема, вылет, ошибка, сообщить, журнал, лог, отладка, debug, verbose</value>
   </data>
   <data name="Installed_RemovedUndoHint" xml:space="preserve">
     <value>Нажмите «Отменить», чтобы вернуть его.</value>

@@ -975,8 +975,10 @@ internal static class HelpCatalog
 
             Topic("problems.report", () => Strings.Help_Problems_Report_Title,
                 Step(() => Strings.Help_Problems_Report_Step1, () => Strings.Help_ReportProblem),
-                Step(() => Strings.Help_Problems_Report_Step2),
-                Step(() => Strings.Help_Problems_Report_Step3))
+                Step(() => Strings.Help_Problems_Report_Step2, () => Strings.ReportProblem_OpenIssues),
+                Step(() => Strings.Help_Problems_Report_Step3),
+                Step(() => Strings.Help_Problems_Report_Step4,
+                    () => Strings.Options_DebugModeHeader, () => Strings.Nav_Options))
                 .WithNote(() => Strings.Help_Problems_Report_Note)
                 .WithKeywords(() => Strings.Help_Problems_Report_Keywords),
         ]),
