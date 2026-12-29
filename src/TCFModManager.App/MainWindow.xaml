@@ -155,7 +155,7 @@
                         </ui:Button>
                     </StackPanel>
 
-                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, in the last minute, of 80, and in the last hour (OPEN-107 Q8 to Q11). Under the caption buttons, the text ending where the close button's X and the pages do: 17 from the window's edge. -->
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8 to Q12). Under the caption buttons, the text ending where the close button's X and the pages do: 17 from the window's edge. -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"
@@ -185,21 +185,23 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
-                                    <TextBlock Grid.Row="0" Text="{loc:Str Usage_ToolTipMinute}" />
-                                    <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteCount}" />
-                                    <TextBlock Grid.Row="1" Text="{loc:Str Usage_ToolTipHour}" />
-                                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Text="{Binding HourCount}" />
-                                    <TextBlock Grid.Row="2" Text="{loc:Str Usage_ToolTipDay}" />
-                                    <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Style="{StaticResource DayCountText}" Text="{Binding Ticker}" />
-                                    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="{loc:Str Usage_ToolTipSharing}" Visibility="{Binding IsSharing, Converter={StaticResource BoolToVis}}" />
-                                    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Text="{loc:Str Usage_ToolTipClick}" />
+                                    <TextBlock Grid.Row="0" FontSize="12" Text="{loc:Str Usage_ToolTipMinute}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="12" Text="{Binding SentThisMinute}" />
+                                    <TextBlock Grid.Row="1" FontSize="12" Text="{loc:Str Usage_ToolTipMinuteIp}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="12" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteCount}" />
+                                    <TextBlock Grid.Row="2" FontSize="12" Text="{loc:Str Usage_ToolTipHour}" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="12" Text="{Binding HourCount}" />
+                                    <TextBlock Grid.Row="3" FontSize="12" Text="{loc:Str Usage_ToolTipDay}" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="12" Style="{StaticResource DayCountText}" Text="{Binding Ticker}" />
+                                    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" FontSize="12" Text="{loc:Str Usage_ToolTipSharing}" Visibility="{Binding IsSharing, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Grid.Row="5" Grid.ColumnSpan="2" FontSize="12" Text="{loc:Str Usage_ToolTipClick}" />
                                 </Grid>
                             </ToolTip>
                         </ui:Button.ToolTip>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock FontSize="14" FontWeight="SemiBold" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteTicker}" />
-                            <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding HourTicker}" />
                             <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Style="{StaticResource DayCountText}" Text="{Binding DayTicker}" />
                         </StackPanel>
                     </ui:Button>

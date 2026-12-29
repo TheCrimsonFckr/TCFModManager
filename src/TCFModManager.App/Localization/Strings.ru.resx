@@ -11938,7 +11938,7 @@
     <value>На {0} оно становится красным, и приложение спрашивает, прежде чем отправлять ещё. На {1} оно ничего не отправляет, пока число не уменьшится. Ваши моды продолжают работать.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Первое число - запросы за последнюю минуту, только от этой копии приложения. На {0} ждут автоматические проверки, а на {1} ждёт всё, пока число не уменьшится. Число посередине - последний час, для него отдельного лимита нет.</value>
+    <value>Первое число - последняя минута. На {0} ждут автоматические проверки приложения, а на {1} ждёт всё, пока число не уменьшится. Другие копии приложения на этом ПК тоже учитываются, как и другие ПК, пока они делятся своими числами.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>ПК на одном подключении делят лимит между собой. Ещё {3} остаются в запасе для ПК, которых приложение не видит. Чтобы учитывать все, включите {2} в разделе {0}, в группе {1}, на каждом ПК.</value>
@@ -14328,6 +14328,9 @@
   <data name="Usage_ToolTipMinute" xml:space="preserve">
     <value>Последняя минута (приложение):</value>
   </data>
+  <data name="Usage_ToolTipMinuteIp" xml:space="preserve">
+    <value>Последняя минута (IP):</value>
+  </data>
   <data name="Usage_ToolTipHour" xml:space="preserve">
     <value>Последний час (IP):</value>
   </data>
@@ -14344,10 +14347,7 @@
     <value>Нажмите, чтобы узнать, как это работает.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} в мин (прил.)</value>
-  </data>
-  <data name="Usage_HourTickerFormat" xml:space="preserve">
-    <value>{0:N0} в час (IP)</value>
+    <value>{0} / {1} в мин (IP)</value>
   </data>
   <data name="Usage_DayTickerFormat" xml:space="preserve">
     <value>{0:N0} / {1:N0} за 24 ч (IP)</value>

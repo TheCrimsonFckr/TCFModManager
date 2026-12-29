@@ -21,7 +21,7 @@ Restarting the app or retrying won't end it sooner. If you've changed connection
 ## The app says it has reached its daily limit
 The app keeps to 2,000 requests to sp-mod in 24 hours from one connection, to go easy on the site. It keeps count, and the title bar shows it: the last number is the last 24 hours. Click it to open Help on how the limits work.
 
-The first number is the last minute, from this copy of the app only. At **50** the app's own checks wait, and at **80** everything waits until it drops, which keeps you under sp-mod's 100. The number in the middle is the last hour for your IP address, as far as the app can see it. It has no limit of its own.
+The first number is the last minute. At **50** the app's own checks wait, and at **80** everything waits until it drops, which keeps you under sp-mod's 100. Other copies of the app on this PC count too, and other PCs once you turn that on below. Hover over the numbers for this copy's own minute and the last hour.
 
 - At **750** the app's own checks stop. Browse, installs and updates still work.
 - At **1,200** it asks before going on.

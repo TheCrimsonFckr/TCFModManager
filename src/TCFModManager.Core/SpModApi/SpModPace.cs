@@ -1,6 +1,7 @@
 namespace TCFModManager.Core.SpModApi;
 
-// The limits on the requests of a minute (OPEN-107 Q1), where sp-mod blocks a connection for an hour past 100.
+// The limits on the requests of a minute (OPEN-107 Q1 and Q12), where sp-mod blocks a connection for an hour
+// past 100: this copy of the app's, and those of every other copy it knows of on the connection.
 public static class SpModMinute
 {
     // Automatic requests wait here.
@@ -11,7 +12,8 @@ public static class SpModMinute
 }
 
 // The requests sent in the last 60 seconds, and how long the next one has to wait for its place.
-internal sealed class SpModPace(TimeProvider clock)
+// others are the requests of other copies in the last minute, and when each lot is a minute old.
+internal sealed class SpModPace(TimeProvider clock, Func<IReadOnlyList<(DateTimeOffset LeavesAt, int Count)>> others)
 {
     private static readonly TimeSpan Minute = TimeSpan.FromSeconds(60);
     private static readonly TimeSpan ShortestWait = TimeSpan.FromMilliseconds(50);
@@ -22,16 +24,26 @@ internal sealed class SpModPace(TimeProvider clock)
     // Takes a place when fewer than limit are taken, and returns null. Otherwise how long until one is free.
     public TimeSpan? Take(int limit)
     {
+        var theirs = others();
+
         lock (_lock)
         {
             var now = Forget();
-            if (_sent.Count < limit)
+            var over = _sent.Count + theirs.Sum(t => t.Count) - limit;
+            if (over < 0)
             {
                 _sent.Enqueue(now);
                 return null;
             }
 
-            var wait = _sent.ElementAt(_sent.Count - limit) + Minute - now;
+            var wait = ShortestWait;
+            foreach (var (leavesAt, count) in _sent.Select(at => (LeavesAt: at + Minute, Count: 1)).Concat(theirs).OrderBy(p => p.LeavesAt))
+            {
+                wait = leavesAt - now;
+                over -= count;
+                if (over < 0) break;
+            }
+
             return wait > ShortestWait ? wait : ShortestWait;
         }
     }

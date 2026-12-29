@@ -11,8 +11,8 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.ViewModels;
 
 //
-// OPEN-102 S5: the requests this connection has sent to sp-mod in the last 24 hours, and this copy of
-// the app in the last minute (OPEN-107 Q8), in the title bar and on Options, and the question asked before going on past SpModBudget.AsksFrom.
+// OPEN-102 S5: the requests this connection has sent to sp-mod in the last 24 hours and the
+// last minute (OPEN-107 Q8 and Q12), in the title bar and on Options, and the question asked before going on past SpModBudget.AsksFrom.
 //
 public sealed partial class SpModUsageViewModel : LocalizedViewModel
 {
@@ -21,7 +21,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     private static SpModUsage Usage => AppServices.SpModApi.Traffic.Usage;
 
     private readonly SettingsService _settings = new();
-    private readonly DispatcherTimer _every = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(30) };
+    private readonly DispatcherTimer _every = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(10) };
 
     // Runs while there are requests in the last minute, as they leave it without anything else happening.
     private readonly DispatcherTimer _everySecond = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(1) };
@@ -85,22 +85,23 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     public int SentThisMinute { get; private set; }
 
-    public string MinuteTicker => Text(Strings.Usage_MinuteTickerFormat, SentThisMinute, SpModMinute.Waits);
+    // With every other copy known of on the connection.
+    public int CountedThisMinute { get; private set; }
 
-    public string HourTicker => Text(Strings.Usage_HourTickerFormat, Usage.LastHour);
+    public string MinuteTicker => Text(Strings.Usage_MinuteTickerFormat, CountedThisMinute, SpModMinute.Waits);
 
     public string DayTicker => Text(Strings.Usage_DayTickerFormat, Sent, SpModBudget.Stops);
 
-    public string MinuteLine => Text(Strings.Usage_MinuteLineFormat, SentThisMinute, SpModMinute.Waits);
+    public string MinuteLine => Text(Strings.Usage_MinuteLineFormat, CountedThisMinute, SpModMinute.Waits);
 
     // Whether the app's automatic requests wait, and whether all of them do.
-    public bool IsMinuteHigh => SentThisMinute is >= SpModMinute.AutomaticWaits and < SpModMinute.Waits;
+    public bool IsMinuteHigh => CountedThisMinute is >= SpModMinute.AutomaticWaits and < SpModMinute.Waits;
 
-    public bool IsMinuteFull => SentThisMinute >= SpModMinute.Waits;
+    public bool IsMinuteFull => CountedThisMinute >= SpModMinute.Waits;
 
     public string HourLine => Text(Strings.Usage_HourFormat, Usage.LastHour);
 
-    public string MinuteCount => string.Join(" / ", SentThisMinute.ToString("N0"), SpModMinute.Waits.ToString("N0"));
+    public string MinuteCount => string.Join(" / ", CountedThisMinute.ToString("N0"), SpModMinute.Waits.ToString("N0"));
 
     public string HourCount => Usage.LastHour.ToString("N0");
 
@@ -166,6 +167,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         if (!CountTheMinute()) return;
 
         OnPropertyChanged(nameof(SentThisMinute));
+        OnPropertyChanged(nameof(CountedThisMinute));
         OnPropertyChanged(nameof(MinuteTicker));
         OnPropertyChanged(nameof(MinuteLine));
         OnPropertyChanged(nameof(MinuteCount));
@@ -176,10 +178,11 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     // Returns whether it is another number than before.
     private bool CountTheMinute()
     {
-        var before = SentThisMinute;
+        var before = (SentThisMinute, CountedThisMinute);
         SentThisMinute = AppServices.SpModApi.Traffic.SentThisMinute;
-        _everySecond.IsEnabled = SentThisMinute > 0;
-        return SentThisMinute != before;
+        CountedThisMinute = AppServices.SpModApi.Traffic.CountedThisMinute;
+        _everySecond.IsEnabled = CountedThisMinute > 0;
+        return (SentThisMinute, CountedThisMinute) != before;
     }
 
     private static async Task<bool> AskToCarryOnAsync(int sent)

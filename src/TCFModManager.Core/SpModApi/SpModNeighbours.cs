@@ -17,7 +17,8 @@ public sealed class SpModNeighbours : IDisposable
     private const int LargestMessage = 16 * 1024;
 
     private static readonly TimeSpan SayEvery = TimeSpan.FromSeconds(60);
-    private static readonly TimeSpan SayAtMostEvery = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan SayAtMostEvery = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan RestAfterError = TimeSpan.FromSeconds(5);
 
     private readonly SpModUsage _usage;
     private readonly CancellationTokenSource _stop = new();
@@ -91,7 +92,7 @@ public sealed class SpModNeighbours : IDisposable
             catch (SocketException ex)
             {
                 AppLog.Debug("Http", $"listening for other copies: {ex.Message}");
-                await RestAsync(SayAtMostEvery).ConfigureAwait(false);
+                await RestAsync(RestAfterError).ConfigureAwait(false);
             }
         }
     }

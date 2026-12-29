@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using TCFModManager.Core.Services;
 using TCFModManager.Core.SpModApi;
 using Xunit;
@@ -71,6 +72,97 @@ public class SpModPaceTests
         await SpModTraffic.AutomaticAsync(() => Ping(spMod, 1));
 
         Assert.Equal([TimeSpan.FromSeconds(60)], spMod.Clock.Waits);
+    }
+
+    // ---- other copies on the connection ----
+
+    private static SpModUsage Sent(SpModUsage usage, int times)
+    {
+        for (var i = 0; i < times; i++) usage.Sent();
+        usage.Save();
+        return usage;
+    }
+
+    private static Task<int> Ask(SpModTraffic traffic) => traffic.TrackAsync(() => Task.FromResult(0));
+
+    [Fact]
+    public async Task ASecondCopyOnThisPcTakesPlacesToo()
+    {
+        var folder = Directory.CreateTempSubdirectory("tcfmm-minute-");
+        try
+        {
+            var clock = new SkippingClock();
+            var traffic = new SpModTraffic(clock, new SpModUsage(folder.FullName, "here", clock));
+            var beside = Sent(new SpModUsage(folder.FullName, "beside", clock), SpModMinute.AutomaticWaits);
+
+            Assert.Equal((0, SpModMinute.AutomaticWaits), (traffic.SentThisMinute, traffic.CountedThisMinute));
+            for (var i = SpModMinute.AutomaticWaits; i < SpModMinute.Waits; i++) await Ask(traffic);
+            Assert.Empty(clock.Waits);
+            Assert.Equal(SpModMinute.Waits, traffic.CountedThisMinute);
+
+            await Ask(traffic);
+            Assert.InRange(Assert.Single(clock.Waits), TimeSpan.FromSeconds(55), TimeSpan.FromSeconds(65));
+
+            clock.Now += TimeSpan.FromMinutes(2);
+            Sent(beside, SpModMinute.AutomaticWaits);
+            await SpModTraffic.AutomaticAsync(() => Ask(traffic));
+            Assert.Equal(2, clock.Waits.Count);
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task APcOnTheNetworkTakesPlacesWhileSharingIsOn()
+    {
+        var clock = new SkippingClock();
+        var here = new SpModUsage(clock: clock);
+        var traffic = new SpModTraffic(clock, here);
+        var there = Sent(new SpModUsage(clock: clock), SpModMinute.Waits);
+        here.Heard(Encoding.UTF8.GetBytes(there.ToMessage()));
+        here.Heard(Encoding.UTF8.GetBytes(there.ToMessage()));
+
+        await Ask(traffic);
+        Assert.Empty(clock.Waits);
+
+        here.CountsNetwork = true;
+        Assert.Equal((1, SpModMinute.Waits + 1), (traffic.SentThisMinute, traffic.CountedThisMinute));
+        await Ask(traffic);
+        Assert.Single(clock.Waits);
+    }
+
+    [Theory]
+    [InlineData(-30)]
+    [InlineData(30)]
+    public void APcWhoseClockIsOffStillCountsAndNeverForLongerThanAMinute(int secondsAhead)
+    {
+        var clock = new SkippingClock();
+        var here = new SpModUsage(clock: clock) { CountsNetwork = true };
+        var there = Sent(new SpModUsage(clock: new SkippingClock { Now = clock.Now.AddSeconds(secondsAhead) }), 7);
+        here.Heard(Encoding.UTF8.GetBytes(there.ToMessage()));
+
+        var (leavesAt, count) = Assert.Single(here.OthersLastMinute());
+
+        Assert.Equal(7, count);
+        Assert.InRange(leavesAt, clock.Now, clock.Now.AddSeconds(65));
+    }
+
+    [Fact]
+    public async Task ItWaitsUntilEnoughOfTheOthersPlacesAreFree()
+    {
+        var clock = new SkippingClock();
+        var here = new SpModUsage(clock: clock) { CountsNetwork = true };
+        var traffic = new SpModTraffic(clock, here);
+        var there = Sent(new SpModUsage(clock: clock), 10);
+        clock.Now += TimeSpan.FromSeconds(20);
+        Sent(there, SpModMinute.Waits);
+        here.Heard(Encoding.UTF8.GetBytes(there.ToMessage()));
+
+        await Ask(traffic);
+
+        Assert.InRange(Assert.Single(clock.Waits), TimeSpan.FromSeconds(60), TimeSpan.FromSeconds(65));
     }
 
     [Fact]

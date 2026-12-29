@@ -41,7 +41,7 @@ public sealed class SpModTraffic
         _clock = clock ?? TimeProvider.System;
         Usage = usage ?? new SpModUsage(clock: _clock);
         Requests = new SpModRequestCount(_clock);
-        _pace = new SpModPace(_clock);
+        _pace = new SpModPace(_clock, Usage.OthersLastMinute);
 
         if (Usage.RefusedUntil is not { } until) return;
         _pausedUntil = until;
@@ -61,8 +61,11 @@ public sealed class SpModTraffic
 
     public SpModUsage Usage { get; }
 
-    // The requests this copy of the app sent in the last 60 seconds, which SpModMinute goes by.
+    // The requests this copy of the app sent in the last 60 seconds.
     public int SentThisMinute => _pace.Count;
+
+    // With those of every other copy known of on the connection, which SpModMinute goes by.
+    public int CountedThisMinute => _pace.Count + Usage.OthersLastMinute().Sum(o => o.Count);
 
     // Asks the user whether to go on sending from SpModBudget.AsksFrom, given the count. Without it they are sent.
     public Func<int, Task<bool>>? AskToCarryOn { get; set; }

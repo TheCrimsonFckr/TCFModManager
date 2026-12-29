@@ -11521,7 +11521,7 @@ Die Details stehen im Log:
     <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zahl wieder sinkt. Deine Mods funktionieren weiter.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Die erste Zahl zeigt die Anfragen der letzten Minute, nur von dieser Kopie der App. Bei {0} warten ihre automatischen Prüfungen, und bei {1} wartet alles, bis die Zahl wieder sinkt. Die mittlere Zahl ist die letzte Stunde, für die es kein eigenes Limit gibt.</value>
+    <value>Die erste Zahl ist die letzte Minute. Bei {0} warten die automatischen Prüfungen der App, und bei {1} wartet alles, bis die Zahl wieder sinkt. Andere Kopien der App auf diesem PC zählen mit, und andere PCs, solange sie ihre Zahlen teilen.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>PCs an derselben Verbindung teilen sich das Limit. Weitere {3} bleiben als Reserve für PCs, die die App nicht sieht. Um alle mitzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
@@ -13765,6 +13765,9 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Usage_ToolTipMinute" xml:space="preserve">
     <value>Letzte Minute (App):</value>
   </data>
+  <data name="Usage_ToolTipMinuteIp" xml:space="preserve">
+    <value>Letzte Minute (IP):</value>
+  </data>
   <data name="Usage_ToolTipHour" xml:space="preserve">
     <value>Letzte Stunde (IP):</value>
   </data>
@@ -13781,10 +13784,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Klicke, um zu sehen, wie es funktioniert.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} pro Min. (App)</value>
-  </data>
-  <data name="Usage_HourTickerFormat" xml:space="preserve">
-    <value>{0:N0} pro Std. (IP)</value>
+    <value>{0} / {1} pro Min. (IP)</value>
   </data>
   <data name="Usage_DayTickerFormat" xml:space="preserve">
     <value>{0:N0} / {1:N0} pro 24 Std. (IP)</value>

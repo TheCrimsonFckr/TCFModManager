@@ -4562,13 +4562,13 @@ internal static class Strings
     internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
     internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
     internal static string Usage_ToolTipMinute => LocalizationService.Get("Usage_ToolTipMinute");
+    internal static string Usage_ToolTipMinuteIp => LocalizationService.Get("Usage_ToolTipMinuteIp");
     internal static string Usage_ToolTipHour => LocalizationService.Get("Usage_ToolTipHour");
     internal static string Usage_HourFormat => LocalizationService.Get("Usage_HourFormat");
     internal static string Usage_ToolTipDay => LocalizationService.Get("Usage_ToolTipDay");
     internal static string Usage_ToolTipSharing => LocalizationService.Get("Usage_ToolTipSharing");
     internal static string Usage_ToolTipClick => LocalizationService.Get("Usage_ToolTipClick");
     internal static string Usage_MinuteTickerFormat => LocalizationService.Get("Usage_MinuteTickerFormat");
-    internal static string Usage_HourTickerFormat => LocalizationService.Get("Usage_HourTickerFormat");
     internal static string Usage_DayTickerFormat => LocalizationService.Get("Usage_DayTickerFormat");
     internal static string Usage_MinuteLineFormat => LocalizationService.Get("Usage_MinuteLineFormat");
     internal static string Usage_DropsOut => LocalizationService.Get("Usage_DropsOut");

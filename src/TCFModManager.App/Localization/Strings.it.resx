@@ -11521,7 +11521,7 @@ I dettagli sono nel log:
     <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il numero non scende. I mod che hai continuano a funzionare.</value>
   </data>
   <data name="Help_Options_Requests_Minute" xml:space="preserve">
-    <value>Il primo numero indica le richieste dell'ultimo minuto, solo di questa copia dell'app. A {0} i controlli automatici aspettano, e a {1} tutto aspetta che il numero scenda. Il numero al centro è l'ultima ora, che non ha un limite proprio.</value>
+    <value>Il primo numero è l'ultimo minuto. A {0} i controlli automatici dell'app aspettano, e a {1} tutto aspetta che il numero scenda. Contano anche le altre copie dell'app su questo PC, e gli altri PC finché condividono i loro numeri.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>I PC sulla stessa connessione condividono il limite. Altre {3} restano di riserva per i PC che l'app non vede. Per contarli tutti, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
@@ -13765,6 +13765,9 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Usage_ToolTipMinute" xml:space="preserve">
     <value>Ultimo minuto (app):</value>
   </data>
+  <data name="Usage_ToolTipMinuteIp" xml:space="preserve">
+    <value>Ultimo minuto (IP):</value>
+  </data>
   <data name="Usage_ToolTipHour" xml:space="preserve">
     <value>Ultima ora (IP):</value>
   </data>
@@ -13781,10 +13784,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Fai clic per vedere come funziona.</value>
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
-    <value>{0} / {1} al min (app)</value>
-  </data>
-  <data name="Usage_HourTickerFormat" xml:space="preserve">
-    <value>{0:N0} all'ora (IP)</value>
+    <value>{0} / {1} al min (IP)</value>
   </data>
   <data name="Usage_DayTickerFormat" xml:space="preserve">
     <value>{0:N0} / {1:N0} in 24 ore (IP)</value>
