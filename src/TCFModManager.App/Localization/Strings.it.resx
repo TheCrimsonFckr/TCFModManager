@@ -175,6 +175,30 @@
   <data name="AppUpdate_ChangeUnknown" xml:space="preserve">
     <value>Aggiornamento disponibile</value>
   </data>
+  <data name="AppUpdate_ChangeRequired" xml:space="preserve">
+    <value>Aggiornamento obbligatorio</value>
+  </data>
+  <data name="AppUpdate_RequiredBodyFormat" xml:space="preserve">
+    <value>{0} è un aggiornamento obbligatorio. L'app lo chiede a ogni apertura, finché non viene installato.</value>
+  </data>
+  <data name="AppUpdate_RequiredTitle" xml:space="preserve">
+    <value>Aggiorna l'app per continuare</value>
+  </data>
+  <data name="AppUpdate_RequiredLeadFormat" xml:space="preserve">
+    <value>Hai la versione {0}. La versione {1} è un aggiornamento obbligatorio: installala prima di continuare.</value>
+  </data>
+  <data name="AppUpdate_RequiredNow" xml:space="preserve">
+    <value>Aggiorna ora</value>
+  </data>
+  <data name="AppUpdate_RequiredCloseApp" xml:space="preserve">
+    <value>Chiudi l'app</value>
+  </data>
+  <data name="AppUpdate_RequiredLater" xml:space="preserve">
+    <value>Usa l'app per ora</value>
+  </data>
+  <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
+    <value>L'aggiornamento non è riuscito, quindi per ora puoi usare questa versione. L'app lo chiederà di nuovo alla prossima apertura.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Impossibile controllare gli aggiornamenti</value>
   </data>
@@ -11116,7 +11140,7 @@ I dettagli sono nel log:
     <value>Tour delle funzioni</value>
   </data>
   <data name="Options_ToursHint" xml:space="preserve">
-    <value>Un breve tour la prima volta che apri ogni pagina, e uno sulle novità dopo un aggiornamento.</value>
+    <value>Un breve tour la prima volta che apri ogni pagina, e uno sulle novità dopo un aggiornamento. Le novità più importanti compaiono anche se è disattivato.</value>
   </data>
   <data name="Options_ToursAgain" xml:space="preserve">
     <value>Mostra di nuovo i tour</value>
@@ -13392,6 +13416,30 @@ Fai clic per mostrarle.</value>
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Ogni profilo ora viene salvato a parte prima che l'app lo modifichi. Qui sono elencati i backup del profilo scelto, ognuno con ciò che l'ha preceduto, con Ripristina ed Esegui backup ora.</value>
+  </data>
+  <data name="Tour_New210_Limit_Title" xml:space="preserve">
+    <value>Novità: un limite giornaliero di richieste a sp-mod</value>
+  </data>
+  <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
+    <value>Ecco quante richieste l'app ha inviato oggi a sp-mod, sulle {0:N0} al giorno che si concede per non sovraccaricare il sito. Il conteggio riparte alle {1}.</value>
+  </data>
+  <data name="Tour_New210_Stops_Title" xml:space="preserve">
+    <value>Cosa succede quando sale</value>
+  </data>
+  <data name="Tour_New210_Stops_BodyFormat" xml:space="preserve">
+    <value>L'app ferma i controlli automatici a {0:N0}, ti chiede prima di superare {1:N0} e non invia più niente dopo {2:N0}. I mod che hai continuano a funzionare.</value>
+  </data>
+  <data name="Tour_New210_Options_Title" xml:space="preserve">
+    <value>Novità nelle Opzioni</value>
+  </data>
+  <data name="Tour_New210_Options_Body" xml:space="preserve">
+    <value>Se usi l'app su più PC in casa, Richieste a sp-mod può sommare quelle inviate da tutti. La modalità debug, in Avanzate, scrive di più nel log quando devi segnalare un problema.</value>
+  </data>
+  <data name="Tour_New210_Required_Title" xml:space="preserve">
+    <value>Novità: aggiornamenti obbligatori</value>
+  </data>
+  <data name="Tour_New210_Required_Body" xml:space="preserve">
+    <value>Alcuni aggiornamenti sono importanti per tutti. L'app li chiede all'apertura, prima di continuare. Le altre novità sono in Aggiornamento app, nella cronologia delle versioni.</value>
   </data>
   <data name="Play_ProfileLabel" xml:space="preserve">
     <value>Profilo</value>

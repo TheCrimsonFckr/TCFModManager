@@ -55,9 +55,8 @@ public sealed class AppUpdateService(SpModApiClient spModApi)
         }
 
         var changeKind = SemanticVersion.Classify(currentVersion, newest.Version);
-        AppLog.Info("AppUpdate", $"running {currentVersion}, newest published {newest.Version} ({changeKind?.ToString() ?? "unknown"})");
 
-        return new AppUpdateInfo
+        var update = new AppUpdateInfo
         {
             CurrentVersion = currentVersion,
             LatestVersion = newest.Version ?? "unknown",
@@ -69,6 +68,9 @@ public sealed class AppUpdateService(SpModApiClient spModApi)
             PublishedAt = newest.PublishedAt,
             Releases = ToReleases(versions.Data),
         };
+
+        AppLog.Info("AppUpdate", $"running {currentVersion}, newest published {newest.Version} ({changeKind?.ToString() ?? "unknown"}{(update.IsRequired ? ", required" : "")})");
+        return update;
     }
 
     // Newest version number first; a version that doesn't parse goes after those that do.

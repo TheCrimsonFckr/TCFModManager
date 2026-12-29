@@ -40,5 +40,9 @@ public sealed record AppUpdateInfo
         or VersionChangeKind.Minor
         or VersionChangeKind.Major;
 
+    // OPEN-102 S7: any release after the running one is required, not just the newest.
+    public bool IsRequired => IsUpdate && Releases.Any(r => r.IsRequired
+        && SemanticVersion.Classify(CurrentVersion, r.Version) is not (null or VersionChangeKind.None));
+
     public bool CanInstall => IsUpdate && !string.IsNullOrWhiteSpace(DownloadUrl);
 }

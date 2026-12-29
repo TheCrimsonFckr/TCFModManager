@@ -12,6 +12,8 @@ All of it goes through sp-mod: the check reads the public API, the download is t
 
 Closing the banner skips that release - it won't come back for that version, though anything published later will.
 
+**Required updates.** Some releases matter for everyone, and their notes say **Required update**. The app asks for one of those as it opens: you update, or you close the app. If the update can't go in, you can carry on with the version you have, and the app asks again the next time it opens. When it can't check with sp-mod, it opens as normal. Versions before v2.1.0 only show the banner.
+
 **Version history.** At the bottom of the update page, **Version history** lists the app's 5 newest versions on sp-mod, with yours marked **Installed**. Click one to read its notes, as published on sp-mod.
 
 **How the swap works.** A running program can't overwrite itself, so this is done from outside it. The new release is downloaded into a hidden `.tcfmmUpdate\` folder next to the exe and checked before anything else happens. The app then starts a small script, closes itself, waits until it has fully exited, copies the new build in, and starts it again.

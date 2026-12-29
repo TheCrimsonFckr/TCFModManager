@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Net.Http;
+using System.Windows;
+using System.Windows.Interop;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -162,7 +164,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
     // update now or later, so it's stated plainly rather than left for them to infer from the
     // version string.
 
-    public string ChangeTitle => Update?.ChangeKind switch
+    public string ChangeTitle => Update?.IsRequired == true ? Strings.AppUpdate_ChangeRequired : Update?.ChangeKind switch
     {
         VersionChangeKind.Patch => Strings.AppUpdate_ChangePatch,
         VersionChangeKind.Minor => Strings.AppUpdate_ChangeMinor,
@@ -172,6 +174,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
 
     public string ChangeSummary => Update is null
         ? string.Empty
+        : Update.IsRequired ? Text(Strings.AppUpdate_RequiredBodyFormat, Update.LatestVersion)
         : Update.ChangeKind switch
         {
             VersionChangeKind.Patch =>
@@ -190,7 +193,7 @@ public partial class AppUpdateViewModel : LocalizedViewModel
                     Update.CurrentVersion),
         };
 
-    public InfoBarSeverity BannerSeverity => Update?.ChangeKind switch
+    public InfoBarSeverity BannerSeverity => Update?.IsRequired == true ? InfoBarSeverity.Warning : Update?.ChangeKind switch
     {
         VersionChangeKind.Minor => InfoBarSeverity.Success,
         VersionChangeKind.Major => InfoBarSeverity.Warning,
@@ -232,6 +235,79 @@ public partial class AppUpdateViewModel : LocalizedViewModel
         await Task.Delay(TimeSpan.FromSeconds(3)).ConfigureAwait(true);
 
         await RunCheckAsync(announce: true).ConfigureAwait(true);
+        _ = AskForRequiredUpdateAsync();
+    }
+
+    // ---- A required update (OPEN-102 S7) ---------------------------------------------------------
+
+    private async Task AskForRequiredUpdateAsync()
+    {
+        try
+        {
+            var failed = UnfinishedMessage;
+
+            while (Update is { IsRequired: true, CanInstall: true } && await WhenItCanBeAskedAsync())
+            {
+                if (Update is not { IsRequired: true, CanInstall: true } update) return;
+
+                var choice = AskWindow.Show(new AskRequest
+                {
+                    Title = Strings.AppUpdate_RequiredTitle,
+                    Warning = failed,
+                    Lead = Text(Strings.AppUpdate_RequiredLeadFormat, CurrentVersion, update.LatestVersion),
+                    Detail = [Strings.AppUpdate_InstallNote],
+                    Footnote = failed is null ? null : Strings.AppUpdate_RequiredLaterNote,
+                    First = Strings.AppUpdate_RequiredNow,
+                    Second = failed is null ? null : Strings.AppUpdate_RequiredLater,
+                    Cancel = Strings.AppUpdate_RequiredCloseApp,
+                });
+
+                if (choice == AskChoice.Second)
+                {
+                    AppLog.Warn("AppUpdate", $"{update.LatestVersion} is required but didn't go in: the user carried on with {CurrentVersion}");
+                    return;
+                }
+
+                if (choice == AskChoice.Cancel)
+                {
+                    AppLog.Info("AppUpdate", $"{update.LatestVersion} is required: the user chose to close the app");
+                    AppTray.Quit();
+                    continue;
+                }
+
+                AppLog.Info("AppUpdate", $"{update.LatestVersion} is required: the user chose to update");
+                AppNavigation.Navigate(typeof(AppUpdatePage));
+                await InstallUpdateCommand.ExecuteAsync(null);
+                if (_installFailure is not null) failed = InstallError;
+            }
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("AppUpdate", "asking for a required update failed", ex);
+        }
+    }
+
+    // Once the window is on screen with nothing else open over it. False when the app is closing.
+    private async Task<bool> WhenItCanBeAskedAsync()
+    {
+        var starting = System.Diagnostics.Stopwatch.StartNew();
+
+        while (!AppTray.IsQuitting && !InstallExit.IsFinishing)
+        {
+            if (Application.Current?.MainWindow is { IsVisible: true } window
+                && window.WindowState != WindowState.Minimized
+                && (!AppServices.Startup.IsStarting || starting.Elapsed > TimeSpan.FromSeconds(90))
+                && !ComponentDispatcher.IsThreadModal
+                && !IsInstalling
+                && !IsChecking)
+            {
+                return true;
+            }
+
+            await Task.Delay(500).ConfigureAwait(true);
+        }
+
+        return false;
     }
 
     private bool CanCheckForUpdates() => !IsChecking && !IsInstalling;
@@ -255,10 +331,10 @@ public partial class AppUpdateViewModel : LocalizedViewModel
             HasChecked = true;
 
             // A version the user has already closed the banner on stays closed until something
-            // newer than it is published.
+            // newer than it is published. A required one always shows.
             var dismissed = _settings.Load().DismissedAppUpdateVersion;
             if (UpdateAvailable && announce && !IsUnfinishedBarOpen
-                && !string.Equals(dismissed, Update!.LatestVersion, StringComparison.OrdinalIgnoreCase))
+                && (Update!.IsRequired || !string.Equals(dismissed, Update.LatestVersion, StringComparison.OrdinalIgnoreCase)))
                 IsBannerOpen = true;
         }
         catch (SpModApiException ex)

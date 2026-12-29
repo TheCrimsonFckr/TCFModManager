@@ -43,4 +43,56 @@ public class AppReleasesTests
 
         Assert.Null(release.Notes);
     }
+
+    [Theory]
+    [InlineData("<p><strong>Required update</strong></p><p>Fixes.</p>")]
+    [InlineData("<p><strong>Required update.</strong> Older versions stop working.</p>")]
+    [InlineData("<h2>Required update</h2>")]
+    [InlineData("<h2>\n  required update\n</h2>")]
+    [InlineData("<p>Required update<br>Fixes.</p>")]
+    [InlineData("**Required update**\n\nFixes.")]
+    [InlineData("Fixes.\r\n\r\n**Required update:** see below.")]
+    [InlineData("## Required update\r\n\r\nFixes.")]
+    [InlineData("Required update")]
+    public void NotesSayingSoMakeAReleaseRequired(string notes) =>
+        Assert.True(new AppRelease("2.1.0", null, notes).IsRequired);
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("<p>Fixes.</p>")]
+    [InlineData("<h4>Required updates.</h4><p>The app can ask for one.</p>")]
+    [InlineData("<p>This is not a required update.</p>")]
+    [InlineData("<p>Required update dialogs fit the screen.</p>")]
+    [InlineData("<p>A <strong>required update window</strong> was cut off.</p>")]
+    public void OtherNotesDoNot(string? notes) =>
+        Assert.False(new AppRelease("2.1.0", null, notes).IsRequired);
+
+    private static AppUpdateInfo Update(string running, string newest, params AppRelease[] releases) => new()
+    {
+        CurrentVersion = running,
+        LatestVersion = newest,
+        ChangeKind = SemanticVersion.Classify(running, newest),
+        ModPageUrl = "https://sp-mod.com/mod/2945",
+        Releases = releases,
+    };
+
+    private const string Mark = "<p><strong>Required update</strong></p>";
+
+    [Fact]
+    public void ARequiredReleaseIsNotMissedWhenANewerOrdinaryOneIsOut()
+    {
+        AppRelease[] releases = [new("2.2.0", null, "<p>x</p>"), new("2.1.1", null, Mark), new("2.1.0", null, "<p>x</p>")];
+
+        Assert.True(Update("2.1.0", "2.2.0", releases).IsRequired);
+        Assert.False(Update("2.1.1", "2.2.0", releases).IsRequired);
+        Assert.False(Update("2.2.0", "2.2.0", releases).IsRequired);
+    }
+
+    [Fact]
+    public void TheRunningVersionBeingRequiredAsksForNothing() =>
+        Assert.False(Update("2.1.0", "2.1.0", new AppRelease("2.1.0", null, Mark)).IsRequired);
+
+    [Fact]
+    public void AVersionThatCannotBeReadIsNotRequired() =>
+        Assert.False(Update("2.1.0", "2.1.1", new("2.1.1", null, "<p>x</p>"), new("odd", null, Mark)).IsRequired);
 }

@@ -1,12 +1,15 @@
 using TCFModManager.App.Localization;
+using TCFModManager.App.Services;
 using TCFModManager.App.Views;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Tours;
 
 internal sealed record TourStep(string Target, Func<string> Title, Func<string> Body, bool Beside = false);
 
-internal sealed record Tour(string Id, Type Page, IReadOnlyList<TourStep> Steps, Func<bool>? Ready = null, string? Since = null);
+// MustShow (OPEN-102 S8): on whichever page opens first after the update, with feature tours off as well.
+internal sealed record Tour(string Id, Type Page, IReadOnlyList<TourStep> Steps, Func<bool>? Ready = null, string? Since = null, bool MustShow = false);
 
 internal static class TourCatalog
 {
@@ -179,6 +182,21 @@ internal static class TourCatalog
         ],
         () => AppServices.Play.HasBackupsCard,
         Since: "2.0.0"),
+
+        new("whatsnew-2.1.0", typeof(BrowsePage),
+        [
+            new("titlebar.usage", () => Strings.Tour_New210_Limit_Title,
+                () => LocalizationService.Text(Strings.Tour_New210_Limit_BodyFormat,
+                    SpModBudget.Ceiling, ApiProblems.Clock(AppServices.SpModApi.Traffic.Usage.StartsAgainAt))),
+            new("titlebar.usage", () => Strings.Tour_New210_Stops_Title,
+                () => LocalizationService.Text(Strings.Tour_New210_Stops_BodyFormat,
+                    SpModBudget.AutomaticStops, SpModBudget.AsksFrom, SpModBudget.Stops)),
+            new("nav.options", () => Strings.Tour_New210_Options_Title, () => Strings.Tour_New210_Options_Body, Beside: true),
+            new("nav.appupdate", () => Strings.Tour_New210_Required_Title, () => Strings.Tour_New210_Required_Body, Beside: true),
+        ],
+        () => !AppServices.Startup.IsStarting,
+        Since: "2.1.0",
+        MustShow: true),
     ];
 
     public static Tour? ForPage(Type? page) =>
@@ -186,6 +204,9 @@ internal static class TourCatalog
 
     public static IEnumerable<Tour> WhatsNewFor(Type? page, string? after, string? upTo) =>
         All.Where(t => t.Page == page && t.Since is not null && IsAfter(t.Since, after) && !IsAfter(t.Since, upTo));
+
+    public static IEnumerable<Tour> MustShow(string? upTo) =>
+        All.Where(t => t.MustShow && t.Since is not null && !IsAfter(t.Since, upTo));
 
     private static bool IsAfter(string version, string? than)
     {

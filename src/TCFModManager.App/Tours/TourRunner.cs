@@ -26,6 +26,7 @@ internal static class TourRunner
     private static string? _requested;
     private static string? _whatsNewAfter;
     private static int _step;
+    private static int _carryOnFrom;
     private static int _generation;
     private static TourRing? _ring;
     private static AdornerLayer? _ringLayer;
@@ -56,7 +57,12 @@ internal static class TourRunner
 
     public static void PageShown(Type? page)
     {
-        if (_tour is not null) End(markSeen: true);
+        if (_tour is { MustShow: true } && HasMore())
+        {
+            _carryOnFrom = _step;
+            End(markSeen: false);
+        }
+        else if (_tour is not null) End(markSeen: true);
 
         var generation = ++_generation;
         var requested = _requested;
@@ -71,6 +77,7 @@ internal static class TourRunner
         if (pageTour is not null && string.Equals(requested, pageTour.Id, StringComparison.Ordinal)) return pageTour;
 
         var settings = Settings.Load();
+        if (TourCatalog.MustShow(AppVersion.Current).FirstOrDefault(t => !settings.SeenTours.Contains(t.Id)) is { } mustShow) return mustShow;
         if (!settings.ShowFeatureTours) return null;
 
         if (pageTour is not null && !settings.SeenTours.Contains(pageTour.Id)) return pageTour;
@@ -87,6 +94,9 @@ internal static class TourRunner
 
         if (!string.Equals(settings.LastRunVersion, AppVersion.Current, StringComparison.Ordinal))
         {
+            var isFirstRun = settings.LastRunVersion is null && after is not null;
+            if (isFirstRun) settings.SeenTours = [.. settings.SeenTours.Union(TourCatalog.MustShow(AppVersion.Current).Select(t => t.Id))];
+
             settings.LastRunVersion = AppVersion.Current;
             Settings.Save(settings);
         }
@@ -106,6 +116,12 @@ internal static class TourRunner
     public static void Close()
     {
         if (_tour is not null) End(markSeen: true);
+    }
+
+    // Feature tours switched off. One that must be shown stays.
+    public static void CloseOptional()
+    {
+        if (_tour is { MustShow: false }) End(markSeen: true);
     }
 
     //
@@ -150,7 +166,7 @@ internal static class TourRunner
         var waited = 0;
         while (generation == _generation && !CanStart(tour))
         {
-            if (tour.Ready?.Invoke() == false && waited >= ReadyTimeoutMilliseconds)
+            if (!tour.MustShow && tour.Ready?.Invoke() == false && waited >= ReadyTimeoutMilliseconds)
             {
                 AppLog.Info("Tour", $"'{tour.Id}' not started: the page wasn't ready in time");
                 return;
@@ -166,7 +182,7 @@ internal static class TourRunner
         if (generation != _generation || _tour is not null) return;
 
         _tour = tour;
-        _step = -1;
+        _step = tour.MustShow ? _carryOnFrom - 1 : -1;
         AppLog.Info("Tour", $"'{tour.Id}' started");
         Move(+1);
     }
@@ -206,6 +222,9 @@ internal static class TourRunner
                 break;
         }
     }
+
+    private static bool HasMore() =>
+        _tour is { } tour && Enumerable.Range(0, tour.Steps.Count).Any(i => i > _step && FindTarget(tour.Steps[i]) is not null);
 
     private static void Move(int direction)
     {
@@ -289,6 +308,7 @@ internal static class TourRunner
 
         if (!markSeen || wasHint) return;
 
+        if (tour.MustShow) _carryOnFrom = 0;
         var settings = Settings.Load();
         if (!settings.SeenTours.Contains(tour.Id))
         {

@@ -4959,6 +4959,33 @@ Expected it here? Check the address, and that the list reached the server's conf
     <value>Update available</value>
     <comment>Shown when the version numbers cannot be compared.</comment>
   </data>
+  <data name="AppUpdate_ChangeRequired" xml:space="preserve">
+    <value>Required update</value>
+  </data>
+  <data name="AppUpdate_RequiredBodyFormat" xml:space="preserve">
+    <value>{0} is a required update. The app asks for it each time it opens, until it's installed.</value>
+    <comment>{0} is the new version number.</comment>
+  </data>
+  <data name="AppUpdate_RequiredTitle" xml:space="preserve">
+    <value>Update the app to carry on</value>
+  </data>
+  <data name="AppUpdate_RequiredLeadFormat" xml:space="preserve">
+    <value>You have version {0}. Version {1} is a required update, so install it before you carry on.</value>
+    <comment>{0} is the running version, {1} the new one.</comment>
+  </data>
+  <data name="AppUpdate_RequiredNow" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="AppUpdate_RequiredCloseApp" xml:space="preserve">
+    <value>Close the app</value>
+  </data>
+  <data name="AppUpdate_RequiredLater" xml:space="preserve">
+    <value>Use the app for now</value>
+    <comment>Only offered after the update failed to go in.</comment>
+  </data>
+  <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
+    <value>The update didn't go in, so you can use this version for now. The app asks again the next time it opens.</value>
+  </data>
   <data name="AppUpdate_PatchBodyFormat" xml:space="preserve">
     <value>{0} only changes the last number (x.x.●), so it's fixes to how the current version already works - nothing new to learn. Safe to skip if nothing is broken for you.</value>
     <comment>{0} is the new version number. The x.x.● picture shows which part of the number changed - keep it as it is.</comment>
@@ -13847,7 +13874,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>Options: title of the feature tours setting.</comment>
   </data>
   <data name="Options_ToursHint" xml:space="preserve">
-    <value>A short tour the first time you open each page, and one for what's new after an update.</value>
+    <value>A short tour the first time you open each page, and one for what's new after an update. The most important news shows even with this off.</value>
     <comment>Options: hint under the feature tours setting.</comment>
   </data>
   <data name="Options_ToursAgain" xml:space="preserve">
@@ -15253,6 +15280,32 @@ Click to show them.</value>
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Each profile is now backed up on its own before the app changes it. The picked profile's backups are listed here, each saying what it was taken before, with Restore and Back up now.</value>
+  </data>
+  <data name="Tour_New210_Limit_Title" xml:space="preserve">
+    <value>New: A daily limit on requests to sp-mod</value>
+  </data>
+  <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
+    <value>This is how many requests the app has sent sp-mod today, out of the {0:N0} a day it allows itself, to go easy on the site. The count starts again at {1}.</value>
+    <comment>{0} is the daily limit, {1} a time of day.</comment>
+  </data>
+  <data name="Tour_New210_Stops_Title" xml:space="preserve">
+    <value>What happens as it goes up</value>
+  </data>
+  <data name="Tour_New210_Stops_BodyFormat" xml:space="preserve">
+    <value>The app stops its automatic checks at {0:N0}, asks you before going past {1:N0}, and sends nothing after {2:N0}. The mods you have keep working.</value>
+    <comment>Numbers of requests: {0} automatic checks stop, {1} the app asks, {2} nothing more is sent.</comment>
+  </data>
+  <data name="Tour_New210_Options_Title" xml:space="preserve">
+    <value>New in Options</value>
+  </data>
+  <data name="Tour_New210_Options_Body" xml:space="preserve">
+    <value>If you use the app on more than one PC at home, Requests to sp-mod can add up what they all send. Debug mode, under Advanced, writes more to the log when you need to report a problem.</value>
+  </data>
+  <data name="Tour_New210_Required_Title" xml:space="preserve">
+    <value>New: Required updates</value>
+  </data>
+  <data name="Tour_New210_Required_Body" xml:space="preserve">
+    <value>Some updates matter for everyone. The app asks for those as it opens, before you carry on. The rest of what's new is on App update, under Version history.</value>
   </data>
   <data name="Tour_New134_UiScale_Title" xml:space="preserve">
     <value>New: Size of text and icons</value>

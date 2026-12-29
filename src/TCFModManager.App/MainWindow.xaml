@@ -466,6 +466,7 @@
                      attention for a major one - or caution when the Server Map addon's two parts don't
                      match. DataContext is set explicitly because an InfoBadge assigned to this property doesn't inherit one from the nav item. -->
                 <ui:NavigationViewItem
+                    behaviors:TourTarget.Key="nav.appupdate"
                     Content="{loc:Str Nav_AppUpdate}"
                     Icon="{ui:SymbolIcon ArrowCircleUp24}"
                     NavigationCacheMode="Required"
@@ -493,6 +494,7 @@
                     NavigationCacheMode="Required"
                     TargetPageType="{x:Type views:HelpPage}" />
                 <ui:NavigationViewItem
+                    behaviors:TourTarget.Key="nav.options"
                     Content="{loc:Str Nav_Options}"
                     Icon="{ui:SymbolIcon Settings24}"
                     NavigationCacheMode="Required"

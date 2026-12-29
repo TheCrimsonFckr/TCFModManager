@@ -175,6 +175,30 @@
   <data name="AppUpdate_ChangeUnknown" xml:space="preserve">
     <value>Mise à jour disponible</value>
   </data>
+  <data name="AppUpdate_ChangeRequired" xml:space="preserve">
+    <value>Mise à jour obligatoire</value>
+  </data>
+  <data name="AppUpdate_RequiredBodyFormat" xml:space="preserve">
+    <value>{0} est une mise à jour obligatoire. L'application la demande à chaque ouverture, jusqu'à ce qu'elle soit installée.</value>
+  </data>
+  <data name="AppUpdate_RequiredTitle" xml:space="preserve">
+    <value>Mettez l'application à jour pour continuer</value>
+  </data>
+  <data name="AppUpdate_RequiredLeadFormat" xml:space="preserve">
+    <value>Vous avez la version {0}. La version {1} est une mise à jour obligatoire : installez-la avant de continuer.</value>
+  </data>
+  <data name="AppUpdate_RequiredNow" xml:space="preserve">
+    <value>Mettre à jour maintenant</value>
+  </data>
+  <data name="AppUpdate_RequiredCloseApp" xml:space="preserve">
+    <value>Fermer l'application</value>
+  </data>
+  <data name="AppUpdate_RequiredLater" xml:space="preserve">
+    <value>Utiliser l'application pour l'instant</value>
+  </data>
+  <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
+    <value>La mise à jour n'a pas pu être faite, vous pouvez donc utiliser cette version pour l'instant. L'application redemandera à la prochaine ouverture.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Impossible de vérifier les mises à jour</value>
   </data>
@@ -11116,7 +11140,7 @@ Les détails sont dans le journal :
     <value>Visites guidées</value>
   </data>
   <data name="Options_ToursHint" xml:space="preserve">
-    <value>Une courte visite la première fois que vous ouvrez chaque page, et une sur les nouveautés après une mise à jour.</value>
+    <value>Une courte visite la première fois que vous ouvrez chaque page, et une sur les nouveautés après une mise à jour. Les nouveautés les plus importantes s'affichent même si cette option est désactivée.</value>
   </data>
   <data name="Options_ToursAgain" xml:space="preserve">
     <value>Revoir les visites</value>
@@ -13392,6 +13416,30 @@ Cliquez pour les afficher.</value>
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Chaque profil est maintenant sauvegardé à part avant que l'application le modifie. Les sauvegardes du profil choisi sont listées ici, chacune avec ce qui l'a précédée, avec Remettre et Sauvegarder maintenant.</value>
+  </data>
+  <data name="Tour_New210_Limit_Title" xml:space="preserve">
+    <value>Nouveau : une limite quotidienne de requêtes à sp-mod</value>
+  </data>
+  <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
+    <value>Voici combien de requêtes l'application a envoyées à sp-mod aujourd'hui, sur les {0:N0} par jour qu'elle s'autorise pour ménager le site. Le compteur repart à zéro à {1}.</value>
+  </data>
+  <data name="Tour_New210_Stops_Title" xml:space="preserve">
+    <value>Ce qui se passe quand il monte</value>
+  </data>
+  <data name="Tour_New210_Stops_BodyFormat" xml:space="preserve">
+    <value>L'application arrête ses vérifications automatiques à {0:N0}, vous demande avant de dépasser {1:N0} et n'envoie plus rien après {2:N0}. Vos mods continuent de fonctionner.</value>
+  </data>
+  <data name="Tour_New210_Options_Title" xml:space="preserve">
+    <value>Nouveau dans les Options</value>
+  </data>
+  <data name="Tour_New210_Options_Body" xml:space="preserve">
+    <value>Si vous utilisez l'application sur plusieurs PC chez vous, « Requêtes à sp-mod » peut additionner ce qu'ils envoient tous. Le mode débogage, sous « Avancé », écrit plus de détails dans le journal quand vous devez signaler un problème.</value>
+  </data>
+  <data name="Tour_New210_Required_Title" xml:space="preserve">
+    <value>Nouveau : mises à jour obligatoires</value>
+  </data>
+  <data name="Tour_New210_Required_Body" xml:space="preserve">
+    <value>Certaines mises à jour sont importantes pour tout le monde. L'application les demande à l'ouverture, avant de continuer. Les autres nouveautés sont sur Mise à jour de l'app, dans l'historique des versions.</value>
   </data>
   <data name="Play_ProfileLabel" xml:space="preserve">
     <value>Profil</value>

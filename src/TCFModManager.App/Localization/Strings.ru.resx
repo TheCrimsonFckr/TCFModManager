@@ -175,6 +175,30 @@
   <data name="AppUpdate_ChangeUnknown" xml:space="preserve">
     <value>Доступно обновление</value>
   </data>
+  <data name="AppUpdate_ChangeRequired" xml:space="preserve">
+    <value>Обязательное обновление</value>
+  </data>
+  <data name="AppUpdate_RequiredBodyFormat" xml:space="preserve">
+    <value>{0} - обязательное обновление. Приложение будет предлагать его при каждом запуске, пока оно не установлено.</value>
+  </data>
+  <data name="AppUpdate_RequiredTitle" xml:space="preserve">
+    <value>Обновите приложение, чтобы продолжить</value>
+  </data>
+  <data name="AppUpdate_RequiredLeadFormat" xml:space="preserve">
+    <value>У вас версия {0}. Версия {1} - обязательное обновление: установите её, прежде чем продолжить.</value>
+  </data>
+  <data name="AppUpdate_RequiredNow" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="AppUpdate_RequiredCloseApp" xml:space="preserve">
+    <value>Закрыть приложение</value>
+  </data>
+  <data name="AppUpdate_RequiredLater" xml:space="preserve">
+    <value>Пока использовать приложение</value>
+  </data>
+  <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
+    <value>Обновление не установилось, поэтому пока можно пользоваться этой версией. Приложение спросит снова при следующем запуске.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Не удалось проверить обновления</value>
   </data>
@@ -11533,7 +11557,7 @@
     <value>Туры по функциям</value>
   </data>
   <data name="Options_ToursHint" xml:space="preserve">
-    <value>Короткий тур при первом открытии каждой страницы и тур по новому после обновления.</value>
+    <value>Короткий тур при первом открытии каждой страницы и тур по новому после обновления. Самое важное показывается, даже если это выключено.</value>
   </data>
   <data name="Options_ToursAgain" xml:space="preserve">
     <value>Показать туры снова</value>
@@ -13955,6 +13979,30 @@
   </data>
   <data name="Tour_New200_Backups_Body" xml:space="preserve">
     <value>Теперь каждый профиль сохраняется отдельно, прежде чем приложение его изменит. Здесь перечислены копии выбранного профиля, у каждой указано, перед чем она сделана, с кнопками «Вернуть» и «Создать копию сейчас».</value>
+  </data>
+  <data name="Tour_New210_Limit_Title" xml:space="preserve">
+    <value>Новое: дневной лимит запросов к sp-mod</value>
+  </data>
+  <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
+    <value>Столько запросов приложение отправило в sp-mod сегодня - из {0:N0} в день, которые оно себе разрешает, чтобы не перегружать сайт. Счёт начнётся заново в {1}.</value>
+  </data>
+  <data name="Tour_New210_Stops_Title" xml:space="preserve">
+    <value>Что происходит, когда число растёт</value>
+  </data>
+  <data name="Tour_New210_Stops_BodyFormat" xml:space="preserve">
+    <value>На {0:N0} приложение останавливает автоматические проверки, перед превышением {1:N0} спрашивает вас, а после {2:N0} ничего не отправляет. Ваши моды продолжают работать.</value>
+  </data>
+  <data name="Tour_New210_Options_Title" xml:space="preserve">
+    <value>Новое в параметрах</value>
+  </data>
+  <data name="Tour_New210_Options_Body" xml:space="preserve">
+    <value>Если вы пользуетесь приложением на нескольких ПК дома, «Запросы к sp-mod» могут складывать всё, что они отправляют. Режим отладки в разделе «Дополнительно» пишет в журнал больше, когда нужно сообщить о проблеме.</value>
+  </data>
+  <data name="Tour_New210_Required_Title" xml:space="preserve">
+    <value>Новое: обязательные обновления</value>
+  </data>
+  <data name="Tour_New210_Required_Body" xml:space="preserve">
+    <value>Некоторые обновления важны для всех. Приложение предлагает их при запуске, прежде чем вы продолжите. Остальное новое - на странице «Обновление приложения», в истории версий.</value>
   </data>
   <data name="Play_ProfileLabel" xml:space="preserve">
     <value>Профиль</value>

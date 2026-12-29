@@ -21,7 +21,7 @@ public partial class OptionsViewModel
         settings.ShowFeatureTours = value;
         _settings.Save(settings);
 
-        if (!value) TourRunner.Close();
+        if (!value) TourRunner.CloseOptional();
     }
 
     [RelayCommand]
