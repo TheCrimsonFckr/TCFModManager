@@ -298,23 +298,4 @@ public class SpModPauseTests
         Assert.Equal(TimeSpan.FromMinutes(30), refused.RetryAfter);
         Assert.Equal(spMod.Clock.Now.AddMinutes(30), refused.Until);
     }
-
-    [Fact]
-    public void TheLogLineHasWhatSpModAndCloudflareSaid()
-    {
-        var answer = Blocked(3361);
-        answer.Headers.TryAddWithoutValidation("CF-RAY", "a7148f758c9d0b56-AMS");
-
-        Assert.Equal(
-            "429 for /api/v0/mods: Retry-After 3361, cf-cache-status none, Age none, CF-RAY a7148f758c9d0b56-AMS",
-            SpModRateLimit.LogLine("/api/v0/mods", answer));
-
-        var cached = Blocked(null);
-        cached.Headers.TryAddWithoutValidation("cf-cache-status", "HIT");
-        cached.Headers.TryAddWithoutValidation("Age", "12");
-
-        Assert.Equal(
-            "429 for /api/v0/mods: Retry-After none, cf-cache-status HIT, Age 12, CF-RAY none",
-            SpModRateLimit.LogLine("/api/v0/mods", cached));
-    }
 }

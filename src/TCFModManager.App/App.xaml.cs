@@ -254,6 +254,7 @@ public partial class App : Application
         UpdateToasts.RemoveMessages();
         DependencyBadgeLoader.Flush();
         ModInstallService.RemoveWorkFolderIfEmpty(AppServices.SptEnvironment.InstallPath);
+        AppServices.SpModApi.LogRequestCount();
         AppLog.Info("App", "Shutting down");
         AppLog.Flush();
         base.OnExit(e);

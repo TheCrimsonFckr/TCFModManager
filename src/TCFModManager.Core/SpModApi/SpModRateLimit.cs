@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.SpModApi;
@@ -51,14 +50,4 @@ public static class SpModRateLimit
             await Task.Delay(wait, clock ?? TimeProvider.System, ct).ConfigureAwait(false);
         }
     }
-
-    internal static string LogLine(string path, HttpResponseMessage response)
-    {
-        var headers = response.Headers;
-        return $"429 for {path}: Retry-After {headers.RetryAfter?.ToString() ?? "none"}, "
-            + $"cf-cache-status {First(headers, "cf-cache-status")}, Age {First(headers, "Age")}, CF-RAY {First(headers, "CF-RAY")}";
-    }
-
-    private static string First(HttpResponseHeaders headers, string name) =>
-        headers.TryGetValues(name, out var values) ? values.First() : "none";
 }

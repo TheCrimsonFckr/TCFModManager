@@ -30,6 +30,8 @@ public sealed class SpModTraffic(TimeProvider? clock = null)
 
     internal TimeProvider Clock => _clock;
 
+    public SpModRequestCount Requests { get; } = new(clock ?? TimeProvider.System);
+
     // When sp-mod takes requests again, or null when it isn't pausing them.
     public DateTimeOffset? PausedUntil
     {

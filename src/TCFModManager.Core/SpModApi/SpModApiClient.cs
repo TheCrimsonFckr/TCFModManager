@@ -159,14 +159,42 @@ public sealed class SpModApiClient : IDisposable
         return data ?? throw NoData(path);
     }
 
-    private Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct) =>
-        Traffic.TrackAsync(() => SendNowAsync(path, query, ct));
-
-    private async Task<string> SendNowAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
+    private async Task<string> SendAsync(string path, IEnumerable<KeyValuePair<string, string?>>? query, CancellationToken ct)
     {
         var url = BuildUrl(path, query);
-        using var response = await _http.GetAsync(url, ct).ConfigureAwait(false);
-        var body = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        try
+        {
+            return await Traffic.TrackAsync(() => SendNowAsync(path, url, ct)).ConfigureAwait(false);
+        }
+        catch (SpModApiRateLimitedException ex) when (ex.NotSent)
+        {
+            SpModRequestLog.Api(url).NotSent(ex.Until);
+            throw;
+        }
+    }
+
+    private async Task<string> SendNowAsync(string path, string url, CancellationToken ct)
+    {
+        SpModRequestLog.Write(Traffic.Requests.Sent(path));
+        var asked = SpModRequestLog.Api(url);
+
+        HttpResponseMessage? answer = null;
+        string body;
+        try
+        {
+            answer = await _http.GetAsync(url, ct).ConfigureAwait(false);
+            body = await answer.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            answer?.Dispose();
+            asked.Failed(ex);
+            throw;
+        }
+
+        using var response = answer;
+        if (SpModRequestLog.RemainingIn(response) is { } remaining) Traffic.Requests.Remaining(remaining);
+        asked.Answered(response, Traffic.Requests);
 
         if (response.IsSuccessStatusCode) return body;
 
@@ -191,7 +219,6 @@ public sealed class SpModApiClient : IDisposable
             var now = Traffic.Clock.GetUtcNow();
             TimeSpan? retryAfter = response.Headers.RetryAfter?.Delta
                 ?? (response.Headers.RetryAfter?.Date is { } date ? date - (response.Headers.Date ?? now) : null);
-            AppLog.Warn("SpModApi", SpModRateLimit.LogLine(path, response));
             throw new SpModApiRateLimitedException(code, message ?? StatusText(response.StatusCode), retryAfter)
             {
                 Until = now + SpModRateLimit.PauseFor(retryAfter),
@@ -232,6 +259,9 @@ public sealed class SpModApiClient : IDisposable
 
         return sb.ToString();
     }
+
+    // Writes the count of the requests sent since the last one, for use on exit.
+    public void LogRequestCount() => SpModRequestLog.Write(Traffic.Requests.Take());
 
     public void Dispose()
     {

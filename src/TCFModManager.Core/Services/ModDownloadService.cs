@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.Core.Services;
 
@@ -197,7 +198,18 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
                 request.Headers.TryAddWithoutValidation("If-Range", saved!.Value.Identity);
             }
 
-            return await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+            var asked = SpModRequestLog.Download(downloadUrl);
+            try
+            {
+                var answer = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+                asked.HeadersCame(answer);
+                return answer;
+            }
+            catch (Exception ex)
+            {
+                asked.Failed(ex);
+                throw;
+            }
         }
 
         // Nothing left to send (416), or a range that is not exactly the rest of the same file.

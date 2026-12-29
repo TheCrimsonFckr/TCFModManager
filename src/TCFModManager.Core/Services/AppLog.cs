@@ -27,6 +27,7 @@ public static class AppLog
 
     private static int _draining;
     private static bool _started;
+    private static int _prunedOnDay;
 
     // Folder holding the log files. Safe to show the user or open in Explorer.
     public static string Directory { get; } = Path.Combine(AppPaths.DataDirectory, "logs");
@@ -36,6 +37,8 @@ public static class AppLog
 
     // Entries below this are dropped. Debug is enabled by the "verbose" marker file.
     public static LogLevel MinimumLevel { get; set; } = LogLevel.Info;
+
+    internal static event Action<LogLevel, string, string>? Written;
 
     public static void Debug(string area, string message) => Write(LogLevel.Debug, area, message);
 
@@ -67,7 +70,8 @@ public static class AppLog
             {
                 MinimumLevel = LogLevel.Debug;
             }
-            PruneOldFiles();
+            PruneOldFiles(Directory, DateTime.Now);
+            _prunedOnDay = DayNumber(DateTime.Now);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -116,6 +120,7 @@ public static class AppLog
     {
         if (level < MinimumLevel) return;
 
+        Written?.Invoke(level, area, message);
         Queue.Enqueue(
             $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff} {level.ToString().ToUpperInvariant(),-5} [{area}] {message}");
 
@@ -136,6 +141,7 @@ public static class AppLog
         {
             System.IO.Directory.CreateDirectory(Directory);
             var file = CurrentFile;
+            PruneOnNewDay(Directory, DateTime.Now, ref _prunedOnDay);
 
             var batch = new System.Text.StringBuilder();
             while (!Queue.IsEmpty)
@@ -164,11 +170,30 @@ public static class AppLog
         }
     }
 
-    private static void PruneOldFiles()
-    {
-        var cutoff = DateTime.Now.AddDays(-RetentionDays);
+    private static int DayNumber(DateTime time) => DateOnly.FromDateTime(time).DayNumber;
 
-        foreach (var file in System.IO.Directory.EnumerateFiles(Directory, "tcfmm-*.log"))
+    // Not before Start has pruned once: prunedOnDay is 0 until then.
+    internal static void PruneOnNewDay(string directory, DateTime now, ref int prunedOnDay)
+    {
+        var today = DayNumber(now);
+        if (prunedOnDay == 0 || prunedOnDay == today) return;
+
+        prunedOnDay = today;
+        try
+        {
+            PruneOldFiles(directory, now);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Tried again the next day.
+        }
+    }
+
+    internal static void PruneOldFiles(string directory, DateTime now)
+    {
+        var cutoff = now.AddDays(-RetentionDays);
+
+        foreach (var file in System.IO.Directory.EnumerateFiles(directory, "tcfmm-*.log"))
         {
             try
             {
@@ -176,7 +201,7 @@ public static class AppLog
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Leave it; it'll be retried next launch.
+                // Leave it; it'll be retried the next day or at the next launch.
             }
         }
     }

@@ -182,6 +182,7 @@ public class LocalizationLiteralTests
         ["ProblemLog.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
         ["ProblemReport.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
         ["SpModListImport.cs"] = "matched in sp-mod's page",
+        ["SpModRequestLog.cs"] = "the log line for each request to sp-mod",
     };
 
     private static readonly (string File, string Literal, string Why)[] CoreNotProse =

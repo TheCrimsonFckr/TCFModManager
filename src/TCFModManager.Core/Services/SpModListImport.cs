@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using TCFModManager.Core.Models;
+using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.Core.Services;
 
@@ -417,21 +418,30 @@ public static partial class SpModListImport
 
         HttpResponseMessage response;
         string body;
+        var asked = SpModRequestLog.List(url);
 
         try
         {
             response = await http.SendAsync(request, ct).ConfigureAwait(false);
             body = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            asked.Answered(response);
         }
         catch (HttpRequestException ex)
         {
+            asked.Failed(ex);
             AppLog.Warn(Area, $"{logged} - no response: {ex.Message}");
             return SpModListRead.Failed(SpModListFailure.Network, detail: ex.Message);
         }
         catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
         {
+            asked.Failed(ex);
             AppLog.Warn(Area, $"{logged} - timed out");
             return SpModListRead.Failed(SpModListFailure.Network, detail: ex.Message);
+        }
+        catch (OperationCanceledException ex)
+        {
+            asked.Failed(ex);
+            throw;
         }
 
         using (response)
