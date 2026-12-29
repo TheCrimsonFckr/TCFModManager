@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using TCFModManager.App.Help;
@@ -15,8 +16,9 @@ public sealed partial class ReportProblemViewModel : LocalizedViewModel
 {
     private static readonly TimeSpan UploadTimeout = TimeSpan.FromSeconds(30);
 
-    private readonly ProblemContext _context;
+    private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private readonly DateTimeOffset _crashedAt;
+    private ProblemContext _context;
     private IReadOnlyList<ProblemMod>? _mods;
     private ProblemReport _report;
     private string? _link;
@@ -27,7 +29,15 @@ public sealed partial class ReportProblemViewModel : LocalizedViewModel
         _context = context;
         _crashedAt = crashedAt ?? DateTimeOffset.Now;
         _report = ProblemReport.Build(context);
+        _ = ReadLogAsync();
     }
+
+    // The report has no log yet, so it can't be copied or sent.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Text))]
+    [NotifyCanExecuteChangedFor(nameof(CopyReportCommand))]
+    [NotifyCanExecuteChangedFor(nameof(OpenIssuesCommand))]
+    private bool _isReadingLog = true;
 
     [ObservableProperty]
     private bool _includeMods;
@@ -65,27 +75,56 @@ public sealed partial class ReportProblemViewModel : LocalizedViewModel
 
     public bool HasTitle => _report.Title.Length > 0;
 
-    public string Text => _report.Body(null);
+    public string Text => IsReadingLog ? Strings.ReportProblem_ReadingLog : _report.Body(null);
+
+    // Only from Help: the other reports have the error already.
+    public bool ShowsDebugModeHint => _context is { Source: ProblemSource.Help, Setup.DebugMode: false };
 
     public string StepOne => LocalizationService.Text(Strings.ReportProblem_Step1Format, AppVersion.Current);
 
     public string StepTwo => HasTitle ? Strings.ReportProblem_Step2 : Strings.ReportProblem_Step2Own;
 
+    // Through the dispatcher itself: a crash report opens inside the exception handler, where an await
+    // isn't sure to come back to the UI thread.
+    private async Task ReadLogAsync()
+    {
+        var log = await Task.Run(() => ProblemFacts.Log(_context.Source)).ConfigureAwait(false);
+
+        await _dispatcher.InvokeAsync(() =>
+        {
+            try
+            {
+                _context = _context with { Log = log };
+                Rebuild();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Error("Report", "couldn't put the log in the report", ex);
+            }
+
+            IsReadingLog = false;
+        });
+    }
+
     partial void OnIncludeModsChanged(bool value)
     {
         if (value) _mods ??= ProblemFacts.InstalledMods();
 
-        _report = ProblemReport.Build(_context with { InstalledMods = value ? _mods : null });
+        Rebuild();
         OnPropertyChanged(nameof(Text));
     }
+
+    private void Rebuild() => _report = ProblemReport.Build(_context with { InstalledMods = IncludeMods ? _mods : null });
 
     [RelayCommand]
     private void CopyTitle() => Copy(_report.Title, Strings.ReportProblem_TitleCopied);
 
-    [RelayCommand]
+    private bool CanCopyReport() => !IsReadingLog;
+
+    [RelayCommand(CanExecute = nameof(CanCopyReport))]
     private void CopyReport() => Copy(_report.Body(null), Strings.ReportProblem_Copied);
 
-    private bool CanOpenIssues() => !IsUploading;
+    private bool CanOpenIssues() => !IsUploading && !IsReadingLog;
 
     [RelayCommand(CanExecute = nameof(CanOpenIssues))]
     private async Task OpenIssuesAsync()

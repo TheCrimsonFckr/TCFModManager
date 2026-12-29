@@ -39,6 +39,8 @@ public sealed record ProblemSetup
 
     public string Runtime { get; init; } = RuntimeInformation.FrameworkDescription;
 
+    public bool DebugMode { get; init; }
+
     public bool MonitorMode { get; init; }
 
     public bool ModPageGate { get; init; }
@@ -264,6 +266,7 @@ public sealed record ProblemReport
         Value(text, ".NET", setup.Runtime);
 
         text.Append("Settings\n");
+        Value(text, "Debug mode", OnOff(setup.DebugMode));
         Value(text, "Monitor mode", OnOff(setup.MonitorMode));
         Value(text, "Mod page gate", OnOff(setup.ModPageGate));
         Value(text, "Server Map", setup.ServerMapConnected ? "connected" : "not connected");

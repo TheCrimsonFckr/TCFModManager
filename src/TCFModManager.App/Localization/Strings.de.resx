@@ -6058,6 +6058,12 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   <data name="ReportProblem_Lead" xml:space="preserve">
     <value>Es wird nichts gesendet, bis du es willst. Prüfe den Text unten, bevor du ihn teilst.</value>
   </data>
+  <data name="ReportProblem_DebugModeHint" xml:space="preserve">
+    <value>Falls es wieder passiert, schalte vorher in den Optionen den Debug-Modus ein. Der Bericht sagt dann mehr.</value>
+  </data>
+  <data name="ReportProblem_ReadingLog" xml:space="preserve">
+    <value>Log wird gelesen...</value>
+  </data>
   <data name="ReportProblem_StepsHeading" xml:space="preserve">
     <value>So meldest du es auf sp-mod:</value>
   </data>

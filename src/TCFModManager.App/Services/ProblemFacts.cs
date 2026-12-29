@@ -25,13 +25,15 @@ public static class ProblemFacts
             ExceptionText = exceptionText,
             ListResult = listResult,
             Shown = shown,
-            Log = Try<string?>(
-                "log",
-                source == ProblemSource.PreviousCrash ? ProblemLog.ReadPreviousSession : ProblemLog.ReadCurrentSession,
-                null),
             Redaction = Redaction(settings),
         };
     }
+
+    // Reads the whole session, which can take a while with Debug mode on: not for the UI thread.
+    public static string? Log(ProblemSource source) => Try<string?>(
+        "log",
+        source == ProblemSource.PreviousCrash ? ProblemLog.ReadPreviousSession : ProblemLog.ReadCurrentSession,
+        null);
 
     public static IReadOnlyList<ProblemMod> InstalledMods() =>
         Try<IReadOnlyList<ProblemMod>>("installedMods", ReadInstalledMods, []);
@@ -53,6 +55,7 @@ public static class ProblemFacts
                 ? Try<bool?>("headless", () => SptLaunchService.TryFindHeadlessLauncherExe(install!, out _, settings.HeadlessLauncherPath), null)
                 : null,
             SptInstallPath = install,
+            DebugMode = AppLog.MinimumLevel <= LogLevel.Debug,
             MonitorMode = settings.Monitor.InstallMode == InstallMode.DownloadOnly,
             ModPageGate = !settings.SkipModPageConfirmation,
             ServerMapConnected = Try("serverMap", () => AppServices.ServerMap.IsConnected, false),

@@ -6058,6 +6058,12 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   <data name="ReportProblem_Lead" xml:space="preserve">
     <value>Non viene inviato nulla finché non lo decidi tu. Controlla il testo qui sotto prima di condividerlo.</value>
   </data>
+  <data name="ReportProblem_DebugModeHint" xml:space="preserve">
+    <value>Se succede di nuovo, attiva prima la Modalità debug in Opzioni. Il report dirà di più.</value>
+  </data>
+  <data name="ReportProblem_ReadingLog" xml:space="preserve">
+    <value>Lettura del log...</value>
+  </data>
   <data name="ReportProblem_StepsHeading" xml:space="preserve">
     <value>Per segnalarlo su sp-mod:</value>
   </data>

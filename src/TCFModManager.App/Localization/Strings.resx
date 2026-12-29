@@ -7582,6 +7582,14 @@ The details are in the log:
     <value>Nothing is sent until you choose to. Check the text below before you share it.</value>
     <comment>First line of the Report a problem window.</comment>
   </data>
+  <data name="ReportProblem_DebugModeHint" xml:space="preserve">
+    <value>If it happens again, turn on Debug mode in Options first. The report will then say more.</value>
+    <comment>OPEN-104: Report a problem window opened from Help, under ReportProblem_Lead, while Debug mode is off. Debug mode is Options_DebugModeHeader and Options is the page's name - use the same words.</comment>
+  </data>
+  <data name="ReportProblem_ReadingLog" xml:space="preserve">
+    <value>Reading the log...</value>
+    <comment>OPEN-104: in the report's text box until the log has been read.</comment>
+  </data>
   <data name="ReportProblem_StepsHeading" xml:space="preserve">
     <value>To report it on sp-mod:</value>
     <comment>Heading above the three numbered steps.</comment>

@@ -6325,6 +6325,12 @@
   <data name="ReportProblem_Lead" xml:space="preserve">
     <value>Ничего не отправляется, пока вы сами не решите. Проверьте текст ниже, прежде чем делиться им.</value>
   </data>
+  <data name="ReportProblem_DebugModeHint" xml:space="preserve">
+    <value>Если это повторится, сначала включите «Режим отладки» в «Параметрах». Тогда в отчёте будет больше сведений.</value>
+  </data>
+  <data name="ReportProblem_ReadingLog" xml:space="preserve">
+    <value>Чтение журнала...</value>
+  </data>
   <data name="ReportProblem_StepsHeading" xml:space="preserve">
     <value>Чтобы сообщить о проблеме на sp-mod:</value>
   </data>

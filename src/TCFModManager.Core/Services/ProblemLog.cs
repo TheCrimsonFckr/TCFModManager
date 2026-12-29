@@ -7,9 +7,10 @@ public static class ProblemLog
 {
     public const int MaxLines = 5000;
 
+    // How many lines of warnings, errors and the Debug mode block a cut log keeps from the part left out.
+    public const int MaxKeptLines = 500;
+
     private const string FilePattern = "tcfmm-*.log";
-    private const int HeaderSearchLines = 20;
-    private const int MinimumRulerLength = 10;
 
     public static string? ReadCurrentSession()
     {
@@ -23,14 +24,15 @@ public static class ProblemLog
         return ReadLatestSession(AppLog.Directory, DateTime.Now, sessionsBack: 1);
     }
 
-    public static string? ReadLatestSession(string directory, DateTime now, int maxLines = MaxLines, int sessionsBack = 0)
+    public static string? ReadLatestSession(
+        string directory, DateTime now, int maxLines = MaxLines, int sessionsBack = 0, int maxKept = MaxKeptLines)
     {
         List<string> files;
         try
         {
             files = Directory.EnumerateFiles(directory, FilePattern)
                 .Where(file => DateOf(file) is { } date && date <= now.Date)
-                .OrderByDescending(file => Path.GetFileName(file), StringComparer.OrdinalIgnoreCase)
+                .OrderBy(file => Path.GetFileName(file), StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -38,86 +40,57 @@ public static class ProblemLog
             return null;
         }
 
-        var wanted = sessionsBack + 1;
-        var lines = new List<string>();
-        foreach (var file in files)
-        {
-            var read = ReadLines(file);
-            if (read is null) continue;
+        if (Bounds(files, sessionsBack) is not var (start, end)) return null;
 
-            lines.InsertRange(0, read);
-            if (Headers(lines).Count >= wanted) break;
+        var cut = new ProblemLogCut(maxLines, maxKept);
+        for (var i = start.File; i < files.Count && (end is null || i <= end.Value.File); i++)
+        {
+            var index = 0;
+            foreach (var line in ReadLines(files[i]))
+            {
+                if (end is { } stop && i == stop.File && index >= stop.Line) break;
+                if (i > start.File || index >= start.Line) cut.Add(line);
+                index++;
+            }
         }
 
-        var headers = Headers(lines);
-        List<string> session;
-        if (headers.Count >= wanted)
-        {
-            var start = headers[^wanted];
-            var end = sessionsBack == 0 ? lines.Count : headers[^sessionsBack];
-            session = lines.GetRange(start, end - start);
-        }
-        else if (sessionsBack == 0)
-        {
-            session = lines;
-        }
-        else
-        {
-            return null;
-        }
-
-        while (session.Count > 0 && string.IsNullOrWhiteSpace(session[0])) session.RemoveAt(0);
-        while (session.Count > 0 && string.IsNullOrWhiteSpace(session[^1])) session.RemoveAt(session.Count - 1);
-        if (session.Count == 0) return null;
-
-        return string.Join('\n', Capped(session, maxLines));
+        return cut.Text();
     }
 
-    private static List<string> Capped(List<string> session, int maxLines)
+    //
+    // Where the session starts and where the next one does. A session whose start went with the old
+    // logs begins with the first line there is. Null when there is nothing before the next session.
+    //
+    private static ((int File, int Line) Start, (int File, int Line)? End)? Bounds(List<string> files, int sessionsBack)
     {
-        if (session.Count <= maxLines) return session;
-
-        var header = HeaderLength(session);
-        var tail = Math.Max(0, maxLines - header - 1);
-        var omitted = session.Count - header - tail;
-
-        var capped = new List<string>(maxLines);
-        capped.AddRange(session.GetRange(0, header));
-        capped.Add($"... {omitted} lines left out ...");
-        capped.AddRange(session.GetRange(session.Count - tail, tail));
-        return capped;
-    }
-
-    private static int HeaderLength(List<string> session)
-    {
-        if (session.Count < 2 || !IsHeaderAt(session, 0)) return 0;
-
-        for (var i = 2; i < Math.Min(session.Count, HeaderSearchLines); i++)
+        var starts = new List<(int File, int Line)>();
+        for (var i = files.Count - 1; i >= 0 && starts.Count <= sessionsBack; i--)
         {
-            if (IsRuler(session[i])) return i + 1;
+            var file = i;
+            starts.AddRange(Headers(files[i]).Select(line => (file, line)).Reverse());
         }
 
-        return 0;
+        if (starts.Count < sessionsBack) return null;
+
+        return (
+            starts.Count > sessionsBack ? starts[sessionsBack] : (0, 0),
+            sessionsBack > 0 ? starts[sessionsBack - 1] : null);
     }
 
-    private static List<int> Headers(IReadOnlyList<string> lines)
+    private static List<int> Headers(string file)
     {
         var headers = new List<int>();
-        for (var i = 0; i < lines.Count - 1; i++)
+        string? previous = null;
+        var index = 0;
+        foreach (var line in ReadLines(file))
         {
-            if (IsHeaderAt(lines, i)) headers.Add(i);
+            if (previous is not null && ProblemLogCut.IsHeader(previous, line)) headers.Add(index - 1);
+            previous = line;
+            index++;
         }
 
         return headers;
     }
-
-    private static bool IsHeaderAt(IReadOnlyList<string> lines, int index) =>
-        IsRuler(lines[index])
-        && lines[index + 1].StartsWith(SelfMod.Name + " ", StringComparison.Ordinal)
-        && lines[index + 1].Contains(" started ", StringComparison.Ordinal);
-
-    private static bool IsRuler(string line) =>
-        line.Length >= MinimumRulerLength && line.All(c => c == '=');
 
     private static DateTime? DateOf(string file)
     {
@@ -128,20 +101,37 @@ public static class ProblemLog
                 : null;
     }
 
-    private static List<string>? ReadLines(string file)
+    // As far as it can be read: a file that can't be opened, or fails part way, gives what it has.
+    private static IEnumerable<string> ReadLines(string file)
     {
+        StreamReader reader;
         try
         {
-            using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            using var reader = new StreamReader(stream, Encoding.UTF8);
-
-            var lines = new List<string>();
-            while (reader.ReadLine() is { } line) lines.Add(line);
-            return lines;
+            reader = new StreamReader(
+                new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, bufferSize: 1 << 16), Encoding.UTF8);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return null;
+            yield break;
+        }
+
+        using (reader)
+        {
+            while (true)
+            {
+                string? line;
+                try
+                {
+                    line = reader.ReadLine();
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    yield break;
+                }
+
+                if (line is null) yield break;
+                yield return line;
+            }
         }
     }
 }

@@ -180,7 +180,7 @@ public class LocalizationLiteralTests
         ["LogDiagnoser.cs"] = "matched in SPT's and BepInEx's logs",
         ["LogFiles.cs"] = "matched in SPT's log",
         ["ModLoadShares.cs"] = "matched in SPT's log",
-        ["ProblemLog.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
+        ["ProblemLogCut.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
         ["ProblemReport.cs"] = "problem reports, which are in English for whoever reads them on GitHub",
         ["SpModListImport.cs"] = "matched in sp-mod's page",
         ["SpModRequestLog.cs"] = "the log line for each request to sp-mod",

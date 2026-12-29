@@ -16,6 +16,7 @@ public sealed class ProblemReportTests
         WindowsVersion = new Version(10, 0, 26100, 0),
         Is64Bit = true,
         Runtime = ".NET 9.0.10",
+        DebugMode = true,
         MonitorMode = true,
     };
 
@@ -240,7 +241,7 @@ public sealed class ProblemReportTests
             "App\n  Version: 1.28.0-beta\n  Single file: no\n  Language: de\n"
             + "SPT\n  Version: 4.1.6\n  Layout: SPT_Runtime\n  Headless: no\n  Install: G:\\SPT\n"
             + "Windows\n  Version: 10.0.26100\n  64-bit: yes\n  .NET: .NET 9.0.10\n"
-            + "Settings\n  Monitor mode: on\n  Mod page gate: off\n  Server Map: not connected\n",
+            + "Settings\n  Debug mode: on\n  Monitor mode: on\n  Mod page gate: off\n  Server Map: not connected\n",
             logs);
         Assert.DoesNotContain("Installed mods", logs);
         Assert.DoesNotContain("Log\n", logs);

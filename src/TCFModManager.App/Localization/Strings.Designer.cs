@@ -2112,6 +2112,8 @@ internal static class Strings
     internal static string ReportProblem_CrashWarning => LocalizationService.Get("ReportProblem_CrashWarning");
     internal static string ReportProblem_PreviousCrashWarningFormat => LocalizationService.Get("ReportProblem_PreviousCrashWarningFormat");
     internal static string ReportProblem_Lead => LocalizationService.Get("ReportProblem_Lead");
+    internal static string ReportProblem_DebugModeHint => LocalizationService.Get("ReportProblem_DebugModeHint");
+    internal static string ReportProblem_ReadingLog => LocalizationService.Get("ReportProblem_ReadingLog");
     internal static string ReportProblem_StepsHeading => LocalizationService.Get("ReportProblem_StepsHeading");
     internal static string ReportProblem_Step1Format => LocalizationService.Get("ReportProblem_Step1Format");
     internal static string ReportProblem_Step2 => LocalizationService.Get("ReportProblem_Step2");

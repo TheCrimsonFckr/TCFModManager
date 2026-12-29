@@ -24,6 +24,11 @@ public static class AppLog
     private static readonly ConcurrentQueue<string> Queue = new();
     private static readonly Lock StartupGate = new();
 
+    // Held while lines go from the queue to the file, so Flush and the background writer never open it together.
+    private static readonly SemaphoreSlim FileGate = new(1, 1);
+
+    private static readonly TimeSpan FlushWait = TimeSpan.FromSeconds(2);
+
     private static int _draining;
     private static bool _started;
     private static int _prunedOnDay;
@@ -108,20 +113,24 @@ public static class AppLog
     internal static string LevelText(bool debugMode, bool fromFile) =>
         fromFile ? "Debug (a file named verbose)" : debugMode ? "Debug (Debug mode in Options)" : "Info";
 
-    // Writes anything still queued, for use on shutdown.
+    // Writes anything still queued, for use on shutdown and before the log is read.
     public static void Flush()
     {
+        if (!FileGate.Wait(FlushWait)) return;
+
         try
         {
             System.IO.Directory.CreateDirectory(Directory);
-            var file = CurrentFile;
 
-            while (Queue.TryDequeue(out var line))
-                File.AppendAllText(file, line + Environment.NewLine);
+            while (NextBatch() is { } batch) File.AppendAllText(CurrentFile, batch);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // Nothing useful to do while shutting down.
+        }
+        finally
+        {
+            FileGate.Release();
         }
     }
 
@@ -130,10 +139,20 @@ public static class AppLog
         if (level < MinimumLevel) return;
 
         Written?.Invoke(level, area, message);
-        Queue.Enqueue(
-            $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff} {level.ToString().ToUpperInvariant(),-5} [{area}] {message}");
+        Queue.Enqueue(Line(DateTime.Now, level, area, message));
 
         Drain();
+    }
+
+    internal static string Line(DateTime at, LogLevel level, string area, string message) =>
+        $"{at:yyyy-MM-dd HH:mm:ss.fff} {level.ToString().ToUpperInvariant(),-5} [{area}] {message}";
+
+    // Up to 64 KB of queued lines, or null when there are none.
+    private static string? NextBatch()
+    {
+        var batch = new StringBuilder();
+        while (batch.Length < 64 * 1024 && Queue.TryDequeue(out var line)) batch.Append(line).Append(Environment.NewLine);
+        return batch.Length > 0 ? batch.ToString() : null;
     }
 
     private static void Drain()
@@ -152,19 +171,20 @@ public static class AppLog
             var file = CurrentFile;
             PruneOnNewDay(Directory, DateTime.Now, ref _prunedOnDay);
 
-            var batch = new System.Text.StringBuilder();
             while (!Queue.IsEmpty)
             {
-                batch.Clear();
-                while (batch.Length < 64 * 1024 && Queue.TryDequeue(out var line)) batch.Append(line).Append(Environment.NewLine);
-
+                await FileGate.WaitAsync().ConfigureAwait(false);
                 try
                 {
-                    await File.AppendAllTextAsync(file, batch.ToString()).ConfigureAwait(false);
+                    if (NextBatch() is { } batch) await File.AppendAllTextAsync(file, batch).ConfigureAwait(false);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
                     // Drop this batch and carry on rather than spinning on a locked file.
+                }
+                finally
+                {
+                    FileGate.Release();
                 }
             }
         }

@@ -6058,6 +6058,12 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   <data name="ReportProblem_Lead" xml:space="preserve">
     <value>Rien n'est envoyé tant que vous ne le décidez pas. Vérifiez le texte ci-dessous avant de le partager.</value>
   </data>
+  <data name="ReportProblem_DebugModeHint" xml:space="preserve">
+    <value>Si cela se reproduit, activez d'abord le Mode débogage dans Options. Le rapport en dira alors plus.</value>
+  </data>
+  <data name="ReportProblem_ReadingLog" xml:space="preserve">
+    <value>Lecture du journal...</value>
+  </data>
   <data name="ReportProblem_StepsHeading" xml:space="preserve">
     <value>Pour le signaler sur sp-mod :</value>
   </data>

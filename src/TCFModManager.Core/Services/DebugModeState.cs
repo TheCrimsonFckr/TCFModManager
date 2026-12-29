@@ -31,6 +31,8 @@ public sealed record DebugModeState
 {
     public const string Area = "DebugMode";
 
+    internal const string TurnedOn = "turned on in Options";
+
     internal const int MaxDownloads = 30;
 
     public required string AppVersion { get; init; }
@@ -57,7 +59,7 @@ public sealed record DebugModeState
     {
         var lines = new List<string>
         {
-            $"turned on in Options: {SelfMod.Name} {AppVersion}, SPT {SptVersion ?? "not found"}, {System}{(Wine is { Length: > 0 } ? $", {Wine}" : "")}",
+            $"{TurnedOn}: {SelfMod.Name} {AppVersion}, SPT {SptVersion ?? "not found"}, {System}{(Wine is { Length: > 0 } ? $", {Wine}" : "")}",
             $"mod catalog: {Text(Catalog)}",
             $"addons: {Text(Addons)}",
             $"sp-mod: {(SpModPausedUntil is { } until ? $"paused until {Clock(until)}" : "not paused")}, {SpModRequestLog.Counts(Requests)}",
