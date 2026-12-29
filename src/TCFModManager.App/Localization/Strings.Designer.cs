@@ -1730,7 +1730,6 @@ internal static class Strings
     internal static string Options_UpdateNotificationsHeader => LocalizationService.Get("Options_UpdateNotificationsHeader");
     internal static string Options_UpdateNotificationsDescription => LocalizationService.Get("Options_UpdateNotificationsDescription");
     internal static string Options_UpdateIntervalHeader => LocalizationService.Get("Options_UpdateIntervalHeader");
-    internal static string Options_UpdateInterval30Minutes => LocalizationService.Get("Options_UpdateInterval30Minutes");
     internal static string Options_UpdateInterval1Hour => LocalizationService.Get("Options_UpdateInterval1Hour");
     internal static string Options_UpdateInterval3Hours => LocalizationService.Get("Options_UpdateInterval3Hours");
     internal static string Options_UpdateInterval6Hours => LocalizationService.Get("Options_UpdateInterval6Hours");
@@ -4562,7 +4561,7 @@ internal static class Strings
     internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
     internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
     internal static string Usage_ToolTip => LocalizationService.Get("Usage_ToolTip");
-    internal static string Usage_StartsAgainFormat => LocalizationService.Get("Usage_StartsAgainFormat");
+    internal static string Usage_DropsOut => LocalizationService.Get("Usage_DropsOut");
     internal static string Usage_HowItWorks => LocalizationService.Get("Usage_HowItWorks");
     internal static string Usage_AskTitle => LocalizationService.Get("Usage_AskTitle");
     internal static string Usage_AskLeadFormat => LocalizationService.Get("Usage_AskLeadFormat");

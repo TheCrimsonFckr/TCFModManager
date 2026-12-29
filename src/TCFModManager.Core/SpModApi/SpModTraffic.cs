@@ -1,10 +1,12 @@
+using TCFModManager.Core.Services;
+
 namespace TCFModManager.Core.SpModApi;
 
 //
 // What the app is asking sp-mod, so a background lookup can wait until nothing else is, and the pause
 // sp-mod last asked for (429, or a 403 for everything), which everything keeps to: until it ends a
 // request fails at once without being sent. The app's own limits on a day's requests hold them back
-// the same way, see SpModBudget.
+// the same way, see SpModBudget. Those on a minute's only make them wait, see SpModMinute.
 //
 public sealed class SpModTraffic
 {
@@ -13,6 +15,7 @@ public sealed class SpModTraffic
     private static readonly AsyncLocal<Pass?> Press = new();
 
     private readonly TimeProvider _clock;
+    private readonly SpModPace _pace;
     private readonly object _lock = new();
 
     private int _asking;
@@ -20,6 +23,7 @@ public sealed class SpModTraffic
     private DateTimeOffset _pausedUntil;
     private SpModHold _pausedFor;
     private DateTimeOffset _lastLetThrough;
+    private DateTimeOffset _waitSaidUntil;
 
     private bool _carriesOn;
     private DateTimeOffset _declinedUntil;
@@ -37,6 +41,7 @@ public sealed class SpModTraffic
         _clock = clock ?? TimeProvider.System;
         Usage = usage ?? new SpModUsage(clock: _clock);
         Requests = new SpModRequestCount(_clock);
+        _pace = new SpModPace(_clock);
 
         if (Usage.RefusedUntil is not { } until) return;
         _pausedUntil = until;
@@ -76,7 +81,7 @@ public sealed class SpModTraffic
             lock (_lock)
                 if (_pausedUntil > _clock.GetUtcNow()) return (_pausedFor, _pausedUntil);
 
-            return Usage.Total >= SpModBudget.Stops ? (SpModHold.DayLimit, Usage.StartsAgainAt) : null;
+            return Usage.Total >= SpModBudget.Stops ? (SpModHold.DayLimit, Usage.DropsBelow(SpModBudget.Stops)) : null;
         }
     }
 
@@ -142,20 +147,31 @@ public sealed class SpModTraffic
             await Task.Delay(wait, _clock, ct).ConfigureAwait(false);
     }
 
-    internal async Task<T> TrackAsync<T>(Func<Task<T>> ask)
+    internal async Task<T> TrackAsync<T>(Func<Task<T>> ask, CancellationToken ct = default)
     {
         DateTimeOffset? pause;
-        SpModHold pausedFor;
-        lock (_lock)
+        var letThrough = false;
+
+        // Everything is looked at again after a wait: sp-mod can have asked for a pause in the meantime.
+        while (true)
         {
-            pause = _pausedUntil > _clock.GetUtcNow() ? _pausedUntil : null;
-            pausedFor = _pausedFor;
+            SpModHold pausedFor;
+            lock (_lock)
+            {
+                pause = _pausedUntil > _clock.GetUtcNow() ? _pausedUntil : null;
+                pausedFor = _pausedFor;
+            }
+
+            if (pause is { } until && !letThrough && !(letThrough = LetsThrough(pausedFor)))
+                throw NotSent(pausedFor, until);
+
+            await KeepToTheDaysLimitsAsync().ConfigureAwait(false);
+
+            if (_pace.Take(Automatic.Value ? SpModMinute.AutomaticWaits : SpModMinute.Waits) is not { } wait) break;
+
+            SayWaiting(wait);
+            await Task.Delay(wait, _clock, ct).ConfigureAwait(false);
         }
-
-        if (pause is { } until && !LetsThrough(pausedFor))
-            throw NotSent(pausedFor, until);
-
-        await KeepToTheDaysLimitsAsync().ConfigureAwait(false);
 
         var counts = !InBackground.Value;
         if (counts) lock (_lock) _asking++;
@@ -181,6 +197,22 @@ public sealed class SpModTraffic
                 }
             }
         }
+    }
+
+    // Counts a request sent as part of another, which doesn't wait for its place.
+    internal void SentWithoutWaiting() => _pace.Add();
+
+    // Once for all the requests of the same wait.
+    private void SayWaiting(TimeSpan wait)
+    {
+        lock (_lock)
+        {
+            var now = _clock.GetUtcNow();
+            if (now < _waitSaidUntil && _waitSaidUntil - now <= TimeSpan.FromMinutes(1)) return;
+            _waitSaidUntil = now + wait;
+        }
+
+        AppLog.Info("Http", $"many requests to sp-mod in the last minute, so the next {(Automatic.Value ? "automatic one" : "one")} waits {wait.TotalSeconds:F0}s");
     }
 
     private void Pause(SpModHold why, DateTimeOffset until, bool evenIfShorter)
@@ -214,10 +246,12 @@ public sealed class SpModTraffic
 
         if (sent < SpModBudget.AutomaticStops) return;
 
-        if (Automatic.Value) throw NotSent(SpModHold.AutomaticLimit, Usage.StartsAgainAt);
-        if (sent >= SpModBudget.Stops) throw NotSent(SpModHold.DayLimit, Usage.StartsAgainAt);
+        SpModApiRateLimitedException Over(SpModHold why, int limit) => NotSent(why, Usage.DropsBelow(limit));
+
+        if (Automatic.Value) throw Over(SpModHold.AutomaticLimit, SpModBudget.AutomaticStops);
+        if (sent >= SpModBudget.Stops) throw Over(SpModHold.DayLimit, SpModBudget.Stops);
         if (sent < SpModBudget.AsksFrom || AskToCarryOn is not { } ask) return;
-        if (!await CarriesOnAsync(ask, sent).ConfigureAwait(false)) throw NotSent(SpModHold.NotCarriedOn, Usage.StartsAgainAt);
+        if (!await CarriesOnAsync(ask, sent).ConfigureAwait(false)) throw Over(SpModHold.NotCarriedOn, SpModBudget.AsksFrom);
     }
 
     // One question for all the requests waiting on it.

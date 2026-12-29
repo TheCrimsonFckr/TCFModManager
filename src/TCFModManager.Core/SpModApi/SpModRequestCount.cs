@@ -7,7 +7,7 @@ public sealed record SpModRequestSummary(
 // The requests of the last 10 and 60 seconds, the 60 by endpoint with the biggest first.
 public sealed record SpModRecentRequests(int InTenSeconds, int InSixtySeconds, IReadOnlyList<KeyValuePair<string, int>> ByEndpoint);
 
-// Counts the API requests this app sends, over the 10 and 60 seconds sp-mod's limits go by.
+// Counts the API requests this app sends, over the last 10 and 60 seconds.
 public sealed class SpModRequestCount(TimeProvider clock)
 {
     private static readonly TimeSpan TenSeconds = TimeSpan.FromSeconds(10);

@@ -11,7 +11,7 @@ using TCFModManager.Core.SpModApi;
 namespace TCFModManager.App.ViewModels;
 
 //
-// OPEN-102 S5: the requests this connection has sent to sp-mod since midnight GMT, in the title bar
+// OPEN-102 S5: the requests this connection has sent to sp-mod in the last 24 hours, in the title bar
 // and on Options, and the question asked before going on past SpModBudget.AsksFrom.
 //
 public sealed partial class SpModUsageViewModel : LocalizedViewModel
@@ -60,7 +60,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         _every.Start();
         ShareOnTheNetwork();
         Refresh();
-        AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod today, {Usage.ThisPc} from this PC; starts again at {Usage.StartsAgainAt.ToLocalTime():yyyy-MM-dd HH:mm}");
+        AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod in the last 24 hours, {Usage.ThisPc} from this PC");
     }
 
     public void Stop()
@@ -77,10 +77,6 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     public bool IsHigh => Sent is >= SpModBudget.AutomaticStops and < SpModBudget.AsksFrom;
 
     public bool IsVeryHigh => Sent >= SpModBudget.AsksFrom;
-
-    public string StartsAgainLine => Text(Strings.Usage_StartsAgainFormat, StartsAgain);
-
-    public static string StartsAgain => ApiProblems.Clock(Usage.StartsAgainAt);
 
     public string? SplitLine => AddsNetwork && Usage.NetworkCopies > 0
         ? Text(Strings.Usage_SplitFormat, Usage.ThisPc, Usage.Network)
@@ -145,7 +141,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
             || window.WindowState == WindowState.Minimized
             || AppServices.ServerAutoUpdate.IsRunning)
         {
-            AppLog.Info("Http", $"{sent} API requests today and nobody to ask, so nothing more is sent");
+            AppLog.Info("Http", $"{sent} API requests in 24 hours and nobody to ask, so nothing more is sent");
             return false;
         }
 
@@ -157,13 +153,13 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
             Detail =
             [
                 others > 0 ? Text(Strings.Usage_AskOthersFormat, others) : Strings.Usage_AskOthersUnseen,
-                Text(Strings.Usage_StartsAgainFormat, StartsAgain),
+                Strings.Usage_DropsOut,
             ],
             First = Strings.Usage_AskCarryOn,
             Default = AskChoice.Cancel,
         }) == AskChoice.First;
 
-        AppLog.Info("Http", $"{sent} API requests today: the user chose {(yes ? "to carry on" : "not to send more")}");
+        AppLog.Info("Http", $"{sent} API requests in 24 hours: the user chose {(yes ? "to carry on" : "not to send more")}");
         return yes;
     }
 }

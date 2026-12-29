@@ -186,8 +186,7 @@ internal static class TourCatalog
         new("whatsnew-2.1.0", typeof(BrowsePage),
         [
             new("titlebar.usage", () => Strings.Tour_New210_Limit_Title,
-                () => LocalizationService.Text(Strings.Tour_New210_Limit_BodyFormat,
-                    SpModBudget.Stops, ApiProblems.Clock(AppServices.SpModApi.Traffic.Usage.StartsAgainAt))),
+                () => LocalizationService.Text(Strings.Tour_New210_Limit_BodyFormat, SpModBudget.Stops)),
             new("titlebar.usage", () => Strings.Tour_New210_Stops_Title,
                 () => LocalizationService.Text(Strings.Tour_New210_Stops_BodyFormat,
                     SpModBudget.AutomaticStops, SpModBudget.AsksFrom, SpModBudget.Stops)),

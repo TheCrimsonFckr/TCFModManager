@@ -14,23 +14,27 @@ The versions you have were made for the SPT you had. Installed now says so per m
 The mod has no version published for your SPT release line. That's a statement about the mod page, not about your install - check the mod's own versions list.
 
 ## Downloads suddenly stall or fail
-sp-mod limits how much one connection can ask for: 40 requests in 10 seconds, and 200 in a minute. After a burst it can turn the app away for up to an hour. The app then stops asking and says when that ends: *sp-mod has paused requests from your connection until 20:49.*
+sp-mod limits how much one connection can ask for: 100 requests in a minute. Past that it turns the app away for an hour. The app then stops asking and says when that ends: *sp-mod has paused requests from your connection until 20:49.*
 
 Restarting the app or retrying won't end it sooner. If you've changed connection since, press **Refresh cache** or **Check now** and the app asks once more. Other PCs on the same connection count towards the limit too. Downloading in your browser still works meanwhile.
 
 ## The app says it has reached its daily limit
-The app keeps to 2,000 requests a day to sp-mod from one connection, to go easy on the site. It keeps count, and the number is in the title bar. Click it to open Help on how the limit works.
+The app keeps to 2,000 requests to sp-mod in 24 hours from one connection, to go easy on the site. It keeps count, and the number is in the title bar. Click it to open Help on how the limit works.
 
 - At **750** the app's own checks stop. Browse, installs and updates still work.
 - At **1,200** it asks before going on.
-- At **2,000** it sends nothing for the rest of the day. Another 500 are kept as overflow, for PCs it can't see.
+- At **2,000** it sends nothing until the count drops, and says when that is. Another 500 are kept as overflow, for PCs it can't see.
 
-The day starts at midnight GMT, and so does the count. The Help topic gives that in your own time.
+The count covers the last 24 hours, so older requests keep dropping out of it. It doesn't start again at a set time.
 
 Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks.
 
 ## The app says sp-mod is refusing every request
 sp-mod is turning your connection away. The app stops its own checks for 24 hours and then tries again. If you've changed connection since, press **Refresh cache** or **Check now**: it asks once, at most every hour.
+
+The usual reason is a ban for sending sp-mod's API more than 2,500 requests in 24 hours. Everything on your connection counts together: other PCs, other apps, and versions of this app before v2.1.0, which have no limit of their own. The first ban lasts 24 hours. If it happens again within 30 days of the last one ending, it's 7 days, then 30 days. A fourth within 12 months is permanent.
+
+It only covers the API. You can still use the sp-mod website and download mods there. If you think it's a mistake, tell the sp-mod team on the SPT Discord.
 
 ## A download fails with 502, 503 or 504
 That's the server, not your connection: sp-mod, or the site the mod's file is hosted on (often github.com), didn't answer in time or turned the request away. The card says which. The app has already tried again for about a minute before showing it. Give it a few minutes, then **Retry** - or **Retry failed** for a whole list. If it keeps happening for one mod only, try the download button on its sp-mod page: if that fails too, it's the file host.

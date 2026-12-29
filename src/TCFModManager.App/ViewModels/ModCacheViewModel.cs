@@ -15,8 +15,6 @@ public partial class ModCacheViewModel : LocalizedViewModel
     private readonly ModCacheStore _store = new();
     private Task? _loadTask;
 
-    private static readonly TimeSpan ReadAgainAfter = TimeSpan.FromMinutes(20);
-
     // How long the catalog goes on asking only for what's new before it is read whole again (OPEN-102 Q3).
     private static readonly TimeSpan FullReadEvery = TimeSpan.FromDays(7);
 
@@ -109,7 +107,7 @@ public partial class ModCacheViewModel : LocalizedViewModel
         if (_isAway || !IsLoaded || IsLoading || _backgroundRead is { IsCompleted: false }) return;
 
         var now = DateTimeOffset.UtcNow;
-        if (now - _catalogReadAt < ReadAgainAfter || now - _lastBackgroundStart < ReadAgainAfter) return;
+        if (!CatalogSchedule.IsDue(_catalogReadAt, now) || now - _lastBackgroundStart < CatalogSchedule.TryAgainAfter) return;
 
         AppLog.Info("Catalog", $"catalog read {(int)(now - _catalogReadAt).TotalMinutes} min ago; reading it again in the background");
         _backgroundRead = RefreshInBackgroundAsync(CancellationToken.None);
@@ -288,14 +286,14 @@ public partial class ModCacheViewModel : LocalizedViewModel
         var cached = await Task.Run(_store.Load, ct);
         if (cached is not null)
         {
-            // Use the disk cache immediately, then refresh in the background.
+            // Use the disk cache immediately, then refresh in the background when it is old enough.
             AppLog.Debug("Catalog", $"LoadAsync: disk cache hit, {cached.Mods.Count} mods");
             AllMods = cached.Mods;
             SetLastRead(cached.FetchedAt);
             _catalogReadAt = cached.FetchedAt;
             _fullReadAt = cached.FullReadAt ?? cached.FetchedAt;
             _completeTo = cached.CompleteTo;
-            _backgroundRead = RefreshInBackgroundAsync(ct);
+            if (CatalogSchedule.IsDue(cached.FetchedAt, DateTimeOffset.UtcNow)) _backgroundRead = RefreshInBackgroundAsync(ct);
             return;
         }
 

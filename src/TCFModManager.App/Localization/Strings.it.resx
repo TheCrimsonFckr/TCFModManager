@@ -362,7 +362,7 @@
     <value>La nuova versione è al suo posto ma non si è avviata. Chiudi l'app e avviala di nuovo.</value>
   </data>
   <data name="AppUpdate_NewestInList" xml:space="preserve">
-    <value>Questa è la versione più recente nell'elenco di sp-mod. Una nuova versione può impiegare 15 minuti o più per comparire.</value>
+    <value>Questa è la versione più recente nell'elenco di sp-mod. Una nuova versione può impiegare fino a 2 ore per comparire.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>COME LEGGERE IL NUMERO DI VERSIONE</value>
@@ -446,10 +446,10 @@
     <value>Ricarica cache</value>
   </data>
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
-    <value>Recupera le novità da sp-mod. Un aggiornamento può impiegare 15 minuti o più per comparire qui dopo la pubblicazione.</value>
+    <value>Recupera le novità da sp-mod. Un aggiornamento può impiegare fino a 2 ore per comparire qui dopo la pubblicazione.</value>
   </data>
   <data name="Browse_NewestUpdateFormat" xml:space="preserve">
-    <value>L'aggiornamento più recente nell'elenco di sp-mod risale alle {0}. Quelli successivi possono impiegare 15 minuti o più per comparire.</value>
+    <value>L'aggiornamento più recente nell'elenco di sp-mod risale alle {0}. Quelli successivi possono impiegare fino a 2 ore per comparire.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>Ricerca delle novità su sp-mod...</value>
@@ -4947,9 +4947,6 @@ Te l'aspettavi qui? Controlla l'indirizzo e che la lista sia arrivata nella cart
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Controlla ogni</value>
-  </data>
-  <data name="Options_UpdateInterval30Minutes" xml:space="preserve">
-    <value>30 minuti</value>
   </data>
   <data name="Options_UpdateInterval1Hour" xml:space="preserve">
     <value>1 ora</value>
@@ -11515,13 +11512,13 @@ I dettagli sono nel log:
     <value>Il limite giornaliero di richieste a sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Il numero in cima alla finestra indica quante richieste l'app ha inviato oggi a sp-mod. L'app si limita a {0} al giorno per non sovraccaricare il sito. Il conteggio riparte alle {1}.</value>
+    <value>Il numero in cima alla finestra indica quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore. L'app si limita a {0} per non sovraccaricare il sito. Le richieste più vecchie di 24 ore escono dal conteggio.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>A {0} diventa giallo e l'app ferma i controlli automatici. Sfogliare, installare e aggiornare funzionano ancora.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
-    <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il conteggio non riparte. I mod che hai continuano a funzionare.</value>
+    <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il numero non scende. I mod che hai continuano a funzionare.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>I PC sulla stessa connessione condividono il limite. Altre {3} restano di riserva per i PC che l'app non vede. Per contarli tutti, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
@@ -13469,7 +13466,7 @@ Fai clic per mostrarle.</value>
     <value>Novità: un limite giornaliero di richieste a sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Ecco quante richieste l'app ha inviato oggi a sp-mod, sulle {0:N0} al giorno che si concede per non sovraccaricare il sito. Il conteggio riparte alle {1}.</value>
+    <value>Ecco quante richieste l'app ha inviato a sp-mod nelle ultime 24 ore, sulle {0:N0} che si concede per non sovraccaricare il sito.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Cosa succede quando sale</value>
@@ -13748,10 +13745,10 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>sp-mod rifiuta ogni richiesta dalla tua connessione. L'app riproverà alle {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>Oggi sono partite {0:N0} richieste a sp-mod da questa connessione. L'app si limita a {2:N0} al giorno, quindi non ne invia altre fino alle {1}.</value>
+    <value>In 24 ore sono partite {0:N0} richieste a sp-mod da questa connessione. L'app si limita a {2:N0}, quindi non ne invia altre fino alle {1}.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>I controlli automatici sono fermi fino alle {1}: oggi sono partite {0:N0} richieste a sp-mod da questa connessione.</value>
+    <value>I controlli automatici sono fermi fino alle {1}: in 24 ore sono partite {0:N0} richieste a sp-mod da questa connessione.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
     <value>Non è stato inviato nulla a sp-mod, per restare sotto il limite giornaliero dell'app.</value>
@@ -13765,8 +13762,8 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Usage_ToolTip" xml:space="preserve">
     <value>Richieste a sp-mod di oggi. Fai clic per vedere come funziona.</value>
   </data>
-  <data name="Usage_StartsAgainFormat" xml:space="preserve">
-    <value>Il conteggio riparte alle {0}.</value>
+  <data name="Usage_DropsOut" xml:space="preserve">
+    <value>Le richieste più vecchie di 24 ore escono dal conteggio.</value>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>Come funziona</value>
@@ -13775,7 +13772,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Continuare a interrogare sp-mod?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Questa connessione ha inviato oggi {0:N0} richieste a sp-mod. L'app si limita a {1:N0} al giorno per non sovraccaricare il sito.</value>
+    <value>Questa connessione ha inviato {0:N0} richieste a sp-mod nelle ultime 24 ore. L'app si limita a {1:N0} per non sovraccaricare il sito.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} di queste arrivano da altri PC della tua rete.</value>
@@ -13790,7 +13787,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Richieste a sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>L'app si limita a {0:N0} al giorno per non sovraccaricare il sito.</value>
+    <value>L'app si limita a {0:N0} in 24 ore per non sovraccaricare il sito.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Aggiungi gli altri PC di questa rete</value>
@@ -13802,7 +13799,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Nessun altro PC rilevato finora.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copie dell'app rilevate su questa rete: {0}. Le loro richieste oggi: {1:N0}.</value>
+    <value>Copie dell'app rilevate su questa rete: {0}. Le loro richieste in 24 ore: {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>L'app non è riuscita ad aprire la porta UDP {0}, quindi gli altri PC non vengono contati.</value>

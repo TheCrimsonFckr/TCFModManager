@@ -60,7 +60,7 @@ public class CatalogReadRateLimitTests
         Assert.Equal(2, spMod.Clock.Waits.Count);
     }
 
-    // sp-mod's API docs: 40 requests in 10 seconds, 200 in 60. The rest is for everything else the app asks.
+    // sp-mod allows 100 in 60 seconds. The rest is for everything else on the connection.
     [Theory]
     [InlineData("mods")]
     [InlineData("addons")]
@@ -72,7 +72,7 @@ public class CatalogReadRateLimitTests
 
         int MostIn(double seconds) => spMod.AskedAt.Max(from => spMod.AskedAt.Count(at => at >= from && at < from.AddSeconds(seconds)));
         Assert.InRange(MostIn(10), 1, 28);
-        Assert.InRange(MostIn(60), 1, 160);
+        Assert.InRange(MostIn(60), 1, SpModMinute.Waits);
     }
 
     [Fact]

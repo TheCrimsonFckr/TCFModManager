@@ -3,10 +3,9 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.Core.SpModApi;
 
 //
-// Waits out a short 429 and asks again. sp-mod allows 40 requests in 10 seconds and 200 in a minute
-// per address, shared with everything else the app does. Cloudflare, in front of it, blocks a
-// connection for an hour after a burst (OPEN-102): a wait that long is not waited out, and the caller
-// says when it ends.
+// Waits out a short 429 and asks again. sp-mod blocks a connection for an hour once it passes 100
+// requests in a minute (OPEN-107): a wait that long is not waited out, and the caller says when it
+// ends. SpModMinute is what keeps the app under it.
 //
 public static class SpModRateLimit
 {

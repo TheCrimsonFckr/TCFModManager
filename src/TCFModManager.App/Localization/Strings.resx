@@ -198,11 +198,11 @@
     <comment>Button label - re-fetches the mod catalog from sp-mod.com.</comment>
   </data>
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
-    <value>Gets what's new on sp-mod. An update can take 15 minutes or more to show here after it's on the site.</value>
+    <value>Gets what's new on sp-mod. An update can take up to 2 hours to show here after it's on the site.</value>
     <comment>Tooltip on Refresh cache.</comment>
   </data>
   <data name="Browse_NewestUpdateFormat" xml:space="preserve">
-    <value>The newest update in sp-mod's list is from {0}. Newer ones can take 15 minutes or more to show.</value>
+    <value>The newest update in sp-mod's list is from {0}. Newer ones can take up to 2 hours to show.</value>
     <comment>Browse's status line after Refresh cache, following the number of mods found. sp-mod hands out a saved copy of its list for a while. {0} is a time today (21:31), or a date and time.</comment>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
@@ -1274,7 +1274,7 @@ A mod list records which mods to install and enable. Applying one downloads what
     <value>Couldn't check for updates</value>
   </data>
   <data name="AppUpdate_NewestInList" xml:space="preserve">
-    <value>This is the newest version in sp-mod's list. A new release can take 15 minutes or more to show.</value>
+    <value>This is the newest version in sp-mod's list. A new release can take up to 2 hours to show.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>HOW TO READ THE VERSION NUMBER</value>
@@ -6235,9 +6235,6 @@ The details are in the log:
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Check every</value>
     <comment>Heading above the dropdown of how often to check: 30 minutes, 1 hour and so on.</comment>
-  </data>
-  <data name="Options_UpdateInterval30Minutes" xml:space="preserve">
-    <value>30 minutes</value>
   </data>
   <data name="Options_UpdateInterval1Hour" xml:space="preserve">
     <value>1 hour</value>
@@ -14366,15 +14363,15 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>The daily limit on requests to sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>The number at the top of the window is how many requests the app has sent sp-mod today. The app keeps to {0} a day, to go easy on the site. The count starts again at {1}.</value>
-    <comment>{0} is a number of requests, {1} a time of day. Both are filled in by the app and shown in bold.</comment>
+    <value>The number at the top of the window is how many requests the app has sent sp-mod in the last 24 hours. The app keeps to {0}, to go easy on the site. Requests older than 24 hours drop out of the count.</value>
+    <comment>{0} is a number of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>At {0} it turns amber, and the app stops its automatic checks. Browse, installs and updates still work.</value>
     <comment>{0} is a number of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
-    <value>At {0} it turns red, and the app asks before sending more. At {1} it sends nothing until the count starts again. The mods you have keep working.</value>
+    <value>At {0} it turns red, and the app asks before sending more. At {1} it sends nothing until the count drops. The mods you have keep working.</value>
     <comment>{0} and {1} are numbers of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
@@ -15341,8 +15338,8 @@ Click to show them.</value>
     <value>New: A daily limit on requests to sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>This is how many requests the app has sent sp-mod today, out of the {0:N0} a day it allows itself, to go easy on the site. The count starts again at {1}.</value>
-    <comment>{0} is the daily limit, {1} a time of day.</comment>
+    <value>This is how many requests the app has sent sp-mod in the last 24 hours, out of the {0:N0} it allows itself, to go easy on the site.</value>
+    <comment>{0} is the limit for 24 hours.</comment>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>What happens as it goes up</value>
@@ -16763,12 +16760,12 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: sp-mod answers 403 to everything from this connection. {0} is a clock time.</comment>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requests went to sp-mod from this connection today. The app keeps to {2:N0} a day, so it sends no more until {1}.</value>
-    <comment>OPEN-102 S5: the app's own stop. {0} is today's requests, {1} a clock time, {2} is 2,000.</comment>
+    <value>{0:N0} requests went to sp-mod from this connection in 24 hours. The app keeps to {2:N0}, so it sends no more until {1}.</value>
+    <comment>OPEN-102 S5: the app's own stop. {0} is the requests in 24 hours, {1} a clock time, {2} is 2,000.</comment>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection today.</value>
-    <comment>OPEN-102 S5: only the app's own checks have stopped. {0} is today's requests, {1} a clock time.</comment>
+    <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection in 24 hours.</value>
+    <comment>OPEN-102 S5: only the app's own checks have stopped. {0} is the requests in 24 hours, {1} a clock time.</comment>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
     <value>Nothing was sent to sp-mod, to stay under the app's daily limit.</value>
@@ -16785,9 +16782,9 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   <data name="Usage_ToolTip" xml:space="preserve">
     <value>Requests to sp-mod today. Click to see how it works.</value>
   </data>
-  <data name="Usage_StartsAgainFormat" xml:space="preserve">
-    <value>The count starts again at {0}.</value>
-    <comment>{0} is a time of day.</comment>
+  <data name="Usage_DropsOut" xml:space="preserve">
+    <value>Requests older than 24 hours drop out of the count.</value>
+    <comment>OPEN-107: on Options and in the question at 1,200 requests.</comment>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>How it works</value>
@@ -16797,8 +16794,8 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: title of the question at 1,200 requests in a day.</comment>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>This connection has sent sp-mod {0:N0} requests today. The app keeps to {1:N0} a day, to go easy on the site.</value>
-    <comment>OPEN-102 S5: {0} is today's requests, {1} is 2,000.</comment>
+    <value>This connection has sent sp-mod {0:N0} requests in the last 24 hours. The app keeps to {1:N0}, to go easy on the site.</value>
+    <comment>OPEN-102 S5: {0} is the requests in 24 hours, {1} is 2,000.</comment>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} of them came from other PCs on your network.</value>
@@ -16817,7 +16814,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: Options, title of the card with the count of requests.</comment>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>The app keeps to {0:N0} a day, to go easy on the site.</value>
+    <value>The app keeps to {0:N0} in 24 hours, to go easy on the site.</value>
     <comment>OPEN-102 S5: {0} is 2,000.</comment>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
@@ -16833,8 +16830,8 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: no other copy has been heard on the network.</comment>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copies of the app heard on this network: {0}. Their requests today: {1:N0}.</value>
-    <comment>OPEN-102 S5: {0} copies of the app on the network, {1} their requests today.</comment>
+    <value>Copies of the app heard on this network: {0}. Their requests in 24 hours: {1:N0}.</value>
+    <comment>OPEN-102 S5: {0} copies of the app on the network, {1} their requests in 24 hours.</comment>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>The app couldn't open UDP port {0}, so other PCs aren't counted.</value>

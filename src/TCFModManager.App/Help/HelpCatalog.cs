@@ -884,7 +884,7 @@ internal static class HelpCatalog
             // OPEN-102.
             Topic(SpModRequestsTopicId, () => Strings.Help_Options_Requests_Title,
                 Step(() => Strings.Help_Options_Requests_Step1,
-                    () => SpModBudget.Stops.ToString("N0"), () => SpModUsageViewModel.StartsAgain),
+                    () => SpModBudget.Stops.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step2, () => SpModBudget.AutomaticStops.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step3,
                     () => SpModBudget.AsksFrom.ToString("N0"), () => SpModBudget.Stops.ToString("N0")),

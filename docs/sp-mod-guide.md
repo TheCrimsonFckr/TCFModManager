@@ -30,7 +30,14 @@ The released build is entirely self-contained - nothing else to install.
 This is **not** a mod. Don't extract it into `BepInEx\plugins` or `user\mods`. It's a standalone application that manages that folder for you. Anywhere on disk works, really - it just needs to be told where SPT lives. Keep it out of `Program Files`, where Windows won't let it update itself.
 
 #### On Linux
-Run it under Wine or Proton in the **same prefix as your SPT game** - in its own prefix it can't see the game or server running. Point Options at the install as the prefix sees it (`Z:\home\you\...` or the prefix's `C:\...`). Update notifications and the tray are hidden there. Tested on Wine 10 and 11; **Proton hasn't been tested yet** - please report how it goes. Coming from a version before 1.28.0 under Wine? Extract the new one over it by hand once. Setup steps are on the wiki's [Linux page](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Linux).
+Run it under Wine or Proton in the **same prefix as your SPT game** - in its own prefix it can't see the game or server running. Point Options at the install as the prefix sees it (`Z:\home\you\...` or the prefix's `C:\...`). Update notifications and the tray are hidden there. For SPT 4.1 and 5.0 that prefix also needs the Windows x64 **.NET 10 Desktop Runtime**, which SPT's launcher uses.
+
+SPT's Windows server can't run under Wine or Proton, so the app plays on SPT's Linux server: press **Create desktop shortcut** in **Options > Starting SPT** and play from that, or start `SPT.Server.desktop` yourself before pressing **Quick play**.
+
+Tested on Wine 10, Wine 11 and GE-Proton 11 with umu, though not with the real game under Proton - please report how it goes. Setup steps are on the wiki's [Linux page](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Linux).
+
+#### Updating from v1.31.1-beta or older
+Go through **v1.37.1-beta** first, or your installed mods, lists, groups and notes won't carry over. From v2.1.0 the app asks for this when it opens: press **Get v1.37.1-beta**, then update again from there. Under Wine with a version before 1.28.0, extract v1.37.1-beta over it by hand, because the built-in update can't run there.
 
 #### If the SPT version doesn't detect
 The version is read from the server executable - `SPT.Server.exe`, or the older `Aki.Server.exe` - at the install root or under `SPT\` / `SPT_Runtime\`. Point Options at the install root, the folder with `EscapeFromTarkov.exe` in it, not at the server folder or any other subfolder. If you do pick `SPT\` or `SPT_Runtime\` itself, the app moves the setting up to the folder above it.
@@ -43,9 +50,11 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 - **Follow mods** you're waiting on - a notification when one gets a release for your SPT, and a star on its card
 - Paste a sp-mod link into search to go straight to that mod
 - **Sign in to sp-mod** from the app so your downloads count, and endorse or react to mods from their cards
-- **Addons** listed under their mod, checked against the version you actually have
+- **Addons** on their own cards and listed under their mod, checked against the version you actually have, with a filter for addons only
+- **Editions** - a mod whose download holds more than one asks which to install, and updates keep your choice
 - **Author pages** - every mod by an author, and follow them to hear about their new releases
-- Mod descriptions and changelogs shown as sp-mod shows them - tabs, tables and GIFs
+- Mod descriptions and changelogs laid out as on sp-mod, with their tabs and tables - pictures hosted on sp-mod itself only show on the site
+- **Easy on sp-mod** - the app keeps to 2,000 requests a day, with the count in the title bar
 
 **Keeping track**
 
@@ -62,7 +71,8 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 **Mod lists**
 
 - Save the set you run, switch between sets, and send one to a friend
-- Import a public sp-mod Mod List from its link
+- **Playlists** - give each profile its own mod list, and Play offers to apply it first
+- Import an sp-mod Mod List from its link, or a hidden one from its share link
 - **Pin** the mods you always want on, so no list you apply sets them aside
 - Preview exactly what applying a list will do before anything moves
 - **Where each mod goes** - server, client or headless, so a served list gives each machine only what it needs
@@ -78,16 +88,16 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 - **Find the mod causing it** - a crash bar when the server or game crashes, and a search that turns mods off in halves to find the one at fault
 - **Web interface pages** for server mods that have one
 - **Stop the server when the game closes**, after a countdown you choose
-- **Configs** - edit client, server and BepInEx settings in the app, with your settings kept when a mod updates
+- **Configs** - edit client, server and BepInEx settings in the app, as a form or as text, with your settings kept when a mod updates
 - **Server Map** (optional) - share your server with your players from the app, or see what a server runs and get on the same list before you join
 
 **Safety**
 
 - An install that is interrupted is never left half-done - the app shows it as partly installed so a reinstall puts it right
-- Your SPT profiles are backed up before any install, update, remove, disable or list apply, and can be put back from Options
+- Each SPT profile is backed up before any install, update, remove, disable or list apply, and can be restored from the Profile page or Options
 - Warned before installing a version sp-mod marks as not working with Fika, and before removing a mod that may have changed your profile
 - SPT's own files are never overwritten or removed
-- Profiles checked before mods go, and cleaned of their items if you want
+- Profiles checked before mods go, and cleaned of their items if you want - what comes out is kept, and offered back when the mod returns (SPT 4.0 to 4.1.6; newer SPT does this itself)
 
 **And**
 
@@ -99,18 +109,19 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 - **Size of text and icons** from 100% to 200%
 - **Back and Forward**, keyboard shortcuts, copy any text, and hide sidebar items you don't use
 - **Report a problem** - builds a bug report with your versions and the log, personal details taken out, ready for the Issues tab
+- Works with SPT 5.0 as well as 4.0 and 4.1
 - Runs on **Linux** under Wine or Proton
 - English, Deutsch, Français, Italiano and Русский
 - **Self Updating** - Once it's set up, the app keeps itself up to date from this page. On launch it checks for a newer release and shows a banner and a badge on **App update** in the sidebar; you're asked to open this page before anything is downloaded. Your settings, install history and kept configs survive an update.
 
 ## Planning
 
-- Addons as their own cards on Browse, showing only addons on Browse or Installed, and endorsing and reacting to addons from the app
-- Mods whose download holds more than one edition (LiveRaid's Single and Online) - pick the edition once and the app remembers it (in progress)
+- Dragging a zip you downloaded from sp-mod into the app to install it
+- Keeping the downloaded file after an install
 - History of every change to your mods, and putting them back as they were at any point
 - Moving to a new SPT install - bring your mods, at versions that fit, and their settings across
 - Copies of your character from a friend's Fika server, kept on your PC
-- Proton - confirming it on a real Proton / Steam Deck setup. Linux under Wine shipped in 1.28.0; Proton testers welcome
+- Proton - confirming it with the real game and on a Steam Deck; testers welcome
 
 Ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues).
 The [Planning page](https://github.com/TheCrimsonFckr/TCFModManager/wiki/Planning) on the wiki has a full list of historical plans and changes. 

@@ -53,7 +53,7 @@
 ## Update notifications
 - **Checks only run while the app does.** Closing the window ends them unless the app is kept in the tray, and it doesn't start with Windows.
 - **A mod you installed by hand can be announced once too often.** With no install record, its version is read from what the mod declares, and a declared version that lags behind the real one reads as out of date. It's announced once at most, and confirming the version on the mod's card ends it.
-- **Checks are at least 30 minutes apart.** **Check now** is there when you want one sooner.
+- **Checks are at least an hour apart.** **Check now** is there when you want one sooner.
 
 ## Server map
 - **Client and server must be on the same SPT line**, which is SPT's rule rather than this app's.
@@ -66,5 +66,5 @@
 
 ## Scope
 - **One SPT install at a time.** The record of what's installed belongs to the app, not to the install it points at, so pointing Options at a second SPT folder will carry the first one's records across. Use a separate copy of the app per install.
-- **New listings can lag behind the site.** The app asks sp-mod what's new about every 20 minutes while you use it, and when you press Refresh cache, but sp-mod hands out saved copies of its list that can be 15 minutes old or more. Updates for the mods you have installed are asked for separately and can show sooner. The whole catalog is read again once a week, so a listing removed from sp-mod can stay on Browse for up to a week.
+- **New listings can lag behind the site.** The app asks sp-mod what's new about every 2 hours while you use it, and when you press Refresh cache, but sp-mod hands out saved copies of its list that can be up to 2 hours old. Updates for the mods you have installed are asked for separately and can show sooner. The whole catalog is read again once a week, so a listing removed from sp-mod can stay on Browse for up to a week.
 - **Most changes wait until SPT is closed.** T***** and the server lock the files being replaced, so an install waits for them, and removing or disabling asks first. An update the server doesn't read can go in while it runs - see [Downloads](Downloads#updating-while-the-server-runs).

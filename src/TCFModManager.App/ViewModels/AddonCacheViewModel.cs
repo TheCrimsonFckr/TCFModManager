@@ -157,7 +157,7 @@ public partial class AddonCacheViewModel : LocalizedViewModel
             }
 
             RaiseAddonsChanged();
-            _backgroundRead = RefreshInBackgroundAsync(ct);
+            if (CatalogSchedule.IsDue(_readAt, DateTimeOffset.UtcNow)) _backgroundRead = RefreshInBackgroundAsync(ct);
             return;
         }
 

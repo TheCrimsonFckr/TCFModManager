@@ -13,7 +13,7 @@ internal sealed class CatalogPages<T>(
 {
     public const int PageSize = 50; // sp-mod.com API's per_page max.
 
-    // From one page's start to the next: 25 in 10 seconds, where sp-mod allows 40 for the whole app.
+    // From one page's start to the next. SpModMinute holds a longer read back.
     private static readonly TimeSpan Spacing = TimeSpan.FromMilliseconds(400);
 
     // sp-mod filters by whole days: from the day before since to tomorrow.

@@ -164,7 +164,7 @@ public sealed class SpModApiClient : IDisposable
         var url = BuildUrl(path, query);
         try
         {
-            return await Traffic.TrackAsync(() => SendNowAsync(path, url, ct)).ConfigureAwait(false);
+            return await Traffic.TrackAsync(() => SendNowAsync(path, url, ct), ct).ConfigureAwait(false);
         }
         catch (SpModApiRateLimitedException ex) when (ex.NotSent)
         {
@@ -195,6 +195,7 @@ public sealed class SpModApiClient : IDisposable
             if (Traffic.Held is { Why: SpModHold.Refused }) return true;
 
             Count(PingPath);
+            Traffic.SentWithoutWaiting();
             var asked = SpModRequestLog.Api(PingPath);
             try
             {

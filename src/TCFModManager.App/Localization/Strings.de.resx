@@ -362,7 +362,7 @@
     <value>Die neue Version ist installiert, ließ sich aber nicht starten. Schließe die App und starte sie neu.</value>
   </data>
   <data name="AppUpdate_NewestInList" xml:space="preserve">
-    <value>Das ist die neueste Version in der Liste von sp-mod. Eine neue Version kann 15 Minuten oder länger brauchen, bis sie hier erscheint.</value>
+    <value>Das ist die neueste Version in der Liste von sp-mod. Eine neue Version kann bis zu 2 Stunden brauchen, bis sie hier erscheint.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>SO LIEST DU DIE VERSIONSNUMMER</value>
@@ -446,10 +446,10 @@
     <value>Cache neu laden</value>
   </data>
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
-    <value>Holt Neues von sp-mod. Ein Update kann nach der Veröffentlichung 15 Minuten oder länger brauchen, bis es hier erscheint.</value>
+    <value>Holt Neues von sp-mod. Ein Update kann nach der Veröffentlichung bis zu 2 Stunden brauchen, bis es hier erscheint.</value>
   </data>
   <data name="Browse_NewestUpdateFormat" xml:space="preserve">
-    <value>Das neueste Update in der Liste von sp-mod ist von {0}. Neuere können 15 Minuten oder länger brauchen, bis sie hier erscheinen.</value>
+    <value>Das neueste Update in der Liste von sp-mod ist von {0}. Neuere können bis zu 2 Stunden brauchen, bis sie hier erscheinen.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>sp-mod wird nach Neuem gefragt...</value>
@@ -4947,9 +4947,6 @@ Hast du sie hier erwartet? Prüfe die Adresse und ob die Liste im Konfigurations
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Prüfen alle</value>
-  </data>
-  <data name="Options_UpdateInterval30Minutes" xml:space="preserve">
-    <value>30 Minuten</value>
   </data>
   <data name="Options_UpdateInterval1Hour" xml:space="preserve">
     <value>1 Stunde</value>
@@ -11515,13 +11512,13 @@ Die Details stehen im Log:
     <value>Das Tageslimit für Anfragen an sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Die Zahl oben im Fenster zeigt, wie viele Anfragen die App heute an sp-mod gesendet hat. Die App beschränkt sich auf {0} am Tag, um die Seite zu schonen. Um {1} beginnt die Zählung neu.</value>
+    <value>Die Zahl oben im Fenster zeigt, wie viele Anfragen die App in den letzten 24 Stunden an sp-mod gesendet hat. Die App beschränkt sich auf {0}, um die Seite zu schonen. Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>Bei {0} wird sie gelb, und die App stoppt ihre automatischen Prüfungen. Durchsuchen, Installieren und Aktualisieren gehen weiter.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
-    <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zählung neu beginnt. Deine Mods funktionieren weiter.</value>
+    <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zahl wieder sinkt. Deine Mods funktionieren weiter.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>PCs an derselben Verbindung teilen sich das Limit. Weitere {3} bleiben als Reserve für PCs, die die App nicht sieht. Um alle mitzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
@@ -13469,7 +13466,7 @@ Klicken, um sie anzuzeigen.</value>
     <value>Neu: Ein Tageslimit für Anfragen an sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>So viele Anfragen hat die App heute an sp-mod gesendet, von {0:N0} am Tag, die sie sich erlaubt, um die Seite zu schonen. Um {1} beginnt die Zählung neu.</value>
+    <value>So viele Anfragen hat die App in den letzten 24 Stunden an sp-mod gesendet, von {0:N0}, die sie sich erlaubt, um die Seite zu schonen.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Was passiert, wenn die Zahl steigt</value>
@@ -13748,10 +13745,10 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>sp-mod lehnt jede Anfrage von deiner Verbindung ab. Die App versucht es um {0} erneut.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>Heute gingen {0:N0} Anfragen von dieser Verbindung an sp-mod. Die App beschränkt sich auf {2:N0} am Tag und sendet daher bis {1} keine mehr.</value>
+    <value>In 24 Stunden gingen {0:N0} Anfragen von dieser Verbindung an sp-mod. Die App beschränkt sich auf {2:N0} und sendet daher bis {1} keine mehr.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Automatische Prüfungen pausieren bis {1}: Heute gingen {0:N0} Anfragen von dieser Verbindung an sp-mod.</value>
+    <value>Automatische Prüfungen pausieren bis {1}: In 24 Stunden gingen {0:N0} Anfragen von dieser Verbindung an sp-mod.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
     <value>Es wurde nichts an sp-mod gesendet, um unter dem Tageslimit der App zu bleiben.</value>
@@ -13765,8 +13762,8 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Usage_ToolTip" xml:space="preserve">
     <value>Heutige Anfragen an sp-mod. Klicke, um zu sehen, wie es funktioniert.</value>
   </data>
-  <data name="Usage_StartsAgainFormat" xml:space="preserve">
-    <value>Um {0} beginnt die Zählung neu.</value>
+  <data name="Usage_DropsOut" xml:space="preserve">
+    <value>Anfragen, die älter als 24 Stunden sind, fallen aus der Zählung.</value>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>So funktioniert es</value>
@@ -13775,7 +13772,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Weiter bei sp-mod anfragen?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Diese Verbindung hat heute {0:N0} Anfragen an sp-mod gesendet. Die App beschränkt sich auf {1:N0} am Tag, um die Seite zu schonen.</value>
+    <value>Diese Verbindung hat in den letzten 24 Stunden {0:N0} Anfragen an sp-mod gesendet. Die App beschränkt sich auf {1:N0}, um die Seite zu schonen.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} davon kamen von anderen PCs in deinem Netzwerk.</value>
@@ -13790,7 +13787,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Anfragen an sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>Die App beschränkt sich auf {0:N0} am Tag, um die Seite zu schonen.</value>
+    <value>Die App beschränkt sich auf {0:N0} in 24 Stunden, um die Seite zu schonen.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Andere PCs in diesem Netzwerk mitzählen</value>
@@ -13802,7 +13799,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Noch von keinem anderen PC gehört.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>In diesem Netzwerk gefundene Kopien der App: {0}. Ihre Anfragen heute: {1:N0}.</value>
+    <value>In diesem Netzwerk gefundene Kopien der App: {0}. Ihre Anfragen in 24 Stunden: {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>Die App konnte UDP-Port {0} nicht öffnen, daher werden andere PCs nicht mitgezählt.</value>

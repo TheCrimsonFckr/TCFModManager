@@ -318,7 +318,7 @@ public class UpdateNotificationSettingsTests
     public void AHandEditedNumberIsNeverATightLoop()
     {
         Assert.Equal(TimeSpan.FromHours(1), ((UpdateCheckInterval)99).ToTimeSpan());
-        Assert.Equal(TimeSpan.FromMinutes(30), UpdateCheckInterval.ThirtyMinutes.ToTimeSpan());
+        Assert.Equal(TimeSpan.FromHours(1), UpdateCheckInterval.ThirtyMinutes.ToTimeSpan());
     }
 }
 

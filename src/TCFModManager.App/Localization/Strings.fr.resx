@@ -362,7 +362,7 @@
     <value>La nouvelle version est en place mais n'a pas démarré. Fermez l'application et relancez-la.</value>
   </data>
   <data name="AppUpdate_NewestInList" xml:space="preserve">
-    <value>C'est la version la plus récente de la liste de sp-mod. Une nouvelle version peut mettre 15 minutes ou plus à apparaître.</value>
+    <value>C'est la version la plus récente de la liste de sp-mod. Une nouvelle version peut mettre jusqu'à 2 heures à apparaître.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>Comment lire le numéro de version</value>
@@ -446,10 +446,10 @@
     <value>Actualiser le cache</value>
   </data>
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
-    <value>Récupère les nouveautés de sp-mod. Une mise à jour peut mettre 15 minutes ou plus à apparaître ici après sa publication.</value>
+    <value>Récupère les nouveautés de sp-mod. Une mise à jour peut mettre jusqu'à 2 heures à apparaître ici après sa publication.</value>
   </data>
   <data name="Browse_NewestUpdateFormat" xml:space="preserve">
-    <value>La mise à jour la plus récente de la liste de sp-mod date de {0}. Les suivantes peuvent mettre 15 minutes ou plus à apparaître.</value>
+    <value>La mise à jour la plus récente de la liste de sp-mod date de {0}. Les suivantes peuvent mettre jusqu'à 2 heures à apparaître.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>Recherche des nouveautés sur sp-mod...</value>
@@ -4947,9 +4947,6 @@ Vous l'attendiez ici ? Vérifiez l'adresse, et que la liste est bien arrivée da
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Vérifier toutes les</value>
-  </data>
-  <data name="Options_UpdateInterval30Minutes" xml:space="preserve">
-    <value>30 minutes</value>
   </data>
   <data name="Options_UpdateInterval1Hour" xml:space="preserve">
     <value>1 heure</value>
@@ -11515,13 +11512,13 @@ Les détails sont dans le journal :
     <value>La limite quotidienne de requêtes à sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Le nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod aujourd'hui. L'application se limite à {0} par jour pour ménager le site. Le compteur repart à zéro à {1}.</value>
+    <value>Le nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures. L'application se limite à {0} pour ménager le site. Les requêtes de plus de 24 heures sortent du compte.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>À {0}, il devient orange et l'application arrête ses vérifications automatiques. Parcourir, installer et mettre à jour fonctionnent toujours.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
-    <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien jusqu'à la remise à zéro. Vos mods continuent de fonctionner.</value>
+    <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien tant que le nombre n'a pas baissé. Vos mods continuent de fonctionner.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>Les PC sur la même connexion partagent la limite. {3} de plus restent en réserve pour les PC que l'application ne voit pas. Pour tous les compter, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
@@ -13469,7 +13466,7 @@ Cliquez pour les afficher.</value>
     <value>Nouveau : une limite quotidienne de requêtes à sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Voici combien de requêtes l'application a envoyées à sp-mod aujourd'hui, sur les {0:N0} par jour qu'elle s'autorise pour ménager le site. Le compteur repart à zéro à {1}.</value>
+    <value>Voici combien de requêtes l'application a envoyées à sp-mod au cours des dernières 24 heures, sur les {0:N0} qu'elle s'autorise pour ménager le site.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Ce qui se passe quand il monte</value>
@@ -13748,10 +13745,10 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>sp-mod refuse toutes les requêtes de votre connexion. L'application réessaiera à {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui. L'application se limite à {2:N0} par jour et n'en envoie donc plus jusqu'à {1}.</value>
+    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion en 24 heures. L'application se limite à {2:N0} et n'en envoie donc plus jusqu'à {1}.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Les vérifications automatiques sont arrêtées jusqu'à {1} : {0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui.</value>
+    <value>Les vérifications automatiques sont arrêtées jusqu'à {1} : {0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion en 24 heures.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
     <value>Rien n'a été envoyé à sp-mod, pour rester sous la limite quotidienne de l'application.</value>
@@ -13765,8 +13762,8 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Usage_ToolTip" xml:space="preserve">
     <value>Requêtes à sp-mod aujourd'hui. Cliquez pour savoir comment ça marche.</value>
   </data>
-  <data name="Usage_StartsAgainFormat" xml:space="preserve">
-    <value>Le compteur repart à zéro à {0}.</value>
+  <data name="Usage_DropsOut" xml:space="preserve">
+    <value>Les requêtes de plus de 24 heures sortent du compte.</value>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>Comment ça marche</value>
@@ -13775,7 +13772,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Continuer à interroger sp-mod ?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Cette connexion a envoyé {0:N0} requêtes à sp-mod aujourd'hui. L'application se limite à {1:N0} par jour pour ménager le site.</value>
+    <value>Cette connexion a envoyé {0:N0} requêtes à sp-mod au cours des dernières 24 heures. L'application se limite à {1:N0} pour ménager le site.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} d'entre elles viennent d'autres PC de votre réseau.</value>
@@ -13790,7 +13787,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Requêtes à sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>L'application se limite à {0:N0} par jour pour ménager le site.</value>
+    <value>L'application se limite à {0:N0} en 24 heures pour ménager le site.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Ajouter les autres PC de ce réseau</value>
@@ -13802,7 +13799,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Aucun autre PC détecté pour l'instant.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copies de l'application détectées sur ce réseau : {0}. Leurs requêtes aujourd'hui : {1:N0}.</value>
+    <value>Copies de l'application détectées sur ce réseau : {0}. Leurs requêtes en 24 heures : {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>L'application n'a pas pu ouvrir le port UDP {0} : les autres PC ne sont pas comptés.</value>

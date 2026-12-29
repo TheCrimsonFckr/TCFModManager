@@ -14,13 +14,13 @@
 - Update notifications, with the app kept running in the tray - *Completed*
 - Additional mod footprint monitoring to show data around their usage on your systems - *Planning/developing*
 - Never left half-installed - an install that is interrupted (the app closed or the PC lost power part way) is shown as partly installed the next time the app runs, so a reinstall puts it right - *Completed*
-- Profile backups - your SPT profiles are backed up before any install, update, remove, disable or list apply, and can be put back from Options - *Completed*
+- Profile backups - each SPT profile is backed up before any install, update, remove, disable or list apply, and can be restored from the Profile page or Options - *Completed*
 - Held-back updates - an update that would break another installed mod isn't offered, and the card says why - *Completed*
 - Fika warnings - asked before installing a version sp-mod marks as not working with Fika on a Fika install, and warned before removing a mod that may have changed your profile - *Completed*
 - Faster downloads - up to three at once while installs carry on one at a time, with retry and resume - *Completed*
 - A downloads bar along the bottom of the window while anything downloads or installs - *Completed*
 - SPT upgrade check - pick a newer SPT and see which of your mods are ready for it - *Completed*
-- Mod descriptions shown in full - tabs, tables and GIFs as sp-mod shows them - *Completed*
+- Mod descriptions shown in full - laid out as on sp-mod, except pictures hosted on sp-mod itself - *Completed*
 - Filter by when a mod was published or last updated, and search titles only or titles and teasers - *Completed*
 - Select several mods on Installed - Ctrl-click, Shift-click, Ctrl+A, in every view - and update, enable, disable or remove them together - *Completed*
 - An Update button on each card and List row - *Completed*
@@ -51,7 +51,7 @@
 - Ctrl+F, F5, and pasting or dropping a sp-mod link to open it - *Completed*
 - Animations on, off or following Windows - *Completed*
 - A warning for mods that need a mod that isn't installed or is switched off, before you launch - *Completed*
-- Let SPT clean a profile it won't load, from Diagnose logs and Play - *Completed*
+- Clean up a profile SPT won't load, from Diagnose logs and Play - *Completed*
 - Start the Fika headless along with the server - *Completed*
 - Profiles checked before mods go - which profile holds items from a mod you're about to remove or disable, and how many - *Completed*
 - Go back to the version before an update, and link a hand-installed mod to its sp-mod page - *Completed*
@@ -87,13 +87,24 @@
 - A startup window that says what it's loading, and a faster start using less memory - *Completed*
 - Updates that restart the server for you, and your own lists following your updates - *Completed*
 - Follow mods you're waiting on, and add mods to a list from the right-click menu - *Completed*
+- Server mods' JSON configs as a form - *Completed*
+- Mods whose download holds more than one edition (LiveRaid's Single and Online) - pick the edition once and the app remembers it - *Completed*
+- Addons as their own cards on Browse, showing only addons on Browse or Installed, and endorsing addons from the app - *Completed*
+- Backups for each profile, restored from the Profile page - *Completed*
+- Cleaned profiles keep what comes out, and offer it back when the mod returns - *Completed*
+- SPT 5.0 - *Completed*
+- Playlists - a mod list for each profile, applied before you play it - *Completed*
+- Share your server from the app, without the Server Map addon - *Completed*
+- Quick play on Linux, with SPT's Linux server - *Completed*
+- A daily limit on requests to sp-mod, and far fewer of them - *Completed*
+- Import hidden sp-mod lists from their share link - *Completed*
 
 ## Planned
 
-- Addons as their own cards on Browse, showing only addons on Browse or Installed, and endorsing and reacting to addons from the app - *Planned*
-- Mods whose download holds more than one edition (LiveRaid's Single and Online) - pick the edition once and the app remembers it - *In progress*
+- Dragging a zip you downloaded from sp-mod into the app to install it - *Planned*
+- Keeping the downloaded file after an install - *Planned*
 - History of every change to your mods, and putting them back as they were at any point - *Planned*
 - Moving to a new SPT install - bring your mods, at versions that fit, and their settings across - *Planned*
 - Copies of your character from a friend's Fika server, kept on your PC - *Planned*
-- Proton - confirming it on a real Proton / Steam Deck setup (Linux under Wine shipped in 1.28.0) - Proton testers welcome
+- Proton - confirming it with the real game and on a Steam Deck - testers welcome
 - More ideas are welcome on the [Issues tab](https://sp-mod.com/mod/2945/tcf-mod-manager#issues)

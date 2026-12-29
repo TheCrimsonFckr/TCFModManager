@@ -265,7 +265,6 @@ public partial class OptionsViewModel : LocalizedViewModel
 
     public IReadOnlyList<UpdateIntervalItem> UpdateIntervalOptions { get; } =
     [
-        new(nameof(Strings.Options_UpdateInterval30Minutes), UpdateCheckInterval.ThirtyMinutes),
         new(nameof(Strings.Options_UpdateInterval1Hour), UpdateCheckInterval.OneHour),
         new(nameof(Strings.Options_UpdateInterval3Hours), UpdateCheckInterval.ThreeHours),
         new(nameof(Strings.Options_UpdateInterval6Hours), UpdateCheckInterval.SixHours),
@@ -439,7 +438,7 @@ public partial class OptionsViewModel : LocalizedViewModel
         _keepRunningInTray = settings.UpdateNotifications.KeepRunningInTray;
         _selectedUpdateInterval =
             UpdateIntervalOptions.FirstOrDefault(o => o.Value == settings.UpdateNotifications.Interval)
-            ?? UpdateIntervalOptions[1];
+            ?? UpdateIntervalOptions[0];
 
         _selectedWindowStartup = WindowStartupOptions.FirstOrDefault(o => o.Value == settings.Window.StartupMode)
             ?? WindowStartupOptions[0];

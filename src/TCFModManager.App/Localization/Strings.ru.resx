@@ -362,7 +362,7 @@
     <value>Новая версия установлена, но не запустилась. Закройте приложение и запустите его снова.</value>
   </data>
   <data name="AppUpdate_NewestInList" xml:space="preserve">
-    <value>Это самая новая версия в списке sp-mod. Новая версия может появиться здесь через 15 минут или позже.</value>
+    <value>Это самая новая версия в списке sp-mod. Новая версия может появиться здесь в течение 2 часов.</value>
   </data>
   <data name="AppUpdate_VersionGuideHeader" xml:space="preserve">
     <value>КАК ЧИТАТЬ НОМЕР ВЕРСИИ</value>
@@ -452,10 +452,10 @@
     <value>Перезагрузить кэш</value>
   </data>
   <data name="Browse_RefreshCacheToolTip" xml:space="preserve">
-    <value>Загружает новое с sp-mod. После публикации на сайте обновление может появиться здесь через 15 минут или позже.</value>
+    <value>Загружает новое с sp-mod. После публикации на сайте обновление может появиться здесь в течение 2 часов.</value>
   </data>
   <data name="Browse_NewestUpdateFormat" xml:space="preserve">
-    <value>Самое новое обновление в списке sp-mod - от {0}. Более новые могут появиться через 15 минут или позже.</value>
+    <value>Самое новое обновление в списке sp-mod - от {0}. Более новые могут появиться в течение 2 часов.</value>
   </data>
   <data name="Browse_AskingSpMod" xml:space="preserve">
     <value>Запрашиваем новое у sp-mod...</value>
@@ -5148,9 +5148,6 @@
   </data>
   <data name="Options_UpdateIntervalHeader" xml:space="preserve">
     <value>Проверять каждые</value>
-  </data>
-  <data name="Options_UpdateInterval30Minutes" xml:space="preserve">
-    <value>30 минут</value>
   </data>
   <data name="Options_UpdateInterval1Hour" xml:space="preserve">
     <value>1 час</value>
@@ -11932,13 +11929,13 @@
     <value>Дневной лимит запросов к sp-mod</value>
   </data>
   <data name="Help_Options_Requests_Step1" xml:space="preserve">
-    <value>Число вверху окна показывает, сколько запросов приложение отправило в sp-mod сегодня. Приложение ограничивается {0} в день, чтобы не перегружать сайт. Счёт начнётся заново в {1}.</value>
+    <value>Число вверху окна показывает, сколько запросов приложение отправило в sp-mod за последние 24 часа. Приложение ограничивается {0}, чтобы не перегружать сайт. Запросы старше 24 часов выходят из счёта.</value>
   </data>
   <data name="Help_Options_Requests_Step2" xml:space="preserve">
     <value>На {0} оно становится жёлтым, и приложение останавливает автоматические проверки. Обзор, установка и обновления по-прежнему работают.</value>
   </data>
   <data name="Help_Options_Requests_Step3" xml:space="preserve">
-    <value>На {0} оно становится красным, и приложение спрашивает, прежде чем отправлять ещё. На {1} оно ничего не отправляет, пока счёт не начнётся заново. Ваши моды продолжают работать.</value>
+    <value>На {0} оно становится красным, и приложение спрашивает, прежде чем отправлять ещё. На {1} оно ничего не отправляет, пока число не уменьшится. Ваши моды продолжают работать.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
     <value>ПК на одном подключении делят лимит между собой. Ещё {3} остаются в запасе для ПК, которых приложение не видит. Чтобы учитывать все, включите {2} в разделе {0}, в группе {1}, на каждом ПК.</value>
@@ -14032,7 +14029,7 @@
     <value>Новое: дневной лимит запросов к sp-mod</value>
   </data>
   <data name="Tour_New210_Limit_BodyFormat" xml:space="preserve">
-    <value>Столько запросов приложение отправило в sp-mod сегодня - из {0:N0} в день, которые оно себе разрешает, чтобы не перегружать сайт. Счёт начнётся заново в {1}.</value>
+    <value>Столько запросов приложение отправило в sp-mod за последние 24 часа - из {0:N0}, которые оно себе разрешает, чтобы не перегружать сайт.</value>
   </data>
   <data name="Tour_New210_Stops_Title" xml:space="preserve">
     <value>Что происходит, когда число растёт</value>
@@ -14311,10 +14308,10 @@
     <value>sp-mod отклоняет все запросы с вашего подключения. Приложение попробует снова в {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>Сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}. Приложение ограничивается {2:N0} в день и больше не отправляет их до {1}.</value>
+    <value>За 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}. Приложение ограничивается {2:N0} и больше не отправляет их до {1}.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Автоматические проверки остановлены до {1}: сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}.</value>
+    <value>Автоматические проверки остановлены до {1}: за 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
     <value>В sp-mod ничего не отправлено, чтобы не превысить дневной лимит приложения.</value>
@@ -14328,8 +14325,8 @@
   <data name="Usage_ToolTip" xml:space="preserve">
     <value>Запросы к sp-mod за сегодня. Нажмите, чтобы узнать, как это работает.</value>
   </data>
-  <data name="Usage_StartsAgainFormat" xml:space="preserve">
-    <value>Счёт начнётся заново в {0}.</value>
+  <data name="Usage_DropsOut" xml:space="preserve">
+    <value>Запросы старше 24 часов выходят из счёта.</value>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>Как это работает</value>
@@ -14338,7 +14335,7 @@
     <value>Продолжить запросы к sp-mod?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}. Приложение ограничивается {1:N0} в день, чтобы не перегружать сайт.</value>
+    <value>За последние 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}. Приложение ограничивается {1:N0}, чтобы не перегружать сайт.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>Из них с других ПК вашей сети: {0:N0}.</value>
@@ -14353,7 +14350,7 @@
     <value>Запросы к sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>Приложение ограничивается {0:N0} в день, чтобы не перегружать сайт.</value>
+    <value>Приложение ограничивается {0:N0} за 24 часа, чтобы не перегружать сайт.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Учитывать другие ПК в этой сети</value>
@@ -14365,7 +14362,7 @@
     <value>Других ПК пока не обнаружено.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Копий приложения в этой сети: {0}. Их запросов сегодня: {1:N0}.</value>
+    <value>Копий приложения в этой сети: {0}. Их запросов за 24 часа: {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>Приложению не удалось открыть UDP-порт {0}, поэтому другие ПК не учитываются.</value>

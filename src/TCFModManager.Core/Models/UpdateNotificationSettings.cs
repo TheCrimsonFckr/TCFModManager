@@ -34,8 +34,8 @@ public sealed class UpdateNotificationSettings
 }
 
 //
-// The choices on the Options page (§5). Nothing below 30 minutes: mods aren't released that often,
-// and every check is a request to somebody else's server.
+// The choices on the Options page (§5). ThirtyMinutes was one until v2.1.1 (OPEN-107 Q4) and reads as
+// an hour: settings.json can still name it.
 //
 public enum UpdateCheckInterval
 {
@@ -51,7 +51,6 @@ public static class UpdateCheckIntervals
     // An unknown value - a hand-edited number - reads as the default rather than as a tight loop.
     public static TimeSpan ToTimeSpan(this UpdateCheckInterval interval) => interval switch
     {
-        UpdateCheckInterval.ThirtyMinutes => TimeSpan.FromMinutes(30),
         UpdateCheckInterval.ThreeHours => TimeSpan.FromHours(3),
         UpdateCheckInterval.SixHours => TimeSpan.FromHours(6),
         UpdateCheckInterval.TwelveHours => TimeSpan.FromHours(12),

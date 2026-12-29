@@ -136,7 +136,7 @@ public sealed class SpModBudgetTests : IDisposable
         var held = await Refused(() => SpModTraffic.AskAnywayAsync(() => spMod.Client.PingAsync()));
 
         Assert.Equal(SpModHold.DayLimit, held.Why);
-        Assert.Equal(new DateTimeOffset(2026, 12, 30, 0, 0, 0, TimeSpan.Zero), held.Until);
+        Assert.Equal(new DateTimeOffset(2026, 12, 30, 10, 0, 0, TimeSpan.Zero), held.Until);
         Assert.Equal((SpModHold.DayLimit, held.Until!.Value), spMod.Client.Traffic.Held);
         Assert.Empty(spMod.Asked);
 
@@ -234,31 +234,38 @@ public sealed class SpModBudgetTests : IDisposable
 
     // ---- the count ----
 
-    // On PCs set to GMT, two hours ahead and five behind.
-    [Theory]
-    [InlineData(0)]
-    [InlineData(2)]
-    [InlineData(-5)]
-    public void TheCountStartsAgainAtMidnightGmtWhereverThePcIs(int hoursFromGmt)
+    [Fact]
+    public void AnHourLeavesTheCountOnceAllOfItIsADayOld()
     {
-        var offset = TimeSpan.FromHours(hoursFromGmt);
-        var midnight = new DateTimeOffset(2026, 12, 30, 0, 0, 0, TimeSpan.Zero);
-        var clock = new SkippingClock { Now = midnight.AddHours(-24).ToOffset(offset) };
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 9, 30, 0, TimeSpan.Zero) };
         var usage = new SpModUsage(clock: clock);
         usage.Sent();
 
-        clock.Now = midnight.AddSeconds(-1).ToOffset(offset);
-        usage.Sent();
-        Assert.Equal((2, midnight), (usage.Total, usage.StartsAgainAt));
-
-        clock.Now = midnight.ToOffset(offset);
-        Assert.Equal((0, midnight.AddDays(1)), (usage.Total, usage.StartsAgainAt));
+        clock.Now = new(2026, 12, 30, 0, 0, 0, TimeSpan.Zero);
+        Assert.Equal(1, usage.Total);
+        clock.Now = new(2026, 12, 30, 9, 59, 59, TimeSpan.Zero);
+        Assert.Equal(1, usage.Total);
+        clock.Now = new(2026, 12, 30, 10, 0, 0, TimeSpan.Zero);
+        Assert.Equal(0, usage.Total);
     }
 
     [Fact]
-    public void WhatWasSavedOrSaidYesterdayIsNotCounted()
+    public void ItDropsBelowALimitWhenEnoughHoursHaveLeft()
     {
-        var clock = new SkippingClock { Now = new(2026, 12, 29, 23, 59, 0, TimeSpan.Zero) };
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 9, 30, 0, TimeSpan.Zero) };
+        var usage = new SpModUsage(clock: clock);
+        for (var hour = 0; hour < 3; hour++, clock.Now += TimeSpan.FromHours(1))
+            for (var i = 0; i < 10; i++) usage.Sent();
+
+        Assert.Equal(new(2026, 12, 30, 10, 0, 0, TimeSpan.Zero), usage.DropsBelow(21));
+        Assert.Equal(new(2026, 12, 30, 11, 0, 0, TimeSpan.Zero), usage.DropsBelow(20));
+        Assert.Equal(clock.Now, usage.DropsBelow(31));
+    }
+
+    [Fact]
+    public void WhatWasSavedOrSaidADayAgoIsNotCounted()
+    {
+        var clock = new SkippingClock { Now = new(2026, 12, 28, 23, 59, 0, TimeSpan.Zero) };
         var there = new SpModUsage(clock: clock);
         there.Sent();
         var yesterday = there.ToMessage();
@@ -268,7 +275,7 @@ public sealed class SpModBudgetTests : IDisposable
         here.Save();
         Assert.Equal(2, here.Total);
 
-        clock.Now += TimeSpan.FromMinutes(1);
+        clock.Now += TimeSpan.FromHours(24) + TimeSpan.FromMinutes(1);
         var again = new SpModUsage(_folder.FullName, "here", clock) { CountsNetwork = true };
         again.Heard(Encoding.UTF8.GetBytes(yesterday));
 
@@ -382,15 +389,16 @@ public sealed class SpModBudgetTests : IDisposable
     [Fact]
     public void ADaysMessageFitsInOnePacket()
     {
-        var clock = new SkippingClock { Now = new(2026, 12, 29, 0, 30, 0, TimeSpan.Zero) };
+        var clock = new SkippingClock();
+        var start = clock.Now;
         var usage = new SpModUsage(clock: clock);
-        for (var hour = 0; hour < 24; hour++)
+        for (var hour = 0; hour < 26; hour++)
         {
-            clock.Now = new(2026, 12, 29, hour, 30, 0, TimeSpan.Zero);
+            clock.Now = start.AddHours(hour);
             for (var i = 0; i < 100; i++) usage.Sent();
         }
 
-        Assert.Equal(2400, usage.Total);
+        Assert.Equal(2500, usage.Total);
         Assert.InRange(Encoding.UTF8.GetByteCount(usage.ToMessage()), 1, 1400);
     }
 
