@@ -14331,6 +14331,31 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>hide pages, sidebar, menu, remove page, declutter, back, forward, quick play</value>
     <comment>Hidden search words for this how-to: other words people type when they mean it, comma separated. Never shown. Use the words speakers of your language would actually type - they needn't translate the English ones.</comment>
   </data>
+  <data name="Help_Options_Requests_Title" xml:space="preserve">
+    <value>The daily limit on requests to sp-mod</value>
+  </data>
+  <data name="Help_Options_Requests_Step1" xml:space="preserve">
+    <value>The number at the top of the window is how many requests the app has sent sp-mod today. The app keeps to {0} a day, to go easy on the site. The count starts again at {1}.</value>
+    <comment>{0} is a number of requests, {1} a time of day. Both are filled in by the app and shown in bold.</comment>
+  </data>
+  <data name="Help_Options_Requests_Step2" xml:space="preserve">
+    <value>At {0} it turns amber, and the app stops its automatic checks. Browse, installs and updates still work.</value>
+    <comment>{0} is a number of requests, filled in by the app and shown in bold.</comment>
+  </data>
+  <data name="Help_Options_Requests_Step3" xml:space="preserve">
+    <value>At {0} it turns red, and the app asks before sending more. At {1} it sends nothing until the count starts again. The mods you have keep working.</value>
+    <comment>{0} and {1} are numbers of requests, filled in by the app and shown in bold.</comment>
+  </data>
+  <data name="Help_Options_Requests_Step4" xml:space="preserve">
+    <value>PCs on the same connection share the limit. To add them up, turn on {2} in {0}, under {1}, on each PC.</value>
+    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
+  <data name="Help_Options_Requests_Note" xml:space="preserve">
+    <value>The PCs only tell each other how many requests they've sent. Windows may ask you to let the app through its firewall.</value>
+  </data>
+  <data name="Help_Options_Requests_Keywords" xml:space="preserve">
+    <value>requests, daily limit, 2500, counter, number at the top, title bar, api, too many requests, blocked, network, firewall</value>
+  </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Save, share and apply sets of mods.</value>
     <comment>OPEN-72: Options, Pages - under the Mod lists switch.</comment>
@@ -16722,17 +16747,19 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>Held-back updates and dependencies will be checked after {0}, to stay under the app's daily limit of requests to sp-mod.</value>
     <comment>OPEN-102 S5: the Installed page's note while the app's own daily limit holds its checks back. {0} is a clock time.</comment>
   </data>
-  <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} of the {1:N0} requests to sp-mod the app allows itself in a day. The count starts again at {2}.</value>
-    <comment>OPEN-102 S5: tooltip of the count in the title bar. {0} used, {1} is 2,500, {2} is midnight GMT as a local clock time.</comment>
-  </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>This PC: {0:N0}. Other PCs on this network: {1:N0}.</value>
     <comment>OPEN-102 S5: {0} requests from this PC, {1} from other PCs on the network.</comment>
   </data>
-  <data name="Usage_LimitsFormat" xml:space="preserve">
-    <value>Automatic checks stop at {0:N0}. The app asks you before going past {1:N0}, and stops at {2:N0}.</value>
-    <comment>OPEN-102 S5: the app's own limits, 750, 1,200 and 2,000.</comment>
+  <data name="Usage_ToolTip" xml:space="preserve">
+    <value>Requests to sp-mod today. Click to see how it works.</value>
+  </data>
+  <data name="Usage_StartsAgainFormat" xml:space="preserve">
+    <value>The count starts again at {0}.</value>
+    <comment>{0} is a time of day.</comment>
+  </data>
+  <data name="Usage_HowItWorks" xml:space="preserve">
+    <value>How it works</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Carry on asking sp-mod?</value>
@@ -16763,7 +16790,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: Options, title of the card with the count of requests.</comment>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>The app keeps to {0:N0} requests a day from one connection, to go easy on the site. It counts them and stops before that.</value>
+    <value>The app keeps to {0:N0} a day, to go easy on the site.</value>
     <comment>OPEN-102 S5: {0} is 2,500.</comment>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
@@ -16771,7 +16798,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: Options, switch.</comment>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>The app on each PC tells the others how many requests it has sent, and nothing else. Turn it on on every PC. Windows may ask you to let the app through its firewall.</value>
+    <value>The PCs only share how many requests they've sent. Turn it on on each of them.</value>
     <comment>OPEN-102 S5: under Options_UsageNetworkTitle.</comment>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">

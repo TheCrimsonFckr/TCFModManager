@@ -78,18 +78,13 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     public bool IsVeryHigh => Sent >= SpModBudget.AsksFrom;
 
-    public string UsedLine => Text(Strings.Usage_UsedFormat, Sent, SpModBudget.Ceiling, StartsAgain);
+    public string StartsAgainLine => Text(Strings.Usage_StartsAgainFormat, StartsAgain);
 
-    private static string StartsAgain => ApiProblems.Clock(Usage.StartsAgainAt);
+    public static string StartsAgain => ApiProblems.Clock(Usage.StartsAgainAt);
 
     public string? SplitLine => AddsNetwork && Usage.NetworkCopies > 0
         ? Text(Strings.Usage_SplitFormat, Usage.ThisPc, Usage.Network)
         : null;
-
-    public string LimitsLine =>
-        Text(Strings.Usage_LimitsFormat, SpModBudget.AutomaticStops, SpModBudget.AsksFrom, SpModBudget.Stops);
-
-    public string ToolTip => string.Join(Environment.NewLine, new[] { UsedLine, SplitLine, LimitsLine }.OfType<string>());
 
     public string OptionsHint => Text(Strings.Options_UsageHintFormat, SpModBudget.Ceiling);
 

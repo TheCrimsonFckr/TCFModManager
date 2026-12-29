@@ -11484,6 +11484,27 @@ I dettagli sono nel log:
   <data name="Help_Options_Sidebar_Keywords" xml:space="preserve">
     <value>nascondere pagine, barra laterale, menu, riordinare, indietro, avanti, gioco rapido</value>
   </data>
+  <data name="Help_Options_Requests_Title" xml:space="preserve">
+    <value>Il limite giornaliero di richieste a sp-mod</value>
+  </data>
+  <data name="Help_Options_Requests_Step1" xml:space="preserve">
+    <value>Il numero in cima alla finestra indica quante richieste l'app ha inviato oggi a sp-mod. L'app si limita a {0} al giorno per non sovraccaricare il sito. Il conteggio riparte alle {1}.</value>
+  </data>
+  <data name="Help_Options_Requests_Step2" xml:space="preserve">
+    <value>A {0} diventa giallo e l'app ferma i controlli automatici. Sfogliare, installare e aggiornare funzionano ancora.</value>
+  </data>
+  <data name="Help_Options_Requests_Step3" xml:space="preserve">
+    <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il conteggio non riparte. I mod che hai continuano a funzionare.</value>
+  </data>
+  <data name="Help_Options_Requests_Step4" xml:space="preserve">
+    <value>I PC sulla stessa connessione condividono il limite. Per sommarli, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
+  </data>
+  <data name="Help_Options_Requests_Note" xml:space="preserve">
+    <value>I PC si comunicano solo quante richieste hanno inviato. Windows potrebbe chiederti di consentire l'app nel firewall.</value>
+  </data>
+  <data name="Help_Options_Requests_Keywords" xml:space="preserve">
+    <value>richieste, limite giornaliero, 2500, contatore, numero in alto, barra del titolo, API, troppe richieste, bloccato, rete, firewall</value>
+  </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Salva, condividi e applica set di mod.</value>
   </data>
@@ -13711,14 +13732,17 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
     <value>Gli aggiornamenti trattenuti e le dipendenze verranno verificati dopo le {0}, per restare sotto il limite giornaliero di richieste a sp-mod dell'app.</value>
   </data>
-  <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} delle {1:N0} richieste a sp-mod che l'app si concede al giorno. Il conteggio riparte alle {2}.</value>
-  </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Questo PC: {0:N0}. Altri PC su questa rete: {1:N0}.</value>
   </data>
-  <data name="Usage_LimitsFormat" xml:space="preserve">
-    <value>I controlli automatici si fermano a {0:N0}. L'app ti chiede prima di superare {1:N0} e si ferma a {2:N0}.</value>
+  <data name="Usage_ToolTip" xml:space="preserve">
+    <value>Richieste a sp-mod di oggi. Fai clic per vedere come funziona.</value>
+  </data>
+  <data name="Usage_StartsAgainFormat" xml:space="preserve">
+    <value>Il conteggio riparte alle {0}.</value>
+  </data>
+  <data name="Usage_HowItWorks" xml:space="preserve">
+    <value>Come funziona</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Continuare a interrogare sp-mod?</value>
@@ -13742,13 +13766,13 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Richieste a sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>L'app si limita a {0:N0} richieste al giorno per connessione, per non sovraccaricare il sito. Le conta e si ferma prima.</value>
+    <value>L'app si limita a {0:N0} al giorno per non sovraccaricare il sito.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Aggiungi gli altri PC di questa rete</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>Su ogni PC l'app comunica alle altre quante richieste ha inviato, e nient'altro. Attivalo su ogni PC. Windows potrebbe chiederti di consentire l'app nel firewall.</value>
+    <value>I PC condividono solo il numero di richieste inviate. Attivalo su ognuno.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Nessun altro PC rilevato finora.</value>

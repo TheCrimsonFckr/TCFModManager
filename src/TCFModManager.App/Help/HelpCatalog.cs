@@ -1,7 +1,9 @@
 using TCFModManager.App.Localization;
 using TCFModManager.App.Services;
+using TCFModManager.App.ViewModels;
 using TCFModManager.App.Views;
 using TCFModManager.Core.Services;
+using TCFModManager.Core.SpModApi;
 using Wpf.Ui.Controls;
 
 namespace TCFModManager.App.Help;
@@ -858,7 +860,7 @@ internal static class HelpCatalog
                 .WithPage(typeof(AppUpdatePage)),
         ]),
 
-        new("options", () => Strings.Nav_Options, SymbolRegular.Settings24, typeof(OptionsPage),
+        new(OptionsSectionId, () => Strings.Nav_Options, SymbolRegular.Settings24, typeof(OptionsPage),
         [
             // OPEN-72.
             Topic("options.sidebar", () => Strings.Help_Options_Sidebar_Title,
@@ -878,6 +880,20 @@ internal static class HelpCatalog
                 .WithNote(() => Strings.Help_Options_SpModAccount_Note, () => Strings.SpModAccount_SignOut)
                 .WithKeywords(() => Strings.Help_Options_SpModAccount_Keywords)
                 .WithPage(typeof(OptionsPage)),
+
+            // OPEN-102.
+            Topic(SpModRequestsTopicId, () => Strings.Help_Options_Requests_Title,
+                Step(() => Strings.Help_Options_Requests_Step1,
+                    () => SpModBudget.Ceiling.ToString("N0"), () => SpModUsageViewModel.StartsAgain),
+                Step(() => Strings.Help_Options_Requests_Step2, () => SpModBudget.AutomaticStops.ToString("N0")),
+                Step(() => Strings.Help_Options_Requests_Step3,
+                    () => SpModBudget.AsksFrom.ToString("N0"), () => SpModBudget.Stops.ToString("N0")),
+                Step(() => Strings.Help_Options_Requests_Step4,
+                    () => Strings.Nav_Options, () => Strings.Options_UsageHeader, () => Strings.Options_UsageNetworkTitle))
+                .WithNote(() => Strings.Help_Options_Requests_Note)
+                .WithKeywords(() => Strings.Help_Options_Requests_Keywords)
+                .WithPage(typeof(OptionsPage))
+                .WithOpen(AppNavigation.ShowSpModUsage),
 
             Topic("options.language", () => Strings.Help_Options_Language_Title,
                 Step(() => Strings.Help_Options_Language_Step1,
@@ -988,6 +1004,10 @@ internal static class HelpCatalog
 
     public const string ProblemsSectionId = "problems";
 
+    public const string OptionsSectionId = "options";
+
+    public const string SpModRequestsTopicId = "options.requests";
+
     // The app's issues tab on sp-mod.com - where Report a problem goes.
     public static string IssuesUrl => SelfMod.ModPageUrl + "#issues";
 
@@ -1054,6 +1074,8 @@ internal sealed record HelpTopic(string Id, Func<string> Title, IReadOnlyList<He
     // The page Open takes the reader to, when it isn't the section's own. Null with PageSet means none.
     public Type? Page { get; private init; }
 
+    public Action? Open { get; private init; }
+
     public bool PageSet { get; private init; }
 
     public HelpTopic WithNote(Func<string> format, params Func<string>[] labels) =>
@@ -1062,6 +1084,9 @@ internal sealed record HelpTopic(string Id, Func<string> Title, IReadOnlyList<He
     public HelpTopic WithKeywords(Func<string> keywords) => this with { Keywords = keywords };
 
     public HelpTopic WithPage(Type? page) => this with { Page = page, PageSet = true };
+
+    // Where on that page the Open button goes, when it isn't the top.
+    public HelpTopic WithOpen(Action open) => this with { Open = open };
 }
 
 internal sealed record HelpStep(Func<string> Format, IReadOnlyList<Func<string>> Labels);

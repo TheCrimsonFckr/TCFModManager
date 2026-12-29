@@ -11484,6 +11484,27 @@ Les détails sont dans le journal :
   <data name="Help_Options_Sidebar_Keywords" xml:space="preserve">
     <value>masquer pages, barre latérale, menu, épurer, précédent, suivant, jeu rapide</value>
   </data>
+  <data name="Help_Options_Requests_Title" xml:space="preserve">
+    <value>La limite quotidienne de requêtes à sp-mod</value>
+  </data>
+  <data name="Help_Options_Requests_Step1" xml:space="preserve">
+    <value>Le nombre en haut de la fenêtre indique combien de requêtes l'application a envoyées à sp-mod aujourd'hui. L'application se limite à {0} par jour pour ménager le site. Le compteur repart à zéro à {1}.</value>
+  </data>
+  <data name="Help_Options_Requests_Step2" xml:space="preserve">
+    <value>À {0}, il devient orange et l'application arrête ses vérifications automatiques. Parcourir, installer et mettre à jour fonctionnent toujours.</value>
+  </data>
+  <data name="Help_Options_Requests_Step3" xml:space="preserve">
+    <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien jusqu'à la remise à zéro. Vos mods continuent de fonctionner.</value>
+  </data>
+  <data name="Help_Options_Requests_Step4" xml:space="preserve">
+    <value>Les PC sur la même connexion partagent la limite. Pour les additionner, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
+  </data>
+  <data name="Help_Options_Requests_Note" xml:space="preserve">
+    <value>Les PC s'indiquent seulement combien de requêtes ils ont envoyées. Windows peut vous demander d'autoriser l'application dans son pare-feu.</value>
+  </data>
+  <data name="Help_Options_Requests_Keywords" xml:space="preserve">
+    <value>requêtes, limite quotidienne, 2500, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
+  </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Enregistrer, partager et appliquer des ensembles de mods.</value>
   </data>
@@ -13711,14 +13732,17 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
     <value>Les mises à jour retenues et les dépendances seront vérifiées après {0}, pour rester sous la limite quotidienne de requêtes à sp-mod de l'application.</value>
   </data>
-  <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} des {1:N0} requêtes à sp-mod que l'application s'autorise par jour. Le compteur repart à zéro à {2}.</value>
-  </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Ce PC : {0:N0}. Autres PC sur ce réseau : {1:N0}.</value>
   </data>
-  <data name="Usage_LimitsFormat" xml:space="preserve">
-    <value>Les vérifications automatiques s'arrêtent à {0:N0}. L'application vous demande avant de dépasser {1:N0} et s'arrête à {2:N0}.</value>
+  <data name="Usage_ToolTip" xml:space="preserve">
+    <value>Requêtes à sp-mod aujourd'hui. Cliquez pour savoir comment ça marche.</value>
+  </data>
+  <data name="Usage_StartsAgainFormat" xml:space="preserve">
+    <value>Le compteur repart à zéro à {0}.</value>
+  </data>
+  <data name="Usage_HowItWorks" xml:space="preserve">
+    <value>Comment ça marche</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Continuer à interroger sp-mod ?</value>
@@ -13742,13 +13766,13 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Requêtes à sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>L'application se limite à {0:N0} requêtes par jour et par connexion pour ménager le site. Elle les compte et s'arrête avant.</value>
+    <value>L'application se limite à {0:N0} par jour pour ménager le site.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Ajouter les autres PC de ce réseau</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>Sur chaque PC, l'application indique aux autres combien de requêtes elle a envoyées, et rien d'autre. Activez-le sur chaque PC. Windows peut vous demander d'autoriser l'application dans son pare-feu.</value>
+    <value>Les PC ne partagent que leur nombre de requêtes. Activez-le sur chacun.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Aucun autre PC détecté pour l'instant.</value>

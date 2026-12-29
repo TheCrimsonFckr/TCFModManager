@@ -237,7 +237,8 @@ public partial class HelpTopicViewModel : LocalizedViewModel
     [RelayCommand]
     private void OpenPage()
     {
-        if (_page is not null) AppNavigation.Navigate(_page);
+        if (_topic.Open is { } open) open();
+        else if (_page is not null) AppNavigation.Navigate(_page);
     }
 
     public IReadOnlyList<HelpStepViewModel> Steps { get; }

@@ -335,7 +335,7 @@ public partial class MainWindow : FluentWindow
 
     private void RootTitleBar_HelpClicked(TitleBar sender, RoutedEventArgs e) => ShowHelp();
 
-    private void SpModUsageButton_Click(object sender, RoutedEventArgs e) => AppNavigation.ShowSpModUsage();
+    private void SpModUsageButton_Click(object sender, RoutedEventArgs e) => AppNavigation.ShowHelp(HelpCatalog.OptionsSectionId, HelpCatalog.SpModRequestsTopicId);
 
     private void DiscordButton_Click(object sender, RoutedEventArgs e) => MarkupActions.OpenInBrowser(SelfMod.DiscordUrl);
 

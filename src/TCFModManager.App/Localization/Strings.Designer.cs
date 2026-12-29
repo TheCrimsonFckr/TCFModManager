@@ -3906,6 +3906,13 @@ internal static class Strings
     internal static string Help_Options_Sidebar_Step2 => LocalizationService.Get("Help_Options_Sidebar_Step2");
     internal static string Help_Options_Sidebar_Note => LocalizationService.Get("Help_Options_Sidebar_Note");
     internal static string Help_Options_Sidebar_Keywords => LocalizationService.Get("Help_Options_Sidebar_Keywords");
+    internal static string Help_Options_Requests_Title => LocalizationService.Get("Help_Options_Requests_Title");
+    internal static string Help_Options_Requests_Step1 => LocalizationService.Get("Help_Options_Requests_Step1");
+    internal static string Help_Options_Requests_Step2 => LocalizationService.Get("Help_Options_Requests_Step2");
+    internal static string Help_Options_Requests_Step3 => LocalizationService.Get("Help_Options_Requests_Step3");
+    internal static string Help_Options_Requests_Step4 => LocalizationService.Get("Help_Options_Requests_Step4");
+    internal static string Help_Options_Requests_Note => LocalizationService.Get("Help_Options_Requests_Note");
+    internal static string Help_Options_Requests_Keywords => LocalizationService.Get("Help_Options_Requests_Keywords");
     internal static string Options_SidebarModListsHint => LocalizationService.Get("Options_SidebarModListsHint");
     internal static string Options_SidebarConfigsHint => LocalizationService.Get("Options_SidebarConfigsHint");
     internal static string Options_SidebarDependenciesHint => LocalizationService.Get("Options_SidebarDependenciesHint");
@@ -4544,9 +4551,10 @@ internal static class Strings
     internal static string Api_AutomaticLimitFormat => LocalizationService.Get("Api_AutomaticLimitFormat");
     internal static string Api_NotCarriedOn => LocalizationService.Get("Api_NotCarriedOn");
     internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
-    internal static string Usage_UsedFormat => LocalizationService.Get("Usage_UsedFormat");
     internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
-    internal static string Usage_LimitsFormat => LocalizationService.Get("Usage_LimitsFormat");
+    internal static string Usage_ToolTip => LocalizationService.Get("Usage_ToolTip");
+    internal static string Usage_StartsAgainFormat => LocalizationService.Get("Usage_StartsAgainFormat");
+    internal static string Usage_HowItWorks => LocalizationService.Get("Usage_HowItWorks");
     internal static string Usage_AskTitle => LocalizationService.Get("Usage_AskTitle");
     internal static string Usage_AskLeadFormat => LocalizationService.Get("Usage_AskLeadFormat");
     internal static string Usage_AskOthersFormat => LocalizationService.Get("Usage_AskOthersFormat");

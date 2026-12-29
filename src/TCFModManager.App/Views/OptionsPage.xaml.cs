@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
+using TCFModManager.App.Help;
 using TCFModManager.App.ViewModels;
 
 namespace TCFModManager.App.Views;
@@ -36,7 +37,7 @@ public partial class OptionsPage : Page
         };
     }
 
-    // Opened from the count in the title bar.
+    // Opened from Help's topic on the daily limit.
     private void ShowSpModUsageIfAsked()
     {
         if (!AppNavigation.TakeShowSpModUsage()) return;
@@ -60,6 +61,9 @@ public partial class OptionsPage : Page
 
     private void DataFiles_Click(object sender, RoutedEventArgs e) =>
         new DataFilesWindow { Owner = Window.GetWindow(this) }.Show();
+
+    private void SpModUsageHelp_Click(object sender, RoutedEventArgs e) =>
+        AppNavigation.ShowHelp(HelpCatalog.OptionsSectionId, HelpCatalog.SpModRequestsTopicId);
 
     private void Credits_Click(object sender, RoutedEventArgs e) => CreditsWindow.Open(Window.GetWindow(this));
 

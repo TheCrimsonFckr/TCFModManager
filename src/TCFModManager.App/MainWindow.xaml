@@ -76,8 +76,7 @@
                         Appearance="Transparent"
                         BorderThickness="0"
                         DataContext="{x:Static app:AppServices.SpModUsage}"
-                        ToolTip="{Binding ToolTip}"
-                        ToolTipService.ShowDuration="30000"
+                        ToolTip="{loc:Str Usage_ToolTip}"
                         Click="SpModUsageButton_Click">
                         <TextBlock FontSize="12" Text="{Binding Ticker}">
                             <TextBlock.Style>

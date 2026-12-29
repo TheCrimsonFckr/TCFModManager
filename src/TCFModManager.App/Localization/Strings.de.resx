@@ -11484,6 +11484,27 @@ Die Details stehen im Log:
   <data name="Help_Options_Sidebar_Keywords" xml:space="preserve">
     <value>Seiten ausblenden, Seitenleiste, Menü, aufräumen, Zurück, Vor, Schnellstart</value>
   </data>
+  <data name="Help_Options_Requests_Title" xml:space="preserve">
+    <value>Das Tageslimit für Anfragen an sp-mod</value>
+  </data>
+  <data name="Help_Options_Requests_Step1" xml:space="preserve">
+    <value>Die Zahl oben im Fenster zeigt, wie viele Anfragen die App heute an sp-mod gesendet hat. Die App beschränkt sich auf {0} am Tag, um die Seite zu schonen. Um {1} beginnt die Zählung neu.</value>
+  </data>
+  <data name="Help_Options_Requests_Step2" xml:space="preserve">
+    <value>Bei {0} wird sie gelb, und die App stoppt ihre automatischen Prüfungen. Durchsuchen, Installieren und Aktualisieren gehen weiter.</value>
+  </data>
+  <data name="Help_Options_Requests_Step3" xml:space="preserve">
+    <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zählung neu beginnt. Deine Mods funktionieren weiter.</value>
+  </data>
+  <data name="Help_Options_Requests_Step4" xml:space="preserve">
+    <value>PCs an derselben Verbindung teilen sich das Limit. Um sie zusammenzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
+  </data>
+  <data name="Help_Options_Requests_Note" xml:space="preserve">
+    <value>Die PCs teilen einander nur mit, wie viele Anfragen sie gesendet haben. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
+  </data>
+  <data name="Help_Options_Requests_Keywords" xml:space="preserve">
+    <value>Anfragen, Tageslimit, 2500, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
+  </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Mod-Sets speichern, teilen und anwenden.</value>
   </data>
@@ -13711,14 +13732,17 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
     <value>Zurückgehaltene Updates und Abhängigkeiten werden nach {0} geprüft, um unter dem Tageslimit der App für Anfragen an sp-mod zu bleiben.</value>
   </data>
-  <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} von {1:N0} Anfragen an sp-mod, die sich die App am Tag erlaubt. Um {2} beginnt die Zählung neu.</value>
-  </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Dieser PC: {0:N0}. Andere PCs in diesem Netzwerk: {1:N0}.</value>
   </data>
-  <data name="Usage_LimitsFormat" xml:space="preserve">
-    <value>Automatische Prüfungen stoppen bei {0:N0}. Über {1:N0} hinaus fragt dich die App, und bei {2:N0} hört sie auf.</value>
+  <data name="Usage_ToolTip" xml:space="preserve">
+    <value>Heutige Anfragen an sp-mod. Klicke, um zu sehen, wie es funktioniert.</value>
+  </data>
+  <data name="Usage_StartsAgainFormat" xml:space="preserve">
+    <value>Um {0} beginnt die Zählung neu.</value>
+  </data>
+  <data name="Usage_HowItWorks" xml:space="preserve">
+    <value>So funktioniert es</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Weiter bei sp-mod anfragen?</value>
@@ -13742,13 +13766,13 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Anfragen an sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>Die App beschränkt sich auf {0:N0} Anfragen am Tag pro Verbindung, um die Seite zu schonen. Sie zählt mit und hört vorher auf.</value>
+    <value>Die App beschränkt sich auf {0:N0} am Tag, um die Seite zu schonen.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Andere PCs in diesem Netzwerk mitzählen</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>Die App auf jedem PC teilt den anderen mit, wie viele Anfragen sie gesendet hat, sonst nichts. Schalte es auf jedem PC ein. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
+    <value>Die PCs teilen nur mit, wie viele Anfragen sie gesendet haben. Schalte es auf jedem ein.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Noch von keinem anderen PC gehört.</value>

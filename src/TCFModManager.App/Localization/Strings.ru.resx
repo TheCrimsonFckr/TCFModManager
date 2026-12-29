@@ -11901,6 +11901,27 @@
   <data name="Help_Options_Sidebar_Keywords" xml:space="preserve">
     <value>скрыть страницы, боковая панель, меню, убрать, назад, вперёд, быстрая игра</value>
   </data>
+  <data name="Help_Options_Requests_Title" xml:space="preserve">
+    <value>Дневной лимит запросов к sp-mod</value>
+  </data>
+  <data name="Help_Options_Requests_Step1" xml:space="preserve">
+    <value>Число вверху окна показывает, сколько запросов приложение отправило в sp-mod сегодня. Приложение ограничивается {0} в день, чтобы не перегружать сайт. Счёт начнётся заново в {1}.</value>
+  </data>
+  <data name="Help_Options_Requests_Step2" xml:space="preserve">
+    <value>На {0} оно становится жёлтым, и приложение останавливает автоматические проверки. Обзор, установка и обновления по-прежнему работают.</value>
+  </data>
+  <data name="Help_Options_Requests_Step3" xml:space="preserve">
+    <value>На {0} оно становится красным, и приложение спрашивает, прежде чем отправлять ещё. На {1} оно ничего не отправляет, пока счёт не начнётся заново. Ваши моды продолжают работать.</value>
+  </data>
+  <data name="Help_Options_Requests_Step4" xml:space="preserve">
+    <value>ПК на одном подключении делят лимит между собой. Чтобы складывать их запросы, включите {2} в разделе {0}, в группе {1}, на каждом ПК.</value>
+  </data>
+  <data name="Help_Options_Requests_Note" xml:space="preserve">
+    <value>ПК сообщают друг другу только число отправленных запросов. Windows может попросить разрешить приложение в брандмауэре.</value>
+  </data>
+  <data name="Help_Options_Requests_Keywords" xml:space="preserve">
+    <value>запросы, дневной лимит, 2500, счётчик, число вверху, заголовок окна, API, слишком много запросов, блокировка, сеть, брандмауэр</value>
+  </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Сохранение, обмен и применение наборов модов.</value>
   </data>
@@ -14274,14 +14295,17 @@
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
     <value>Задержанные обновления и зависимости будут проверены после {0}, чтобы не превысить дневной лимит запросов приложения к sp-mod.</value>
   </data>
-  <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} из {1:N0} запросов к sp-mod, которые приложение разрешает себе в день. Счёт начнётся заново в {2}.</value>
-  </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Этот ПК: {0:N0}. Другие ПК в этой сети: {1:N0}.</value>
   </data>
-  <data name="Usage_LimitsFormat" xml:space="preserve">
-    <value>Автоматические проверки останавливаются на {0:N0}. Перед превышением {1:N0} приложение спросит вас, а на {2:N0} остановится.</value>
+  <data name="Usage_ToolTip" xml:space="preserve">
+    <value>Запросы к sp-mod за сегодня. Нажмите, чтобы узнать, как это работает.</value>
+  </data>
+  <data name="Usage_StartsAgainFormat" xml:space="preserve">
+    <value>Счёт начнётся заново в {0}.</value>
+  </data>
+  <data name="Usage_HowItWorks" xml:space="preserve">
+    <value>Как это работает</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Продолжить запросы к sp-mod?</value>
@@ -14305,13 +14329,13 @@
     <value>Запросы к sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>Приложение ограничивается {0:N0} запросами в день с одного подключения, чтобы не перегружать сайт. Оно ведёт счёт и останавливается раньше.</value>
+    <value>Приложение ограничивается {0:N0} в день, чтобы не перегружать сайт.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Учитывать другие ПК в этой сети</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>На каждом ПК приложение сообщает остальным только то, сколько запросов оно отправило. Включите это на каждом ПК. Windows может попросить разрешить приложение в брандмауэре.</value>
+    <value>ПК сообщают только число отправленных запросов. Включите это на каждом.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Других ПК пока не обнаружено.</value>

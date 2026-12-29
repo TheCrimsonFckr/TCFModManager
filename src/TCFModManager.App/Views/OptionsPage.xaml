@@ -839,14 +839,25 @@
 
             <StackPanel>
                 <Border Style="{StaticResource FirstSubSetting}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource SettingHint}" Text="{Binding UsedLine}" />
-                        <TextBlock
-                            Style="{StaticResource SettingHint}"
-                            Text="{Binding SplitLine}"
-                            Visibility="{Binding SplitLine, Converter={StaticResource NullToCollapsed}}" />
-                        <TextBlock Style="{StaticResource SettingHint}" Text="{Binding LimitsLine}" />
-                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{Binding StartsAgainLine}" />
+                            <TextBlock
+                                Style="{StaticResource SettingHint}"
+                                Text="{Binding SplitLine}"
+                                Visibility="{Binding SplitLine, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                        <ui:Button
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            Content="{loc:Str Usage_HowItWorks}"
+                            Click="SpModUsageHelp_Click" />
+                    </Grid>
                 </Border>
 
                 <Border Style="{StaticResource SubSetting}">
