@@ -96,14 +96,11 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     public string HourLine => Text(Strings.Usage_HourFormat, Usage.LastHour);
 
-    public string ToolTip => string.Join(Environment.NewLine, new[]
-    {
-        Text(Strings.Usage_ToolTipMinuteFormat, SentThisMinute, SpModMinute.Waits),
-        HourLine,
-        Text(Strings.Usage_ToolTipDayFormat, Sent, SpModBudget.Stops),
-        AddsNetwork && _neighbours is not null ? Strings.Usage_ToolTipSharing : null,
-        Strings.Usage_ToolTipClick,
-    }.OfType<string>());
+    public string MinuteCount => string.Join(" / ", SentThisMinute.ToString("N0"), SpModMinute.Waits.ToString("N0"));
+
+    public string HourCount => Usage.LastHour.ToString("N0");
+
+    public bool IsSharing => AddsNetwork && _neighbours is not null;
 
     public string? SplitLine => AddsNetwork && Usage.NetworkCopies > 0
         ? Text(Strings.Usage_SplitFormat, Usage.ThisPc, Usage.Network)
@@ -167,7 +164,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         OnPropertyChanged(nameof(SentThisMinute));
         OnPropertyChanged(nameof(MinuteTicker));
         OnPropertyChanged(nameof(MinuteLine));
-        OnPropertyChanged(nameof(ToolTip));
+        OnPropertyChanged(nameof(MinuteCount));
         OnPropertyChanged(nameof(IsMinuteHigh));
         OnPropertyChanged(nameof(IsMinuteFull));
     }

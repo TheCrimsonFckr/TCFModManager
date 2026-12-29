@@ -4561,9 +4561,10 @@ internal static class Strings
     internal static string Api_NotCarriedOn => LocalizationService.Get("Api_NotCarriedOn");
     internal static string Installed_ChecksLimitFormat => LocalizationService.Get("Installed_ChecksLimitFormat");
     internal static string Usage_SplitFormat => LocalizationService.Get("Usage_SplitFormat");
-    internal static string Usage_ToolTipMinuteFormat => LocalizationService.Get("Usage_ToolTipMinuteFormat");
+    internal static string Usage_ToolTipMinute => LocalizationService.Get("Usage_ToolTipMinute");
+    internal static string Usage_ToolTipHour => LocalizationService.Get("Usage_ToolTipHour");
     internal static string Usage_HourFormat => LocalizationService.Get("Usage_HourFormat");
-    internal static string Usage_ToolTipDayFormat => LocalizationService.Get("Usage_ToolTipDayFormat");
+    internal static string Usage_ToolTipDay => LocalizationService.Get("Usage_ToolTipDay");
     internal static string Usage_ToolTipSharing => LocalizationService.Get("Usage_ToolTipSharing");
     internal static string Usage_ToolTipClick => LocalizationService.Get("Usage_ToolTipClick");
     internal static string Usage_MinuteTickerFormat => LocalizationService.Get("Usage_MinuteTickerFormat");

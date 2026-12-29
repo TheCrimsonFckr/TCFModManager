@@ -14325,14 +14325,17 @@
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Этот ПК: {0:N0}. Другие ПК в этой сети: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
-    <value>Последняя минута, это приложение: {0} / {1}</value>
+  <data name="Usage_ToolTipMinute" xml:space="preserve">
+    <value>Последняя минута (приложение):</value>
+  </data>
+  <data name="Usage_ToolTipHour" xml:space="preserve">
+    <value>Последний час (IP):</value>
   </data>
   <data name="Usage_HourFormat" xml:space="preserve">
-    <value>Последний час, ваш IP-адрес: {0:N0}</value>
+    <value>Последний час (IP): {0:N0}</value>
   </data>
-  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
-    <value>Последние 24 часа, ваш IP-адрес: {0:N0} / {1:N0}</value>
+  <data name="Usage_ToolTipDay" xml:space="preserve">
+    <value>Последние 24 часа (IP):</value>
   </data>
   <data name="Usage_ToolTipSharing" xml:space="preserve">
     <value>Обмен включён и учитывается в итогах по IP</value>

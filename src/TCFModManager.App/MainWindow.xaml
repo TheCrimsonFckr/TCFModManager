@@ -30,6 +30,30 @@
          Tertiary brush instead - see the theme notes, where that was already the rule. -->
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <!-- OPEN-107: the counts of requests to sp-mod, in the title bar and in their tooltip. -->
+        <Style x:Key="MinuteCountText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMinuteHigh}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsMinuteFull}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DayCountText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsVeryHigh}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -147,39 +171,35 @@
                         BorderThickness="0"
                         Focusable="False"
                         DataContext="{x:Static app:AppServices.SpModUsage}"
-                        ToolTip="{Binding ToolTip}"
                         Click="SpModUsageButton_Click">
+                        <ui:Button.ToolTip>
+                            <ToolTip MaxWidth="480" DataContext="{x:Static app:AppServices.SpModUsage}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="{loc:Str Usage_ToolTipMinute}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteCount}" />
+                                    <TextBlock Grid.Row="1" Text="{loc:Str Usage_ToolTipHour}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Text="{Binding HourCount}" />
+                                    <TextBlock Grid.Row="2" Text="{loc:Str Usage_ToolTipDay}" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" Style="{StaticResource DayCountText}" Text="{Binding Ticker}" />
+                                    <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="{loc:Str Usage_ToolTipSharing}" Visibility="{Binding IsSharing, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Text="{loc:Str Usage_ToolTipClick}" />
+                                </Grid>
+                            </ToolTip>
+                        </ui:Button.ToolTip>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding MinuteTicker}">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsMinuteHigh}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding IsMinuteFull}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                            <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Text="{Binding Ticker}">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsHigh}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding IsVeryHigh}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                            <TextBlock FontSize="14" FontWeight="SemiBold" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteTicker}" />
+                            <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Style="{StaticResource DayCountText}" Text="{Binding Ticker}" />
                         </StackPanel>
                     </ui:Button>
                 </Grid>

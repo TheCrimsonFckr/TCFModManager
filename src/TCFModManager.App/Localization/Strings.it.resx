@@ -13762,14 +13762,17 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Questo PC: {0:N0}. Altri PC su questa rete: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
-    <value>Ultimo minuto, questa app: {0} / {1}</value>
+  <data name="Usage_ToolTipMinute" xml:space="preserve">
+    <value>Ultimo minuto (app):</value>
+  </data>
+  <data name="Usage_ToolTipHour" xml:space="preserve">
+    <value>Ultima ora (IP):</value>
   </data>
   <data name="Usage_HourFormat" xml:space="preserve">
-    <value>Ultima ora, il tuo indirizzo IP: {0:N0}</value>
+    <value>Ultima ora (IP): {0:N0}</value>
   </data>
-  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
-    <value>Ultime 24 ore, il tuo indirizzo IP: {0:N0} / {1:N0}</value>
+  <data name="Usage_ToolTipDay" xml:space="preserve">
+    <value>Ultime 24 ore (IP):</value>
   </data>
   <data name="Usage_ToolTipSharing" xml:space="preserve">
     <value>La condivisione è attiva e conta nei totali per IP</value>

@@ -13762,14 +13762,17 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Dieser PC: {0:N0}. Andere PCs in diesem Netzwerk: {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
-    <value>Letzte Minute, diese App: {0} / {1}</value>
+  <data name="Usage_ToolTipMinute" xml:space="preserve">
+    <value>Letzte Minute (App):</value>
+  </data>
+  <data name="Usage_ToolTipHour" xml:space="preserve">
+    <value>Letzte Stunde (IP):</value>
   </data>
   <data name="Usage_HourFormat" xml:space="preserve">
-    <value>Letzte Stunde, deine IP-Adresse: {0:N0}</value>
+    <value>Letzte Stunde (IP): {0:N0}</value>
   </data>
-  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
-    <value>Letzte 24 Stunden, deine IP-Adresse: {0:N0} / {1:N0}</value>
+  <data name="Usage_ToolTipDay" xml:space="preserve">
+    <value>Letzte 24 Stunden (IP):</value>
   </data>
   <data name="Usage_ToolTipSharing" xml:space="preserve">
     <value>Teilen ist an und zählt zu den IP-Summen</value>

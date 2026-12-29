@@ -13762,14 +13762,17 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Ce PC : {0:N0}. Autres PC sur ce réseau : {1:N0}.</value>
   </data>
-  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
-    <value>Dernière minute, cette application : {0} / {1}</value>
+  <data name="Usage_ToolTipMinute" xml:space="preserve">
+    <value>Dernière minute (app) :</value>
+  </data>
+  <data name="Usage_ToolTipHour" xml:space="preserve">
+    <value>Dernière heure (IP) :</value>
   </data>
   <data name="Usage_HourFormat" xml:space="preserve">
-    <value>Dernière heure, votre adresse IP : {0:N0}</value>
+    <value>Dernière heure (IP) : {0:N0}</value>
   </data>
-  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
-    <value>Dernières 24 heures, votre adresse IP : {0:N0} / {1:N0}</value>
+  <data name="Usage_ToolTipDay" xml:space="preserve">
+    <value>Dernières 24 heures (IP) :</value>
   </data>
   <data name="Usage_ToolTipSharing" xml:space="preserve">
     <value>Le partage est activé et compte dans les totaux par IP</value>

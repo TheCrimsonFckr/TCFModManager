@@ -16783,17 +16783,21 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>This PC: {0:N0}. Other PCs on this network: {1:N0}.</value>
     <comment>OPEN-102 S5: {0} requests from this PC, {1} from other PCs on the network.</comment>
   </data>
-  <data name="Usage_ToolTipMinuteFormat" xml:space="preserve">
-    <value>Last minute, this app: {0} / {1}</value>
-    <comment>OPEN-107: tooltip of the counts in the title bar. {0} is the requests in the last minute, {1} is 80.</comment>
+  <data name="Usage_ToolTipMinute" xml:space="preserve">
+    <value>Last minute (app):</value>
+    <comment>OPEN-107: tooltip of the counts in the title bar. The number stands to the right of it. (app) is this copy of the app, (IP) everything counted for the user's IP address.</comment>
+  </data>
+  <data name="Usage_ToolTipHour" xml:space="preserve">
+    <value>Last hour (IP):</value>
+    <comment>OPEN-107: tooltip of the counts in the title bar. The number stands to the right of it. (app) is this copy of the app, (IP) everything counted for the user's IP address.</comment>
   </data>
   <data name="Usage_HourFormat" xml:space="preserve">
-    <value>Last hour, your IP address: {0:N0}</value>
-    <comment>OPEN-107: in that tooltip and on Options. {0} is the requests to sp-mod in the last hour.</comment>
+    <value>Last hour (IP): {0:N0}</value>
+    <comment>OPEN-107: on Options. {0} is the requests to sp-mod in the last hour.</comment>
   </data>
-  <data name="Usage_ToolTipDayFormat" xml:space="preserve">
-    <value>Last 24 hours, your IP address: {0:N0} / {1:N0}</value>
-    <comment>OPEN-107: in that tooltip. {0} is the requests in 24 hours, {1} is 2,000.</comment>
+  <data name="Usage_ToolTipDay" xml:space="preserve">
+    <value>Last 24 hours (IP):</value>
+    <comment>OPEN-107: tooltip of the counts in the title bar. The number stands to the right of it. (app) is this copy of the app, (IP) everything counted for the user's IP address.</comment>
   </data>
   <data name="Usage_ToolTipSharing" xml:space="preserve">
     <value>Sharing is on and counts toward IP totals</value>
