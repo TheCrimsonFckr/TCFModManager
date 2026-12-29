@@ -87,7 +87,7 @@ internal sealed class SpModRequestLog
         }));
     }
 
-    public void NotSent(DateTimeOffset? until, SpModHold why, int sentInADay)
+    public void NotSent(DateTimeOffset? until, SpModHold why, int sentToday)
     {
         if (!DebugIsOn) return;
 
@@ -96,7 +96,7 @@ internal sealed class SpModRequestLog
         {
             SpModHold.RateLimit => $"not sent, paused{end}",
             SpModHold.Refused => $"not sent, connection refused{end}",
-            _ => $"not sent, {why}{end}, {sentInADay} in 24 hours",
+            _ => $"not sent, {why}{end}, {sentToday} today",
         }));
     }
 

@@ -7,7 +7,7 @@ using static TCFModManager.Core.Tests.PausingSpMod;
 
 namespace TCFModManager.Core.Tests;
 
-// OPEN-102 S5: a day's requests are counted and held back well before sp-mod's 2,500, and a refused connection stops asking.
+// OPEN-102 S5: a day's requests are counted and held back well before 2,500, and a refused connection stops asking.
 public sealed class SpModBudgetTests : IDisposable
 {
     private const string Pong = """{"success":true,"data":{"message":"pong"}}""";
@@ -136,7 +136,7 @@ public sealed class SpModBudgetTests : IDisposable
         var held = await Refused(() => SpModTraffic.AskAnywayAsync(() => spMod.Client.PingAsync()));
 
         Assert.Equal(SpModHold.DayLimit, held.Why);
-        Assert.Equal(new DateTimeOffset(2026, 12, 30, 10, 0, 0, TimeSpan.Zero), held.Until);
+        Assert.Equal(new DateTimeOffset(2026, 12, 30, 0, 0, 0, TimeSpan.Zero), held.Until);
         Assert.Equal((SpModHold.DayLimit, held.Until!.Value), spMod.Client.Traffic.Held);
         Assert.Empty(spMod.Asked);
 
@@ -234,17 +234,45 @@ public sealed class SpModBudgetTests : IDisposable
 
     // ---- the count ----
 
-    [Fact]
-    public void AnHourLeavesTheCountOnceAllOfItIsADayOld()
+    // On PCs set to GMT, two hours ahead and five behind.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    [InlineData(-5)]
+    public void TheCountStartsAgainAtMidnightGmtWhereverThePcIs(int hoursFromGmt)
     {
-        var clock = new SkippingClock { Now = new(2026, 12, 29, 9, 30, 0, TimeSpan.Zero) };
+        var offset = TimeSpan.FromHours(hoursFromGmt);
+        var midnight = new DateTimeOffset(2026, 12, 30, 0, 0, 0, TimeSpan.Zero);
+        var clock = new SkippingClock { Now = midnight.AddHours(-24).ToOffset(offset) };
         var usage = new SpModUsage(clock: clock);
         usage.Sent();
 
-        clock.Now = new(2026, 12, 30, 9, 59, 59, TimeSpan.Zero);
-        Assert.Equal(1, usage.Total);
-        clock.Now = new(2026, 12, 30, 10, 0, 0, TimeSpan.Zero);
-        Assert.Equal(0, usage.Total);
+        clock.Now = midnight.AddSeconds(-1).ToOffset(offset);
+        usage.Sent();
+        Assert.Equal((2, midnight), (usage.Total, usage.StartsAgainAt));
+
+        clock.Now = midnight.ToOffset(offset);
+        Assert.Equal((0, midnight.AddDays(1)), (usage.Total, usage.StartsAgainAt));
+    }
+
+    [Fact]
+    public void WhatWasSavedOrSaidYesterdayIsNotCounted()
+    {
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 23, 59, 0, TimeSpan.Zero) };
+        var there = new SpModUsage(clock: clock);
+        there.Sent();
+        var yesterday = there.ToMessage();
+        var here = new SpModUsage(_folder.FullName, "here", clock) { CountsNetwork = true };
+        here.Sent();
+        here.Heard(Encoding.UTF8.GetBytes(yesterday));
+        here.Save();
+        Assert.Equal(2, here.Total);
+
+        clock.Now += TimeSpan.FromMinutes(1);
+        var again = new SpModUsage(_folder.FullName, "here", clock) { CountsNetwork = true };
+        again.Heard(Encoding.UTF8.GetBytes(yesterday));
+
+        Assert.Equal((0, 0), (here.Total, again.Total));
     }
 
     [Fact]
@@ -354,11 +382,15 @@ public sealed class SpModBudgetTests : IDisposable
     [Fact]
     public void ADaysMessageFitsInOnePacket()
     {
-        var clock = new SkippingClock();
+        var clock = new SkippingClock { Now = new(2026, 12, 29, 0, 30, 0, TimeSpan.Zero) };
         var usage = new SpModUsage(clock: clock);
-        for (var hour = 0; hour < 26; hour++, clock.Now += TimeSpan.FromHours(1))
+        for (var hour = 0; hour < 24; hour++)
+        {
+            clock.Now = new(2026, 12, 29, hour, 30, 0, TimeSpan.Zero);
             for (var i = 0; i < 100; i++) usage.Sent();
+        }
 
+        Assert.Equal(2400, usage.Total);
         Assert.InRange(Encoding.UTF8.GetByteCount(usage.ToMessage()), 1, 1400);
     }
 

@@ -13652,19 +13652,19 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>sp-mod rifiuta ogni richiesta dalla tua connessione. L'app riproverà alle {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>In 24 ore sono partite {0:N0} richieste a sp-mod da questa connessione. L'app non ne invia altre fino alle {1}, perché sp-mod blocca le connessioni che superano {2:N0}.</value>
+    <value>Oggi sono partite {0:N0} richieste a sp-mod da questa connessione. L'app non ne invia altre fino alle {1}, per restare sotto il proprio limite di {2:N0} al giorno.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>I controlli automatici sono fermi fino alle {1}: in 24 ore sono partite {0:N0} richieste a sp-mod da questa connessione.</value>
+    <value>I controlli automatici sono fermi fino alle {1}: oggi sono partite {0:N0} richieste a sp-mod da questa connessione.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
-    <value>Non è stato inviato nulla a sp-mod, per restare sotto il suo limite giornaliero.</value>
+    <value>Non è stato inviato nulla a sp-mod, per restare sotto il limite giornaliero dell'app.</value>
   </data>
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
-    <value>Gli aggiornamenti trattenuti e le dipendenze verranno verificati dopo le {0}, per restare sotto il limite giornaliero di sp-mod.</value>
+    <value>Gli aggiornamenti trattenuti e le dipendenze verranno verificati dopo le {0}, per restare sotto il limite giornaliero di richieste a sp-mod dell'app.</value>
   </data>
   <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} delle {1:N0} richieste che sp-mod consente in 24 ore</value>
+    <value>{0:N0} delle {1:N0} richieste a sp-mod che l'app si concede al giorno. Il conteggio riparte alle {2}.</value>
   </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Questo PC: {0:N0}. Altri PC su questa rete: {1:N0}.</value>
@@ -13676,7 +13676,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Continuare a interrogare sp-mod?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Questa connessione ha inviato {0:N0} richieste a sp-mod nelle ultime 24 ore. sp-mod blocca le connessioni che superano {1:N0}.</value>
+    <value>Questa connessione ha inviato oggi {0:N0} richieste a sp-mod. L'app si limita a {1:N0} al giorno per non sovraccaricare il sito.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} di queste arrivano da altri PC della tua rete.</value>
@@ -13685,7 +13685,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Contano anche gli altri PC della tua connessione, e le loro richieste non sono in questo numero.</value>
   </data>
   <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>L'app si ferma da sola a {0:N0}.</value>
+    <value>L'app si ferma da sola a {0:N0}. Il conteggio riparte alle {1}.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Continua</value>
@@ -13694,7 +13694,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Richieste a sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>sp-mod blocca le connessioni che ne inviano più di {0:N0} in 24 ore. L'app le conta e si ferma prima.</value>
+    <value>L'app si limita a {0:N0} richieste al giorno per connessione, per non sovraccaricare il sito. Le conta e si ferma prima.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Aggiungi gli altri PC di questa rete</value>
@@ -13706,7 +13706,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Nessun altro PC rilevato finora.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copie dell'app rilevate su questa rete: {0}. Le loro richieste in 24 ore: {1:N0}.</value>
+    <value>Copie dell'app rilevate su questa rete: {0}. Le loro richieste oggi: {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>L'app non è riuscita ad aprire la porta UDP {0}, quindi gli altri PC non vengono contati.</value>

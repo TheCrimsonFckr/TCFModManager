@@ -13652,19 +13652,19 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>sp-mod refuse toutes les requêtes de votre connexion. L'application réessaiera à {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion en 24 heures. L'application n'en envoie plus jusqu'à {1}, car sp-mod bannit les connexions qui dépassent {2:N0}.</value>
+    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui. L'application n'en envoie plus jusqu'à {1}, pour rester sous sa propre limite de {2:N0} par jour.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Les vérifications automatiques sont arrêtées jusqu'à {1} : {0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion en 24 heures.</value>
+    <value>Les vérifications automatiques sont arrêtées jusqu'à {1} : {0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
-    <value>Rien n'a été envoyé à sp-mod, pour rester sous sa limite quotidienne.</value>
+    <value>Rien n'a été envoyé à sp-mod, pour rester sous la limite quotidienne de l'application.</value>
   </data>
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
-    <value>Les mises à jour retenues et les dépendances seront vérifiées après {0}, pour rester sous la limite quotidienne de sp-mod.</value>
+    <value>Les mises à jour retenues et les dépendances seront vérifiées après {0}, pour rester sous la limite quotidienne de requêtes à sp-mod de l'application.</value>
   </data>
   <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} des {1:N0} requêtes que sp-mod autorise en 24 heures</value>
+    <value>{0:N0} des {1:N0} requêtes à sp-mod que l'application s'autorise par jour. Le compteur repart à zéro à {2}.</value>
   </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Ce PC : {0:N0}. Autres PC sur ce réseau : {1:N0}.</value>
@@ -13676,7 +13676,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Continuer à interroger sp-mod ?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>Cette connexion a envoyé {0:N0} requêtes à sp-mod au cours des dernières 24 heures. sp-mod bannit les connexions qui dépassent {1:N0}.</value>
+    <value>Cette connexion a envoyé {0:N0} requêtes à sp-mod aujourd'hui. L'application se limite à {1:N0} par jour pour ménager le site.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} d'entre elles viennent d'autres PC de votre réseau.</value>
@@ -13685,7 +13685,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Les autres PC de votre connexion comptent aussi, et leurs requêtes ne sont pas dans ce nombre.</value>
   </data>
   <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>L'application s'arrête d'elle-même à {0:N0}.</value>
+    <value>L'application s'arrête d'elle-même à {0:N0}. Le compteur repart à zéro à {1}.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Continuer</value>
@@ -13694,7 +13694,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Requêtes à sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>sp-mod bannit les connexions qui en envoient plus de {0:N0} en 24 heures. L'application les compte et s'arrête avant.</value>
+    <value>L'application se limite à {0:N0} requêtes par jour et par connexion pour ménager le site. Elle les compte et s'arrête avant.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Ajouter les autres PC de ce réseau</value>
@@ -13706,7 +13706,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Aucun autre PC détecté pour l'instant.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copies de l'application détectées sur ce réseau : {0}. Leurs requêtes en 24 heures : {1:N0}.</value>
+    <value>Copies de l'application détectées sur ce réseau : {0}. Leurs requêtes aujourd'hui : {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>L'application n'a pas pu ouvrir le port UDP {0} : les autres PC ne sont pas comptés.</value>

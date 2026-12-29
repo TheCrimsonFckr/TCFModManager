@@ -16654,24 +16654,24 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: sp-mod answers 403 to everything from this connection. {0} is a clock time.</comment>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requests went to sp-mod from this connection in 24 hours. The app sends no more until {1}, as sp-mod bans connections that pass {2:N0}.</value>
-    <comment>OPEN-102 S5: the app's own stop. {0} is the requests in 24 hours, {1} a clock time, {2} is 2,500.</comment>
+    <value>{0:N0} requests went to sp-mod from this connection today. The app sends no more until {1}, to stay under its own limit of {2:N0} a day.</value>
+    <comment>OPEN-102 S5: the app's own stop. {0} is today's requests, {1} a clock time, {2} is 2,500.</comment>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection in 24 hours.</value>
-    <comment>OPEN-102 S5: only the app's own checks have stopped. {0} is the requests in 24 hours, {1} a clock time.</comment>
+    <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection today.</value>
+    <comment>OPEN-102 S5: only the app's own checks have stopped. {0} is today's requests, {1} a clock time.</comment>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
-    <value>Nothing was sent to sp-mod, to stay under its daily limit.</value>
+    <value>Nothing was sent to sp-mod, to stay under the app's daily limit.</value>
     <comment>OPEN-102 S5: after answering no to Usage_AskTitle.</comment>
   </data>
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
-    <value>Held-back updates and dependencies will be checked after {0}, to stay under sp-mod's daily limit.</value>
+    <value>Held-back updates and dependencies will be checked after {0}, to stay under the app's daily limit of requests to sp-mod.</value>
     <comment>OPEN-102 S5: the Installed page's note while the app's own daily limit holds its checks back. {0} is a clock time.</comment>
   </data>
   <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} of the {1:N0} requests sp-mod allows in 24 hours</value>
-    <comment>OPEN-102 S5: tooltip of the count in the title bar. {0} used, {1} is 2,500.</comment>
+    <value>{0:N0} of the {1:N0} requests to sp-mod the app allows itself in a day. The count starts again at {2}.</value>
+    <comment>OPEN-102 S5: tooltip of the count in the title bar. {0} used, {1} is 2,500, {2} is midnight GMT as a local clock time.</comment>
   </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>This PC: {0:N0}. Other PCs on this network: {1:N0}.</value>
@@ -16683,11 +16683,11 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Carry on asking sp-mod?</value>
-    <comment>OPEN-102 S5: title of the question at 1,200 requests in 24 hours.</comment>
+    <comment>OPEN-102 S5: title of the question at 1,200 requests in a day.</comment>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>This connection has sent sp-mod {0:N0} requests in the last 24 hours. sp-mod bans connections that pass {1:N0}.</value>
-    <comment>OPEN-102 S5: {0} requests in 24 hours, {1} is 2,500.</comment>
+    <value>This connection has sent sp-mod {0:N0} requests today. The app keeps to {1:N0} a day, to go easy on the site.</value>
+    <comment>OPEN-102 S5: {0} is today's requests, {1} is 2,500.</comment>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} of them came from other PCs on your network.</value>
@@ -16698,8 +16698,8 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: shown when no other PC's requests are in the count.</comment>
   </data>
   <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>The app stops by itself at {0:N0}.</value>
-    <comment>OPEN-102 S5: {0} is 2,000.</comment>
+    <value>The app stops by itself at {0:N0}. The count starts again at {1}.</value>
+    <comment>OPEN-102 S5: {0} is 2,000, {1} is midnight GMT as a local clock time.</comment>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Carry on</value>
@@ -16710,7 +16710,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: Options, title of the card with the count of requests.</comment>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>sp-mod bans connections that send more than {0:N0} in 24 hours. The app keeps count and stops before that.</value>
+    <value>The app keeps to {0:N0} requests a day from one connection, to go easy on the site. It counts them and stops before that.</value>
     <comment>OPEN-102 S5: {0} is 2,500.</comment>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
@@ -16726,8 +16726,8 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: no other copy has been heard on the network.</comment>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Copies of the app heard on this network: {0}. Their requests in 24 hours: {1:N0}.</value>
-    <comment>OPEN-102 S5: {0} copies of the app on the network, {1} their requests in 24 hours.</comment>
+    <value>Copies of the app heard on this network: {0}. Their requests today: {1:N0}.</value>
+    <comment>OPEN-102 S5: {0} copies of the app on the network, {1} their requests today.</comment>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>The app couldn't open UDP port {0}, so other PCs aren't counted.</value>

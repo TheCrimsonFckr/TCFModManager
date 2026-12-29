@@ -18,17 +18,19 @@ sp-mod limits how much one connection can ask for: 40 requests in 10 seconds, an
 
 Restarting the app or retrying won't end it sooner. If you've changed connection since, press **Refresh cache** or **Check now** and the app asks once more. Other PCs on the same connection count towards the limit too. Downloading in your browser still works meanwhile.
 
-## The app says it has reached a daily limit
-sp-mod allows 2,500 requests in 24 hours from one connection and bans connections that pass it: for a day, then 30 days, then for good. The app keeps count, and the number is in the title bar. Click it for the details.
+## The app says it has reached its daily limit
+The app keeps to 2,500 requests a day to sp-mod from one connection, to go easy on the site. It keeps count, and the number is in the title bar. Click it for the details.
 
 - At **750** the app's own checks stop. Browse, installs and updates still work.
 - At **1,200** it asks before going on.
-- At **2,000** it sends nothing until the number drops. Each hour's requests leave the count a day later.
+- At **2,000** it sends nothing for the rest of the day. The gap up to 2,500 leaves room for PCs it can't see.
 
-Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks. PCs the app can't see, such as other people behind the same VPN, still count towards sp-mod's limit.
+The day starts at midnight GMT, and so does the count. The tooltip on the number gives that in your own time.
+
+Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks.
 
 ## The app says sp-mod is refusing every request
-Your connection may be banned. The app stops its own checks for 24 hours and then tries again. If you've changed connection since, press **Refresh cache** or **Check now**: it asks once, at most every hour.
+sp-mod is turning your connection away. The app stops its own checks for 24 hours and then tries again. If you've changed connection since, press **Refresh cache** or **Check now**: it asks once, at most every hour.
 
 ## A download fails with 502, 503 or 504
 That's the server, not your connection: sp-mod, or the site the mod's file is hosted on (often github.com), didn't answer in time or turned the request away. The card says which. The app has already tried again for about a minute before showing it. Give it a few minutes, then **Retry** - or **Retry failed** for a whole list. If it keeps happening for one mod only, try the download button on its sp-mod page: if that fails too, it's the file host.

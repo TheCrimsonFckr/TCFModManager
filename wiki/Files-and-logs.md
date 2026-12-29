@@ -6,7 +6,7 @@ Everything lives next to the exe:
 | `data\installedMods.json` | What this app installed, and every file it placed |
 | `data\modCache.json` | Cached catalog |
 | `data\sptVersions.json` | Cached SPT release list, refetched daily |
-| `%LocalAppData%\TCFModManager\spModRequests\` | How many requests each copy of the app on this PC sent to sp-mod in the last 24 hours. The one thing kept outside the app's folder, so the copies can add up |
+| `%LocalAppData%\TCFModManager\spModRequests\` | How many requests each copy of the app on this PC sent to sp-mod today. The one thing kept outside the app's folder, so the copies can add up |
 | `data\dependencyFlags.json` | Per-mod "has dependencies" answers, re-checked when a mod publishes |
 | `data\modGroups.json` | Your groups, and which mod is in which |
 | `data\modLists.json` | Your mod lists, which ones you follow, your pinned mods, and the single undo point |

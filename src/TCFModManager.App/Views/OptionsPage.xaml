@@ -812,7 +812,7 @@
             <tcf:SettingSwitch IsChecked="{Binding ListsFollowUpdates}" />
         </ui:CardControl>
 
-        <!-- OPEN-102 S5: how much of sp-mod's daily limit this connection has used. -->
+        <!-- OPEN-102 S5: how much of the app's daily limit this connection has used. -->
         <ui:CardExpander
             x:Name="SpModUsageCard"
             Style="{StaticResource SettingExpander}"
@@ -840,6 +840,7 @@
             <StackPanel>
                 <Border Style="{StaticResource FirstSubSetting}">
                     <StackPanel>
+                        <TextBlock Style="{StaticResource SettingHint}" Text="{Binding UsedLine}" />
                         <TextBlock
                             Style="{StaticResource SettingHint}"
                             Text="{Binding SplitLine}"

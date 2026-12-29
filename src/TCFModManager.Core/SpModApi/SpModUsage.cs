@@ -4,7 +4,7 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.SpModApi;
 
-// The limits on the requests of the last 24 hours (OPEN-102 Q13). Ceiling is sp-mod's, the rest the app's own.
+// The limits on the requests of a day (OPEN-102 Q13). Ceiling is for a whole connection, the rest for what the app can count.
 public static class SpModBudget
 {
     public const int Ceiling = 2500;
@@ -20,17 +20,12 @@ public static class SpModBudget
 }
 
 //
-// The API requests of the last 24 hours, by the hour, for sp-mod's daily limit: this copy of the app's,
+// The API requests since midnight GMT, by the hour, for the app's daily limit: this copy of the app's,
 // the other copies' on this PC, and what copies on the network have told it. Each copy keeps a file of
 // its own in a folder they all read. Without a folder it is only held in memory.
 //
 public sealed class SpModUsage
 {
-    public static readonly TimeSpan Window = TimeSpan.FromHours(24);
-
-    // Hours kept: the current one and every one that is still partly inside the window.
-    private const int HoursKept = 25;
-
     private const int MostAnHour = 20_000;
     private const int MostCopies = 32;
 
@@ -126,7 +121,7 @@ public sealed class SpModUsage
         get { lock (_lock) return _countsNetwork ? _onTheNetwork.Values.Sum(Sum) : 0; }
     }
 
-    // How many copies on the network have sent something in the last 24 hours.
+    // How many copies on the network have sent something today.
     public int NetworkCopies
     {
         get { lock (_lock) return _countsNetwork ? _onTheNetwork.Values.Count(h => Sum(h) > 0) : 0; }
@@ -145,30 +140,8 @@ public sealed class SpModUsage
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    // When the total is below limit again if nothing more is sent.
-    public DateTimeOffset DropsBelow(int limit)
-    {
-        ReadOthersOnThisPc();
-
-        lock (_lock)
-        {
-            var byHour = new SortedDictionary<long, int>();
-            foreach (var hours in Counted())
-            foreach (var (hour, count) in hours)
-                if (IsKept(hour)) byHour[hour] = byHour.GetValueOrDefault(hour) + count;
-
-            var left = byHour.Values.Sum();
-            var now = _clock.GetUtcNow();
-            foreach (var (hour, count) in byHour)
-            {
-                if (left < limit) break;
-                left -= count;
-                now = EndOf(hour);
-            }
-
-            return now;
-        }
-    }
+    // Midnight GMT, when every count goes back to nothing.
+    public DateTimeOffset StartsAgainAt => new(_clock.GetUtcNow().UtcDateTime.Date.AddDays(1), TimeSpan.Zero);
 
     // ---- between copies on the network ----
 
@@ -355,15 +328,10 @@ public sealed class SpModUsage
 
     // ---- hours ----
 
-    private IEnumerable<Dictionary<long, int>> Counted() =>
-        _countsNetwork ? [_mine, .. _onThisPc.Values, .. _onTheNetwork.Values] : [_mine, .. _onThisPc.Values];
-
     private long HourNow() => _clock.GetUtcNow().ToUnixTimeSeconds() / 3600;
 
-    private bool IsKept(long hour) => HourNow() - hour is >= 0 and < HoursKept;
-
-    // When an hour's requests are all more than 24 hours old.
-    private static DateTimeOffset EndOf(long hour) => DateTimeOffset.FromUnixTimeSeconds((hour + 1) * 3600) + Window;
+    // Whether an hour is part of today so far.
+    private bool IsKept(long hour) => HourNow() is var now && hour <= now && hour / 24 == now / 24;
 
     private int Sum(Dictionary<long, int> hours) => hours.Where(h => IsKept(h.Key)).Sum(h => h.Value);
 

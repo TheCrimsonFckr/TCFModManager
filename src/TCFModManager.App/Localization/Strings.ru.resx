@@ -14215,19 +14215,19 @@
     <value>sp-mod отклоняет все запросы с вашего подключения. Приложение попробует снова в {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>За 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}. До {1} приложение больше их не отправляет: sp-mod блокирует подключения, которые превышают {2:N0}.</value>
+    <value>Сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}. До {1} приложение больше их не отправляет, чтобы не превысить собственный лимит: {2:N0} в день.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
-    <value>Автоматические проверки остановлены до {1}: за 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}.</value>
+    <value>Автоматические проверки остановлены до {1}: сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}.</value>
   </data>
   <data name="Api_NotCarriedOn" xml:space="preserve">
-    <value>В sp-mod ничего не отправлено, чтобы не превысить дневной лимит.</value>
+    <value>В sp-mod ничего не отправлено, чтобы не превысить дневной лимит приложения.</value>
   </data>
   <data name="Installed_ChecksLimitFormat" xml:space="preserve">
-    <value>Задержанные обновления и зависимости будут проверены после {0}, чтобы не превысить дневной лимит sp-mod.</value>
+    <value>Задержанные обновления и зависимости будут проверены после {0}, чтобы не превысить дневной лимит запросов приложения к sp-mod.</value>
   </data>
   <data name="Usage_UsedFormat" xml:space="preserve">
-    <value>{0:N0} из {1:N0} запросов, которые sp-mod разрешает за 24 часа</value>
+    <value>{0:N0} из {1:N0} запросов к sp-mod, которые приложение разрешает себе в день. Счёт начнётся заново в {2}.</value>
   </data>
   <data name="Usage_SplitFormat" xml:space="preserve">
     <value>Этот ПК: {0:N0}. Другие ПК в этой сети: {1:N0}.</value>
@@ -14239,7 +14239,7 @@
     <value>Продолжить запросы к sp-mod?</value>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
-    <value>За последние 24 часа с этого подключения в sp-mod отправлено запросов: {0:N0}. sp-mod блокирует подключения, которые превышают {1:N0}.</value>
+    <value>Сегодня с этого подключения в sp-mod отправлено запросов: {0:N0}. Приложение ограничивается {1:N0} в день, чтобы не перегружать сайт.</value>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>Из них с других ПК вашей сети: {0:N0}.</value>
@@ -14248,7 +14248,7 @@
     <value>Другие ПК на вашем подключении тоже учитываются, но в это число они не входят.</value>
   </data>
   <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>На {0:N0} приложение остановится само.</value>
+    <value>На {0:N0} приложение остановится само. Счёт начнётся заново в {1}.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Продолжить</value>
@@ -14257,7 +14257,7 @@
     <value>Запросы к sp-mod</value>
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
-    <value>sp-mod блокирует подключения, которые отправляют больше {0:N0} за 24 часа. Приложение ведёт счёт и останавливается раньше.</value>
+    <value>Приложение ограничивается {0:N0} запросами в день с одного подключения, чтобы не перегружать сайт. Оно ведёт счёт и останавливается раньше.</value>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Учитывать другие ПК в этой сети</value>
@@ -14269,7 +14269,7 @@
     <value>Других ПК пока не обнаружено.</value>
   </data>
   <data name="Options_UsageNetworkHeardFormat" xml:space="preserve">
-    <value>Копий приложения в этой сети: {0}. Их запросов за 24 часа: {1:N0}.</value>
+    <value>Копий приложения в этой сети: {0}. Их запросов сегодня: {1:N0}.</value>
   </data>
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>Приложению не удалось открыть UDP-порт {0}, поэтому другие ПК не учитываются.</value>

@@ -76,7 +76,7 @@ public sealed class SpModTraffic
             lock (_lock)
                 if (_pausedUntil > _clock.GetUtcNow()) return (_pausedFor, _pausedUntil);
 
-            return Usage.Total >= SpModBudget.Stops ? (SpModHold.DayLimit, Usage.DropsBelow(SpModBudget.Stops)) : null;
+            return Usage.Total >= SpModBudget.Stops ? (SpModHold.DayLimit, Usage.StartsAgainAt) : null;
         }
     }
 
@@ -214,12 +214,10 @@ public sealed class SpModTraffic
 
         if (sent < SpModBudget.AutomaticStops) return;
 
-        SpModApiRateLimitedException Over(SpModHold why, int limit) => NotSent(why, Usage.DropsBelow(limit));
-
-        if (Automatic.Value) throw Over(SpModHold.AutomaticLimit, SpModBudget.AutomaticStops);
-        if (sent >= SpModBudget.Stops) throw Over(SpModHold.DayLimit, SpModBudget.Stops);
+        if (Automatic.Value) throw NotSent(SpModHold.AutomaticLimit, Usage.StartsAgainAt);
+        if (sent >= SpModBudget.Stops) throw NotSent(SpModHold.DayLimit, Usage.StartsAgainAt);
         if (sent < SpModBudget.AsksFrom || AskToCarryOn is not { } ask) return;
-        if (!await CarriesOnAsync(ask, sent).ConfigureAwait(false)) throw Over(SpModHold.NotCarriedOn, SpModBudget.AsksFrom);
+        if (!await CarriesOnAsync(ask, sent).ConfigureAwait(false)) throw NotSent(SpModHold.NotCarriedOn, Usage.StartsAgainAt);
     }
 
     // One question for all the requests waiting on it.

@@ -80,7 +80,7 @@ public sealed class SpModNeighbours : IDisposable
                 if (got.RemoteEndPoint is not IPEndPoint from || !IsOnThisNetwork(from.Address, Networks())) continue;
                 if (_usage.Heard(buffer.AsSpan(0, got.ReceivedBytes)) == true)
                 {
-                    AppLog.Info("Http", $"another copy on this network, {_usage.NetworkCopies} in all; {_usage.Total} API request(s) in 24 hours between them");
+                    AppLog.Info("Http", $"another copy on this network, {_usage.NetworkCopies} in all; {_usage.Total} API request(s) today between them");
                     SaySomething();
                 }
             }
