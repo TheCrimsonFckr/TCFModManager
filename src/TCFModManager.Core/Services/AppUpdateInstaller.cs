@@ -127,9 +127,25 @@ public sealed class AppUpdateInstaller(ModDownloadService downloads)
 
     private static string AppDirectory => AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
 
-    private static string PayloadDirectory => Path.Combine(UpdateDirectory, PayloadFolderName);
+    public static string PayloadDirectory => Path.Combine(UpdateDirectory, PayloadFolderName);
 
     private static string ReplacedDirectory => Path.Combine(UpdateDirectory, ReplacedFolderName);
+
+    // The version the last swap was for, until SweepAfterStartup clears it away.
+    public static string? PendingVersion => ReadPending(UpdateDirectory);
+
+    internal static string? ReadPending(string updateDirectory)
+    {
+        try
+        {
+            var path = Path.Combine(updateDirectory, PendingName);
+            return File.Exists(path) ? File.ReadLines(path).FirstOrDefault()?.Trim() : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
 
     // The last update, when it never went in. Set by SweepAfterStartup.
     public static UnfinishedAppUpdate? Unfinished { get; private set; }

@@ -199,6 +199,33 @@
   <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
     <value>Обновление не установилось, поэтому пока можно пользоваться этой версией. Приложение спросит снова при следующем запуске.</value>
   </data>
+  <data name="SteppedUpdate_Title" xml:space="preserve">
+    <value>Сначала один шаг</value>
+  </data>
+  <data name="SteppedUpdate_LeadFormat" xml:space="preserve">
+    <value>Вы обновились со старой версии приложения. Чтобы сохранить установленные моды, списки, группы и заметки, сначала нужно пройти через {0}.</value>
+  </data>
+  <data name="SteppedUpdate_FirstFormat" xml:space="preserve">
+    <value>1. Нажмите {0}. Приложение скачает эту версию и перезапустится в ней.</value>
+  </data>
+  <data name="SteppedUpdate_SecondFormat" xml:space="preserve">
+    <value>2. Там откройте {0} и обновитесь ещё раз.</value>
+  </data>
+  <data name="SteppedUpdate_NothingChanged" xml:space="preserve">
+    <value>Если остановиться здесь, ничего не пропадёт. Ваши файлы такие, какими их оставила старая версия.</value>
+  </data>
+  <data name="SteppedUpdate_GetFormat" xml:space="preserve">
+    <value>Получить {0}</value>
+  </data>
+  <data name="SteppedUpdate_FailedTitle" xml:space="preserve">
+    <value>Не получилось</value>
+  </data>
+  <data name="SteppedUpdate_Without" xml:space="preserve">
+    <value>Запустить без них</value>
+  </data>
+  <data name="SteppedUpdate_WithoutNote" xml:space="preserve">
+    <value>Если запустить без них, приложение не будет знать ваших установленных модов, списков, групп и заметок. Больше оно не спросит. Старые файлы останутся в папке data.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Не удалось проверить обновления</value>
   </data>

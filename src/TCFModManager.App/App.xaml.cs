@@ -16,6 +16,9 @@ public partial class App : Application
     // Set when another copy is already running from this folder, so this one leaves no trace.
     private bool _secondCopy;
 
+    // OPEN-102 S9: closing before anything in data\ has been read, so nothing is written there either.
+    private bool _closedForStep;
+
     private bool _reportingCrash;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -47,8 +50,10 @@ public partial class App : Application
         }
         StartupTimeline.Mark(StartupPoint.SingleInstanceClaimed);
 
+        var needsStep = SteppedUpdate.IsNeeded();
+        var install = needsStep ? new SettingsService().Load().SptInstallPath : AppServices.SptEnvironment.InstallPath;
         AppLog.Start(
-            $"{AppVersion.Current}, SPT install: {AppServices.SptEnvironment.InstallPath ?? "(not set)"}",
+            $"{AppVersion.Current}, SPT install: {install ?? "(not set)"}",
             new SettingsService().Load().DebugMode);
         WineLaunch.DropHostDotnetRoot();
         StartupTimeline.LogStarted();
@@ -82,6 +87,15 @@ public partial class App : Application
         // Animations at the display's refresh rate rather than WPF's default 60 (OPEN-26).
         Motion.ApplyFrameRate();
         StartupTimeline.Mark(StartupPoint.ThemeAndBehaviours);
+
+        // OPEN-102 S9: before AppServices, whose first use reads data\.
+        if (needsStep && !StartsWithoutTheStep())
+        {
+            _closedForStep = true;
+            AppLog.Flush();
+            Shutdown();
+            return;
+        }
 
         // The first window (OPEN-87 C-Q4): the startup checklist, while the rest of this runs and the
         // main window loads behind it.
@@ -193,6 +207,21 @@ public partial class App : Application
         StartupTimeline.Mark(StartupPoint.OnStartupDone);
     }
 
+    // With no other window open, closing this one would end the app under the default mode.
+    private bool StartsWithoutTheStep()
+    {
+        var mode = ShutdownMode;
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        try
+        {
+            return SteppedUpdateWindow.StartsAnyway();
+        }
+        finally
+        {
+            ShutdownMode = mode;
+        }
+    }
+
     private static void OfferLastCrash(LastCrash crash)
     {
         try
@@ -243,7 +272,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        if (_secondCopy)
+        if (_secondCopy || _closedForStep)
         {
             base.OnExit(e);
             return;

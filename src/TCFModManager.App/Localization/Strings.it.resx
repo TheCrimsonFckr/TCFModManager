@@ -199,6 +199,33 @@
   <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
     <value>L'aggiornamento non è riuscito, quindi per ora puoi usare questa versione. L'app lo chiederà di nuovo alla prossima apertura.</value>
   </data>
+  <data name="SteppedUpdate_Title" xml:space="preserve">
+    <value>Prima un passaggio</value>
+  </data>
+  <data name="SteppedUpdate_LeadFormat" xml:space="preserve">
+    <value>Hai aggiornato da una vecchia versione dell'app. Per portare con te mod installati, liste, gruppi e note, deve prima passare per {0}.</value>
+  </data>
+  <data name="SteppedUpdate_FirstFormat" xml:space="preserve">
+    <value>1. Premi {0}. L'app scarica quella versione e si riavvia con essa.</value>
+  </data>
+  <data name="SteppedUpdate_SecondFormat" xml:space="preserve">
+    <value>2. Lì, apri {0} e aggiorna di nuovo.</value>
+  </data>
+  <data name="SteppedUpdate_NothingChanged" xml:space="preserve">
+    <value>Se ti fermi qui non perdi niente. I tuoi file sono come li ha lasciati la vecchia versione.</value>
+  </data>
+  <data name="SteppedUpdate_GetFormat" xml:space="preserve">
+    <value>Ottieni {0}</value>
+  </data>
+  <data name="SteppedUpdate_FailedTitle" xml:space="preserve">
+    <value>Non ha funzionato</value>
+  </data>
+  <data name="SteppedUpdate_Without" xml:space="preserve">
+    <value>Avvia senza</value>
+  </data>
+  <data name="SteppedUpdate_WithoutNote" xml:space="preserve">
+    <value>Se avvii senza, l'app non conoscerà i mod installati né avrà liste, gruppi e note. Non lo chiederà di nuovo. I vecchi file restano nella cartella data.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Impossibile controllare gli aggiornamenti</value>
   </data>

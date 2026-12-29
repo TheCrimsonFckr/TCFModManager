@@ -199,6 +199,33 @@
   <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
     <value>Das Update hat nicht geklappt, du kannst diese Version also vorerst nutzen. Die App fragt beim nächsten Öffnen wieder.</value>
   </data>
+  <data name="SteppedUpdate_Title" xml:space="preserve">
+    <value>Erst ein Zwischenschritt</value>
+  </data>
+  <data name="SteppedUpdate_LeadFormat" xml:space="preserve">
+    <value>Du hast von einer alten Version der App aktualisiert. Damit deine installierten Mods, Listen, Gruppen und Notizen mitkommen, muss sie erst über {0} gehen.</value>
+  </data>
+  <data name="SteppedUpdate_FirstFormat" xml:space="preserve">
+    <value>1. Drücke {0}. Die App lädt diese Version herunter und startet damit neu.</value>
+  </data>
+  <data name="SteppedUpdate_SecondFormat" xml:space="preserve">
+    <value>2. Öffne dort {0} und aktualisiere noch einmal.</value>
+  </data>
+  <data name="SteppedUpdate_NothingChanged" xml:space="preserve">
+    <value>Es geht nichts verloren, wenn du hier aufhörst. Deine Dateien sind so, wie die alte Version sie hinterlassen hat.</value>
+  </data>
+  <data name="SteppedUpdate_GetFormat" xml:space="preserve">
+    <value>{0} holen</value>
+  </data>
+  <data name="SteppedUpdate_FailedTitle" xml:space="preserve">
+    <value>Das hat nicht geklappt</value>
+  </data>
+  <data name="SteppedUpdate_Without" xml:space="preserve">
+    <value>Ohne sie starten</value>
+  </data>
+  <data name="SteppedUpdate_WithoutNote" xml:space="preserve">
+    <value>Startest du ohne sie, kennt die App deine installierten Mods, Listen, Gruppen und Notizen nicht. Sie fragt nicht noch einmal. Die alten Dateien bleiben im Ordner data.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Suche nach Updates fehlgeschlagen</value>
   </data>

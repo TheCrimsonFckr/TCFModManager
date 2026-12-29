@@ -73,6 +73,25 @@ public sealed class AppUpdateService(SpModApiClient spModApi)
         return update;
     }
 
+    // One published version by its number, to put in whether or not it is newer. Null when it isn't listed.
+    public async Task<AppUpdateInfo?> FindAsync(string version, CancellationToken ct = default)
+    {
+        var found = await spModApi.FindModVersionAsync(SelfMod.ModId, version, ct).ConfigureAwait(false);
+        if (found is null) return null;
+
+        return new AppUpdateInfo
+        {
+            CurrentVersion = AppVersion.Current,
+            LatestVersion = found.Version!,
+            ChangeKind = SemanticVersion.Classify(AppVersion.Current, found.Version),
+            DownloadUrl = found.Link,
+            ModPageUrl = SelfMod.ModPageUrl,
+            Changelog = found.Description,
+            DownloadSizeBytes = found.ContentLength,
+            PublishedAt = found.PublishedAt,
+        };
+    }
+
     // Newest version number first; a version that doesn't parse goes after those that do.
     public static IReadOnlyList<AppRelease> ToReleases(IEnumerable<ModVersion> versions) =>
     [

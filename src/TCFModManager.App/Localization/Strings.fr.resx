@@ -199,6 +199,33 @@
   <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
     <value>La mise à jour n'a pas pu être faite, vous pouvez donc utiliser cette version pour l'instant. L'application redemandera à la prochaine ouverture.</value>
   </data>
+  <data name="SteppedUpdate_Title" xml:space="preserve">
+    <value>Une étape d'abord</value>
+  </data>
+  <data name="SteppedUpdate_LeadFormat" xml:space="preserve">
+    <value>Vous venez d'une ancienne version de l'application. Pour garder vos mods installés, listes, groupes et notes, elle doit d'abord passer par {0}.</value>
+  </data>
+  <data name="SteppedUpdate_FirstFormat" xml:space="preserve">
+    <value>1. Appuyez sur {0}. L'application télécharge cette version et redémarre avec.</value>
+  </data>
+  <data name="SteppedUpdate_SecondFormat" xml:space="preserve">
+    <value>2. Là, ouvrez {0} et mettez à jour de nouveau.</value>
+  </data>
+  <data name="SteppedUpdate_NothingChanged" xml:space="preserve">
+    <value>Rien n'est perdu si vous vous arrêtez ici. Vos fichiers sont tels que l'ancienne version les a laissés.</value>
+  </data>
+  <data name="SteppedUpdate_GetFormat" xml:space="preserve">
+    <value>Obtenir {0}</value>
+  </data>
+  <data name="SteppedUpdate_FailedTitle" xml:space="preserve">
+    <value>Cela n'a pas fonctionné</value>
+  </data>
+  <data name="SteppedUpdate_Without" xml:space="preserve">
+    <value>Démarrer sans</value>
+  </data>
+  <data name="SteppedUpdate_WithoutNote" xml:space="preserve">
+    <value>Si vous démarrez sans, l'application ne connaîtra ni vos mods installés, ni vos listes, groupes et notes. Elle ne redemandera pas. Les anciens fichiers restent dans le dossier data.</value>
+  </data>
   <data name="AppUpdate_CheckFailedTitle" xml:space="preserve">
     <value>Impossible de vérifier les mises à jour</value>
   </data>

@@ -4986,6 +4986,37 @@ Expected it here? Check the address, and that the list reached the server's conf
   <data name="AppUpdate_RequiredLaterNote" xml:space="preserve">
     <value>The update didn't go in, so you can use this version for now. The app asks again the next time it opens.</value>
   </data>
+  <data name="SteppedUpdate_Title" xml:space="preserve">
+    <value>One step first</value>
+  </data>
+  <data name="SteppedUpdate_LeadFormat" xml:space="preserve">
+    <value>You've updated from an old version of the app. To bring your installed mods, lists, groups and notes with you, it has to go through {0} first.</value>
+    <comment>{0} is a version, such as v1.37.1-beta.</comment>
+  </data>
+  <data name="SteppedUpdate_FirstFormat" xml:space="preserve">
+    <value>1. Press {0}. The app downloads that version and restarts in it.</value>
+    <comment>{0} is the label of the button, SteppedUpdate_GetFormat.</comment>
+  </data>
+  <data name="SteppedUpdate_SecondFormat" xml:space="preserve">
+    <value>2. There, open {0} and update again.</value>
+    <comment>{0} is the App update page's name.</comment>
+  </data>
+  <data name="SteppedUpdate_NothingChanged" xml:space="preserve">
+    <value>Nothing is lost if you stop here. Your files are as the old version left them.</value>
+  </data>
+  <data name="SteppedUpdate_GetFormat" xml:space="preserve">
+    <value>Get {0}</value>
+    <comment>{0} is a version, such as v1.37.1-beta.</comment>
+  </data>
+  <data name="SteppedUpdate_FailedTitle" xml:space="preserve">
+    <value>That didn't work</value>
+  </data>
+  <data name="SteppedUpdate_Without" xml:space="preserve">
+    <value>Start without them</value>
+  </data>
+  <data name="SteppedUpdate_WithoutNote" xml:space="preserve">
+    <value>If you start without them, the app won't know which mods you installed or have your lists, groups and notes. It won't ask again. The old files stay in the data folder.</value>
+  </data>
   <data name="AppUpdate_PatchBodyFormat" xml:space="preserve">
     <value>{0} only changes the last number (x.x.●), so it's fixes to how the current version already works - nothing new to learn. Safe to skip if nothing is broken for you.</value>
     <comment>{0} is the new version number. The x.x.● picture shows which part of the number changed - keep it as it is.</comment>

@@ -1,0 +1,85 @@
+<ui:FluentWindow
+    x:Class="TCFModManager.App.Views.SteppedUpdateWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:loc="clr-namespace:TCFModManager.App.Localization"
+    Width="520"
+    SizeToContent="Height"
+    ResizeMode="NoResize"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    ExtendsContentIntoTitleBar="True"
+    TextOptions.TextFormattingMode="Display"
+    TextOptions.TextRenderingMode="ClearType">
+    <!-- OPEN-102 S9: the data here is from a build whose files only v1.37.1-beta and a few before it can carry over. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{loc:Str SteppedUpdate_Title}" ShowMinimize="False" ShowMaximize="False" />
+
+        <StackPanel Grid.Row="1" Margin="24,12,24,24">
+            <ui:InfoBar
+                x:Name="FailedBar"
+                Margin="0,0,0,16"
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Error"
+                Title="{loc:Str SteppedUpdate_FailedTitle}"
+                Visibility="Collapsed" />
+
+            <TextBlock
+                x:Name="LeadText"
+                Style="{StaticResource DialogText}"
+                Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock
+                x:Name="FirstStepText"
+                Margin="0,12,0,0"
+                Style="{StaticResource DialogText}"
+                Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock
+                x:Name="SecondStepText"
+                Margin="0,4,0,0"
+                Style="{StaticResource DialogText}"
+                Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock
+                Margin="0,12,0,0"
+                Style="{StaticResource DialogText}"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{loc:Str SteppedUpdate_NothingChanged}" />
+            <TextBlock
+                x:Name="WithoutText"
+                Margin="0,4,0,0"
+                Style="{StaticResource DialogText}"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{loc:Str SteppedUpdate_WithoutNote}"
+                Visibility="Collapsed" />
+
+            <StackPanel x:Name="ProgressPanel" Margin="0,16,0,0" Visibility="Collapsed">
+                <TextBlock
+                    x:Name="StatusText"
+                    Margin="0,0,0,6"
+                    Style="{StaticResource DialogText}"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <ProgressBar x:Name="Progress" Height="6" Minimum="0" Maximum="1" />
+            </StackPanel>
+
+            <StackPanel Margin="0,20,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    x:Name="WithoutButton"
+                    Margin="0,0,8,0"
+                    Content="{loc:Str SteppedUpdate_Without}"
+                    Click="WithoutButton_Click"
+                    Visibility="Collapsed" />
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Content="{loc:Str AppUpdate_RequiredCloseApp}"
+                    Click="CloseButton_Click" />
+                <ui:Button x:Name="GetButton" Appearance="Primary" IsDefault="True" Click="GetButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

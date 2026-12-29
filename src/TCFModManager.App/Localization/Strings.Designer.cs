@@ -1405,6 +1405,15 @@ internal static class Strings
     internal static string AppUpdate_RequiredCloseApp => LocalizationService.Get("AppUpdate_RequiredCloseApp");
     internal static string AppUpdate_RequiredLater => LocalizationService.Get("AppUpdate_RequiredLater");
     internal static string AppUpdate_RequiredLaterNote => LocalizationService.Get("AppUpdate_RequiredLaterNote");
+    internal static string SteppedUpdate_Title => LocalizationService.Get("SteppedUpdate_Title");
+    internal static string SteppedUpdate_LeadFormat => LocalizationService.Get("SteppedUpdate_LeadFormat");
+    internal static string SteppedUpdate_FirstFormat => LocalizationService.Get("SteppedUpdate_FirstFormat");
+    internal static string SteppedUpdate_SecondFormat => LocalizationService.Get("SteppedUpdate_SecondFormat");
+    internal static string SteppedUpdate_NothingChanged => LocalizationService.Get("SteppedUpdate_NothingChanged");
+    internal static string SteppedUpdate_GetFormat => LocalizationService.Get("SteppedUpdate_GetFormat");
+    internal static string SteppedUpdate_FailedTitle => LocalizationService.Get("SteppedUpdate_FailedTitle");
+    internal static string SteppedUpdate_Without => LocalizationService.Get("SteppedUpdate_Without");
+    internal static string SteppedUpdate_WithoutNote => LocalizationService.Get("SteppedUpdate_WithoutNote");
     internal static string AppUpdate_PatchBodyFormat => LocalizationService.Get("AppUpdate_PatchBodyFormat");
     internal static string AppUpdate_MinorBodyFormat => LocalizationService.Get("AppUpdate_MinorBodyFormat");
     internal static string AppUpdate_MajorBodyFormat => LocalizationService.Get("AppUpdate_MajorBodyFormat");

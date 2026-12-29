@@ -21,7 +21,7 @@ Closing the banner skips that release - it won't come back for that version, tho
 The copy only adds and replaces files - it never mirrors the folder - so `data\` is left exactly as it was. Your SPT path, install history and kept configs all survive an update.
 
 > [!WARNING]
-> **Coming from v1.31.1-beta or older?** Update to v1.37.1-beta first, or your installed mods, lists, groups and notes won't carry over.
+> **Coming from v1.31.1-beta or older?** You have to go through v1.37.1-beta, or your installed mods, lists, groups and notes won't carry over. From v2.1.0 the app notices this the first time it opens and changes nothing until you choose. Press **Get v1.37.1-beta**, and it installs that version and restarts in it. Then update again from its **App update** page.
 
 > [!NOTE]
 > **If anything goes wrong, the version you already have is left alone.** No write access, not enough disk space, a copy that doesn't complete - in every case the app comes back as it was. A bar at the top of the window says the update didn't go in, and this page says so until it has. The new build stays in `.tcfmmUpdate\payload\`, so you can try again or close the app and copy it over by hand.
