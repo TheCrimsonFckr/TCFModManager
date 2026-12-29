@@ -208,6 +208,8 @@ public sealed class SpModTraffic
     // Once for all the requests of the same wait.
     private void SayWaiting(TimeSpan wait)
     {
+        if (wait < TimeSpan.FromSeconds(1)) return;
+
         lock (_lock)
         {
             var now = _clock.GetUtcNow();

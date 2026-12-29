@@ -52,37 +52,106 @@
         <ui:TitleBar
             x:Name="RootTitleBar"
             Grid.Row="0"
+            Panel.ZIndex="1"
             ShowHelp="True"
             HelpClicked="RootTitleBar_HelpClicked"
             Title="{Binding WindowTitle, Source={x:Static app:AppServices.SptEnvironment}}">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon x:Name="TitleBarIcon" />
             </ui:TitleBar.Icon>
-            <!-- OPEN-76: left of the caption "?", sized and top-aligned like the caption buttons (44x30). TitleBar hit-tests TrailingContent as client area, so these click. -->
+            <!-- OPEN-76: left of the caption "?", sized and top-aligned like the caption buttons (44x30). TitleBar hit-tests
+                 TrailingContent as client area, so these click. The negative margin takes the panel under the four caption
+                 buttons (176) and over the 8 between the title bar and the page. -->
             <ui:TitleBar.TrailingContent>
-                <StackPanel
-                    Orientation="Horizontal"
-                    VerticalAlignment="Top"
-                    DataContext="{x:Static app:AppServices.SpModAccount}">
-                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8). -->
+                <Grid Margin="0,0,-176,-8" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Grid.Row="0"
+                        Margin="0,0,176,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        DataContext="{x:Static app:AppServices.SpModAccount}">
+                        <ui:Button
+                            x:Name="AppEndorseButton"
+                            behaviors:TourTarget.Key="titlebar.endorse"
+                            Width="44"
+                            Height="30"
+                            Padding="0"
+                            VerticalAlignment="Top"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            CornerRadius="0"
+                            Appearance="Transparent"
+                            BorderThickness="0"
+                            ToolTip="{loc:Str MainWindow_EndorseAppToolTip}"
+                            Visibility="{Binding IsSignedIn, Converter={StaticResource BoolToVis}}">
+                            <ui:Button.Icon>
+                                <ui:SymbolIcon Symbol="ThumbLike24" FontSize="16" />
+                            </ui:Button.Icon>
+                        </ui:Button>
+                        <ui:Button
+                            Width="44"
+                            Height="30"
+                            Padding="0"
+                            VerticalAlignment="Top"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            CornerRadius="0"
+                            Appearance="Transparent"
+                            BorderThickness="0"
+                            ToolTip="{loc:Str MainWindow_DiscordToolTip}"
+                            Click="DiscordButton_Click">
+                            <ui:Button.Icon>
+                                <ui:ImageIcon x:Name="DiscordIcon" Width="18" Height="14" />
+                            </ui:Button.Icon>
+                        </ui:Button>
+                        <ui:Button
+                            x:Name="AccountButton"
+                            behaviors:TourTarget.Key="titlebar.account"
+                            Width="44"
+                            Height="30"
+                            Padding="0"
+                            VerticalAlignment="Top"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            CornerRadius="0"
+                            Appearance="Transparent"
+                            BorderThickness="0"
+                            ToolTip="{Binding TitleBarToolTip}"
+                            Visibility="{Binding IsAvailable, Converter={StaticResource BoolToVis}}"
+                            Click="AccountButton_Click">
+                            <ui:Button.Icon>
+                                <ui:SymbolIcon Symbol="Person24" FontSize="16" Filled="{Binding IsSignedIn}" />
+                            </ui:Button.Icon>
+                        </ui:Button>
+                    </StackPanel>
+
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8 and Q10). Under the caption buttons. -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"
-                        Height="30"
+                        Grid.Row="1"
+                        Height="24"
+                        Margin="0,1,10,0"
                         Padding="10,0"
+                        HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         VerticalContentAlignment="Center"
-                        CornerRadius="0"
-                        Appearance="Transparent"
+                        CornerRadius="4"
                         BorderThickness="0"
                         DataContext="{x:Static app:AppServices.SpModUsage}"
                         ToolTip="{Binding ToolTip}"
                         Click="SpModUsageButton_Click">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock FontSize="12" Text="{Binding MinuteTicker}">
+                            <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding MinuteTicker}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsMinuteHigh}" Value="True">
                                                 <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
@@ -94,10 +163,10 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
-                            <TextBlock Margin="16,0,0,0" FontSize="12" Text="{Binding Ticker}">
+                            <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Text="{Binding Ticker}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsHigh}" Value="True">
                                                 <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
@@ -111,60 +180,7 @@
                             </TextBlock>
                         </StackPanel>
                     </ui:Button>
-                    <ui:Button
-                        x:Name="AppEndorseButton"
-                        behaviors:TourTarget.Key="titlebar.endorse"
-                        Width="44"
-                        Height="30"
-                        Padding="0"
-                        VerticalAlignment="Top"
-                        HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Center"
-                        CornerRadius="0"
-                        Appearance="Transparent"
-                        BorderThickness="0"
-                        ToolTip="{loc:Str MainWindow_EndorseAppToolTip}"
-                        Visibility="{Binding IsSignedIn, Converter={StaticResource BoolToVis}}">
-                        <ui:Button.Icon>
-                            <ui:SymbolIcon Symbol="ThumbLike24" FontSize="16" />
-                        </ui:Button.Icon>
-                    </ui:Button>
-                    <ui:Button
-                        Width="44"
-                        Height="30"
-                        Padding="0"
-                        VerticalAlignment="Top"
-                        HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Center"
-                        CornerRadius="0"
-                        Appearance="Transparent"
-                        BorderThickness="0"
-                        ToolTip="{loc:Str MainWindow_DiscordToolTip}"
-                        Click="DiscordButton_Click">
-                        <ui:Button.Icon>
-                            <ui:ImageIcon x:Name="DiscordIcon" Width="18" Height="14" />
-                        </ui:Button.Icon>
-                    </ui:Button>
-                    <ui:Button
-                        x:Name="AccountButton"
-                        behaviors:TourTarget.Key="titlebar.account"
-                        Width="44"
-                        Height="30"
-                        Padding="0"
-                        VerticalAlignment="Top"
-                        HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Center"
-                        CornerRadius="0"
-                        Appearance="Transparent"
-                        BorderThickness="0"
-                        ToolTip="{Binding TitleBarToolTip}"
-                        Visibility="{Binding IsAvailable, Converter={StaticResource BoolToVis}}"
-                        Click="AccountButton_Click">
-                        <ui:Button.Icon>
-                            <ui:SymbolIcon Symbol="Person24" FontSize="16" Filled="{Binding IsSignedIn}" />
-                        </ui:Button.Icon>
-                    </ui:Button>
-                </StackPanel>
+                </Grid>
             </ui:TitleBar.TrailingContent>
         </ui:TitleBar>
 
