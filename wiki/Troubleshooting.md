@@ -19,13 +19,13 @@ sp-mod limits how much one connection can ask for: 40 requests in 10 seconds, an
 Restarting the app or retrying won't end it sooner. If you've changed connection since, press **Refresh cache** or **Check now** and the app asks once more. Other PCs on the same connection count towards the limit too. Downloading in your browser still works meanwhile.
 
 ## The app says it has reached its daily limit
-The app keeps to 2,500 requests a day to sp-mod from one connection, to go easy on the site. It keeps count, and the number is in the title bar. Click it for the details.
+The app keeps to 2,000 requests a day to sp-mod from one connection, to go easy on the site. It keeps count, and the number is in the title bar. Click it to open Help on how the limit works.
 
 - At **750** the app's own checks stop. Browse, installs and updates still work.
 - At **1,200** it asks before going on.
-- At **2,000** it sends nothing for the rest of the day. The gap up to 2,500 leaves room for PCs it can't see.
+- At **2,000** it sends nothing for the rest of the day. Another 500 are kept as overflow, for PCs it can't see.
 
-The day starts at midnight GMT, and so does the count. The tooltip on the number gives that in your own time.
+The day starts at midnight GMT, and so does the count. The Help topic gives that in your own time.
 
 Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks.
 

@@ -64,7 +64,7 @@
                     Orientation="Horizontal"
                     VerticalAlignment="Top"
                     DataContext="{x:Static app:AppServices.SpModAccount}">
-                    <!-- OPEN-102 S5: the requests to sp-mod today, of the app's 2,500 a day. -->
+                    <!-- OPEN-102 S5: the requests to sp-mod today, of the 2,000 the app keeps to. -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"

@@ -11524,13 +11524,13 @@ Les détails sont dans le journal :
     <value>À {0}, il devient rouge et l'application vous demande avant d'en envoyer d'autres. À {1}, elle n'envoie plus rien jusqu'à la remise à zéro. Vos mods continuent de fonctionner.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
-    <value>Les PC sur la même connexion partagent la limite. Pour les additionner, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
+    <value>Les PC sur la même connexion partagent la limite. {3} de plus restent en réserve pour les PC que l'application ne voit pas. Pour tous les compter, activez {2} dans {0}, sous {1}, sur chaque PC.</value>
   </data>
   <data name="Help_Options_Requests_Note" xml:space="preserve">
     <value>Les PC s'indiquent seulement combien de requêtes ils ont envoyées. Windows peut vous demander d'autoriser l'application dans son pare-feu.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>requêtes, limite quotidienne, 2500, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
+    <value>requêtes, limite quotidienne, 2000, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Enregistrer, partager et appliquer des ensembles de mods.</value>
@@ -13748,7 +13748,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>sp-mod refuse toutes les requêtes de votre connexion. L'application réessaiera à {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui. L'application n'en envoie plus jusqu'à {1}, pour rester sous sa propre limite de {2:N0} par jour.</value>
+    <value>{0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui. L'application se limite à {2:N0} par jour et n'en envoie donc plus jusqu'à {1}.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
     <value>Les vérifications automatiques sont arrêtées jusqu'à {1} : {0:N0} requêtes ont été envoyées à sp-mod depuis cette connexion aujourd'hui.</value>
@@ -13782,9 +13782,6 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   </data>
   <data name="Usage_AskOthersUnseen" xml:space="preserve">
     <value>Les autres PC de votre connexion comptent aussi, et leurs requêtes ne sont pas dans ce nombre.</value>
-  </data>
-  <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>L'application s'arrête d'elle-même à {0:N0}. Le compteur repart à zéro à {1}.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Continuer</value>

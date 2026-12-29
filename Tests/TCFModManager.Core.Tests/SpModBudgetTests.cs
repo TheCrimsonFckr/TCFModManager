@@ -7,7 +7,7 @@ using static TCFModManager.Core.Tests.PausingSpMod;
 
 namespace TCFModManager.Core.Tests;
 
-// OPEN-102 S5: a day's requests are counted and held back well before 2,500, and a refused connection stops asking.
+// OPEN-102 S5: a day's requests are counted and held back at the app's limits, and a refused connection stops asking.
 public sealed class SpModBudgetTests : IDisposable
 {
     private const string Pong = """{"success":true,"data":{"message":"pong"}}""";

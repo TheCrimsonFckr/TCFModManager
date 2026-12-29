@@ -187,7 +187,7 @@ internal static class TourCatalog
         [
             new("titlebar.usage", () => Strings.Tour_New210_Limit_Title,
                 () => LocalizationService.Text(Strings.Tour_New210_Limit_BodyFormat,
-                    SpModBudget.Ceiling, ApiProblems.Clock(AppServices.SpModApi.Traffic.Usage.StartsAgainAt))),
+                    SpModBudget.Stops, ApiProblems.Clock(AppServices.SpModApi.Traffic.Usage.StartsAgainAt))),
             new("titlebar.usage", () => Strings.Tour_New210_Stops_Title,
                 () => LocalizationService.Text(Strings.Tour_New210_Stops_BodyFormat,
                     SpModBudget.AutomaticStops, SpModBudget.AsksFrom, SpModBudget.Stops)),

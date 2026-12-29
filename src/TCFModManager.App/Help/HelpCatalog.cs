@@ -884,12 +884,13 @@ internal static class HelpCatalog
             // OPEN-102.
             Topic(SpModRequestsTopicId, () => Strings.Help_Options_Requests_Title,
                 Step(() => Strings.Help_Options_Requests_Step1,
-                    () => SpModBudget.Ceiling.ToString("N0"), () => SpModUsageViewModel.StartsAgain),
+                    () => SpModBudget.Stops.ToString("N0"), () => SpModUsageViewModel.StartsAgain),
                 Step(() => Strings.Help_Options_Requests_Step2, () => SpModBudget.AutomaticStops.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step3,
                     () => SpModBudget.AsksFrom.ToString("N0"), () => SpModBudget.Stops.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step4,
-                    () => Strings.Nav_Options, () => Strings.Options_UsageHeader, () => Strings.Options_UsageNetworkTitle))
+                    () => Strings.Nav_Options, () => Strings.Options_UsageHeader, () => Strings.Options_UsageNetworkTitle,
+                    () => SpModBudget.Overflow.ToString("N0")))
                 .WithNote(() => Strings.Help_Options_Requests_Note)
                 .WithKeywords(() => Strings.Help_Options_Requests_Keywords)
                 .WithPage(typeof(OptionsPage))

@@ -14378,14 +14378,14 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <comment>{0} and {1} are numbers of requests, filled in by the app and shown in bold.</comment>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
-    <value>PCs on the same connection share the limit. To add them up, turn on {2} in {0}, under {1}, on each PC.</value>
-    <comment>Each {n} is the label of a control, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+    <value>PCs on the same connection share the limit. Another {3} are kept as overflow for PCs the app can't see. To count them all, turn on {2} in {0}, under {1}, on each PC.</value>
+    <comment>{0} to {2} are labels of controls and {3} a number of requests, all filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
   </data>
   <data name="Help_Options_Requests_Note" xml:space="preserve">
     <value>The PCs only tell each other how many requests they've sent. Windows may ask you to let the app through its firewall.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>requests, daily limit, 2500, counter, number at the top, title bar, api, too many requests, blocked, network, firewall</value>
+    <value>requests, daily limit, 2000, counter, number at the top, title bar, api, too many requests, blocked, network, firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Save, share and apply sets of mods.</value>
@@ -16763,8 +16763,8 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: sp-mod answers 403 to everything from this connection. {0} is a clock time.</comment>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>{0:N0} requests went to sp-mod from this connection today. The app sends no more until {1}, to stay under its own limit of {2:N0} a day.</value>
-    <comment>OPEN-102 S5: the app's own stop. {0} is today's requests, {1} a clock time, {2} is 2,500.</comment>
+    <value>{0:N0} requests went to sp-mod from this connection today. The app keeps to {2:N0} a day, so it sends no more until {1}.</value>
+    <comment>OPEN-102 S5: the app's own stop. {0} is today's requests, {1} a clock time, {2} is 2,000.</comment>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
     <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection today.</value>
@@ -16798,7 +16798,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
     <value>This connection has sent sp-mod {0:N0} requests today. The app keeps to {1:N0} a day, to go easy on the site.</value>
-    <comment>OPEN-102 S5: {0} is today's requests, {1} is 2,500.</comment>
+    <comment>OPEN-102 S5: {0} is today's requests, {1} is 2,000.</comment>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} of them came from other PCs on your network.</value>
@@ -16807,10 +16807,6 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   <data name="Usage_AskOthersUnseen" xml:space="preserve">
     <value>Other PCs on your connection count too, and none of theirs are in this number.</value>
     <comment>OPEN-102 S5: shown when no other PC's requests are in the count.</comment>
-  </data>
-  <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>The app stops by itself at {0:N0}. The count starts again at {1}.</value>
-    <comment>OPEN-102 S5: {0} is 2,000, {1} is midnight GMT as a local clock time.</comment>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Carry on</value>
@@ -16822,7 +16818,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
     <value>The app keeps to {0:N0} a day, to go easy on the site.</value>
-    <comment>OPEN-102 S5: {0} is 2,500.</comment>
+    <comment>OPEN-102 S5: {0} is 2,000.</comment>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Add other PCs on this network</value>

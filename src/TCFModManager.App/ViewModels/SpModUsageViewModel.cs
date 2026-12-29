@@ -72,7 +72,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     public int Sent => Usage.Total;
 
-    public string Ticker => string.Join(" / ", Sent.ToString("N0"), SpModBudget.Ceiling.ToString("N0"));
+    public string Ticker => string.Join(" / ", Sent.ToString("N0"), SpModBudget.Stops.ToString("N0"));
 
     public bool IsHigh => Sent is >= SpModBudget.AutomaticStops and < SpModBudget.AsksFrom;
 
@@ -86,7 +86,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         ? Text(Strings.Usage_SplitFormat, Usage.ThisPc, Usage.Network)
         : null;
 
-    public string OptionsHint => Text(Strings.Options_UsageHintFormat, SpModBudget.Ceiling);
+    public string OptionsHint => Text(Strings.Options_UsageHintFormat, SpModBudget.Stops);
 
     public string? NetworkLine =>
         !AddsNetwork ? null
@@ -153,11 +153,11 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         var yes = AskWindow.Show(new AskRequest
         {
             Title = Strings.Usage_AskTitle,
-            Lead = Text(Strings.Usage_AskLeadFormat, sent, SpModBudget.Ceiling),
+            Lead = Text(Strings.Usage_AskLeadFormat, sent, SpModBudget.Stops),
             Detail =
             [
                 others > 0 ? Text(Strings.Usage_AskOthersFormat, others) : Strings.Usage_AskOthersUnseen,
-                Text(Strings.Usage_AskStopsFormat, SpModBudget.Stops, StartsAgain),
+                Text(Strings.Usage_StartsAgainFormat, StartsAgain),
             ],
             First = Strings.Usage_AskCarryOn,
             Default = AskChoice.Cancel,

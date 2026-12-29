@@ -11524,13 +11524,13 @@ I dettagli sono nel log:
     <value>A {0} diventa rosso e l'app chiede prima di inviarne altre. A {1} non invia più niente finché il conteggio non riparte. I mod che hai continuano a funzionare.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
-    <value>I PC sulla stessa connessione condividono il limite. Per sommarli, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
+    <value>I PC sulla stessa connessione condividono il limite. Altre {3} restano di riserva per i PC che l'app non vede. Per contarli tutti, attiva {2} in {0}, sotto {1}, su ogni PC.</value>
   </data>
   <data name="Help_Options_Requests_Note" xml:space="preserve">
     <value>I PC si comunicano solo quante richieste hanno inviato. Windows potrebbe chiederti di consentire l'app nel firewall.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>richieste, limite giornaliero, 2500, contatore, numero in alto, barra del titolo, API, troppe richieste, bloccato, rete, firewall</value>
+    <value>richieste, limite giornaliero, 2000, contatore, numero in alto, barra del titolo, API, troppe richieste, bloccato, rete, firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Salva, condividi e applica set di mod.</value>
@@ -13748,7 +13748,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>sp-mod rifiuta ogni richiesta dalla tua connessione. L'app riproverà alle {0}.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>Oggi sono partite {0:N0} richieste a sp-mod da questa connessione. L'app non ne invia altre fino alle {1}, per restare sotto il proprio limite di {2:N0} al giorno.</value>
+    <value>Oggi sono partite {0:N0} richieste a sp-mod da questa connessione. L'app si limita a {2:N0} al giorno, quindi non ne invia altre fino alle {1}.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
     <value>I controlli automatici sono fermi fino alle {1}: oggi sono partite {0:N0} richieste a sp-mod da questa connessione.</value>
@@ -13782,9 +13782,6 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
   </data>
   <data name="Usage_AskOthersUnseen" xml:space="preserve">
     <value>Contano anche gli altri PC della tua connessione, e le loro richieste non sono in questo numero.</value>
-  </data>
-  <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>L'app si ferma da sola a {0:N0}. Il conteggio riparte alle {1}.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Continua</value>

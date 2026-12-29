@@ -4,19 +4,20 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.SpModApi;
 
-// The limits on the requests of a day (OPEN-102 Q13). Ceiling is for a whole connection, the rest for what the app can count.
+// The limits on the requests of a day (OPEN-102 Q13, Q24).
 public static class SpModBudget
 {
-    public const int Ceiling = 2500;
-
     // Automatic requests stop here.
     public const int AutomaticStops = 750;
 
     // A press asks the user first from here.
     public const int AsksFrom = 1200;
 
-    // Nothing is sent from here.
+    // The day's limit: nothing is sent from here.
     public const int Stops = 2000;
+
+    // On top of the limit, for requests the app can't count, such as another PC's on the connection.
+    public const int Overflow = 500;
 }
 
 //

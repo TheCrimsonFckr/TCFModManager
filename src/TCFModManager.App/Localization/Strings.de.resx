@@ -11524,13 +11524,13 @@ Die Details stehen im Log:
     <value>Bei {0} wird sie rot, und die App fragt, bevor sie mehr sendet. Ab {1} sendet sie nichts mehr, bis die Zählung neu beginnt. Deine Mods funktionieren weiter.</value>
   </data>
   <data name="Help_Options_Requests_Step4" xml:space="preserve">
-    <value>PCs an derselben Verbindung teilen sich das Limit. Um sie zusammenzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
+    <value>PCs an derselben Verbindung teilen sich das Limit. Weitere {3} bleiben als Reserve für PCs, die die App nicht sieht. Um alle mitzuzählen, schalte in {0} unter {1} auf jedem PC {2} ein.</value>
   </data>
   <data name="Help_Options_Requests_Note" xml:space="preserve">
     <value>Die PCs teilen einander nur mit, wie viele Anfragen sie gesendet haben. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>Anfragen, Tageslimit, 2500, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
+    <value>Anfragen, Tageslimit, 2000, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Mod-Sets speichern, teilen und anwenden.</value>
@@ -13748,7 +13748,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>sp-mod lehnt jede Anfrage von deiner Verbindung ab. Die App versucht es um {0} erneut.</value>
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
-    <value>Heute gingen {0:N0} Anfragen von dieser Verbindung an sp-mod. Bis {1} sendet die App keine mehr, um unter ihrem eigenen Limit von {2:N0} am Tag zu bleiben.</value>
+    <value>Heute gingen {0:N0} Anfragen von dieser Verbindung an sp-mod. Die App beschränkt sich auf {2:N0} am Tag und sendet daher bis {1} keine mehr.</value>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
     <value>Automatische Prüfungen pausieren bis {1}: Heute gingen {0:N0} Anfragen von dieser Verbindung an sp-mod.</value>
@@ -13782,9 +13782,6 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
   </data>
   <data name="Usage_AskOthersUnseen" xml:space="preserve">
     <value>Andere PCs an deiner Verbindung zählen mit, sind in dieser Zahl aber nicht enthalten.</value>
-  </data>
-  <data name="Usage_AskStopsFormat" xml:space="preserve">
-    <value>Die App hört bei {0:N0} von selbst auf. Um {1} beginnt die Zählung neu.</value>
   </data>
   <data name="Usage_AskCarryOn" xml:space="preserve">
     <value>Weitermachen</value>

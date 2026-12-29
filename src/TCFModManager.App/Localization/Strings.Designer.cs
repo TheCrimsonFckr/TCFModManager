@@ -4568,7 +4568,6 @@ internal static class Strings
     internal static string Usage_AskLeadFormat => LocalizationService.Get("Usage_AskLeadFormat");
     internal static string Usage_AskOthersFormat => LocalizationService.Get("Usage_AskOthersFormat");
     internal static string Usage_AskOthersUnseen => LocalizationService.Get("Usage_AskOthersUnseen");
-    internal static string Usage_AskStopsFormat => LocalizationService.Get("Usage_AskStopsFormat");
     internal static string Usage_AskCarryOn => LocalizationService.Get("Usage_AskCarryOn");
     internal static string Options_UsageHeader => LocalizationService.Get("Options_UsageHeader");
     internal static string Options_UsageHintFormat => LocalizationService.Get("Options_UsageHintFormat");

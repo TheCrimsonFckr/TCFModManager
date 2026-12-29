@@ -58,7 +58,7 @@ public static class ApiProblems
         return why switch
         {
             SpModHold.Refused => LocalizationService.Text(Strings.Api_RefusedUntilFormat, Clock(until)),
-            SpModHold.DayLimit => LocalizationService.Text(Strings.Api_DayLimitFormat, sent, Clock(until), SpModBudget.Ceiling),
+            SpModHold.DayLimit => LocalizationService.Text(Strings.Api_DayLimitFormat, sent, Clock(until), SpModBudget.Stops),
             SpModHold.AutomaticLimit => LocalizationService.Text(Strings.Api_AutomaticLimitFormat, sent, Clock(until)),
             SpModHold.NotCarriedOn => Strings.Api_NotCarriedOn,
             _ => LocalizationService.Text(Strings.Api_PausedUntilFormat, Clock(until)),
