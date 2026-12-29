@@ -24,13 +24,16 @@ public static class CatalogMerge
     private static readonly Kind<Addon> Addons = new(a => a.Id, a => a.UpdatedAt, ReleasesOf, _ => true);
 
     public static string ReleasesOf(Mod mod) =>
-        string.Join(',', (mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{Builds(v)}"));
+        InAnyOrder((mod.Versions ?? []).Select(v => $"{v.Id}:{v.Version}:{v.SptVersionConstraint}:{Builds(v)}"));
 
     // A listing read by itself has the one file of a one-file release; the catalog leaves that out.
     private static int Builds(ModVersionSummary version) => version.Builds is { Count: > 1 } builds ? builds.Count : 0;
 
     public static string ReleasesOf(Addon addon) =>
-        string.Join(',', (addon.Versions ?? []).Select(v => $"{v.Id}:{v.Version}"));
+        InAnyOrder((addon.Versions ?? []).Select(v => $"{v.Id}:{v.Version}"));
+
+    // Two releases with the same version number swap places from one answer to the next.
+    private static string InAnyOrder(IEnumerable<string> releases) => string.Join(',', releases.Order(StringComparer.Ordinal));
 
     // Listings that changed: replaced where they are held, added where they aren't, and taken out where
     // a mod no longer reaches the SPT floor. The rest stay.

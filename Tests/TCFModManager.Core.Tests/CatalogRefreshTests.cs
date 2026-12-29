@@ -256,6 +256,29 @@ public class CatalogRefreshTests
         Assert.Equal(1, CatalogMerge.Known([held], [fresh]).Replaced);
     }
 
+    // sp-mod sends two releases with the same version number in either order.
+    [Fact]
+    public void ReleasesInAnotherOrderAreNotNewOnes()
+    {
+        ModVersionSummary first = new() { Id = 1, Version = "1.0.0" }, second = new() { Id = 2, Version = "1.0.0" }, third = new() { Id = 3, Version = "1.0.0" };
+        var held = Listing(1, Now);
+        var fresh = Listing(1, Now);
+        held.Versions = [first, second];
+        fresh.Versions = [second, first];
+
+        Assert.Equal(0, CatalogMerge.Changes([held], [fresh]).Released);
+
+        fresh.Versions = [third, first];
+        Assert.Equal(1, CatalogMerge.Changes([held], [fresh]).Released);
+
+        AddonVersionSummary one = new() { Id = 1, Version = "1.0.0" }, two = new() { Id = 2, Version = "1.0.0" };
+        var heldAddon = AddonListing(1, Now);
+        var freshAddon = AddonListing(1, Now);
+        heldAddon.Versions = [one, two];
+        freshAddon.Versions = [two, one];
+        Assert.Equal(0, CatalogMerge.Changes([heldAddon], [freshAddon]).Released);
+    }
+
     // ---- kept between launches ----
 
     [Fact]

@@ -1,3 +1,4 @@
+using TCFModManager.Core.Models;
 
 namespace TCFModManager.Core.Services;
 
@@ -13,12 +14,18 @@ public sealed class DependencyFlagStore
     private readonly JsonFile<CachedFlags> _file =
         new(Path.Combine(AppPaths.DataDirectory, "dependencyFlags.json"), preserveDamaged: false);
 
-    // One mod's cached answer. CheckedAt is compared against the mod's own UpdatedAt to
-    // decide whether the answer still holds.
+    // One mod's cached answer, which holds until its listing changes. CheckedAt is the listing's own
+    // UpdatedAt: the answer is about the newest release that listing had, and sp-mod's list can be
+    // hours behind.
     public sealed class Entry
     {
         public bool HasDependencies { get; set; }
         public DateTimeOffset CheckedAt { get; set; }
+
+        public static Entry For(Mod mod, bool hasDependencies) =>
+            new() { HasDependencies = hasDependencies, CheckedAt = mod.UpdatedAt ?? DateTimeOffset.UtcNow };
+
+        public bool HoldsFor(Mod mod) => mod.UpdatedAt is not { } updated || CheckedAt >= updated;
     }
 
     private sealed class CachedFlags

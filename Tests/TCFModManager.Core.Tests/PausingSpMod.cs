@@ -68,6 +68,14 @@ internal sealed class PausingSpMod : HttpMessageHandler
 
         public DateTimeOffset Now { get; set; } = new(2026, 12, 28, 19, 49, 27, TimeSpan.Zero);
 
+        public bool HasWaited
+        {
+            get { lock (_waits) return _waits.Count > 0; }
+        }
+
+        // Reset to hold every wait until it is set again.
+        public ManualResetEventSlim Running { get; } = new(true);
+
         // The waits of a second or more, leaving out the short rest between pages.
         public IReadOnlyList<TimeSpan> Waits
         {
@@ -80,7 +88,11 @@ internal sealed class PausingSpMod : HttpMessageHandler
         {
             lock (_waits) _waits.Add(dueTime);
             Now += dueTime;
-            ThreadPool.QueueUserWorkItem(_ => callback(state));
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                Running.Wait();
+                callback(state);
+            });
             return new Done();
         }
 

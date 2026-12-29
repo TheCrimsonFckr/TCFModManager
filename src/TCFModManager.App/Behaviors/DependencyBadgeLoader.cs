@@ -2,14 +2,12 @@ using System.Windows;
 using System.Windows.Threading;
 using TCFModManager.Core.Models;
 using TCFModManager.Core.Services;
-using TCFModManager.Core.SpModApi;
 
 namespace TCFModManager.App.Behaviors;
 
 // 
 // Attached behavior that shows/hides a badge based on whether a mod's latest version has any
-// dependencies, with bounded concurrency and a cache that persists to disk between launches -
-// same shape as ThumbnailLoader, just toggling Visibility instead of setting an image Source.
+// dependencies, asked for in batches (DependencyFlagLookup) and cached on disk between launches.
 // 
 // 
 // The badge is Collapsed when a mod has no dependencies, so anything beside it on the row starts at
@@ -18,9 +16,7 @@ namespace TCFModManager.App.Behaviors;
 // 
 public static class DependencyBadgeLoader
 {
-    // Caps concurrent dependency lookups - kept modest since this hits sp-mod.com's rate limit,
-    // unlike thumbnails which load from a CDN.
-    private static readonly SemaphoreSlim Gate = new(4, 4);
+    private static readonly DependencyFlagLookup Lookup = new(AppServices.SpModApi, SptVersionToAskForAsync);
 
     private static readonly DependencyFlagStore Store = new();
 
@@ -72,9 +68,8 @@ public static class DependencyBadgeLoader
     // What this app currently knows about a mod's dependencies, for the Browse filter: true or
     // false when a fresh answer is cached, null when the mod hasn't been checked yet.
     //
-    // Answers arrive per card as you browse, so this is deliberately partial. The filter says so
-    // rather than pretending a mod with no answer yet has no dependencies - resolving all ~3000 at
-    // once would mean thousands of rate-limited lookups for one tick box.
+    // Answers arrive as you browse, so this is deliberately partial. The filter says so rather than
+    // pretending a mod with no answer yet has no dependencies.
     //
     public static bool? KnownHasDependencies(Mod mod) =>
         TryGetFresh(mod, out var hasDependencies) ? hasDependencies : null;
@@ -84,8 +79,7 @@ public static class DependencyBadgeLoader
     private static bool TryGetFresh(Mod mod, out bool hasDependencies)
     {
         hasDependencies = false;
-        if (!Cache.TryGetValue(mod.Id, out var entry)) return false;
-        if (mod.UpdatedAt is { } updatedAt && entry.CheckedAt < updatedAt) return false;
+        if (!Cache.TryGetValue(mod.Id, out var entry) || !entry.HoldsFor(mod)) return false;
 
         hasDependencies = entry.HasDependencies;
         return true;
@@ -93,51 +87,23 @@ public static class DependencyBadgeLoader
 
     private static async Task LoadAsync(UIElement element, Mod mod)
     {
-        await Gate.WaitAsync();
-        try
-        {
-            // Re-check in case another card already resolved this mod id while waiting on the gate.
-            if (TryGetFresh(mod, out var cached))
-            {
-                if (GetMod(element)?.Id == mod.Id) element.Visibility = cached ? Visibility.Visible : Visibility.Collapsed;
-                return;
-            }
+        // No answer isn't "no": the badge stays hidden and the mod is asked about next time.
+        if (await Lookup.AskAsync(mod) is not { } hasDependencies) return;
 
-            bool hasDependencies;
-            try
-            {
-                var result = await AppServices.SpModApi.GetModVersionsAsync(
-                    mod.Id.ToString(),
-                    new ModVersionsQuery { Include = "dependencies", Sort = "-version", PerPage = 1 });
-                hasDependencies = result.Data.FirstOrDefault()?.Dependencies?.Count > 0;
-            }
-            catch (Exception ex)
-            {
-                // Rate limited, network error, etc. - hide the badge rather than fail the card, and
-                // don't cache the answer so it's retried rather than remembered as "no".
-                AppLog.Write(ex is SpModApiRateLimitedException { NotSent: true } ? LogLevel.Debug : LogLevel.Warn,
-                    "Dependencies", $"badge for mod {mod.Id} not checked: {ex.GetType().Name}: {ex.Message}");
-                if (GetMod(element)?.Id == mod.Id) element.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            Remember(mod.Id, hasDependencies);
-            if (GetMod(element)?.Id == mod.Id) element.Visibility = hasDependencies ? Visibility.Visible : Visibility.Collapsed;
-        }
-        finally
-        {
-            Gate.Release();
-        }
+        Remember(mod, hasDependencies);
+        if (ReferenceEquals(GetMod(element), mod)) element.Visibility = hasDependencies ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private static void Remember(int modId, bool hasDependencies)
+    private static async Task<string?> SptVersionToAskForAsync()
     {
-        Cache[modId] = new DependencyFlagStore.Entry
-        {
-            HasDependencies = hasDependencies,
-            CheckedAt = DateTimeOffset.UtcNow,
-        };
+        if (AppServices.SptCatalog.Releases.Count == 0) await AppServices.SptCatalog.EnsureLoadedAsync().ConfigureAwait(false);
 
+        return DependencyFlagLookup.PublishedSpt(AppServices.SptEnvironment.InstalledVersion, AppServices.SptCatalog.Releases);
+    }
+
+    private static void Remember(Mod mod, bool hasDependencies)
+    {
+        Cache[mod.Id] = DependencyFlagStore.Entry.For(mod, hasDependencies);
         _dirty = true;
         ScheduleSave();
     }
