@@ -13826,7 +13826,7 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
     <value>Ajouter les autres PC de ce réseau</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>Les PC ne partagent que leur nombre de requêtes. Activez-le sur chacun.</value>
+    <value>Chaque copie de l'application sur ce PC est toujours comptée et suit ce réglage. Les PC ne partagent que leur nombre de requêtes. Activez-le sur chaque PC.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Aucun autre PC détecté pour l'instant.</value>

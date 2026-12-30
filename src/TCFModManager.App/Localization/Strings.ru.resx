@@ -14389,7 +14389,7 @@
     <value>Учитывать другие ПК в этой сети</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>ПК сообщают только число отправленных запросов. Включите это на каждом.</value>
+    <value>Все копии приложения на этом ПК учитываются всегда, и этот переключатель общий для них. ПК сообщают только число отправленных запросов. Включите его на каждом ПК.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Других ПК пока не обнаружено.</value>

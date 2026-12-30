@@ -343,7 +343,8 @@ public sealed class AppSettings
     }
 
     // Whether the copies of the app on this network add up their requests to sp-mod (OPEN-102 S5).
-    // Null until the user chooses: on where a server is shared or connected to.
+    // Null until the user chooses: on where a server is shared or connected to. SpModUsage.NetworkChoice
+    // goes before it, once any copy of the app on this PC has made one.
     public bool? AddNetworkRequests { get; set; }
 
     private ServerMapSettings _serverMap = new();

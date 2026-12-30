@@ -29,8 +29,9 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
     private SpModNeighbours? _neighbours;
     private int _refreshIsDue;
+    private bool _followsAnotherCopy;
 
-    // Whether the copies of the app on this network add up their requests.
+    // Whether the copies of the app on this network add up their requests. The same for every copy on this PC (OPEN-107 Q14).
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NetworkLine))]
     private bool _addsNetwork;
@@ -59,9 +60,15 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     {
         AppServices.SpModApi.Traffic.AskToCarryOn = AskToCarryOnAsync;
         Usage.Changed += (_, _) => RefreshSoon();
-        _every.Tick += (_, _) => Refresh();
+        _every.Tick += (_, _) =>
+        {
+            FollowNetworkChoice();
+            Refresh();
+        };
         _every.Start();
         _everySecond.Tick += (_, _) => RefreshMinute();
+        if (Usage.NetworkChoice is null && AddsNetwork) Usage.ChooseNetwork(true);
+        FollowNetworkChoice();
         ShareOnTheNetwork();
         Refresh();
         AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod in the last 24 hours, {Usage.ThisPc} from this PC{(IsOff ? "; requests are switched off" : "")}");
@@ -146,13 +153,33 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     {
         if (!_loaded) return;
 
-        var settings = _settings.Load();
-        settings.AddNetworkRequests = value;
-        _settings.Save(settings);
-        AppLog.Info("Http", value ? "adding up requests on this network switched on" : "adding up requests on this network switched off");
+        if (!_followsAnotherCopy)
+        {
+            var settings = _settings.Load();
+            settings.AddNetworkRequests = value;
+            _settings.Save(settings);
+            Usage.ChooseNetwork(value);
+        }
+
+        AppLog.Info("Http", $"adding up requests on this network switched {(value ? "on" : "off")}{(_followsAnotherCopy ? ", as chosen in another copy of the app on this PC" : "")}");
 
         ShareOnTheNetwork();
         Refresh();
+    }
+
+    private void FollowNetworkChoice()
+    {
+        if (Usage.NetworkChoice is not { } chosen || chosen == AddsNetwork) return;
+
+        _followsAnotherCopy = true;
+        try
+        {
+            AddsNetwork = chosen;
+        }
+        finally
+        {
+            _followsAnotherCopy = false;
+        }
     }
 
     private void ShareOnTheNetwork()

@@ -13826,7 +13826,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Andere PCs in diesem Netzwerk mitzählen</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>Die PCs teilen nur mit, wie viele Anfragen sie gesendet haben. Schalte es auf jedem ein.</value>
+    <value>Jede Kopie der App auf diesem PC wird immer mitgezählt und folgt diesem Schalter. Die PCs teilen nur mit, wie viele Anfragen sie gesendet haben. Schalte es auf jedem PC ein.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Noch von keinem anderen PC gehört.</value>

@@ -13826,7 +13826,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Aggiungi gli altri PC di questa rete</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>I PC condividono solo il numero di richieste inviate. Attivalo su ognuno.</value>
+    <value>Ogni copia dell'app su questo PC viene sempre contata e segue questa opzione. I PC condividono solo il numero di richieste inviate. Attivala su ogni PC.</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>Nessun altro PC rilevato finora.</value>

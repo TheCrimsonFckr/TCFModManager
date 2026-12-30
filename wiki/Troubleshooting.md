@@ -29,7 +29,7 @@ The first number is the last minute. At **50** the app's own checks wait, and at
 
 The count covers the last 24 hours, so older requests keep dropping out of it. It doesn't start again at a set time.
 
-Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks.
+Every copy of the app on this PC is in the count. For other PCs on your network, turn on **Options > Requests to sp-mod > Add other PCs on this network** on each of them, and let the app through Windows' firewall if it asks. The switch is shared by every copy on the same PC.
 
 ## The app says sp-mod is refusing every request
 sp-mod is turning your connection away. The app stops its own checks for 24 hours and then tries again. If you've changed connection since, press **Refresh cache** or **Check now**: it asks once, at most every hour.

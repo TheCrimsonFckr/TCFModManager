@@ -67,6 +67,7 @@ public sealed class SpModUsage
     private bool _saveIsDue;
     private bool _dirty;
     private bool _isOff;
+    private bool? _networkChoice;
 
     public sealed class Saved
     {
@@ -168,6 +169,57 @@ public sealed class SpModUsage
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             AppLog.Warn("Http", $"couldn't {(off ? "make" : "delete")} {path}: {ex.Message}");
+            return false;
+        }
+    }
+
+    // Holds "on" or "off", for whether every copy on this PC counts other PCs (OPEN-107 Q14).
+    public const string NetworkFileName = "network";
+
+    // What was last chosen in any copy on this PC. Null when nothing was, or the file can't be read.
+    public bool? NetworkChoice
+    {
+        get
+        {
+            lock (_lock)
+                if (_networkChoice is { } here) return here;
+
+            if (_folder is null) return null;
+
+            try
+            {
+                var path = Path.Combine(_folder, NetworkFileName);
+                if (!File.Exists(path)) return null;
+                using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+                return reader.ReadToEnd().Trim().ToLowerInvariant() switch { "on" => true, "off" => false, _ => null };
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AppLog.Debug("Http", $"couldn't read whether other PCs are counted: {ex.Message}");
+                return null;
+            }
+        }
+    }
+
+    // For every copy on this PC. Only for this one, and until it closes, when the file can't be written.
+    public void ChooseNetwork(bool counts)
+    {
+        var isKept = _folder is not null && KeepNetworkChoice(_folder, counts);
+        lock (_lock) _networkChoice = isKept ? null : counts;
+    }
+
+    private static bool KeepNetworkChoice(string folder, bool counts)
+    {
+        var path = Path.Combine(folder, NetworkFileName);
+        try
+        {
+            Directory.CreateDirectory(folder);
+            SafeFile.WriteText(path, counts ? "on" : "off");
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Http", $"couldn't write {path}: {ex.Message}");
             return false;
         }
     }
@@ -282,8 +334,8 @@ public sealed class SpModUsage
 
     // ---- between copies on the network ----
 
-    // Every copy on this PC, for the network.
-    public string ToMessage()
+    // Every copy on this PC, for the network. asks has the other PCs answer straight away.
+    public string ToMessage(bool asks = false)
     {
         ReadOthersOnThisPc(ReadOthersEveryForTheMinute);
 
@@ -294,6 +346,7 @@ public sealed class SpModUsage
             return JsonSerializer.Serialize(new Message
             {
                 V = 1,
+                Asks = asks,
                 Copies = copies,
                 LastHour = copies.Keys.Where(_lastHour.ContainsKey).ToDictionary(id => id, id => Written(_lastHour[id], IsInLastHour)),
                 LastMinute = copies.Keys.Where(_lastMinute.ContainsKey).ToDictionary(id => id, id => Written(_lastMinute[id], IsInLastMinute)),
@@ -304,12 +357,14 @@ public sealed class SpModUsage
     public sealed class Message
     {
         public int V { get; set; }
+        public bool Asks { get; set; }
         public Dictionary<string, Dictionary<string, int>> Copies { get; set; } = [];
         public Dictionary<string, Dictionary<string, int>>? LastHour { get; set; }
         public Dictionary<string, Dictionary<string, int>>? LastMinute { get; set; }
     }
 
-    // Takes in what another copy sent. Returns whether it names a copy not heard of before, or null when it can't be read.
+    // Takes in what another copy sent. Returns whether to answer it, as another PC asks or it names a copy not
+    // heard of before, or null when it can't be read.
     public bool? Heard(ReadOnlySpan<byte> message)
     {
         Message? said;
@@ -341,13 +396,7 @@ public sealed class SpModUsage
                     isNew = true;
                 }
 
-                foreach (var (hour, count) in Read(written))
-                {
-                    if (count <= known.GetValueOrDefault(hour)) continue;
-                    known[hour] = count;
-                    changed = true;
-                }
-
+                changed |= AddHours(known, Read(written));
                 TakeIn(_lastHour, id, said.LastHour, IsInLastHour);
                 TakeIn(_lastMinute, id, said.LastMinute, IsInLastMinute);
             }
@@ -361,7 +410,20 @@ public sealed class SpModUsage
             Changed?.Invoke(this, EventArgs.Empty);
         }
 
-        return isNew;
+        return isNew || (said.Asks && !said.Copies.ContainsKey(Id));
+    }
+
+    private static bool AddHours(Dictionary<long, int> known, Dictionary<long, int> said)
+    {
+        var changed = false;
+        foreach (var (hour, count) in said)
+        {
+            if (count <= known.GetValueOrDefault(hour)) continue;
+            known[hour] = count;
+            changed = true;
+        }
+
+        return changed;
     }
 
     private static void TakeIn(
@@ -404,6 +466,7 @@ public sealed class SpModUsage
             {
                 if (!Directory.Exists(_folder)) return;
 
+                var heardByOthers = new List<KeyValuePair<string, Dictionary<string, int>>>();
                 foreach (var file in Directory.EnumerateFiles(_folder, "*.json").Take(MostCopies))
                 {
                     if (string.Equals(Path.GetFileName(file), _fileName, StringComparison.OrdinalIgnoreCase)) continue;
@@ -413,6 +476,20 @@ public sealed class SpModUsage
                     _lastHour[saved.Id] = Read(saved.LastHour, IsInLastHour);
                     _lastMinute[saved.Id] = Read(saved.LastMinute, IsInLastMinute);
                     _onTheNetwork.Remove(saved.Id);
+                    heardByOthers.AddRange(saved.Network);
+                }
+
+                foreach (var (id, written) in heardByOthers)
+                {
+                    if (id == Id || _onThisPc.ContainsKey(id) || Read(written) is not { Count: > 0 } hours) continue;
+
+                    if (!_onTheNetwork.TryGetValue(id, out var known))
+                    {
+                        if (_onTheNetwork.Count >= MostCopies) continue;
+                        _onTheNetwork[id] = known = [];
+                    }
+
+                    AddHours(known, hours);
                 }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

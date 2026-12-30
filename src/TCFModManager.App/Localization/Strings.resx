@@ -16867,7 +16867,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <comment>OPEN-102 S5: Options, switch.</comment>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>The PCs only share how many requests they've sent. Turn it on on each of them.</value>
+    <value>Copies of the app on this PC always count, and share this switch. The PCs only share how many requests they've sent. Turn it on on each PC.</value>
     <comment>OPEN-102 S5: under Options_UsageNetworkTitle.</comment>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">

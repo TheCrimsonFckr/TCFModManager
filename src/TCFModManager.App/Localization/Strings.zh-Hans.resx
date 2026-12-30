@@ -13826,7 +13826,7 @@
     <value>添加同一网络中的其他电脑</value>
   </data>
   <data name="Options_UsageNetworkHint" xml:space="preserve">
-    <value>电脑之间仅共享已发送的请求次数。请在每台电脑上启用。</value>
+    <value>这台电脑上的所有应用副本始终计入，并共用此开关。电脑之间仅共享已发送的请求次数。请在每台电脑上启用。</value>
   </data>
   <data name="Options_UsageNetworkNone" xml:space="preserve">
     <value>尚未收到其他电脑的消息。</value>

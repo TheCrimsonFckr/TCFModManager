@@ -25,6 +25,9 @@ public sealed class SpModNeighbours : IDisposable
     private readonly SemaphoreSlim _somethingToSay = new(1, 1);
     private readonly Socket _socket;
 
+    // Until the first message has gone out.
+    private bool _asks = true;
+
     private SpModNeighbours(SpModUsage usage, Socket socket)
     {
         _usage = usage;
@@ -104,13 +107,14 @@ public sealed class SpModNeighbours : IDisposable
             try
             {
                 await _somethingToSay.WaitAsync(SayEvery, _stop.Token).ConfigureAwait(false);
-                var message = Encoding.UTF8.GetBytes(_usage.ToMessage());
+                var message = Encoding.UTF8.GetBytes(_usage.ToMessage(_asks));
 
                 foreach (var network in Networks())
                 {
                     try
                     {
                         await _socket.SendToAsync(message, SocketFlags.None, new IPEndPoint(BroadcastOf(network), Port), _stop.Token).ConfigureAwait(false);
+                        _asks = false;
                     }
                     catch (SocketException ex)
                     {
