@@ -40,6 +40,9 @@ public sealed class SpModUsage
     private const int SliceSeconds = 5;
     private const int SlicesKept = 13;
 
+    // The last second a DateTimeOffset can hold.
+    private const long LastSecond = 253_402_300_799;
+
     private const int MostAnHour = 20_000;
     private const int MostCopies = 32;
 
@@ -61,6 +64,9 @@ public sealed class SpModUsage
     // By copy, this one included. A copy from before v2.1.1 doesn't say.
     private readonly Dictionary<string, Dictionary<long, int>> _lastHour = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Dictionary<long, int>> _lastMinute = new(StringComparer.Ordinal);
+
+    // By copy on the network, how many seconds its clock is behind this PC's (OPEN-107 S14).
+    private readonly Dictionary<string, long> _behind = new(StringComparer.Ordinal);
 
     private DateTimeOffset _othersReadAt;
     private DateTimeOffset? _refusedUntil;
@@ -350,6 +356,7 @@ public sealed class SpModUsage
             {
                 V = 1,
                 Asks = asks,
+                Now = _clock.GetUtcNow().ToUnixTimeSeconds(),
                 Copies = copies,
                 LastHour = copies.Keys.Where(_lastHour.ContainsKey).ToDictionary(id => id, id => Written(_lastHour[id], IsInLastHour)),
                 LastMinute = copies.Keys.Where(_lastMinute.ContainsKey).ToDictionary(id => id, id => Written(_lastMinute[id], IsInLastMinute)),
@@ -361,6 +368,9 @@ public sealed class SpModUsage
     {
         public int V { get; set; }
         public bool Asks { get; set; }
+
+        // The sender's clock, in seconds. A copy on v2.1.2 or older doesn't say.
+        public long? Now { get; set; }
         public Dictionary<string, Dictionary<string, int>> Copies { get; set; } = [];
         public Dictionary<string, Dictionary<string, int>>? LastHour { get; set; }
         public Dictionary<string, Dictionary<string, int>>? LastMinute { get; set; }
@@ -400,8 +410,9 @@ public sealed class SpModUsage
                 }
 
                 changed |= AddHours(known, Read(written));
-                TakeIn(_lastHour, id, said.LastHour, IsInLastHour);
-                TakeIn(_lastMinute, id, said.LastMinute, IsInLastMinute);
+                var behind = BehindBy(id, said.Now);
+                TakeIn(_lastHour, id, said.LastHour, behind, StretchSeconds, IsInLastHour);
+                TakeIn(_lastMinute, id, said.LastMinute, behind, SliceSeconds, IsInLastMinute);
             }
 
             if (changed) _dirty = true;
@@ -429,14 +440,33 @@ public sealed class SpModUsage
         return changed;
     }
 
+    // The same number until it is a slice or more out, so that a slice heard twice is put in the same place.
+    private long BehindBy(string id, long? theirNow)
+    {
+        if (theirNow is not (>= 0 and <= LastSecond)) return 0;
+
+        var behind = _clock.GetUtcNow().ToUnixTimeSeconds() - theirNow.Value;
+        if (_behind.TryGetValue(id, out var before) && Math.Abs(behind - before) < SliceSeconds) return before;
+
+        _behind[id] = behind;
+        _lastHour.Remove(id);
+        _lastMinute.Remove(id);
+        if (Math.Abs(behind) >= 60)
+            AppLog.Info("Http", $"the clock of another PC on this network is {Math.Abs(behind)} s {(behind > 0 ? "behind" : "ahead of")} this one's; its last minute is moved to match");
+        return behind;
+    }
+
     private static void TakeIn(
-        Dictionary<string, Dictionary<long, int>> counts, string id, Dictionary<string, Dictionary<string, int>>? said, Func<long, bool> isKept)
+        Dictionary<string, Dictionary<long, int>> counts, string id, Dictionary<string, Dictionary<string, int>>? said,
+        long behind, int seconds, Func<long, bool> isKept)
     {
         if (said?.GetValueOrDefault(id) is not { } written) return;
 
+        var moved = (long)Math.Round(behind / (double)seconds);
         if (!counts.TryGetValue(id, out var known)) counts[id] = known = [];
         Forget(known, isKept);
-        foreach (var (at, count) in Read(written, isKept)) known[at] = Math.Max(count, known.GetValueOrDefault(at));
+        foreach (var (at, count) in Read(written, at => isKept(at + moved)))
+            known[at + moved] = Math.Max(count, known.GetValueOrDefault(at + moved));
     }
 
     // ---- the files ----

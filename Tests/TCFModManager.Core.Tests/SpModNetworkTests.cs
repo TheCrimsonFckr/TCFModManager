@@ -157,6 +157,138 @@ public sealed class SpModNetworkTests : IDisposable
         Assert.Equal(3, two.Total);
     }
 
+    // ---- clocks that differ ----
+
+    private static int LastMinuteOfOthers(SpModUsage usage) => usage.OthersLastMinute().Sum(s => s.Count);
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(4)]
+    [InlineData(-45)]
+    [InlineData(162)]
+    [InlineData(-162)]
+    [InlineData(1800)]
+    [InlineData(-90000)]
+    public void TheLastMinuteOfAnotherPcCountsWhateverItsClockSays(int ahead)
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddSeconds(ahead) };
+        var here = Copy("one");
+        var there = new SpModUsage(clock: theirs) { CountsNetwork = true };
+        for (var i = 0; i < 14; i++) there.Sent();
+        for (var i = 0; i < 3; i++) here.Sent();
+
+        Tell(here, there);
+        Tell(there, here);
+
+        Assert.Equal((14, 3), (LastMinuteOfOthers(here), LastMinuteOfOthers(there)));
+        Assert.All(here.OthersLastMinute(), s => Assert.InRange((s.LeavesAt - _clock.Now).TotalSeconds, 55, 70));
+
+        _clock.Now += TimeSpan.FromSeconds(70);
+        Assert.Equal(0, LastMinuteOfOthers(here));
+    }
+
+    [Fact]
+    public void TheLastHourOfAnotherPcCountsWhateverItsClockSays()
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddMinutes(20) };
+        var here = Copy("one");
+        var there = new SpModUsage(clock: theirs);
+        for (var i = 0; i < 5; i++) there.Sent();
+        Tell(here, there);
+
+        Assert.Equal(5, here.LastHour);
+    }
+
+    [Fact]
+    public void WhatIsHeardAgainALittleLaterIsNotAddedTwice()
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddSeconds(162) };
+        var here = Copy("one");
+        var there = new SpModUsage(clock: theirs);
+
+        for (var second = 0; second < 20; second++)
+        {
+            there.Sent();
+            var message = Encoding.UTF8.GetBytes(there.ToMessage());
+            _clock.Now += TimeSpan.FromMilliseconds(second % 4 * 900);
+            here.Heard(message);
+            Assert.Equal(second + 1, LastMinuteOfOthers(here));
+            _clock.Now += TimeSpan.FromMilliseconds(1000 - second % 4 * 900);
+            theirs.Now += TimeSpan.FromSeconds(1);
+        }
+    }
+
+    [Fact]
+    public void SettingThisPcsClockRightDoesNotLoseOrDoubleTheirs()
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddSeconds(162) };
+        var here = Copy("one");
+        var there = new SpModUsage(clock: theirs);
+        for (var i = 0; i < 6; i++) there.Sent();
+        Tell(here, there);
+
+        _clock.Now = theirs.Now;
+        Tell(here, there);
+
+        Assert.Equal(6, LastMinuteOfOthers(here));
+    }
+
+    [Fact]
+    public void SettingTheirClockRightDoesNotDoubleTheirs()
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddSeconds(20) };
+        var here = Copy("one");
+        var there = new SpModUsage(clock: theirs);
+        for (var i = 0; i < 6; i++) there.Sent();
+        Tell(here, there);
+
+        theirs.Now = _clock.Now;
+        Tell(here, there);
+
+        Assert.Equal(6, LastMinuteOfOthers(here));
+    }
+
+    [Fact]
+    public void AnOlderCountFromTheCopyBesideItTakesNothingAway()
+    {
+        var theirs = new SkippingClock { Now = _clock.Now.AddSeconds(162) };
+        var folder = Path.Combine(_folder.FullName, "other PC");
+        var here = Copy("one");
+        var first = new SpModUsage(folder, "first", theirs);
+        for (var i = 0; i < 5; i++) first.Sent();
+        first.Save();
+        var second = new SpModUsage(folder, "second", theirs);
+        var older = Encoding.UTF8.GetBytes(second.ToMessage());
+        first.Sent();
+        first.Sent();
+        Tell(here, first);
+
+        _clock.Now += TimeSpan.FromSeconds(1);
+        here.Heard(older);
+
+        Assert.Equal(7, LastMinuteOfOthers(here));
+    }
+
+    [Theory]
+    [InlineData(long.MinValue)]
+    [InlineData(long.MaxValue)]
+    [InlineData(-1)]
+    public void AClockThatMakesNoSenseIsNotGoneBy(long now)
+    {
+        var slice = $"{_clock.Now.ToUnixTimeSeconds() / 5}";
+        var hour = $"{_clock.Now.ToUnixTimeSeconds() / 3600}";
+        var here = Copy("one");
+        here.Heard(JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            V = 1,
+            Now = now,
+            Copies = new Dictionary<string, object> { ["odd"] = new Dictionary<string, int> { [hour] = 2 } },
+            LastMinute = new Dictionary<string, object> { ["odd"] = new Dictionary<string, int> { [slice] = 2 } },
+        }));
+
+        Assert.Equal((2, 2), (here.Total, LastMinuteOfOthers(here)));
+    }
+
     // ---- asking ----
 
     [Fact]
