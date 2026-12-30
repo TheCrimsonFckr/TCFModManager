@@ -90,6 +90,14 @@ public class PluralRulesTests
     public void German_and_italian_split_at_one(string tag, int count, PluralCategory expected) =>
         Assert.Equal(expected, For(tag, count));
 
+    [Theory]
+    [InlineData("zh-Hans", 0)]
+    [InlineData("zh-Hans", 1)]
+    [InlineData("zh-Hans", 2)]
+    [InlineData("zh-CN", 1)]
+    public void Chinese_has_one_form(string tag, int count) =>
+        Assert.Equal(PluralCategory.Other, For(tag, count));
+
     //
     // A language nobody has written a rule for falls back to the two-form shape, which is the same
     // shape as the English values resource fallback is already handing it.

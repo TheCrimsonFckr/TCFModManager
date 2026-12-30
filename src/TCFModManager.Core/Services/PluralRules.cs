@@ -54,6 +54,7 @@ public static class PluralRules
             "it" => TwoForm(n),
             "fr" => FrenchAndFriends(n),
             "ru" or "uk" => EastSlavic(n),
+            "zh" => PluralCategory.Other,
 
             _ => TwoForm(n),
         };
