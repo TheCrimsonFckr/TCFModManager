@@ -62,6 +62,8 @@ public class LocalizationLiteralTests
             "an event log XPath query"),
         ("SptLaunchProblems.cs", ".NET {major}",
             "a product name and its version, put into a keyed sentence (OPEN-40)"),
+        ("Contributors.cs", "Wang mai",
+            "a contributor's name, shown as they gave it"),
     ];
 
     //

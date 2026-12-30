@@ -2482,6 +2482,7 @@ internal static class Strings
     internal static string Credits_ContributorsHeader => LocalizationService.Get("Credits_ContributorsHeader");
     internal static string Credits_Brunolz13 => LocalizationService.Get("Credits_Brunolz13");
     internal static string Credits_Wuvgawore => LocalizationService.Get("Credits_Wuvgawore");
+    internal static string Credits_WangMai => LocalizationService.Get("Credits_WangMai");
     internal static string Options_CreditsHeader => LocalizationService.Get("Options_CreditsHeader");
     internal static string Options_CreditsHint => LocalizationService.Get("Options_CreditsHint");
     internal static string Options_Credits => LocalizationService.Get("Options_Credits");

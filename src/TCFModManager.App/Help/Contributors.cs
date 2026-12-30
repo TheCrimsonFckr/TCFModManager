@@ -20,5 +20,6 @@ public static class Contributors
     [
         new("brunolz13", () => Strings.Credits_Brunolz13),
         new("WUVGAWORE", () => Strings.Credits_Wuvgawore, "https://sp-mod.com/user/62485/wuvgawore"),
+        new("Wang mai", () => Strings.Credits_WangMai),
     ];
 }

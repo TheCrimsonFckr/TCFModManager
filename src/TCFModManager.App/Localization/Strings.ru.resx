@@ -7448,6 +7448,9 @@
   <data name="Credits_Wuvgawore" xml:space="preserve">
     <value>Нашёл и исправил ошибки в своей версии приложения - замена настроек BepInEx при обновлении, пустые папки модов, предварительные версии и другое; эти исправления перенесены сюда.</value>
   </data>
+  <data name="Credits_WangMai" xml:space="preserve">
+    <value>Перевод приложения на упрощённый китайский.</value>
+  </data>
   <data name="Options_CreditsHeader" xml:space="preserve">
     <value>Благодарности</value>
   </data>

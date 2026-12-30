@@ -111,7 +111,7 @@ The version is read from the server executable - `SPT.Server.exe`, or the older 
 - **Report a problem** - builds a bug report with your versions and the log, personal details taken out, ready for the Issues tab
 - Works with SPT 5.0 as well as 4.0 and 4.1
 - Runs on **Linux** under Wine or Proton
-- English, Deutsch, Français, Italiano and Русский
+- English, Deutsch, Français, Italiano, Русский and 简体中文
 - **Self Updating** - Once it's set up, the app keeps itself up to date from this page. On launch it checks for a newer release and shows a banner and a badge on **App update** in the sidebar; you're asked to open this page before anything is downloaded. Your settings, install history and kept configs survive an update.
 
 ## Planning
