@@ -862,6 +862,24 @@
                     </Grid>
                 </Border>
 
+                <Border Style="{StaticResource SubSetting}" Visibility="{Binding ShowsSwitch, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="{loc:Str Options_UsageSendTitle}" />
+                            <TextBlock Style="{StaticResource SettingHint}" Text="{loc:Str Options_UsageSendHint}" />
+                        </StackPanel>
+                        <tcf:SettingSwitch
+                            Grid.Column="1"
+                            Margin="14,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding SendsRequests}" />
+                    </Grid>
+                </Border>
+
                 <Border Style="{StaticResource SubSetting}">
                     <Grid>
                         <Grid.ColumnDefinitions>

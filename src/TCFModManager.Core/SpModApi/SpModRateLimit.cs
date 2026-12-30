@@ -23,9 +23,11 @@ public static class SpModRateLimit
     internal static TimeSpan PauseFor(TimeSpan? retryAfter) =>
         retryAfter is { } after && after > TimeSpan.Zero ? (after < MaxPause ? after : MaxPause) : DefaultWait;
 
-    // How long to wait before asking again, or null when that is too long to wait out.
+    // How long to wait before asking again, or null when that is too long to wait out or requests are switched off.
     public static TimeSpan? WaitFor(SpModApiRateLimitedException ex)
     {
+        if (ex.Why == SpModHold.SwitchedOff) return null;
+
         var pause = PauseFor(ex.RetryAfter);
         return pause <= MaxWait ? pause : null;
     }

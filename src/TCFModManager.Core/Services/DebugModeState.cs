@@ -53,6 +53,8 @@ public sealed record DebugModeState
 
     public DateTimeOffset? SpModPausedUntil { get; init; }
 
+    public bool SpModIsOff { get; init; }
+
     public required SpModRecentRequests Requests { get; init; }
 
     public IReadOnlyList<string> Lines()
@@ -62,7 +64,7 @@ public sealed record DebugModeState
             $"{TurnedOn}: {SelfMod.Name} {AppVersion}, SPT {SptVersion ?? "not found"}, {System}{(Wine is { Length: > 0 } ? $", {Wine}" : "")}",
             $"mod catalog: {Text(Catalog)}",
             $"addons: {Text(Addons)}",
-            $"sp-mod: {(SpModPausedUntil is { } until ? $"paused until {Clock(until)}" : "not paused")}, {SpModRequestLog.Counts(Requests)}",
+            $"sp-mod: {(SpModIsOff ? "requests switched off, " : "")}{(SpModPausedUntil is { } until ? $"paused until {Clock(until)}" : "not paused")}, {SpModRequestLog.Counts(Requests)}",
             $"downloads: {Downloads.Count} unfinished{(QueuePaused ? ", queue paused" : "")}",
         };
 

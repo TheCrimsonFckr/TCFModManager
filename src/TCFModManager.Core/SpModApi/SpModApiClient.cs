@@ -191,7 +191,7 @@ public sealed class SpModApiClient : IDisposable
         await _pinging.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (Traffic.Clock.GetUtcNow() - _openAt < TakenForOpen) return false;
+            if (Traffic.Clock.GetUtcNow() - _openAt < TakenForOpen || Traffic.Usage.IsOff) return false;
             if (Traffic.Held is { Why: SpModHold.Refused }) return true;
 
             Count(PingPath);
@@ -226,6 +226,7 @@ public sealed class SpModApiClient : IDisposable
 
     private async Task<string> SendNowAsync(string path, string url, CancellationToken ct)
     {
+        Traffic.StopWhenOff();
         Count(path);
         var asked = SpModRequestLog.Api(url);
 

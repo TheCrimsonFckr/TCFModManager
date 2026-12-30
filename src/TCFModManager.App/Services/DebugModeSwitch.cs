@@ -73,6 +73,7 @@ public static class DebugModeSwitch
             QueuePaused = queue.IsPaused,
             Downloads = [.. queue.Items.Where(i => !i.IsFinished).Select(Describe)],
             SpModPausedUntil = traffic.PausedUntil,
+            SpModIsOff = traffic.Usage.IsOff,
             Requests = traffic.Requests.Recent(),
         };
     }

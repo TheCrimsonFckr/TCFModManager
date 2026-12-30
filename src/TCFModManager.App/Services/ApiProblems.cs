@@ -28,6 +28,8 @@ public static class ApiProblems
     //
     public static string Describe(Exception ex) => ex switch
     {
+        SpModApiRateLimitedException { Why: SpModHold.SwitchedOff } => SwitchedOff,
+
         SpModApiRateLimitedException { Why: not SpModHold.RateLimit, Until: { } until } held => HeldUp(held.Why, until),
 
         SpModApiRateLimitedException { Until: { } until } limited when SpModRateLimit.WaitFor(limited) is null =>
@@ -49,8 +51,15 @@ public static class ApiProblems
         _ => string.Format(CultureInfo.CurrentCulture, Strings.Api_UnreachableFormat, ex.Message),
     };
 
-    // The same sentence for a failure that arrives without its exception; null when sp-mod isn't pausing requests.
-    public static string? Paused => AppServices.SpModApi.Traffic.Held is { } held ? HeldUp(held.Why, held.Until) : null;
+    // The same sentence for a failure that arrives without its exception; null when nothing holds requests back.
+    public static string? Paused =>
+        AppServices.SpModApi.Traffic.Usage.IsOff ? SwitchedOff
+        : AppServices.SpModApi.Traffic.Held is { } held ? HeldUp(held.Why, held.Until)
+        : null;
+
+    // Requests are switched off, and where to switch them on again.
+    public static string SwitchedOff =>
+        LocalizationService.Text(Strings.Api_SwitchedOffFormat, Strings.Nav_Options, Strings.Options_UsageHeader);
 
     private static string HeldUp(SpModHold why, DateTimeOffset until)
     {

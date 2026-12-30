@@ -468,7 +468,7 @@ public partial class InstalledViewModel
             ? _checksPausedUntil is { } until
                 ? Text(_checksHeldBy is SpModHold.RateLimit or SpModHold.Refused ? Strings.Installed_ChecksPausedFormat : Strings.Installed_ChecksLimitFormat, ApiProblems.Clock(until))
                 : Strings.Installed_ChecksWaiting
-        : _checks.Contains(CheckState.Failed) ? Strings.Installed_ChecksFailed
+        : _checks.Contains(CheckState.Failed) ? _checksHeldBy == SpModHold.SwitchedOff ? ApiProblems.SwitchedOff : Strings.Installed_ChecksFailed
         : null;
 
     // OPEN-12 F11: which of the installed mods' updates sp-mod holds back - see HeldBackUpdates.

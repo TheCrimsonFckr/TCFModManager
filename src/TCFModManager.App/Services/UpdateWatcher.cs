@@ -153,7 +153,8 @@ internal sealed class UpdateWatcher
         catch (SpModApiRateLimitedException ex)
         {
             // Nothing is retried within the tick; the next one tries again (§5).
-            AppLog.Warn("Updates", $"check skipped: sp-mod is rate limiting ({ex.Message}), trying again next time");
+            if (ex.Why == SpModHold.SwitchedOff) AppLog.Info("Updates", "check skipped: requests to sp-mod are switched off");
+            else AppLog.Warn("Updates", $"check skipped: sp-mod is rate limiting ({ex.Message}), trying again next time");
             return new UpdateCheckOutcome(UpdateCheckResult.RateLimited, HeldUp: ex);
         }
         catch (Exception ex) when (ex is SpModApiException or HttpRequestException or TaskCanceledException)

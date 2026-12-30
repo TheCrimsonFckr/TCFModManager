@@ -196,13 +196,21 @@
                                     <TextBlock Grid.Row="3" FontSize="12" Text="{loc:Str Usage_ToolTipDay}" />
                                     <TextBlock Grid.Row="3" Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="12" Style="{StaticResource DayCountText}" Text="{Binding Ticker}" />
                                     <TextBlock Grid.Row="4" Grid.ColumnSpan="2" FontSize="12" Text="{loc:Str Usage_ToolTipSharing}" Visibility="{Binding IsSharing, Converter={StaticResource BoolToVis}}" />
-                                    <TextBlock Grid.Row="5" Grid.ColumnSpan="2" FontSize="12" Text="{loc:Str Usage_ToolTipClick}" />
+                                    <TextBlock Grid.Row="5" Grid.ColumnSpan="2" FontSize="12" Text="{Binding ClickLine}" />
                                 </Grid>
                             </ToolTip>
                         </ui:Button.ToolTip>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock FontSize="14" FontWeight="SemiBold" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteTicker}" />
-                            <TextBlock Margin="16,0,0,0" FontSize="14" FontWeight="SemiBold" Style="{StaticResource DayCountText}" Text="{Binding DayTicker}" />
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding SendsRequests, Mode=OneWay, Converter={StaticResource BoolToVis}}">
+                                <TextBlock FontSize="12" FontWeight="SemiBold" Style="{StaticResource MinuteCountText}" Text="{Binding MinuteTicker}" />
+                                <TextBlock Margin="16,0,0,0" FontSize="12" FontWeight="SemiBold" Style="{StaticResource DayCountText}" Text="{Binding DayTicker}" />
+                            </StackPanel>
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                Text="{loc:Str Usage_Off}"
+                                Visibility="{Binding IsOff, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </ui:Button>
                 </Grid>

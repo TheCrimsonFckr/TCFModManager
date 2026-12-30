@@ -32,6 +32,9 @@ public enum SpModHold
     AutomaticLimit,
     NotCarriedOn,
     DayLimit,
+
+    // Requests are switched off, see SpModUsage.IsOff. It has no end, so Until is null.
+    SwitchedOff,
 }
 
 // Thrown when sp-mod, or the app's own limit, holds requests back. Callers should back off for RetryAfter before retrying.

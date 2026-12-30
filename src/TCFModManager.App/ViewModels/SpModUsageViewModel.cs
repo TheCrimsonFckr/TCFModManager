@@ -64,7 +64,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         _everySecond.Tick += (_, _) => RefreshMinute();
         ShareOnTheNetwork();
         Refresh();
-        AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod in the last 24 hours, {Usage.ThisPc} from this PC");
+        AppLog.Info("Http", $"{Usage.Total} API request(s) to sp-mod in the last 24 hours, {Usage.ThisPc} from this PC{(IsOff ? "; requests are switched off" : "")}");
     }
 
     public void Stop()
@@ -74,6 +74,29 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         _neighbours?.Dispose();
         Usage.Save();
     }
+
+    //
+    // Whether requests are switched off for every copy of the app on this PC (OPEN-107 Q13). The
+    // switch is there with Debug mode on, and for anyone while they are off.
+    //
+    public bool IsOff { get; private set; }
+
+    public bool ShowsSwitch => IsOff || AppLog.MinimumLevel <= LogLevel.Debug;
+
+    public bool SendsRequests
+    {
+        get => !IsOff;
+        set
+        {
+            if (value == !IsOff) return;
+
+            Usage.SwitchOff(!value);
+            Refresh();
+            AppLog.Info("Http", $"requests to sp-mod switched {(IsOff ? "off" : "on")} in Options, for every copy of the app on this PC");
+        }
+    }
+
+    public string ClickLine => IsOff ? Strings.Usage_ToolTipOff : Strings.Usage_ToolTipClick;
 
     public int Sent => Usage.Total;
 
@@ -156,10 +179,15 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
         });
     }
 
-    private void Refresh()
+    // Must be called on the UI thread.
+    public void Refresh()
     {
+        var wasOff = IsOff;
+        IsOff = Usage.IsOff;
         CountTheMinute();
         OnPropertyChanged(string.Empty);
+
+        if (wasOff && !IsOff) AppServices.OlderVersions.AskAgain();
     }
 
     private void RefreshMinute()

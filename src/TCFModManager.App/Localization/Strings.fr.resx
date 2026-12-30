@@ -13837,4 +13837,22 @@ Un profil est joué avec sa playlist : Jouer propose de l'appliquer d'abord, et 
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>L'application n'a pas pu ouvrir le port UDP {0} : les autres PC ne sont pas comptés.</value>
   </data>
+  <data name="Api_SwitchedOffFormat" xml:space="preserve">
+    <value>Les requêtes à sp-mod sont désactivées sur ce PC. Réactivez-les dans {0}, sous {1}.</value>
+  </data>
+  <data name="Usage_Off" xml:space="preserve">
+    <value>Requêtes sp-mod désactivées</value>
+  </data>
+  <data name="Usage_ToolTipOff" xml:space="preserve">
+    <value>Rien n'est envoyé à sp-mod. Cliquez pour réactiver les requêtes.</value>
+  </data>
+  <data name="Options_UsageSendTitle" xml:space="preserve">
+    <value>Envoyer des requêtes à sp-mod</value>
+  </data>
+  <data name="Options_UsageSendHint" xml:space="preserve">
+    <value>Désactivé, aucune copie de l'application sur ce PC n'interroge sp-mod jusqu'à ce que vous le réactiviez. Les nouvelles installations et la recherche de mises à jour s'arrêtent aussi.</value>
+  </data>
+  <data name="Help_Options_Requests_Off" xml:space="preserve">
+    <value>Quand {0} est activé, {1} propose aussi {2}. Désactivez-le et aucune copie de l'application sur ce PC n'interroge plus sp-mod jusqu'à ce que vous le réactiviez, même après un redémarrage. Les nouvelles installations et la recherche de mises à jour s'arrêtent aussi.</value>
+  </data>
 </root>

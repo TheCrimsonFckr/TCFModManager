@@ -26,6 +26,7 @@ public sealed class OlderModVersions
     private string? _spt;
     private IReadOnlyList<Mod>? _lastLooked;
     private Task? _worker;
+    private TaskCompletionSource _askAgain = new();
 
     // Raised on the UI thread once a run of asks found at least one older fitting release.
     public event EventHandler? Found;
@@ -147,11 +148,18 @@ public sealed class OlderModVersions
         "OlderModVersions",
         CancellationToken.None);
 
+    // Ends the wait below. Must be called on the UI thread.
+    public void AskAgain()
+    {
+        _askAgain.TrySetResult();
+        _askAgain = new();
+    }
+
     // An hour at a time, as a press can end a pause early.
-    private static Task WaitUntilAsync(DateTimeOffset until)
+    private Task WaitUntilAsync(DateTimeOffset until)
     {
         var left = until - DateTimeOffset.UtcNow;
-        return Task.Delay(left < Gap ? Gap : left > AskAgainAfter ? AskAgainAfter : left);
+        return Task.WhenAny(_askAgain.Task, Task.Delay(left < Gap ? Gap : left > AskAgainAfter ? AskAgainAfter : left));
     }
 
     private Task SaveAsync(string spt)

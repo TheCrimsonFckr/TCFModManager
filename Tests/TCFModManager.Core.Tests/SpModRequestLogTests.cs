@@ -124,6 +124,17 @@ public sealed class SpModRequestLogTests : IDisposable
     }
 
     [Fact]
+    public async Task ARequestHeldBackBySwitchingThemOffSaysSo()
+    {
+        var spMod = new PausingSpMod(() => PausingSpMod.Json("{}"));
+        spMod.Client.Traffic.Usage.SwitchOff(true);
+
+        await Assert.ThrowsAsync<SpModApiRateLimitedException>(() => spMod.Client.PingAsync());
+
+        Assert.Equal([(LogLevel.Debug, "GET /api/v0/ping -> not sent, requests are switched off")], Http());
+    }
+
+    [Fact]
     public async Task TurningDebugModeOnAsksDuringAPauseOnceAMinute()
     {
         var spMod = new PausingSpMod(() => PausingSpMod.Blocked(3600));

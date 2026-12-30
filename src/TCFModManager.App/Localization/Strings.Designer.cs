@@ -4586,4 +4586,10 @@ internal static class Strings
     internal static string Options_UsageNetworkNone => LocalizationService.Get("Options_UsageNetworkNone");
     internal static string Options_UsageNetworkHeardFormat => LocalizationService.Get("Options_UsageNetworkHeardFormat");
     internal static string Options_UsageNetworkFailedFormat => LocalizationService.Get("Options_UsageNetworkFailedFormat");
+    internal static string Api_SwitchedOffFormat => LocalizationService.Get("Api_SwitchedOffFormat");
+    internal static string Usage_Off => LocalizationService.Get("Usage_Off");
+    internal static string Usage_ToolTipOff => LocalizationService.Get("Usage_ToolTipOff");
+    internal static string Options_UsageSendTitle => LocalizationService.Get("Options_UsageSendTitle");
+    internal static string Options_UsageSendHint => LocalizationService.Get("Options_UsageSendHint");
+    internal static string Help_Options_Requests_Off => LocalizationService.Get("Help_Options_Requests_Off");
 }

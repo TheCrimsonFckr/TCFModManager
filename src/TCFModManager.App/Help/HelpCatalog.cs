@@ -892,7 +892,9 @@ internal static class HelpCatalog
                     () => SpModMinute.AutomaticWaits.ToString("N0"), () => SpModMinute.Waits.ToString("N0")),
                 Step(() => Strings.Help_Options_Requests_Step4,
                     () => Strings.Nav_Options, () => Strings.Options_UsageHeader, () => Strings.Options_UsageNetworkTitle,
-                    () => SpModBudget.Overflow.ToString("N0")))
+                    () => SpModBudget.Overflow.ToString("N0")),
+                Step(() => Strings.Help_Options_Requests_Off,
+                    () => Strings.Options_DebugModeHeader, () => Strings.Options_UsageHeader, () => Strings.Options_UsageSendTitle))
                 .WithNote(() => Strings.Help_Options_Requests_Note)
                 .WithKeywords(() => Strings.Help_Options_Requests_Keywords)
                 .WithPage(typeof(OptionsPage))

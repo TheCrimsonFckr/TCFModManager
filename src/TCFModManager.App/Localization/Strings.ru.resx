@@ -14400,4 +14400,22 @@
   <data name="Options_UsageNetworkFailedFormat" xml:space="preserve">
     <value>Приложению не удалось открыть UDP-порт {0}, поэтому другие ПК не учитываются.</value>
   </data>
+  <data name="Api_SwitchedOffFormat" xml:space="preserve">
+    <value>Запросы к sp-mod на этом ПК выключены. Включите их снова в разделе {0}, в группе {1}.</value>
+  </data>
+  <data name="Usage_Off" xml:space="preserve">
+    <value>Запросы к sp-mod выключены</value>
+  </data>
+  <data name="Usage_ToolTipOff" xml:space="preserve">
+    <value>В sp-mod ничего не отправляется. Нажмите, чтобы снова включить запросы.</value>
+  </data>
+  <data name="Options_UsageSendTitle" xml:space="preserve">
+    <value>Отправлять запросы к sp-mod</value>
+  </data>
+  <data name="Options_UsageSendHint" xml:space="preserve">
+    <value>Если выключить, ни одна копия приложения на этом ПК не обращается к sp-mod, пока вы не включите это снова. Новые установки и проверка обновлений тоже не работают.</value>
+  </data>
+  <data name="Help_Options_Requests_Off" xml:space="preserve">
+    <value>Когда {0} включён, в группе {1} есть ещё {2}. Если выключить это, ни одна копия приложения на этом ПК не обращается к sp-mod, пока вы не включите это снова, даже после перезапуска. Новые установки и проверка обновлений тоже не работают.</value>
+  </data>
 </root>

@@ -23,5 +23,6 @@ public partial class OptionsViewModel
         _settings.Save(settings);
 
         DebugModeSwitch.Set(value);
+        AppServices.SpModUsage.Refresh();
     }
 }

@@ -16882,4 +16882,28 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
     <value>The app couldn't open UDP port {0}, so other PCs aren't counted.</value>
     <comment>OPEN-102 S5: {0} is a port number.</comment>
   </data>
+  <data name="Api_SwitchedOffFormat" xml:space="preserve">
+    <value>Requests to sp-mod are off on this PC. Turn them back on in {0}, under {1}.</value>
+    <comment>OPEN-107: why something that needs sp-mod didn't work. {0} is Nav_Options and {1} is Options_UsageHeader, both filled in by the app.</comment>
+  </data>
+  <data name="Usage_Off" xml:space="preserve">
+    <value>sp-mod requests off</value>
+    <comment>OPEN-107: title bar, in place of the counts while requests are switched off. Keep it short.</comment>
+  </data>
+  <data name="Usage_ToolTipOff" xml:space="preserve">
+    <value>Nothing is sent to sp-mod. Click to turn requests back on.</value>
+    <comment>OPEN-107: last line of the counts' tooltip, in place of Usage_ToolTipClick while requests are switched off. A click opens Options at the switch.</comment>
+  </data>
+  <data name="Options_UsageSendTitle" xml:space="preserve">
+    <value>Send requests to sp-mod</value>
+    <comment>OPEN-107: Options, switch under Options_UsageHeader. Only there with Debug mode on, or while it is off.</comment>
+  </data>
+  <data name="Options_UsageSendHint" xml:space="preserve">
+    <value>Off stops every copy of the app on this PC from asking sp-mod, until you turn it back on. New installs and update checks stop too.</value>
+    <comment>OPEN-107: under Options_UsageSendTitle.</comment>
+  </data>
+  <data name="Help_Options_Requests_Off" xml:space="preserve">
+    <value>With {0} on, {1} also has {2}. Turn it off and no copy of the app on this PC asks sp-mod for anything until you turn it back on, even after a restart. New installs and update checks stop too.</value>
+    <comment>{0} to {2} are labels of controls, filled in by the app and shown in bold - keep every placeholder, move it wherever the sentence needs it.</comment>
+  </data>
 </root>

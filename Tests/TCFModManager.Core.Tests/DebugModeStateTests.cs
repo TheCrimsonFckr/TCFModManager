@@ -36,6 +36,12 @@ public class DebugModeStateTests
     }
 
     [Fact]
+    public void RequestsSwitchedOffAreSaidFirst()
+    {
+        Assert.Equal("sp-mod: requests switched off, not paused, sent 0 in 10 s, 0 in 60 s", (State() with { SpModIsOff = true }).Lines()[3]);
+    }
+
+    [Fact]
     public void AStuckAppSaysWhatItIsWaitingFor()
     {
         var lines = (State() with

@@ -66,6 +66,7 @@ public sealed class SpModUsage
     private bool _countsNetwork;
     private bool _saveIsDue;
     private bool _dirty;
+    private bool _isOff;
 
     public sealed class Saved
     {
@@ -123,6 +124,51 @@ public sealed class SpModUsage
             }
 
             SaveSoon();
+        }
+    }
+
+    // While a file of this name is beside the counts, no copy of the app on this PC asks sp-mod for
+    // anything (OPEN-107 Q13). It can be made and deleted by hand too.
+    public const string OffFileName = "off";
+
+    // Looks at the file each time, so a switch in another copy counts for the very next request.
+    public bool IsOff
+    {
+        get
+        {
+            lock (_lock)
+                if (_isOff) return true;
+
+            return _folder is not null && File.Exists(Path.Combine(_folder, OffFileName));
+        }
+    }
+
+    // For every copy on this PC. Only for this one, and until it closes, when the file can't be made.
+    public void SwitchOff(bool off)
+    {
+        var isKept = _folder is not null && KeepOff(_folder, off);
+        lock (_lock) _isOff = off && !isKept;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private static bool KeepOff(string folder, bool off)
+    {
+        var path = Path.Combine(folder, OffFileName);
+        try
+        {
+            if (off)
+            {
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(path, "");
+            }
+            else File.Delete(path);
+
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Warn("Http", $"couldn't {(off ? "make" : "delete")} {path}: {ex.Message}");
+            return false;
         }
     }
 

@@ -96,6 +96,7 @@ internal sealed class SpModRequestLog
         {
             SpModHold.RateLimit => $"not sent, paused{end}",
             SpModHold.Refused => $"not sent, connection refused{end}",
+            SpModHold.SwitchedOff => "not sent, requests are switched off",
             _ => $"not sent, {why}{end}, {sentInADay} in 24 hours",
         }));
     }

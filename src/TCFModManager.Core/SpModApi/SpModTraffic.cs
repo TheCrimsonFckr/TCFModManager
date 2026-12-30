@@ -6,7 +6,8 @@ namespace TCFModManager.Core.SpModApi;
 // What the app is asking sp-mod, so a background lookup can wait until nothing else is, and the pause
 // sp-mod last asked for (429, or a 403 for everything), which everything keeps to: until it ends a
 // request fails at once without being sent. The app's own limits on a day's requests hold them back
-// the same way, see SpModBudget. Those on a minute's only make them wait, see SpModMinute.
+// the same way, see SpModBudget. Those on a minute's only make them wait, see SpModMinute. While
+// requests are switched off nothing gets through, a press included, see StopWhenOff.
 //
 public sealed class SpModTraffic
 {
@@ -161,6 +162,8 @@ public sealed class SpModTraffic
         // Everything is looked at again after a wait: sp-mod can have asked for a pause in the meantime.
         while (true)
         {
+            StopWhenOff();
+
             SpModHold pausedFor;
             lock (_lock)
             {
@@ -203,6 +206,18 @@ public sealed class SpModTraffic
                 }
             }
         }
+    }
+
+    // Looked at before a request takes its place, and by SpModApiClient again right before it is sent.
+    internal void StopWhenOff()
+    {
+        if (!Usage.IsOff) return;
+
+        throw new SpModApiRateLimitedException(null, "requests are switched off", null)
+        {
+            Why = SpModHold.SwitchedOff,
+            NotSent = true,
+        };
     }
 
     // Counts a request sent as part of another, which doesn't wait for its place.

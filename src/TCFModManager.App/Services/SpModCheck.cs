@@ -13,6 +13,7 @@ public readonly record struct SpModCheck(
     {
         SpModApiRateLimitedException limited when SpModRateLimit.WaitFor(limited) is { } wait => new(true, wait),
         SpModApiRateLimitedException { Until: { } until } held => new(true, Left(until), until, held.Why),
+        SpModApiRateLimitedException held => new(true, null, Why: held.Why),
         _ => new(true, null),
     };
 
