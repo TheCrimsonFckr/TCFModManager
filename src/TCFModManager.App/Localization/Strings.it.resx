@@ -13838,7 +13838,7 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>L'app non è riuscita ad aprire la porta UDP {0}, quindi gli altri PC non vengono contati.</value>
   </data>
   <data name="Api_SwitchedOffFormat" xml:space="preserve">
-    <value>Le richieste a sp-mod sono disattivate su questo PC. Riattivale in {0}, sotto {1}.</value>
+    <value>Le richieste a sp-mod sono disattivate in questa app. Riattivale in {0}, sotto {1}.</value>
   </data>
   <data name="Usage_Off" xml:space="preserve">
     <value>Richieste sp-mod disattivate</value>
@@ -13850,9 +13850,9 @@ Un profilo si gioca con la sua playlist: Gioca propone di applicarla prima, e l'
     <value>Invia richieste a sp-mod</value>
   </data>
   <data name="Options_UsageSendHint" xml:space="preserve">
-    <value>Se disattivato, nessuna copia dell'app su questo PC contatta sp-mod finché non lo riattivi. Si fermano anche le nuove installazioni e la ricerca di aggiornamenti.</value>
+    <value>Se disattivato, questa copia dell'app non contatta più sp-mod finché non lo riattivi. Le altre copie continuano. Si fermano anche le nuove installazioni e la ricerca di aggiornamenti.</value>
   </data>
   <data name="Help_Options_Requests_Off" xml:space="preserve">
-    <value>Con {0} attiva, sotto {1} c'è anche {2}. Se lo disattivi, nessuna copia dell'app su questo PC contatta sp-mod finché non lo riattivi, anche dopo un riavvio. Si fermano anche le nuove installazioni e la ricerca di aggiornamenti.</value>
+    <value>Con {0} attiva, sotto {1} c'è anche {2}. Se lo disattivi, questa copia dell'app non contatta più sp-mod finché non lo riattivi, anche dopo un riavvio. Si fermano anche le nuove installazioni e la ricerca di aggiornamenti. Le altre copie continuano.</value>
   </data>
 </root>

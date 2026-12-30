@@ -6,7 +6,7 @@ using static TCFModManager.Core.Tests.PausingSpMod;
 
 namespace TCFModManager.Core.Tests;
 
-// OPEN-107 Q13: while requests are switched off nothing is sent to sp-mod, by any copy of the app on this PC.
+// OPEN-107 Q13: while a copy of the app has requests switched off it sends nothing to sp-mod. Other copies carry on.
 public sealed class SpModSwitchTests : IDisposable
 {
     private const string Pong = """{"success":true,"data":{"message":"pong"}}""";
@@ -15,9 +15,9 @@ public sealed class SpModSwitchTests : IDisposable
 
     public void Dispose() => _folder.Delete(recursive: true);
 
-    private string OffFile => Path.Combine(_folder.FullName, SpModUsage.OffFileName);
+    private string OffFileOf(string name) => Path.Combine(_folder.FullName, name, SpModUsage.OffFileName);
 
-    private SpModUsage Copy(string name) => new(_folder.FullName, name);
+    private SpModUsage Copy(string name) => new(_folder.FullName, name, ownFolder: Path.Combine(_folder.FullName, name));
 
     private static async Task<SpModApiRateLimitedException> NotSent(Func<Task> ask)
     {
@@ -144,19 +144,35 @@ public sealed class SpModSwitchTests : IDisposable
     // ---- how far it reaches ----
 
     [Fact]
-    public void EveryCopyOnThisPcIsOffAtOnceAndAnyOfThemSwitchesItOnAgain()
+    public void EachCopyOnThisPcHasASwitchOfItsOwnThatStaysOverARestart()
     {
         var first = Copy("first");
         var second = Copy("second");
         Assert.False(first.IsOff);
 
         first.SwitchOff(true);
-        Assert.True(second.IsOff);
-        Assert.True(Copy("first").IsOff);
+        Assert.Equal((true, false), (first.IsOff, second.IsOff));
+        Assert.Equal((true, false), (Copy("first").IsOff, Copy("second").IsOff));
 
+        second.SwitchOff(true);
         second.SwitchOff(false);
-        Assert.False(first.IsOff);
-        Assert.False(File.Exists(OffFile));
+        Assert.Equal((true, false), (first.IsOff, second.IsOff));
+
+        first.SwitchOff(false);
+        Assert.False(Copy("first").IsOff);
+        Assert.False(File.Exists(OffFileOf("first")));
+    }
+
+    [Fact]
+    public void ACopyThatIsOffStillCountsWhatTheOthersSend()
+    {
+        var first = Copy("first");
+        first.SwitchOff(true);
+        var second = Copy("second");
+        second.Sent();
+        second.Save();
+
+        Assert.Equal(1, first.Total);
     }
 
     [Fact]
@@ -170,12 +186,13 @@ public sealed class SpModSwitchTests : IDisposable
         Task<int> Ask() => traffic.TrackAsync(() => Task.FromResult(++sent));
 
         await Ask();
-        File.WriteAllText(OffFile, "");
+        Directory.CreateDirectory(Path.GetDirectoryName(OffFileOf("here"))!);
+        File.WriteAllText(OffFileOf("here"), "");
         await NotSent(Ask);
         Assert.Equal(1, sent);
         Assert.Equal(1, Copy("beside").Total);
 
-        File.Delete(OffFile);
+        File.Delete(OffFileOf("here"));
         await Ask();
         Assert.Equal(2, sent);
     }
@@ -202,7 +219,7 @@ public sealed class SpModSwitchTests : IDisposable
     {
         var inTheWay = Path.Combine(_folder.FullName, "notAFolder");
         File.WriteAllText(inTheWay, "");
-        var usage = new SpModUsage(inTheWay, "here");
+        var usage = new SpModUsage(_folder.FullName, "here", ownFolder: inTheWay);
 
         usage.SwitchOff(true);
         Assert.True(usage.IsOff);

@@ -48,6 +48,7 @@ public sealed class SpModUsage
     private static readonly TimeSpan SaveAfter = TimeSpan.FromSeconds(1);
 
     private readonly string? _folder;
+    private readonly string? _ownFolder;
     private readonly string _fileName;
     private readonly TimeProvider _clock;
     private readonly object _lock = new();
@@ -79,10 +80,12 @@ public sealed class SpModUsage
         public DateTimeOffset? RefusedUntil { get; set; }
     }
 
-    // name tells the copies on this PC apart, such as the folder a copy keeps its data in.
-    public SpModUsage(string? folder = null, string name = "", TimeProvider? clock = null)
+    // name tells the copies on this PC apart, such as the folder a copy keeps its data in. ownFolder is
+    // where this copy alone looks for its off file.
+    public SpModUsage(string? folder = null, string name = "", TimeProvider? clock = null, string? ownFolder = null)
     {
         _folder = folder;
+        _ownFolder = ownFolder;
         _clock = clock ?? TimeProvider.System;
         _fileName = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
             System.Text.Encoding.UTF8.GetBytes(name.ToUpperInvariant())))[..16] + ".json";
@@ -128,11 +131,11 @@ public sealed class SpModUsage
         }
     }
 
-    // While a file of this name is beside the counts, no copy of the app on this PC asks sp-mod for
-    // anything (OPEN-107 Q13). It can be made and deleted by hand too.
-    public const string OffFileName = "off";
+    // While a file of this name is in this copy's own folder, it asks sp-mod for nothing (OPEN-107 Q13).
+    // Other copies go by their own. It can be made and deleted by hand too.
+    public const string OffFileName = "spModOff";
 
-    // Looks at the file each time, so a switch in another copy counts for the very next request.
+    // Looks at the file each time, so one made by hand counts for the very next request.
     public bool IsOff
     {
         get
@@ -140,14 +143,14 @@ public sealed class SpModUsage
             lock (_lock)
                 if (_isOff) return true;
 
-            return _folder is not null && File.Exists(Path.Combine(_folder, OffFileName));
+            return _ownFolder is not null && File.Exists(Path.Combine(_ownFolder, OffFileName));
         }
     }
 
-    // For every copy on this PC. Only for this one, and until it closes, when the file can't be made.
+    // Until it is switched on again, or only until this copy closes when the file can't be made.
     public void SwitchOff(bool off)
     {
-        var isKept = _folder is not null && KeepOff(_folder, off);
+        var isKept = _ownFolder is not null && KeepOff(_ownFolder, off);
         lock (_lock) _isOff = off && !isKept;
         Changed?.Invoke(this, EventArgs.Empty);
     }

@@ -13838,7 +13838,7 @@
     <value>应用无法打开 UDP 端口 {0}，因此未计入其他电脑。</value>
   </data>
   <data name="Api_SwitchedOffFormat" xml:space="preserve">
-    <value>此电脑上的 sp-mod 请求已关闭。请在 {0} 的 {1} 下重新开启。</value>
+    <value>此应用的 sp-mod 请求已关闭。请在 {0} 的 {1} 下重新开启。</value>
   </data>
   <data name="Usage_Off" xml:space="preserve">
     <value>sp-mod 请求已关闭</value>
@@ -13850,9 +13850,9 @@
     <value>向 sp-mod 发送请求</value>
   </data>
   <data name="Options_UsageSendHint" xml:space="preserve">
-    <value>关闭后，此电脑上的所有应用副本都不再向 sp-mod 发送请求，直到你重新开启。新的安装和更新检查也会停止。</value>
+    <value>关闭后，此应用副本不再向 sp-mod 发送请求，直到你重新开启。其他副本不受影响。新的安装和更新检查也会停止。</value>
   </data>
   <data name="Help_Options_Requests_Off" xml:space="preserve">
-    <value>开启 {0} 后，{1} 下还会有 {2}。关闭它后，此电脑上的所有应用副本都不再向 sp-mod 发送请求，直到你重新开启，重启后也是如此。新的安装和更新检查也会停止。</value>
+    <value>开启 {0} 后，{1} 下还会有 {2}。关闭它后，此应用副本不再向 sp-mod 发送请求，直到你重新开启，重启后也是如此。新的安装和更新检查也会停止。其他副本不受影响。</value>
   </data>
 </root>

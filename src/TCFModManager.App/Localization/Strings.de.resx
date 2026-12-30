@@ -13838,7 +13838,7 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Die App konnte UDP-Port {0} nicht öffnen, daher werden andere PCs nicht mitgezählt.</value>
   </data>
   <data name="Api_SwitchedOffFormat" xml:space="preserve">
-    <value>Anfragen an sp-mod sind auf diesem PC ausgeschaltet. Schalte sie in {0} unter {1} wieder ein.</value>
+    <value>Anfragen an sp-mod sind in dieser App ausgeschaltet. Schalte sie in {0} unter {1} wieder ein.</value>
   </data>
   <data name="Usage_Off" xml:space="preserve">
     <value>sp-mod-Anfragen aus</value>
@@ -13850,9 +13850,9 @@ Ein Profil wird mit seiner Playlist gespielt: Spielen bietet an, sie zuerst anzu
     <value>Anfragen an sp-mod senden</value>
   </data>
   <data name="Options_UsageSendHint" xml:space="preserve">
-    <value>Aus: Keine Kopie der App auf diesem PC fragt bei sp-mod an, bis du es wieder einschaltest. Auch neue Installationen und die Suche nach Updates sind dann aus.</value>
+    <value>Aus: Diese Kopie der App fragt nicht mehr bei sp-mod an, bis du es wieder einschaltest. Andere Kopien machen weiter. Auch neue Installationen und die Suche nach Updates sind dann aus.</value>
   </data>
   <data name="Help_Options_Requests_Off" xml:space="preserve">
-    <value>Ist {0} an, gibt es unter {1} auch {2}. Schaltest du es aus, fragt keine Kopie der App auf diesem PC mehr bei sp-mod an, bis du es wieder einschaltest, auch nach einem Neustart. Auch neue Installationen und die Suche nach Updates sind dann aus.</value>
+    <value>Ist {0} an, gibt es unter {1} auch {2}. Schaltest du es aus, fragt diese Kopie der App nicht mehr bei sp-mod an, bis du es wieder einschaltest, auch nach einem Neustart. Auch neue Installationen und die Suche nach Updates sind dann aus. Andere Kopien machen weiter.</value>
   </data>
 </root>

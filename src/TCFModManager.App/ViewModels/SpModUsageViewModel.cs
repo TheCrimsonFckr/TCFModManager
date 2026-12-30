@@ -52,7 +52,8 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
             string.IsNullOrEmpty(folder)
                 ? Path.Combine(AppPaths.DataDirectory, "spModRequests")
                 : Path.Combine(folder, "TCFModManager", "spModRequests"),
-            AppPaths.DataDirectory);
+            AppPaths.DataDirectory,
+            ownFolder: AppPaths.DataDirectory);
     }
 
     // Must be called on the UI thread, once.
@@ -83,8 +84,8 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
     }
 
     //
-    // Whether requests are switched off for every copy of the app on this PC (OPEN-107 Q13). The
-    // switch is there with Debug mode on, and for anyone while they are off.
+    // Whether requests are switched off for this copy of the app (OPEN-107 Q13). The switch is there
+    // with Debug mode on, and for anyone while they are off.
     //
     public bool IsOff { get; private set; }
 
@@ -99,7 +100,7 @@ public sealed partial class SpModUsageViewModel : LocalizedViewModel
 
             Usage.SwitchOff(!value);
             Refresh();
-            AppLog.Info("Http", $"requests to sp-mod switched {(IsOff ? "off" : "on")} in Options, for every copy of the app on this PC");
+            AppLog.Info("Http", $"requests to sp-mod switched {(IsOff ? "off" : "on")} in Options, for this copy of the app");
         }
     }
 
