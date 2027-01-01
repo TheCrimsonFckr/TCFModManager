@@ -178,6 +178,7 @@ public partial class ReadModPageConfirmationWindow : FluentWindow
     private static void Open(ModPageLink link)
     {
         Process.Start(new ProcessStartInfo(link.Url!) { UseShellExecute = true });
+        AppServices.SpModPages.Opened(link.Url);
         link.IsOpened = true;
     }
 

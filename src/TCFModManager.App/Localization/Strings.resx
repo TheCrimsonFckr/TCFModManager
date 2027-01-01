@@ -14390,7 +14390,7 @@ Right-click to save the current filters to it, rename it or delete it.</value>
     <value>The PCs only tell each other how many requests they've sent. Windows may ask you to let the app through its firewall.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>requests, daily limit, per minute, 2000, counter, number at the top, title bar, api, too many requests, blocked, network, firewall</value>
+    <value>requests, daily limit, per minute, 1200, counter, number at the top, title bar, api, too many requests, blocked, network, firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Save, share and apply sets of mods.</value>
@@ -16769,7 +16769,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Api_DayLimitFormat" xml:space="preserve">
     <value>{0:N0} requests went to sp-mod from this connection in 24 hours. The app keeps to {2:N0}, so it sends no more until {1}.</value>
-    <comment>OPEN-102 S5: the app's own stop. {0} is the requests in 24 hours, {1} a clock time, {2} is 2,000.</comment>
+    <comment>OPEN-102 S5: the app's own stop. {0} is the requests in 24 hours, {1} a clock time, {2} is 1,200.</comment>
   </data>
   <data name="Api_AutomaticLimitFormat" xml:space="preserve">
     <value>Automatic checks are stopped until {1}: {0:N0} requests went to sp-mod from this connection in 24 hours.</value>
@@ -16817,30 +16817,30 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Usage_MinuteTickerFormat" xml:space="preserve">
     <value>{0} / {1} per min (IP)</value>
-    <comment>OPEN-107: title bar, keep it short. {0} is the requests in the last minute, {1} is 80.</comment>
+    <comment>OPEN-107: title bar, keep it short. {0} is the requests in the last minute, {1} is 40.</comment>
   </data>
   <data name="Usage_DayTickerFormat" xml:space="preserve">
     <value>{0:N0} / {1:N0} per 24 hr (IP)</value>
-    <comment>OPEN-107: title bar, keep it short. {0} is the requests counted for the IP address in 24 hours, {1} is 2,000.</comment>
+    <comment>OPEN-107: title bar, keep it short. {0} is the requests counted for the IP address in 24 hours, {1} is 1,200.</comment>
   </data>
   <data name="Usage_MinuteLineFormat" xml:space="preserve">
     <value>{0} in the last minute. At {1} the app waits before it sends more.</value>
-    <comment>OPEN-107: Options. {0} is the requests in the last minute, {1} is 80.</comment>
+    <comment>OPEN-107: Options. {0} is the requests in the last minute, {1} is 40.</comment>
   </data>
   <data name="Usage_DropsOut" xml:space="preserve">
     <value>Requests older than 24 hours drop out of the count.</value>
-    <comment>OPEN-107: on Options and in the question at 1,200 requests.</comment>
+    <comment>OPEN-107: on Options and in the question at 720 requests.</comment>
   </data>
   <data name="Usage_HowItWorks" xml:space="preserve">
     <value>How it works</value>
   </data>
   <data name="Usage_AskTitle" xml:space="preserve">
     <value>Carry on asking sp-mod?</value>
-    <comment>OPEN-102 S5: title of the question at 1,200 requests in a day.</comment>
+    <comment>OPEN-102 S5: title of the question at 720 requests in a day.</comment>
   </data>
   <data name="Usage_AskLeadFormat" xml:space="preserve">
     <value>This connection has sent sp-mod {0:N0} requests in the last 24 hours. The app keeps to {1:N0}, to go easy on the site.</value>
-    <comment>OPEN-102 S5: {0} is the requests in 24 hours, {1} is 2,000.</comment>
+    <comment>OPEN-102 S5: {0} is the requests in 24 hours, {1} is 1,200.</comment>
   </data>
   <data name="Usage_AskOthersFormat" xml:space="preserve">
     <value>{0:N0} of them came from other PCs on your network.</value>
@@ -16860,7 +16860,7 @@ A profile is played with its playlist: Play offers to apply it first, and the ap
   </data>
   <data name="Options_UsageHintFormat" xml:space="preserve">
     <value>The app keeps to {0:N0} in 24 hours, to go easy on the site.</value>
-    <comment>OPEN-102 S5: {0} is 2,000.</comment>
+    <comment>OPEN-102 S5: {0} is 1,200.</comment>
   </data>
   <data name="Options_UsageNetworkTitle" xml:space="preserve">
     <value>Add other PCs on this network</value>

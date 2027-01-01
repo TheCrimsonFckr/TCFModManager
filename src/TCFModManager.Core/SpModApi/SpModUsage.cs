@@ -4,20 +4,21 @@ using TCFModManager.Core.Services;
 
 namespace TCFModManager.Core.SpModApi;
 
-// The limits on the requests of the last 24 hours (OPEN-102 Q13 and Q24, OPEN-107 Q2).
+// The limits on the requests of the last 24 hours (OPEN-102 Q13 and Q24, OPEN-107 Q2 and Q15), where sp-mod bans a
+// connection past 1,500.
 public static class SpModBudget
 {
     // Automatic requests stop here.
-    public const int AutomaticStops = 750;
+    public const int AutomaticStops = 450;
 
     // A press asks the user first from here.
-    public const int AsksFrom = 1200;
+    public const int AsksFrom = 720;
 
     // The day's limit: nothing is sent from here.
-    public const int Stops = 2000;
+    public const int Stops = 1200;
 
     // On top of the limit, for requests the app can't count, such as another PC's on the connection.
-    public const int Overflow = 500;
+    public const int Overflow = 300;
 }
 
 //

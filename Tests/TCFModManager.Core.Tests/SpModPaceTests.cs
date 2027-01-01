@@ -12,6 +12,16 @@ public class SpModPaceTests
 {
     private const string Pong = """{"success":true,"data":{"message":"pong"}}""";
 
+    // What sp-mod published on 2027-01-01 (OPEN-107 Q15).
+    [Fact]
+    public void TheAppsOwnLimitsStayUnderSpMods()
+    {
+        Assert.InRange(SpModMinute.Waits, SpModMinute.AutomaticWaits + 1, 50 * 8 / 10);
+        Assert.InRange(SpModBudget.AsksFrom, SpModBudget.AutomaticStops + 1, SpModBudget.Stops - 1);
+        Assert.Equal(1500, SpModBudget.Stops + SpModBudget.Overflow);
+        Assert.InRange(SpModWebMinute.Waits, 1, 10 * 8 / 10);
+    }
+
     private static int BusiestMinute(PausingSpMod spMod) =>
         spMod.AskedAt.Max(from => spMod.AskedAt.Count(at => at >= from && at - from < TimeSpan.FromSeconds(60)));
 

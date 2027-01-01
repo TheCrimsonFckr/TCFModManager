@@ -11533,7 +11533,7 @@ Die Details stehen im Log:
     <value>Die PCs teilen einander nur mit, wie viele Anfragen sie gesendet haben. Windows fragt eventuell, ob die App durch die Firewall darf.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>Anfragen, Tageslimit, pro Minute, 2000, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
+    <value>Anfragen, Tageslimit, pro Minute, 1200, Zähler, Zahl oben, Titelleiste, API, zu viele Anfragen, blockiert, Netzwerk, Firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Mod-Sets speichern, teilen und anwenden.</value>

@@ -59,8 +59,10 @@ public static class WebViews
 
         try
         {
-            if (view.CoreWebView2 is null) await view.EnsureCoreWebView2Async(await EnvironmentAsync());
+            var isNew = view.CoreWebView2 is null;
+            if (isNew) await view.EnsureCoreWebView2Async(await EnvironmentAsync());
             if (view.CoreWebView2 is not { } core) return false;
+            if (isNew) core.NavigationStarting += (_, e) => AppServices.SpModPages.Opened(e.Uri);
 
             core.Settings.IsPasswordAutosaveEnabled = false;
             core.Settings.IsGeneralAutofillEnabled = false;

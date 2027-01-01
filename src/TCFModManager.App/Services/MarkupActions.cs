@@ -28,6 +28,7 @@ public static partial class MarkupActions
         try
         {
             Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            AppServices.SpModPages.Opened(url);
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {

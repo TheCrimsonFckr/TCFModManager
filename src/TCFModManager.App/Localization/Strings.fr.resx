@@ -11533,7 +11533,7 @@ Les détails sont dans le journal :
     <value>Les PC s'indiquent seulement combien de requêtes ils ont envoyées. Windows peut vous demander d'autoriser l'application dans son pare-feu.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>requêtes, limite quotidienne, par minute, 2000, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
+    <value>requêtes, limite quotidienne, par minute, 1200, compteur, nombre en haut, barre de titre, API, trop de requêtes, bloqué, réseau, pare-feu</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Enregistrer, partager et appliquer des ensembles de mods.</value>

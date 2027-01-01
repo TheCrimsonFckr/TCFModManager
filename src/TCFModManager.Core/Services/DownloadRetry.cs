@@ -10,7 +10,8 @@ public enum DownloadRetryCause
     // The server answered with 5xx or 408.
     Server,
 
-    // The server answered 429: too many requests for now. Waited out however many times it comes.
+    // The server answered 429: too many requests for now. Waited out however many times it comes. Also sp-mod's
+    // browser check, up to MaxChallenges, and the wait for a place in SpModWebMinute.
     RateLimited,
 }
 
@@ -53,6 +54,9 @@ public sealed record DownloadRetryPolicy(
 
     public TimeSpan MaxRateLimitWait { get; init; } = TimeSpan.FromHours(1);
 
+    // How many times one download waits out sp-mod's browser check before it gives up.
+    public int MaxChallenges { get; init; } = 3;
+
     // The wait before asking for a catalog page again after it failed attempt+1 times, or null to give up.
     // A 429 has waits of its own (SpModRateLimit), so it is not one of these.
     public TimeSpan? PageDelay(Exception ex, int attempt, CancellationToken ct)
@@ -82,6 +86,7 @@ public sealed record DownloadRetryPolicy(
     {
         _ when ct.IsCancellationRequested => null,
         HttpRequestException { StatusCode: HttpStatusCode.TooManyRequests } => DownloadRetryCause.RateLimited,
+        DownloadHttpException { IsChallenge: true } => DownloadRetryCause.RateLimited,
         DownloadHttpException http => http.IsServerSide ? DownloadRetryCause.Server : null,
         HttpRequestException { StatusCode: { } code } => IsServerSide(code) ? DownloadRetryCause.Server : null,
         HttpRequestException { HttpRequestError: HttpRequestError.ConnectionError or HttpRequestError.ResponseEnded or HttpRequestError.Unknown } => DownloadRetryCause.Connection,

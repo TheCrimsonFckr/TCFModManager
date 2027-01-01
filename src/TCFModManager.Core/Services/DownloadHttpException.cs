@@ -15,6 +15,9 @@ public sealed class DownloadHttpException(string message, HttpStatusCode status,
 
     public bool IsSpMod { get; } = IsSpModHost(host);
 
+    // sp-mod put a check that only a browser can pass in front of the download, as for too many requests in a minute.
+    public bool IsChallenge { get; init; }
+
     // From the Retry-After header, as a delta or a date; never negative.
     public TimeSpan? RetryAfter { get; } = retryAfter;
 
@@ -37,7 +40,13 @@ public sealed class DownloadHttpException(string message, HttpStatusCode status,
             ?? (response.Headers.RetryAfter?.Date is { } date ? date - DateTimeOffset.UtcNow : null);
         if (retryAfter < TimeSpan.Zero) retryAfter = TimeSpan.Zero;
 
-        return new DownloadHttpException(message, response.StatusCode, response.RequestMessage?.RequestUri?.Host, retryAfter);
+        var host = response.RequestMessage?.RequestUri?.Host;
+        return new DownloadHttpException(message, response.StatusCode, host, retryAfter)
+        {
+            IsChallenge = IsSpModHost(host)
+                && response.Headers.TryGetValues("cf-mitigated", out var mitigated)
+                && mitigated.Contains("challenge", StringComparer.OrdinalIgnoreCase),
+        };
     }
 
     public static bool IsSpModHost(string? host) =>

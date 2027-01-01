@@ -60,7 +60,7 @@ public class CatalogReadRateLimitTests
         Assert.Equal(2, spMod.Clock.Waits.Count);
     }
 
-    // sp-mod allows 100 in 60 seconds. The rest is for everything else on the connection.
+    // sp-mod allows 50 in 60 seconds. The rest is for everything else on the connection.
     [Theory]
     [InlineData("mods")]
     [InlineData("addons")]

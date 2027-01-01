@@ -14,18 +14,23 @@ The versions you have were made for the SPT you had. Installed now says so per m
 The mod has no version published for your SPT release line. That's a statement about the mod page, not about your install - check the mod's own versions list.
 
 ## Downloads suddenly stall or fail
-sp-mod limits how much one connection can ask for: 100 requests in a minute. Past that it turns the app away for an hour. The app then stops asking and says when that ends: *sp-mod has paused requests from your connection until 20:49.*
+sp-mod limits how much one connection can ask for: 50 requests in a minute. Past that it turns the app away for an hour. The app then stops asking and says when that ends: *sp-mod has paused requests from your connection until 20:49.*
 
 Restarting the app or retrying won't end it sooner. If you've changed connection since, press **Refresh cache** or **Check now** and the app asks once more. Other PCs on the same connection count towards the limit too. Downloading in your browser still works meanwhile.
 
+## Downloads wait with "sp-mod's download limit reached"
+sp-mod's website takes 10 requests a minute from one connection, and every download starts there. The app starts up to 8 a minute, and the sp-mod pages you open from it count too. The card says how long the next one waits, so a long list takes a while: about 6 minutes for 50 mods.
+
+If you go past 10, for example by opening many mod pages at once, sp-mod asks your browser to check that you're human. The app can't answer that, so its downloads wait a minute and try again, up to three times. If one still fails, press **Retry**.
+
 ## The app says it has reached its daily limit
-The app keeps to 2,000 requests to sp-mod in 24 hours from one connection, to go easy on the site. It keeps count, and the title bar shows it: the last number is the last 24 hours. Click it to open Help on how the limits work.
+The app keeps to 1,200 requests to sp-mod in 24 hours from one connection, to go easy on the site. It keeps count, and the title bar shows it: the last number is the last 24 hours. Click it to open Help on how the limits work.
 
-The first number is the last minute. At **50** the app's own checks wait, and at **80** everything waits until it drops, which keeps you under sp-mod's 100. Other copies of the app on this PC count too, and other PCs once you turn that on below. Hover over the numbers for this copy's own minute and the last hour.
+The first number is the last minute. At **25** the app's own checks wait, and at **40** everything waits until it drops, which keeps you under sp-mod's 50. Other copies of the app on this PC count too, and other PCs once you turn that on below. Hover over the numbers for this copy's own minute and the last hour.
 
-- At **750** the app's own checks stop. Browse, installs and updates still work.
-- At **1,200** it asks before going on.
-- At **2,000** it sends nothing until the count drops, and says when that is. Another 500 are kept as overflow, for PCs it can't see.
+- At **450** the app's own checks stop. Browse, installs and updates still work.
+- At **720** it asks before going on.
+- At **1,200** it sends nothing until the count drops, and says when that is. Another 300 are kept as overflow, for PCs it can't see.
 
 The count covers the last 24 hours, so older requests keep dropping out of it. It doesn't start again at a set time.
 
@@ -34,7 +39,7 @@ Every copy of the app on this PC is in the count. For other PCs on your network,
 ## The app says sp-mod is refusing every request
 sp-mod is turning your connection away. The app stops its own checks for 24 hours and then tries again. If you've changed connection since, press **Refresh cache** or **Check now**: it asks once, at most every hour.
 
-The usual reason is a ban for sending sp-mod's API more than 2,500 requests in 24 hours. Everything on your connection counts together: other PCs, other apps, and versions of this app before v2.1.0, which have no limit of their own. The first ban lasts 24 hours. If it happens again within 30 days of the last one ending, it's 7 days, then 30 days. A fourth within 12 months is permanent.
+The usual reason is a ban for sending sp-mod's API more than 1,500 requests in 24 hours. Everything on your connection counts together: other PCs, other apps, and older versions of this app, which send more than sp-mod now allows, so update every copy. The first ban lasts 24 hours and the second 7 days.
 
 It only covers the API. You can still use the sp-mod website and download mods there. If you think it's a mistake, tell the sp-mod team on the SPT Discord.
 

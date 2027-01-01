@@ -3,7 +3,7 @@ using TCFModManager.Core.Services;
 namespace TCFModManager.Core.SpModApi;
 
 //
-// Waits out a short 429 and asks again. sp-mod blocks a connection for an hour once it passes 100
+// Waits out a short 429 and asks again. sp-mod blocks a connection for an hour once it passes 50
 // requests in a minute (OPEN-107): a wait that long is not waited out, and the caller says when it
 // ends. SpModMinute is what keeps the app under it.
 //

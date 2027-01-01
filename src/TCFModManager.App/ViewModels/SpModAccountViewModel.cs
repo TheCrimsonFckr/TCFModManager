@@ -214,6 +214,7 @@ public sealed partial class SpModAccountViewModel : LocalizedViewModel
 
         try
         {
+            AppServices.SpModPages.Opened(AccountPage.AbsoluteUri);
             using var response = await http.GetAsync(AccountPage, HttpCompletionOption.ResponseHeadersRead);
             var code = (int)response.StatusCode;
 

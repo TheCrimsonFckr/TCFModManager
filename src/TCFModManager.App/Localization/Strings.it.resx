@@ -11533,7 +11533,7 @@ I dettagli sono nel log:
     <value>I PC si comunicano solo quante richieste hanno inviato. Windows potrebbe chiederti di consentire l'app nel firewall.</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>richieste, limite giornaliero, al minuto, 2000, contatore, numero in alto, barra del titolo, API, troppe richieste, bloccato, rete, firewall</value>
+    <value>richieste, limite giornaliero, al minuto, 1200, contatore, numero in alto, barra del titolo, API, troppe richieste, bloccato, rete, firewall</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>Salva, condividi e applica set di mod.</value>

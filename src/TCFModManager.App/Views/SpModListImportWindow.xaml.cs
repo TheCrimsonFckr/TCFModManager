@@ -345,6 +345,7 @@ public partial class SpModListImportWindow : FluentWindow
 
         await BusyAsync(Strings.SpModImport_Reading, async ct =>
         {
+            AppServices.SpModPages.Opened(text);
             var read = await SpModListImport.ReadAsync(text, PageHttp, UserAgent, ct);
 
             if (read.Page is not { } page)

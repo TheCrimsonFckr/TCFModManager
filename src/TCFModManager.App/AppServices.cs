@@ -23,8 +23,11 @@ internal static class AppServices
 
     public static HeadlessAdviceService HeadlessAdvice { get; } = new(SpModApi);
 
+    // The requests to sp-mod's website in the last minute (OPEN-107 Q15). Declared before Downloads, which keeps to it.
+    public static SpModWebPace SpModPages { get; } = new();
+
     // With the user's sp-mod sign-in while there is one (OPEN-76 N2) - see SpModDownloadCookies.
-    public static ModDownloadService Downloads { get; } = new(SpModDownloadCookies.CreateClient());
+    public static ModDownloadService Downloads { get; } = new(SpModDownloadCookies.CreateClient()) { WebPace = SpModPages };
 
     public static ModInstallManifestService InstallManifest { get; } = new();
 

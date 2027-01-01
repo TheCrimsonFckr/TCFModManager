@@ -11830,7 +11830,7 @@
     <value>这些 PC 只互相告知已发送多少请求。Windows 可能会要求你让应用通过防火墙。</value>
   </data>
   <data name="Help_Options_Requests_Keywords" xml:space="preserve">
-    <value>请求, 每日限制, 每分钟, 2000, 计数, 顶部的数字, 标题栏, api, 请求过多, 被阻止, 网络, 防火墙, requests, limit</value>
+    <value>请求, 每日限制, 每分钟, 1200, 计数, 顶部的数字, 标题栏, api, 请求过多, 被阻止, 网络, 防火墙, requests, limit</value>
   </data>
   <data name="Options_SidebarModListsHint" xml:space="preserve">
     <value>保存、共享和应用模组组合。</value>

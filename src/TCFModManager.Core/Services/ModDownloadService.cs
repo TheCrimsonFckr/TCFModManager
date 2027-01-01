@@ -17,6 +17,9 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
 
     public DownloadRetryPolicy RetryPolicy { get; set; } = DownloadRetryPolicy.Default;
 
+    // Keeps the downloads that start on sp-mod to what its website takes in a minute. Nothing does when left out.
+    public SpModWebPace? WebPace { get; init; }
+
     //
     // How often progress is reported, regardless of how fast the bytes arrive.
     //
@@ -61,6 +64,7 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
         string? answeredHost = null;
         var connectionRetries = 0;
         var serverRetries = 0;
+        var challenges = 0;
         var started = false;
 
         for (var attempt = 1; ; attempt++)
@@ -95,6 +99,7 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
 
                 if (cause == DownloadRetryCause.RateLimited)
                 {
+                    if (ex is DownloadHttpException { IsChallenge: true } && ++challenges > policy.MaxChallenges) throw;
                     wait = ex is DownloadHttpException { RetryAfter: { } limitedFor } && limitedFor > TimeSpan.Zero
                         ? (limitedFor < policy.MaxRateLimitWait ? limitedFor : policy.MaxRateLimitWait)
                         : policy.RateLimitDelay;
@@ -137,16 +142,27 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
         while (true)
         {
             var (host, remaining, cause) = Remaining(requestedHost, answeredHost);
-            if (remaining <= TimeSpan.Zero) break;
+            var clock = TimeProvider.System;
+            var forAPlace = false;
 
-            if (!held && remaining >= TimeSpan.FromSeconds(1))
+            if (remaining <= TimeSpan.Zero)
             {
+                if (WebPace is not { } pace || !DownloadHttpException.IsSpModHost(requestedHost) || pace.Take() is not { } wait) break;
+                (host, remaining, cause) = (requestedHost, wait, DownloadRetryCause.RateLimited);
+                (clock, forAPlace) = (pace.Clock, true);
+            }
+
+            if ((!held || forAPlace) && remaining >= TimeSpan.FromSeconds(1))
+            {
+                if (!held)
+                    AppLog.Info("Downloads", forAPlace
+                        ? $"many requests to sp-mod's website in the last minute, so the next download waits {remaining.TotalSeconds:F0}s"
+                        : $"waiting {remaining.TotalSeconds:F0}s before asking {host} again ({cause})");
                 held = true;
-                AppLog.Info("Downloads", $"waiting {remaining.TotalSeconds:F0}s before asking {host} again ({cause})");
                 retrying?.Report(new DownloadRetry(DownloadRetryState.Held, cause, host, remaining, attempt));
             }
 
-            await Task.Delay(remaining, ct).ConfigureAwait(false);
+            await Task.Delay(remaining, clock, ct).ConfigureAwait(false);
         }
 
         if (held) retrying?.Report(new DownloadRetry(DownloadRetryState.Resumed, DownloadRetryCause.Server, requestedHost, TimeSpan.Zero, attempt));
@@ -233,6 +249,7 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
             TryDelete(validatorPath);
             have = 0;
 
+            WebPace?.Opened(downloadUrl);
             response = await SendAsync(0).ConfigureAwait(false);
             if (Unusable(response, 0))
             {
@@ -249,6 +266,7 @@ public sealed class ModDownloadService(HttpClient? httpClient = null) : IDisposa
         {
             var failure = DownloadHttpException.From(response);
             AppLog.Info("Downloads", $"{Path.GetFileName(destinationPath)}: {(int)failure.Status} {response.ReasonPhrase} from {failure.Host ?? "an unknown host"}"
+                + (failure.IsChallenge ? ", a browser check" : "")
                 + (failure.RetryAfter is { } wait ? $", Retry-After {wait.TotalSeconds:F0}s" : ""));
             throw failure;
         }

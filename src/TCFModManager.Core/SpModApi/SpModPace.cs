@@ -1,14 +1,14 @@
 namespace TCFModManager.Core.SpModApi;
 
-// The limits on the requests of a minute (OPEN-107 Q1 and Q12), where sp-mod blocks a connection for an hour
-// past 100: this copy of the app's, and those of every other copy it knows of on the connection.
+// The limits on the requests of a minute (OPEN-107 Q1, Q12 and Q15), where sp-mod blocks a connection for an hour
+// past 50: this copy of the app's, and those of every other copy it knows of on the connection.
 public static class SpModMinute
 {
     // Automatic requests wait here.
-    public const int AutomaticWaits = 50;
+    public const int AutomaticWaits = 25;
 
     // Every request waits here.
-    public const int Waits = 80;
+    public const int Waits = 40;
 }
 
 // The requests sent in the last 60 seconds, and how long the next one has to wait for its place.

@@ -155,7 +155,7 @@
                         </ui:Button>
                     </StackPanel>
 
-                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 2,000 the app keeps to, and in the last minute, of 80 (OPEN-107 Q8 to Q12). Under the caption buttons, the text ending where the close button's X and the pages do: 17 from the window's edge. -->
+                    <!-- OPEN-102 S5: the requests to sp-mod in the last 24 hours, of the 1,200 the app keeps to, and in the last minute, of 40 (OPEN-107 Q8 to Q15). Under the caption buttons, the text ending where the close button's X and the pages do: 17 from the window's edge. -->
                     <ui:Button
                         x:Name="SpModUsageButton"
                         behaviors:TourTarget.Key="titlebar.usage"
